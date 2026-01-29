@@ -1,0 +1,287 @@
+import { useState } from "react";
+import { Link, useLocation } from "wouter";
+import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme-toggle";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Menu, Activity, Shield, Heart, Brain, Users, Target, Building2 } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+const platformItems = [
+  {
+    title: "Performance Intelligence",
+    href: "/#platform",
+    description: "Measure and optimize team performance with AI-driven insights",
+    icon: Activity,
+  },
+  {
+    title: "Wellbeing Analytics",
+    href: "/#platform",
+    description: "Monitor and support employee wellbeing in real-time",
+    icon: Heart,
+  },
+  {
+    title: "Compliance Assurance",
+    href: "/#platform",
+    description: "Automated psychosocial risk management and WHS compliance",
+    icon: Shield,
+  },
+  {
+    title: "AI Intelligence Engine",
+    href: "/#platform",
+    description: "The Everperform AI Engine powers predictive analytics",
+    icon: Brain,
+  },
+];
+
+const solutionsItems = [
+  {
+    title: "For HR Leaders",
+    href: "/solutions#hr",
+    description: "Strategic workforce intelligence for people decisions",
+    icon: Users,
+  },
+  {
+    title: "For Board Directors",
+    href: "/solutions#board",
+    description: "Governance dashboards and compliance visibility",
+    icon: Building2,
+  },
+  {
+    title: "For People Managers",
+    href: "/solutions#managers",
+    description: "Daily guidance to support and develop teams",
+    icon: Target,
+  },
+];
+
+export function Navigation() {
+  const [location, setLocation] = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleNavClick = (href: string) => {
+    if (href.startsWith("/#")) {
+      if (location !== "/") {
+        setLocation("/");
+        setTimeout(() => {
+          const element = document.querySelector(href.replace("/", ""));
+          element?.scrollIntoView({ behavior: "smooth" });
+        }, 100);
+      } else {
+        const element = document.querySelector(href.replace("/", ""));
+        element?.scrollIntoView({ behavior: "smooth" });
+      }
+    } else if (href.includes("#")) {
+      const [path, hash] = href.split("#");
+      setLocation(path);
+      setTimeout(() => {
+        const element = document.getElementById(hash);
+        element?.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    } else {
+      setLocation(href);
+    }
+  };
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container flex h-16 items-center justify-between gap-4 px-4 md:px-6">
+        <Link href="/" className="flex items-center gap-2" data-testid="link-logo">
+          <div className="flex items-center gap-2">
+            <div className="relative h-8 w-8">
+              <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-primary to-accent opacity-90" />
+              <div className="absolute inset-[3px] rounded-md bg-background flex items-center justify-center">
+                <span className="text-sm font-bold gradient-text">EP</span>
+              </div>
+            </div>
+            <span className="text-xl font-bold tracking-tight">everperform</span>
+          </div>
+        </Link>
+
+        {/* Desktop Navigation */}
+        <NavigationMenu className="hidden lg:flex">
+          <NavigationMenuList>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger className="bg-transparent" data-testid="nav-trigger-platform">Platform</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <ul className="grid w-[500px] gap-3 p-4 md:grid-cols-2">
+                  {platformItems.map((item) => (
+                    <li key={item.title}>
+                      <button
+                        onClick={() => handleNavClick(item.href)}
+                        className="block w-full text-left select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover-elevate"
+                        data-testid={`link-platform-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <item.icon className="h-4 w-4 text-primary" />
+                          <div className="text-sm font-medium leading-none">{item.title}</div>
+                        </div>
+                        <p className="line-clamp-2 text-sm leading-snug text-muted-foreground mt-1">
+                          {item.description}
+                        </p>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem>
+              <NavigationMenuTrigger className="bg-transparent" data-testid="nav-trigger-solutions">Solutions</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <ul className="grid w-[400px] gap-3 p-4">
+                  {solutionsItems.map((item) => (
+                    <li key={item.title}>
+                      <button
+                        onClick={() => handleNavClick(item.href)}
+                        className="block w-full text-left select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover-elevate"
+                        data-testid={`link-solution-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <item.icon className="h-4 w-4 text-primary" />
+                          <div className="text-sm font-medium leading-none">{item.title}</div>
+                        </div>
+                        <p className="line-clamp-2 text-sm leading-snug text-muted-foreground mt-1">
+                          {item.description}
+                        </p>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem>
+              <Link
+                href="/pricing"
+                className={cn(
+                  "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-foreground focus:bg-accent/10 focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
+                  location === "/pricing" && "bg-accent/10"
+                )}
+                data-testid="nav-link-pricing"
+              >
+                Pricing
+              </Link>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem>
+              <Link
+                href="/resources"
+                className={cn(
+                  "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-foreground focus:bg-accent/10 focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
+                  location === "/resources" && "bg-accent/10"
+                )}
+                data-testid="nav-link-resources"
+              >
+                Resources
+              </Link>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem>
+              <Link
+                href="/about"
+                className={cn(
+                  "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-foreground focus:bg-accent/10 focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
+                  location === "/about" && "bg-accent/10"
+                )}
+                data-testid="nav-link-about"
+              >
+                About
+              </Link>
+            </NavigationMenuItem>
+          </NavigationMenuList>
+        </NavigationMenu>
+
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <Link href="/demo" className="hidden sm:block">
+            <Button data-testid="button-get-demo">Get a Demo</Button>
+          </Link>
+
+          {/* Mobile Menu */}
+          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+            <SheetTrigger asChild className="lg:hidden">
+              <Button variant="ghost" size="icon" data-testid="button-mobile-menu">
+                <Menu className="h-5 w-5" />
+                <span className="sr-only">Toggle menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+              <nav className="flex flex-col gap-4 mt-8">
+                <div className="space-y-3">
+                  <h4 className="font-medium text-sm text-muted-foreground">Platform</h4>
+                  {platformItems.map((item) => (
+                    <button
+                      key={item.title}
+                      onClick={() => {
+                        handleNavClick(item.href);
+                        setMobileOpen(false);
+                      }}
+                      className="flex items-center gap-3 py-2 text-sm w-full text-left"
+                      data-testid={`link-mobile-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
+                    >
+                      <item.icon className="h-4 w-4 text-primary" />
+                      {item.title}
+                    </button>
+                  ))}
+                </div>
+                <div className="space-y-3">
+                  <h4 className="font-medium text-sm text-muted-foreground">Solutions</h4>
+                  {solutionsItems.map((item) => (
+                    <button
+                      key={item.title}
+                      onClick={() => {
+                        handleNavClick(item.href);
+                        setMobileOpen(false);
+                      }}
+                      className="flex items-center gap-3 py-2 text-sm w-full text-left"
+                      data-testid={`link-mobile-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
+                    >
+                      <item.icon className="h-4 w-4 text-primary" />
+                      {item.title}
+                    </button>
+                  ))}
+                </div>
+                <Link
+                  href="/pricing"
+                  onClick={() => setMobileOpen(false)}
+                  className="py-2 text-sm font-medium"
+                  data-testid="link-mobile-pricing"
+                >
+                  Pricing
+                </Link>
+                <Link
+                  href="/resources"
+                  onClick={() => setMobileOpen(false)}
+                  className="py-2 text-sm font-medium"
+                  data-testid="link-mobile-resources"
+                >
+                  Resources
+                </Link>
+                <Link
+                  href="/about"
+                  onClick={() => setMobileOpen(false)}
+                  className="py-2 text-sm font-medium"
+                  data-testid="link-mobile-about"
+                >
+                  About
+                </Link>
+                <Link href="/demo" onClick={() => setMobileOpen(false)} className="mt-4">
+                  <Button className="w-full" data-testid="button-mobile-demo">
+                    Get a Demo
+                  </Button>
+                </Link>
+              </nav>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+    </header>
+  );
+}
