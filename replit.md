@@ -1,0 +1,81 @@
+# Everperform
+
+## Overview
+
+Everperform is an AI-powered workforce intelligence platform that unites performance, wellbeing, and compliance data into a single platform. The application provides organizations with the "EP Score" - a unified metric linking performance, wellbeing, and compliance across all organizational levels. The platform targets HR leaders, board directors, people managers, and compliance officers with features including predictive analytics, psychosocial risk management, WHS compliance automation, and real-time dashboards.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript
+- **Build Tool**: Vite with custom configuration
+- **Routing**: Wouter (lightweight React router)
+- **State Management**: TanStack React Query for server state
+- **Styling**: Tailwind CSS with CSS variables for theming (light/dark mode support)
+- **UI Components**: shadcn/ui component library (Radix UI primitives with custom styling)
+- **Animations**: Framer Motion for page transitions and interactions
+- **Forms**: React Hook Form with Zod validation (shared schemas between client/server)
+
+### Backend Architecture
+- **Framework**: Express.js 5.x running on Node.js
+- **Language**: TypeScript with ES modules
+- **API Design**: RESTful endpoints under `/api/*` prefix
+- **Build Process**: esbuild for server bundling, Vite for client bundling
+- **Development**: Hot module replacement via Vite middleware integration
+
+### Data Layer
+- **ORM**: Drizzle ORM with PostgreSQL dialect
+- **Schema Location**: `shared/schema.ts` (shared between client and server)
+- **Validation**: Zod schemas generated from Drizzle schemas via drizzle-zod
+- **Storage Abstraction**: Interface-based storage pattern (`IStorage`) with in-memory implementation (`MemStorage`) - designed for easy swap to database-backed storage
+
+### Project Structure
+```
+├── client/           # React frontend application
+│   ├── src/
+│   │   ├── components/   # Reusable UI components
+│   │   ├── pages/        # Route page components
+│   │   ├── hooks/        # Custom React hooks
+│   │   └── lib/          # Utilities and query client
+├── server/           # Express backend
+│   ├── index.ts      # Server entry point
+│   ├── routes.ts     # API route definitions
+│   ├── storage.ts    # Data storage abstraction
+│   └── vite.ts       # Vite dev server integration
+├── shared/           # Shared code between client/server
+│   └── schema.ts     # Database schema and Zod validators
+└── migrations/       # Drizzle database migrations
+```
+
+### Key Design Patterns
+- **Monorepo Structure**: Single repository with client, server, and shared code
+- **Schema-First Validation**: Drizzle schemas generate both TypeScript types and Zod validators
+- **Path Aliases**: `@/` for client code, `@shared/` for shared code
+- **Theme System**: CSS custom properties with light/dark mode toggle
+
+## External Dependencies
+
+### Database
+- **PostgreSQL**: Primary database (configured via `DATABASE_URL` environment variable)
+- **Drizzle Kit**: Database migration and schema push tooling
+
+### Third-Party Services (configured but may need API keys)
+- **OpenAI**: AI capabilities integration
+- **Google Generative AI**: Alternative AI provider
+- **Stripe**: Payment processing
+- **Nodemailer**: Email delivery
+
+### Session Management
+- **express-session**: Server-side sessions
+- **connect-pg-simple**: PostgreSQL session store
+
+### Key NPM Packages
+- **react-day-picker**: Calendar component
+- **embla-carousel-react**: Carousel functionality
+- **recharts**: Data visualization charts
+- **vaul**: Drawer component
+- **input-otp**: OTP input handling
