@@ -179,12 +179,14 @@ export function PlatformSection() {
                         ))}
                       </div>
                       
-                      <Link href="/demo">
-                        <Button className="gap-2" data-testid={`button-learn-more-${tab.id}`}>
-                          Learn More
-                          <ArrowRight className="h-4 w-4" />
-                        </Button>
-                      </Link>
+                      <div className="pt-4">
+                        <Link href="/demo">
+                          <Button className="gap-2" data-testid={`button-learn-more-${tab.id}`}>
+                            Learn More
+                            <ArrowRight className="h-4 w-4" />
+                          </Button>
+                        </Link>
+                      </div>
                     </div>
                     
                     {/* Visual Side */}
