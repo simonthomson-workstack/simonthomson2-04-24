@@ -159,6 +159,19 @@ export function Navigation() {
 
             <NavigationMenuItem>
               <Link
+                href="/industries"
+                className={cn(
+                  "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-foreground focus:bg-accent/10 focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
+                  location === "/industries" && "bg-accent/10"
+                )}
+                data-testid="nav-link-industries"
+              >
+                Industries
+              </Link>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem>
+              <Link
                 href="/pricing"
                 className={cn(
                   "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-foreground focus:bg-accent/10 focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
@@ -248,6 +261,14 @@ export function Navigation() {
                     </button>
                   ))}
                 </div>
+                <Link
+                  href="/industries"
+                  onClick={() => setMobileOpen(false)}
+                  className="py-2 text-sm font-medium"
+                  data-testid="link-mobile-industries"
+                >
+                  Industries
+                </Link>
                 <Link
                   href="/pricing"
                   onClick={() => setMobileOpen(false)}

@@ -7,6 +7,7 @@ import { PlatformSection } from "@/components/platform-section";
 import { CategorySection } from "@/components/category-section";
 import { EPScoreSection } from "@/components/ep-score-section";
 import { FeaturesSection } from "@/components/features-section";
+import { IndustriesSection } from "@/components/industries-section";
 import { ROICalculator } from "@/components/roi-calculator";
 import { TestimonialsSection } from "@/components/testimonials-section";
 import { IntegrationsSection } from "@/components/integrations-section";
@@ -33,6 +34,7 @@ export default function Home() {
         <CategorySection />
         <EPScoreSection />
         <FeaturesSection />
+        <IndustriesSection />
         <ROICalculator />
         <TestimonialsSection />
         <IntegrationsSection />
