@@ -7,88 +7,104 @@ export function HeroSection() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Floating Clouds Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-muted/30">
-        {/* Cloud 1 - Large, slow moving */}
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-muted/20">
+        {/* Cloud 1 - Large primary cloud */}
         <motion.div
           animate={{
-            x: [0, 100, 50, -50, 0],
-            y: [0, -50, 20, -30, 0],
-            scale: [1, 1.1, 0.95, 1.05, 1],
-          }}
-          transition={{
-            duration: 25,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute top-[10%] left-[10%] w-[500px] h-[500px] rounded-full bg-gradient-to-br from-primary/15 to-primary/5 blur-3xl"
-        />
-        
-        {/* Cloud 2 - Medium, different rhythm */}
-        <motion.div
-          animate={{
-            x: [0, -80, 30, 60, 0],
-            y: [0, 40, -60, 20, 0],
-            scale: [1, 0.9, 1.15, 0.95, 1],
+            x: [0, 120, 60, -80, 0],
+            y: [0, -60, 40, -40, 0],
+            scale: [1, 1.15, 0.9, 1.1, 1],
           }}
           transition={{
             duration: 20,
             repeat: Infinity,
             ease: "easeInOut",
-            delay: 2,
           }}
-          className="absolute top-[30%] right-[5%] w-[600px] h-[600px] rounded-full bg-gradient-to-bl from-accent/15 to-accent/5 blur-3xl"
+          className="absolute top-[5%] left-[5%] w-[700px] h-[700px] rounded-full bg-gradient-to-br from-primary/40 via-primary/25 to-primary/10 blur-[100px]"
         />
         
-        {/* Cloud 3 - Smaller accent cloud */}
+        {/* Cloud 2 - Large accent cloud */}
         <motion.div
           animate={{
-            x: [0, 60, -40, 80, 0],
-            y: [0, -30, 50, -20, 0],
-            scale: [1, 1.2, 0.9, 1.1, 1],
+            x: [0, -100, 50, 80, 0],
+            y: [0, 50, -80, 30, 0],
+            scale: [1, 0.85, 1.2, 0.95, 1],
           }}
           transition={{
             duration: 18,
             repeat: Infinity,
             ease: "easeInOut",
-            delay: 5,
+            delay: 1,
           }}
-          className="absolute bottom-[20%] left-[20%] w-[400px] h-[400px] rounded-full bg-gradient-to-tr from-primary/10 to-accent/10 blur-3xl"
+          className="absolute top-[20%] right-[-5%] w-[800px] h-[800px] rounded-full bg-gradient-to-bl from-accent/45 via-accent/30 to-accent/10 blur-[120px]"
         />
         
-        {/* Cloud 4 - Top right accent */}
+        {/* Cloud 3 - Center floating purple */}
         <motion.div
           animate={{
-            x: [0, -50, 70, -30, 0],
-            y: [0, 60, -40, 30, 0],
-            scale: [1, 0.95, 1.1, 1, 1],
+            x: [0, 80, -60, 100, 0],
+            y: [0, -50, 70, -30, 0],
+            scale: [1, 1.25, 0.85, 1.15, 1],
           }}
           transition={{
             duration: 22,
             repeat: Infinity,
             ease: "easeInOut",
-            delay: 8,
-          }}
-          className="absolute top-[5%] right-[25%] w-[350px] h-[350px] rounded-full bg-gradient-to-bl from-purple-500/10 to-transparent blur-3xl"
-        />
-        
-        {/* Cloud 5 - Bottom floating */}
-        <motion.div
-          animate={{
-            x: [0, 40, -60, 20, 0],
-            y: [0, -40, 30, -50, 0],
-            scale: [1, 1.05, 0.95, 1.1, 1],
-          }}
-          transition={{
-            duration: 28,
-            repeat: Infinity,
-            ease: "easeInOut",
             delay: 3,
           }}
-          className="absolute bottom-[5%] right-[15%] w-[450px] h-[450px] rounded-full bg-gradient-to-tl from-cyan-500/8 to-blue-500/8 blur-3xl"
+          className="absolute bottom-[10%] left-[15%] w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-purple-600/35 via-violet-500/25 to-purple-400/15 blur-[100px]"
         />
         
-        {/* Subtle overlay gradient for depth */}
-        <div className="absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-background/30" />
+        {/* Cloud 4 - Top accent blob */}
+        <motion.div
+          animate={{
+            x: [0, -70, 90, -50, 0],
+            y: [0, 80, -50, 40, 0],
+            scale: [1, 0.9, 1.15, 1, 1],
+          }}
+          transition={{
+            duration: 16,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 5,
+          }}
+          className="absolute top-[-10%] right-[20%] w-[500px] h-[500px] rounded-full bg-gradient-to-bl from-indigo-500/35 via-blue-500/25 to-cyan-400/15 blur-[80px]"
+        />
+        
+        {/* Cloud 5 - Bottom right glow */}
+        <motion.div
+          animate={{
+            x: [0, 60, -80, 40, 0],
+            y: [0, -60, 50, -70, 0],
+            scale: [1, 1.1, 0.9, 1.2, 1],
+          }}
+          transition={{
+            duration: 24,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 2,
+          }}
+          className="absolute bottom-[-5%] right-[5%] w-[650px] h-[650px] rounded-full bg-gradient-to-tl from-cyan-500/30 via-teal-500/20 to-blue-500/15 blur-[90px]"
+        />
+        
+        {/* Cloud 6 - Additional depth layer */}
+        <motion.div
+          animate={{
+            x: [0, -90, 70, -40, 0],
+            y: [0, 40, -60, 50, 0],
+            scale: [1, 1.2, 0.85, 1.1, 1],
+          }}
+          transition={{
+            duration: 26,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 7,
+          }}
+          className="absolute top-[40%] left-[30%] w-[550px] h-[550px] rounded-full bg-gradient-to-r from-primary/30 via-accent/25 to-purple-500/20 blur-[110px]"
+        />
+        
+        {/* Soft vignette overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-background/20" />
       </div>
 
       {/* Content */}
