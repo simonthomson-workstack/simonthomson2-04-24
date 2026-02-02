@@ -51,12 +51,6 @@ const team = [
     bio: "Founded Everperform in 2014. 15+ years at Visy Industries. Studied at Stanford & INSEAD. Also founder of Lucent.",
   },
   {
-    name: "Will Buckley",
-    role: "Chief Executive Officer",
-    initials: "WB",
-    bio: "Appointed CEO in 2024. Former head of Xero Australia with 15+ years in the accounting industry.",
-  },
-  {
     name: "Daniel Spitty",
     role: "Chief Product Officer",
     initials: "DS",
@@ -67,12 +61,6 @@ const team = [
     role: "Head of Performance Advisory",
     initials: "TB",
     bio: "Focus on high performance & sustainability. Co-hosts 'The Performance Experiment' podcast with Daniel Spitty.",
-  },
-  {
-    name: "Tim Thompson",
-    role: "Head of Growth & Partnerships",
-    initials: "TT",
-    bio: "Driving strategic partnerships and business growth across the APAC region.",
   },
   {
     name: "Peta Sitcheff",
@@ -87,10 +75,16 @@ const team = [
     bio: "Dynamic executive specialising in early-stage companies. Based in Melbourne.",
   },
   {
-    name: "Roland Spitty",
-    role: "Director",
-    initials: "RS",
-    bio: "Higher management oversight and strategic direction for Everperform.",
+    name: "Simon Thomson",
+    role: "Team Member",
+    initials: "ST",
+    bio: "RMIT graduate. Based in Melbourne.",
+  },
+  {
+    name: "Alok Nabi",
+    role: "Team Member",
+    initials: "AN",
+    bio: "Contributing to Everperform's mission of transforming workforce intelligence.",
   },
 ];
 
