@@ -4,1328 +4,2006 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   FileText, 
-  Video, 
   BookOpen, 
   Download, 
   ArrowRight, 
   Search,
-  Clock,
-  Calendar,
-  Play,
-  ExternalLink
+  ExternalLink,
+  Scale,
+  Heart,
+  TrendingUp,
+  Shield,
+  Globe
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { usePageMeta } from "@/hooks/use-page-meta";
 
-const resourceCategories = [
-  { id: "all", label: "All Resources" },
-  { id: "blog", label: "Articles & Blogs" },
-  { id: "whitepapers", label: "Research & Whitepapers" },
-  { id: "reports", label: "Industry Reports" },
-  { id: "guides", label: "Guides & Frameworks" },
-];
+type ResourceCategory = "performance" | "wellbeing" | "compliance" | "policy";
+type ResourceType = "article" | "research" | "legislation" | "guide" | "government";
+type Country = "AU" | "NZ" | "UK" | "CA" | "US";
+type AustralianState = "Federal" | "NSW" | "VIC" | "QLD" | "WA" | "SA" | "TAS" | "ACT" | "NT";
+
+interface Resource {
+  id: number;
+  title: string;
+  description: string;
+  url: string;
+  source: string;
+  category: ResourceCategory;
+  type: ResourceType;
+  tags: string[];
+  country?: Country;
+  state?: AustralianState;
+}
 
 const tagColors: Record<string, string> = {
   "Performance": "bg-blue-500/10 text-blue-600 dark:text-blue-400",
-  "Wellbeing": "bg-green-500/10 text-green-600 dark:text-green-400",
-  "Compliance": "bg-orange-500/10 text-orange-600 dark:text-orange-400",
-  "AI & Analytics": "bg-purple-500/10 text-purple-600 dark:text-purple-400",
+  "Productivity": "bg-blue-500/10 text-blue-600 dark:text-blue-400",
+  "Goals": "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
+  "Feedback": "bg-violet-500/10 text-violet-600 dark:text-violet-400",
+  "Reviews": "bg-purple-500/10 text-purple-600 dark:text-purple-400",
   "Leadership": "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
   "Engagement": "bg-pink-500/10 text-pink-600 dark:text-pink-400",
   "Retention": "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400",
-  "HR Trends": "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+  "Analytics": "bg-purple-500/10 text-purple-600 dark:text-purple-400",
+  "Wellbeing": "bg-green-500/10 text-green-600 dark:text-green-400",
   "Mental Health": "bg-teal-500/10 text-teal-600 dark:text-teal-400",
-  "Governance": "bg-slate-500/10 text-slate-600 dark:text-slate-400",
-  "Research": "bg-rose-500/10 text-rose-600 dark:text-rose-400",
+  "Work-Life Balance": "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+  "Burnout": "bg-orange-500/10 text-orange-600 dark:text-orange-400",
+  "Psychological Safety": "bg-lime-500/10 text-lime-600 dark:text-lime-400",
+  "Employee Wellness": "bg-green-500/10 text-green-600 dark:text-green-400",
+  "Stress": "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+  "Compliance": "bg-orange-500/10 text-orange-600 dark:text-orange-400",
   "WHS": "bg-red-500/10 text-red-600 dark:text-red-400",
+  "Psychosocial Risk": "bg-rose-500/10 text-rose-600 dark:text-rose-400",
+  "Regulations": "bg-slate-500/10 text-slate-600 dark:text-slate-400",
+  "Safety": "bg-red-500/10 text-red-600 dark:text-red-400",
+  "ISO Standards": "bg-gray-500/10 text-gray-600 dark:text-gray-400",
+  "Risk Management": "bg-orange-500/10 text-orange-600 dark:text-orange-400",
+  "Legislation": "bg-slate-500/10 text-slate-600 dark:text-slate-400",
+  "Government": "bg-blue-500/10 text-blue-600 dark:text-blue-400",
+  "Guidelines": "bg-teal-500/10 text-teal-600 dark:text-teal-400",
+  "Policy": "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
+  "Research": "bg-rose-500/10 text-rose-600 dark:text-rose-400",
+  "HR Trends": "bg-amber-500/10 text-amber-600 dark:text-amber-400",
 };
 
-const resources = [
-  // FEATURED - Industry Reports
+const countries = [
+  { id: "AU" as Country, label: "Australia" },
+  { id: "NZ" as Country, label: "New Zealand" },
+  { id: "UK" as Country, label: "United Kingdom" },
+  { id: "CA" as Country, label: "Canada" },
+  { id: "US" as Country, label: "United States" },
+];
+
+const australianStates = [
+  { id: "Federal" as AustralianState, label: "Federal" },
+  { id: "NSW" as AustralianState, label: "NSW" },
+  { id: "VIC" as AustralianState, label: "VIC" },
+  { id: "QLD" as AustralianState, label: "QLD" },
+  { id: "WA" as AustralianState, label: "WA" },
+  { id: "SA" as AustralianState, label: "SA" },
+  { id: "TAS" as AustralianState, label: "TAS" },
+  { id: "ACT" as AustralianState, label: "ACT" },
+  { id: "NT" as AustralianState, label: "NT" },
+];
+
+const performanceResources: Resource[] = [
   {
     id: 1,
-    type: "report",
-    category: "reports",
     title: "State of the Global Workplace 2024",
     description: "Gallup's definitive report: Only 23% of employees globally are engaged, costing $8.9 trillion in lost productivity. Essential reading for understanding workforce dynamics.",
     source: "Gallup",
-    url: "https://www.gallup.com/workplace/647564/employee-engagement-inches-slightly-year-low.aspx",
-    tags: ["Engagement", "Research"],
-    featured: true,
-    icon: FileText,
+    url: "https://www.gallup.com/workplace/349484/state-of-the-global-workplace.aspx",
+    category: "performance",
+    type: "research",
+    tags: ["Engagement", "Research", "Productivity"],
   },
   {
     id: 2,
-    type: "report",
-    category: "reports",
     title: "2025 Global Human Capital Trends",
-    description: "Deloitte's comprehensive 106-page report on turning tensions into triumphs. Explores work, workforce, and organizational culture dimensions for navigating uncertainty.",
+    description: "Deloitte's comprehensive report on turning tensions into triumphs. Explores work, workforce, and organizational culture dimensions for navigating uncertainty.",
     source: "Deloitte",
-    url: "https://www.deloitte.com/us/en/insights/topics/talent/human-capital-trends.html",
-    tags: ["HR Trends", "Leadership"],
-    featured: true,
-    icon: FileText,
+    url: "https://www.deloitte.com/global/en/issues/work/content/global-human-capital-trends.html",
+    category: "performance",
+    type: "research",
+    tags: ["HR Trends", "Leadership", "Performance"],
   },
   {
     id: 3,
-    type: "report",
-    category: "reports",
-    title: "HR Monitor 2025: A Comprehensive Look at the HR Landscape",
-    description: "McKinsey's analysis reveals 26% of employees received no feedback last year. Critical insights on connecting performance management, L&D, and talent development.",
-    source: "McKinsey",
-    url: "https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights/hr-monitor-2025",
-    tags: ["Performance", "HR Trends"],
-    featured: true,
-    icon: FileText,
+    title: "The Performance Management Revolution",
+    description: "Harvard Business Review's analysis on why traditional reviews are being replaced by continuous feedback systems and what works best for different organizations.",
+    source: "Harvard Business Review",
+    url: "https://hbr.org/2016/10/the-performance-management-revolution",
+    category: "performance",
+    type: "article",
+    tags: ["Reviews", "Feedback", "Performance"],
   },
-  
-  // PERFORMANCE MANAGEMENT
   {
     id: 4,
-    type: "blog",
-    category: "blog",
-    title: "Performance Management In 2025 And Beyond: What's Changing",
-    description: "5 key trends transforming employee development: shift from annual reviews to continuous, employee-centered approaches that drive real results.",
-    source: "HR.com",
-    url: "https://www.hr.com/en/magazines/human_experience_excellence_at_work/july-2025-human-experience-excellence-at-work/performance-management-in-2025-and-beyond-what%E2%80%99s-c_mcu9xx27.html",
-    tags: ["Performance", "HR Trends"],
-    featured: false,
-    icon: BookOpen,
+    title: "Reinventing Performance Management",
+    description: "How Deloitte redesigned its performance management system, focusing on agile performance conversations and forward-looking development.",
+    source: "Harvard Business Review",
+    url: "https://hbr.org/2015/04/reinventing-performance-management",
+    category: "performance",
+    type: "article",
+    tags: ["Performance", "Feedback", "Leadership"],
   },
   {
     id: 5,
-    type: "blog",
-    category: "blog",
-    title: "Performance Management Statistics: What 2025 Holds for HR Leaders",
-    description: "95% of managers are unhappy with current systems; 41% of organizations shifting to frequent 1-on-1s. Data-driven insights on the future of performance.",
-    source: "ThriveSparrow",
-    url: "https://www.thrivesparrow.com/blog/performance-management-statistics",
-    tags: ["Performance", "Research"],
-    featured: false,
-    icon: BookOpen,
+    title: "The Secret to a High-Performing Team",
+    description: "MIT Sloan research reveals that great teams have a shared culture of psychological safety, clear goals, and regular feedback loops.",
+    source: "MIT Sloan",
+    url: "https://sloanreview.mit.edu/article/high-performing-teams-need-psychological-safety-heres-how-to-create-it/",
+    category: "performance",
+    type: "research",
+    tags: ["Psychological Safety", "Leadership", "Performance"],
   },
   {
     id: 6,
-    type: "blog",
-    category: "blog",
-    title: "How Performance Management Should Change in 2025",
-    description: "Move from rigid annual reviews to continuous enablement. Expert insights on decoupling compensation from reviews and investing in real mentoring.",
-    source: "HR Brew",
-    url: "https://www.hr-brew.com/stories/2024/12/17/hr-performance-management-changes-2025",
-    tags: ["Performance", "Leadership"],
-    featured: false,
-    icon: BookOpen,
+    title: "Goal Setting and Task Performance: 1969-1980",
+    description: "Landmark research by Locke establishing that specific, challenging goals lead to higher performance than easy goals or 'do your best' instructions.",
+    source: "Psychological Bulletin",
+    url: "https://psycnet.apa.org/record/1981-27276-001",
+    category: "performance",
+    type: "research",
+    tags: ["Goals", "Performance", "Research"],
   },
   {
     id: 7,
-    type: "blog",
-    category: "blog",
-    title: "9 Performance Management Trends for the Evolving Workplace",
-    description: "Holistic reviews, continuous feedback, OKR alignment, L&D emphasis, and wellbeing integration—the trends reshaping how we measure success.",
-    source: "Deel",
-    url: "https://www.deel.com/blog/performance-management-trends/",
-    tags: ["Performance", "Wellbeing"],
-    featured: false,
-    icon: BookOpen,
+    title: "How Effective Goal-Setting Motivates Employees",
+    description: "McKinsey's guide to implementing effective goal-setting frameworks that drive employee motivation and organizational performance.",
+    source: "McKinsey",
+    url: "https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights/the-organization-blog/how-effective-goal-setting-motivates-employees",
+    category: "performance",
+    type: "article",
+    tags: ["Goals", "Productivity", "Leadership"],
   },
   {
     id: 8,
-    type: "blog",
-    category: "blog",
-    title: "The Future of Performance Management",
-    description: "AI-driven insights, real-time tracking, remote work adaptation, and employee health prioritization—92% of employees want employers valuing wellbeing.",
-    source: "Business.com",
-    url: "https://www.business.com/articles/the-future-of-performance-management/",
-    tags: ["Performance", "AI & Analytics"],
-    featured: false,
-    icon: BookOpen,
+    title: "Performance Management: Why Keeping Score Is So Important",
+    description: "SHRM's practical guide on implementing metrics-driven performance management that employees actually find useful.",
+    source: "SHRM",
+    url: "https://www.shrm.org/topics-tools/news/hr-magazine/performance-management-why-keeping-score-important-best-run-it",
+    category: "performance",
+    type: "guide",
+    tags: ["Analytics", "Performance", "Reviews"],
   },
   {
     id: 9,
-    type: "blog",
-    category: "blog",
-    title: "85 Must-Know Performance Management Statistics for HR",
-    description: "Comprehensive compilation of performance management data, benchmarks, and trends to inform your people strategy in 2025 and beyond.",
-    source: "Select Software Reviews",
-    url: "https://www.selectsoftwarereviews.com/blog/performance-management-statistics",
-    tags: ["Performance", "Research"],
-    featured: false,
-    icon: BookOpen,
+    title: "The Feedback Fallacy",
+    description: "Harvard Business Review challenges conventional wisdom about feedback, arguing that telling people what we think of their performance doesn't help them excel.",
+    source: "Harvard Business Review",
+    url: "https://hbr.org/2019/03/the-feedback-fallacy",
+    category: "performance",
+    type: "article",
+    tags: ["Feedback", "Leadership", "Performance"],
   },
-  
-  // WORKPLACE WELLBEING
   {
     id: 10,
-    type: "blog",
-    category: "blog",
-    title: "Workplace Wellbeing Initiative Trends for 2025",
-    description: "AI + human balance, wellbeing intelligence as leadership competency, social connection focus, and recovery prioritization from the Global Wellness Institute.",
-    source: "Global Wellness Institute",
-    url: "https://globalwellnessinstitute.org/global-wellness-institute-blog/2025/03/28/workplace-wellbeing-initiative-trends-for-2025/",
-    tags: ["Wellbeing", "HR Trends"],
-    featured: false,
-    icon: BookOpen,
+    title: "People Analytics: Driving Business Performance",
+    description: "McKinsey research on how leading organizations use people analytics to drive better business outcomes and employee experiences.",
+    source: "McKinsey",
+    url: "https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights/people-analytics-how-to-use-it-to-drive-better-performance",
+    category: "performance",
+    type: "research",
+    tags: ["Analytics", "Performance", "HR Trends"],
   },
   {
     id: 11,
-    type: "report",
-    category: "reports",
-    title: "Workplace Wellness Trends Report 2025",
-    description: "Mental health LOA claims up 300% since 2017; 74% saw increase in mental health accommodations. The shift from perks to holistic wellbeing strategy.",
-    source: "Shortlister",
-    url: "https://www.myshortlister.com/insights/workplace-wellness-trends-report-2025",
-    tags: ["Wellbeing", "Mental Health"],
-    featured: false,
-    icon: FileText,
+    title: "What Great Managers Do Differently",
+    description: "Gallup's research on the 12 key behaviors that differentiate great managers from average ones, with practical implementation guidance.",
+    source: "Gallup",
+    url: "https://www.gallup.com/workplace/231593/what-great-managers-differently.aspx",
+    category: "performance",
+    type: "article",
+    tags: ["Leadership", "Engagement", "Performance"],
   },
   {
     id: 12,
-    type: "blog",
-    category: "blog",
-    title: "Corporate Wellness Trends HR Must Know for 2026",
-    description: "82% of CEOs report positive wellness ROI; 58% see wellbeing as critical to financial success. Measurable impact on retention and productivity.",
-    source: "Wellhub",
-    url: "https://wellhub.com/en-us/blog/wellness-and-benefits-programs/corporate-wellness-trends/",
-    tags: ["Wellbeing", "Retention"],
-    featured: false,
-    icon: BookOpen,
+    title: "OKRs and Performance Management",
+    description: "How Google's goal-setting framework works and practical guidance on implementing OKRs in your organization.",
+    source: "re:Work by Google",
+    url: "https://rework.withgoogle.com/guides/set-goals-with-okrs/steps/introduction/",
+    category: "performance",
+    type: "guide",
+    tags: ["Goals", "Performance", "Productivity"],
   },
   {
     id: 13,
-    type: "blog",
-    category: "blog",
-    title: "Top HR Trends 2025: Enhancing Employee Wellbeing and Retention",
-    description: "Retention over recruitment; culture of care and trust; reducing barriers to healthy choices. Navigate's guide to building sustainable workforce strategies.",
-    source: "Navigate Well",
-    url: "https://www.navigatewell.com/resources/blog-posts/top-hr-trends-2025-enhancing-employee-wellbeing-and-retention-strategies",
-    tags: ["Wellbeing", "Retention"],
-    featured: false,
-    icon: BookOpen,
+    title: "Building a Feedback-Rich Culture",
+    description: "Practical strategies for creating an environment where feedback flows freely and contributes to continuous improvement.",
+    source: "Harvard Business Review",
+    url: "https://hbr.org/2014/12/what-great-feedback-looks-like",
+    category: "performance",
+    type: "article",
+    tags: ["Feedback", "Leadership", "Performance"],
   },
   {
     id: 14,
-    type: "blog",
-    category: "blog",
-    title: "2025 Workplace Wellness Trends You Need To Know",
-    description: "Burnout focus, women's health expansion including menopause support, AI for wellbeing, and leadership modeling healthy behaviors.",
-    source: "WebMD Health Services",
-    url: "https://www.webmdhealthservices.com/blog/workplace-wellness-trends-you-need-to-know/",
-    tags: ["Wellbeing", "Mental Health"],
-    featured: false,
-    icon: BookOpen,
+    title: "The Science of Productive Meetings",
+    description: "Research-backed strategies for running meetings that actually drive decisions and actions rather than wasting time.",
+    source: "MIT Sloan",
+    url: "https://sloanreview.mit.edu/article/the-science-of-meetings/",
+    category: "performance",
+    type: "research",
+    tags: ["Productivity", "Leadership", "Performance"],
   },
   {
     id: 15,
-    type: "blog",
-    category: "blog",
-    title: "5 HR Trends in 2025: Priorities for HRM",
-    description: "Employee wellbeing as top priority; mental health dedication urgent; work-life integration via hybrid work; trust and recognition crucial.",
-    source: "Workhuman",
-    url: "https://www.workhuman.com/blog/hr-trends/",
-    tags: ["Wellbeing", "HR Trends"],
-    featured: false,
-    icon: BookOpen,
+    title: "Employee Performance: It's More Than Meets the Eye",
+    description: "Deloitte's analysis of what actually drives employee performance and how to measure what matters most.",
+    source: "Deloitte",
+    url: "https://www2.deloitte.com/us/en/insights/focus/human-capital-trends/2019/performance-management-strategies.html",
+    category: "performance",
+    type: "research",
+    tags: ["Performance", "Analytics", "HR Trends"],
   },
   {
     id: 16,
-    type: "blog",
-    category: "blog",
-    title: "5 Workplace Wellbeing Trends for 2025",
-    description: "Mental health proactive (not reactive), time and location flexibility, personalised programs via data, and DEI integration for inclusive wellbeing.",
-    source: "Wellbeing People",
-    url: "https://wellbeingpeople.com/workplace-wellbeing/5-workplace-wellbeing-trends-for-2025/2024/",
-    tags: ["Wellbeing", "Mental Health"],
-    featured: false,
-    icon: BookOpen,
+    title: "The Manager's Role in Employee Engagement",
+    description: "Gallup research showing that managers account for 70% of variance in employee engagement scores and what to do about it.",
+    source: "Gallup",
+    url: "https://www.gallup.com/workplace/236570/managers-account-variance-employee-engagement.aspx",
+    category: "performance",
+    type: "research",
+    tags: ["Engagement", "Leadership", "Performance"],
   },
-  
-  // PSYCHOSOCIAL RISK & COMPLIANCE
   {
     id: 17,
-    type: "whitepaper",
-    category: "whitepapers",
-    title: "PRisMA Guidelines: Psychosocial Risk Assessment and Management 2024",
-    description: "Malaysian DOSH framework for identifying and managing psychosocial risks using LEO26 and EPC23 assessment tools. Includes risk management action plans.",
-    source: "DOSH Malaysia",
-    url: "https://polimas.mypolycc.edu.my/images/unit_keselamatan/Guidelines%20on%20Psychosocial%20Risk%20Assessment%20and%20Management%20at%20the%20Workplace%202024.pdf",
-    tags: ["Compliance", "WHS"],
-    featured: false,
-    icon: Download,
+    title: "Continuous Performance Management",
+    description: "How leading organizations are moving from annual reviews to continuous conversations and what results they're seeing.",
+    source: "SHRM",
+    url: "https://www.shrm.org/topics-tools/news/hr-magazine/companies-continue-focus-continuous-performance-management",
+    category: "performance",
+    type: "article",
+    tags: ["Reviews", "Feedback", "Performance"],
   },
   {
     id: 18,
-    type: "blog",
-    category: "blog",
-    title: "Managing Psychosocial Hazards in the Workplace in 2025",
-    description: "UK data: 776,000 workers reported work-related stress. New Psychosocial Risk Solution service aligned with ISO 45003 standards.",
-    source: "British Safety Council",
-    url: "https://www.britsafe.org/blog/managing-psychosocial-hazards-in-the-workplace-in-2025",
-    tags: ["Compliance", "Mental Health"],
-    featured: false,
-    icon: BookOpen,
+    title: "The Employee Experience: What You Need to Know",
+    description: "McKinsey's framework for understanding and improving the complete employee experience from recruitment to exit.",
+    source: "McKinsey",
+    url: "https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights/the-employee-experience-how-to-build-a-talent-first-organization",
+    category: "performance",
+    type: "article",
+    tags: ["Engagement", "Retention", "Performance"],
   },
   {
     id: 19,
-    type: "report",
-    category: "reports",
-    title: "2025 Trends in Psychosocial Risk Management",
-    description: "Victoria's new Psychological Health Regulations (Dec 2025), Elisha v Vision Australia case ($1.4M payout), and requirements for written prevention plans.",
-    source: "Heart Brain Works",
-    url: "https://www.heartbrainworks.org/Trends-in-Psychosocial-Risk-Management",
-    tags: ["Compliance", "WHS"],
-    featured: false,
-    icon: FileText,
+    title: "Leading High-Performance Teams",
+    description: "MIT research on what distinguishes high-performing teams and the leadership behaviors that create them.",
+    source: "MIT Sloan",
+    url: "https://sloanreview.mit.edu/article/leading-teams/",
+    category: "performance",
+    type: "research",
+    tags: ["Leadership", "Performance", "Productivity"],
   },
   {
     id: 20,
-    type: "whitepaper",
-    category: "whitepapers",
-    title: "Algorithmic Management and Psychosocial Risks at Work",
-    description: "Reviews 39 studies (2022-2024): 21% increase in psychosocial risks per unit of algorithm intensity. Critical research on AI's impact on worker wellbeing.",
-    source: "Scandinavian Journal of Work, Environment & Health",
-    url: "https://www.sjweh.fi/article/4270",
-    tags: ["AI & Analytics", "Compliance"],
-    featured: false,
-    icon: FileText,
+    title: "360-Degree Feedback: Best Practices",
+    description: "Evidence-based guidance on implementing 360-degree feedback programs that actually improve performance.",
+    source: "SHRM",
+    url: "https://www.shrm.org/topics-tools/tools/toolkits/developing-implementing-360-degree-feedback-program",
+    category: "performance",
+    type: "guide",
+    tags: ["Feedback", "Reviews", "Performance"],
   },
   {
     id: 21,
-    type: "whitepaper",
-    category: "whitepapers",
-    title: "Improving the Process of Managing Psychosocial Risks",
-    description: "Proposes scales for assessing psychosocial factors and documentation forms. Discusses ISO 45003:2021 integration with existing OSH management systems.",
-    source: "PMC / NCBI",
-    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11626964/",
-    tags: ["Compliance", "Research"],
-    featured: false,
-    icon: FileText,
+    title: "Performance Reviews Are Dead. Here's What Works",
+    description: "Gallup's research on why traditional performance reviews fail and what high-performing organizations do instead.",
+    source: "Gallup",
+    url: "https://www.gallup.com/workplace/249332/performance-reviews-dead.aspx",
+    category: "performance",
+    type: "article",
+    tags: ["Reviews", "Feedback", "Performance"],
   },
   {
     id: 22,
-    type: "whitepaper",
-    category: "whitepapers",
-    title: "Improving Work-Related Psychosocial Risk Management",
-    description: "Mixed-methods study examining inspector capabilities for regulating psychosocial risks. Identifies role-clarity, subject knowledge, and interpersonal skills as success factors.",
-    source: "Safety Science",
-    url: "https://www.sciencedirect.com/science/article/pii/S0925753524002492",
-    tags: ["Compliance", "Research"],
-    featured: false,
-    icon: FileText,
+    title: "How to Set Goals That Actually Work",
+    description: "Science-backed strategies for goal setting that drives motivation and achievement.",
+    source: "Harvard Business Review",
+    url: "https://hbr.org/2017/05/the-stretch-goal-paradox",
+    category: "performance",
+    type: "article",
+    tags: ["Goals", "Productivity", "Performance"],
   },
   {
     id: 23,
-    type: "whitepaper",
-    category: "whitepapers",
-    title: "Managing Psychosocial Risks Through National Policy and Regulation",
-    description: "Policy analysis examining global approaches, psychosocial safety climate (PSC) benchmarks, and role of unions. Cites 2024 ESENER survey: 43% face irregular hours.",
-    source: "Occupational Health Science",
-    url: "https://link.springer.com/article/10.1007/s41542-025-00236-z",
-    tags: ["Compliance", "Governance"],
-    featured: false,
-    icon: FileText,
+    title: "The Power of Recognition",
+    description: "Gallup research on how recognition programs drive engagement, retention, and productivity when done right.",
+    source: "Gallup",
+    url: "https://www.gallup.com/workplace/236441/employee-recognition-low-cost-high-impact.aspx",
+    category: "performance",
+    type: "research",
+    tags: ["Engagement", "Retention", "Performance"],
   },
   {
     id: 24,
-    type: "whitepaper",
-    category: "whitepapers",
-    title: "Psychosocial Workplace Hazards and Industrial Relations",
-    description: "Special issue introduction examining industrial relations perspectives on psychosocial hazards, including precarious work and union roles.",
-    source: "SAGE Journals",
-    url: "https://journals.sagepub.com/doi/10.1177/00221856251326664",
-    tags: ["Compliance", "Research"],
-    featured: false,
-    icon: FileText,
+    title: "Developing Your Employees",
+    description: "McKinsey's framework for creating development programs that actually improve capability and drive performance.",
+    source: "McKinsey",
+    url: "https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights/developing-employees",
+    category: "performance",
+    type: "guide",
+    tags: ["Leadership", "Performance", "HR Trends"],
   },
-  
-  // WHS AUSTRALIA
   {
     id: 25,
-    type: "guide",
-    category: "guides",
-    title: "Model WHS Laws: Australia's Workplace Health and Safety Framework",
-    description: "Safe Work Australia's official guide to the Model WHS Act, regulations, and approved Codes of Practice implemented across Australian jurisdictions.",
-    source: "Safe Work Australia",
-    url: "https://www.safeworkaustralia.gov.au/law-and-regulation/model-whs-laws",
-    tags: ["WHS", "Compliance"],
-    featured: false,
-    icon: Download,
+    title: "Making Performance Management Work",
+    description: "Practical guidance from Deloitte on redesigning performance management for the modern workplace.",
+    source: "Deloitte",
+    url: "https://www2.deloitte.com/us/en/insights/focus/human-capital-trends/2017/redesigning-performance-management.html",
+    category: "performance",
+    type: "article",
+    tags: ["Performance", "Reviews", "HR Trends"],
   },
   {
     id: 26,
-    type: "guide",
-    category: "guides",
-    title: "Work Health and Safety for Australian Businesses",
-    description: "Comprehensive government guide covering basic compliance requirements, hazard management, psychosocial risks, and extreme weather protocols.",
-    source: "business.gov.au",
-    url: "https://business.gov.au/risk-management/health-and-safety/work-health-and-safety",
-    tags: ["WHS", "Compliance"],
-    featured: false,
-    icon: Download,
+    title: "Agile Performance Management",
+    description: "How agile principles can transform performance management into a more responsive, human-centered process.",
+    source: "MIT Sloan",
+    url: "https://sloanreview.mit.edu/article/how-to-make-agile-work-for-the-c-suite/",
+    category: "performance",
+    type: "article",
+    tags: ["Performance", "Leadership", "Productivity"],
   },
   {
     id: 27,
-    type: "guide",
-    category: "guides",
-    title: "10 WHS Policies and Procedures to Keep Your Workplace Safe",
-    description: "Essential policies every business needs: hazard identification, incident reporting, emergency procedures, PPE, contractor management, and more.",
-    source: "ASSA",
-    url: "https://assa.com.au/10-whs-policies-and-procedures-to-keep-your-workplace-safe/",
-    tags: ["WHS", "Compliance"],
-    featured: false,
-    icon: Download,
+    title: "The Real Value of One-on-Ones",
+    description: "Research on why regular one-on-one meetings are the cornerstone of effective performance management.",
+    source: "Gallup",
+    url: "https://www.gallup.com/workplace/313065/one-ones.aspx",
+    category: "performance",
+    type: "research",
+    tags: ["Feedback", "Leadership", "Performance"],
   },
   {
     id: 28,
+    title: "Coaching for Performance",
+    description: "SHRM's practical guide on developing coaching skills that drive employee performance and development.",
+    source: "SHRM",
+    url: "https://www.shrm.org/topics-tools/tools/toolkits/coaching-employee-performance",
+    category: "performance",
     type: "guide",
-    category: "guides",
-    title: "Work Health and Safety Laws - WorkSafe WA",
-    description: "Western Australia's WHS framework following harmonization in 2022. Understanding duties, enforcement, and compliance requirements.",
-    source: "WorkSafe WA",
-    url: "https://www.worksafe.wa.gov.au/work-health-and-safety-laws",
-    tags: ["WHS", "Compliance"],
-    featured: false,
-    icon: Download,
+    tags: ["Leadership", "Feedback", "Performance"],
   },
-  
-  // EMPLOYEE ENGAGEMENT & MENTAL HEALTH
   {
     id: 29,
-    type: "report",
-    category: "reports",
-    title: "Mental Health in the Workplace: SHRM Research 2024",
-    description: "44-45% of workers burned out; burned-out workers 3x more likely to job search. 70% unaware of mental health resources. Critical employer insights.",
-    source: "SHRM",
-    url: "https://www.shrm.org/topics-tools/news/all-things-work/mental-health--hr-and-the-workplace",
-    tags: ["Mental Health", "Engagement"],
-    featured: false,
-    icon: FileText,
+    title: "Employee Productivity Metrics That Matter",
+    description: "Analytics-focused guide on measuring productivity without creating surveillance culture.",
+    source: "Harvard Business Review",
+    url: "https://hbr.org/2020/06/what-matters-most-in-a-performance-review",
+    category: "performance",
+    type: "article",
+    tags: ["Analytics", "Productivity", "Performance"],
   },
   {
     id: 30,
-    type: "report",
-    category: "reports",
-    title: "SHRM State of the Workplace Report 2023-24",
-    description: "Focus on employee morale and talent retention. Career growth opportunities are #1 factor in mental wellbeing, surpassing job security.",
-    source: "SHRM",
-    url: "https://www.shrm.org/content/dam/en/shrm/research/2023-2024-State-of-the-Workplace-Report.pdf",
-    tags: ["Engagement", "Research"],
-    featured: false,
-    icon: Download,
+    title: "Performance Management for Remote Teams",
+    description: "Practical strategies for maintaining high performance in distributed and hybrid work environments.",
+    source: "McKinsey",
+    url: "https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights/reimagining-the-office-and-work-life-after-covid-19",
+    category: "performance",
+    type: "article",
+    tags: ["Performance", "Productivity", "Leadership"],
   },
   {
     id: 31,
-    type: "report",
-    category: "reports",
-    title: "The State of Global Workplace Culture in 2024",
-    description: "Survey of 17,234 employees across 19 countries identifying 5 fundamental elements for favorable workplaces. Critical issue: employee burnout across cultures.",
-    source: "SHRM",
-    url: "https://www.shrm.org/topics-tools/research/the-state-of-global-workplace-culture-in-2024",
-    tags: ["Engagement", "Research"],
-    featured: false,
-    icon: FileText,
+    title: "Building a Culture of Accountability",
+    description: "How to create systems and norms that promote accountability without creating fear.",
+    source: "Harvard Business Review",
+    url: "https://hbr.org/2020/11/how-to-build-a-culture-of-ownership-and-accountability",
+    category: "performance",
+    type: "article",
+    tags: ["Leadership", "Performance", "Goals"],
   },
   {
     id: 32,
-    type: "blog",
-    category: "blog",
-    title: "SHRM Research Uncovers 2024's Biggest Workplace Challenges",
-    description: "Why 2025 is the year of employee development. New research on workplace challenges and strategic HR priorities.",
+    title: "The Future of Performance Reviews",
+    description: "SHRM's analysis of emerging trends in performance management and what HR leaders should prepare for.",
     source: "SHRM",
-    url: "https://www.shrm.org/about/press-room/new-shrm-research-uncovers-2024-s-biggest-workplace-challenges--",
-    tags: ["HR Trends", "Leadership"],
-    featured: false,
-    icon: BookOpen,
+    url: "https://www.shrm.org/topics-tools/news/hr-magazine/future-performance-reviews",
+    category: "performance",
+    type: "article",
+    tags: ["Reviews", "HR Trends", "Performance"],
   },
   {
     id: 33,
-    type: "blog",
-    category: "blog",
-    title: "7 Trends That Will Shape HR in 2025",
-    description: "SHRM's analysis of the key trends transforming human resources, from AI adoption to employee experience and skills development.",
-    source: "SHRM",
-    url: "https://www.shrm.org/topics-tools/news/hr-quarterly/7-trends-that-will-shape-hr-in-2025",
-    tags: ["HR Trends", "AI & Analytics"],
-    featured: false,
-    icon: BookOpen,
-  },
-  
-  // AI IN HR
-  {
-    id: 34,
-    type: "blog",
-    category: "blog",
-    title: "100+ AI in HR Statistics 2025: Insights & Emerging Trends",
-    description: "43% of organizations now use AI in HR (up from 26% in 2024). Comprehensive statistics on AI adoption, ROI, and implementation challenges.",
-    source: "HireBee",
-    url: "https://hirebee.ai/blog/ai-in-hr-statistics/",
-    tags: ["AI & Analytics", "HR Trends"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 35,
-    type: "blog",
-    category: "blog",
-    title: "Predictive Analytics in HR: Forecasting Workforce Needs with AI",
-    description: "90% accuracy in predicting workforce trends, 3-year skill gap forecasting. How AI is transforming strategic workforce planning.",
-    source: "RefNow",
-    url: "https://refnow.com/blog/predictive-analytics-in-hr-forecasting-workforce-needs-with-ai-in-2024",
-    tags: ["AI & Analytics", "Performance"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 36,
-    type: "blog",
-    category: "blog",
-    title: "Workforce Analytics: Forecasting Trends 2024 & 2025",
-    description: "Deep dive into workforce analytics capabilities, from descriptive to predictive and prescriptive analytics for HR decision-making.",
-    source: "Hacking HR Lab",
-    url: "https://hackinghrlab.io/blogs/workforce-analytics-forecasting/",
-    tags: ["AI & Analytics", "Research"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 37,
-    type: "blog",
-    category: "blog",
-    title: "The Role of AI in HR Continues to Expand",
-    description: "SHRM's 2025 Talent Trends report on artificial intelligence in HR: adoption rates, use cases, and implications for HR professionals.",
-    source: "SHRM",
-    url: "https://www.shrm.org/topics-tools/research/2025-talent-trends/ai-in-hr",
-    tags: ["AI & Analytics", "HR Trends"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 38,
-    type: "blog",
-    category: "blog",
-    title: "How AI-Powered HR Metrics Drive Better People Decisions",
-    description: "Practical guide to leveraging AI for HR metrics and analytics to improve decision-making in talent management and workforce planning.",
-    source: "Infeedo",
-    url: "https://www.infeedo.ai/blog/how-ai-powered-hr-metrics-drive-better-people-decisions-in-2025",
-    tags: ["AI & Analytics", "Performance"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 39,
-    type: "blog",
-    category: "blog",
-    title: "What HR Professionals Must Know About AI-Powered Analytics",
-    description: "Essential knowledge for HR professionals on implementing and leveraging AI analytics for strategic workforce decisions.",
-    source: "SHRM",
-    url: "https://www.shrm.org/enterprise-solutions/insights/what-hr-professionals-must-know-about-ai-powered-analytics",
-    tags: ["AI & Analytics", "Leadership"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 40,
-    type: "blog",
-    category: "blog",
-    title: "AI & HR in 2025: Smarter Strategies for a Changing Workforce",
-    description: "Strategic guide to AI adoption in HR, covering implementation, change management, and maximizing ROI from AI investments.",
-    source: "WhiteCrow Research",
-    url: "https://www.whitecrowresearch.com/resources/2025/05/09/ai-hr-in-2025-smarter-strategies-for-a-changing-workforce/",
-    tags: ["AI & Analytics", "HR Trends"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 41,
-    type: "whitepaper",
-    category: "whitepapers",
-    title: "Predictive HR Analytics: Forecasting Workforce Needs with AI and Big Data",
-    description: "Academic research on predictive HR analytics methodologies, applications, and outcomes for strategic workforce planning.",
-    source: "ResearchGate",
-    url: "https://www.researchgate.net/publication/390480537_Predictive_HR_Analytics_Forecasting_Workforce_Needs_with_AI_and_Big_Data",
-    tags: ["AI & Analytics", "Research"],
-    featured: false,
-    icon: FileText,
-  },
-  
-  // RETENTION & TURNOVER
-  {
-    id: 42,
-    type: "report",
-    category: "reports",
-    title: "2024 Employee Turnover and Retention Trends Report",
-    description: "Average turnover rate 3.4% monthly; voluntary turnover at 13.5% annually. The 'Great Stay' trend: quit rates fell from 2.8% to 2.1%.",
-    source: "Payactiv",
-    url: "https://www.payactiv.com/blog/industry-report-2024-employee-turnover-and-retention-rate-trends/",
-    tags: ["Retention", "Research"],
-    featured: false,
-    icon: FileText,
-  },
-  {
-    id: 43,
-    type: "blog",
-    category: "blog",
-    title: "2025 Employee Retention & Turnover Statistics",
-    description: "31% of employees quit within 6 months; 44% would quit immediately for better pay. Critical data for retention strategy development.",
-    source: "Inspirus",
-    url: "https://www.inspirus.com/blog/employee-turnover-statistics/",
-    tags: ["Retention", "Research"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 44,
-    type: "blog",
-    category: "blog",
-    title: "Employee Retention Statistics: 2024 Overview",
-    description: "Companies offering remote work have 25% lower turnover. Engaged employees are 5x more likely to stay. Comprehensive retention data.",
-    source: "TeamStage",
-    url: "https://teamstage.io/employee-retention-statistics/",
-    tags: ["Retention", "Engagement"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 45,
-    type: "blog",
-    category: "blog",
-    title: "17 Employee Retention Statistics Required Knowledge in 2024",
-    description: "Key retention metrics every HR professional needs to know, from turnover costs to engagement impact on retention.",
-    source: "15Five",
-    url: "https://www.15five.com/blog/17-employee-retention-statistics-that-are-required-knowledge-in-2024/",
-    tags: ["Retention", "Engagement"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 46,
-    type: "report",
-    category: "reports",
-    title: "Work Institute 2024 Retention Report",
-    description: "Global turnover insights and employee retention trends. Understanding why employees leave and how to improve retention.",
-    source: "Work Institute",
-    url: "https://info.workinstitute.com/hubfs/2024%20Retention%20Report/Work%20Institute%202024%20Retention%20Report.pdf",
-    tags: ["Retention", "Research"],
-    featured: false,
-    icon: Download,
-  },
-  {
-    id: 47,
-    type: "blog",
-    category: "blog",
-    title: "Staff Retention in 2024: Global Stats and Trends",
-    description: "International perspective on retention challenges and strategies. Global turnover rate reached 20% in 2024.",
-    source: "Merritt Recruitment",
-    url: "https://www.merrittrecruitment.com/blog/2024/07/staff-retention-in-2024-global-stats-and-trends",
-    tags: ["Retention", "Research"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 48,
-    type: "report",
-    category: "reports",
-    title: "Talent Retention Report 2024",
-    description: "iHire's comprehensive analysis of the 'Great Stay' phenomenon and what it means for talent acquisition and retention strategies.",
-    source: "iHire",
-    url: "https://www.ihire.com/resourcecenter/employer/pages/talent-retention-report-2024",
-    tags: ["Retention", "HR Trends"],
-    featured: false,
-    icon: FileText,
-  },
-  
-  // GOVERNANCE & BOARD OVERSIGHT
-  {
-    id: 49,
-    type: "blog",
-    category: "blog",
-    title: "Why Boards are Focused on Human Capital Governance and Risk",
-    description: "Human capital is now the highest-priority ESG topic. Over 90% of S&P 100 companies expanded compensation committee charters for HCM oversight.",
-    source: "Harvard Law Forum",
-    url: "https://corpgov.law.harvard.edu/2024/10/25/why-boards-are-focused-on-human-capital-governance-and-risk/",
-    tags: ["Governance", "Leadership"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 50,
-    type: "guide",
-    category: "guides",
-    title: "Human Capital Governance and Risk: WTW Framework",
-    description: "Practical board framework for human capital oversight including dashboards, metrics, and committee structures.",
-    source: "WTW",
-    url: "https://www.wtwco.com/en-gh/insights/2024/10/why-boards-are-focused-on-human-capital-governance-and-risk",
-    tags: ["Governance", "Leadership"],
-    featured: false,
-    icon: Download,
-  },
-  {
-    id: 51,
-    type: "report",
-    category: "reports",
-    title: "Board Practices and Composition: 2024 Edition",
-    description: "ESG expertise on S&P 500 boards grew from 2% in 2020 to 13% in 2024. Analysis of committee structures and governance trends.",
-    source: "Harvard Law Forum",
-    url: "https://corpgov.law.harvard.edu/2024/12/12/board-practices-and-composition-2024-edition/",
-    tags: ["Governance", "Research"],
-    featured: false,
-    icon: FileText,
-  },
-  {
-    id: 52,
-    type: "blog",
-    category: "blog",
-    title: "ESG Engagements in 2024",
-    description: "Investor expectations and director accountability for ESG issues including climate, human capital, and cybersecurity oversight.",
-    source: "Harvard Law Forum",
-    url: "https://corpgov.law.harvard.edu/2024/06/25/esg-engagements-in-2024/",
-    tags: ["Governance", "Compliance"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 53,
-    type: "guide",
-    category: "guides",
-    title: "Human Capital Governance: A Practical Guide for Boards",
-    description: "Comprehensive guide for board directors on human capital oversight, metrics, and governance best practices.",
-    source: "Directors & Boards",
-    url: "https://www.directorsandboards.com/board-issues/talent/human-capital-governance-a-practical-guide-for-boards/",
-    tags: ["Governance", "Leadership"],
-    featured: false,
-    icon: Download,
-  },
-  {
-    id: 54,
-    type: "whitepaper",
-    category: "whitepapers",
-    title: "Human Capital Management and ESG Engagement: S&P 500 Analysis",
-    description: "Research on S&P 500 firms (2011-2023) showing positive associations between human capital management effectiveness and ESG performance.",
-    source: "Nature",
-    url: "https://www.nature.com/articles/s41599-024-04189-6",
-    tags: ["Governance", "Research"],
-    featured: false,
-    icon: FileText,
-  },
-  {
-    id: 55,
-    type: "blog",
-    category: "blog",
-    title: "What Directors Are Saying About ESG and Human Capital Governance",
-    description: "Insights from board directors on ESG priorities, human capital challenges, and governance approaches.",
-    source: "Chief Executive",
-    url: "https://chiefexecutive.net/what-are-directors-saying-about-esg-and-human-capital-governance/",
-    tags: ["Governance", "Leadership"],
-    featured: false,
-    icon: BookOpen,
-  },
-  
-  // DELOITTE & McKINSEY REPORTS
-  {
-    id: 56,
-    type: "report",
-    category: "reports",
-    title: "2025 HR Tech Marketplace Trends",
-    description: "Deloitte's six key HR tech trends: talent intelligence, GenAI in daily work, personalization, agentic AI, and skills+tasks framework.",
+    title: "Skills-Based Performance Management",
+    description: "How leading organizations are shifting from role-based to skills-based approaches to performance.",
     source: "Deloitte",
-    url: "https://www.deloitte.com/us/en/services/consulting/articles/latest-hr-technology-trends-influencing-the-way-we-work.html",
-    tags: ["AI & Analytics", "HR Trends"],
-    featured: false,
-    icon: FileText,
-  },
-  {
-    id: 57,
-    type: "report",
-    category: "reports",
-    title: "Future of Work: McKinsey Insights",
-    description: "McKinsey's ongoing research on workforce transformation, automation, and the future of work across industries.",
-    source: "McKinsey",
-    url: "https://www.mckinsey.com/featured-insights/future-of-work",
-    tags: ["HR Trends", "AI & Analytics"],
-    featured: false,
-    icon: FileText,
-  },
-  {
-    id: 58,
-    type: "report",
-    category: "reports",
-    title: "The Upskilling Imperative: Required at Scale for the Future of Work",
-    description: "10% of US workforce may need to switch occupations by 2030. McKinsey's analysis of skills transformation and workforce mobility.",
-    source: "McKinsey",
-    url: "https://www.mckinsey.com/industries/public-sector/our-insights/the-upskilling-imperative-required-at-scale-for-the-future-of-work",
-    tags: ["Performance", "HR Trends"],
-    featured: false,
-    icon: FileText,
-  },
-  {
-    id: 59,
-    type: "report",
-    category: "reports",
-    title: "The State of AI in 2025: Agents, Innovation, and Transformation",
-    description: "McKinsey's definitive AI report: 89% of organizations regularly using AI; 30% expect workforce decreases in next year.",
-    source: "McKinsey",
-    url: "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
-    tags: ["AI & Analytics", "Research"],
-    featured: false,
-    icon: FileText,
-  },
-  {
-    id: 60,
-    type: "whitepaper",
-    category: "whitepapers",
-    title: "Learning Trends 2025: McKinsey Perspective on L&D",
-    description: "Fluid development ecosystems, responsible AI adoption, building resilience and agility. McKinsey's learning and development outlook.",
-    source: "McKinsey",
-    url: "https://www.mckinsey.com/~/media/mckinsey/featured%20insights/people%20in%20progress%20blog/learning%20trends%202025/2025_mckinsey%20learning%20perspective.pdf",
-    tags: ["Performance", "Leadership"],
-    featured: false,
-    icon: Download,
-  },
-  
-  // 11 HR TRENDS
-  {
-    id: 61,
-    type: "blog",
-    category: "blog",
-    title: "11 HR Trends for 2026: Shaping What's Next",
-    description: "AIHR's comprehensive analysis of emerging HR trends including AI adoption, agile HR teams, and the shift from siloed to integrated HR.",
-    source: "AIHR",
-    url: "https://www.aihr.com/blog/hr-trends/",
-    tags: ["HR Trends", "AI & Analytics"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 62,
-    type: "blog",
-    category: "blog",
-    title: "HR Trends 2025: Navigating the Future of Work",
-    description: "Vantage Circle's guide to HR priorities including employee experience, continuous feedback, and technology adoption.",
-    source: "Vantage Circle",
-    url: "https://www.vantagecircle.com/en/blog/key-hr-trends/",
-    tags: ["HR Trends", "Engagement"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 63,
-    type: "blog",
-    category: "blog",
-    title: "Four Transformative Trends Shaping HR in 2025",
-    description: "Cisco's perspective on technology-driven HR transformation including AI, hybrid work, and employee experience.",
-    source: "Cisco",
-    url: "https://blogs.cisco.com/news/four-transformative-trends-shaping-hr-in-2025",
-    tags: ["HR Trends", "AI & Analytics"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 64,
-    type: "blog",
-    category: "blog",
-    title: "5 HR Trends Reshaping the Workplace in 2025",
-    description: "Wellhub's analysis of workplace transformation trends including wellbeing, flexibility, and employee development.",
-    source: "Wellhub",
-    url: "https://wellhub.com/en-us/blog/organizational-development/hr-trends/",
-    tags: ["HR Trends", "Wellbeing"],
-    featured: false,
-    icon: BookOpen,
-  },
-  
-  // ADDITIONAL RESEARCH & INSIGHTS
-  {
-    id: 65,
-    type: "blog",
-    category: "blog",
-    title: "Key Employee Engagement Data from Gallup's 2024 Study",
-    description: "Deep dive into Gallup's engagement data: understanding what drives engagement and how to improve it in your organization.",
-    source: "Talkspirit",
-    url: "https://www.talkspirit.com/blog/key-employee-engagement-data-from-gallups-2024-study",
-    tags: ["Engagement", "Research"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 66,
-    type: "blog",
-    category: "blog",
-    title: "The Power of Employee Engagement: Gallup's State of the Global Workplace",
-    description: "Executive summary of Gallup's findings with actionable insights for improving engagement in your organization.",
-    source: "Lindauer Global",
-    url: "https://www.lindauerglobal.com/insight/employee-engagement-gallup-global-workplace-report/",
-    tags: ["Engagement", "Leadership"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 67,
-    type: "blog",
-    category: "blog",
-    title: "Gallup Report Overview: Time to Jumpstart Stalled Employee Engagement",
-    description: "Strategic analysis of Gallup's findings with recommendations for HR leaders to reverse engagement decline.",
-    source: "ExtensisHR",
-    url: "https://extensishr.com/resource/blogs/gallup-report-overview-employee-engagement/",
-    tags: ["Engagement", "HR Trends"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 68,
-    type: "blog",
-    category: "blog",
-    title: "Gallup's State of the Global Workplace: Key Findings",
-    description: "Actionable breakdown of Gallup's engagement research with practical implications for workforce management.",
-    source: "Sociabble",
-    url: "https://www.sociabble.com/blog/employee-engagement/gallup-state-global-workplace-report/",
-    tags: ["Engagement", "Research"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 69,
-    type: "blog",
-    category: "blog",
-    title: "US Employee Engagement Falls to 10-Year Low",
-    description: "Analysis of the decline in US employee engagement and what organizations can do to reverse the trend.",
-    source: "HR Dive",
-    url: "https://www.hrdive.com/news/us-employee-engagement-falls-to-10-year-low/737270/",
-    tags: ["Engagement", "HR Trends"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 70,
-    type: "blog",
-    category: "blog",
-    title: "Key Findings from Gallup's 2024 State of the Global Workplace Report",
-    description: "Harkn's interpretation of Gallup's data with focus on practical applications for HR teams.",
-    source: "Harkn",
-    url: "https://harkn.com/blog/key-findings-from-gallup-s-2024-state-of-the-global-workplace-report/",
-    tags: ["Engagement", "Research"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 71,
-    type: "blog",
-    category: "blog",
-    title: "Gallup Says Employee Engagement Is 'On The Brink' – Full Picture",
-    description: "Critical analysis of Gallup's engagement narrative with additional context and alternative perspectives.",
-    source: "Workvivo",
-    url: "https://www.workvivo.com/blog/gallup-employee-engagement-is-falling-full-picture/",
-    tags: ["Engagement", "Research"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 72,
-    type: "blog",
-    category: "blog",
-    title: "Why Employee Engagement is HR's Biggest Opportunity",
-    description: "Strategic perspective on leveraging engagement as a competitive advantage in talent management.",
-    source: "3Sixty Insights",
-    url: "https://3sixtyinsights.com/gallups-state-of-the-global-workplace-why-employee-engagement-is-hrs-biggest-opportunity/",
-    tags: ["Engagement", "Leadership"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 73,
-    type: "blog",
-    category: "blog",
-    title: "The Alarming State of Employee Engagement and Why This Has to Change",
-    description: "PeopleLab's call to action on the employee engagement crisis with practical intervention strategies.",
-    source: "PeopleLab",
-    url: "https://peoplelab.co.uk/gallups-2024-workplace-report-the-alarming-state-of-employee-engagement-and-why-this-has-to-change/",
-    tags: ["Engagement", "HR Trends"],
-    featured: false,
-    icon: BookOpen,
-  },
-  
-  // SHRM BENEFITS & WELLNESS
-  {
-    id: 74,
-    type: "report",
-    category: "reports",
-    title: "2024 SHRM Employee Benefits Survey",
-    description: "Health and flexible work benefits remain high; menopause-related benefits conversation is growing. Comprehensive benefits landscape.",
-    source: "SHRM",
-    url: "https://www.shrm.org/about/press-room/2024-shrm-employee-benefits-survey--health-and-flexible-work-ben",
-    tags: ["Wellbeing", "HR Trends"],
-    featured: false,
-    icon: FileText,
-  },
-  {
-    id: 75,
-    type: "blog",
-    category: "blog",
-    title: "Worker Concerns About Well-Being Trending Downward",
-    description: "SHRM analysis of changing employee wellbeing priorities and employer response strategies.",
-    source: "SHRM",
-    url: "https://www.shrm.org/topics-tools/news/benefits-compensation/worker-concerns-about-well-being-trending-downward",
-    tags: ["Wellbeing", "Research"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 76,
-    type: "blog",
-    category: "blog",
-    title: "Employee Mental Health: EN:Insights Forum May 2024",
-    description: "SHRM Executive Network insights on mental health strategies for enterprise organizations.",
-    source: "SHRM",
-    url: "https://www.shrm.org/executive-network/insights/employee-mental-health--may-2024-en-insights-forum",
-    tags: ["Mental Health", "Leadership"],
-    featured: false,
-    icon: BookOpen,
-  },
-  
-  // HR RESEARCH & ANALYTICS
-  {
-    id: 77,
-    type: "whitepaper",
-    category: "whitepapers",
-    title: "Human Resource Management and Employee Wellbeing Relationships",
-    description: "Academic research differentiating job resource HR practices from challenge demand HR practices for employee wellbeing.",
-    source: "Wiley",
-    url: "https://onlinelibrary.wiley.com/doi/10.1111/1748-8583.12527",
-    tags: ["Wellbeing", "Research"],
-    featured: false,
-    icon: FileText,
-  },
-  {
-    id: 78,
-    type: "blog",
-    category: "blog",
-    title: "150+ AI in HR Statistics & Trends for 2025",
-    description: "Comprehensive statistics compilation on AI adoption, ROI, and implementation in human resources.",
-    source: "We Create Problems",
-    url: "https://www.wecreateproblems.com/blog/ai-in-hr-statistics",
-    tags: ["AI & Analytics", "Research"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 79,
-    type: "blog",
-    category: "blog",
-    title: "AI in HR 2024: Transforming Workforce Management",
-    description: "Data-driven insights on how AI is reshaping workforce management and HR decision-making.",
-    source: "AIHR Institute",
-    url: "https://www.aihr-institute.com/blog/ai-in-hr-2024-transforming-workforce-management-with-data-driven-insights",
-    tags: ["AI & Analytics", "Performance"],
-    featured: false,
-    icon: BookOpen,
-  },
-  
-  // STRATEGIC WORKFORCE PLANNING
-  {
-    id: 80,
-    type: "blog",
-    category: "blog",
-    title: "Strategic Workforce Planning: Why It's More Critical than Ever",
-    description: "McKinsey HR Monitor 2025 analysis: Only 12% of US organizations practice long-term strategic workforce planning.",
-    source: "Brian Heger",
-    url: "https://www.brianheger.com/strategic-workforce-planning-why-its-more-critical-than-ever-mckinsey-hr-monitor-2025/",
-    tags: ["Performance", "Leadership"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 81,
-    type: "blog",
-    category: "blog",
-    title: "The Future of Work from McKinsey: Overview",
-    description: "Nestor's breakdown of McKinsey's future of work research with implications for HR strategy.",
-    source: "Nestor",
-    url: "https://nestorup.com/blog/the-future-of-work-an-overview-from-mckinsey-report/",
-    tags: ["HR Trends", "Research"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 82,
-    type: "report",
-    category: "reports",
-    title: "Investing in the Manufacturing Workforce to Accelerate Productivity",
-    description: "McKinsey's analysis: Manufacturing employees over 55 increased from 10% to 25%. Time-to-proficiency is critical productivity unlock.",
-    source: "McKinsey",
-    url: "https://www.mckinsey.com/industries/aerospace-and-defense/our-insights/investing-in-the-manufacturing-workforce-to-accelerate-productivity",
-    tags: ["Performance", "Research"],
-    featured: false,
-    icon: FileText,
-  },
-  
-  // DELOITTE INSIGHTS
-  {
-    id: 83,
-    type: "blog",
-    category: "blog",
-    title: "2025 Deloitte Human Capital Trends from a Workday Lens",
-    description: "How Deloitte's human capital trends apply to Workday implementations and HR technology strategy.",
-    source: "Deloitte",
-    url: "https://www.deloitte.com/global/en/alliances/workday/perspectives/deloitte-human-capital-trends.html",
-    tags: ["HR Trends", "AI & Analytics"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 84,
-    type: "blog",
-    category: "blog",
-    title: "In 2025, HR Is Tasked With Managing Tension Amid Rapid Change",
-    description: "Newsweek's analysis of Deloitte's 2025 Global Human Capital Trends Report findings and implications.",
-    source: "Newsweek",
-    url: "https://www.newsweek.com/deloitte-2025-global-human-capital-trends-report-analysis-2049799",
-    tags: ["HR Trends", "Leadership"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 85,
-    type: "blog",
-    category: "blog",
-    title: "2025 Global Human Capital Trends Analysis",
-    description: "Brian Heger's comprehensive breakdown of Deloitte's human capital trends with practical applications.",
-    source: "Brian Heger",
-    url: "https://www.brianheger.com/2025-global-human-capital-trends-report-deloitte-insights/",
-    tags: ["HR Trends", "Research"],
-    featured: false,
-    icon: BookOpen,
-  },
-  
-  // FUTURE OF WORK
-  {
-    id: 86,
-    type: "report",
-    category: "reports",
-    title: "The Workforce of the Future",
-    description: "McKinsey's collaboration with World Economic Forum on workforce transformation and skills of the future.",
-    source: "McKinsey / WEF",
-    url: "https://www.mckinsey.com/featured-insights/world-economic-forum/knowledge-collaborations/the-workforce-of-the-future",
-    tags: ["HR Trends", "Research"],
-    featured: false,
-    icon: FileText,
-  },
-  {
-    id: 87,
-    type: "report",
-    category: "reports",
-    title: "Future of Work [2026-2030]",
-    description: "StartUs Insights' analysis of emerging technologies and trends shaping the future workplace through 2030.",
-    source: "StartUs Insights",
-    url: "https://www.startus-insights.com/innovators-guide/future-of-work/",
-    tags: ["HR Trends", "AI & Analytics"],
-    featured: false,
-    icon: FileText,
-  },
-  {
-    id: 88,
-    type: "blog",
-    category: "blog",
-    title: "Looking Back, Looking Forward: The Organization Blog",
-    description: "McKinsey's reflection on organizational change and future workplace priorities.",
-    source: "McKinsey",
-    url: "https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights/the-organization-blog/looking-back-looking-forward",
-    tags: ["Leadership", "HR Trends"],
-    featured: false,
-    icon: BookOpen,
-  },
-  
-  // ADDITIONAL RETENTION & TURNOVER
-  {
-    id: 89,
-    type: "blog",
-    category: "blog",
-    title: "25 Employee Retention Statistics for 2024",
-    description: "Fit Small Business's compilation of essential retention metrics for HR decision-making.",
-    source: "Fit Small Business",
-    url: "https://fitsmallbusiness.com/employee-retention-statistics/",
-    tags: ["Retention", "Research"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 90,
-    type: "blog",
-    category: "blog",
-    title: "13 Employee Turnover And Retention Statistics For 2025",
-    description: "Nectar's data-driven analysis of turnover trends and retention strategies that work.",
-    source: "Nectar",
-    url: "https://nectarhr.com/blog/employee-turnover-retention-statistics",
-    tags: ["Retention", "HR Trends"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 91,
-    type: "blog",
-    category: "blog",
-    title: "2024 Employee Retention Statistics Inform How to Retain Top Talent",
-    description: "HiringThing's guide to using retention data for strategic talent management decisions.",
-    source: "HiringThing",
-    url: "https://blog.hiringthing.com/employee-retention-statistics",
-    tags: ["Retention", "Leadership"],
-    featured: false,
-    icon: BookOpen,
-  },
-  
-  // WHS & COMPLIANCE RESOURCES
-  {
-    id: 92,
-    type: "guide",
-    category: "guides",
-    title: "Work Health and Safety Act 2011",
-    description: "Federal Register of Legislation: Australia's primary WHS legislation with all amendments.",
-    source: "Federal Register of Legislation",
-    url: "https://www.legislation.gov.au/Details/C2018C00293",
-    tags: ["WHS", "Compliance"],
-    featured: false,
-    icon: Download,
-  },
-  {
-    id: 93,
-    type: "guide",
-    category: "guides",
-    title: "Australian and Other Standards for WHS",
-    description: "Safe Work Australia's guide to Australian standards relevant to workplace health and safety.",
-    source: "Safe Work Australia",
-    url: "https://www.safeworkaustralia.gov.au/law-and-regulation/duties-under-whs-laws/australian-and-other-standards",
-    tags: ["WHS", "Compliance"],
-    featured: false,
-    icon: Download,
-  },
-  {
-    id: 94,
-    type: "guide",
-    category: "guides",
-    title: "Work Health and Safety (WHS) Resources",
-    description: "VelocityEHS's comprehensive resource library for WHS compliance and safety management.",
-    source: "VelocityEHS",
-    url: "https://www.ehs.com/resources/global-standards/whs/",
-    tags: ["WHS", "Compliance"],
-    featured: false,
-    icon: Download,
-  },
-  {
-    id: 95,
-    type: "blog",
-    category: "blog",
-    title: "Psychosocial Risk: An Emerging Risk",
-    description: "Risky Women's analysis of psychosocial risk as an emerging priority for risk management professionals.",
-    source: "Risky Women",
-    url: "https://www.riskywomen.org/2025/12/psychosocial-risk-an-emerging-risk/",
-    tags: ["Compliance", "Mental Health"],
-    featured: false,
-    icon: BookOpen,
-  },
-  
-  // SHRM MENTAL HEALTH
-  {
-    id: 96,
-    type: "blog",
-    category: "blog",
-    title: "SHRM Research on Mental Health in the Workplace",
-    description: "HR Professionals Magazine summary of SHRM's mental health research findings and employer implications.",
-    source: "HR Professionals Magazine",
-    url: "https://hrprofessionalsmagazine.com/2024/09/30/shrm-research-on-mental-health-in-the-workplace/",
-    tags: ["Mental Health", "Research"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 97,
-    type: "report",
-    category: "reports",
-    title: "SHRM State of the Workplace Report: Enterprise Edition",
-    description: "Executive-level insights on workforce trends and HR priorities for large organizations.",
-    source: "SHRM",
-    url: "https://www.shrm.org/executive-network/insights/shrm-state-workplace-report-enterprise",
-    tags: ["HR Trends", "Leadership"],
-    featured: false,
-    icon: FileText,
-  },
-  
-  // ESG & GOVERNANCE
-  {
-    id: 98,
-    type: "blog",
-    category: "blog",
-    title: "ESG Governance: Board and Management Roles & Responsibilities",
-    description: "Harvard Law Forum's comprehensive guide to ESG governance structures and accountability frameworks.",
-    source: "Harvard Law Forum",
-    url: "https://corpgov.law.harvard.edu/2021/11/10/esg-governance-board-and-management-roles-responsibilities/",
-    tags: ["Governance", "Compliance"],
-    featured: false,
-    icon: BookOpen,
-  },
-  
-  // FINAL RESOURCES
-  {
-    id: 99,
-    type: "blog",
-    category: "blog",
-    title: "Best Performance Management Software 2025",
-    description: "HR Cloud's guide to selecting performance management technology for modern workforce needs.",
-    source: "HR Cloud",
-    url: "https://www.hrcloud.com/blog/best-performance-management-software",
-    tags: ["Performance", "AI & Analytics"],
-    featured: false,
-    icon: BookOpen,
-  },
-  {
-    id: 100,
-    type: "guide",
-    category: "guides",
-    title: "Work Health and Safety - Department of Employment",
-    description: "Australian Government overview of how WHS laws work across jurisdictions and employer obligations.",
-    source: "DEWR",
-    url: "https://www.dewr.gov.au/work-health-and-safety",
-    tags: ["WHS", "Compliance"],
-    featured: false,
-    icon: Download,
+    url: "https://www2.deloitte.com/us/en/insights/topics/talent/skills-based-organization.html",
+    category: "performance",
+    type: "research",
+    tags: ["Performance", "HR Trends", "Analytics"],
   },
 ];
 
-export default function Resources() {
-  const [activeCategory, setActiveCategory] = useState("all");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedTags, setSelectedTags] = useState<string[]>([]);
+const wellbeingResources: Resource[] = [
+  {
+    id: 101,
+    title: "Mental Health at Work",
+    description: "WHO guidelines on mental health at work providing evidence-based recommendations for employers and workers.",
+    source: "World Health Organization",
+    url: "https://www.who.int/news-room/fact-sheets/detail/mental-health-at-work",
+    category: "wellbeing",
+    type: "guide",
+    tags: ["Mental Health", "Guidelines", "Wellbeing"],
+  },
+  {
+    id: 102,
+    title: "Workplace Mental Health: A Business Case",
+    description: "Beyond Blue's business case for investing in workplace mental health, including ROI data and implementation strategies.",
+    source: "Beyond Blue",
+    url: "https://www.headsup.org.au/training-and-resources/news/2018/06/19/the-roi-of-mentally-healthy-workplaces",
+    category: "wellbeing",
+    type: "research",
+    tags: ["Mental Health", "Research", "Wellbeing"],
+  },
+  {
+    id: 103,
+    title: "Burnout: A Workplace Epidemic",
+    description: "Harvard Business Review's comprehensive guide to understanding, preventing, and recovering from workplace burnout.",
+    source: "Harvard Business Review",
+    url: "https://hbr.org/2019/12/burnout-is-about-your-workplace-not-your-people",
+    category: "wellbeing",
+    type: "article",
+    tags: ["Burnout", "Mental Health", "Wellbeing"],
+  },
+  {
+    id: 104,
+    title: "Creating a Mentally Healthy Workplace",
+    description: "Heads Up's comprehensive toolkit for Australian workplaces on creating environments that support mental health.",
+    source: "Heads Up",
+    url: "https://www.headsup.org.au/training-and-resources/resources/creating-a-mentally-healthy-workplace",
+    category: "wellbeing",
+    type: "guide",
+    tags: ["Mental Health", "Psychological Safety", "Wellbeing"],
+  },
+  {
+    id: 105,
+    title: "Work-Life Balance and Employee Health",
+    description: "CDC research on the relationship between work-life balance and various health outcomes.",
+    source: "CDC - NIOSH",
+    url: "https://www.cdc.gov/niosh/topics/stress/",
+    category: "wellbeing",
+    type: "research",
+    tags: ["Work-Life Balance", "Stress", "Employee Wellness"],
+  },
+  {
+    id: 106,
+    title: "Psychological Safety: The Key to High-Performing Teams",
+    description: "Google's Project Aristotle research revealing psychological safety as the #1 factor in team effectiveness.",
+    source: "re:Work by Google",
+    url: "https://rework.withgoogle.com/guides/understanding-team-effectiveness/steps/foster-psychological-safety/",
+    category: "wellbeing",
+    type: "research",
+    tags: ["Psychological Safety", "Wellbeing", "Performance"],
+  },
+  {
+    id: 107,
+    title: "Managing Stress in the Workplace",
+    description: "Mental Health Foundation's guide to identifying and addressing workplace stress at organizational and individual levels.",
+    source: "Mental Health Foundation",
+    url: "https://www.mentalhealth.org.uk/explore-mental-health/publications/how-support-mental-health-work",
+    category: "wellbeing",
+    type: "guide",
+    tags: ["Stress", "Mental Health", "Wellbeing"],
+  },
+  {
+    id: 108,
+    title: "Employee Wellbeing Programs That Work",
+    description: "Evidence-based review of which wellbeing interventions actually improve employee health and productivity.",
+    source: "Harvard Business Review",
+    url: "https://hbr.org/2019/04/what-wellness-programs-dont-do-for-workers",
+    category: "wellbeing",
+    type: "article",
+    tags: ["Employee Wellness", "Wellbeing", "Research"],
+  },
+  {
+    id: 109,
+    title: "The Business Case for Employee Wellbeing",
+    description: "Gallup's analysis of how employee wellbeing impacts business outcomes including productivity and retention.",
+    source: "Gallup",
+    url: "https://www.gallup.com/workplace/215924/well-being.aspx",
+    category: "wellbeing",
+    type: "research",
+    tags: ["Wellbeing", "Engagement", "Research"],
+  },
+  {
+    id: 110,
+    title: "Preventing Burnout in Your Organization",
+    description: "McKinsey's research on organizational factors that contribute to burnout and what leaders can do to address them.",
+    source: "McKinsey",
+    url: "https://www.mckinsey.com/mhi/our-insights/addressing-employee-burnout-are-you-solving-the-right-problem",
+    category: "wellbeing",
+    type: "article",
+    tags: ["Burnout", "Leadership", "Mental Health"],
+  },
+  {
+    id: 111,
+    title: "Total Worker Health Approach",
+    description: "NIOSH's integrated approach to worker safety, health, and well-being.",
+    source: "CDC - NIOSH",
+    url: "https://www.cdc.gov/niosh/twh/",
+    category: "wellbeing",
+    type: "guide",
+    tags: ["Employee Wellness", "Safety", "Wellbeing"],
+  },
+  {
+    id: 112,
+    title: "Supporting Employees with Mental Health Conditions",
+    description: "Beyond Blue's practical guidance for managers on supporting team members experiencing mental health challenges.",
+    source: "Beyond Blue",
+    url: "https://www.headsup.org.au/supporting-others/supporting-team-members",
+    category: "wellbeing",
+    type: "guide",
+    tags: ["Mental Health", "Leadership", "Wellbeing"],
+  },
+  {
+    id: 113,
+    title: "Resilience in the Workplace",
+    description: "Research on building individual and organizational resilience to navigate change and adversity.",
+    source: "Harvard Business Review",
+    url: "https://hbr.org/2020/09/building-your-resilience",
+    category: "wellbeing",
+    type: "article",
+    tags: ["Mental Health", "Wellbeing", "Leadership"],
+  },
+  {
+    id: 114,
+    title: "Sleep and Workplace Performance",
+    description: "Research showing the impact of sleep deprivation on cognitive function, decision-making, and workplace safety.",
+    source: "CDC - NIOSH",
+    url: "https://www.cdc.gov/niosh/work-hour-training-for-nurses/default.html",
+    category: "wellbeing",
+    type: "research",
+    tags: ["Employee Wellness", "Productivity", "Wellbeing"],
+  },
+  {
+    id: 115,
+    title: "Mental Health First Aid in the Workplace",
+    description: "Guide to implementing mental health first aid programs that provide early intervention for employees in distress.",
+    source: "Mental Health First Aid",
+    url: "https://www.mentalhealthfirstaid.org/",
+    category: "wellbeing",
+    type: "guide",
+    tags: ["Mental Health", "Employee Wellness", "Wellbeing"],
+  },
+  {
+    id: 116,
+    title: "The Loneliness Epidemic at Work",
+    description: "Research on workplace loneliness and its impact on employee wellbeing, engagement, and performance.",
+    source: "Harvard Business Review",
+    url: "https://hbr.org/2018/03/work-and-the-loneliness-epidemic",
+    category: "wellbeing",
+    type: "article",
+    tags: ["Mental Health", "Engagement", "Wellbeing"],
+  },
+  {
+    id: 117,
+    title: "Creating Psychologically Safe Workplaces",
+    description: "Practical guide on building environments where employees feel safe to take interpersonal risks.",
+    source: "MIT Sloan",
+    url: "https://sloanreview.mit.edu/article/high-performing-teams-need-psychological-safety-heres-how-to-create-it/",
+    category: "wellbeing",
+    type: "article",
+    tags: ["Psychological Safety", "Leadership", "Wellbeing"],
+  },
+  {
+    id: 118,
+    title: "Workplace Wellness ROI Calculator",
+    description: "Tools and data for calculating return on investment from workplace wellness programs.",
+    source: "Heads Up",
+    url: "https://www.headsup.org.au/training-and-resources/return-on-investment-calculator",
+    category: "wellbeing",
+    type: "guide",
+    tags: ["Employee Wellness", "Research", "Wellbeing"],
+  },
+  {
+    id: 119,
+    title: "Flexible Work and Employee Wellbeing",
+    description: "Research on how flexible work arrangements impact employee mental health and work-life balance.",
+    source: "Gallup",
+    url: "https://www.gallup.com/workplace/283985/working-remotely-effective-gallup-research-says-yes.aspx",
+    category: "wellbeing",
+    type: "research",
+    tags: ["Work-Life Balance", "Wellbeing", "Productivity"],
+  },
+  {
+    id: 120,
+    title: "Managing Anxiety at Work",
+    description: "Beyond Blue's resources for employees and managers dealing with anxiety in the workplace.",
+    source: "Beyond Blue",
+    url: "https://www.beyondblue.org.au/mental-health/anxiety",
+    category: "wellbeing",
+    type: "guide",
+    tags: ["Mental Health", "Stress", "Wellbeing"],
+  },
+  {
+    id: 121,
+    title: "The Impact of Physical Workspace on Wellbeing",
+    description: "Research on how office design, lighting, and ergonomics affect employee health and productivity.",
+    source: "Harvard Business Review",
+    url: "https://hbr.org/2019/03/the-truth-about-open-offices",
+    category: "wellbeing",
+    type: "article",
+    tags: ["Employee Wellness", "Productivity", "Wellbeing"],
+  },
+  {
+    id: 122,
+    title: "Compassionate Leadership",
+    description: "How leaders who demonstrate compassion create healthier, more productive work environments.",
+    source: "Harvard Business Review",
+    url: "https://hbr.org/2020/05/connect-with-empathy-but-lead-with-compassion",
+    category: "wellbeing",
+    type: "article",
+    tags: ["Leadership", "Psychological Safety", "Wellbeing"],
+  },
+  {
+    id: 123,
+    title: "Workplace Depression: Signs and Support",
+    description: "Guidance on recognizing depression in colleagues and creating supportive workplace environments.",
+    source: "Mental Health Foundation",
+    url: "https://www.mentalhealth.org.uk/explore-mental-health/a-z-topics/depression",
+    category: "wellbeing",
+    type: "guide",
+    tags: ["Mental Health", "Wellbeing", "Guidelines"],
+  },
+  {
+    id: 124,
+    title: "Building a Culture of Wellbeing",
+    description: "Gallup's research on the five elements of wellbeing and how organizations can support each one.",
+    source: "Gallup",
+    url: "https://www.gallup.com/workplace/215924/well-being.aspx",
+    category: "wellbeing",
+    type: "research",
+    tags: ["Wellbeing", "Employee Wellness", "Engagement"],
+  },
+  {
+    id: 125,
+    title: "Mindfulness at Work",
+    description: "Evidence on the benefits of workplace mindfulness programs and how to implement them effectively.",
+    source: "Harvard Business Review",
+    url: "https://hbr.org/2015/01/mindfulness-can-literally-change-your-brain",
+    category: "wellbeing",
+    type: "article",
+    tags: ["Mental Health", "Stress", "Wellbeing"],
+  },
+  {
+    id: 126,
+    title: "Return to Work After Mental Health Leave",
+    description: "Best practices for supporting employees returning to work after mental health-related absences.",
+    source: "Beyond Blue",
+    url: "https://www.headsup.org.au/supporting-others/supporting-a-return-to-work",
+    category: "wellbeing",
+    type: "guide",
+    tags: ["Mental Health", "Wellbeing", "Leadership"],
+  },
+  {
+    id: 127,
+    title: "Workplace Bullying and Mental Health",
+    description: "Research on the impact of workplace bullying on mental health and organizational strategies for prevention.",
+    source: "Safe Work Australia",
+    url: "https://www.safeworkaustralia.gov.au/safety-topic/hazards/workplace-bullying",
+    category: "wellbeing",
+    type: "research",
+    tags: ["Mental Health", "Psychological Safety", "Safety"],
+  },
+  {
+    id: 128,
+    title: "Financial Wellness and Employee Productivity",
+    description: "Research on how financial stress impacts employee wellbeing and what employers can do to help.",
+    source: "SHRM",
+    url: "https://www.shrm.org/topics-tools/topics/benefits/financial-wellness",
+    category: "wellbeing",
+    type: "research",
+    tags: ["Employee Wellness", "Stress", "Wellbeing"],
+  },
+  {
+    id: 129,
+    title: "Work-Related Stress Guidelines",
+    description: "HSE guidance on managing work-related stress using the Management Standards approach.",
+    source: "Health and Safety Executive (UK)",
+    url: "https://www.hse.gov.uk/stress/",
+    category: "wellbeing",
+    type: "guide",
+    tags: ["Stress", "Regulations", "Wellbeing"],
+  },
+  {
+    id: 130,
+    title: "The Future of Employee Wellbeing",
+    description: "McKinsey's analysis of emerging trends in employee wellbeing and what organizations should prepare for.",
+    source: "McKinsey",
+    url: "https://www.mckinsey.com/mhi/our-insights/the-state-of-mental-health",
+    category: "wellbeing",
+    type: "article",
+    tags: ["Wellbeing", "HR Trends", "Mental Health"],
+  },
+  {
+    id: 131,
+    title: "Suicide Prevention in the Workplace",
+    description: "Critical guidance for creating workplace suicide prevention programs and supporting at-risk employees.",
+    source: "Beyond Blue",
+    url: "https://www.headsup.org.au/training-and-resources/news/2018/09/10/suicide-prevention-in-the-workplace",
+    category: "wellbeing",
+    type: "guide",
+    tags: ["Mental Health", "Wellbeing", "Guidelines"],
+  },
+  {
+    id: 132,
+    title: "Managing Grief in the Workplace",
+    description: "Practical guidance for supporting employees experiencing grief and loss.",
+    source: "SHRM",
+    url: "https://www.shrm.org/topics-tools/tools/how-to-guides/how-to-support-grieving-employees",
+    category: "wellbeing",
+    type: "guide",
+    tags: ["Mental Health", "Leadership", "Wellbeing"],
+  },
+  {
+    id: 133,
+    title: "Workplace Trauma and PTSD",
+    description: "Understanding and supporting employees who have experienced workplace trauma.",
+    source: "CDC - NIOSH",
+    url: "https://www.cdc.gov/niosh/topics/traumaticoccupations/",
+    category: "wellbeing",
+    type: "research",
+    tags: ["Mental Health", "Safety", "Wellbeing"],
+  },
+];
 
-  usePageMeta({
-    title: "Resources | Everperform",
-    description: "Explore 100+ curated articles, research papers, and whitepapers on performance management, employee wellbeing, workplace compliance, and AI in HR from leading sources.",
-    canonical: "https://everperform.com/resources",
-    ogTitle: "Resources | Everperform",
-    ogDescription: "100+ curated resources on workforce intelligence: performance, wellbeing, compliance, and AI analytics.",
-  });
+const complianceResources: Resource[] = [
+  {
+    id: 201,
+    title: "Model Code of Practice: Managing Psychosocial Hazards at Work",
+    description: "Safe Work Australia's approved Code of Practice providing practical guidance on managing psychosocial hazards in Australian workplaces.",
+    source: "Safe Work Australia",
+    url: "https://www.safeworkaustralia.gov.au/doc/model-code-practice-managing-psychosocial-hazards-work",
+    category: "compliance",
+    type: "guide",
+    tags: ["Psychosocial Risk", "WHS", "Compliance"],
+  },
+  {
+    id: 202,
+    title: "ISO 45003:2021 Psychological Health and Safety",
+    description: "International standard providing guidance on managing psychological health and safety risks in the workplace.",
+    source: "ISO",
+    url: "https://www.iso.org/standard/64283.html",
+    category: "compliance",
+    type: "guide",
+    tags: ["ISO Standards", "Psychosocial Risk", "Compliance"],
+  },
+  {
+    id: 203,
+    title: "Work Health and Safety Act 2011",
+    description: "Australia's primary WHS legislation establishing duties of care and regulatory framework for workplace safety.",
+    source: "Federal Register of Legislation",
+    url: "https://www.legislation.gov.au/Details/C2018C00293",
+    category: "compliance",
+    type: "legislation",
+    tags: ["WHS", "Legislation", "Compliance"],
+  },
+  {
+    id: 204,
+    title: "Psychosocial Hazards: What You Need to Know",
+    description: "Safe Work Australia's overview of psychosocial hazards including work demands, control, support, relationships, and change management.",
+    source: "Safe Work Australia",
+    url: "https://www.safeworkaustralia.gov.au/safety-topic/managing-health-and-safety/mental-health/psychosocial-hazards",
+    category: "compliance",
+    type: "guide",
+    tags: ["Psychosocial Risk", "WHS", "Safety"],
+  },
+  {
+    id: 205,
+    title: "Workplace Bullying Prevention",
+    description: "Safe Work Australia's guide to preventing and responding to workplace bullying as a psychosocial hazard.",
+    source: "Safe Work Australia",
+    url: "https://www.safeworkaustralia.gov.au/safety-topic/hazards/workplace-bullying",
+    category: "compliance",
+    type: "guide",
+    tags: ["Psychosocial Risk", "WHS", "Compliance"],
+  },
+  {
+    id: 206,
+    title: "Managing Work-Related Stress: HSE Approach",
+    description: "UK Health and Safety Executive's Management Standards approach to tackling work-related stress.",
+    source: "Health and Safety Executive (UK)",
+    url: "https://www.hse.gov.uk/stress/standards/",
+    category: "compliance",
+    type: "guide",
+    tags: ["Stress", "Regulations", "Compliance"],
+  },
+  {
+    id: 207,
+    title: "OSHA Guidelines for Workplace Safety",
+    description: "US Occupational Safety and Health Administration's guidelines for creating safe and healthy workplaces.",
+    source: "OSHA",
+    url: "https://www.osha.gov/safety-management",
+    category: "compliance",
+    type: "guide",
+    tags: ["Safety", "Regulations", "Compliance"],
+  },
+  {
+    id: 208,
+    title: "Risk Assessment for Psychosocial Hazards",
+    description: "Practical guidance on conducting risk assessments for psychological health hazards in the workplace.",
+    source: "Safe Work Australia",
+    url: "https://www.safeworkaustralia.gov.au/doc/identify-hazards-manage-psychosocial-hazards",
+    category: "compliance",
+    type: "guide",
+    tags: ["Risk Management", "Psychosocial Risk", "WHS"],
+  },
+  {
+    id: 209,
+    title: "ISO 45001:2018 Occupational Health and Safety",
+    description: "International standard for OH&S management systems providing a framework to improve employee safety and reduce workplace risks.",
+    source: "ISO",
+    url: "https://www.iso.org/iso-45001-occupational-health-and-safety.html",
+    category: "compliance",
+    type: "guide",
+    tags: ["ISO Standards", "WHS", "Compliance"],
+  },
+  {
+    id: 210,
+    title: "CCOHS Workplace Mental Health Resources",
+    description: "Canadian Centre for Occupational Health and Safety resources on workplace mental health and psychosocial factors.",
+    source: "CCOHS",
+    url: "https://www.ccohs.ca/topics/wellness/mentalhealth/",
+    category: "compliance",
+    type: "guide",
+    tags: ["Mental Health", "Regulations", "Compliance"],
+  },
+  {
+    id: 211,
+    title: "Duties of Officers Under WHS Laws",
+    description: "Safe Work Australia's explanation of due diligence duties for officers under WHS legislation.",
+    source: "Safe Work Australia",
+    url: "https://www.safeworkaustralia.gov.au/law-and-regulation/duties-under-whs-laws/officer-duties",
+    category: "compliance",
+    type: "guide",
+    tags: ["WHS", "Legislation", "Compliance"],
+  },
+  {
+    id: 212,
+    title: "Workplace Violence Prevention Programs",
+    description: "OSHA guidance on developing and implementing workplace violence prevention programs.",
+    source: "OSHA",
+    url: "https://www.osha.gov/workplace-violence",
+    category: "compliance",
+    type: "guide",
+    tags: ["Safety", "Risk Management", "Compliance"],
+  },
+  {
+    id: 213,
+    title: "Sexual Harassment Prevention in the Workplace",
+    description: "Legal requirements and best practices for preventing and responding to sexual harassment.",
+    source: "Australian Human Rights Commission",
+    url: "https://humanrights.gov.au/our-work/sex-discrimination/guides/sexual-harassment",
+    category: "compliance",
+    type: "guide",
+    tags: ["Compliance", "Psychosocial Risk", "Regulations"],
+  },
+  {
+    id: 214,
+    title: "Remote Work WHS Obligations",
+    description: "Guidance on employer WHS obligations when employees work from home or remotely.",
+    source: "Safe Work Australia",
+    url: "https://www.safeworkaustralia.gov.au/safety-topic/managing-health-and-safety/working-from-home",
+    category: "compliance",
+    type: "guide",
+    tags: ["WHS", "Compliance", "Safety"],
+  },
+  {
+    id: 215,
+    title: "Worker Consultation and Participation",
+    description: "Requirements and best practices for consulting with workers on health and safety matters.",
+    source: "Safe Work Australia",
+    url: "https://www.safeworkaustralia.gov.au/law-and-regulation/worker-consultation-and-participation",
+    category: "compliance",
+    type: "guide",
+    tags: ["WHS", "Compliance", "Regulations"],
+  },
+  {
+    id: 216,
+    title: "Incident Notification Requirements",
+    description: "Legal requirements for notifying regulators of serious workplace incidents and injuries.",
+    source: "Safe Work Australia",
+    url: "https://www.safeworkaustralia.gov.au/law-and-regulation/incident-notification",
+    category: "compliance",
+    type: "guide",
+    tags: ["WHS", "Legislation", "Compliance"],
+  },
+  {
+    id: 217,
+    title: "Fatigue Risk Management",
+    description: "Guidance on managing fatigue as a workplace hazard, including shift work considerations.",
+    source: "Safe Work Australia",
+    url: "https://www.safeworkaustralia.gov.au/safety-topic/hazards/fatigue",
+    category: "compliance",
+    type: "guide",
+    tags: ["Risk Management", "WHS", "Safety"],
+  },
+  {
+    id: 218,
+    title: "Workplace Harassment Guidelines",
+    description: "WorkSafe Victoria's guidance on preventing and managing workplace harassment.",
+    source: "WorkSafe Victoria",
+    url: "https://www.worksafe.vic.gov.au/workplace-bullying",
+    category: "compliance",
+    type: "guide",
+    tags: ["Psychosocial Risk", "Compliance", "WHS"],
+  },
+  {
+    id: 219,
+    title: "Health Monitoring Requirements",
+    description: "Requirements for health monitoring of workers exposed to certain hazards.",
+    source: "Safe Work Australia",
+    url: "https://www.safeworkaustralia.gov.au/safety-topic/managing-health-and-safety/health-monitoring",
+    category: "compliance",
+    type: "guide",
+    tags: ["WHS", "Regulations", "Compliance"],
+  },
+  {
+    id: 220,
+    title: "Contractor WHS Management",
+    description: "Guidance on managing WHS responsibilities when engaging contractors and subcontractors.",
+    source: "Safe Work Australia",
+    url: "https://www.safeworkaustralia.gov.au/doc/contractors-and-subcontractors",
+    category: "compliance",
+    type: "guide",
+    tags: ["WHS", "Risk Management", "Compliance"],
+  },
+  {
+    id: 221,
+    title: "Workplace Stress: A Collective Challenge",
+    description: "ILO report on work-related stress as a global occupational health concern.",
+    source: "International Labour Organization",
+    url: "https://www.ilo.org/safework/info/publications/WCMS_466547/lang--en/index.htm",
+    category: "compliance",
+    type: "research",
+    tags: ["Stress", "Research", "Compliance"],
+  },
+  {
+    id: 222,
+    title: "WHS Prosecutions and Penalties",
+    description: "Overview of enforcement actions and penalties under WHS legislation.",
+    source: "Safe Work Australia",
+    url: "https://www.safeworkaustralia.gov.au/law-and-regulation/enforcement",
+    category: "compliance",
+    type: "guide",
+    tags: ["WHS", "Legislation", "Compliance"],
+  },
+  {
+    id: 223,
+    title: "Psychological Claims Management",
+    description: "Best practices for managing workers' compensation claims for psychological injuries.",
+    source: "SIRA NSW",
+    url: "https://www.sira.nsw.gov.au/workers-compensation-claims-guide/managing-claims/psychological-injury-claims",
+    category: "compliance",
+    type: "guide",
+    tags: ["Psychosocial Risk", "Compliance", "Regulations"],
+  },
+  {
+    id: 224,
+    title: "Emergency Preparedness and Response",
+    description: "Requirements for emergency planning in workplaces under WHS regulations.",
+    source: "Safe Work Australia",
+    url: "https://www.safeworkaustralia.gov.au/safety-topic/managing-health-and-safety/emergency-plans",
+    category: "compliance",
+    type: "guide",
+    tags: ["Safety", "WHS", "Compliance"],
+  },
+  {
+    id: 225,
+    title: "Due Diligence for WHS",
+    description: "Practical guidance on meeting due diligence obligations under WHS legislation.",
+    source: "Safe Work Australia",
+    url: "https://www.safeworkaustralia.gov.au/doc/guide-work-health-and-safety-duties-company-officers",
+    category: "compliance",
+    type: "guide",
+    tags: ["WHS", "Legislation", "Compliance"],
+  },
+  {
+    id: 226,
+    title: "Workplace Hazard Identification",
+    description: "Systematic approaches to identifying hazards in the workplace including psychosocial hazards.",
+    source: "WorkSafe Queensland",
+    url: "https://www.worksafe.qld.gov.au/safety-and-prevention/hazards",
+    category: "compliance",
+    type: "guide",
+    tags: ["Risk Management", "WHS", "Safety"],
+  },
+  {
+    id: 227,
+    title: "Anti-Discrimination Compliance",
+    description: "Understanding employer obligations under anti-discrimination legislation.",
+    source: "Australian Human Rights Commission",
+    url: "https://humanrights.gov.au/our-work/employers/workplace-discrimination",
+    category: "compliance",
+    type: "guide",
+    tags: ["Regulations", "Compliance", "Psychosocial Risk"],
+  },
+  {
+    id: 228,
+    title: "National Standard for Psychological Health",
+    description: "Canadian standard for psychological health and safety in the workplace.",
+    source: "Mental Health Commission of Canada",
+    url: "https://mentalhealthcommission.ca/national-standard/",
+    category: "compliance",
+    type: "guide",
+    tags: ["Mental Health", "ISO Standards", "Compliance"],
+  },
+  {
+    id: 229,
+    title: "Workplace Investigations Guide",
+    description: "Best practices for conducting workplace investigations into harassment, bullying, and misconduct.",
+    source: "Fair Work Ombudsman",
+    url: "https://www.fairwork.gov.au/tools-and-resources/best-practice-guides/effective-dispute-resolution",
+    category: "compliance",
+    type: "guide",
+    tags: ["Compliance", "Regulations", "Psychosocial Risk"],
+  },
+  {
+    id: 230,
+    title: "Return to Work Coordination",
+    description: "Obligations and best practices for supporting injured workers to return to work.",
+    source: "Safe Work Australia",
+    url: "https://www.safeworkaustralia.gov.au/safety-topic/managing-health-and-safety/return-to-work",
+    category: "compliance",
+    type: "guide",
+    tags: ["WHS", "Compliance", "Guidelines"],
+  },
+  {
+    id: 231,
+    title: "Hierarchy of Controls for WHS",
+    description: "Applying the hierarchy of controls to eliminate or minimize workplace risks.",
+    source: "Safe Work Australia",
+    url: "https://www.safeworkaustralia.gov.au/safety-topic/managing-health-and-safety/hierarchy-control-measures",
+    category: "compliance",
+    type: "guide",
+    tags: ["Risk Management", "WHS", "Safety"],
+  },
+  {
+    id: 232,
+    title: "Record Keeping Requirements for WHS",
+    description: "Legal requirements for maintaining WHS records and documentation.",
+    source: "Safe Work Australia",
+    url: "https://www.safeworkaustralia.gov.au/law-and-regulation/whs-record-keeping",
+    category: "compliance",
+    type: "guide",
+    tags: ["WHS", "Legislation", "Compliance"],
+  },
+  {
+    id: 233,
+    title: "Regulator Inspection Preparation",
+    description: "How to prepare for and respond to WHS regulator inspections and audits.",
+    source: "WorkSafe Victoria",
+    url: "https://www.worksafe.vic.gov.au/inspections",
+    category: "compliance",
+    type: "guide",
+    tags: ["WHS", "Compliance", "Regulations"],
+  },
+];
 
+const policyResources: Resource[] = [
+  // AUSTRALIA - FEDERAL
+  {
+    id: 301,
+    title: "Work Health and Safety Act 2011 (Cth)",
+    description: "Commonwealth Work Health and Safety Act establishing the primary framework for workplace health and safety in Australia.",
+    source: "Federal Register of Legislation",
+    url: "https://www.legislation.gov.au/Details/C2018C00293",
+    category: "policy",
+    type: "legislation",
+    tags: ["Legislation", "WHS"],
+    country: "AU",
+    state: "Federal",
+  },
+  {
+    id: 302,
+    title: "Model Code of Practice: Managing Psychosocial Hazards at Work",
+    description: "Safe Work Australia's approved Code of Practice providing practical guidance on managing psychosocial hazards.",
+    source: "Safe Work Australia",
+    url: "https://www.safeworkaustralia.gov.au/doc/model-code-practice-managing-psychosocial-hazards-work",
+    category: "policy",
+    type: "government",
+    tags: ["Guidelines", "Psychosocial Risk"],
+    country: "AU",
+    state: "Federal",
+  },
+  {
+    id: 303,
+    title: "Fair Work Act 2009",
+    description: "Primary legislation governing employment relationships, workplace rights, and industrial relations in Australia.",
+    source: "Federal Register of Legislation",
+    url: "https://www.legislation.gov.au/Details/C2021C00368",
+    category: "policy",
+    type: "legislation",
+    tags: ["Legislation", "Government"],
+    country: "AU",
+    state: "Federal",
+  },
+  {
+    id: 304,
+    title: "Comcare: Psychological Health and Safety",
+    description: "Commonwealth workplace regulator's guidance on managing psychological health and safety at work.",
+    source: "Comcare",
+    url: "https://www.comcare.gov.au/safe-healthy-work/prevent-harm/psychosocial-hazards",
+    category: "policy",
+    type: "government",
+    tags: ["Guidelines", "Mental Health"],
+    country: "AU",
+    state: "Federal",
+  },
+  {
+    id: 305,
+    title: "Safe Work Australia: Model WHS Laws",
+    description: "Overview of Australia's harmonised workplace health and safety laws framework.",
+    source: "Safe Work Australia",
+    url: "https://www.safeworkaustralia.gov.au/law-and-regulation/model-whs-laws",
+    category: "policy",
+    type: "government",
+    tags: ["Legislation", "WHS"],
+    country: "AU",
+    state: "Federal",
+  },
+  // AUSTRALIA - NSW
+  {
+    id: 306,
+    title: "Work Health and Safety Act 2011 (NSW)",
+    description: "New South Wales Work Health and Safety legislation implementing the national model WHS laws.",
+    source: "NSW Legislation",
+    url: "https://legislation.nsw.gov.au/view/html/inforce/current/act-2011-010",
+    category: "policy",
+    type: "legislation",
+    tags: ["Legislation", "WHS"],
+    country: "AU",
+    state: "NSW",
+  },
+  {
+    id: 307,
+    title: "SafeWork NSW: Psychosocial Hazards",
+    description: "SafeWork NSW guidance on identifying and managing psychosocial hazards in the workplace.",
+    source: "SafeWork NSW",
+    url: "https://www.safework.nsw.gov.au/hazards-a-z/mental-health-at-work",
+    category: "policy",
+    type: "government",
+    tags: ["Guidelines", "Psychosocial Risk"],
+    country: "AU",
+    state: "NSW",
+  },
+  {
+    id: 308,
+    title: "SIRA NSW Workers Compensation Guide",
+    description: "State Insurance Regulatory Authority guidance on workers compensation including psychological injury claims.",
+    source: "SIRA NSW",
+    url: "https://www.sira.nsw.gov.au/workers-compensation-claims-guide",
+    category: "policy",
+    type: "government",
+    tags: ["Guidelines", "Government"],
+    country: "AU",
+    state: "NSW",
+  },
+  // AUSTRALIA - VIC
+  {
+    id: 309,
+    title: "Occupational Health and Safety Act 2004 (Vic)",
+    description: "Victoria's primary workplace safety legislation setting out duties and requirements.",
+    source: "Victorian Legislation",
+    url: "https://www.legislation.vic.gov.au/in-force/acts/occupational-health-and-safety-act-2004/",
+    category: "policy",
+    type: "legislation",
+    tags: ["Legislation", "WHS"],
+    country: "AU",
+    state: "VIC",
+  },
+  {
+    id: 310,
+    title: "WorkSafe Victoria: Mental Health at Work",
+    description: "WorkSafe Victoria's comprehensive resources for managing mental health in the workplace.",
+    source: "WorkSafe Victoria",
+    url: "https://www.worksafe.vic.gov.au/mental-health-work",
+    category: "policy",
+    type: "government",
+    tags: ["Guidelines", "Mental Health"],
+    country: "AU",
+    state: "VIC",
+  },
+  {
+    id: 311,
+    title: "Occupational Health and Safety Regulations 2017 (Vic)",
+    description: "Victoria's OHS Regulations including psychosocial risk requirements from December 2025.",
+    source: "Victorian Legislation",
+    url: "https://www.legislation.vic.gov.au/in-force/statutory-rules/occupational-health-and-safety-regulations-2017/",
+    category: "policy",
+    type: "legislation",
+    tags: ["Legislation", "Regulations"],
+    country: "AU",
+    state: "VIC",
+  },
+  // AUSTRALIA - QLD
+  {
+    id: 312,
+    title: "Work Health and Safety Act 2011 (Qld)",
+    description: "Queensland's Work Health and Safety Act implementing the national model WHS laws.",
+    source: "Queensland Legislation",
+    url: "https://www.legislation.qld.gov.au/view/html/inforce/current/act-2011-018",
+    category: "policy",
+    type: "legislation",
+    tags: ["Legislation", "WHS"],
+    country: "AU",
+    state: "QLD",
+  },
+  {
+    id: 313,
+    title: "WorkSafe Queensland: Psychosocial Hazards",
+    description: "Queensland regulator's guidance on managing psychosocial hazards in the workplace.",
+    source: "WorkSafe Queensland",
+    url: "https://www.worksafe.qld.gov.au/safety-and-prevention/hazards/psychosocial-hazards",
+    category: "policy",
+    type: "government",
+    tags: ["Guidelines", "Psychosocial Risk"],
+    country: "AU",
+    state: "QLD",
+  },
+  // AUSTRALIA - WA
+  {
+    id: 314,
+    title: "Work Health and Safety Act 2020 (WA)",
+    description: "Western Australia's WHS Act harmonising with the national model laws effective March 2022.",
+    source: "WA Legislation",
+    url: "https://www.legislation.wa.gov.au/legislation/statutes.nsf/main_mrtitle_13803_homepage.html",
+    category: "policy",
+    type: "legislation",
+    tags: ["Legislation", "WHS"],
+    country: "AU",
+    state: "WA",
+  },
+  {
+    id: 315,
+    title: "WorkSafe WA: Mental Health",
+    description: "WorkSafe WA guidance on managing psychological health and psychosocial hazards.",
+    source: "WorkSafe WA",
+    url: "https://www.worksafe.wa.gov.au/mental-health",
+    category: "policy",
+    type: "government",
+    tags: ["Guidelines", "Mental Health"],
+    country: "AU",
+    state: "WA",
+  },
+  // AUSTRALIA - SA
+  {
+    id: 316,
+    title: "Work Health and Safety Act 2012 (SA)",
+    description: "South Australia's Work Health and Safety legislation.",
+    source: "SA Legislation",
+    url: "https://www.legislation.sa.gov.au/lz?path=%2FC%2FA%2FWork%20Health%20and%20Safety%20Act%202012",
+    category: "policy",
+    type: "legislation",
+    tags: ["Legislation", "WHS"],
+    country: "AU",
+    state: "SA",
+  },
+  {
+    id: 317,
+    title: "SafeWork SA: Psychosocial Hazards",
+    description: "SafeWork SA's resources for identifying and managing psychosocial risks at work.",
+    source: "SafeWork SA",
+    url: "https://www.safework.sa.gov.au/workers/health-and-wellbeing/psychological-health",
+    category: "policy",
+    type: "government",
+    tags: ["Guidelines", "Psychosocial Risk"],
+    country: "AU",
+    state: "SA",
+  },
+  // AUSTRALIA - TAS
+  {
+    id: 318,
+    title: "Work Health and Safety Act 2012 (Tas)",
+    description: "Tasmania's Work Health and Safety Act implementing the national model laws.",
+    source: "Tasmanian Legislation",
+    url: "https://www.legislation.tas.gov.au/view/html/inforce/current/act-2012-001",
+    category: "policy",
+    type: "legislation",
+    tags: ["Legislation", "WHS"],
+    country: "AU",
+    state: "TAS",
+  },
+  {
+    id: 319,
+    title: "WorkSafe Tasmania: Mental Health",
+    description: "WorkSafe Tasmania guidance on workplace mental health and psychosocial hazards.",
+    source: "WorkSafe Tasmania",
+    url: "https://www.worksafe.tas.gov.au/topics/Health-and-safety/safety-topics/mental-health",
+    category: "policy",
+    type: "government",
+    tags: ["Guidelines", "Mental Health"],
+    country: "AU",
+    state: "TAS",
+  },
+  // AUSTRALIA - ACT
+  {
+    id: 320,
+    title: "Work Health and Safety Act 2011 (ACT)",
+    description: "Australian Capital Territory's Work Health and Safety legislation.",
+    source: "ACT Legislation",
+    url: "https://www.legislation.act.gov.au/a/2011-35",
+    category: "policy",
+    type: "legislation",
+    tags: ["Legislation", "WHS"],
+    country: "AU",
+    state: "ACT",
+  },
+  {
+    id: 321,
+    title: "WorkSafe ACT: Psychosocial Hazards",
+    description: "WorkSafe ACT guidance on managing psychosocial risks in the workplace.",
+    source: "WorkSafe ACT",
+    url: "https://www.worksafe.act.gov.au/health-and-safety-portal/managing-health-and-safety/psychosocial",
+    category: "policy",
+    type: "government",
+    tags: ["Guidelines", "Psychosocial Risk"],
+    country: "AU",
+    state: "ACT",
+  },
+  // AUSTRALIA - NT
+  {
+    id: 322,
+    title: "Work Health and Safety (National Uniform Legislation) Act 2011 (NT)",
+    description: "Northern Territory's Work Health and Safety legislation.",
+    source: "NT Legislation",
+    url: "https://legislation.nt.gov.au/en/Legislation/WORK-HEALTH-AND-SAFETY-NATIONAL-UNIFORM-LEGISLATION-ACT-2011",
+    category: "policy",
+    type: "legislation",
+    tags: ["Legislation", "WHS"],
+    country: "AU",
+    state: "NT",
+  },
+  {
+    id: 323,
+    title: "NT WorkSafe: Psychological Health",
+    description: "NT WorkSafe resources for managing psychological health in the workplace.",
+    source: "NT WorkSafe",
+    url: "https://worksafe.nt.gov.au/safety-and-prevention/hazards/psychological-health",
+    category: "policy",
+    type: "government",
+    tags: ["Guidelines", "Mental Health"],
+    country: "AU",
+    state: "NT",
+  },
+  // NEW ZEALAND
+  {
+    id: 324,
+    title: "Health and Safety at Work Act 2015",
+    description: "New Zealand's primary workplace health and safety legislation establishing duties and requirements.",
+    source: "New Zealand Legislation",
+    url: "https://www.legislation.govt.nz/act/public/2015/0070/latest/DLM5976660.html",
+    category: "policy",
+    type: "legislation",
+    tags: ["Legislation", "WHS"],
+    country: "NZ",
+  },
+  {
+    id: 325,
+    title: "WorkSafe NZ: Mental Health at Work",
+    description: "WorkSafe New Zealand's guidance on supporting mental health and managing psychosocial risks.",
+    source: "WorkSafe New Zealand",
+    url: "https://www.worksafe.govt.nz/managing-health-and-safety/mental-health/",
+    category: "policy",
+    type: "government",
+    tags: ["Guidelines", "Mental Health"],
+    country: "NZ",
+  },
+  {
+    id: 326,
+    title: "Health and Safety at Work (General Risk and Workplace Management) Regulations 2016",
+    description: "New Zealand regulations covering workplace risk management requirements.",
+    source: "New Zealand Legislation",
+    url: "https://www.legislation.govt.nz/regulation/public/2016/0013/latest/DLM6727530.html",
+    category: "policy",
+    type: "legislation",
+    tags: ["Legislation", "Regulations"],
+    country: "NZ",
+  },
+  {
+    id: 327,
+    title: "WorkSafe NZ: Good Practices",
+    description: "Approved codes of practice and good practice guidelines for New Zealand workplaces.",
+    source: "WorkSafe New Zealand",
+    url: "https://www.worksafe.govt.nz/laws-and-regulations/codes-of-practice/",
+    category: "policy",
+    type: "government",
+    tags: ["Guidelines", "Government"],
+    country: "NZ",
+  },
+  // UNITED KINGDOM
+  {
+    id: 328,
+    title: "Health and Safety at Work etc. Act 1974",
+    description: "UK's primary legislation for workplace health and safety.",
+    source: "UK Legislation",
+    url: "https://www.legislation.gov.uk/ukpga/1974/37/contents",
+    category: "policy",
+    type: "legislation",
+    tags: ["Legislation", "WHS"],
+    country: "UK",
+  },
+  {
+    id: 329,
+    title: "HSE: Managing Stress at Work",
+    description: "Health and Safety Executive guidance on preventing work-related stress using the Management Standards approach.",
+    source: "Health and Safety Executive",
+    url: "https://www.hse.gov.uk/stress/",
+    category: "policy",
+    type: "government",
+    tags: ["Guidelines", "Stress"],
+    country: "UK",
+  },
+  {
+    id: 330,
+    title: "Management of Health and Safety at Work Regulations 1999",
+    description: "UK regulations requiring employers to assess and manage workplace risks.",
+    source: "UK Legislation",
+    url: "https://www.legislation.gov.uk/uksi/1999/3242/contents/made",
+    category: "policy",
+    type: "legislation",
+    tags: ["Legislation", "Regulations"],
+    country: "UK",
+  },
+  {
+    id: 331,
+    title: "HSE: Stress Risk Assessment Template",
+    description: "HSE's template for conducting stress risk assessments using the Management Standards.",
+    source: "Health and Safety Executive",
+    url: "https://www.hse.gov.uk/stress/standards/downloads.htm",
+    category: "policy",
+    type: "government",
+    tags: ["Guidelines", "Risk Management"],
+    country: "UK",
+  },
+  {
+    id: 332,
+    title: "Equality Act 2010",
+    description: "UK legislation protecting people from discrimination in the workplace and wider society.",
+    source: "UK Legislation",
+    url: "https://www.legislation.gov.uk/ukpga/2010/15/contents",
+    category: "policy",
+    type: "legislation",
+    tags: ["Legislation", "Government"],
+    country: "UK",
+  },
+  // CANADA
+  {
+    id: 333,
+    title: "Canada Labour Code, Part II",
+    description: "Federal legislation governing occupational health and safety for federally regulated workplaces.",
+    source: "Justice Laws Canada",
+    url: "https://laws-lois.justice.gc.ca/eng/acts/L-2/index.html",
+    category: "policy",
+    type: "legislation",
+    tags: ["Legislation", "WHS"],
+    country: "CA",
+  },
+  {
+    id: 334,
+    title: "National Standard for Psychological Health and Safety",
+    description: "CAN/CSA-Z1003 voluntary standard for psychological health and safety in the workplace.",
+    source: "Mental Health Commission of Canada",
+    url: "https://mentalhealthcommission.ca/national-standard/",
+    category: "policy",
+    type: "government",
+    tags: ["Guidelines", "Mental Health"],
+    country: "CA",
+  },
+  {
+    id: 335,
+    title: "CCOHS: Workplace Mental Health",
+    description: "Canadian Centre for Occupational Health and Safety resources on mental health.",
+    source: "CCOHS",
+    url: "https://www.ccohs.ca/topics/wellness/mentalhealth/",
+    category: "policy",
+    type: "government",
+    tags: ["Guidelines", "Mental Health"],
+    country: "CA",
+  },
+  {
+    id: 336,
+    title: "Canada Occupational Health and Safety Regulations",
+    description: "Federal regulations under the Canada Labour Code for workplace safety.",
+    source: "Justice Laws Canada",
+    url: "https://laws-lois.justice.gc.ca/eng/regulations/sor-86-304/",
+    category: "policy",
+    type: "legislation",
+    tags: ["Legislation", "Regulations"],
+    country: "CA",
+  },
+  {
+    id: 337,
+    title: "Harassment and Violence Prevention Regulations",
+    description: "Federal regulations requiring employers to prevent and address workplace harassment and violence.",
+    source: "Government of Canada",
+    url: "https://www.canada.ca/en/employment-social-development/programs/workplace-health-safety/harassment-violence-prevention.html",
+    category: "policy",
+    type: "legislation",
+    tags: ["Legislation", "Psychosocial Risk"],
+    country: "CA",
+  },
+  // UNITED STATES
+  {
+    id: 338,
+    title: "Occupational Safety and Health Act of 1970",
+    description: "Primary US federal law governing workplace safety and establishing OSHA.",
+    source: "OSHA",
+    url: "https://www.osha.gov/laws-regs/oshact/completeoshact",
+    category: "policy",
+    type: "legislation",
+    tags: ["Legislation", "WHS"],
+    country: "US",
+  },
+  {
+    id: 339,
+    title: "OSHA: Workplace Violence Prevention",
+    description: "OSHA guidance on preventing workplace violence including healthcare and retail sectors.",
+    source: "OSHA",
+    url: "https://www.osha.gov/workplace-violence",
+    category: "policy",
+    type: "government",
+    tags: ["Guidelines", "Safety"],
+    country: "US",
+  },
+  {
+    id: 340,
+    title: "NIOSH: Total Worker Health",
+    description: "NIOSH's integrated approach to worker safety, health, and well-being.",
+    source: "CDC - NIOSH",
+    url: "https://www.cdc.gov/niosh/twh/",
+    category: "policy",
+    type: "government",
+    tags: ["Guidelines", "Wellbeing"],
+    country: "US",
+  },
+  {
+    id: 341,
+    title: "NIOSH: Stress at Work",
+    description: "NIOSH publication on the causes and prevention of job stress.",
+    source: "CDC - NIOSH",
+    url: "https://www.cdc.gov/niosh/docs/99-101/",
+    category: "policy",
+    type: "research",
+    tags: ["Research", "Stress"],
+    country: "US",
+  },
+  {
+    id: 342,
+    title: "ADA and Mental Health in the Workplace",
+    description: "EEOC guidance on the Americans with Disabilities Act and mental health conditions.",
+    source: "EEOC",
+    url: "https://www.eeoc.gov/laws/guidance/depression-ptsd-other-mental-health-conditions-workplace-your-legal-rights",
+    category: "policy",
+    type: "government",
+    tags: ["Legislation", "Mental Health"],
+    country: "US",
+  },
+  {
+    id: 343,
+    title: "OSHA General Duty Clause",
+    description: "Section 5(a)(1) requiring employers to provide workplaces free from recognized hazards.",
+    source: "OSHA",
+    url: "https://www.osha.gov/laws-regs/oshact/section5-duties",
+    category: "policy",
+    type: "legislation",
+    tags: ["Legislation", "WHS"],
+    country: "US",
+  },
+  {
+    id: 344,
+    title: "Cal/OSHA: Workplace Violence Prevention",
+    description: "California's workplace violence prevention requirements for all employers.",
+    source: "Cal/OSHA",
+    url: "https://www.dir.ca.gov/dosh/workplace-violence.html",
+    category: "policy",
+    type: "government",
+    tags: ["Guidelines", "Safety"],
+    country: "US",
+  },
+];
+
+const allResources = [...performanceResources, ...wellbeingResources, ...complianceResources, ...policyResources];
+
+function ResourceCard({ resource }: { resource: Resource }) {
+  const getIcon = () => {
+    switch (resource.type) {
+      case "research":
+        return <FileText className="h-5 w-5 text-primary" />;
+      case "legislation":
+        return <Scale className="h-5 w-5 text-primary" />;
+      case "government":
+        return <Globe className="h-5 w-5 text-primary" />;
+      case "guide":
+        return <Download className="h-5 w-5 text-primary" />;
+      default:
+        return <BookOpen className="h-5 w-5 text-primary" />;
+    }
+  };
+
+  return (
+    <a href={resource.url} target="_blank" rel="noopener noreferrer">
+      <Card className="p-6 h-full flex flex-col hover-elevate" data-testid={`resource-${resource.id}`}>
+        <div className="flex items-start gap-3 mb-4">
+          <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+            {getIcon()}
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-1 flex-wrap">
+              <Badge variant="outline" className="text-xs">
+                {resource.source}
+              </Badge>
+              {resource.country && (
+                <Badge variant="secondary" className="text-xs">
+                  {resource.country}
+                </Badge>
+              )}
+              {resource.state && (
+                <Badge variant="secondary" className="text-xs">
+                  {resource.state}
+                </Badge>
+              )}
+              <ExternalLink className="h-3 w-3 text-muted-foreground flex-shrink-0" />
+            </div>
+          </div>
+        </div>
+        <h3 className="font-semibold mb-2 line-clamp-2">{resource.title}</h3>
+        <p className="text-sm text-muted-foreground flex-grow mb-4 line-clamp-3">
+          {resource.description}
+        </p>
+        <div className="flex flex-wrap gap-1">
+          {resource.tags.map(tag => (
+            <span key={tag} className={`text-xs px-2 py-0.5 rounded-full ${tagColors[tag] || "bg-muted"}`}>
+              {tag}
+            </span>
+          ))}
+        </div>
+      </Card>
+    </a>
+  );
+}
+
+function CategoryTab({ 
+  resources, 
+  searchQuery, 
+  setSearchQuery, 
+  selectedTags, 
+  setSelectedTags 
+}: { 
+  resources: Resource[];
+  searchQuery: string;
+  setSearchQuery: (query: string) => void;
+  selectedTags: string[];
+  setSelectedTags: (tags: string[]) => void;
+}) {
   const allTags = Array.from(new Set(resources.flatMap(r => r.tags))).sort();
 
   const filteredResources = resources.filter((resource) => {
-    const matchesCategory = activeCategory === "all" || resource.category === activeCategory;
     const matchesSearch = resource.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           resource.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           resource.source.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesTags = selectedTags.length === 0 || selectedTags.some(tag => resource.tags.includes(tag));
-    return matchesCategory && matchesSearch && matchesTags;
+    return matchesSearch && matchesTags;
   });
 
-  const featuredResources = resources.filter((r) => r.featured);
-
   const toggleTag = (tag: string) => {
-    setSelectedTags(prev => 
-      prev.includes(tag) ? prev.filter(t => t !== tag) : [...prev, tag]
+    setSelectedTags(
+      selectedTags.includes(tag) 
+        ? selectedTags.filter(t => t !== tag) 
+        : [...selectedTags, tag]
     );
   };
+
+  return (
+    <div>
+      <div className="relative max-w-md mb-6">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+        <Input
+          type="search"
+          placeholder="Search resources..."
+          className="pl-10"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          data-testid="input-search-category"
+        />
+      </div>
+
+      <div className="mb-6">
+        <p className="text-sm text-muted-foreground mb-3">Filter by topic:</p>
+        <div className="flex flex-wrap gap-2">
+          {allTags.map((tag) => (
+            <Button
+              key={tag}
+              variant={selectedTags.includes(tag) ? "default" : "ghost"}
+              size="sm"
+              onClick={() => toggleTag(tag)}
+              className={`text-xs ${selectedTags.includes(tag) ? "" : tagColors[tag]}`}
+              data-testid={`tag-${tag.toLowerCase().replace(/\s+/g, '-')}`}
+            >
+              {tag}
+            </Button>
+          ))}
+          {selectedTags.length > 0 && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setSelectedTags([])}
+              className="text-xs text-muted-foreground"
+              data-testid="button-clear-tags"
+            >
+              Clear all
+            </Button>
+          )}
+        </div>
+      </div>
+
+      <p className="text-sm text-muted-foreground mb-6" data-testid="text-results-count">
+        Showing {filteredResources.length} of {resources.length} resources
+      </p>
+
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {filteredResources.map((resource, index) => (
+          <motion.div
+            key={resource.id}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, delay: Math.min(index * 0.02, 0.5) }}
+          >
+            <ResourceCard resource={resource} />
+          </motion.div>
+        ))}
+      </div>
+
+      {filteredResources.length === 0 && (
+        <div className="text-center py-12">
+          <p className="text-muted-foreground">No resources found matching your criteria.</p>
+          <Button 
+            variant="outline" 
+            className="mt-4"
+            onClick={() => {
+              setSearchQuery("");
+              setSelectedTags([]);
+            }}
+            data-testid="button-reset-filters"
+          >
+            Reset Filters
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function PolicyTab() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCountry, setSelectedCountry] = useState<Country | "all">("all");
+  const [selectedState, setSelectedState] = useState<AustralianState | "all">("all");
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
+
+  const allTags = Array.from(new Set(policyResources.flatMap(r => r.tags))).sort();
+
+  const filteredResources = policyResources.filter((resource) => {
+    const matchesSearch = resource.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                          resource.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                          resource.source.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesCountry = selectedCountry === "all" || resource.country === selectedCountry;
+    const matchesState = selectedState === "all" || resource.state === selectedState || 
+                        (selectedCountry !== "AU" && !resource.state);
+    const matchesTags = selectedTags.length === 0 || selectedTags.some(tag => resource.tags.includes(tag));
+    return matchesSearch && matchesCountry && matchesState && matchesTags;
+  });
+
+  const toggleTag = (tag: string) => {
+    setSelectedTags(
+      selectedTags.includes(tag) 
+        ? selectedTags.filter(t => t !== tag) 
+        : [...selectedTags, tag]
+    );
+  };
+
+  return (
+    <div>
+      <div className="relative max-w-md mb-6">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+        <Input
+          type="search"
+          placeholder="Search policy resources..."
+          className="pl-10"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          data-testid="input-search-policy"
+        />
+      </div>
+
+      <div className="mb-6">
+        <p className="text-sm text-muted-foreground mb-3">Filter by country:</p>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            variant={selectedCountry === "all" ? "default" : "outline"}
+            size="sm"
+            onClick={() => {
+              setSelectedCountry("all");
+              setSelectedState("all");
+            }}
+            data-testid="filter-country-all"
+          >
+            All Countries
+          </Button>
+          {countries.map((country) => (
+            <Button
+              key={country.id}
+              variant={selectedCountry === country.id ? "default" : "outline"}
+              size="sm"
+              onClick={() => {
+                setSelectedCountry(country.id);
+                if (country.id !== "AU") setSelectedState("all");
+              }}
+              data-testid={`filter-country-${country.id.toLowerCase()}`}
+            >
+              {country.label}
+            </Button>
+          ))}
+        </div>
+      </div>
+
+      {selectedCountry === "AU" && (
+        <div className="mb-6">
+          <p className="text-sm text-muted-foreground mb-3">Filter by state/territory:</p>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              variant={selectedState === "all" ? "default" : "outline"}
+              size="sm"
+              onClick={() => setSelectedState("all")}
+              data-testid="filter-state-all"
+            >
+              All States
+            </Button>
+            {australianStates.map((state) => (
+              <Button
+                key={state.id}
+                variant={selectedState === state.id ? "default" : "outline"}
+                size="sm"
+                onClick={() => setSelectedState(state.id)}
+                data-testid={`filter-state-${state.id.toLowerCase()}`}
+              >
+                {state.label}
+              </Button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="mb-6">
+        <p className="text-sm text-muted-foreground mb-3">Filter by topic:</p>
+        <div className="flex flex-wrap gap-2">
+          {allTags.map((tag) => (
+            <Button
+              key={tag}
+              variant={selectedTags.includes(tag) ? "default" : "ghost"}
+              size="sm"
+              onClick={() => toggleTag(tag)}
+              className={`text-xs ${selectedTags.includes(tag) ? "" : tagColors[tag]}`}
+              data-testid={`policy-tag-${tag.toLowerCase().replace(/\s+/g, '-')}`}
+            >
+              {tag}
+            </Button>
+          ))}
+          {selectedTags.length > 0 && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setSelectedTags([])}
+              className="text-xs text-muted-foreground"
+              data-testid="button-clear-policy-tags"
+            >
+              Clear all
+            </Button>
+          )}
+        </div>
+      </div>
+
+      <p className="text-sm text-muted-foreground mb-6" data-testid="text-policy-results-count">
+        Showing {filteredResources.length} of {policyResources.length} resources
+      </p>
+
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {filteredResources.map((resource, index) => (
+          <motion.div
+            key={resource.id}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, delay: Math.min(index * 0.02, 0.5) }}
+          >
+            <ResourceCard resource={resource} />
+          </motion.div>
+        ))}
+      </div>
+
+      {filteredResources.length === 0 && (
+        <div className="text-center py-12">
+          <p className="text-muted-foreground">No resources found matching your criteria.</p>
+          <Button 
+            variant="outline" 
+            className="mt-4"
+            onClick={() => {
+              setSearchQuery("");
+              setSelectedCountry("all");
+              setSelectedState("all");
+              setSelectedTags([]);
+            }}
+            data-testid="button-reset-policy-filters"
+          >
+            Reset Filters
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function Resources() {
+  const [activeTab, setActiveTab] = useState<string>("performance");
+  const [performanceSearch, setPerformanceSearch] = useState("");
+  const [performanceTags, setPerformanceTags] = useState<string[]>([]);
+  const [wellbeingSearch, setWellbeingSearch] = useState("");
+  const [wellbeingTags, setWellbeingTags] = useState<string[]>([]);
+  const [complianceSearch, setComplianceSearch] = useState("");
+  const [complianceTags, setComplianceTags] = useState<string[]>([]);
+
+  usePageMeta({
+    title: "Resources | Everperform",
+    description: "Explore 140+ curated articles, research papers, legislation, and government resources on performance management, employee wellbeing, workplace compliance, and HR policy.",
+    canonical: "https://everperform.com/resources",
+    ogTitle: "Resources | Everperform",
+    ogDescription: "140+ curated resources on workforce intelligence: performance, wellbeing, compliance, and policy from authoritative sources.",
+  });
+
+  const tabConfig = [
+    { 
+      id: "performance", 
+      label: "Performance", 
+      icon: TrendingUp,
+      description: "Research-backed articles on employee performance, productivity, goal-setting, and feedback",
+      count: performanceResources.length
+    },
+    { 
+      id: "wellbeing", 
+      label: "Wellbeing", 
+      icon: Heart,
+      description: "Mental health, work-life balance, burnout prevention, and employee wellness",
+      count: wellbeingResources.length
+    },
+    { 
+      id: "compliance", 
+      label: "Compliance", 
+      icon: Shield,
+      description: "WHS compliance, psychosocial risk management, and workplace safety",
+      count: complianceResources.length
+    },
+    { 
+      id: "policy", 
+      label: "Policy", 
+      icon: Scale,
+      description: "Legislations, government resources, and support structures by country",
+      count: policyResources.length
+    },
+  ];
 
   return (
     <div className="min-h-screen flex flex-col">
       <Navigation />
       <main className="flex-1">
-        {/* Hero */}
         <section className="py-20 md:py-28 bg-gradient-to-b from-background to-card">
           <div className="container px-4 md:px-6">
             <motion.div
@@ -1334,198 +2012,86 @@ export default function Resources() {
               transition={{ duration: 0.6 }}
               className="text-center max-w-3xl mx-auto"
             >
-              <Badge variant="secondary" className="mb-4">100+ Curated Resources</Badge>
+              <Badge variant="secondary" className="mb-4">{allResources.length}+ Curated Resources</Badge>
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
                 Insights for workforce intelligence
               </h1>
               <p className="text-lg text-muted-foreground mb-8">
-                Explore our curated library of articles, research papers, and whitepapers from 
-                leading sources on performance, wellbeing, compliance, and AI in HR.
+                Explore our curated library of articles, research papers, legislation, and government resources 
+                on performance, wellbeing, compliance, and policy from leading authoritative sources.
               </p>
-              
-              {/* Search */}
-              <div className="relative max-w-md mx-auto">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  type="search"
-                  placeholder="Search resources..."
-                  className="pl-10"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  data-testid="input-search-resources"
-                />
-              </div>
             </motion.div>
           </div>
         </section>
-        
-        {/* Featured Resources */}
-        <section className="py-12 md:py-16">
-          <div className="container px-4 md:px-6">
-            <h2 className="text-2xl font-bold mb-8">Featured Reports</h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              {featuredResources.map((resource, index) => (
-                <motion.div
-                  key={resource.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                >
-                  <a href={resource.url} target="_blank" rel="noopener noreferrer">
-                    <Card className="h-full flex flex-col hover-elevate overflow-hidden" data-testid={`featured-resource-${resource.id}`}>
-                      <div className="h-32 bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
-                        <resource.icon className="h-12 w-12 text-primary/50" />
-                      </div>
-                      <div className="p-6 flex flex-col flex-grow">
-                        <div className="flex items-center gap-2 mb-3">
-                          <Badge variant="secondary" className="text-xs">
-                            {resource.source}
-                          </Badge>
-                          <ExternalLink className="h-3 w-3 text-muted-foreground" />
-                        </div>
-                        <h3 className="text-lg font-semibold mb-2">{resource.title}</h3>
-                        <p className="text-sm text-muted-foreground flex-grow mb-4">
-                          {resource.description}
-                        </p>
-                        <div className="flex flex-wrap gap-2">
-                          {resource.tags.map(tag => (
-                            <span key={tag} className={`text-xs px-2 py-1 rounded-full ${tagColors[tag] || "bg-muted"}`}>
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </Card>
-                  </a>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-        
-        {/* All Resources */}
+
         <section className="py-12 md:py-16 bg-card">
           <div className="container px-4 md:px-6">
-            {/* Category Filter */}
-            <div className="flex flex-wrap gap-2 mb-6">
-              {resourceCategories.map((category) => (
-                <Button
-                  key={category.id}
-                  variant={activeCategory === category.id ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setActiveCategory(category.id)}
-                  data-testid={`filter-${category.id}`}
-                >
-                  {category.label}
-                </Button>
-              ))}
-            </div>
-
-            {/* Tag Filter */}
-            <div className="mb-8">
-              <p className="text-sm text-muted-foreground mb-3">Filter by topic:</p>
-              <div className="flex flex-wrap gap-2">
-                {allTags.map((tag) => (
-                  <Button
-                    key={tag}
-                    variant={selectedTags.includes(tag) ? "default" : "ghost"}
-                    size="sm"
-                    onClick={() => toggleTag(tag)}
-                    className={`text-xs ${selectedTags.includes(tag) ? "" : tagColors[tag]}`}
-                    data-testid={`tag-${tag.toLowerCase().replace(/\s+/g, '-')}`}
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+              <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 mb-8 h-auto gap-2 bg-transparent">
+                {tabConfig.map((tab) => (
+                  <TabsTrigger
+                    key={tab.id}
+                    value={tab.id}
+                    className="flex flex-col items-center gap-1 py-4 px-4 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-lg border data-[state=active]:border-primary"
+                    data-testid={`tab-${tab.id}`}
                   >
-                    {tag}
-                  </Button>
+                    <tab.icon className="h-5 w-5" />
+                    <span className="font-medium">{tab.label}</span>
+                    <span className="text-xs opacity-70">{tab.count} resources</span>
+                  </TabsTrigger>
                 ))}
-                {selectedTags.length > 0 && (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setSelectedTags([])}
-                    className="text-xs text-muted-foreground"
-                    data-testid="button-clear-tags"
+              </TabsList>
+
+              <div className="mb-8">
+                {tabConfig.find(t => t.id === activeTab) && (
+                  <motion.p
+                    key={activeTab}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="text-muted-foreground"
                   >
-                    Clear all
-                  </Button>
+                    {tabConfig.find(t => t.id === activeTab)?.description}
+                  </motion.p>
                 )}
               </div>
-            </div>
 
-            {/* Results count */}
-            <p className="text-sm text-muted-foreground mb-6" data-testid="text-results-count">
-              Showing {filteredResources.length} of {resources.length} resources
-            </p>
-            
-            {/* Resources Grid */}
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredResources.map((resource, index) => (
-                <motion.div
-                  key={resource.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3, delay: Math.min(index * 0.02, 0.5) }}
-                >
-                  <a href={resource.url} target="_blank" rel="noopener noreferrer">
-                    <Card className="p-6 h-full flex flex-col hover-elevate" data-testid={`resource-${resource.id}`}>
-                      <div className="flex items-start gap-3 mb-4">
-                        <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                          {resource.type === "report" ? (
-                            <FileText className="h-5 w-5 text-primary" />
-                          ) : resource.type === "whitepaper" ? (
-                            <Download className="h-5 w-5 text-primary" />
-                          ) : resource.type === "guide" ? (
-                            <Download className="h-5 w-5 text-primary" />
-                          ) : (
-                            <BookOpen className="h-5 w-5 text-primary" />
-                          )}
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 mb-1">
-                            <Badge variant="outline" className="text-xs">
-                              {resource.source}
-                            </Badge>
-                            <ExternalLink className="h-3 w-3 text-muted-foreground flex-shrink-0" />
-                          </div>
-                        </div>
-                      </div>
-                      <h3 className="font-semibold mb-2 line-clamp-2">{resource.title}</h3>
-                      <p className="text-sm text-muted-foreground flex-grow mb-4 line-clamp-3">
-                        {resource.description}
-                      </p>
-                      <div className="flex flex-wrap gap-1">
-                        {resource.tags.map(tag => (
-                          <span key={tag} className={`text-xs px-2 py-0.5 rounded-full ${tagColors[tag] || "bg-muted"}`}>
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </Card>
-                  </a>
-                </motion.div>
-              ))}
-            </div>
+              <TabsContent value="performance" className="mt-0">
+                <CategoryTab
+                  resources={performanceResources}
+                  searchQuery={performanceSearch}
+                  setSearchQuery={setPerformanceSearch}
+                  selectedTags={performanceTags}
+                  setSelectedTags={setPerformanceTags}
+                />
+              </TabsContent>
 
-            {filteredResources.length === 0 && (
-              <div className="text-center py-12">
-                <p className="text-muted-foreground">No resources found matching your criteria.</p>
-                <Button 
-                  variant="outline" 
-                  className="mt-4"
-                  onClick={() => {
-                    setSearchQuery("");
-                    setSelectedTags([]);
-                    setActiveCategory("all");
-                  }}
-                  data-testid="button-reset-filters"
-                >
-                  Reset Filters
-                </Button>
-              </div>
-            )}
+              <TabsContent value="wellbeing" className="mt-0">
+                <CategoryTab
+                  resources={wellbeingResources}
+                  searchQuery={wellbeingSearch}
+                  setSearchQuery={setWellbeingSearch}
+                  selectedTags={wellbeingTags}
+                  setSelectedTags={setWellbeingTags}
+                />
+              </TabsContent>
+
+              <TabsContent value="compliance" className="mt-0">
+                <CategoryTab
+                  resources={complianceResources}
+                  searchQuery={complianceSearch}
+                  setSearchQuery={setComplianceSearch}
+                  selectedTags={complianceTags}
+                  setSelectedTags={setComplianceTags}
+                />
+              </TabsContent>
+
+              <TabsContent value="policy" className="mt-0">
+                <PolicyTab />
+              </TabsContent>
+            </Tabs>
           </div>
         </section>
-        
-        {/* Newsletter CTA */}
+
         <section className="py-12 md:py-16">
           <div className="container px-4 md:px-6">
             <Card className="p-8 md:p-12 bg-gradient-to-br from-primary/5 to-accent/5 border-primary/20 text-center">
