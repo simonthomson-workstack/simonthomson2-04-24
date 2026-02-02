@@ -16,7 +16,8 @@ import {
   Heart,
   TrendingUp,
   Shield,
-  Globe
+  Globe,
+  LayoutGrid
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
@@ -1953,7 +1954,9 @@ function PolicyTab() {
 }
 
 export default function Resources() {
-  const [activeTab, setActiveTab] = useState<string>("performance");
+  const [activeTab, setActiveTab] = useState<string>("all");
+  const [allSearch, setAllSearch] = useState("");
+  const [allTags, setAllTags] = useState<string[]>([]);
   const [performanceSearch, setPerformanceSearch] = useState("");
   const [performanceTags, setPerformanceTags] = useState<string[]>([]);
   const [wellbeingSearch, setWellbeingSearch] = useState("");
@@ -1970,6 +1973,13 @@ export default function Resources() {
   });
 
   const tabConfig = [
+    { 
+      id: "all", 
+      label: "All", 
+      icon: LayoutGrid,
+      description: "Browse all resources across performance, wellbeing, compliance, and policy",
+      count: allResources.length
+    },
     { 
       id: "performance", 
       label: "Performance", 
@@ -2027,7 +2037,7 @@ export default function Resources() {
         <section className="py-12 md:py-16 bg-card">
           <div className="container px-4 md:px-6">
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 mb-8 h-auto gap-2 bg-transparent">
+              <TabsList className="grid w-full grid-cols-2 md:grid-cols-5 mb-8 h-auto gap-2 bg-transparent">
                 {tabConfig.map((tab) => (
                   <TabsTrigger
                     key={tab.id}
@@ -2054,6 +2064,16 @@ export default function Resources() {
                   </motion.p>
                 )}
               </div>
+
+              <TabsContent value="all" className="mt-0">
+                <CategoryTab
+                  resources={allResources}
+                  searchQuery={allSearch}
+                  setSearchQuery={setAllSearch}
+                  selectedTags={allTags}
+                  setSelectedTags={setAllTags}
+                />
+              </TabsContent>
 
               <TabsContent value="performance" className="mt-0">
                 <CategoryTab
