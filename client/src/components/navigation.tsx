@@ -103,9 +103,9 @@ export function Navigation() {
                   <stop offset="100%" stopColor="#A78BFA" />
                 </linearGradient>
               </defs>
-              <circle cx="16" cy="16" r="13" stroke="url(#logoGradient)" strokeWidth="5" fill="none" />
+              <circle cx="16" cy="16" r="12" stroke="url(#logoGradient)" strokeWidth="7" fill="none" />
             </svg>
-            <span className="text-base font-normal tracking-[0.25em] text-violet-600 dark:text-violet-400 uppercase">Everperform</span>
+            <span className="text-xs font-normal tracking-[0.2em] text-violet-600 dark:text-violet-400 uppercase">Everperform</span>
           </div>
         </Link>
 
