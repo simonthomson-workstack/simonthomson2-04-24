@@ -10,6 +10,7 @@ Everperform is an AI-powered workforce intelligence platform that unites perform
 - **Solutions** (`/solutions`) - Role-based solutions for HR Leaders, Board Directors, and People Managers
 - **Pricing** (`/pricing`) - Three-tier pricing structure with feature comparison
 - **Resources** (`/resources`) - 100 curated articles, blogs, and whitepapers from authoritative sources with advanced filtering
+- **Partners** (`/partners`) - Partner program page with benefits, partner types (Consulting, Technology, Reseller, Regional), success metrics, and application form
 - **About** (`/about`) - Company story, team, mission, and values
 - **Demo** (`/demo`) - Demo request form with form validation
 
