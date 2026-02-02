@@ -147,7 +147,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.6 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
+              className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center lg:justify-start"
             >
               <Link href="/demo">
                 <Button size="default" className="gap-2" data-testid="button-hero-demo">
@@ -179,7 +179,7 @@ export function HeroSection() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-            className="relative hidden lg:block"
+            className="relative"
           >
             {/* Glass frame container */}
             <div className="relative">
@@ -199,27 +199,27 @@ export function HeroSection() {
                 <div className="absolute inset-2 rounded-xl bg-gradient-to-t from-primary/10 via-transparent to-transparent pointer-events-none" />
               </div>
               
-              {/* Floating stat badge */}
+              {/* Floating stat badge - hidden on mobile */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 1 }}
-                className="absolute -bottom-4 -left-4 bg-white/80 dark:bg-slate-800/80 backdrop-blur-md rounded-xl p-4 border border-white/30 dark:border-white/10 shadow-lg"
+                className="hidden md:block absolute -bottom-4 -left-4 bg-white/80 dark:bg-slate-800/80 backdrop-blur-md rounded-xl p-4 border border-white/30 dark:border-white/10 shadow-lg"
               >
-                <div className="text-2xl font-bold text-primary">19×</div>
+                <div className="text-2xl font-bold text-primary" data-testid="text-hero-roi">19×</div>
                 <div className="text-xs text-muted-foreground">ROI per engaged employee</div>
               </motion.div>
               
-              {/* Floating trust indicator */}
+              {/* Floating trust indicator - hidden on mobile */}
               <motion.div
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 1.2 }}
-                className="absolute -top-4 -right-4 bg-white/80 dark:bg-slate-800/80 backdrop-blur-md rounded-xl p-3 border border-white/30 dark:border-white/10 shadow-lg"
+                className="hidden md:block absolute -top-4 -right-4 bg-white/80 dark:bg-slate-800/80 backdrop-blur-md rounded-xl p-3 border border-white/30 dark:border-white/10 shadow-lg"
               >
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                  <span className="text-xs font-medium">Trust Score Active</span>
+                  <span className="text-xs font-medium" data-testid="text-hero-trust">Trust Score Active</span>
                 </div>
               </motion.div>
             </div>

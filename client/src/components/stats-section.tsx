@@ -93,9 +93,9 @@ export function StatsSection() {
                 <div className={`h-10 w-10 rounded-lg bg-white/10 backdrop-blur-sm flex items-center justify-center mb-3 ${stat.color}`}>
                   <stat.icon className="h-5 w-5" />
                 </div>
-                <div className="text-3xl md:text-4xl font-bold mb-2 drop-shadow-lg">{stat.value}</div>
-                <div className="text-sm font-medium mb-1 text-white/90">{stat.label}</div>
-                <p className="text-xs text-white/70">{stat.description}</p>
+                <div className="text-3xl md:text-4xl font-bold mb-2 drop-shadow-lg" data-testid={`text-stat-value-${index}`}>{stat.value}</div>
+                <div className="text-sm font-medium mb-1 text-white/90" data-testid={`text-stat-label-${index}`}>{stat.label}</div>
+                <p className="text-xs text-white/70" data-testid={`text-stat-desc-${index}`}>{stat.description}</p>
               </div>
             </motion.div>
           ))}
