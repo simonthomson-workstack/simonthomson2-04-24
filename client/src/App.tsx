@@ -13,6 +13,7 @@ import Partners from "@/pages/partners";
 import About from "@/pages/about";
 import Demo from "@/pages/demo";
 import AIStudio from "@/pages/ai-studio";
+import IndustryBenchmarks from "@/pages/industry-benchmarks";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -27,6 +28,7 @@ function Router() {
       <Route path="/about" component={About} />
       <Route path="/demo" component={Demo} />
       <Route path="/ai-studio" component={AIStudio} />
+      <Route path="/industry-benchmarks" component={IndustryBenchmarks} />
       <Route component={NotFound} />
     </Switch>
   );
