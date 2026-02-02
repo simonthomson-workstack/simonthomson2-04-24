@@ -11,10 +11,31 @@ export default {
         sm: ".1875rem", /* 3px */
       },
       colors: {
+        // Everperform Brand Palette
+        brand: {
+          50: "hsl(var(--brand-50) / <alpha-value>)",
+          100: "hsl(var(--brand-100) / <alpha-value>)",
+          200: "hsl(var(--brand-200) / <alpha-value>)",
+          300: "hsl(var(--brand-300) / <alpha-value>)",
+          400: "hsl(var(--brand-400) / <alpha-value>)",
+          500: "hsl(var(--brand-500) / <alpha-value>)",
+          600: "hsl(var(--brand-600) / <alpha-value>)",
+          700: "hsl(var(--brand-700) / <alpha-value>)",
+          800: "hsl(var(--brand-800) / <alpha-value>)",
+          900: "hsl(var(--brand-900) / <alpha-value>)",
+          950: "hsl(var(--brand-950) / <alpha-value>)",
+          secondary: "hsl(var(--brand-secondary) / <alpha-value>)",
+        },
         // Flat / base colors (regular buttons)
         background: "hsl(var(--background) / <alpha-value>)",
+        "background-2": "hsl(var(--background-2) / <alpha-value>)",
+        "background-3": "hsl(var(--background-3) / <alpha-value>)",
+        "background-panel": "hsl(var(--background-panel) / <alpha-value>)",
         foreground: "hsl(var(--foreground) / <alpha-value>)",
         border: "hsl(var(--border) / <alpha-value>)",
+        "border-low": "hsl(var(--border-low) / <alpha-value>)",
+        "border-medium": "hsl(var(--border-medium) / <alpha-value>)",
+        "border-high": "hsl(var(--border-high) / <alpha-value>)",
         input: "hsl(var(--input) / <alpha-value>)",
         card: {
           DEFAULT: "hsl(var(--card) / <alpha-value>)",
@@ -86,6 +107,27 @@ export default {
         sans: ["var(--font-sans)"],
         serif: ["var(--font-serif)"],
         mono: ["var(--font-mono)"],
+      },
+      spacing: {
+        'compact': 'var(--spacing-compact)',
+        'sidenav': 'var(--spacing-sidenav)',
+        'panel': 'var(--spacing-panel)',
+        'modal-sm': 'var(--spacing-modal-sm)',
+        'modal-md': 'var(--spacing-modal-md)',
+        'modal-lg': 'var(--spacing-modal-lg)',
+        'modal-xl': 'var(--spacing-modal-xl)',
+      },
+      boxShadow: {
+        'soft': 'var(--shadow-soft)',
+        'breadcrumb': 'var(--shadow-breadcrumb)',
+      },
+      transitionDuration: {
+        'default': '200ms',
+        'expand': '300ms',
+      },
+      transitionTimingFunction: {
+        'default': 'ease',
+        'expand': 'ease-in-out',
       },
       keyframes: {
         "accordion-down": {

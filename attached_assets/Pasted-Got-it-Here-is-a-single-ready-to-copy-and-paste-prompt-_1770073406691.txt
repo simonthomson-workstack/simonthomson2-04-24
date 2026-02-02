@@ -1,0 +1,227 @@
+Got it.
+Here is a single, ready-to-copy-and-paste prompt, written exactly for Replit Agent, no preamble, no explanation, no markdown fluff.
+
+Just paste this into Replit and run it.
+
+⸻
+
+You are a Replit Agent working inside an existing landing page project.
+
+Your task is to integrate the Everperform Design System into the project in a strict, non-destructive way.
+
+DO NOT redesign the landing.
+DO NOT change layout, spacing structure, hierarchy, copy, or element placement.
+DO NOT add new UI or sections.
+ONLY modify styles, tokens, and reusable components.
+If a conflict exists, follow the design system.
+Centralize tokens. Avoid inline styles.
+If something is unclear, stop and ask before changing behavior.
+
+⸻
+
+STEP 1 — Detect styling system
+
+Inspect the project.
+If Tailwind CSS is present, extend tailwind.config.js or tailwind.config.ts.
+If Tailwind is not present, create a single global file named design-tokens.css.
+Do not mix approaches.
+
+⸻
+
+STEP 2 — Typography
+
+Load fonts globally:
+	•	Open Sauce One (primary)
+	•	Open Sauce One Bold
+	•	Courier New (monospace, code/data only)
+
+Apply rules:
+	•	All headings → Open Sauce One Bold
+	•	Body text → Open Sauce One Regular
+	•	Code/data → Courier New
+
+Type scale (responsive):
+
+h1: 36px desktop / 30px mobile — Bold
+h2: 36px desktop / 24px mobile — Bold
+h3: 24px desktop / 20px mobile — Bold
+h4: 20px desktop / 18px mobile — Bold
+h5: 16px — Bold
+h6: 14px — Bold
+body: 16px — Regular
+small: 14px — Regular
+large: 18px — Regular
+
+Apply consistently across the landing.
+
+⸻
+
+STEP 3 — Color tokens
+
+Register the following tokens.
+
+Brand palette:
+
+brand-50  #ECF1FF
+brand-100 #DCE6FF
+brand-200 #C0CFFF
+brand-300 #9AAEFF
+brand-400 #7182FF
+brand-500 #5058FF
+brand-600 #3831FA  (PRIMARY)
+brand-700 #2F25DD
+brand-800 #2721B2
+brand-900 #25238C
+brand-950 #171551
+brand-secondary #030033
+
+Text colors:
+
+text #020617
+text-subtle #475569
+text-placeholder #64748b
+text-reverse #FFFFFF
+
+Backgrounds:
+
+background #FFFFFF
+background-2 #F8FAFC
+background-3 #030033
+background-panel #fbfbf9
+
+Borders:
+
+border-lowContrast #e9eae6
+border-mediumContrast #CBD5E1
+border-highContrast #020617
+
+Feedback:
+
+error #DC2626
+
+⸻
+
+STEP 4 — Buttons
+
+Create reusable button styles. Do not change button placement.
+
+Variants:
+
+Primary
+	•	Background: brand-600
+	•	Text: white
+	•	Radius: full
+
+Secondary
+	•	Transparent background
+	•	Border: border-mediumContrast
+
+Tertiary
+	•	Text/ghost only
+
+Destructive
+	•	Background: #DC2626
+
+States:
+
+Hover → brand-800
+Pressed → brand-900
+Disabled → #E2E8F0
+
+Sizes:
+
+xs, sm, md, lg
+
+Replace existing button styles with these tokens only.
+
+⸻
+
+STEP 5 — Border radius
+
+Apply consistently:
+
+Cards and containers → 8px or 16px
+Buttons, pills, tags → 9999px
+
+Do not introduce new radius values.
+
+⸻
+
+STEP 6 — Shadows
+
+Register these shadows:
+
+shadow-soft
+0px 1px 12px rgba(0,0,0,0.05)
+
+shadow-breadcrumb
+0px 1px 2px -1px rgba(0,0,0,0.10),
+0px 1px 3px rgba(0,0,0,0.10)
+
+Rule: use border OR shadow, never both unless already present.
+
+⸻
+
+STEP 7 — Gradients
+
+Create utility classes only:
+
+ai-summary
+linear-gradient(to right, #ECF1FF, #FDF4FF)
+
+reports-paywall
+linear-gradient(0deg, #ECF1FF, #FDF4FF)
+
+Apply only to relevant sections.
+
+⸻
+
+STEP 8 — Spacing tokens
+
+Register reusable spacing values:
+
+56px — compact UI
+200px — expanded sidenav
+320px — side panels
+384px — modal small
+512px — modal medium
+640px — modal large
+704px — modal extra large
+
+Do not restructure layout.
+
+⸻
+
+STEP 9 — Motion
+
+Apply transitions consistently:
+
+Default → 200ms ease
+Expand/collapse → 300ms ease-in-out
+
+Use only on buttons, hover states, navigation, and accordions.
+
+⸻
+
+STEP 10 — Icons
+
+Use Material Symbols Outlined.
+
+Settings:
+	•	Weight 400
+	•	Optical size 24
+	•	Default outlined
+	•	Filled only when explicitly required
+
+⸻
+
+FINAL CHECK
+
+No layout shifts.
+No copy changes.
+No added UI.
+Tokens centralized.
+Design system is the single source of truth.
+Visual result is professional, clean, warm — never sterile.
+
+If any decision is ambiguous, pause and request clarification.
