@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
+import heroTeamImage from "@/assets/images/hero-team.jpg";
 
 export function HeroSection() {
   return (
@@ -169,6 +170,24 @@ export function HeroSection() {
           >
             Don't be reactive with Psychological Safety. AI-native intelligence that synthesizes performance, sentiment, and team dynamics — delivering predictive insights and personalised interventions at scale.
           </motion.p>
+          
+          {/* Hero Team Image */}
+          <motion.div
+            initial={{ opacity: 0, y: 30, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.8, delay: 1 }}
+            className="mt-12 max-w-3xl mx-auto"
+          >
+            <div className="relative rounded-2xl overflow-hidden bg-white/20 dark:bg-slate-800/30 backdrop-blur-md border border-white/30 dark:border-white/10 p-2 shadow-xl">
+              <img 
+                src={heroTeamImage} 
+                alt="Diverse professional team collaborating in modern workplace" 
+                className="w-full h-auto rounded-xl object-cover"
+                data-testid="img-hero-team"
+              />
+              <div className="absolute inset-0 rounded-xl bg-gradient-to-t from-primary/10 via-transparent to-transparent pointer-events-none" />
+            </div>
+          </motion.div>
         </motion.div>
       </div>
       
