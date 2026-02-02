@@ -92,15 +92,14 @@ export function Navigation() {
   return (
     <header className="fixed top-0 z-50 w-full">
       <div className="container flex h-16 items-center justify-between gap-4 px-4 md:px-6">
-        <Link href="/" className="flex items-center gap-2" data-testid="link-logo">
-          <div className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-3" data-testid="link-logo">
+          <div className="flex items-center gap-3">
+            {/* Circular ring logo */}
             <div className="relative h-8 w-8">
-              <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-primary to-accent opacity-90" />
-              <div className="absolute inset-[3px] rounded-md bg-background flex items-center justify-center">
-                <span className="text-sm font-bold gradient-text">EP</span>
-              </div>
+              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-violet-500 via-purple-500 to-violet-400" />
+              <div className="absolute inset-[5px] rounded-full bg-background" />
             </div>
-            <span className="text-xl font-bold tracking-tight">everperform</span>
+            <span className="text-lg font-medium tracking-[0.2em] text-violet-500 dark:text-violet-400">EVERPERFORM</span>
           </div>
         </Link>
 
