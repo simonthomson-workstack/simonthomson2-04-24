@@ -16,7 +16,7 @@ export function HeroSection() {
             scale: [1, 1.15, 0.9, 1.1, 1],
           }}
           transition={{
-            duration: 20,
+            duration: 8,
             repeat: Infinity,
             ease: "easeInOut",
           }}
@@ -31,10 +31,10 @@ export function HeroSection() {
             scale: [1, 0.85, 1.2, 0.95, 1],
           }}
           transition={{
-            duration: 18,
+            duration: 7,
             repeat: Infinity,
             ease: "easeInOut",
-            delay: 1,
+            delay: 0.5,
           }}
           className="absolute top-[20%] right-[-5%] w-[800px] h-[800px] rounded-full bg-gradient-to-bl from-accent/45 via-accent/30 to-accent/10 blur-[120px]"
         />
@@ -47,10 +47,10 @@ export function HeroSection() {
             scale: [1, 1.25, 0.85, 1.15, 1],
           }}
           transition={{
-            duration: 22,
+            duration: 9,
             repeat: Infinity,
             ease: "easeInOut",
-            delay: 3,
+            delay: 1,
           }}
           className="absolute bottom-[10%] left-[15%] w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-purple-600/35 via-violet-500/25 to-purple-400/15 blur-[100px]"
         />
@@ -63,10 +63,10 @@ export function HeroSection() {
             scale: [1, 0.9, 1.15, 1, 1],
           }}
           transition={{
-            duration: 16,
+            duration: 6,
             repeat: Infinity,
             ease: "easeInOut",
-            delay: 5,
+            delay: 2,
           }}
           className="absolute top-[-10%] right-[20%] w-[500px] h-[500px] rounded-full bg-gradient-to-bl from-indigo-500/35 via-blue-500/25 to-cyan-400/15 blur-[80px]"
         />
@@ -79,10 +79,10 @@ export function HeroSection() {
             scale: [1, 1.1, 0.9, 1.2, 1],
           }}
           transition={{
-            duration: 24,
+            duration: 10,
             repeat: Infinity,
             ease: "easeInOut",
-            delay: 2,
+            delay: 0.8,
           }}
           className="absolute bottom-[-5%] right-[5%] w-[650px] h-[650px] rounded-full bg-gradient-to-tl from-cyan-500/30 via-teal-500/20 to-blue-500/15 blur-[90px]"
         />
@@ -95,10 +95,10 @@ export function HeroSection() {
             scale: [1, 1.2, 0.85, 1.1, 1],
           }}
           transition={{
-            duration: 26,
+            duration: 11,
             repeat: Infinity,
             ease: "easeInOut",
-            delay: 7,
+            delay: 3,
           }}
           className="absolute top-[40%] left-[30%] w-[550px] h-[550px] rounded-full bg-gradient-to-r from-primary/30 via-accent/25 to-purple-500/20 blur-[110px]"
         />
