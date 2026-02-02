@@ -17,6 +17,7 @@ Everperform is an AI-powered workforce intelligence platform that unites perform
 - **Partners** (`/partners`) - Partner program page with benefits, partner types (Consulting, Technology, Reseller, Regional), success metrics, and application form
 - **AI Studio** (`/ai-studio`) - Build custom automation, workflows, and AI agents with no-code tools for efficient work
 - **Industry Benchmarks** (`/industry-benchmarks`) - Australian workforce statistics dashboard with data from ABS, Safe Work Australia, Productivity Commission, and Everperform Hub analytics
+- **Development** (`/development`) - Professional development services including coaching, training, workshops, keynote speaking, and advisory services
 - **About** (`/about`) - Company story, team, mission, and values
 - **Demo** (`/demo`) - Demo request form with form validation
 
