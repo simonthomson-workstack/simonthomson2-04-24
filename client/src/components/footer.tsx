@@ -45,7 +45,7 @@ const footerLinks = {
     { label: "About Us", href: "/about" },
     { label: "Careers", href: "/about#careers" },
     { label: "Press", href: "/about#press" },
-    { label: "Partners", href: "/about#partners" },
+    { label: "Partners", href: "/partners" },
     { label: "Contact", href: "/demo" },
     { label: "Security", href: "/about#security" },
   ],
