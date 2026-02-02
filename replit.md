@@ -15,6 +15,7 @@ Everperform is an AI-powered workforce intelligence platform that unites perform
   - Compliance (33): Safe Work Australia, WorkSafe, ISO, OSHA, ILO
   - Policy (44): Legislations and government resources by country (AU, NZ, UK, CA, US) with AU state subcategories
 - **Partners** (`/partners`) - Partner program page with benefits, partner types (Consulting, Technology, Reseller, Regional), success metrics, and application form
+- **AI Studio** (`/ai-studio`) - Build custom automation, workflows, and AI agents with no-code tools for efficient work
 - **About** (`/about`) - Company story, team, mission, and values
 - **Demo** (`/demo`) - Demo request form with form validation
 

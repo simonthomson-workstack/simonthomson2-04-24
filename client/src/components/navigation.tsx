@@ -10,7 +10,7 @@ import {
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Activity, Shield, Heart, Brain, Users, Target, Building2 } from "lucide-react";
+import { Menu, Activity, Shield, Heart, Brain, Users, Target, Building2, Bot } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const platformItems = [
@@ -211,6 +211,20 @@ export function Navigation() {
 
             <NavigationMenuItem>
               <Link
+                href="/ai-studio"
+                className={cn(
+                  "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-foreground focus:bg-accent/10 focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
+                  location === "/ai-studio" && "bg-accent/10"
+                )}
+                data-testid="nav-link-ai-studio"
+              >
+                <Bot className="h-4 w-4 mr-1" />
+                AI Studio
+              </Link>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem>
+              <Link
                 href="/about"
                 className={cn(
                   "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-foreground focus:bg-accent/10 focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
@@ -305,6 +319,15 @@ export function Navigation() {
                   data-testid="link-mobile-partners"
                 >
                   Partners
+                </Link>
+                <Link
+                  href="/ai-studio"
+                  onClick={() => setMobileOpen(false)}
+                  className="py-2 text-sm font-medium flex items-center gap-2"
+                  data-testid="link-mobile-ai-studio"
+                >
+                  <Bot className="h-4 w-4" />
+                  AI Studio
                 </Link>
                 <Link
                   href="/about"
