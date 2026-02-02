@@ -4,6 +4,15 @@
 
 Everperform is an AI-powered workforce intelligence platform that unites performance, wellbeing, and compliance data into a single platform. The application provides organizations with the "EP Score" - a unified metric linking performance, wellbeing, and compliance across all organizational levels. The platform targets HR leaders, board directors, people managers, and compliance officers with features including predictive analytics, psychosocial risk management, WHS compliance automation, and real-time dashboards.
 
+### Website Pages
+- **Home** (`/`) - Hero, trust logos, stats, platform features, EP Score, industries preview, ROI calculator, testimonials, integrations, CTA
+- **Industries** (`/industries`) - 8 industry profiles (Healthcare, Financial Services, Manufacturing, Technology, Government, Professional Services, Retail, Education) with challenges, solutions, and compliance info
+- **Solutions** (`/solutions`) - Role-based solutions for HR Leaders, Board Directors, and People Managers
+- **Pricing** (`/pricing`) - Three-tier pricing structure with feature comparison
+- **Resources** (`/resources`) - 100 curated articles, blogs, and whitepapers from authoritative sources with advanced filtering
+- **About** (`/about`) - Company story, team, mission, and values
+- **Demo** (`/demo`) - Demo request form with form validation
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
