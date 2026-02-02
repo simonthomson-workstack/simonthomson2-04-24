@@ -94,12 +94,18 @@ export function Navigation() {
       <div className="container flex h-16 items-center justify-between gap-4 px-4 md:px-6">
         <Link href="/" className="flex items-center gap-3" data-testid="link-logo">
           <div className="flex items-center gap-3">
-            {/* Circular ring logo */}
-            <div className="relative h-8 w-8">
-              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-violet-500 via-purple-500 to-violet-400" />
-              <div className="absolute inset-[5px] rounded-full bg-background" />
-            </div>
-            <span className="text-lg font-medium tracking-[0.2em] text-violet-500 dark:text-violet-400">EVERPERFORM</span>
+            {/* Circular ring logo - exact copy */}
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="logoGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#7C3AED" />
+                  <stop offset="50%" stopColor="#8B5CF6" />
+                  <stop offset="100%" stopColor="#A78BFA" />
+                </linearGradient>
+              </defs>
+              <circle cx="16" cy="16" r="13" stroke="url(#logoGradient)" strokeWidth="5" fill="none" />
+            </svg>
+            <span className="text-base font-normal tracking-[0.25em] text-violet-600 dark:text-violet-400 uppercase">Everperform</span>
           </div>
         </Link>
 
