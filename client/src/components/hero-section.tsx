@@ -1,188 +1,168 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Play, Sparkles, TrendingUp, Shield, Heart } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden">
-      {/* Background gradient */}
-      <div className="absolute inset-0 hero-gradient" />
-      <div className="absolute top-20 right-0 w-[600px] h-[600px] bg-gradient-to-bl from-primary/10 to-transparent rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gradient-to-tr from-accent/10 to-transparent rounded-full blur-3xl" />
-      
-      <div className="container relative px-4 md:px-6 py-20 md:py-32 lg:py-40">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left Content */}
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Floating Clouds Background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-muted/30">
+        {/* Cloud 1 - Large, slow moving */}
+        <motion.div
+          animate={{
+            x: [0, 100, 50, -50, 0],
+            y: [0, -50, 20, -30, 0],
+            scale: [1, 1.1, 0.95, 1.05, 1],
+          }}
+          transition={{
+            duration: 25,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute top-[10%] left-[10%] w-[500px] h-[500px] rounded-full bg-gradient-to-br from-primary/15 to-primary/5 blur-3xl"
+        />
+        
+        {/* Cloud 2 - Medium, different rhythm */}
+        <motion.div
+          animate={{
+            x: [0, -80, 30, 60, 0],
+            y: [0, 40, -60, 20, 0],
+            scale: [1, 0.9, 1.15, 0.95, 1],
+          }}
+          transition={{
+            duration: 20,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 2,
+          }}
+          className="absolute top-[30%] right-[5%] w-[600px] h-[600px] rounded-full bg-gradient-to-bl from-accent/15 to-accent/5 blur-3xl"
+        />
+        
+        {/* Cloud 3 - Smaller accent cloud */}
+        <motion.div
+          animate={{
+            x: [0, 60, -40, 80, 0],
+            y: [0, -30, 50, -20, 0],
+            scale: [1, 1.2, 0.9, 1.1, 1],
+          }}
+          transition={{
+            duration: 18,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 5,
+          }}
+          className="absolute bottom-[20%] left-[20%] w-[400px] h-[400px] rounded-full bg-gradient-to-tr from-primary/10 to-accent/10 blur-3xl"
+        />
+        
+        {/* Cloud 4 - Top right accent */}
+        <motion.div
+          animate={{
+            x: [0, -50, 70, -30, 0],
+            y: [0, 60, -40, 30, 0],
+            scale: [1, 0.95, 1.1, 1, 1],
+          }}
+          transition={{
+            duration: 22,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 8,
+          }}
+          className="absolute top-[5%] right-[25%] w-[350px] h-[350px] rounded-full bg-gradient-to-bl from-purple-500/10 to-transparent blur-3xl"
+        />
+        
+        {/* Cloud 5 - Bottom floating */}
+        <motion.div
+          animate={{
+            x: [0, 40, -60, 20, 0],
+            y: [0, -40, 30, -50, 0],
+            scale: [1, 1.05, 0.95, 1.1, 1],
+          }}
+          transition={{
+            duration: 28,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 3,
+          }}
+          className="absolute bottom-[5%] right-[15%] w-[450px] h-[450px] rounded-full bg-gradient-to-tl from-cyan-500/8 to-blue-500/8 blur-3xl"
+        />
+        
+        {/* Subtle overlay gradient for depth */}
+        <div className="absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-background/30" />
+      </div>
+
+      {/* Content */}
+      <div className="container relative px-4 md:px-6 z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="max-w-4xl mx-auto text-center"
+        >
+          {/* Tagline */}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-lg md:text-xl text-muted-foreground mb-6 tracking-wide"
+            data-testid="hero-tagline"
+          >
+            AI-Powered Performance, Wellbeing & Compliance Intelligence
+          </motion.p>
+          
+          {/* Main Heading */}
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight mb-8 leading-[1.1]"
+            data-testid="hero-heading"
+          >
+            We create the best signals to improve{" "}
+            <span className="gradient-text">organisational trust</span>
+          </motion.h1>
+          
+          {/* CTA Buttons */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center lg:text-left"
+            transition={{ duration: 0.6, delay: 0.6 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center mt-12"
           >
-            <Badge variant="secondary" className="mb-6 gap-2" data-testid="badge-hero">
-              <Sparkles className="h-3 w-3" />
-              AI-Powered Intelligence Platform
-            </Badge>
-            
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 leading-tight">
-              We create the best signals to improve{" "}
-              <span className="gradient-text">organisational trust</span>
-            </h1>
-            
-            <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-xl mx-auto lg:mx-0">
-              Everperform unites performance, wellbeing, and compliance data into one AI-driven platform. 
-              Transform complex human data into adaptive, actionable intelligence.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <Link href="/demo">
-                <Button size="lg" className="w-full sm:w-auto gap-2" data-testid="button-hero-demo">
-                  Get a Demo
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
-              <Button variant="outline" size="lg" className="w-full sm:w-auto gap-2" data-testid="button-hero-video">
-                <Play className="h-4 w-4" />
-                Watch Video
+            <Link href="/demo">
+              <Button size="lg" className="text-lg px-8 py-6 gap-2" data-testid="button-hero-demo">
+                Get Started
+                <ArrowRight className="h-5 w-5" />
               </Button>
-            </div>
-            
-            {/* Trust Badges */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-6 mt-10 pt-10 border-t">
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Shield className="h-4 w-4 text-primary" />
-                <span>SOC 2 Compliant</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Shield className="h-4 w-4 text-primary" />
-                <span>ISO 27001</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Shield className="h-4 w-4 text-primary" />
-                <span>GDPR Ready</span>
-              </div>
-            </div>
+            </Link>
+            <Link href="/solutions">
+              <Button variant="outline" size="lg" className="text-lg px-8 py-6" data-testid="button-hero-learn">
+                Learn More
+              </Button>
+            </Link>
           </motion.div>
-          
-          {/* Right Content - Visual */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative"
-          >
-            {/* Main Dashboard Preview */}
-            <div className="relative bg-card rounded-xl border shadow-2xl overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5" />
-              
-              {/* Mock Dashboard Header */}
-              <div className="relative border-b px-6 py-4 flex items-center justify-between bg-card/80 backdrop-blur">
-                <div className="flex items-center gap-3">
-                  <div className="h-3 w-3 rounded-full bg-destructive" />
-                  <div className="h-3 w-3 rounded-full bg-yellow-500" />
-                  <div className="h-3 w-3 rounded-full bg-green-500" />
-                </div>
-                <span className="text-sm font-medium text-muted-foreground">Everperform Dashboard</span>
-              </div>
-              
-              {/* Mock Dashboard Content */}
-              <div className="relative p-6 space-y-6">
-                {/* EP Score Card */}
-                <div className="flex items-center justify-between p-4 rounded-lg bg-gradient-to-r from-primary/10 to-accent/10 border">
-                  <div>
-                    <p className="text-sm text-muted-foreground mb-1">EP Score</p>
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-4xl font-bold gradient-text">87</span>
-                      <span className="text-sm text-green-500 flex items-center gap-1">
-                        <TrendingUp className="h-3 w-3" />
-                        +5.2%
-                      </span>
-                    </div>
-                  </div>
-                  <div className="h-16 w-16 rounded-full border-4 border-primary flex items-center justify-center animate-pulse-glow">
-                    <Sparkles className="h-6 w-6 text-primary" />
-                  </div>
-                </div>
-                
-                {/* Metrics Grid */}
-                <div className="grid grid-cols-3 gap-4">
-                  <div className="p-4 rounded-lg bg-card border">
-                    <div className="flex items-center gap-2 mb-2">
-                      <TrendingUp className="h-4 w-4 text-chart-1" />
-                      <span className="text-xs text-muted-foreground">Performance</span>
-                    </div>
-                    <p className="text-2xl font-bold">92%</p>
-                  </div>
-                  <div className="p-4 rounded-lg bg-card border">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Heart className="h-4 w-4 text-chart-2" />
-                      <span className="text-xs text-muted-foreground">Wellbeing</span>
-                    </div>
-                    <p className="text-2xl font-bold">84%</p>
-                  </div>
-                  <div className="p-4 rounded-lg bg-card border">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Shield className="h-4 w-4 text-chart-3" />
-                      <span className="text-xs text-muted-foreground">Compliance</span>
-                    </div>
-                    <p className="text-2xl font-bold">98%</p>
-                  </div>
-                </div>
-                
-                {/* AI Insight */}
-                <div className="p-4 rounded-lg border border-primary/30 bg-primary/5">
-                  <div className="flex items-start gap-3">
-                    <div className="h-8 w-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-                      <Sparkles className="h-4 w-4 text-primary" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium mb-1">AI Insight</p>
-                      <p className="text-sm text-muted-foreground">
-                        Engineering team showing early burnout signals. Recommended action: Schedule team check-in.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            {/* Floating Elements */}
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 6, repeat: Infinity }}
-              className="absolute -top-4 -right-4 bg-card border rounded-lg p-3 shadow-lg"
-            >
-              <div className="flex items-center gap-2">
-                <div className="h-8 w-8 rounded-full bg-green-500/20 flex items-center justify-center">
-                  <TrendingUp className="h-4 w-4 text-green-500" />
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground">Productivity</p>
-                  <p className="text-sm font-semibold">+23% this month</p>
-                </div>
-              </div>
-            </motion.div>
-            
-            <motion.div
-              animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 5, repeat: Infinity, delay: 1 }}
-              className="absolute -bottom-4 -left-4 bg-card border rounded-lg p-3 shadow-lg"
-            >
-              <div className="flex items-center gap-2">
-                <div className="h-8 w-8 rounded-full bg-accent/20 flex items-center justify-center">
-                  <Shield className="h-4 w-4 text-accent" />
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground">Risk Level</p>
-                  <p className="text-sm font-semibold text-green-500">Low</p>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        </div>
+        </motion.div>
       </div>
+      
+      {/* Scroll indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5, duration: 1 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+      >
+        <motion.div
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          className="w-6 h-10 rounded-full border-2 border-muted-foreground/30 flex justify-center pt-2"
+        >
+          <motion.div
+            animate={{ y: [0, 12, 0], opacity: [1, 0.3, 1] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+            className="w-1.5 h-1.5 rounded-full bg-muted-foreground/50"
+          />
+        </motion.div>
+      </motion.div>
     </section>
   );
 }
