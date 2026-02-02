@@ -10,9 +10,10 @@ import {
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Activity, Shield, Heart, Brain, Users, Target, Building2, Bot, BarChart3, GraduationCap } from "lucide-react";
+import { Menu, Activity, Shield, Heart, Brain, Users, Target, Building2, Bot, BarChart3, GraduationCap, BookOpen, Handshake, Factory } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+// Combined Platform dropdown: Platform features + Solutions + Industries
 const platformItems = [
   {
     title: "Performance Intelligence",
@@ -38,9 +39,6 @@ const platformItems = [
     description: "The Everperform AI Engine powers predictive analytics",
     icon: Brain,
   },
-];
-
-const solutionsItems = [
   {
     title: "For HR Leaders",
     href: "/solutions#hr",
@@ -58,6 +56,40 @@ const solutionsItems = [
     href: "/solutions#managers",
     description: "Daily guidance to support and develop teams",
     icon: Target,
+  },
+  {
+    title: "Industries",
+    href: "/industries",
+    description: "Tailored solutions for Healthcare, Finance, Manufacturing & more",
+    icon: Factory,
+  },
+];
+
+// Combined Resources dropdown: Resources + Benchmarks + Partners + Learning
+const resourcesItems = [
+  {
+    title: "Resources",
+    href: "/resources",
+    description: "Articles, guides, and research on performance and wellbeing",
+    icon: BookOpen,
+  },
+  {
+    title: "Industry Benchmarks",
+    href: "/industry-benchmarks",
+    description: "Australian workforce statistics and analytics",
+    icon: BarChart3,
+  },
+  {
+    title: "Partners",
+    href: "/partners",
+    description: "Join our partner ecosystem",
+    icon: Handshake,
+  },
+  {
+    title: "Learning",
+    href: "/development",
+    description: "Coaching, training, workshops and advisory services",
+    icon: GraduationCap,
   },
 ];
 
@@ -115,7 +147,7 @@ export function Navigation() {
             <NavigationMenuItem>
               <NavigationMenuTrigger className="bg-transparent" data-testid="nav-trigger-platform">Platform</NavigationMenuTrigger>
               <NavigationMenuContent>
-                <ul className="grid w-[500px] gap-3 p-4 md:grid-cols-2">
+                <ul className="grid w-[550px] gap-3 p-4 md:grid-cols-2">
                   {platformItems.map((item) => (
                     <li key={item.title}>
                       <button
@@ -138,15 +170,15 @@ export function Navigation() {
             </NavigationMenuItem>
 
             <NavigationMenuItem>
-              <NavigationMenuTrigger className="bg-transparent" data-testid="nav-trigger-solutions">Solutions</NavigationMenuTrigger>
+              <NavigationMenuTrigger className="bg-transparent" data-testid="nav-trigger-resources">Resources</NavigationMenuTrigger>
               <NavigationMenuContent>
-                <ul className="grid w-[400px] gap-3 p-4">
-                  {solutionsItems.map((item) => (
+                <ul className="grid w-[450px] gap-3 p-4 md:grid-cols-2">
+                  {resourcesItems.map((item) => (
                     <li key={item.title}>
                       <button
                         onClick={() => handleNavClick(item.href)}
                         className="block w-full text-left select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover-elevate"
-                        data-testid={`link-solution-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
+                        data-testid={`link-resources-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
                       >
                         <div className="flex items-center gap-2">
                           <item.icon className="h-4 w-4 text-primary" />
@@ -160,72 +192,6 @@ export function Navigation() {
                   ))}
                 </ul>
               </NavigationMenuContent>
-            </NavigationMenuItem>
-
-            <NavigationMenuItem>
-              <Link
-                href="/industries"
-                className={cn(
-                  "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-foreground focus:bg-accent/10 focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
-                  location === "/industries" && "bg-accent/10"
-                )}
-                data-testid="nav-link-industries"
-              >
-                Industries
-              </Link>
-            </NavigationMenuItem>
-
-            <NavigationMenuItem>
-              <Link
-                href="/pricing"
-                className={cn(
-                  "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-foreground focus:bg-accent/10 focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
-                  location === "/pricing" && "bg-accent/10"
-                )}
-                data-testid="nav-link-pricing"
-              >
-                Pricing
-              </Link>
-            </NavigationMenuItem>
-
-            <NavigationMenuItem>
-              <Link
-                href="/resources"
-                className={cn(
-                  "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-foreground focus:bg-accent/10 focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
-                  location === "/resources" && "bg-accent/10"
-                )}
-                data-testid="nav-link-resources"
-              >
-                Resources
-              </Link>
-            </NavigationMenuItem>
-
-            <NavigationMenuItem>
-              <Link
-                href="/industry-benchmarks"
-                className={cn(
-                  "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-foreground focus:bg-accent/10 focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
-                  location === "/industry-benchmarks" && "bg-accent/10"
-                )}
-                data-testid="nav-link-benchmarks"
-              >
-                <BarChart3 className="h-4 w-4 mr-1" />
-                Benchmarks
-              </Link>
-            </NavigationMenuItem>
-
-            <NavigationMenuItem>
-              <Link
-                href="/partners"
-                className={cn(
-                  "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-foreground focus:bg-accent/10 focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
-                  location === "/partners" && "bg-accent/10"
-                )}
-                data-testid="nav-link-partners"
-              >
-                Partners
-              </Link>
             </NavigationMenuItem>
 
             <NavigationMenuItem>
@@ -244,15 +210,14 @@ export function Navigation() {
 
             <NavigationMenuItem>
               <Link
-                href="/development"
+                href="/pricing"
                 className={cn(
                   "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-foreground focus:bg-accent/10 focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
-                  location === "/development" && "bg-accent/10"
+                  location === "/pricing" && "bg-accent/10"
                 )}
-                data-testid="nav-link-development"
+                data-testid="nav-link-pricing"
               >
-                <GraduationCap className="h-4 w-4 mr-1" />
-                Development
+                Pricing
               </Link>
             </NavigationMenuItem>
 
@@ -305,8 +270,8 @@ export function Navigation() {
                   ))}
                 </div>
                 <div className="space-y-3">
-                  <h4 className="font-medium text-sm text-muted-foreground">Solutions</h4>
-                  {solutionsItems.map((item) => (
+                  <h4 className="font-medium text-sm text-muted-foreground">Resources</h4>
+                  {resourcesItems.map((item) => (
                     <button
                       key={item.title}
                       onClick={() => {
@@ -322,47 +287,6 @@ export function Navigation() {
                   ))}
                 </div>
                 <Link
-                  href="/industries"
-                  onClick={() => setMobileOpen(false)}
-                  className="py-2 text-sm font-medium"
-                  data-testid="link-mobile-industries"
-                >
-                  Industries
-                </Link>
-                <Link
-                  href="/pricing"
-                  onClick={() => setMobileOpen(false)}
-                  className="py-2 text-sm font-medium"
-                  data-testid="link-mobile-pricing"
-                >
-                  Pricing
-                </Link>
-                <Link
-                  href="/resources"
-                  onClick={() => setMobileOpen(false)}
-                  className="py-2 text-sm font-medium"
-                  data-testid="link-mobile-resources"
-                >
-                  Resources
-                </Link>
-                <Link
-                  href="/industry-benchmarks"
-                  onClick={() => setMobileOpen(false)}
-                  className="py-2 text-sm font-medium flex items-center gap-2"
-                  data-testid="link-mobile-benchmarks"
-                >
-                  <BarChart3 className="h-4 w-4" />
-                  Benchmarks
-                </Link>
-                <Link
-                  href="/partners"
-                  onClick={() => setMobileOpen(false)}
-                  className="py-2 text-sm font-medium"
-                  data-testid="link-mobile-partners"
-                >
-                  Partners
-                </Link>
-                <Link
                   href="/ai-studio"
                   onClick={() => setMobileOpen(false)}
                   className="py-2 text-sm font-medium flex items-center gap-2"
@@ -372,13 +296,12 @@ export function Navigation() {
                   AI Studio
                 </Link>
                 <Link
-                  href="/development"
+                  href="/pricing"
                   onClick={() => setMobileOpen(false)}
-                  className="py-2 text-sm font-medium flex items-center gap-2"
-                  data-testid="link-mobile-development"
+                  className="py-2 text-sm font-medium"
+                  data-testid="link-mobile-pricing"
                 >
-                  <GraduationCap className="h-4 w-4" />
-                  Development
+                  Pricing
                 </Link>
                 <Link
                   href="/about"
