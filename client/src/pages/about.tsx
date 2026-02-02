@@ -46,49 +46,61 @@ const values = [
 const team = [
   {
     name: "Wade Keenan",
-    role: "Co-Founder & CEO",
+    role: "Founder & Chair",
     initials: "WK",
-    bio: "Former HR executive with 20+ years leading people strategy at global organisations.",
+    bio: "Founded Everperform in 2014. 15+ years at Visy Industries. Studied at Stanford & INSEAD. Also founder of Lucent.",
   },
   {
-    name: "Dr. Sarah Chen",
-    role: "Co-Founder & Chief Science Officer",
-    initials: "SC",
-    bio: "PhD in Organisational Psychology. Pioneer in applying AI to workforce analytics.",
+    name: "Will Buckley",
+    role: "Chief Executive Officer",
+    initials: "WB",
+    bio: "Appointed CEO in 2024. Former head of Xero Australia with 15+ years in the accounting industry.",
   },
   {
-    name: "Michael Torres",
-    role: "Chief Technology Officer",
-    initials: "MT",
-    bio: "Former engineering leader at major tech companies. Expert in AI/ML systems at scale.",
+    name: "Daniel Spitty",
+    role: "Chief Product Officer",
+    initials: "DS",
+    bio: "Former CEO. Passionate about scaling early-stage software companies. Co-hosts 'The Performance Experiment' podcast.",
   },
   {
-    name: "Rebecca Liu",
-    role: "VP of Product",
-    initials: "RL",
-    bio: "Product leader with experience building enterprise SaaS platforms for HR.",
+    name: "Tom Boyd",
+    role: "Head of Performance Advisory",
+    initials: "TB",
+    bio: "Focus on high performance & sustainability. Co-hosts 'The Performance Experiment' podcast with Daniel Spitty.",
   },
   {
-    name: "James Park",
-    role: "VP of Sales",
-    initials: "JP",
-    bio: "15+ years selling enterprise software to Fortune 500 HR and compliance teams.",
+    name: "Tim Thompson",
+    role: "Head of Growth & Partnerships",
+    initials: "TT",
+    bio: "Driving strategic partnerships and business growth across the APAC region.",
   },
   {
-    name: "Dr. Amanda Ross",
-    role: "Head of People Science",
-    initials: "AR",
-    bio: "Clinical psychologist and researcher specialising in workplace mental health.",
+    name: "Peta Sitcheff",
+    role: "Professional Development Lead",
+    initials: "PS",
+    bio: "University of Queensland graduate. Expert in coaching, training, and leadership development.",
+  },
+  {
+    name: "Matt Von der Muhll",
+    role: "Executive",
+    initials: "MV",
+    bio: "Dynamic executive specialising in early-stage companies. Based in Melbourne.",
+  },
+  {
+    name: "Roland Spitty",
+    role: "Director",
+    initials: "RS",
+    bio: "Higher management oversight and strategic direction for Everperform.",
   },
 ];
 
 const milestones = [
-  { year: "2020", event: "Founded in Sydney with a vision to transform workforce intelligence" },
-  { year: "2021", event: "Launched beta platform with first enterprise customers" },
-  { year: "2022", event: "Raised seed funding; expanded team to 15 employees" },
-  { year: "2023", event: "Released EP Score and AI Intelligence Engine" },
-  { year: "2024", event: "Achieved SOC 2 Type II certification; 50+ enterprise customers" },
-  { year: "2025", event: "Series A funding; expanding into APAC markets" },
+  { year: "2014", event: "Founded in Melbourne by Wade Keenan with a vision to transform performance measurement" },
+  { year: "2018", event: "Expanded platform with AI-powered analytics and real-time performance insights" },
+  { year: "2021", event: "Launched EP Score methodology and integrated wellbeing metrics" },
+  { year: "2023", event: "Released AI Intelligence Engine with 41+ billion data points" },
+  { year: "2024", event: "Will Buckley appointed CEO; expanded enterprise customer base" },
+  { year: "2025", event: "Launched psychosocial risk management and WHS compliance automation" },
 ];
 
 const certifications = [
@@ -260,7 +272,7 @@ export default function About() {
               </p>
             </motion.div>
             
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
               {team.map((member, index) => (
                 <motion.div
                   key={member.name}
