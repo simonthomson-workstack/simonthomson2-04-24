@@ -115,28 +115,29 @@ export function HeroSection() {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="max-w-4xl mx-auto text-center"
         >
-          {/* Tagline */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg md:text-xl text-muted-foreground mb-6 tracking-wide"
-            data-testid="hero-tagline"
-          >
-            AI-Powered Performance, Wellbeing & Compliance Intelligence
-          </motion.p>
-          
           {/* Main Heading */}
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight mb-8 leading-[1.1]"
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight mb-8 leading-[1.2]"
             data-testid="hero-heading"
           >
-            We create the best signals to improve{" "}
-            <span className="gradient-text">organisational trust</span>
+            <span className="gradient-text">Trust</span> through transparency.{" "}
+            <span className="gradient-text">Performance</span> through insight.
           </motion.h1>
+          
+          {/* Subtitle */}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="text-lg md:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed"
+            data-testid="hero-tagline"
+          >
+            Trust builds psychological safety. Safety builds engagement and wellbeing. 
+            Engagement drives productivity. Together, they create sustainable performance with fewer risks.
+          </motion.p>
           
           {/* CTA Buttons */}
           <motion.div
