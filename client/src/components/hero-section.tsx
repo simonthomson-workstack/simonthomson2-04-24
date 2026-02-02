@@ -158,6 +158,17 @@ export function HeroSection() {
               </Button>
             </Link>
           </motion.div>
+          
+          {/* AI Tagline */}
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.8 }}
+            className="text-sm text-muted-foreground/80 mt-6 max-w-2xl mx-auto"
+            data-testid="hero-ai-tagline"
+          >
+            AI-native intelligence that synthesizes performance, sentiment, and team dynamics — delivering predictive insights and personalised interventions at scale.
+          </motion.p>
         </motion.div>
       </div>
       
