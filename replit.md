@@ -9,7 +9,11 @@ Everperform is an AI-powered workforce intelligence platform that unites perform
 - **Industries** (`/industries`) - 8 industry profiles (Healthcare, Financial Services, Manufacturing, Technology, Government, Professional Services, Retail, Education) with challenges, solutions, and compliance info
 - **Solutions** (`/solutions`) - Role-based solutions for HR Leaders, Board Directors, and People Managers
 - **Pricing** (`/pricing`) - Three-tier pricing structure with feature comparison
-- **Resources** (`/resources`) - 100 curated articles, blogs, and whitepapers from authoritative sources with advanced filtering
+- **Resources** (`/resources`) - 143 curated resources organized into 4 tabs:
+  - Performance (33): HBR, McKinsey, Gallup, Deloitte, SHRM, MIT Sloan
+  - Wellbeing (33): WHO, Beyond Blue, Mental Health Foundation, CDC-NIOSH
+  - Compliance (33): Safe Work Australia, WorkSafe, ISO, OSHA, ILO
+  - Policy (44): Legislations and government resources by country (AU, NZ, UK, CA, US) with AU state subcategories
 - **Partners** (`/partners`) - Partner program page with benefits, partner types (Consulting, Technology, Reseller, Regional), success metrics, and application form
 - **About** (`/about`) - Company story, team, mission, and values
 - **Demo** (`/demo`) - Demo request form with form validation
