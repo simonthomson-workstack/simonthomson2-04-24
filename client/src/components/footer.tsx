@@ -83,7 +83,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-card border-t">
+    <footer className="bg-card/80 backdrop-blur-sm border-t border-border/50">
       <div className="container px-4 md:px-6 py-12 md:py-16">
         {/* Newsletter Section */}
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-12">

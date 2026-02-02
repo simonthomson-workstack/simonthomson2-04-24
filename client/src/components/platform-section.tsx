@@ -131,7 +131,7 @@ export function PlatformSection() {
         
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <div className="flex justify-center mb-8">
-            <TabsList className="grid grid-cols-2 md:grid-cols-4 h-auto p-1">
+            <TabsList className="grid grid-cols-2 md:grid-cols-4 h-auto p-1 bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm border border-white/20 dark:border-white/10">
               {platformTabs.map((tab) => (
                 <TabsTrigger
                   key={tab.id}
@@ -191,7 +191,7 @@ export function PlatformSection() {
                     
                     {/* Visual Side */}
                     <div className="relative">
-                      <Card className="p-6 bg-gradient-to-br from-card to-muted/30">
+                      <Card className="p-6 bg-white/60 dark:bg-slate-800/60 backdrop-blur-md border-white/30 dark:border-white/10">
                         {/* Metrics Row */}
                         <div className="grid grid-cols-3 gap-4 mb-6">
                           {tab.metrics.map((metric) => (
