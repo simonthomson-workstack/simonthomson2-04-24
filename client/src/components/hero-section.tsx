@@ -147,13 +147,13 @@ export function HeroSection() {
             className="flex flex-col sm:flex-row gap-4 justify-center mt-12"
           >
             <Link href="/demo">
-              <Button size="lg" className="text-lg px-8 py-6 gap-2" data-testid="button-hero-demo">
+              <Button size="default" className="gap-2" data-testid="button-hero-demo">
                 Get Started
-                <ArrowRight className="h-5 w-5" />
+                <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
             <Link href="/solutions">
-              <Button variant="outline" size="lg" className="text-lg px-8 py-6" data-testid="button-hero-learn">
+              <Button variant="outline" size="default" data-testid="button-hero-learn">
                 Learn More
               </Button>
             </Link>
