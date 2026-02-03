@@ -567,216 +567,172 @@ function ConvergenceReveal({ selectedPersona, onRestart }: { selectedPersona: Pe
         </motion.p>
       </div>
 
-      {/* Orbital Convergence Visualization */}
-      <div className="relative py-20 md:py-28" data-testid="convergence-orbital">
-        {/* Outer Connection Ring - Animated */}
-        <motion.div
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] md:w-[480px] md:h-[480px] rounded-full border-2 border-dashed border-primary/20"
-          initial={{ scale: 0, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1, rotate: 360 }}
-          transition={{ 
-            scale: { duration: 0.8, delay: 0.3 },
-            rotate: { duration: 60, repeat: Infinity, ease: "linear" }
-          }}
-        />
-        
-        {/* Middle Ring with Pulse */}
-        <motion.div
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[240px] h-[240px] md:w-[360px] md:h-[360px] rounded-full border border-primary/30"
-          initial={{ scale: 0 }}
-          animate={{ scale: [1, 1.02, 1] }}
-          transition={{ 
-            scale: { duration: 3, repeat: Infinity },
-          }}
-        />
-        
-        {/* Data Flow Particles - Animated dots flowing to center */}
-        {[0, 1, 2].map((i) => (
-          <motion.div
-            key={`particle-${i}`}
-            className="absolute left-1/2 top-1/2 w-3 h-3 rounded-full bg-gradient-to-r from-primary to-accent"
-            initial={{ 
-              x: Math.cos((i * 120 - 90) * Math.PI / 180) * 200,
-              y: Math.sin((i * 120 - 90) * Math.PI / 180) * 200,
-              scale: 0.5,
-              opacity: 0
-            }}
-            animate={{
-              x: [
-                Math.cos((i * 120 - 90) * Math.PI / 180) * 200,
-                0
-              ],
-              y: [
-                Math.sin((i * 120 - 90) * Math.PI / 180) * 200,
-                0
-              ],
-              scale: [0.5, 1, 0],
-              opacity: [0, 1, 0]
-            }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              delay: i * 0.7,
-              ease: "easeInOut"
-            }}
-            style={{ marginLeft: "-6px", marginTop: "-6px" }}
-          />
-        ))}
+      {/* Convergence Visualization - Stakeholders Connecting to EP Score */}
+      <div className="relative py-24 md:py-32 min-h-[400px] md:min-h-[500px]" data-testid="convergence-orbital">
         
         {/* Central EP Score Hub */}
         <motion.div 
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-36 md:w-48 md:h-48 z-20"
-          initial={{ scale: 0, rotate: -180 }}
-          animate={{ scale: 1, rotate: 0 }}
-          transition={{ type: "spring", duration: 1, delay: 0.4 }}
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 md:w-40 md:h-40 z-20"
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ type: "spring", duration: 0.8, delay: 0.2 }}
         >
           {/* Glow Effect */}
-          <div className="absolute inset-0 rounded-full bg-gradient-to-br from-violet-500 via-purple-500 to-blue-500 blur-xl opacity-40" />
+          <motion.div 
+            className="absolute inset-0 rounded-full bg-gradient-to-br from-violet-500 via-purple-500 to-blue-500 blur-2xl"
+            animate={{ opacity: [0.3, 0.5, 0.3], scale: [1, 1.1, 1] }}
+            transition={{ duration: 3, repeat: Infinity }}
+          />
           
           {/* Main Hub */}
-          <div className="relative w-full h-full rounded-full bg-gradient-to-br from-violet-500 via-purple-500 to-blue-500 flex items-center justify-center shadow-2xl shadow-violet-500/40">
-            {/* Pulse Rings */}
-            <motion.div
-              className="absolute inset-0 rounded-full border-2 border-white/30"
-              animate={{ scale: [1, 1.3], opacity: [0.5, 0] }}
-              transition={{ duration: 2, repeat: Infinity }}
-            />
-            <motion.div
-              className="absolute inset-0 rounded-full border-2 border-white/20"
-              animate={{ scale: [1, 1.5], opacity: [0.3, 0] }}
-              transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
-            />
-            
+          <div className="relative w-full h-full rounded-full bg-gradient-to-br from-violet-500 via-purple-500 to-blue-500 flex items-center justify-center shadow-2xl shadow-violet-500/50">
             <div className="text-center text-white relative z-10">
-              <Brain className="w-10 h-10 md:w-14 md:h-14 mx-auto mb-2" />
-              <span className="text-lg md:text-2xl font-bold block">EP Score</span>
-              <p className="text-xs md:text-sm opacity-80">Unified Intelligence</p>
+              <Brain className="w-8 h-8 md:w-12 md:h-12 mx-auto mb-1" />
+              <span className="text-sm md:text-xl font-bold block">EP Score</span>
             </div>
           </div>
         </motion.div>
 
-        {/* Stakeholder Nodes - Positioned around the hub */}
+        {/* Stakeholder Icons - Positioned in radius, animating toward center */}
         {Object.values(personas).map((persona, index) => {
           const isSelected = persona.id === selectedPersona.id;
           const angle = (index * 120 - 90) * (Math.PI / 180);
-          const radius = 160; // Distance from center on mobile
-          const radiusMd = 220; // Distance from center on desktop
-          const delay = 0.6 + index * 0.15;
-          
-          // Connection line SVG path
-          const lineEndX = Math.cos(angle) * 80;
-          const lineEndY = Math.sin(angle) * 80;
+          const outerRadius = 140;
+          const innerRadius = 90;
+          const delay = 0.5 + index * 0.2;
           
           return (
-            <motion.div
-              key={persona.id}
-              className="absolute left-1/2 top-1/2 z-10"
-              style={{
-                transform: `translate(-50%, -50%) translate(${Math.cos(angle) * radius}px, ${Math.sin(angle) * radius}px)`,
-              }}
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay, type: "spring" }}
-            >
-              {/* Connection Line to Center */}
+            <div key={persona.id}>
+              {/* Connection Line - SVG for smooth animated line */}
+              <svg
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] md:w-[400px] md:h-[400px] pointer-events-none"
+                style={{ zIndex: 5 }}
+              >
+                <motion.line
+                  x1="50%"
+                  y1="50%"
+                  x2={`${50 + Math.cos(angle) * 35}%`}
+                  y2={`${50 + Math.sin(angle) * 35}%`}
+                  stroke={isSelected ? "rgb(139, 92, 246)" : "rgba(139, 92, 246, 0.4)"}
+                  strokeWidth={isSelected ? 3 : 2}
+                  strokeDasharray="4 4"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ delay: delay + 0.3, duration: 0.6 }}
+                />
+              </svg>
+              
+              {/* Animated particle flowing along the line */}
               <motion.div
-                className="absolute left-1/2 top-1/2 -z-10"
+                className="absolute left-1/2 top-1/2 w-2 h-2 md:w-3 md:h-3 rounded-full z-10"
                 style={{
-                  width: radius + 20,
-                  height: "3px",
-                  background: `linear-gradient(to right, ${isSelected ? "rgb(139, 92, 246)" : "rgb(139, 92, 246, 0.3)"}, transparent)`,
-                  transformOrigin: "left center",
-                  transform: `rotate(${(angle * 180 / Math.PI) + 180}deg)`,
+                  background: `linear-gradient(135deg, ${
+                    index === 0 ? "#8b5cf6" : index === 1 ? "#06b6d4" : "#f59e0b"
+                  }, #a855f7)`,
+                  boxShadow: `0 0 10px ${index === 0 ? "#8b5cf6" : index === 1 ? "#06b6d4" : "#f59e0b"}`,
                 }}
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ delay: delay + 0.3, duration: 0.5 }}
+                animate={{
+                  x: [
+                    Math.cos(angle) * outerRadius,
+                    Math.cos(angle) * 50,
+                    Math.cos(angle) * outerRadius,
+                  ],
+                  y: [
+                    Math.sin(angle) * outerRadius,
+                    Math.sin(angle) * 50,
+                    Math.sin(angle) * outerRadius,
+                  ],
+                  scale: [0.8, 1.2, 0.8],
+                  opacity: [0.6, 1, 0.6],
+                }}
+                transition={{
+                  duration: 2.5,
+                  repeat: Infinity,
+                  delay: index * 0.4,
+                  ease: "easeInOut",
+                }}
               />
               
-              {/* Stakeholder Card */}
-              <div 
-                className={`relative w-28 md:w-40 ${isSelected ? "scale-110" : ""} transition-transform`}
-                style={{ transform: "translate(-50%, -50%)" }}
+              {/* Stakeholder Icon Node */}
+              <motion.div
+                className="absolute left-1/2 top-1/2 z-10"
+                initial={{ 
+                  x: Math.cos(angle) * (outerRadius + 40),
+                  y: Math.sin(angle) * (outerRadius + 40),
+                  scale: 0,
+                  opacity: 0
+                }}
+                animate={{ 
+                  x: Math.cos(angle) * outerRadius,
+                  y: Math.sin(angle) * outerRadius,
+                  scale: 1,
+                  opacity: 1
+                }}
+                transition={{ delay, type: "spring", stiffness: 100 }}
+                style={{ marginLeft: "-32px", marginTop: "-32px" }}
               >
-                <Card className={`${isSelected ? "border-primary shadow-xl shadow-primary/30 ring-2 ring-primary/20" : "border-border/50"} backdrop-blur-sm bg-card/90`}>
-                  <CardContent className="p-3 md:p-4 text-center">
-                    {/* Icon with glow for selected */}
-                    <div className="relative mx-auto mb-2">
-                      {isSelected && (
-                        <motion.div
-                          className={`absolute inset-0 rounded-xl bg-gradient-to-br ${persona.gradient} blur-lg opacity-50`}
-                          animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.3, 0.5] }}
-                          transition={{ duration: 2, repeat: Infinity }}
-                        />
-                      )}
-                      <div className={`relative w-12 h-12 md:w-14 md:h-14 rounded-xl bg-gradient-to-br ${persona.gradient} flex items-center justify-center mx-auto`}>
-                        <persona.icon className={`w-6 h-6 md:w-7 md:h-7 ${persona.color}`} />
-                      </div>
-                    </div>
-                    
-                    <h3 className="font-semibold text-xs md:text-sm mb-1">{persona.title}</h3>
-                    {isSelected && (
-                      <Badge variant="secondary" className="text-[10px] md:text-xs">Your Journey</Badge>
-                    )}
-                  </CardContent>
-                </Card>
+                {/* Pulsing ring for selected */}
+                {isSelected && (
+                  <motion.div
+                    className="absolute inset-0 rounded-2xl border-2 border-primary"
+                    animate={{ scale: [1, 1.3], opacity: [0.8, 0] }}
+                    transition={{ duration: 1.5, repeat: Infinity }}
+                  />
+                )}
                 
-                {/* Need/Insight Label */}
+                {/* Icon Container */}
                 <motion.div
-                  className="mt-2 text-center"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: delay + 0.4 }}
+                  className={`relative w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-gradient-to-br ${persona.gradient} flex items-center justify-center shadow-xl cursor-pointer ${
+                    isSelected ? "ring-4 ring-primary/30" : ""
+                  }`}
+                  animate={isSelected ? { 
+                    scale: [1, 1.05, 1],
+                  } : {}}
+                  transition={{ duration: 2, repeat: Infinity }}
+                  whileHover={{ scale: 1.1 }}
                 >
-                  <p className="text-[10px] md:text-xs text-muted-foreground leading-tight px-1">
-                    {index === 0 && "Strategic Oversight"}
-                    {index === 1 && "Governance & Trust"}
-                    {index === 2 && "Team Connection"}
-                  </p>
+                  <persona.icon className={`w-7 h-7 md:w-9 md:h-9 ${persona.color}`} />
                 </motion.div>
-              </div>
-            </motion.div>
+                
+                {/* Label */}
+                <motion.div
+                  className="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: delay + 0.3 }}
+                >
+                  <span className={`text-xs md:text-sm font-medium ${isSelected ? "text-primary" : "text-muted-foreground"}`}>
+                    {persona.title}
+                  </span>
+                  {isSelected && (
+                    <Badge variant="secondary" className="ml-2 text-[10px]">You</Badge>
+                  )}
+                </motion.div>
+              </motion.div>
+            </div>
           );
         })}
         
-        {/* Three Pillars Orbiting Icons */}
-        {[
-          { icon: TrendingUp, color: "text-violet-500", bg: "bg-violet-500/20", label: "Performance", angle: 30 },
-          { icon: Heart, color: "text-rose-500", bg: "bg-rose-500/20", label: "Wellbeing", angle: 150 },
-          { icon: Shield, color: "text-blue-500", bg: "bg-blue-500/20", label: "Compliance", angle: 270 },
-        ].map((pillar, index) => {
-          const PillarIcon = pillar.icon;
-          const angle = pillar.angle * (Math.PI / 180);
-          const radius = 100;
-          
-          return (
-            <motion.div
-              key={pillar.label}
-              className="absolute left-1/2 top-1/2 z-30"
-              style={{
-                transform: `translate(-50%, -50%) translate(${Math.cos(angle) * radius}px, ${Math.sin(angle) * radius}px)`,
-              }}
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 1 + index * 0.15, type: "spring" }}
-            >
-              <motion.div
-                className={`w-10 h-10 md:w-12 md:h-12 rounded-full ${pillar.bg} flex items-center justify-center shadow-lg border border-white/10`}
-                animate={{ 
-                  y: [0, -4, 0],
-                }}
-                transition={{ 
-                  duration: 2 + index * 0.3, 
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
-              >
-                <PillarIcon className={`w-5 h-5 md:w-6 md:h-6 ${pillar.color}`} />
-              </motion.div>
-            </motion.div>
-          );
-        })}
+        {/* Outer ring indicator */}
+        <motion.div
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] md:w-[380px] md:h-[380px] rounded-full border border-dashed border-primary/20 pointer-events-none"
+          initial={{ scale: 0, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ delay: 0.3, duration: 0.5 }}
+        />
       </div>
+      
+      {/* Labels showing the connection narrative */}
+      <motion.div 
+        className="text-center -mt-8 mb-8"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.5 }}
+      >
+        <p className="text-sm md:text-base text-muted-foreground">
+          Three perspectives. One unified score. Complete visibility.
+        </p>
+      </motion.div>
 
       {/* Unified Message Section */}
       <motion.div
