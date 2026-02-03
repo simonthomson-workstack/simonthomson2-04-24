@@ -231,16 +231,38 @@ export function HeroSection() {
               </motion.div>
             </div>
 
-            {/* Floating decorative elements */}
+            {/* Floating decorative elements - orbiting around card */}
             <motion.div
-              animate={{ y: [-5, 5, -5] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -top-4 -right-4 h-20 w-20 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 blur-xl"
+              animate={{ 
+                x: [0, 30, 50, 30, 0, -30, -50, -30, 0],
+                y: [-20, -10, 20, 50, 60, 50, 20, -10, -20],
+              }}
+              transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -top-6 right-1/4 h-16 w-16 rounded-full bg-gradient-to-br from-primary/30 to-accent/20 blur-xl"
             />
             <motion.div
-              animate={{ y: [5, -5, 5] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-              className="absolute -bottom-6 -left-6 h-24 w-24 rounded-xl bg-gradient-to-tr from-accent/20 to-primary/20 blur-xl"
+              animate={{ 
+                x: [0, -40, -60, -40, 0, 40, 60, 40, 0],
+                y: [30, 50, 30, -20, -40, -20, 30, 50, 30],
+              }}
+              transition={{ duration: 15, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+              className="absolute bottom-1/4 -left-8 h-20 w-20 rounded-full bg-gradient-to-tr from-accent/30 to-primary/20 blur-xl"
+            />
+            <motion.div
+              animate={{ 
+                x: [20, 40, 20, -20, -40, -20, 20],
+                y: [0, -30, -50, -30, 0, 30, 0],
+              }}
+              transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+              className="absolute top-1/3 -right-6 h-14 w-14 rounded-full bg-gradient-to-bl from-chart-2/25 to-primary/15 blur-xl"
+            />
+            <motion.div
+              animate={{ 
+                x: [-10, 20, 40, 20, -10, -40, -60, -40, -10],
+                y: [40, 60, 40, 10, -10, 10, 40, 60, 40],
+              }}
+              transition={{ duration: 18, repeat: Infinity, ease: "easeInOut", delay: 3 }}
+              className="absolute -bottom-4 right-1/3 h-12 w-12 rounded-full bg-gradient-to-tl from-chart-3/25 to-accent/15 blur-xl"
             />
           </motion.div>
         </div>
