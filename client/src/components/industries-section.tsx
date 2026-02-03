@@ -75,30 +75,9 @@ const industries = [
   },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.08,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.4,
-    },
-  },
-};
-
 export function IndustriesSection() {
   return (
-    <section className="py-20 md:py-28 relative overflow-hidden" id="industries">
+    <section className="py-16 md:py-20 relative overflow-hidden" id="industries">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent" />
       
       <div className="container px-4 md:px-6 relative">
@@ -107,7 +86,7 @@ export function IndustriesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-12"
+          className="text-center mb-10"
         >
           <Badge variant="outline" className="mb-4 border-primary/30" data-testid="badge-industries">
             <Sparkles className="mr-2 h-3 w-3" />
@@ -117,47 +96,60 @@ export function IndustriesSection() {
             Trusted across industries
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            From healthcare to technology, Everperform delivers tailored workforce intelligence 
-            that addresses the unique challenges of each sector.
+            Tailored workforce intelligence for every sector.
           </p>
         </motion.div>
+      </div>
 
+      {/* Carousel Container */}
+      <div className="relative">
+        {/* Fade edges */}
+        <div className="absolute left-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
+        
+        {/* Scrolling container */}
         <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10"
+          className="flex gap-4 py-2"
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{
+            x: {
+              repeat: Infinity,
+              repeatType: "loop",
+              duration: 30,
+              ease: "linear",
+            },
+          }}
         >
-          {industries.map((industry) => (
-            <motion.div key={industry.name} variants={itemVariants}>
-              <Link href="/industries">
-                <Card 
-                  className="hover-elevate cursor-pointer group h-full"
-                  data-testid={`industry-card-${industry.name.toLowerCase().replace(/\s+/g, '-')}`}
-                >
-                  <CardContent className="p-4 md:p-6">
-                    <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${industry.color} flex items-center justify-center mb-3 group-hover:scale-105 transition-transform`}>
-                      <industry.icon className={`h-6 w-6 ${industry.iconColor}`} />
-                    </div>
-                    <h3 className="font-semibold text-sm md:text-base mb-1">{industry.name}</h3>
-                    <p className="text-xs md:text-sm text-muted-foreground">{industry.tagline}</p>
-                  </CardContent>
-                </Card>
-              </Link>
-            </motion.div>
+          {/* Double the industries for seamless loop */}
+          {[...industries, ...industries].map((industry, index) => (
+            <Link key={`${industry.name}-${index}`} href="/industries">
+              <Card 
+                className="hover-elevate cursor-pointer group flex-shrink-0 w-56"
+                data-testid={`industry-card-${industry.name.toLowerCase().replace(/\s+/g, '-')}-${index}`}
+              >
+                <CardContent className="p-5">
+                  <div className={`w-11 h-11 rounded-lg bg-gradient-to-br ${industry.color} flex items-center justify-center mb-3 group-hover:scale-105 transition-transform`}>
+                    <industry.icon className={`h-5 w-5 ${industry.iconColor}`} />
+                  </div>
+                  <h3 className="font-semibold text-sm mb-1">{industry.name}</h3>
+                  <p className="text-xs text-muted-foreground">{industry.tagline}</p>
+                </CardContent>
+              </Card>
+            </Link>
           ))}
         </motion.div>
+      </div>
 
+      <div className="container px-4 md:px-6 relative">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="text-center"
+          className="text-center mt-10"
         >
           <Link href="/industries">
-            <Button variant="outline" size="lg" data-testid="button-view-industries">
+            <Button variant="outline" data-testid="button-view-industries">
               Explore all industries
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
