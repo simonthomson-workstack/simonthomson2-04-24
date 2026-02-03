@@ -36,10 +36,7 @@ export function CTASection() {
         className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl"
       />
 
-      <motion.div
-        className="container relative px-4 md:px-6"
-        style={{ scale: contentScale }}
-      >
+      <motion.div className="container relative px-4 md:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
