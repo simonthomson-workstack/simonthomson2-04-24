@@ -20,6 +20,8 @@ Everperform is an AI-powered workforce intelligence platform that unites perform
 - **Development** (`/development`) - Professional development services including coaching, training, workshops, keynote speaking, and advisory services
 - **About** (`/about`) - Company story, team, mission, and values
 - **Demo** (`/demo`) - Demo request form with form validation
+- **Discover** (`/discover`) - Interactive persona-based journey guiding users (HR Leader, Board Director, People Manager) through the three pillars from their perspective, culminating in a convergence reveal showing how all stakeholders connect through the EP Score
+- **Implementation Journey** (`/implementation-journey`) - Landscape timeline visualization showing change management process for deploying Everperform, with animated phases, milestones above the line, stakeholder value outcomes below, and the Trust Equation
 
 ## User Preferences
 
@@ -34,7 +36,7 @@ Preferred communication style: Simple, everyday language.
 - **State Management**: TanStack React Query for server state
 - **Styling**: Tailwind CSS with CSS variables for theming (light/dark mode support)
 - **UI Components**: shadcn/ui component library (Radix UI primitives with custom styling)
-- **Animations**: Framer Motion for page transitions and interactions
+- **Animations**: Framer Motion for page transitions, interactions, and parallax scroll effects (using useScroll/useTransform hooks)
 - **Forms**: React Hook Form with Zod validation (shared schemas between client/server)
 
 ### Backend Architecture
@@ -73,6 +75,7 @@ Preferred communication style: Simple, everyday language.
 - **Schema-First Validation**: Drizzle schemas generate both TypeScript types and Zod validators
 - **Path Aliases**: `@/` for client code, `@shared/` for shared code
 - **Theme System**: CSS custom properties with light/dark mode toggle
+- **Parallax Effects**: Section-based parallax using Framer Motion's useScroll/useTransform hooks; background elements (blurred gradient blobs) move at different speeds than content to create depth; hero section has multi-layer cloud parallax with fade effects
 
 ## External Dependencies
 
@@ -96,36 +99,3 @@ Preferred communication style: Simple, everyday language.
 - **recharts**: Data visualization charts
 - **vaul**: Drawer component
 - **input-otp**: OTP input handling
-
-## Design System
-
-### Everperform Design System Integration
-The site implements the Everperform Design System with the following tokens:
-
-**Typography:**
-- Primary font: Open Sans (fallback for Open Sauce One)
-- Monospace: Courier New
-- Typography scale utilities: `.text-display-1`, `.text-display-2`, `.text-heading-1` through `.text-heading-4`, `.text-body`, `.text-body-large`, `.text-body-small`
-
-**Brand Palette (CSS variables):**
-- `--brand-50` through `--brand-950`: Purple/indigo brand colors
-- `--brand-600`: Primary brand color (#3831FA equivalent)
-- Dark mode equivalents for all brand colors
-
-**Design Tokens:**
-- Text colors: `--text-primary`, `--text-subtle`, `--text-placeholder`, `--text-reverse`
-- Background: `--background-2`, `--background-3`, `--background-panel`
-- Borders: `--border-lowContrast`, `--border-mediumContrast`, `--border-highContrast`
-- Shadows: `--shadow-soft`, `--shadow-breadcrumb`
-- Spacing: Modal sizes from 384px to 704px
-
-**Utility Classes:**
-- Gradients: `.gradient-ai-summary`, `.gradient-reports-paywall`
-- Shadows: `.shadow-soft`, `.shadow-breadcrumb`
-- Transitions: `.transition-default` (200ms), `.transition-expand` (300ms)
-- Glass effects: `.glass`, `.glass-heavy`, `.glass-card`, `.glass-nav`, `.glass-button`
-
-**Apple Glass Mode:**
-- Frosted glass aesthetic with backdrop-blur (12px-24px)
-- Semi-transparent backgrounds with subtle borders
-- Applied to navigation, cards, dropdowns, footer

@@ -8,15 +8,16 @@
 
 /* LIGHT MODE - Everperform Design System */
 :root {
-  --button-outline: rgba(0,0,0, .08);
-  --badge-outline: rgba(0,0,0, .04);
+  --button-outline: rgba(0, 0, 0, .08);
+  --badge-outline: rgba(0, 0, 0, .04);
 
   /* Automatic computation of border around primary / danger buttons */
-  --opaque-button-border-intensity: -8; /* In terms of percentages */
+  --opaque-button-border-intensity: -8;
+  /* In terms of percentages */
 
   /* Backgrounds applied on top of other backgrounds when hovered/active */
-  --elevate-1: rgba(0,0,0, .02);
-  --elevate-2: rgba(0,0,0, .05);
+  --elevate-1: rgba(0, 0, 0, .02);
+  --elevate-2: rgba(0, 0, 0, .05);
 
   /* Glass effect variables */
   --glass-bg: rgba(255, 255, 255, 0.7);
@@ -90,7 +91,7 @@
 
   --input: 214 32% 91%;
   --ring: 243 95% 59%;
-  
+
   /* Chart colors - Performance, Wellbeing, Compliance triangle */
   --chart-1: 243 95% 59%;
   --chart-2: 187 92% 42%;
@@ -102,7 +103,7 @@
   --font-sans: 'Open Sauce One', 'Open Sans', 'Plus Jakarta Sans', 'Inter', sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: 'Courier New', Menlo, monospace;
-  
+
   /* Everperform Brand Palette - brand-600 is #3831FA (243 95% 59%) */
   --brand-50: 243 100% 97%;
   --brand-100: 243 100% 93%;
@@ -116,33 +117,33 @@
   --brand-900: 243 76% 35%;
   --brand-950: 243 85% 20%;
   --brand-secondary: 240 100% 10%;
-  
+
   /* Text colors from design system: #020617, #475569 */
   --text-primary: 222 84% 5%;
   --text-subtle: 215 16% 47%;
   --text-placeholder: 215 16% 47%;
   --text-reverse: 0 0% 100%;
-  
+
   /* Background tokens: #FFFFFF, #F8FAFC, #fbfbf9 */
   --background-2: 210 40% 98%;
   --background-3: 240 100% 10%;
   --background-panel: 40 20% 98%;
-  
+
   /* Border tokens: #e9eae6, #CBD5E1 */
   --border-lowContrast: 40 13% 91%;
   --border-mediumContrast: 214 32% 91%;
   --border-highContrast: 222 84% 5%;
-  
+
   /* Feedback colors */
   --error: 0 84% 50%;
-  
+
   /* Gradient endpoint tokens */
   --gradient-pink: 300 100% 98%;
-  
+
   /* Design system shadows */
   --shadow-soft: 0px 1px 12px rgba(0, 0, 0, 0.05);
   --shadow-breadcrumb: 0px 1px 2px -1px rgba(0, 0, 0, 0.10), 0px 1px 3px rgba(0, 0, 0, 0.10);
-  
+
   /* Spacing tokens */
   --spacing-compact: 56px;
   --spacing-sidenav: 200px;
@@ -151,8 +152,10 @@
   --spacing-modal-md: 512px;
   --spacing-modal-lg: 640px;
   --spacing-modal-xl: 704px;
-  --radius: 0.5rem; /* 8px */
-  --radius-lg: 1rem; /* 16px */
+  --radius: 0.5rem;
+  /* 8px */
+  --radius-lg: 1rem;
+  /* 16px */
   --shadow-2xs: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
   --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
@@ -163,7 +166,7 @@
   --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
-  
+
   /* Disabled state color */
   --disabled: 214 32% 91%;
 
@@ -199,14 +202,15 @@
 }
 
 .dark {
-  --button-outline: rgba(255,255,255, .08);
-  --badge-outline: rgba(255,255,255, .04);
+  --button-outline: rgba(255, 255, 255, .08);
+  --badge-outline: rgba(255, 255, 255, .04);
 
-  --opaque-button-border-intensity: 9;  /* In terms of percentages */
+  --opaque-button-border-intensity: 9;
+  /* In terms of percentages */
 
   /* Backgrounds applied on top of other backgrounds when hovered/active */
-  --elevate-1: rgba(255,255,255, .03);
-  --elevate-2: rgba(255,255,255, .07);
+  --elevate-1: rgba(255, 255, 255, .03);
+  --elevate-2: rgba(255, 255, 255, .07);
 
   /* Glass effect variables - Dark mode */
   --glass-bg: rgba(20, 20, 35, 0.75);
@@ -277,7 +281,7 @@
   /* Used as the border around inputs. Dark mode: Should be a border that is light enough to have high contrast when rendered on a --card background. More contrast than standard --border */
   --input: 217 33% 25%;
   --ring: 243 95% 65%;
-  
+
   /* Chart colors - Performance, Wellbeing, Compliance triangle */
   --chart-1: 243 95% 65%;
   --chart-2: 187 92% 50%;
@@ -307,32 +311,33 @@
   --brand-900: 243 76% 45%;
   --brand-950: 243 85% 30%;
   --brand-secondary: 240 80% 20%;
-  
+
   /* Text colors - Dark Mode */
   --text-primary: 210 40% 98%;
   --text-subtle: 215 20% 65%;
   --text-placeholder: 215 16% 55%;
   --text-reverse: 222 84% 5%;
-  
+
   /* Background tokens - Dark Mode */
   --background-2: 230 35% 10%;
   --background-3: 240 80% 20%;
   --background-panel: 230 30% 12%;
-  
+
   /* Border tokens - Dark Mode */
   --border-lowContrast: 230 20% 20%;
   --border-mediumContrast: 230 25% 30%;
   --border-highContrast: 210 40% 90%;
-  
+
   /* Design system shadows - Dark Mode */
   --shadow-soft: 0px 1px 12px rgba(0, 0, 0, 0.2);
   --shadow-breadcrumb: 0px 1px 2px -1px rgba(0, 0, 0, 0.25), 0px 1px 3px rgba(0, 0, 0, 0.25);
-  
+
   /* Gradient endpoint tokens - Dark Mode */
   --gradient-pink: 300 50% 25%;
-  
+
   /* Disabled state color - Dark Mode */
   --disabled: 230 20% 25%;
+
 }
 
 @layer base {
@@ -343,7 +348,7 @@
   body {
     @apply font-sans antialiased bg-background text-foreground;
   }
-  
+
   html {
     scroll-behavior: smooth;
   }
@@ -459,23 +464,23 @@
   .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
     inset: -1px;
   }
-  
+
   /* Gradient text utility - using Everperform brand-600 (#3831FA) */
   .gradient-text {
     @apply bg-clip-text text-transparent;
     background-image: linear-gradient(135deg, hsl(243 95% 59%) 0%, hsl(187 92% 42%) 100%);
   }
-  
+
   /* Hero gradient background - using Everperform brand colors */
   .hero-gradient {
     background: linear-gradient(135deg, hsl(243 95% 59% / 0.1) 0%, hsl(187 92% 42% / 0.05) 50%, transparent 100%);
   }
-  
+
   /* Animated gradient border - using Everperform brand colors */
   .gradient-border {
     position: relative;
   }
-  
+
   .gradient-border::before {
     content: "";
     position: absolute;
@@ -488,23 +493,37 @@
     -webkit-mask-composite: xor;
     mask-composite: exclude;
   }
-  
+
   /* Floating animation */
   @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
   }
-  
+
   .animate-float {
     animation: float 6s ease-in-out infinite;
   }
-  
+
   /* Pulse glow animation - using Everperform brand-600 */
   @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 20px hsl(243 95% 59% / 0.3); }
-    50% { box-shadow: 0 0 40px hsl(243 95% 59% / 0.5); }
+
+    0%,
+    100% {
+      box-shadow: 0 0 20px hsl(243 95% 59% / 0.3);
+    }
+
+    50% {
+      box-shadow: 0 0 40px hsl(243 95% 59% / 0.5);
+    }
   }
-  
+
   .animate-pulse-glow {
     animation: pulse-glow 3s ease-in-out infinite;
   }
@@ -556,13 +575,13 @@
 
   /* Subtle inner glow for glass elements */
   .glass-glow {
-    box-shadow: 
+    box-shadow:
       inset 0 1px 1px rgba(255, 255, 255, 0.1),
       0 8px 32px rgba(0, 0, 0, 0.08);
   }
 
   .dark .glass-glow {
-    box-shadow: 
+    box-shadow:
       inset 0 1px 1px rgba(255, 255, 255, 0.05),
       0 8px 32px rgba(0, 0, 0, 0.3);
   }
@@ -642,4 +661,5 @@
   .btn-pill {
     @apply rounded-full;
   }
+
 }

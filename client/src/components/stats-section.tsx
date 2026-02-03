@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { useRef, useEffect, useState } from "react";
 
+
 function AnimatedNumber({ value, prefix, suffix, className }: { value: number; prefix: string; suffix: string; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true });
@@ -208,7 +209,7 @@ export function StatsSection() {
         >
           Data from PwC, Safe Work Australia, AICD, Gartner (2023–24)
         </motion.p>
-      </div>
+      </motion.div>
     </section>
   );
 }

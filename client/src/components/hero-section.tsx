@@ -1,7 +1,15 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Activity, Heart, Shield, TrendingUp, Users, CheckCircle2 } from "lucide-react";
+import {
+  ArrowRight,
+  Activity,
+  Heart,
+  Shield,
+  TrendingUp,
+  Users,
+  CheckCircle2,
+} from "lucide-react";
 import { motion } from "framer-motion";
 
 export function HeroSection() {
@@ -17,7 +25,12 @@ export function HeroSection() {
         />
         <motion.div
           animate={{ opacity: [0.2, 0.4, 0.2] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 2,
+          }}
           className="absolute bottom-0 left-0 w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-accent/15 to-transparent blur-[100px]"
         />
       </div>
@@ -59,8 +72,9 @@ export function HeroSection() {
               className="text-lg md:text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed"
               data-testid="hero-tagline"
             >
-              Unite performance, wellbeing, and compliance into a single metric. 
-              Make faster decisions with AI that predicts risks before they happen.
+              Unite performance, wellbeing, and compliance into a single metric.
+              Make faster decisions with AI that predicts risks before they
+              happen.
             </motion.p>
 
             {/* Trust indicators */}
@@ -92,7 +106,11 @@ export function HeroSection() {
               className="flex flex-col sm:flex-row gap-4"
             >
               <Link href="/demo">
-                <Button size="lg" className="gap-2 w-full sm:w-auto" data-testid="button-hero-demo">
+                <Button
+                  size="lg"
+                  className="gap-2 w-full sm:w-auto"
+                  data-testid="button-hero-demo"
+                >
                   Start Free Trial
                   <ArrowRight className="h-4 w-4" />
                 </Button>
@@ -106,20 +124,25 @@ export function HeroSection() {
               transition={{ duration: 0.6, delay: 0.7 }}
               className="mt-10 pt-8 border-t border-border/50"
             >
-              <p className="text-sm text-muted-foreground mb-3">Trusted by forward-thinking teams</p>
+              <p className="text-sm text-muted-foreground mb-3">
+                Trusted by forward-thinking teams
+              </p>
               <div className="flex items-center gap-6 flex-wrap">
                 <div className="flex items-center gap-2">
                   <Users className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-sm font-medium">50,000+ employees monitored</span>
+                  <span className="text-sm font-medium">
+                    50,000+ employees monitored
+                  </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <TrendingUp className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-sm font-medium">34% risk reduction</span>
+                  <span className="text-sm font-medium">
+                    34% risk reduction
+                  </span>
                 </div>
               </div>
             </motion.div>
           </motion.div>
-
           {/* Right Column - EP Score Visual */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
@@ -132,10 +155,15 @@ export function HeroSection() {
               {/* Header */}
               <div className="flex items-center justify-between mb-8">
                 <div>
-                  <p className="text-sm text-muted-foreground mb-1">Organisation Health</p>
+                  <p className="text-sm text-muted-foreground mb-1">
+                    Organisation Health
+                  </p>
                   <h3 className="text-xl font-semibold">EP Score Overview</h3>
                 </div>
-                <Badge variant="secondary" className="bg-chart-2/10 text-chart-2 border-chart-2/20">
+                <Badge
+                  variant="secondary"
+                  className="bg-chart-2/10 text-chart-2 border-chart-2/20"
+                >
                   Live
                 </Badge>
               </div>
@@ -150,7 +178,9 @@ export function HeroSection() {
                 <div className="relative">
                   <div className="h-40 w-40 md:h-48 md:w-48 rounded-full bg-gradient-to-br from-primary via-primary/80 to-accent flex items-center justify-center shadow-lg">
                     <div className="h-32 w-32 md:h-40 md:w-40 rounded-full bg-card flex flex-col items-center justify-center">
-                      <span className="text-xs text-muted-foreground uppercase tracking-wide">EP Score</span>
+                      <span className="text-xs text-muted-foreground uppercase tracking-wide">
+                        EP Score
+                      </span>
                       <motion.span
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -219,7 +249,8 @@ export function HeroSection() {
                 <p className="text-sm">
                   <span className="font-medium text-primary">AI Insight:</span>{" "}
                   <span className="text-muted-foreground">
-                    Engineering team shows early burnout signals. Recommended: Review workload distribution.
+                    Engineering team shows early burnout signals. Recommended:
+                    Review workload distribution.
                   </span>
                 </p>
               </motion.div>
@@ -227,7 +258,7 @@ export function HeroSection() {
 
             {/* Floating decorative elements - orbiting around card */}
             <motion.div
-              animate={{ 
+              animate={{
                 x: [0, 30, 50, 30, 0, -30, -50, -30, 0],
                 y: [-20, -10, 20, 50, 60, 50, 20, -10, -20],
               }}
@@ -235,27 +266,42 @@ export function HeroSection() {
               className="absolute -top-6 right-1/4 h-16 w-16 rounded-full bg-gradient-to-br from-primary/30 to-accent/20 blur-xl"
             />
             <motion.div
-              animate={{ 
+              animate={{
                 x: [0, -40, -60, -40, 0, 40, 60, 40, 0],
                 y: [30, 50, 30, -20, -40, -20, 30, 50, 30],
               }}
-              transition={{ duration: 15, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+              transition={{
+                duration: 15,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: 2,
+              }}
               className="absolute bottom-1/4 -left-8 h-20 w-20 rounded-full bg-gradient-to-tr from-accent/30 to-primary/20 blur-xl"
             />
             <motion.div
-              animate={{ 
+              animate={{
                 x: [20, 40, 20, -20, -40, -20, 20],
                 y: [0, -30, -50, -30, 0, 30, 0],
               }}
-              transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+              transition={{
+                duration: 10,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: 1,
+              }}
               className="absolute top-1/3 -right-6 h-14 w-14 rounded-full bg-gradient-to-bl from-chart-2/25 to-primary/15 blur-xl"
             />
             <motion.div
-              animate={{ 
+              animate={{
                 x: [-10, 20, 40, 20, -10, -40, -60, -40, -10],
                 y: [40, 60, 40, 10, -10, 10, 40, 60, 40],
               }}
-              transition={{ duration: 18, repeat: Infinity, ease: "easeInOut", delay: 3 }}
+              transition={{
+                duration: 18,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: 3,
+              }}
               className="absolute -bottom-4 right-1/3 h-12 w-12 rounded-full bg-gradient-to-tl from-chart-3/25 to-accent/15 blur-xl"
             />
           </motion.div>

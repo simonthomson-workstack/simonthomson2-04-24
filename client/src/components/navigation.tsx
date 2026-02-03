@@ -10,7 +10,23 @@ import {
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Activity, Shield, Heart, Brain, Users, Target, Building2, Bot, BarChart3, GraduationCap, BookOpen, Handshake, Factory } from "lucide-react";
+import {
+  Menu,
+  Activity,
+  Shield,
+  Heart,
+  Brain,
+  Users,
+  Target,
+  Building2,
+  Bot,
+  BarChart3,
+  GraduationCap,
+  BookOpen,
+  Handshake,
+  Factory,
+  Compass,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // Combined Platform dropdown: Platform features + Solutions + Industries
@@ -18,7 +34,8 @@ const platformItems = [
   {
     title: "Performance Intelligence",
     href: "/#platform",
-    description: "Measure and optimize team performance with AI-driven insights",
+    description:
+      "Measure and optimize team performance with AI-driven insights",
     icon: Activity,
   },
   {
@@ -60,8 +77,15 @@ const platformItems = [
   {
     title: "Industries",
     href: "/industries",
-    description: "Tailored solutions for Healthcare, Finance, Manufacturing & more",
+    description:
+      "Tailored solutions for Healthcare, Finance, Manufacturing & more",
     icon: Factory,
+  },
+  {
+    title: "Implementation Journey",
+    href: "/implementation-journey",
+    description: "Change management roadmap for deploying Everperform",
+    icon: Target,
   },
 ];
 
@@ -124,20 +148,45 @@ export function Navigation() {
   return (
     <header className="fixed top-0 z-50 w-full glass-nav">
       <div className="container flex h-16 items-center justify-between gap-4 px-4 md:px-6">
-        <Link href="/" className="flex items-center gap-3" data-testid="link-logo">
+        <Link
+          href="/"
+          className="flex items-center gap-3"
+          data-testid="link-logo"
+        >
           <div className="flex items-center gap-3">
             {/* Circular ring logo - Everperform brand-600 (#3831FA) */}
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
               <defs>
-                <linearGradient id="logoGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                <linearGradient
+                  id="logoGradient"
+                  x1="0%"
+                  y1="100%"
+                  x2="100%"
+                  y2="0%"
+                >
                   <stop offset="0%" stopColor="#3831FA" />
                   <stop offset="50%" stopColor="#5B55FB" />
                   <stop offset="100%" stopColor="#8380FC" />
                 </linearGradient>
               </defs>
-              <circle cx="16" cy="16" r="12" stroke="url(#logoGradient)" strokeWidth="7" fill="none" />
+              <circle
+                cx="16"
+                cy="16"
+                r="12"
+                stroke="url(#logoGradient)"
+                strokeWidth="7"
+                fill="none"
+              />
             </svg>
-            <span className="text-xs font-normal tracking-[0.2em] text-primary dark:text-primary uppercase">Everperform</span>
+            <span className="text-xs font-normal tracking-[0.2em] text-primary dark:text-primary uppercase">
+              Everperform
+            </span>
           </div>
         </Link>
 
@@ -145,7 +194,12 @@ export function Navigation() {
         <NavigationMenu className="hidden lg:flex">
           <NavigationMenuList>
             <NavigationMenuItem>
-              <NavigationMenuTrigger className="bg-transparent" data-testid="nav-trigger-platform">Platform</NavigationMenuTrigger>
+              <NavigationMenuTrigger
+                className="bg-transparent"
+                data-testid="nav-trigger-platform"
+              >
+                Platform
+              </NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid w-[550px] gap-3 p-4 md:grid-cols-2">
                   {platformItems.map((item) => (
@@ -153,11 +207,13 @@ export function Navigation() {
                       <button
                         onClick={() => handleNavClick(item.href)}
                         className="block w-full text-left select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover-elevate"
-                        data-testid={`link-platform-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
+                        data-testid={`link-platform-${item.title.toLowerCase().replace(/\s+/g, "-")}`}
                       >
                         <div className="flex items-center gap-2">
                           <item.icon className="h-4 w-4 text-primary" />
-                          <div className="text-sm font-medium leading-none">{item.title}</div>
+                          <div className="text-sm font-medium leading-none">
+                            {item.title}
+                          </div>
                         </div>
                         <p className="line-clamp-2 text-sm leading-snug text-muted-foreground mt-1">
                           {item.description}
@@ -170,7 +226,12 @@ export function Navigation() {
             </NavigationMenuItem>
 
             <NavigationMenuItem>
-              <NavigationMenuTrigger className="bg-transparent" data-testid="nav-trigger-resources">Resources</NavigationMenuTrigger>
+              <NavigationMenuTrigger
+                className="bg-transparent"
+                data-testid="nav-trigger-resources"
+              >
+                Resources
+              </NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid w-[450px] gap-3 p-4 md:grid-cols-2">
                   {resourcesItems.map((item) => (
@@ -178,11 +239,13 @@ export function Navigation() {
                       <button
                         onClick={() => handleNavClick(item.href)}
                         className="block w-full text-left select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover-elevate"
-                        data-testid={`link-resources-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
+                        data-testid={`link-resources-${item.title.toLowerCase().replace(/\s+/g, "-")}`}
                       >
                         <div className="flex items-center gap-2">
                           <item.icon className="h-4 w-4 text-primary" />
-                          <div className="text-sm font-medium leading-none">{item.title}</div>
+                          <div className="text-sm font-medium leading-none">
+                            {item.title}
+                          </div>
                         </div>
                         <p className="line-clamp-2 text-sm leading-snug text-muted-foreground mt-1">
                           {item.description}
@@ -199,7 +262,7 @@ export function Navigation() {
                 href="/ai-studio"
                 className={cn(
                   "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-foreground focus:bg-accent/10 focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
-                  location === "/ai-studio" && "bg-accent/10"
+                  location === "/ai-studio" && "bg-accent/10",
                 )}
                 data-testid="nav-link-ai-studio"
               >
@@ -210,10 +273,24 @@ export function Navigation() {
 
             <NavigationMenuItem>
               <Link
+                href="/discover"
+                className={cn(
+                  "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-foreground focus:bg-accent/10 focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
+                  location === "/discover" && "bg-accent/10",
+                )}
+                data-testid="nav-link-discover"
+              >
+                <Compass className="h-4 w-4 mr-1" />
+                Discover
+              </Link>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem>
+              <Link
                 href="/pricing"
                 className={cn(
                   "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-foreground focus:bg-accent/10 focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
-                  location === "/pricing" && "bg-accent/10"
+                  location === "/pricing" && "bg-accent/10",
                 )}
                 data-testid="nav-link-pricing"
               >
@@ -226,7 +303,7 @@ export function Navigation() {
                 href="/about"
                 className={cn(
                   "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-foreground focus:bg-accent/10 focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
-                  location === "/about" && "bg-accent/10"
+                  location === "/about" && "bg-accent/10",
                 )}
                 data-testid="nav-link-about"
               >
@@ -245,7 +322,11 @@ export function Navigation() {
           {/* Mobile Menu */}
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild className="lg:hidden">
-              <Button variant="ghost" size="icon" data-testid="button-mobile-menu">
+              <Button
+                variant="ghost"
+                size="icon"
+                data-testid="button-mobile-menu"
+              >
                 <Menu className="h-5 w-5" />
                 <span className="sr-only">Toggle menu</span>
               </Button>
@@ -253,7 +334,9 @@ export function Navigation() {
             <SheetContent side="right" className="w-[300px] sm:w-[400px]">
               <nav className="flex flex-col gap-4 mt-8">
                 <div className="space-y-3">
-                  <h4 className="font-medium text-sm text-muted-foreground">Platform</h4>
+                  <h4 className="font-medium text-sm text-muted-foreground">
+                    Platform
+                  </h4>
                   {platformItems.map((item) => (
                     <button
                       key={item.title}
@@ -262,7 +345,7 @@ export function Navigation() {
                         setMobileOpen(false);
                       }}
                       className="flex items-center gap-3 py-2 text-sm w-full text-left"
-                      data-testid={`link-mobile-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
+                      data-testid={`link-mobile-${item.title.toLowerCase().replace(/\s+/g, "-")}`}
                     >
                       <item.icon className="h-4 w-4 text-primary" />
                       {item.title}
@@ -270,7 +353,9 @@ export function Navigation() {
                   ))}
                 </div>
                 <div className="space-y-3">
-                  <h4 className="font-medium text-sm text-muted-foreground">Resources</h4>
+                  <h4 className="font-medium text-sm text-muted-foreground">
+                    Resources
+                  </h4>
                   {resourcesItems.map((item) => (
                     <button
                       key={item.title}
@@ -279,7 +364,7 @@ export function Navigation() {
                         setMobileOpen(false);
                       }}
                       className="flex items-center gap-3 py-2 text-sm w-full text-left"
-                      data-testid={`link-mobile-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
+                      data-testid={`link-mobile-${item.title.toLowerCase().replace(/\s+/g, "-")}`}
                     >
                       <item.icon className="h-4 w-4 text-primary" />
                       {item.title}
@@ -294,6 +379,15 @@ export function Navigation() {
                 >
                   <Bot className="h-4 w-4" />
                   AI Studio
+                </Link>
+                <Link
+                  href="/discover"
+                  onClick={() => setMobileOpen(false)}
+                  className="py-2 text-sm font-medium flex items-center gap-2"
+                  data-testid="link-mobile-discover"
+                >
+                  <Compass className="h-4 w-4" />
+                  Discover
                 </Link>
                 <Link
                   href="/pricing"
@@ -311,7 +405,11 @@ export function Navigation() {
                 >
                   About
                 </Link>
-                <Link href="/demo" onClick={() => setMobileOpen(false)} className="mt-4">
+                <Link
+                  href="/demo"
+                  onClick={() => setMobileOpen(false)}
+                  className="mt-4"
+                >
                   <Button className="w-full" data-testid="button-mobile-demo">
                     Get a Demo
                   </Button>

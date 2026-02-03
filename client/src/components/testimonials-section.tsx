@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -6,7 +7,8 @@ import { Star } from "lucide-react";
 
 const testimonials = [
   {
-    quote: "Everperform transformed how we understand our workforce. We went from reactive firefighting to proactive support. The AI insights have been game-changing for our leadership team.",
+    quote:
+      "Everperform transformed how we understand our workforce. We went from reactive firefighting to proactive support. The AI insights have been game-changing for our leadership team.",
     author: "Sarah Mitchell",
     role: "Chief People Officer",
     company: "Future Advisory",
@@ -14,7 +16,8 @@ const testimonials = [
     rating: 5,
   },
   {
-    quote: "The EP Score gives us a single metric to track across our entire organisation. It's become our north star for people decisions. We've seen a 40% reduction in turnover since implementing Everperform.",
+    quote:
+      "The EP Score gives us a single metric to track across our entire organisation. It's become our north star for people decisions. We've seen a 40% reduction in turnover since implementing Everperform.",
     author: "James Chen",
     role: "CEO",
     company: "TechCorp Australia",
@@ -22,7 +25,8 @@ const testimonials = [
     rating: 5,
   },
   {
-    quote: "Finally, a platform that connects the dots between performance, wellbeing, and compliance. Our board now has real visibility into psychosocial risk. It's transformed our governance reporting.",
+    quote:
+      "Finally, a platform that connects the dots between performance, wellbeing, and compliance. Our board now has real visibility into psychosocial risk. It's transformed our governance reporting.",
     author: "Dr. Amanda Ross",
     role: "Board Director",
     company: "Northern Health Group",
@@ -30,7 +34,8 @@ const testimonials = [
     rating: 5,
   },
   {
-    quote: "The predictive analytics caught burnout signals in our engineering team weeks before it would have become a crisis. That early warning alone paid for the platform many times over.",
+    quote:
+      "The predictive analytics caught burnout signals in our engineering team weeks before it would have become a crisis. That early warning alone paid for the platform many times over.",
     author: "Michael Torres",
     role: "VP of Engineering",
     company: "Quantum Industries",
@@ -38,7 +43,8 @@ const testimonials = [
     rating: 5,
   },
   {
-    quote: "WHS compliance used to be a nightmare of spreadsheets and manual processes. Everperform automates everything and gives us audit-ready evidence at the click of a button.",
+    quote:
+      "WHS compliance used to be a nightmare of spreadsheets and manual processes. Everperform automates everything and gives us audit-ready evidence at the click of a button.",
     author: "Rebecca Liu",
     role: "Head of Compliance",
     company: "Pacific Finance",
@@ -46,7 +52,8 @@ const testimonials = [
     rating: 5,
   },
   {
-    quote: "Our managers finally have the guidance they need to support their teams effectively. The real-time insights and recommended actions have made people management so much more effective.",
+    quote:
+      "Our managers finally have the guidance they need to support their teams effectively. The real-time insights and recommended actions have made people management so much more effective.",
     author: "David Park",
     role: "HR Director",
     company: "Horizon Group",
@@ -66,22 +73,25 @@ export function TestimonialsSection() {
           viewport={{ once: true }}
           className="text-center mb-10"
         >
-          <Badge variant="secondary" className="mb-4">Customer Stories</Badge>
+          <Badge variant="secondary" className="mb-4">
+            Customer Stories
+          </Badge>
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Trusted by forward-thinking leaders
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            See how organisations are using Everperform to transform their workforce intelligence.
+            See how organisations are using Everperform to transform their
+            workforce intelligence.
           </p>
         </motion.div>
       </div>
-      
+
       {/* Carousel Container */}
       <div className="relative">
         {/* Fade edges */}
         <div className="absolute left-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-r from-card to-transparent z-10 pointer-events-none" />
         <div className="absolute right-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-l from-card to-transparent z-10 pointer-events-none" />
-        
+
         {/* Scrolling container */}
         <motion.div
           className="flex gap-6 py-4 px-4"
@@ -97,24 +107,30 @@ export function TestimonialsSection() {
         >
           {/* Double the testimonials for seamless loop */}
           {[...testimonials, ...testimonials].map((testimonial, index) => (
-            <div key={`${testimonial.author}-${index}`} className="flex-shrink-0 w-80">
+            <div
+              key={`${testimonial.author}-${index}`}
+              className="flex-shrink-0 w-80"
+            >
               {/* Speech Bubble Card */}
-              <Card 
+              <Card
                 className="p-5 relative bg-background border shadow-soft rounded-2xl rounded-bl-sm"
                 data-testid={`testimonial-card-${index}`}
               >
                 {/* Quote content */}
                 <div className="flex items-center gap-1 mb-3">
                   {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="h-3.5 w-3.5 fill-yellow-500 text-yellow-500" />
+                    <Star
+                      key={i}
+                      className="h-3.5 w-3.5 fill-yellow-500 text-yellow-500"
+                    />
                   ))}
                 </div>
-                
+
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   "{testimonial.quote}"
                 </p>
               </Card>
-              
+
               {/* Author info below bubble */}
               <div className="flex items-center gap-3 mt-4 ml-2">
                 <Avatar className="h-10 w-10">
@@ -144,19 +160,29 @@ export function TestimonialsSection() {
           className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-14 pt-10 border-t"
         >
           <div className="text-center">
-            <div className="text-[28px] md:text-[32px] font-bold gradient-text mb-1">50+</div>
-            <p className="text-sm text-muted-foreground">Enterprise Customers</p>
+            <div className="text-[28px] md:text-[32px] font-bold gradient-text mb-1">
+              50+
+            </div>
+            <p className="text-sm text-muted-foreground">
+              Enterprise Customers
+            </p>
           </div>
           <div className="text-center">
-            <div className="text-[28px] md:text-[32px] font-bold gradient-text mb-1">25K+</div>
+            <div className="text-[28px] md:text-[32px] font-bold gradient-text mb-1">
+              25K+
+            </div>
             <p className="text-sm text-muted-foreground">Employees Supported</p>
           </div>
           <div className="text-center">
-            <div className="text-[28px] md:text-[32px] font-bold gradient-text mb-1">4.9/5</div>
+            <div className="text-[28px] md:text-[32px] font-bold gradient-text mb-1">
+              4.9/5
+            </div>
             <p className="text-sm text-muted-foreground">Customer Rating</p>
           </div>
           <div className="text-center">
-            <div className="text-[28px] md:text-[32px] font-bold gradient-text mb-1">98%</div>
+            <div className="text-[28px] md:text-[32px] font-bold gradient-text mb-1">
+              98%
+            </div>
             <p className="text-sm text-muted-foreground">Retention Rate</p>
           </div>
         </motion.div>
