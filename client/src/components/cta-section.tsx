@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Calendar, Play, Sparkles } from "lucide-react";
+import { ArrowRight, Calendar, Sparkles } from "lucide-react";
 import { Link } from "wouter";
 
 export function CTASection() {
@@ -8,8 +8,22 @@ export function CTASection() {
     <section className="py-20 md:py-28 relative overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-primary/5 to-accent/10" />
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl" />
+      <motion.div 
+        animate={{ 
+          x: [0, 50, 80, 50, 0, -50, -80, -50, 0],
+          y: [0, -30, 0, 30, 50, 30, 0, -30, 0],
+        }}
+        transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl" 
+      />
+      <motion.div 
+        animate={{ 
+          x: [0, -60, -100, -60, 0, 60, 100, 60, 0],
+          y: [0, 40, 0, -40, -60, -40, 0, 40, 0],
+        }}
+        transition={{ duration: 25, repeat: Infinity, ease: "easeInOut", delay: 5 }}
+        className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl" 
+      />
       
       <div className="container relative px-4 md:px-6">
         <motion.div
@@ -42,10 +56,6 @@ export function CTASection() {
                 <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
-            <Button variant="outline" size="lg" className="w-full sm:w-auto gap-2" data-testid="button-cta-video">
-              <Play className="h-4 w-4" />
-              Watch Product Tour
-            </Button>
           </div>
           
           <p className="text-sm text-muted-foreground mt-6">
