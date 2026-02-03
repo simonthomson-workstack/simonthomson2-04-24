@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Play, Activity, Heart, Shield, TrendingUp, Users, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Activity, Heart, Shield, TrendingUp, Users, CheckCircle2 } from "lucide-react";
 import { motion } from "framer-motion";
 
 export function HeroSection() {
@@ -95,12 +95,6 @@ export function HeroSection() {
                 <Button size="lg" className="gap-2 w-full sm:w-auto" data-testid="button-hero-demo">
                   Start Free Trial
                   <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
-              <Link href="/solutions">
-                <Button variant="outline" size="lg" className="gap-2 w-full sm:w-auto" data-testid="button-hero-watch">
-                  <Play className="h-4 w-4" />
-                  Watch Demo
                 </Button>
               </Link>
             </motion.div>
