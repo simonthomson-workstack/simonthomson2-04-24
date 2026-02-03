@@ -209,7 +209,7 @@ export function StatsSection() {
         >
           Data from PwC, Safe Work Australia, AICD, Gartner (2023–24)
         </motion.p>
-      </motion.div>
+      </div>
     </section>
   );
 }
