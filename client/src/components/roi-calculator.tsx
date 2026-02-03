@@ -217,7 +217,7 @@ export function ROICalculator() {
                     <div className="flex justify-between mb-3">
                       <Label>Number of Employees</Label>
                       <span className="text-sm font-semibold text-primary tabular-nums" data-testid="text-employees">
-                        <AnimatedNumber value={employees} />
+                        {employees.toLocaleString('en-AU')}
                       </span>
                     </div>
                     <Slider
@@ -239,7 +239,7 @@ export function ROICalculator() {
                     <div className="flex justify-between mb-3">
                       <Label>Average Salary (AUD)</Label>
                       <span className="text-sm font-semibold text-primary tabular-nums" data-testid="text-salary">
-                        <AnimatedNumber value={avgSalary} format="currency" />
+                        {formatCurrency(avgSalary)}
                       </span>
                     </div>
                     <Slider
