@@ -230,7 +230,7 @@ export default function AIStudio() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
               >
-                <Card className="h-full hover-elevate" data-testid={`card-category-${category.title.toLowerCase().replace(/\s+/g, '-')}`}>
+                <Card className="h-full hover-elevate shadow-soft transition-default" data-testid={`card-category-${category.title.toLowerCase().replace(/\s+/g, '-')}`}>
                   <CardHeader>
                     <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${category.color} flex items-center justify-center mb-3`}>
                       <category.icon className="w-6 h-6 text-white" />
@@ -280,7 +280,7 @@ export default function AIStudio() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
               >
-                <Card className="h-full hover-elevate" data-testid={`card-usecase-${useCase.title.toLowerCase().replace(/\s+/g, '-')}`}>
+                <Card className="h-full hover-elevate shadow-soft transition-default" data-testid={`card-usecase-${useCase.title.toLowerCase().replace(/\s+/g, '-')}`}>
                   <CardHeader>
                     <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-2">
                       <useCase.icon className="w-5 h-5 text-primary" />

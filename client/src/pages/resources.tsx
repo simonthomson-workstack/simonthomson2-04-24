@@ -1635,7 +1635,7 @@ function ResourceCard({ resource }: { resource: Resource }) {
 
   return (
     <a href={resource.url} target="_blank" rel="noopener noreferrer">
-      <Card className="p-6 h-full flex flex-col hover-elevate" data-testid={`resource-${resource.id}`}>
+      <Card className="p-6 h-full flex flex-col hover-elevate shadow-soft transition-default" data-testid={`resource-${resource.id}`}>
         <div className="flex items-start gap-3 mb-4">
           <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
             {getIcon()}

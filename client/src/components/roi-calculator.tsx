@@ -76,7 +76,7 @@ export function ROICalculator() {
               transition={{ duration: 0.5 }}
               viewport={{ once: true }}
             >
-              <Card className="p-6 md:p-8">
+              <Card className="p-6 md:p-8 shadow-soft">
                 <h3 className="text-xl font-semibold mb-6">Your Organisation</h3>
                 
                 <div className="space-y-8">

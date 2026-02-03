@@ -182,7 +182,7 @@ export default function Demo() {
                 transition={{ duration: 0.6 }}
                 className="lg:col-span-3 order-2 lg:order-1"
               >
-                <Card className="overflow-hidden">
+                <Card className="overflow-hidden shadow-soft">
                   {/* Demo Header */}
                   <div className="flex items-center justify-between px-4 py-3 bg-muted/50 border-b">
                     <div className="flex items-center gap-2">
@@ -262,7 +262,7 @@ export default function Demo() {
                           exit={{ opacity: 0, x: -20 }}
                           transition={{ duration: 0.3 }}
                         >
-                          <Card className="p-5 md:p-6">
+                          <Card className="p-5 md:p-6 shadow-soft transition-default">
                             <div className="flex items-center gap-2 mb-4">
                               <User className="h-4 w-4 text-primary" />
                               <h2 className="text-lg font-semibold">Personalise Your Demo</h2>
@@ -354,7 +354,7 @@ export default function Demo() {
                           exit={{ opacity: 0, x: -20 }}
                           transition={{ duration: 0.3 }}
                         >
-                          <Card className="p-5 md:p-6">
+                          <Card className="p-5 md:p-6 shadow-soft transition-default">
                             <div className="flex items-center gap-2 mb-4">
                               <Calendar className="h-4 w-4 text-primary" />
                               <h2 className="text-lg font-semibold">Schedule Your Call</h2>
@@ -515,7 +515,7 @@ export default function Demo() {
                           animate={{ opacity: 1, scale: 1 }}
                           transition={{ duration: 0.3 }}
                         >
-                          <Card className="p-5 md:p-6">
+                          <Card className="p-5 md:p-6 shadow-soft transition-default">
                             <div className="text-center py-6" data-testid="success-message">
                               <div className="h-14 w-14 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-4">
                                 <CheckCircle2 className="h-7 w-7 text-green-500" />

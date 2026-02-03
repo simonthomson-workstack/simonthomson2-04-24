@@ -233,7 +233,7 @@ export default function About() {
                   transition={{ duration: 0.4, delay: index * 0.1 }}
                   viewport={{ once: true }}
                 >
-                  <Card className="p-6 h-full hover-elevate text-center" data-testid={`value-${value.title.toLowerCase().replace(/\s+/g, '-')}`}>
+                  <Card className="p-6 h-full hover-elevate shadow-soft transition-default text-center" data-testid={`value-${value.title.toLowerCase().replace(/\s+/g, '-')}`}>
                     <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
                       <value.icon className="h-6 w-6 text-primary" />
                     </div>
@@ -275,7 +275,7 @@ export default function About() {
                   transition={{ duration: 0.4, delay: index * 0.1 }}
                   viewport={{ once: true }}
                 >
-                  <Card className="p-6 text-center hover-elevate" data-testid={`team-${member.initials.toLowerCase()}`}>
+                  <Card className="p-6 text-center hover-elevate shadow-soft transition-default" data-testid={`team-${member.initials.toLowerCase()}`}>
                     <Avatar className="h-16 w-16 mx-auto mb-4">
                       <AvatarFallback className="bg-primary/10 text-primary text-lg">
                         {member.initials}
@@ -323,7 +323,7 @@ export default function About() {
                   transition={{ duration: 0.4, delay: index * 0.1 }}
                   viewport={{ once: true }}
                 >
-                  <Card className="p-6 text-center h-full">
+                  <Card className="p-6 text-center h-full shadow-soft transition-default">
                     <Award className="h-8 w-8 text-primary mx-auto mb-3" />
                     <h3 className="font-semibold mb-1">{cert.name}</h3>
                     <p className="text-xs text-muted-foreground">{cert.description}</p>

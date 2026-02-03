@@ -198,7 +198,7 @@ const trendInsights = [
 
 function StatCard({ stat, icon: Icon }: { stat: typeof performanceStats[0]; icon: React.ElementType }) {
   return (
-    <Card className="hover-elevate" data-testid={`stat-card-${stat.label.toLowerCase().replace(/\s+/g, '-')}`}>
+    <Card className="hover-elevate shadow-soft transition-default" data-testid={`stat-card-${stat.label.toLowerCase().replace(/\s+/g, '-')}`}>
       <CardContent className="p-4">
         <div className="flex items-start justify-between mb-2">
           <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">

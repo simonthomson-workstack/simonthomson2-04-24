@@ -257,7 +257,7 @@ export default function Solutions() {
                   transition={{ duration: 0.4, delay: index * 0.1 }}
                   viewport={{ once: true }}
                 >
-                  <Card className="p-6 h-full hover-elevate" data-testid={`usecase-${useCase.title.toLowerCase().replace(/\s+/g, '-')}`}>
+                  <Card className="p-6 h-full hover-elevate shadow-soft transition-default" data-testid={`usecase-${useCase.title.toLowerCase().replace(/\s+/g, '-')}`}>
                     <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                       <useCase.icon className="h-6 w-6 text-primary" />
                     </div>

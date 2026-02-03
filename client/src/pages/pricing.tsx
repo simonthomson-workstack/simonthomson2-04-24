@@ -169,7 +169,7 @@ export default function Pricing() {
                   transition={{ duration: 0.4, delay: index * 0.1 }}
                 >
                   <Card 
-                    className={`p-6 h-full flex flex-col relative ${
+                    className={`p-6 h-full flex flex-col relative shadow-soft transition-default ${
                       plan.popular ? "border-primary shadow-lg" : ""
                     }`}
                     data-testid={`pricing-card-${plan.name.toLowerCase()}`}

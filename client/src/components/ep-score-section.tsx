@@ -80,7 +80,7 @@ export function EPScoreSection() {
             viewport={{ once: true }}
             className="relative"
           >
-            <Card className="p-6 md:p-8">
+            <Card className="p-6 md:p-8 shadow-soft">
               <h3 className="text-lg font-semibold mb-6 text-center">EP Score Across Your Organisation</h3>
               
               {/* Organisation Hierarchy */}

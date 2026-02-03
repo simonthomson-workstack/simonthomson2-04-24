@@ -302,7 +302,7 @@ export default function Partners() {
             >
               {partnerBenefits.map((benefit, index) => (
                 <motion.div key={index} variants={itemVariants}>
-                  <Card className="h-full hover-elevate" data-testid={`benefit-card-${index}`}>
+                  <Card className="h-full hover-elevate shadow-soft transition-default" data-testid={`benefit-card-${index}`}>
                     <CardContent className="p-6">
                       <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center mb-4">
                         <benefit.icon className="h-6 w-6 text-primary" />
@@ -348,7 +348,7 @@ export default function Partners() {
             >
               {partnerTypes.map((type, index) => (
                 <motion.div key={index} variants={itemVariants}>
-                  <Card className="h-full hover-elevate" data-testid={`partner-type-${index}`}>
+                  <Card className="h-full hover-elevate shadow-soft transition-default" data-testid={`partner-type-${index}`}>
                     <CardHeader>
                       <div className="flex items-start gap-4">
                         <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center shrink-0">

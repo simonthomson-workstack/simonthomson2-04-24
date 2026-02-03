@@ -132,7 +132,7 @@ export function FeaturesSection() {
               transition={{ duration: 0.4, delay: index * 0.05 }}
               viewport={{ once: true }}
             >
-              <Card className="p-5 h-full hover-elevate" data-testid={`feature-${feature.title.toLowerCase().replace(/\s+/g, '-')}`}>
+              <Card className="p-5 h-full hover-elevate shadow-soft transition-default" data-testid={`feature-${feature.title.toLowerCase().replace(/\s+/g, '-')}`}>
                 <div className={`h-10 w-10 rounded-lg ${feature.bgColor} flex items-center justify-center mb-4`}>
                   <feature.icon className={`h-5 w-5 ${feature.color}`} />
                 </div>

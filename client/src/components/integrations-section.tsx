@@ -82,7 +82,7 @@ export function IntegrationsSection() {
           viewport={{ once: true }}
           className="max-w-4xl mx-auto mb-12"
         >
-          <Card className="p-8 relative overflow-hidden">
+          <Card className="p-8 relative overflow-hidden shadow-soft">
             <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-accent/5" />
             
             <div className="relative grid grid-cols-3 gap-4 md:gap-8 items-center">
@@ -175,7 +175,7 @@ export function IntegrationsSection() {
               transition={{ duration: 0.4, delay: index * 0.1 }}
               viewport={{ once: true }}
             >
-              <Card className="p-5 h-full hover-elevate" data-testid={`integration-${integration.category.toLowerCase()}`}>
+              <Card className="p-5 h-full hover-elevate shadow-soft transition-default" data-testid={`integration-${integration.category.toLowerCase()}`}>
                 <div className="flex items-start gap-4">
                   <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
                     <integration.icon className="h-6 w-6 text-primary" />
