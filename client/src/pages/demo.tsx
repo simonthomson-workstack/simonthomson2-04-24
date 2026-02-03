@@ -86,13 +86,13 @@ export default function Demo() {
     const params = new URLSearchParams();
     
     if (watchedFields.firstName) {
-      params.set("firstName", watchedFields.firstName);
+      params.set("name", watchedFields.firstName);
     }
     if (watchedFields.lastName) {
       params.set("lastName", watchedFields.lastName);
     }
     if (watchedFields.company) {
-      params.set("company", watchedFields.company);
+      params.set("companyName", watchedFields.company);
     }
     if (watchedFields.email) {
       params.set("email", watchedFields.email);
