@@ -68,8 +68,8 @@ export default function Demo() {
   const form = useForm<InsertDemoRequest>({
     resolver: zodResolver(insertDemoRequestSchema),
     defaultValues: {
-      firstName: "",
-      lastName: "",
+      firstName: "John",
+      lastName: "Smith",
       email: "",
       company: "",
       jobTitle: "",
