@@ -20,6 +20,7 @@ Everperform is an AI-powered workforce intelligence platform that unites perform
 - **Development** (`/development`) - Professional development services including coaching, training, workshops, keynote speaking, and advisory services
 - **About** (`/about`) - Company story, team, mission, and values
 - **Demo** (`/demo`) - Demo request form with form validation
+- **Discover** (`/discover`) - Interactive persona-based journey guiding users (HR Leader, Board Director, People Manager) through the three pillars from their perspective, culminating in a convergence reveal showing how all stakeholders connect through the EP Score
 
 ## User Preferences
 

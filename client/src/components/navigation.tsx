@@ -11,7 +11,7 @@ import {
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Activity, Shield, Heart, Brain, Users, Target, Building2, Bot, BarChart3, GraduationCap, BookOpen, Handshake, Factory } from "lucide-react";
+import { Menu, Activity, Shield, Heart, Brain, Users, Target, Building2, Bot, BarChart3, GraduationCap, BookOpen, Handshake, Factory, Compass } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // Combined Platform dropdown: Platform features + Solutions + Industries
@@ -198,6 +198,20 @@ export function Navigation() {
 
             <NavigationMenuItem>
               <Link
+                href="/discover"
+                className={cn(
+                  "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-foreground focus:bg-accent/10 focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
+                  location === "/discover" && "bg-accent/10"
+                )}
+                data-testid="nav-link-discover"
+              >
+                <Compass className="h-4 w-4 mr-1" />
+                Discover
+              </Link>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem>
+              <Link
                 href="/pricing"
                 className={cn(
                   "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-foreground focus:bg-accent/10 focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
@@ -282,6 +296,15 @@ export function Navigation() {
                 >
                   <Bot className="h-4 w-4" />
                   AI Studio
+                </Link>
+                <Link
+                  href="/discover"
+                  onClick={() => setMobileOpen(false)}
+                  className="py-2 text-sm font-medium flex items-center gap-2"
+                  data-testid="link-mobile-discover"
+                >
+                  <Compass className="h-4 w-4" />
+                  Discover
                 </Link>
                 <Link
                   href="/pricing"
