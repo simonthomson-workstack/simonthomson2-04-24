@@ -1,20 +1,37 @@
+import { useRef } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 
 export function HeroSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  const cloud1Y = useTransform(scrollYProgress, [0, 1], [0, -200]);
+  const cloud2Y = useTransform(scrollYProgress, [0, 1], [0, -150]);
+  const cloud3Y = useTransform(scrollYProgress, [0, 1], [0, -250]);
+  const cloud4Y = useTransform(scrollYProgress, [0, 1], [0, -100]);
+  const cloud5Y = useTransform(scrollYProgress, [0, 1], [0, -180]);
+  const cloud6Y = useTransform(scrollYProgress, [0, 1], [0, -220]);
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, 100]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section ref={sectionRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Floating Clouds Background */}
       <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-muted/20">
         {/* Cloud 1 - Large primary cloud */}
         <motion.div
           animate={{
             x: [0, 120, 60, -80, 0],
-            y: [0, -60, 40, -40, 0],
             scale: [1, 1.15, 0.9, 1.1, 1],
           }}
+          style={{ y: cloud1Y }}
           transition={{
             duration: 8,
             repeat: Infinity,
@@ -27,9 +44,9 @@ export function HeroSection() {
         <motion.div
           animate={{
             x: [0, -100, 50, 80, 0],
-            y: [0, 50, -80, 30, 0],
             scale: [1, 0.85, 1.2, 0.95, 1],
           }}
+          style={{ y: cloud2Y }}
           transition={{
             duration: 7,
             repeat: Infinity,
@@ -43,9 +60,9 @@ export function HeroSection() {
         <motion.div
           animate={{
             x: [0, 80, -60, 100, 0],
-            y: [0, -50, 70, -30, 0],
             scale: [1, 1.25, 0.85, 1.15, 1],
           }}
+          style={{ y: cloud3Y }}
           transition={{
             duration: 9,
             repeat: Infinity,
@@ -59,9 +76,9 @@ export function HeroSection() {
         <motion.div
           animate={{
             x: [0, -70, 90, -50, 0],
-            y: [0, 80, -50, 40, 0],
             scale: [1, 0.9, 1.15, 1, 1],
           }}
+          style={{ y: cloud4Y }}
           transition={{
             duration: 6,
             repeat: Infinity,
@@ -75,9 +92,9 @@ export function HeroSection() {
         <motion.div
           animate={{
             x: [0, 60, -80, 40, 0],
-            y: [0, -60, 50, -70, 0],
             scale: [1, 1.1, 0.9, 1.2, 1],
           }}
+          style={{ y: cloud5Y }}
           transition={{
             duration: 10,
             repeat: Infinity,
@@ -91,9 +108,9 @@ export function HeroSection() {
         <motion.div
           animate={{
             x: [0, -90, 70, -40, 0],
-            y: [0, 40, -60, 50, 0],
             scale: [1, 1.2, 0.85, 1.1, 1],
           }}
+          style={{ y: cloud6Y }}
           transition={{
             duration: 11,
             repeat: Infinity,
@@ -108,7 +125,10 @@ export function HeroSection() {
       </div>
 
       {/* Content */}
-      <div className="container relative px-4 md:px-6 z-10">
+      <motion.div 
+        className="container relative px-4 md:px-6 z-10"
+        style={{ y: contentY, opacity: contentOpacity }}
+      >
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -170,7 +190,7 @@ export function HeroSection() {
             Don't be reactive with Psychological Safety. AI-native intelligence that synthesizes performance, sentiment, and team dynamics — delivering predictive insights and personalised interventions at scale.
           </motion.p>
         </motion.div>
-      </div>
+      </motion.div>
       
       {/* Scroll indicator */}
       <motion.div

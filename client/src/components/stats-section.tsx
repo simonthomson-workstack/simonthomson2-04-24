@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { TrendingDown, AlertTriangle, Users, DollarSign } from "lucide-react";
 
 const stats = [
@@ -33,9 +34,28 @@ const stats = [
 ];
 
 export function StatsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const backgroundY = useTransform(scrollYProgress, [0, 1], [50, -50]);
+  const contentY = useTransform(scrollYProgress, [0, 0.5, 1], [30, 0, -30]);
+
   return (
-    <section className="py-20 md:py-28 bg-card">
-      <div className="container px-4 md:px-6">
+    <section ref={sectionRef} className="py-20 md:py-28 bg-card relative overflow-hidden">
+      {/* Parallax background elements */}
+      <motion.div 
+        className="absolute inset-0 pointer-events-none"
+        style={{ y: backgroundY }}
+      >
+        <div className="absolute -top-20 -left-20 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
+        <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-accent/5 rounded-full blur-3xl" />
+      </motion.div>
+      
+      <motion.div className="container px-4 md:px-6 relative" style={{ y: contentY }}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -81,7 +101,7 @@ export function StatsSection() {
         >
           Sources: PwC, Safe Work Australia, AICD, Gartner, 2023–24 (Australian data)
         </motion.p>
-      </div>
+      </motion.div>
     </section>
   );
 }

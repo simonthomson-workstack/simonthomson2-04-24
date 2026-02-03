@@ -1,5 +1,6 @@
+import { useRef } from "react";
 import { Link } from "wouter";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -97,9 +98,21 @@ const itemVariants = {
 };
 
 export function IndustriesSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const gradientY = useTransform(scrollYProgress, [0, 1], [50, -50]);
+
   return (
-    <section className="py-20 md:py-28 relative overflow-hidden" id="industries">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent" />
+    <section ref={sectionRef} className="py-20 md:py-28 relative overflow-hidden" id="industries">
+      <motion.div 
+        className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent"
+        style={{ y: gradientY }}
+      />
       
       <div className="container px-4 md:px-6 relative">
         <motion.div

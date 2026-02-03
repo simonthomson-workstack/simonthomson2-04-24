@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -6,9 +7,27 @@ import { ArrowRight, Activity, Heart, Shield, Building2, Users, User } from "luc
 import { Link } from "wouter";
 
 export function EPScoreSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const backgroundY = useTransform(scrollYProgress, [0, 1], [80, -80]);
+
   return (
-    <section id="ep-score" className="py-20 md:py-28">
-      <div className="container px-4 md:px-6">
+    <section ref={sectionRef} id="ep-score" className="py-20 md:py-28 relative overflow-hidden">
+      {/* Parallax background */}
+      <motion.div 
+        className="absolute inset-0 pointer-events-none"
+        style={{ y: backgroundY }}
+      >
+        <div className="absolute top-20 -left-20 w-80 h-80 bg-primary/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-20 -right-20 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
+      </motion.div>
+      
+      <div className="container px-4 md:px-6 relative">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Content */}
           <motion.div

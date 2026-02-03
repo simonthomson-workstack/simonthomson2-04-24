@@ -1,17 +1,35 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Calendar, Play, Sparkles } from "lucide-react";
 import { Link } from "wouter";
 
 export function CTASection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const blob1Y = useTransform(scrollYProgress, [0, 1], [100, -100]);
+  const blob2Y = useTransform(scrollYProgress, [0, 1], [80, -80]);
+  const contentScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.95, 1, 0.95]);
+
   return (
-    <section className="py-20 md:py-28 relative overflow-hidden">
+    <section ref={sectionRef} className="py-20 md:py-28 relative overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-primary/5 to-accent/10" />
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl" />
+      <motion.div 
+        className="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl"
+        style={{ y: blob1Y }}
+      />
+      <motion.div 
+        className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl"
+        style={{ y: blob2Y }}
+      />
       
-      <div className="container relative px-4 md:px-6">
+      <motion.div className="container relative px-4 md:px-6" style={{ scale: contentScale }}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -52,7 +70,7 @@ export function CTASection() {
             No credit card required. Free consultation with our team.
           </p>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }
