@@ -145,7 +145,7 @@ export function IntegrationsSection() {
               </div>
               
               {/* Connecting lines - Center to Right */}
-              <div className="absolute right-[33%] top-1/2 -translate-y-1/2 w-[8%] hidden md:flex flex-col justify-center gap-3 -mr-4">
+              <div className="absolute right-[33%] top-1/2 -translate-y-1/2 w-[8%] hidden md:flex flex-col justify-center gap-3 ml-[0px] mr-[0px]">
                 {[0, 1, 2, 3].map((i) => (
                   <motion.div
                     key={`right-line-${i}`}
