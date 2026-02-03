@@ -566,91 +566,133 @@ function ConvergenceReveal({ selectedPersona, onRestart }: { selectedPersona: Pe
         </motion.p>
       </div>
 
-      {/* Convergence Visualization - Matching Category Section Style */}
-      <div className="flex justify-center py-12 md:py-16" data-testid="convergence-orbital">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="relative"
-        >
-          {/* Glow effect */}
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 rounded-full blur-3xl scale-150" />
-          
-          {/* Main EP Score Circle */}
-          <div className="relative h-44 w-44 md:h-56 md:w-56 rounded-full p-[3px] bg-gradient-to-br from-primary via-accent to-chart-2">
-            <div className="h-full w-full rounded-full bg-card flex flex-col items-center justify-center">
-              <span className="text-xs text-muted-foreground uppercase tracking-wider mb-1">EP Score</span>
-              <motion.span
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.5 }}
-                className="text-5xl md:text-6xl font-bold gradient-text"
-              >
-                87
-              </motion.span>
-              <span className="text-xs text-muted-foreground mt-1">Excellent</span>
-            </div>
-          </div>
-
-          {/* Orbiting dots */}
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-            className="absolute inset-0"
-          >
-            <div className="absolute -top-2 left-1/2 -translate-x-1/2 h-4 w-4 rounded-full bg-chart-1 shadow-lg" />
-          </motion.div>
-          <motion.div
-            animate={{ rotate: -360 }}
-            transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-            className="absolute inset-0"
-          >
-            <div className="absolute top-1/2 -right-2 -translate-y-1/2 h-4 w-4 rounded-full bg-chart-2 shadow-lg" />
-          </motion.div>
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
-            className="absolute inset-0"
-          >
-            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 h-4 w-4 rounded-full bg-chart-3 shadow-lg" />
-          </motion.div>
-        </motion.div>
-      </div>
-      
-      {/* Stakeholder cards below the score */}
+      {/* Convergence Visualization - Everperform as Core */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.8 }}
-        className="grid grid-cols-3 gap-4 max-w-2xl mx-auto mb-8"
+        transition={{ duration: 0.6, delay: 0.3 }}
+        className="max-w-3xl mx-auto mb-12"
+        data-testid="convergence-orbital"
       >
-        {Object.values(personas).map((persona, index) => {
-          const isSelected = persona.id === selectedPersona.id;
-          return (
-            <motion.div
-              key={persona.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.9 + index * 0.1 }}
-              className={`relative p-4 rounded-lg border text-center transition-default ${
-                isSelected 
-                  ? "bg-primary/10 border-primary/30 shadow-soft" 
-                  : "bg-card border-border/50"
-              }`}
-            >
-              <div className={`w-10 h-10 mx-auto rounded-lg bg-gradient-to-br ${persona.gradient} flex items-center justify-center mb-2`}>
-                <persona.icon className={`w-5 h-5 ${persona.color}`} />
+        <Card className="p-6 md:p-8 relative overflow-hidden shadow-soft">
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-accent/5" />
+          
+          <div className="relative grid grid-cols-3 gap-4 md:gap-8 items-center">
+            {/* Left: Stakeholders */}
+            <div className="space-y-3 relative">
+              <p className="text-xs text-muted-foreground text-center mb-2">Stakeholders</p>
+              {Object.values(personas).map((persona, i) => {
+                const isSelected = persona.id === selectedPersona.id;
+                return (
+                  <motion.div
+                    key={persona.id}
+                    initial={{ x: -20, opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    transition={{ duration: 0.4, delay: 0.1 * i }}
+                    className={`h-12 rounded-lg flex items-center justify-center gap-2 px-3 transition-default ${
+                      isSelected 
+                        ? "bg-primary/10 border border-primary/30" 
+                        : "bg-muted"
+                    }`}
+                  >
+                    <persona.icon className={`h-4 w-4 ${isSelected ? persona.color : "text-muted-foreground"}`} />
+                    <span className={`text-xs font-medium ${isSelected ? "text-foreground" : "text-muted-foreground"}`}>
+                      {persona.title}
+                    </span>
+                    {isSelected && (
+                      <Badge variant="secondary" className="text-[8px] px-1 py-0">You</Badge>
+                    )}
+                  </motion.div>
+                );
+              })}
+            </div>
+            
+            {/* Connecting lines - Left to Center */}
+            <div className="absolute left-[33%] top-1/2 -translate-y-1/2 w-[8%] hidden md:flex flex-col justify-center gap-3">
+              {[0, 1, 2].map((i) => (
+                <motion.div
+                  key={`left-line-${i}`}
+                  initial={{ scaleX: 0, opacity: 0 }}
+                  animate={{ scaleX: 1, opacity: 1 }}
+                  transition={{ duration: 0.4, delay: 0.5 + i * 0.1 }}
+                  className="h-[2px] bg-gradient-to-r from-muted-foreground/20 to-primary/40 origin-left"
+                />
+              ))}
+            </div>
+            
+            {/* Center: Everperform */}
+            <div className="flex flex-col items-center">
+              <motion.div
+                animate={{ scale: [1, 1.05, 1] }}
+                transition={{ duration: 2, repeat: Infinity }}
+                className="h-24 w-24 md:h-28 md:w-28 rounded-2xl p-[2px] bg-gradient-to-br from-primary to-accent shadow-lg mb-4"
+              >
+                <div className="h-full w-full rounded-[14px] bg-card flex flex-col items-center justify-center">
+                  <svg width="40" height="40" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className="mb-1">
+                    <defs>
+                      <linearGradient id="convergenceLogoGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="#3831FA" />
+                        <stop offset="50%" stopColor="#5B55FB" />
+                        <stop offset="100%" stopColor="#8380FC" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="16" cy="16" r="12" stroke="url(#convergenceLogoGradient)" strokeWidth="7" fill="none" />
+                  </svg>
+                  <span className="text-xs font-medium">Everperform</span>
+                </div>
+              </motion.div>
+              <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                <Sparkles className="h-3 w-3" />
+                <span>Unified Intelligence</span>
               </div>
-              <p className={`text-sm font-medium ${isSelected ? "text-primary" : "text-muted-foreground"}`}>
-                {persona.title}
-              </p>
-              {isSelected && (
-                <Badge variant="secondary" className="mt-2 text-[10px]">You</Badge>
-              )}
-            </motion.div>
-          );
-        })}
+            </div>
+            
+            {/* Connecting lines - Center to Right */}
+            <div className="absolute right-[33%] top-1/2 -translate-y-1/2 w-[8%] hidden md:flex flex-col justify-center gap-3">
+              {[0, 1, 2].map((i) => (
+                <motion.div
+                  key={`right-line-${i}`}
+                  initial={{ scaleX: 0, opacity: 0 }}
+                  animate={{ scaleX: 1, opacity: 1 }}
+                  transition={{ duration: 0.4, delay: 0.7 + i * 0.1 }}
+                  className="h-[2px] bg-gradient-to-r from-primary/40 to-accent/30 origin-left"
+                />
+              ))}
+            </div>
+            
+            {/* Right: Outputs */}
+            <div className="space-y-3">
+              <p className="text-xs text-muted-foreground text-center mb-2">Intelligence</p>
+              <motion.div
+                initial={{ x: 20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ duration: 0.4, delay: 0.3 }}
+                className="h-12 rounded-lg bg-chart-1/10 border border-chart-1/20 flex items-center justify-center px-3"
+              >
+                <Activity className="h-4 w-4 text-chart-1 mr-2" />
+                <span className="text-xs font-medium">Performance</span>
+              </motion.div>
+              <motion.div
+                initial={{ x: 20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ duration: 0.4, delay: 0.4 }}
+                className="h-12 rounded-lg bg-chart-2/10 border border-chart-2/20 flex items-center justify-center px-3"
+              >
+                <Heart className="h-4 w-4 text-chart-2 mr-2" />
+                <span className="text-xs font-medium">Wellbeing</span>
+              </motion.div>
+              <motion.div
+                initial={{ x: 20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ duration: 0.4, delay: 0.5 }}
+                className="h-12 rounded-lg bg-chart-3/10 border border-chart-3/20 flex items-center justify-center px-3"
+              >
+                <Shield className="h-4 w-4 text-chart-3 mr-2" />
+                <span className="text-xs font-medium">Compliance</span>
+              </motion.div>
+            </div>
+          </div>
+        </Card>
       </motion.div>
       
       {/* Labels showing the connection narrative */}
