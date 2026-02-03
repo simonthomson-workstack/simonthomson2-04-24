@@ -22,7 +22,6 @@ import {
   Loader2,
   Monitor,
   Play,
-  Maximize2,
   User,
   Calendar
 } from "lucide-react";
@@ -126,10 +125,6 @@ export default function Demo() {
     mutation.mutate(data);
   };
 
-  const openFullscreen = () => {
-    window.open(demoUrl, '_blank');
-  };
-
   const canProceedToStep2 = watchedFields.firstName && watchedFields.lastName && watchedFields.email && watchedFields.company;
 
   const handleStep1Continue = () => {
@@ -174,13 +169,13 @@ export default function Demo() {
         {/* Main Interactive Section */}
         <section className="py-8 md:py-12">
           <div className="container px-4 md:px-6">
-            <div className="grid lg:grid-cols-5 gap-6 lg:gap-8">
-              {/* Left: Demo Preview */}
+            <div className="grid lg:grid-cols-3 gap-6 lg:gap-8">
+              {/* Left: Demo Preview - Now larger */}
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6 }}
-                className="lg:col-span-3 order-2 lg:order-1"
+                className="lg:col-span-2 order-2 lg:order-1"
               >
                 <Card className="overflow-hidden shadow-soft">
                   {/* Demo Header */}
@@ -194,25 +189,14 @@ export default function Demo() {
                         </Badge>
                       )}
                     </div>
-                    <Button 
-                      variant="ghost" 
-                      size="sm" 
-                      className="gap-2"
-                      onClick={openFullscreen}
-                      data-testid="button-fullscreen"
-                    >
-                      <Maximize2 className="h-4 w-4" />
-                      <span className="hidden sm:inline">Open Fullscreen</span>
-                    </Button>
                   </div>
                   
-                  {/* Demo Iframe */}
-                  <div className="relative bg-muted/20 aspect-[16/10]">
+                  {/* Demo Iframe - Larger aspect ratio */}
+                  <div className="relative bg-muted/20" style={{ aspectRatio: '16/11' }}>
                     <iframe
                       src={demoUrl}
                       className="absolute inset-0 w-full h-full border-0"
                       title="Everperform Demo"
-                      allow="fullscreen"
                       data-testid="demo-iframe"
                     />
                   </div>
@@ -231,7 +215,7 @@ export default function Demo() {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="lg:col-span-2 order-1 lg:order-2 space-y-4"
+                className="lg:col-span-1 order-1 lg:order-2 space-y-4"
               >
                 {/* Step Indicator */}
                 <div className="flex items-center gap-2 px-1">
