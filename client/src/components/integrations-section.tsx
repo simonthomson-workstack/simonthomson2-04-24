@@ -87,7 +87,7 @@ export function IntegrationsSection() {
             
             <div className="relative grid grid-cols-3 gap-4 md:gap-8 items-center">
               {/* Left: Data Sources */}
-              <div className="space-y-3">
+              <div className="space-y-3 relative">
                 <p className="text-xs text-muted-foreground text-center mb-2">Your Systems</p>
                 {[Users, MessageSquare, Calendar, FileSpreadsheet].map((Icon, i) => (
                   <motion.div
@@ -103,14 +103,28 @@ export function IntegrationsSection() {
                 ))}
               </div>
               
+              {/* Connecting lines - Left to Center */}
+              <div className="absolute left-[33%] top-1/2 -translate-y-1/2 w-[8%] hidden md:flex flex-col justify-center gap-3 -ml-4">
+                {[0, 1, 2, 3].map((i) => (
+                  <motion.div
+                    key={`left-line-${i}`}
+                    initial={{ scaleX: 0, opacity: 0 }}
+                    whileInView={{ scaleX: 1, opacity: 1 }}
+                    transition={{ duration: 0.4, delay: 0.3 + i * 0.1 }}
+                    viewport={{ once: true }}
+                    className="h-[2px] bg-gradient-to-r from-muted-foreground/20 to-primary/40 origin-left"
+                  />
+                ))}
+              </div>
+              
               {/* Center: Everperform */}
               <div className="flex flex-col items-center">
                 <motion.div
                   animate={{ scale: [1, 1.05, 1] }}
                   transition={{ duration: 2, repeat: Infinity }}
-                  className="h-24 w-24 md:h-32 md:w-32 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg mb-4"
+                  className="h-24 w-24 md:h-28 md:w-28 rounded-2xl p-[2px] bg-gradient-to-br from-primary to-accent shadow-lg mb-4"
                 >
-                  <div className="h-20 w-20 md:h-28 md:w-28 rounded-xl bg-card flex flex-col items-center justify-center">
+                  <div className="h-full w-full rounded-[14px] bg-card flex flex-col items-center justify-center">
                     <svg width="40" height="40" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className="mb-1">
                       <defs>
                         <linearGradient id="integrationLogoGradient" x1="0%" y1="100%" x2="100%" y2="0%">
@@ -128,6 +142,20 @@ export function IntegrationsSection() {
                   <Zap className="h-3 w-3" />
                   <span>AI Processing</span>
                 </div>
+              </div>
+              
+              {/* Connecting lines - Center to Right */}
+              <div className="absolute right-[33%] top-1/2 -translate-y-1/2 w-[8%] hidden md:flex flex-col justify-center gap-3 -mr-4">
+                {[0, 1, 2, 3].map((i) => (
+                  <motion.div
+                    key={`right-line-${i}`}
+                    initial={{ scaleX: 0, opacity: 0 }}
+                    whileInView={{ scaleX: 1, opacity: 1 }}
+                    transition={{ duration: 0.4, delay: 0.5 + i * 0.1 }}
+                    viewport={{ once: true }}
+                    className="h-[2px] bg-gradient-to-r from-primary/40 to-accent/30 origin-left"
+                  />
+                ))}
               </div>
               
               {/* Right: Outputs */}
