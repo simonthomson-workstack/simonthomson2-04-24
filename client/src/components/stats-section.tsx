@@ -43,10 +43,10 @@ export function StatsSection() {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="text-heading-2 mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">
             The Performance–Wellbeing Gap
           </h2>
-          <p className="text-body-large text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Businesses don't need more dashboards—they need intelligence that understands people.
           </p>
         </motion.div>
@@ -59,10 +59,10 @@ export function StatsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: index * 0.1 }}
               viewport={{ once: true }}
-              className="relative p-6 rounded-lg bg-[hsl(var(--background-panel))] hover-elevate group shadow-soft transition-all duration-200"
+              className="relative p-6 rounded-xl border bg-background hover-elevate group"
               data-testid={`stat-card-${index}`}
             >
-              <div className={`h-12 w-12 rounded-lg bg-[hsl(var(--background-2))] flex items-center justify-center mb-4 ${stat.color}`}>
+              <div className={`h-12 w-12 rounded-lg bg-muted flex items-center justify-center mb-4 ${stat.color}`}>
                 <stat.icon className="h-6 w-6" />
               </div>
               <div className="text-3xl md:text-4xl font-bold mb-2">{stat.value}</div>

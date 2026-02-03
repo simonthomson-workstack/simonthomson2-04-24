@@ -18,10 +18,10 @@ export function EPScoreSection() {
             viewport={{ once: true }}
           >
             <Badge variant="secondary" className="mb-4">The EP Score</Badge>
-            <h2 className="text-heading-2 mb-6">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">
               One metric to measure human performance
             </h2>
-            <p className="text-body-large text-muted-foreground mb-6">
+            <p className="text-lg text-muted-foreground mb-6">
               The EP Score is a single, unified metric that links performance, wellbeing, and compliance 
               across every level of your organisation—from individual contributors to the board.
             </p>
@@ -81,12 +81,12 @@ export function EPScoreSection() {
             className="relative"
           >
             <Card className="p-6 md:p-8">
-              <h3 className="text-heading-4 mb-6 text-center">EP Score Across Your Organisation</h3>
+              <h3 className="text-lg font-semibold mb-6 text-center">EP Score Across Your Organisation</h3>
               
               {/* Organisation Hierarchy */}
               <div className="space-y-4">
                 {/* Organisation Level */}
-                <div className="p-4 rounded-xl bg-gradient-to-r from-primary/10 to-accent/10 shadow-soft">
+                <div className="p-4 rounded-xl bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20">
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-3">
                       <div className="h-10 w-10 rounded-lg bg-primary/20 flex items-center justify-center">
@@ -115,7 +115,7 @@ export function EPScoreSection() {
                 
                 {/* Team Level */}
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="p-4 rounded-xl shadow-soft">
+                  <div className="p-4 rounded-xl border">
                     <div className="flex items-center gap-2 mb-2">
                       <Users className="h-4 w-4 text-chart-1" />
                       <span className="text-sm font-medium">Engineering</span>
@@ -135,7 +135,7 @@ export function EPScoreSection() {
                     </div>
                   </div>
                   
-                  <div className="p-4 rounded-xl shadow-soft">
+                  <div className="p-4 rounded-xl border">
                     <div className="flex items-center gap-2 mb-2">
                       <Users className="h-4 w-4 text-chart-2" />
                       <span className="text-sm font-medium">Sales</span>
@@ -155,7 +155,7 @@ export function EPScoreSection() {
                     </div>
                   </div>
                   
-                  <div className="p-4 rounded-xl shadow-soft">
+                  <div className="p-4 rounded-xl border">
                     <div className="flex items-center gap-2 mb-2">
                       <Users className="h-4 w-4 text-chart-3" />
                       <span className="text-sm font-medium">Product</span>
@@ -175,7 +175,7 @@ export function EPScoreSection() {
                     </div>
                   </div>
                   
-                  <div className="p-4 rounded-xl shadow-soft">
+                  <div className="p-4 rounded-xl border">
                     <div className="flex items-center gap-2 mb-2">
                       <Users className="h-4 w-4 text-chart-4" />
                       <span className="text-sm font-medium">Operations</span>
@@ -197,7 +197,7 @@ export function EPScoreSection() {
                 </div>
                 
                 {/* Individual Level Hint */}
-                <div className="p-4 rounded-xl bg-muted/50 shadow-soft text-center">
+                <div className="p-4 rounded-xl bg-muted/50 border text-center">
                   <div className="flex items-center justify-center gap-2 mb-1">
                     <User className="h-4 w-4 text-muted-foreground" />
                     <span className="text-sm text-muted-foreground">Individual scores available for managers</span>

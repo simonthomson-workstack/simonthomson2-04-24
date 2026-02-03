@@ -115,10 +115,10 @@ export function FeaturesSection() {
           className="text-center mb-12"
         >
           <Badge variant="secondary" className="mb-4">Features</Badge>
-          <h2 className="text-heading-2 mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Everything you need for workforce intelligence
           </h2>
-          <p className="text-body-large text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             A comprehensive suite of tools designed to help you understand, support, and optimise your workforce.
           </p>
         </motion.div>
@@ -132,8 +132,8 @@ export function FeaturesSection() {
               transition={{ duration: 0.4, delay: index * 0.05 }}
               viewport={{ once: true }}
             >
-              <Card className="p-5 h-full hover-elevate transition-all duration-200" data-testid={`feature-${feature.title.toLowerCase().replace(/\s+/g, '-')}`}>
-                <div className={`h-10 w-10 rounded-lg ${feature.bgColor} flex items-center justify-center mb-4 transition-all duration-200`}>
+              <Card className="p-5 h-full hover-elevate" data-testid={`feature-${feature.title.toLowerCase().replace(/\s+/g, '-')}`}>
+                <div className={`h-10 w-10 rounded-lg ${feature.bgColor} flex items-center justify-center mb-4`}>
                   <feature.icon className={`h-5 w-5 ${feature.color}`} />
                 </div>
                 <h3 className="font-semibold mb-2">{feature.title}</h3>

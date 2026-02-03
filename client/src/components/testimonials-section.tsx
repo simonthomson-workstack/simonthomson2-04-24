@@ -67,10 +67,10 @@ export function TestimonialsSection() {
           className="text-center mb-12"
         >
           <Badge variant="secondary" className="mb-4">Customer Stories</Badge>
-          <h2 className="text-heading-2 mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Trusted by forward-thinking leaders
           </h2>
-          <p className="text-body-large text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             See how organisations are using Everperform to transform their workforce intelligence.
           </p>
         </motion.div>
@@ -84,7 +84,7 @@ export function TestimonialsSection() {
               transition={{ duration: 0.4, delay: index * 0.1 }}
               viewport={{ once: true }}
             >
-              <Card className="p-6 h-full flex flex-col hover-elevate transition-all duration-200" data-testid={`testimonial-card-${index}`}>
+              <Card className="p-6 h-full flex flex-col hover-elevate" data-testid={`testimonial-card-${index}`}>
                 <div className="flex items-center gap-1 mb-4">
                   {[...Array(testimonial.rating)].map((_, i) => (
                     <Star key={i} className="h-4 w-4 fill-yellow-500 text-yellow-500" />
