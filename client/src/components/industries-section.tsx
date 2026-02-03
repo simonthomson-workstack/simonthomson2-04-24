@@ -75,6 +75,9 @@ const industries = [
   },
 ];
 
+const topRow = industries.slice(0, 4);
+const bottomRow = industries.slice(4);
+
 export function IndustriesSection() {
   return (
     <section className="py-16 md:py-20 relative overflow-hidden" id="industries">
@@ -101,16 +104,47 @@ export function IndustriesSection() {
         </motion.div>
       </div>
 
-      {/* Carousel Container */}
-      <div className="relative">
+      {/* Two-Row Carousel Container */}
+      <div className="relative space-y-4">
         {/* Fade edges */}
         <div className="absolute left-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
         <div className="absolute right-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
         
-        {/* Scrolling container */}
+        {/* Top row - scrolling left */}
         <motion.div
           className="flex gap-4 py-2"
           animate={{ x: ["0%", "-50%"] }}
+          transition={{
+            x: {
+              repeat: Infinity,
+              repeatType: "loop",
+              duration: 25,
+              ease: "linear",
+            },
+          }}
+        >
+          {[...topRow, ...topRow, ...topRow, ...topRow].map((industry, index) => (
+            <Link key={`top-${industry.name}-${index}`} href="/industries">
+              <Card 
+                className="hover-elevate cursor-pointer group flex-shrink-0 w-64 shadow-soft transition-default"
+                data-testid={`industry-card-${industry.name.toLowerCase().replace(/\s+/g, '-')}-${index}`}
+              >
+                <CardContent className="p-5">
+                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${industry.color} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300`}>
+                    <industry.icon className={`h-6 w-6 ${industry.iconColor}`} />
+                  </div>
+                  <h3 className="font-semibold mb-1">{industry.name}</h3>
+                  <p className="text-sm text-muted-foreground">{industry.tagline}</p>
+                </CardContent>
+              </Card>
+            </Link>
+          ))}
+        </motion.div>
+
+        {/* Bottom row - scrolling right */}
+        <motion.div
+          className="flex gap-4 py-2"
+          animate={{ x: ["-50%", "0%"] }}
           transition={{
             x: {
               repeat: Infinity,
@@ -120,19 +154,18 @@ export function IndustriesSection() {
             },
           }}
         >
-          {/* Double the industries for seamless loop */}
-          {[...industries, ...industries].map((industry, index) => (
-            <Link key={`${industry.name}-${index}`} href="/industries">
+          {[...bottomRow, ...bottomRow, ...bottomRow, ...bottomRow].map((industry, index) => (
+            <Link key={`bottom-${industry.name}-${index}`} href="/industries">
               <Card 
-                className="hover-elevate cursor-pointer group flex-shrink-0 w-56"
-                data-testid={`industry-card-${industry.name.toLowerCase().replace(/\s+/g, '-')}-${index}`}
+                className="hover-elevate cursor-pointer group flex-shrink-0 w-64 shadow-soft transition-default"
+                data-testid={`industry-card-${industry.name.toLowerCase().replace(/\s+/g, '-')}-bottom-${index}`}
               >
                 <CardContent className="p-5">
-                  <div className={`w-11 h-11 rounded-lg bg-gradient-to-br ${industry.color} flex items-center justify-center mb-3 group-hover:scale-105 transition-transform`}>
-                    <industry.icon className={`h-5 w-5 ${industry.iconColor}`} />
+                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${industry.color} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300`}>
+                    <industry.icon className={`h-6 w-6 ${industry.iconColor}`} />
                   </div>
-                  <h3 className="font-semibold text-sm mb-1">{industry.name}</h3>
-                  <p className="text-xs text-muted-foreground">{industry.tagline}</p>
+                  <h3 className="font-semibold mb-1">{industry.name}</h3>
+                  <p className="text-sm text-muted-foreground">{industry.tagline}</p>
                 </CardContent>
               </Card>
             </Link>
