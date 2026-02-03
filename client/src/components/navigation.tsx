@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -96,6 +96,18 @@ const resourcesItems = [
 export function Navigation() {
   const [location, setLocation] = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    
+    window.addEventListener("scroll", handleScroll);
+    handleScroll(); // Check initial state
+    
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const handleNavClick = (href: string) => {
     if (href.startsWith("/#")) {
@@ -122,7 +134,10 @@ export function Navigation() {
   };
 
   return (
-    <header className="fixed top-0 z-50 w-full glass-nav">
+    <header className={cn(
+      "fixed top-0 z-50 w-full transition-all duration-300",
+      scrolled ? "glass-nav" : "bg-transparent"
+    )}>
       <div className="container flex h-16 items-center justify-between gap-4 px-4 md:px-6">
         <Link href="/" className="flex items-center gap-3" data-testid="link-logo">
           <div className="flex items-center gap-3">
