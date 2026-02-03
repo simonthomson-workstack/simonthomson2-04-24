@@ -291,7 +291,7 @@ function ProgressIndicator({ currentStep, totalSteps, labels }: { currentStep: n
         {Array.from({ length: totalSteps }).map((_, index) => (
           <div key={index} className="flex items-center">
             <motion.div
-              className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium transition-colors ${
+              className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium transition-default ${
                 index < currentStep 
                   ? "bg-primary text-primary-foreground" 
                   : index === currentStep 
@@ -305,7 +305,7 @@ function ProgressIndicator({ currentStep, totalSteps, labels }: { currentStep: n
               {index < currentStep ? <CheckCircle2 className="w-5 h-5" /> : index + 1}
             </motion.div>
             {index < totalSteps - 1 && (
-              <div className={`w-8 md:w-16 h-1 mx-1 rounded transition-colors ${
+              <div className={`w-8 md:w-16 h-1 mx-1 rounded-full transition-default ${
                 index < currentStep ? "bg-primary" : "bg-muted"
               }`} />
             )}
@@ -349,17 +349,17 @@ function PersonaSelection({ onSelect }: { onSelect: (persona: Persona) => void }
             transition={{ duration: 0.5, delay: index * 0.1 }}
           >
             <Card 
-              className="group cursor-pointer hover-elevate h-full transition-all duration-300 hover:border-primary/50"
+              className="group cursor-pointer hover-elevate h-full shadow-soft transition-default hover:border-primary/50"
               onClick={() => onSelect(persona.id)}
               data-testid={`card-persona-${persona.id}`}
             >
               <CardContent className="p-6 h-full flex flex-col">
-                <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${persona.gradient} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                <div className={`w-16 h-16 rounded-lg bg-gradient-to-br ${persona.gradient} flex items-center justify-center mb-4 group-hover:scale-110 transition-default`}>
                   <persona.icon className={`w-8 h-8 ${persona.color}`} />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">{persona.title}</h3>
                 <p className="text-sm text-muted-foreground mb-4 flex-grow">{persona.subtitle}</p>
-                <div className="flex items-center text-sm font-medium text-primary group-hover:translate-x-1 transition-transform">
+                <div className="flex items-center text-sm font-medium text-primary group-hover:translate-x-1 transition-default">
                   Start Your Journey <ArrowRight className="ml-2 w-4 h-4" />
                 </div>
               </CardContent>
@@ -405,7 +405,7 @@ function PillarJourney({
       className="max-w-4xl mx-auto"
     >
       <div className="flex items-center gap-4 mb-8">
-        <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${persona.gradient} flex items-center justify-center`}>
+        <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${persona.gradient} flex items-center justify-center`}>
           <persona.icon className={`w-6 h-6 ${persona.color}`} />
         </div>
         <div>
@@ -420,11 +420,11 @@ function PillarJourney({
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
         >
-          <Card className="overflow-hidden">
-            <div className={`h-2 bg-gradient-to-r ${pillarColors[pillarIndex]}`} />
+          <Card className="overflow-hidden shadow-soft">
+            <div className={`h-1 bg-gradient-to-r ${pillarColors[pillarIndex]}`} />
             <CardContent className="p-6">
               <div className="flex items-start gap-4 mb-6">
-                <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${pillarColors[pillarIndex]} flex items-center justify-center flex-shrink-0`}>
+                <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${pillarColors[pillarIndex]} flex items-center justify-center flex-shrink-0`}>
                   <pillar.icon className="w-6 h-6 text-white" />
                 </div>
                 <div>
@@ -441,10 +441,10 @@ function PillarJourney({
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
         >
-          <Card className="border-primary/20 bg-primary/5">
+          <Card className="border-primary/20 bg-primary/5 shadow-soft">
             <CardContent className="p-6">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center flex-shrink-0">
+                <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center flex-shrink-0">
                   <Lightbulb className="w-6 h-6 text-primary" />
                 </div>
                 <div>
@@ -461,10 +461,10 @@ function PillarJourney({
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
         >
-          <Card className="border-emerald-500/20 bg-emerald-500/5">
+          <Card className="border-emerald-500/20 bg-emerald-500/5 shadow-soft">
             <CardContent className="p-6">
               <div className="flex items-start gap-4 mb-6">
-                <div className="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                <div className="w-12 h-12 rounded-lg bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
                   <Zap className="w-6 h-6 text-emerald-500" />
                 </div>
                 <div>
@@ -495,7 +495,7 @@ function PillarJourney({
         animate={{ opacity: 1 }}
         transition={{ delay: 0.4 }}
       >
-        <Button variant="ghost" onClick={onPrev} data-testid="button-journey-prev">
+        <Button variant="ghost" onClick={onPrev} className="rounded-full" data-testid="button-journey-prev">
           <ArrowLeft className="mr-2 w-4 h-4" />
           {pillarIndex === 0 ? "Choose Different Role" : "Previous Pillar"}
         </Button>
@@ -504,7 +504,7 @@ function PillarJourney({
           {[0, 1, 2].map((i) => (
             <div 
               key={i} 
-              className={`w-3 h-3 rounded-full transition-colors ${
+              className={`w-3 h-3 rounded-full transition-default ${
                 completedPillars.includes(i) 
                   ? "bg-primary" 
                   : i === pillarIndex 
@@ -515,7 +515,7 @@ function PillarJourney({
           ))}
         </div>
 
-        <Button onClick={onNext} data-testid="button-journey-next">
+        <Button onClick={onNext} className="rounded-full" data-testid="button-journey-next">
           {pillarIndex === 2 ? "See The Connection" : "Next Pillar"}
           <ArrowRight className="ml-2 w-4 h-4" />
         </Button>
@@ -682,7 +682,7 @@ function ConvergenceReveal({ selectedPersona, onRestart }: { selectedPersona: Pe
                 
                 {/* Icon Container */}
                 <motion.div
-                  className={`relative w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-gradient-to-br ${persona.gradient} flex items-center justify-center shadow-xl cursor-pointer ${
+                  className={`relative w-16 h-16 md:w-20 md:h-20 rounded-lg bg-gradient-to-br ${persona.gradient} flex items-center justify-center shadow-soft cursor-pointer transition-default ${
                     isSelected ? "ring-4 ring-primary/30" : ""
                   }`}
                   animate={isSelected ? { 
@@ -741,7 +741,7 @@ function ConvergenceReveal({ selectedPersona, onRestart }: { selectedPersona: Pe
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.4 }}
       >
-        <Card className="border-primary/30 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 overflow-hidden relative">
+        <Card className="border-primary/30 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 overflow-hidden relative shadow-soft">
           {/* Subtle animated background */}
           <motion.div
             className="absolute inset-0 bg-gradient-to-r from-primary/5 to-accent/5"
@@ -754,7 +754,7 @@ function ConvergenceReveal({ selectedPersona, onRestart }: { selectedPersona: Pe
           
           <CardContent className="p-6 md:p-8 relative">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
               <div>
@@ -771,10 +771,10 @@ function ConvergenceReveal({ selectedPersona, onRestart }: { selectedPersona: Pe
             {/* Visual Connection Grid */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
               <motion.div 
-                className="flex items-center gap-4 p-4 rounded-xl bg-card/50 border border-border/50"
+                className="flex items-center gap-4 p-4 rounded-lg bg-card/50 border border-border/50 hover-elevate transition-default"
                 whileHover={{ scale: 1.02 }}
               >
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/20 to-violet-500/5 flex items-center justify-center flex-shrink-0">
+                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-violet-500/20 to-violet-500/5 flex items-center justify-center flex-shrink-0">
                   <BarChart3 className="w-6 h-6 text-violet-500" />
                 </div>
                 <div>
@@ -784,10 +784,10 @@ function ConvergenceReveal({ selectedPersona, onRestart }: { selectedPersona: Pe
               </motion.div>
               
               <motion.div 
-                className="flex items-center gap-4 p-4 rounded-xl bg-card/50 border border-border/50"
+                className="flex items-center gap-4 p-4 rounded-lg bg-card/50 border border-border/50 hover-elevate transition-default"
                 whileHover={{ scale: 1.02 }}
               >
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500/20 to-rose-500/5 flex items-center justify-center flex-shrink-0">
+                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-rose-500/20 to-rose-500/5 flex items-center justify-center flex-shrink-0">
                   <Users className="w-6 h-6 text-rose-500" />
                 </div>
                 <div>
@@ -797,10 +797,10 @@ function ConvergenceReveal({ selectedPersona, onRestart }: { selectedPersona: Pe
               </motion.div>
               
               <motion.div 
-                className="flex items-center gap-4 p-4 rounded-xl bg-card/50 border border-border/50"
+                className="flex items-center gap-4 p-4 rounded-lg bg-card/50 border border-border/50 hover-elevate transition-default"
                 whileHover={{ scale: 1.02 }}
               >
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-blue-500/5 flex items-center justify-center flex-shrink-0">
+                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-500/20 to-blue-500/5 flex items-center justify-center flex-shrink-0">
                   <Network className="w-6 h-6 text-blue-500" />
                 </div>
                 <div>
@@ -813,12 +813,12 @@ function ConvergenceReveal({ selectedPersona, onRestart }: { selectedPersona: Pe
         </Card>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button variant="outline" onClick={onRestart} data-testid="button-restart-journey">
+          <Button variant="outline" onClick={onRestart} className="rounded-full" data-testid="button-restart-journey">
             <ArrowLeft className="mr-2 w-4 h-4" />
             Explore Another Perspective
           </Button>
           <Link href="/demo">
-            <Button size="lg" data-testid="button-convergence-demo">
+            <Button size="lg" className="rounded-full" data-testid="button-convergence-demo">
               Book a Demo
               <ArrowRight className="ml-2 w-4 h-4" />
             </Button>
