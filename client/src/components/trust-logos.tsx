@@ -7,32 +7,51 @@ const logos = [
   { name: "Northern Health", initial: "NH" },
   { name: "Pacific Finance", initial: "PF" },
   { name: "Horizon Group", initial: "HG" },
+  { name: "Metro Systems", initial: "MS" },
+  { name: "Coastal Energy", initial: "CE" },
 ];
 
 export function TrustLogos() {
   return (
-    <section className="py-12 md:py-16 border-y bg-muted/30">
+    <section className="py-6 border-y bg-muted/20 overflow-hidden">
       <div className="container px-4 md:px-6">
-        <p className="text-center text-sm text-muted-foreground mb-8">
-          Trusted by forward-thinking organisations across Australia
+        <p className="text-center text-xs text-muted-foreground mb-4">
+          Trusted by forward-thinking organisations
         </p>
-        <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12">
-          {logos.map((logo, index) => (
-            <motion.div
-              key={logo.name}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="flex items-center gap-2 text-muted-foreground/60 hover:text-muted-foreground transition-colors"
+      </div>
+      
+      {/* Infinite Carousel */}
+      <div className="relative">
+        {/* Fade edges */}
+        <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
+        
+        {/* Scrolling container */}
+        <motion.div
+          className="flex gap-8"
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{
+            x: {
+              repeat: Infinity,
+              repeatType: "loop",
+              duration: 20,
+              ease: "linear",
+            },
+          }}
+        >
+          {/* Double the logos for seamless loop */}
+          {[...logos, ...logos].map((logo, index) => (
+            <div
+              key={`${logo.name}-${index}`}
+              className="flex items-center gap-2 text-muted-foreground/60 flex-shrink-0"
             >
-              <div className="h-10 w-10 rounded-lg bg-muted flex items-center justify-center text-sm font-bold">
+              <div className="h-8 w-8 rounded-md bg-muted/80 flex items-center justify-center text-xs font-bold">
                 {logo.initial}
               </div>
-              <span className="text-sm font-medium hidden sm:block">{logo.name}</span>
-            </motion.div>
+              <span className="text-xs font-medium whitespace-nowrap">{logo.name}</span>
+            </div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
