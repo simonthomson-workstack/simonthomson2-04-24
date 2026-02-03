@@ -19,7 +19,6 @@ import {
   Sparkles,
   Target,
   BarChart3,
-  Brain,
   Activity,
   Eye,
   Scale,
@@ -567,160 +566,92 @@ function ConvergenceReveal({ selectedPersona, onRestart }: { selectedPersona: Pe
         </motion.p>
       </div>
 
-      {/* Convergence Visualization - Stakeholders Connecting to EP Score */}
-      <div className="relative py-24 md:py-32 min-h-[400px] md:min-h-[500px]" data-testid="convergence-orbital">
-        
-        {/* Central EP Score Hub */}
-        <motion.div 
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 md:w-40 md:h-40 z-20"
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ type: "spring", duration: 0.8, delay: 0.2 }}
+      {/* Convergence Visualization - Matching Category Section Style */}
+      <div className="flex justify-center py-12 md:py-16" data-testid="convergence-orbital">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="relative"
         >
-          {/* Glow Effect */}
-          <motion.div 
-            className="absolute inset-0 rounded-full bg-gradient-to-br from-violet-500 via-purple-500 to-blue-500 blur-2xl"
-            animate={{ opacity: [0.3, 0.5, 0.3], scale: [1, 1.1, 1] }}
-            transition={{ duration: 3, repeat: Infinity }}
-          />
+          {/* Glow effect */}
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 rounded-full blur-3xl scale-150" />
           
-          {/* Main Hub */}
-          <div className="relative w-full h-full rounded-full bg-gradient-to-br from-violet-500 via-purple-500 to-blue-500 flex items-center justify-center shadow-2xl shadow-violet-500/50">
-            <div className="text-center text-white relative z-10">
-              <Brain className="w-8 h-8 md:w-12 md:h-12 mx-auto mb-1" />
-              <span className="text-sm md:text-xl font-bold block">EP Score</span>
+          {/* Main EP Score Circle */}
+          <div className="relative h-44 w-44 md:h-56 md:w-56 rounded-full p-[3px] bg-gradient-to-br from-primary via-accent to-chart-2">
+            <div className="h-full w-full rounded-full bg-card flex flex-col items-center justify-center">
+              <span className="text-xs text-muted-foreground uppercase tracking-wider mb-1">EP Score</span>
+              <motion.span
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.5, delay: 0.5 }}
+                className="text-5xl md:text-6xl font-bold gradient-text"
+              >
+                87
+              </motion.span>
+              <span className="text-xs text-muted-foreground mt-1">Excellent</span>
             </div>
           </div>
-        </motion.div>
 
-        {/* Stakeholder Icons - Positioned in radius, animating toward center */}
+          {/* Orbiting dots */}
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+            className="absolute inset-0"
+          >
+            <div className="absolute -top-2 left-1/2 -translate-x-1/2 h-4 w-4 rounded-full bg-chart-1 shadow-lg" />
+          </motion.div>
+          <motion.div
+            animate={{ rotate: -360 }}
+            transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+            className="absolute inset-0"
+          >
+            <div className="absolute top-1/2 -right-2 -translate-y-1/2 h-4 w-4 rounded-full bg-chart-2 shadow-lg" />
+          </motion.div>
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
+            className="absolute inset-0"
+          >
+            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 h-4 w-4 rounded-full bg-chart-3 shadow-lg" />
+          </motion.div>
+        </motion.div>
+      </div>
+      
+      {/* Stakeholder cards below the score */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.8 }}
+        className="grid grid-cols-3 gap-4 max-w-2xl mx-auto mb-8"
+      >
         {Object.values(personas).map((persona, index) => {
           const isSelected = persona.id === selectedPersona.id;
-          const angle = (index * 120 - 90) * (Math.PI / 180);
-          const outerRadius = 140;
-          const innerRadius = 90;
-          const delay = 0.5 + index * 0.2;
-          
           return (
-            <div key={persona.id}>
-              {/* Connection Line - SVG for smooth animated line */}
-              <svg
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] md:w-[400px] md:h-[400px] pointer-events-none"
-                style={{ zIndex: 5 }}
-              >
-                <motion.line
-                  x1="50%"
-                  y1="50%"
-                  x2={`${50 + Math.cos(angle) * 35}%`}
-                  y2={`${50 + Math.sin(angle) * 35}%`}
-                  stroke={isSelected ? "rgb(139, 92, 246)" : "rgba(139, 92, 246, 0.4)"}
-                  strokeWidth={isSelected ? 3 : 2}
-                  strokeDasharray="4 4"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{ delay: delay + 0.3, duration: 0.6 }}
-                />
-              </svg>
-              
-              {/* Animated particle flowing along the line */}
-              <motion.div
-                className="absolute left-1/2 top-1/2 w-2 h-2 md:w-3 md:h-3 rounded-full z-10"
-                style={{
-                  background: `linear-gradient(135deg, ${
-                    index === 0 ? "#8b5cf6" : index === 1 ? "#06b6d4" : "#f59e0b"
-                  }, #a855f7)`,
-                  boxShadow: `0 0 10px ${index === 0 ? "#8b5cf6" : index === 1 ? "#06b6d4" : "#f59e0b"}`,
-                }}
-                animate={{
-                  x: [
-                    Math.cos(angle) * outerRadius,
-                    Math.cos(angle) * 50,
-                    Math.cos(angle) * outerRadius,
-                  ],
-                  y: [
-                    Math.sin(angle) * outerRadius,
-                    Math.sin(angle) * 50,
-                    Math.sin(angle) * outerRadius,
-                  ],
-                  scale: [0.8, 1.2, 0.8],
-                  opacity: [0.6, 1, 0.6],
-                }}
-                transition={{
-                  duration: 2.5,
-                  repeat: Infinity,
-                  delay: index * 0.4,
-                  ease: "easeInOut",
-                }}
-              />
-              
-              {/* Stakeholder Icon Node */}
-              <motion.div
-                className="absolute left-1/2 top-1/2 z-10"
-                initial={{ 
-                  x: Math.cos(angle) * (outerRadius + 40),
-                  y: Math.sin(angle) * (outerRadius + 40),
-                  scale: 0,
-                  opacity: 0
-                }}
-                animate={{ 
-                  x: Math.cos(angle) * outerRadius,
-                  y: Math.sin(angle) * outerRadius,
-                  scale: 1,
-                  opacity: 1
-                }}
-                transition={{ delay, type: "spring", stiffness: 100 }}
-                style={{ marginLeft: "-32px", marginTop: "-32px" }}
-              >
-                {/* Pulsing ring for selected */}
-                {isSelected && (
-                  <motion.div
-                    className="absolute inset-0 rounded-2xl border-2 border-primary"
-                    animate={{ scale: [1, 1.3], opacity: [0.8, 0] }}
-                    transition={{ duration: 1.5, repeat: Infinity }}
-                  />
-                )}
-                
-                {/* Icon Container */}
-                <motion.div
-                  className={`relative w-16 h-16 md:w-20 md:h-20 rounded-lg bg-gradient-to-br ${persona.gradient} flex items-center justify-center shadow-soft cursor-pointer transition-default ${
-                    isSelected ? "ring-4 ring-primary/30" : ""
-                  }`}
-                  animate={isSelected ? { 
-                    scale: [1, 1.05, 1],
-                  } : {}}
-                  transition={{ duration: 2, repeat: Infinity }}
-                  whileHover={{ scale: 1.1 }}
-                >
-                  <persona.icon className={`w-7 h-7 md:w-9 md:h-9 ${persona.color}`} />
-                </motion.div>
-                
-                {/* Label */}
-                <motion.div
-                  className="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: delay + 0.3 }}
-                >
-                  <span className={`text-xs md:text-sm font-medium ${isSelected ? "text-primary" : "text-muted-foreground"}`}>
-                    {persona.title}
-                  </span>
-                  {isSelected && (
-                    <Badge variant="secondary" className="ml-2 text-[10px]">You</Badge>
-                  )}
-                </motion.div>
-              </motion.div>
-            </div>
+            <motion.div
+              key={persona.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.9 + index * 0.1 }}
+              className={`relative p-4 rounded-lg border text-center transition-default ${
+                isSelected 
+                  ? "bg-primary/10 border-primary/30 shadow-soft" 
+                  : "bg-card border-border/50"
+              }`}
+            >
+              <div className={`w-10 h-10 mx-auto rounded-lg bg-gradient-to-br ${persona.gradient} flex items-center justify-center mb-2`}>
+                <persona.icon className={`w-5 h-5 ${persona.color}`} />
+              </div>
+              <p className={`text-sm font-medium ${isSelected ? "text-primary" : "text-muted-foreground"}`}>
+                {persona.title}
+              </p>
+              {isSelected && (
+                <Badge variant="secondary" className="mt-2 text-[10px]">You</Badge>
+              )}
+            </motion.div>
           );
         })}
-        
-        {/* Outer ring indicator */}
-        <motion.div
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] md:w-[380px] md:h-[380px] rounded-full border border-dashed border-primary/20 pointer-events-none"
-          initial={{ scale: 0, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ delay: 0.3, duration: 0.5 }}
-        />
-      </div>
+      </motion.div>
       
       {/* Labels showing the connection narrative */}
       <motion.div 
