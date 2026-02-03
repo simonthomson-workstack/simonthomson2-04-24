@@ -178,14 +178,14 @@ export function HeroSection() {
             transition={{ duration: 0.8, delay: 1 }}
             className="mt-12 relative"
           >
-            <div className="relative rounded-2xl overflow-hidden bg-white/20 dark:bg-slate-800/30 backdrop-blur-sm border border-white/30 dark:border-white/10 shadow-xl p-2">
+            <div className="relative rounded-lg overflow-hidden bg-white/20 dark:bg-slate-800/30 backdrop-blur-sm border border-card-border shadow-soft p-2 transition-default">
               <img 
                 src={heroTeamImage} 
                 alt="Diverse professional team collaborating in modern office" 
-                className="w-full h-auto rounded-xl object-cover max-h-[400px]"
+                className="w-full h-auto rounded-lg object-cover max-h-[400px]"
                 data-testid="hero-team-image"
               />
-              <div className="absolute inset-0 rounded-xl bg-gradient-to-t from-primary/10 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 rounded-lg bg-gradient-to-t from-primary/10 via-transparent to-transparent pointer-events-none" />
             </div>
           </motion.div>
         </motion.div>

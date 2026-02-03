@@ -191,12 +191,12 @@ export function PlatformSection() {
                     
                     {/* Visual Side */}
                     <div className="relative">
-                      <Card className="p-6 bg-white/60 dark:bg-slate-800/60 backdrop-blur-md border-white/30 dark:border-white/10">
+                      <Card className="p-6 bg-card/80 backdrop-blur-md">
                         {/* Metrics Row */}
                         <div className="grid grid-cols-3 gap-4 mb-6">
                           {tab.metrics.map((metric) => (
-                            <div key={metric.label} className="text-center p-4 rounded-lg bg-background/80 border">
-                              <div className={`text-2xl md:text-3xl font-bold ${metric.color}`}>
+                            <div key={metric.label} className="text-center p-4 rounded-lg bg-background/80 border shadow-soft transition-default">
+                              <div className={`text-[24px] md:text-[30px] font-bold ${metric.color}`}>
                                 {metric.value}
                               </div>
                               <div className="text-xs text-muted-foreground mt-1">{metric.label}</div>

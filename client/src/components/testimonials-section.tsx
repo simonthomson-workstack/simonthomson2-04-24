@@ -124,19 +124,19 @@ export function TestimonialsSection() {
           className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-12 border-t"
         >
           <div className="text-center">
-            <div className="text-4xl font-bold gradient-text mb-2">50+</div>
+            <div className="text-[30px] md:text-[36px] font-bold gradient-text mb-2">50+</div>
             <p className="text-sm text-muted-foreground">Enterprise Customers</p>
           </div>
           <div className="text-center">
-            <div className="text-4xl font-bold gradient-text mb-2">25K+</div>
+            <div className="text-[30px] md:text-[36px] font-bold gradient-text mb-2">25K+</div>
             <p className="text-sm text-muted-foreground">Employees Supported</p>
           </div>
           <div className="text-center">
-            <div className="text-4xl font-bold gradient-text mb-2">4.9/5</div>
+            <div className="text-[30px] md:text-[36px] font-bold gradient-text mb-2">4.9/5</div>
             <p className="text-sm text-muted-foreground">Customer Rating</p>
           </div>
           <div className="text-center">
-            <div className="text-4xl font-bold gradient-text mb-2">98%</div>
+            <div className="text-[30px] md:text-[36px] font-bold gradient-text mb-2">98%</div>
             <p className="text-sm text-muted-foreground">Retention Rate</p>
           </div>
         </motion.div>

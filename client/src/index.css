@@ -1,13 +1,12 @@
 /* Everperform Design System - Typography
-   Note: Open Sauce One is a custom/premium font. Using Open Sans as a fallback.
-   To use Open Sauce One, host the font files and update the @font-face below. */
+   Using Open Sauce One with Open Sans as fallback */
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* LIGHT MODE - Apple Glass Mode with Everperform Brand */
+/* LIGHT MODE - Everperform Design System */
 :root {
   --button-outline: rgba(0,0,0, .08);
   --badge-outline: rgba(0,0,0, .04);
@@ -25,112 +24,117 @@
   --glass-border: rgba(255, 255, 255, 0.5);
   --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
 
-  --background: 240 20% 97%;
+  /* Everperform backgrounds: #FFFFFF, #F8FAFC */
+  --background: 210 40% 98%;
 
-  --foreground: 222 47% 11%;
+  /* Everperform text: #020617 */
+  --foreground: 222 84% 5%;
 
-  --border: 220 20% 92%;
+  /* Everperform borders: #e9eae6 or #CBD5E1 */
+  --border: 214 32% 91%;
 
-  --card: 0 0% 100%;
+  /* Everperform panel: #fbfbf9 */
+  --card: 40 20% 98%;
 
-  --card-foreground: 222 47% 11%;
+  --card-foreground: 222 84% 5%;
 
-  --card-border: 220 20% 94%;
+  --card-border: 40 13% 91%;
 
-  --sidebar: 250 30% 97%;
+  --sidebar: 40 20% 98%;
 
-  --sidebar-foreground: 222 47% 11%;
+  --sidebar-foreground: 222 84% 5%;
 
-  --sidebar-border: 250 20% 90%;
+  --sidebar-border: 40 13% 91%;
 
-  --sidebar-primary: 252 85% 60%;
+  /* Everperform brand-600: #3831FA */
+  --sidebar-primary: 243 95% 59%;
 
   --sidebar-primary-foreground: 0 0% 100%;
 
-  --sidebar-accent: 252 60% 95%;
+  --sidebar-accent: 243 60% 95%;
 
-  --sidebar-accent-foreground: 252 85% 45%;
+  --sidebar-accent-foreground: 243 95% 45%;
 
-  --sidebar-ring: 252 85% 60%;
+  --sidebar-ring: 243 95% 59%;
 
   --popover: 0 0% 100%;
 
-  --popover-foreground: 222 47% 11%;
+  --popover-foreground: 222 84% 5%;
 
-  --popover-border: 220 13% 91%;
+  --popover-border: 40 13% 91%;
 
-  /* Primary: Deep Purple - Brand Color */
-  --primary: 252 85% 60%;
+  /* Primary: Everperform brand-600 (#3831FA) */
+  --primary: 243 95% 59%;
 
   --primary-foreground: 0 0% 100%;
 
-  /* Secondary: Soft Purple */
-  --secondary: 252 30% 95%;
+  /* Secondary: Soft neutral */
+  --secondary: 210 40% 96%;
 
-  --secondary-foreground: 252 85% 45%;
+  --secondary-foreground: 222 84% 5%;
 
-  /* Muted */
-  --muted: 220 14% 96%;
+  /* Muted: Everperform text-subtle #475569 */
+  --muted: 210 40% 96%;
 
-  --muted-foreground: 220 9% 46%;
+  --muted-foreground: 215 16% 47%;
 
   /* Accent: Teal/Cyan for highlights */
   --accent: 187 92% 42%;
 
   --accent-foreground: 0 0% 100%;
 
-  /* Destructive */
-  --destructive: 0 72% 51%;
+  /* Destructive: #DC2626 */
+  --destructive: 0 84% 50%;
 
   --destructive-foreground: 0 0% 100%;
 
-  --input: 220 13% 91%;
-  --ring: 252 85% 60%;
+  --input: 214 32% 91%;
+  --ring: 243 95% 59%;
   
   /* Chart colors - Performance, Wellbeing, Compliance triangle */
-  --chart-1: 252 85% 60%;
+  --chart-1: 243 95% 59%;
   --chart-2: 187 92% 42%;
   --chart-3: 142 71% 45%;
   --chart-4: 38 92% 50%;
-  --chart-5: 0 72% 51%;
+  --chart-5: 0 84% 50%;
 
-  /* Everperform Design System - Typography */
-  --font-sans: 'Open Sans', 'Plus Jakarta Sans', 'Inter', sans-serif;
+  /* Everperform Design System - Typography (Open Sauce One with fallbacks) */
+  --font-sans: 'Open Sauce One', 'Open Sans', 'Plus Jakarta Sans', 'Inter', sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: 'Courier New', Menlo, monospace;
   
-  /* Everperform Brand Palette */
-  --brand-50: 231 100% 97%;
-  --brand-100: 231 100% 93%;
-  --brand-200: 231 100% 88%;
-  --brand-300: 231 100% 81%;
-  --brand-400: 238 100% 75%;
+  /* Everperform Brand Palette - brand-600 is #3831FA (243 95% 59%) */
+  --brand-50: 243 100% 97%;
+  --brand-100: 243 100% 93%;
+  --brand-200: 243 100% 88%;
+  --brand-300: 243 100% 81%;
+  --brand-400: 243 100% 75%;
   --brand-500: 243 100% 66%;
-  --brand-600: 247 95% 59%;
-  --brand-700: 250 85% 51%;
-  --brand-800: 249 80% 42%;
-  --brand-900: 248 76% 35%;
-  --brand-950: 248 85% 20%;
+  --brand-600: 243 95% 59%;
+  --brand-700: 243 85% 51%;
+  --brand-800: 243 80% 42%;
+  --brand-900: 243 76% 35%;
+  --brand-950: 243 85% 20%;
   --brand-secondary: 240 100% 10%;
   
-  /* Text colors from design system */
+  /* Text colors from design system: #020617, #475569 */
   --text-primary: 222 84% 5%;
   --text-subtle: 215 16% 47%;
   --text-placeholder: 215 16% 47%;
   --text-reverse: 0 0% 100%;
   
-  /* Background tokens */
+  /* Background tokens: #FFFFFF, #F8FAFC, #fbfbf9 */
   --background-2: 210 40% 98%;
   --background-3: 240 100% 10%;
   --background-panel: 40 20% 98%;
   
-  /* Border tokens */
+  /* Border tokens: #e9eae6, #CBD5E1 */
   --border-lowContrast: 40 13% 91%;
   --border-mediumContrast: 214 32% 91%;
   --border-highContrast: 222 84% 5%;
   
   /* Feedback colors */
-  --error: 0 72% 51%;
+  --error: 0 84% 50%;
   
   /* Gradient endpoint tokens */
   --gradient-pink: 300 100% 98%;
@@ -147,7 +151,8 @@
   --spacing-modal-md: 512px;
   --spacing-modal-lg: 640px;
   --spacing-modal-xl: 704px;
-  --radius: .5rem; /* 8px */
+  --radius: 0.5rem; /* 8px */
+  --radius-lg: 1rem; /* 16px */
   --shadow-2xs: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
   --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
@@ -158,6 +163,9 @@
   --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
+  
+  /* Disabled state color */
+  --disabled: 214 32% 91%;
 
   /* Automatically computed borders - intensity can be controlled by the user by the --opaque-button-border-intensity setting */
 
@@ -218,21 +226,22 @@
 
   --card-border: 230 30% 16%;
 
-  --sidebar: 250 35% 8%;
+  --sidebar: 230 35% 8%;
 
   --sidebar-foreground: 210 40% 98%;
 
-  --sidebar-border: 250 30% 15%;
+  --sidebar-border: 230 30% 15%;
 
-  --sidebar-primary: 252 85% 65%;
+  /* Primary: Everperform brand-600 for dark mode */
+  --sidebar-primary: 243 95% 65%;
 
   --sidebar-primary-foreground: 0 0% 100%;
 
-  --sidebar-accent: 252 50% 15%;
+  --sidebar-accent: 243 50% 15%;
 
-  --sidebar-accent-foreground: 252 85% 75%;
+  --sidebar-accent-foreground: 243 95% 75%;
 
-  --sidebar-ring: 252 85% 65%;
+  --sidebar-ring: 243 95% 65%;
 
   --popover: 222 47% 9%;
 
@@ -240,15 +249,15 @@
 
   --popover-border: 217 33% 17%;
 
-  /* Primary: Deep Purple - Brand Color */
-  --primary: 252 85% 65%;
+  /* Primary: Everperform brand-600 for dark mode */
+  --primary: 243 95% 65%;
 
   --primary-foreground: 0 0% 100%;
 
-  /* Secondary: Dark Purple */
-  --secondary: 252 40% 15%;
+  /* Secondary: Dark neutral */
+  --secondary: 230 30% 15%;
 
-  --secondary-foreground: 252 85% 80%;
+  --secondary-foreground: 210 40% 98%;
 
   /* Muted */
   --muted: 217 33% 17%;
@@ -260,21 +269,21 @@
 
   --accent-foreground: 0 0% 0%;
 
-  /* Destructive */
-  --destructive: 0 62% 55%;
+  /* Destructive: #DC2626 */
+  --destructive: 0 84% 55%;
 
   --destructive-foreground: 0 0% 100%;
 
   /* Used as the border around inputs. Dark mode: Should be a border that is light enough to have high contrast when rendered on a --card background. More contrast than standard --border */
   --input: 217 33% 25%;
-  --ring: 252 85% 65%;
+  --ring: 243 95% 65%;
   
   /* Chart colors - Performance, Wellbeing, Compliance triangle */
-  --chart-1: 252 85% 65%;
+  --chart-1: 243 95% 65%;
   --chart-2: 187 92% 50%;
   --chart-3: 142 71% 50%;
   --chart-4: 38 92% 55%;
-  --chart-5: 0 72% 55%;
+  --chart-5: 0 84% 55%;
 
   --shadow-2xs: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
   --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
@@ -286,17 +295,17 @@
   --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
 
   /* Everperform Brand Palette - Dark Mode (slightly lighter for visibility) */
-  --brand-50: 231 80% 20%;
-  --brand-100: 231 80% 25%;
-  --brand-200: 231 85% 35%;
-  --brand-300: 231 90% 45%;
-  --brand-400: 238 95% 60%;
+  --brand-50: 243 80% 20%;
+  --brand-100: 243 80% 25%;
+  --brand-200: 243 85% 35%;
+  --brand-300: 243 90% 45%;
+  --brand-400: 243 95% 60%;
   --brand-500: 243 100% 70%;
-  --brand-600: 247 95% 65%;
-  --brand-700: 250 85% 58%;
-  --brand-800: 249 80% 52%;
-  --brand-900: 248 76% 45%;
-  --brand-950: 248 85% 30%;
+  --brand-600: 243 95% 65%;
+  --brand-700: 243 85% 58%;
+  --brand-800: 243 80% 52%;
+  --brand-900: 243 76% 45%;
+  --brand-950: 243 85% 30%;
   --brand-secondary: 240 80% 20%;
   
   /* Text colors - Dark Mode */
@@ -321,6 +330,9 @@
   
   /* Gradient endpoint tokens - Dark Mode */
   --gradient-pink: 300 50% 25%;
+  
+  /* Disabled state color - Dark Mode */
+  --disabled: 230 20% 25%;
 }
 
 @layer base {
@@ -448,18 +460,18 @@
     inset: -1px;
   }
   
-  /* Gradient text utility */
+  /* Gradient text utility - using Everperform brand-600 (#3831FA) */
   .gradient-text {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(252 85% 60%) 0%, hsl(187 92% 42%) 100%);
+    background-image: linear-gradient(135deg, hsl(243 95% 59%) 0%, hsl(187 92% 42%) 100%);
   }
   
-  /* Hero gradient background */
+  /* Hero gradient background - using Everperform brand colors */
   .hero-gradient {
-    background: linear-gradient(135deg, hsl(252 85% 60% / 0.1) 0%, hsl(187 92% 42% / 0.05) 50%, transparent 100%);
+    background: linear-gradient(135deg, hsl(243 95% 59% / 0.1) 0%, hsl(187 92% 42% / 0.05) 50%, transparent 100%);
   }
   
-  /* Animated gradient border */
+  /* Animated gradient border - using Everperform brand colors */
   .gradient-border {
     position: relative;
   }
@@ -470,7 +482,7 @@
     inset: 0;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(135deg, hsl(252 85% 60%) 0%, hsl(187 92% 42%) 100%);
+    background: linear-gradient(135deg, hsl(243 95% 59%) 0%, hsl(187 92% 42%) 100%);
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
@@ -487,10 +499,10 @@
     animation: float 6s ease-in-out infinite;
   }
   
-  /* Pulse glow animation */
+  /* Pulse glow animation - using Everperform brand-600 */
   @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 20px hsl(252 85% 60% / 0.3); }
-    50% { box-shadow: 0 0 40px hsl(252 85% 60% / 0.5); }
+    0%, 100% { box-shadow: 0 0 20px hsl(243 95% 59% / 0.3); }
+    50% { box-shadow: 0 0 40px hsl(243 95% 59% / 0.5); }
   }
   
   .animate-pulse-glow {
@@ -582,41 +594,48 @@
     transition: all 300ms ease-in-out;
   }
 
-  /* Everperform Design System - Typography Scale */
+  /* Everperform Design System - Typography Scale
+     h1: 36px desktop / 30px mobile
+     h2: 36px desktop / 24px mobile
+     h3: 24px desktop / 20px mobile
+     h4: 20px desktop / 18px mobile
+     body: 16px
+     small: 14px
+     large: 18px */
   .text-display-1 {
-    @apply text-4xl md:text-5xl font-bold leading-tight;
+    @apply text-[30px] md:text-[36px] font-bold leading-tight;
   }
 
   .text-display-2 {
-    @apply text-3xl md:text-4xl font-bold leading-tight;
+    @apply text-[24px] md:text-[36px] font-bold leading-tight;
   }
 
   .text-heading-1 {
-    @apply text-2xl md:text-3xl font-bold;
+    @apply text-[30px] md:text-[36px] font-bold;
   }
 
   .text-heading-2 {
-    @apply text-xl md:text-2xl font-bold;
+    @apply text-[24px] md:text-[36px] font-bold;
   }
 
   .text-heading-3 {
-    @apply text-lg md:text-xl font-bold;
+    @apply text-[20px] md:text-[24px] font-bold;
   }
 
   .text-heading-4 {
-    @apply text-base md:text-lg font-bold;
+    @apply text-[18px] md:text-[20px] font-bold;
   }
 
   .text-body-large {
-    @apply text-lg;
+    @apply text-[18px];
   }
 
   .text-body {
-    @apply text-base;
+    @apply text-[16px];
   }
 
   .text-body-small {
-    @apply text-sm;
+    @apply text-[14px];
   }
 
   /* Button pill style (full radius) */

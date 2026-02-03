@@ -124,7 +124,7 @@ export function Footer() {
             <Link href="/" className="flex items-center gap-2 mb-4" data-testid="link-footer-logo">
               <div className="relative h-8 w-8">
                 <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-primary to-accent opacity-90" />
-                <div className="absolute inset-[3px] rounded-md bg-card flex items-center justify-center">
+                <div className="absolute inset-[3px] rounded-lg bg-card flex items-center justify-center">
                   <span className="text-sm font-bold gradient-text">EP</span>
                 </div>
               </div>

@@ -59,13 +59,13 @@ export function StatsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: index * 0.1 }}
               viewport={{ once: true }}
-              className="relative p-6 rounded-xl border bg-background hover-elevate group"
+              className="relative p-6 rounded-lg border bg-background shadow-soft hover-elevate transition-default group"
               data-testid={`stat-card-${index}`}
             >
               <div className={`h-12 w-12 rounded-lg bg-muted flex items-center justify-center mb-4 ${stat.color}`}>
                 <stat.icon className="h-6 w-6" />
               </div>
-              <div className="text-3xl md:text-4xl font-bold mb-2">{stat.value}</div>
+              <div className="text-[30px] md:text-[36px] font-bold mb-2">{stat.value}</div>
               <div className="text-sm font-medium mb-1">{stat.label}</div>
               <p className="text-xs text-muted-foreground">{stat.description}</p>
             </motion.div>

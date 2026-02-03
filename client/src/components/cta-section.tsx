@@ -19,7 +19,7 @@ export function CTASection() {
           viewport={{ once: true }}
           className="max-w-3xl mx-auto text-center"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6 shadow-soft transition-default">
             <Sparkles className="h-4 w-4 text-primary" />
             <span className="text-sm font-medium">Ready to transform your workforce intelligence?</span>
           </div>
