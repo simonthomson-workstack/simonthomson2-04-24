@@ -1,4 +1,5 @@
-import { Switch, Route } from "wouter";
+import { useEffect } from "react";
+import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -17,22 +18,35 @@ import IndustryBenchmarks from "@/pages/industry-benchmarks";
 import Development from "@/pages/development";
 import NotFound from "@/pages/not-found";
 
+function ScrollToTop() {
+  const [location] = useLocation();
+  
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location]);
+  
+  return null;
+}
+
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/pricing" component={Pricing} />
-      <Route path="/solutions" component={Solutions} />
-      <Route path="/resources" component={Resources} />
-      <Route path="/industries" component={Industries} />
-      <Route path="/partners" component={Partners} />
-      <Route path="/about" component={About} />
-      <Route path="/demo" component={Demo} />
-      <Route path="/ai-studio" component={AIStudio} />
-      <Route path="/industry-benchmarks" component={IndustryBenchmarks} />
-      <Route path="/development" component={Development} />
-      <Route component={NotFound} />
-    </Switch>
+    <>
+      <ScrollToTop />
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/pricing" component={Pricing} />
+        <Route path="/solutions" component={Solutions} />
+        <Route path="/resources" component={Resources} />
+        <Route path="/industries" component={Industries} />
+        <Route path="/partners" component={Partners} />
+        <Route path="/about" component={About} />
+        <Route path="/demo" component={Demo} />
+        <Route path="/ai-studio" component={AIStudio} />
+        <Route path="/industry-benchmarks" component={IndustryBenchmarks} />
+        <Route path="/development" component={Development} />
+        <Route component={NotFound} />
+      </Switch>
+    </>
   );
 }
 
