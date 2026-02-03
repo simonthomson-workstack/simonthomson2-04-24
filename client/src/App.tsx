@@ -17,6 +17,7 @@ import AIStudio from "@/pages/ai-studio";
 import IndustryBenchmarks from "@/pages/industry-benchmarks";
 import Development from "@/pages/development";
 import Discover from "@/pages/discover";
+import ImplementationJourney from "@/pages/implementation-journey";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -34,6 +35,7 @@ function Router() {
       <Route path="/industry-benchmarks" component={IndustryBenchmarks} />
       <Route path="/development" component={Development} />
       <Route path="/discover" component={Discover} />
+      <Route path="/implementation-journey" component={ImplementationJourney} />
       <Route component={NotFound} />
     </Switch>
   );

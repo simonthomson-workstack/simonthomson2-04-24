@@ -64,6 +64,12 @@ const platformItems = [
     description: "Tailored solutions for Healthcare, Finance, Manufacturing & more",
     icon: Factory,
   },
+  {
+    title: "Implementation Journey",
+    href: "/implementation-journey",
+    description: "Change management roadmap for deploying Everperform",
+    icon: Target,
+  },
 ];
 
 // Combined Resources dropdown: Resources + Benchmarks + Partners + Learning

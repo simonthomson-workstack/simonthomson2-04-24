@@ -21,6 +21,7 @@ Everperform is an AI-powered workforce intelligence platform that unites perform
 - **About** (`/about`) - Company story, team, mission, and values
 - **Demo** (`/demo`) - Demo request form with form validation
 - **Discover** (`/discover`) - Interactive persona-based journey guiding users (HR Leader, Board Director, People Manager) through the three pillars from their perspective, culminating in a convergence reveal showing how all stakeholders connect through the EP Score
+- **Implementation Journey** (`/implementation-journey`) - Landscape timeline visualization showing change management process for deploying Everperform, with animated phases, milestones above the line, stakeholder value outcomes below, and the Trust Equation
 
 ## User Preferences
 

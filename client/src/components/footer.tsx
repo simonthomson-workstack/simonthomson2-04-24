@@ -26,6 +26,7 @@ const footerLinks = {
     { label: "EP Score", href: "/#ep-score" },
     { label: "Integrations", href: "/#integrations" },
     { label: "Discover Your Path", href: "/discover" },
+    { label: "Implementation Journey", href: "/implementation-journey" },
   ],
   solutions: [
     { label: "For HR Leaders", href: "/solutions#hr" },
