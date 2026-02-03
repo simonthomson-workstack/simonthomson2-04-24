@@ -111,7 +111,7 @@ export default function Demo() {
   return (
     <div className="min-h-screen flex flex-col">
       <Navigation />
-      <main className="flex-1">
+      <main className="flex-1 pt-16">
         <section className="py-20 md:py-28">
           <div className="container px-4 md:px-6">
             <div className="grid lg:grid-cols-2 gap-12 items-start">

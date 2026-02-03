@@ -6,7 +6,7 @@ import heroTeamImage from "@/assets/images/hero-team.jpg";
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center overflow-hidden">
       {/* Floating Clouds Background */}
       <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-muted/20">
         {/* Cloud 1 - Large primary cloud */}

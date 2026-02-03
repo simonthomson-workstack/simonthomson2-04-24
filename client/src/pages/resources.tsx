@@ -2013,7 +2013,7 @@ export default function Resources() {
   return (
     <div className="min-h-screen flex flex-col">
       <Navigation />
-      <main className="flex-1">
+      <main className="flex-1 pt-16">
         <section className="py-20 md:py-28 bg-gradient-to-b from-background to-card">
           <div className="container px-4 md:px-6">
             <motion.div

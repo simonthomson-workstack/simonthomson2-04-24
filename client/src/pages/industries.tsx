@@ -204,7 +204,7 @@ export default function Industries() {
   return (
     <div className="min-h-screen flex flex-col">
       <Navigation />
-      <main className="flex-1">
+      <main className="flex-1 pt-16">
         {/* Hero Section */}
         <section className="relative overflow-hidden">
           <div className="absolute inset-0 hero-gradient" />
