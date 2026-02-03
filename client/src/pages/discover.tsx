@@ -567,107 +567,291 @@ function ConvergenceReveal({ selectedPersona, onRestart }: { selectedPersona: Pe
         </motion.p>
       </div>
 
-      <div className="relative py-16">
+      {/* Orbital Convergence Visualization */}
+      <div className="relative py-20 md:py-28" data-testid="convergence-orbital">
+        {/* Outer Connection Ring - Animated */}
+        <motion.div
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] md:w-[480px] md:h-[480px] rounded-full border-2 border-dashed border-primary/20"
+          initial={{ scale: 0, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1, rotate: 360 }}
+          transition={{ 
+            scale: { duration: 0.8, delay: 0.3 },
+            rotate: { duration: 60, repeat: Infinity, ease: "linear" }
+          }}
+        />
+        
+        {/* Middle Ring with Pulse */}
+        <motion.div
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[240px] h-[240px] md:w-[360px] md:h-[360px] rounded-full border border-primary/30"
+          initial={{ scale: 0 }}
+          animate={{ scale: [1, 1.02, 1] }}
+          transition={{ 
+            scale: { duration: 3, repeat: Infinity },
+          }}
+        />
+        
+        {/* Data Flow Particles - Animated dots flowing to center */}
+        {[0, 1, 2].map((i) => (
+          <motion.div
+            key={`particle-${i}`}
+            className="absolute left-1/2 top-1/2 w-3 h-3 rounded-full bg-gradient-to-r from-primary to-accent"
+            initial={{ 
+              x: Math.cos((i * 120 - 90) * Math.PI / 180) * 200,
+              y: Math.sin((i * 120 - 90) * Math.PI / 180) * 200,
+              scale: 0.5,
+              opacity: 0
+            }}
+            animate={{
+              x: [
+                Math.cos((i * 120 - 90) * Math.PI / 180) * 200,
+                0
+              ],
+              y: [
+                Math.sin((i * 120 - 90) * Math.PI / 180) * 200,
+                0
+              ],
+              scale: [0.5, 1, 0],
+              opacity: [0, 1, 0]
+            }}
+            transition={{
+              duration: 2,
+              repeat: Infinity,
+              delay: i * 0.7,
+              ease: "easeInOut"
+            }}
+            style={{ marginLeft: "-6px", marginTop: "-6px" }}
+          />
+        ))}
+        
+        {/* Central EP Score Hub */}
         <motion.div 
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 md:w-52 md:h-52"
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-36 md:w-48 md:h-48 z-20"
           initial={{ scale: 0, rotate: -180 }}
           animate={{ scale: 1, rotate: 0 }}
           transition={{ type: "spring", duration: 1, delay: 0.4 }}
         >
-          <div className="w-full h-full rounded-full bg-gradient-to-br from-violet-500 via-purple-500 to-blue-500 flex items-center justify-center shadow-2xl shadow-violet-500/30">
-            <div className="text-center text-white">
-              <Brain className="w-10 h-10 md:w-12 md:h-12 mx-auto mb-2" />
-              <span className="text-lg md:text-xl font-bold">EP Score</span>
-              <p className="text-xs opacity-80">Unified Intelligence</p>
+          {/* Glow Effect */}
+          <div className="absolute inset-0 rounded-full bg-gradient-to-br from-violet-500 via-purple-500 to-blue-500 blur-xl opacity-40" />
+          
+          {/* Main Hub */}
+          <div className="relative w-full h-full rounded-full bg-gradient-to-br from-violet-500 via-purple-500 to-blue-500 flex items-center justify-center shadow-2xl shadow-violet-500/40">
+            {/* Pulse Rings */}
+            <motion.div
+              className="absolute inset-0 rounded-full border-2 border-white/30"
+              animate={{ scale: [1, 1.3], opacity: [0.5, 0] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            />
+            <motion.div
+              className="absolute inset-0 rounded-full border-2 border-white/20"
+              animate={{ scale: [1, 1.5], opacity: [0.3, 0] }}
+              transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
+            />
+            
+            <div className="text-center text-white relative z-10">
+              <Brain className="w-10 h-10 md:w-14 md:h-14 mx-auto mb-2" />
+              <span className="text-lg md:text-2xl font-bold block">EP Score</span>
+              <p className="text-xs md:text-sm opacity-80">Unified Intelligence</p>
             </div>
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-3 gap-4 md:gap-8">
-          {Object.values(personas).map((persona, index) => {
-            const isSelected = persona.id === selectedPersona.id;
-            const angle = (index * 120 - 90) * (Math.PI / 180);
-            const delay = 0.6 + index * 0.15;
-            
-            return (
+        {/* Stakeholder Nodes - Positioned around the hub */}
+        {Object.values(personas).map((persona, index) => {
+          const isSelected = persona.id === selectedPersona.id;
+          const angle = (index * 120 - 90) * (Math.PI / 180);
+          const radius = 160; // Distance from center on mobile
+          const radiusMd = 220; // Distance from center on desktop
+          const delay = 0.6 + index * 0.15;
+          
+          // Connection line SVG path
+          const lineEndX = Math.cos(angle) * 80;
+          const lineEndY = Math.sin(angle) * 80;
+          
+          return (
+            <motion.div
+              key={persona.id}
+              className="absolute left-1/2 top-1/2 z-10"
+              style={{
+                transform: `translate(-50%, -50%) translate(${Math.cos(angle) * radius}px, ${Math.sin(angle) * radius}px)`,
+              }}
+              initial={{ opacity: 0, scale: 0 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay, type: "spring" }}
+            >
+              {/* Connection Line to Center */}
               <motion.div
-                key={persona.id}
-                className="flex flex-col items-center"
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay }}
+                className="absolute left-1/2 top-1/2 -z-10"
+                style={{
+                  width: radius + 20,
+                  height: "3px",
+                  background: `linear-gradient(to right, ${isSelected ? "rgb(139, 92, 246)" : "rgb(139, 92, 246, 0.3)"}, transparent)`,
+                  transformOrigin: "left center",
+                  transform: `rotate(${(angle * 180 / Math.PI) + 180}deg)`,
+                }}
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ delay: delay + 0.3, duration: 0.5 }}
+              />
+              
+              {/* Stakeholder Card */}
+              <div 
+                className={`relative w-28 md:w-40 ${isSelected ? "scale-110" : ""} transition-transform`}
+                style={{ transform: "translate(-50%, -50%)" }}
               >
-                <Card className={`w-full ${isSelected ? "border-primary shadow-lg shadow-primary/20" : ""}`}>
-                  <CardContent className="p-4 md:p-6 text-center">
-                    <div className={`w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-gradient-to-br ${persona.gradient} flex items-center justify-center mx-auto mb-3`}>
-                      <persona.icon className={`w-7 h-7 md:w-8 md:h-8 ${persona.color}`} />
+                <Card className={`${isSelected ? "border-primary shadow-xl shadow-primary/30 ring-2 ring-primary/20" : "border-border/50"} backdrop-blur-sm bg-card/90`}>
+                  <CardContent className="p-3 md:p-4 text-center">
+                    {/* Icon with glow for selected */}
+                    <div className="relative mx-auto mb-2">
+                      {isSelected && (
+                        <motion.div
+                          className={`absolute inset-0 rounded-xl bg-gradient-to-br ${persona.gradient} blur-lg opacity-50`}
+                          animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.3, 0.5] }}
+                          transition={{ duration: 2, repeat: Infinity }}
+                        />
+                      )}
+                      <div className={`relative w-12 h-12 md:w-14 md:h-14 rounded-xl bg-gradient-to-br ${persona.gradient} flex items-center justify-center mx-auto`}>
+                        <persona.icon className={`w-6 h-6 md:w-7 md:h-7 ${persona.color}`} />
+                      </div>
                     </div>
-                    <h3 className="font-semibold text-sm md:text-base mb-1">{persona.title}</h3>
+                    
+                    <h3 className="font-semibold text-xs md:text-sm mb-1">{persona.title}</h3>
                     {isSelected && (
-                      <Badge variant="secondary" className="text-xs">Your Journey</Badge>
+                      <Badge variant="secondary" className="text-[10px] md:text-xs">Your Journey</Badge>
                     )}
-                    <p className="text-xs text-muted-foreground mt-2 hidden md:block">{persona.purpose}</p>
                   </CardContent>
                 </Card>
                 
-                <motion.div 
-                  className="w-1 h-12 md:h-16 bg-gradient-to-b from-primary/50 to-transparent mt-2"
-                  initial={{ scaleY: 0 }}
-                  animate={{ scaleY: 1 }}
-                  transition={{ delay: delay + 0.2, duration: 0.4 }}
-                  style={{ transformOrigin: "top" }}
-                />
+                {/* Need/Insight Label */}
+                <motion.div
+                  className="mt-2 text-center"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: delay + 0.4 }}
+                >
+                  <p className="text-[10px] md:text-xs text-muted-foreground leading-tight px-1">
+                    {index === 0 && "Strategic Oversight"}
+                    {index === 1 && "Governance & Trust"}
+                    {index === 2 && "Team Connection"}
+                  </p>
+                </motion.div>
+              </div>
+            </motion.div>
+          );
+        })}
+        
+        {/* Three Pillars Orbiting Icons */}
+        {[
+          { icon: TrendingUp, color: "text-violet-500", bg: "bg-violet-500/20", label: "Performance", angle: 30 },
+          { icon: Heart, color: "text-rose-500", bg: "bg-rose-500/20", label: "Wellbeing", angle: 150 },
+          { icon: Shield, color: "text-blue-500", bg: "bg-blue-500/20", label: "Compliance", angle: 270 },
+        ].map((pillar, index) => {
+          const PillarIcon = pillar.icon;
+          const angle = pillar.angle * (Math.PI / 180);
+          const radius = 100;
+          
+          return (
+            <motion.div
+              key={pillar.label}
+              className="absolute left-1/2 top-1/2 z-30"
+              style={{
+                transform: `translate(-50%, -50%) translate(${Math.cos(angle) * radius}px, ${Math.sin(angle) * radius}px)`,
+              }}
+              initial={{ scale: 0, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ delay: 1 + index * 0.15, type: "spring" }}
+            >
+              <motion.div
+                className={`w-10 h-10 md:w-12 md:h-12 rounded-full ${pillar.bg} flex items-center justify-center shadow-lg border border-white/10`}
+                animate={{ 
+                  y: [0, -4, 0],
+                }}
+                transition={{ 
+                  duration: 2 + index * 0.3, 
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              >
+                <PillarIcon className={`w-5 h-5 md:w-6 md:h-6 ${pillar.color}`} />
               </motion.div>
-            );
-          })}
-        </div>
+            </motion.div>
+          );
+        })}
       </div>
 
+      {/* Unified Message Section */}
       <motion.div
-        className="mt-8 space-y-6"
+        className="mt-4 space-y-6"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.2 }}
+        transition={{ delay: 1.4 }}
       >
-        <Card className="border-primary/30 bg-gradient-to-br from-primary/5 to-accent/5">
-          <CardContent className="p-6 md:p-8">
-            <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-primary" />
-              Everperform: The Common Language
-            </h3>
+        <Card className="border-primary/30 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 overflow-hidden relative">
+          {/* Subtle animated background */}
+          <motion.div
+            className="absolute inset-0 bg-gradient-to-r from-primary/5 to-accent/5"
+            animate={{ 
+              backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+            }}
+            transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+            style={{ backgroundSize: "200% 200%" }}
+          />
+          
+          <CardContent className="p-6 md:p-8 relative">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                <Sparkles className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <h3 className="text-xl font-semibold">Where Data Meets Human Need</h3>
+                <p className="text-sm text-muted-foreground">The Everperform Difference</p>
+              </div>
+            </div>
+            
             <p className="text-muted-foreground mb-6">
-              While each stakeholder approaches workforce intelligence from their unique vantage point, 
-              Everperform provides the unified data layer and shared vocabulary that connects:
+              Each stakeholder brings unique demands—HR needs strategic insight, executives need governance clarity, 
+              and managers balance workflows with wellbeing. Everperform becomes the shared unifying point where:
             </p>
             
-            <div className="grid md:grid-cols-3 gap-4">
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-lg bg-violet-500/20 flex items-center justify-center flex-shrink-0">
-                  <TrendingUp className="w-5 h-5 text-violet-500" />
+            {/* Visual Connection Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+              <motion.div 
+                className="flex items-center gap-4 p-4 rounded-xl bg-card/50 border border-border/50"
+                whileHover={{ scale: 1.02 }}
+              >
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/20 to-violet-500/5 flex items-center justify-center flex-shrink-0">
+                  <BarChart3 className="w-6 h-6 text-violet-500" />
                 </div>
                 <div>
-                  <p className="font-medium">Performance</p>
-                  <p className="text-sm text-muted-foreground">Productivity meets purpose across all levels</p>
+                  <p className="font-medium text-sm">Data-Driven Insights</p>
+                  <p className="text-xs text-muted-foreground">Objective truth across all levels</p>
                 </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-lg bg-rose-500/20 flex items-center justify-center flex-shrink-0">
-                  <Heart className="w-5 h-5 text-rose-500" />
-                </div>
-                <div>
-                  <p className="font-medium">Wellbeing</p>
-                  <p className="text-sm text-muted-foreground">Care becomes a competitive advantage</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0">
-                  <Shield className="w-5 h-5 text-blue-500" />
+              </motion.div>
+              
+              <motion.div 
+                className="flex items-center gap-4 p-4 rounded-xl bg-card/50 border border-border/50"
+                whileHover={{ scale: 1.02 }}
+              >
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500/20 to-rose-500/5 flex items-center justify-center flex-shrink-0">
+                  <Users className="w-6 h-6 text-rose-500" />
                 </div>
                 <div>
-                  <p className="font-medium">Compliance</p>
-                  <p className="text-sm text-muted-foreground">Protection builds trust and resilience</p>
+                  <p className="font-medium text-sm">Employee Experience</p>
+                  <p className="text-xs text-muted-foreground">Human need at the center</p>
                 </div>
-              </div>
+              </motion.div>
+              
+              <motion.div 
+                className="flex items-center gap-4 p-4 rounded-xl bg-card/50 border border-border/50"
+                whileHover={{ scale: 1.02 }}
+              >
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-blue-500/5 flex items-center justify-center flex-shrink-0">
+                  <Network className="w-6 h-6 text-blue-500" />
+                </div>
+                <div>
+                  <p className="font-medium text-sm">Connected Context</p>
+                  <p className="text-xs text-muted-foreground">Change navigated together</p>
+                </div>
+              </motion.div>
             </div>
           </CardContent>
         </Card>
