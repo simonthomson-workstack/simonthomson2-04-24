@@ -1,196 +1,251 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { ArrowRight, Play, Activity, Heart, Shield, TrendingUp, Users, CheckCircle2 } from "lucide-react";
 import { motion } from "framer-motion";
-import heroTeamImage from "@/assets/images/hero-team.jpg";
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center overflow-hidden">
-      {/* Floating Clouds Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-muted/20">
-        {/* Cloud 1 - Large primary cloud */}
+    <section className="relative min-h-[calc(100vh-4rem)] flex items-center overflow-hidden">
+      {/* Subtle gradient background */}
+      <div className="absolute inset-0">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5" />
         <motion.div
-          animate={{
-            x: [0, 120, 60, -80, 0],
-            y: [0, -60, 40, -40, 0],
-            scale: [1, 1.15, 0.9, 1.1, 1],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute top-[5%] left-[5%] w-[700px] h-[700px] rounded-full bg-gradient-to-br from-primary/40 via-primary/25 to-primary/10 blur-[100px]"
+          animate={{ opacity: [0.3, 0.5, 0.3] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-0 right-0 w-[800px] h-[800px] rounded-full bg-gradient-to-bl from-primary/20 to-transparent blur-[120px]"
         />
-        
-        {/* Cloud 2 - Large accent cloud */}
         <motion.div
-          animate={{
-            x: [0, -100, 50, 80, 0],
-            y: [0, 50, -80, 30, 0],
-            scale: [1, 0.85, 1.2, 0.95, 1],
-          }}
-          transition={{
-            duration: 7,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 0.5,
-          }}
-          className="absolute top-[20%] right-[-5%] w-[800px] h-[800px] rounded-full bg-gradient-to-bl from-accent/45 via-accent/30 to-accent/10 blur-[120px]"
+          animate={{ opacity: [0.2, 0.4, 0.2] }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+          className="absolute bottom-0 left-0 w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-accent/15 to-transparent blur-[100px]"
         />
-        
-        {/* Cloud 3 - Center floating purple */}
-        <motion.div
-          animate={{
-            x: [0, 80, -60, 100, 0],
-            y: [0, -50, 70, -30, 0],
-            scale: [1, 1.25, 0.85, 1.15, 1],
-          }}
-          transition={{
-            duration: 9,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 1,
-          }}
-          className="absolute bottom-[10%] left-[15%] w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-purple-600/35 via-violet-500/25 to-purple-400/15 blur-[100px]"
-        />
-        
-        {/* Cloud 4 - Top accent blob */}
-        <motion.div
-          animate={{
-            x: [0, -70, 90, -50, 0],
-            y: [0, 80, -50, 40, 0],
-            scale: [1, 0.9, 1.15, 1, 1],
-          }}
-          transition={{
-            duration: 6,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 2,
-          }}
-          className="absolute top-[-10%] right-[20%] w-[500px] h-[500px] rounded-full bg-gradient-to-bl from-indigo-500/35 via-blue-500/25 to-cyan-400/15 blur-[80px]"
-        />
-        
-        {/* Cloud 5 - Bottom right glow */}
-        <motion.div
-          animate={{
-            x: [0, 60, -80, 40, 0],
-            y: [0, -60, 50, -70, 0],
-            scale: [1, 1.1, 0.9, 1.2, 1],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 0.8,
-          }}
-          className="absolute bottom-[-5%] right-[5%] w-[650px] h-[650px] rounded-full bg-gradient-to-tl from-cyan-500/30 via-teal-500/20 to-blue-500/15 blur-[90px]"
-        />
-        
-        {/* Cloud 6 - Additional depth layer */}
-        <motion.div
-          animate={{
-            x: [0, -90, 70, -40, 0],
-            y: [0, 40, -60, 50, 0],
-            scale: [1, 1.2, 0.85, 1.1, 1],
-          }}
-          transition={{
-            duration: 11,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 3,
-          }}
-          className="absolute top-[40%] left-[30%] w-[550px] h-[550px] rounded-full bg-gradient-to-r from-primary/30 via-accent/25 to-purple-500/20 blur-[110px]"
-        />
-        
-        {/* Soft vignette overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-background/20" />
       </div>
 
-      {/* Content */}
-      <div className="container relative px-4 md:px-6 z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="max-w-4xl mx-auto text-center"
-        >
-          {/* Main Heading */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight mb-8 leading-[1.2]"
-            data-testid="hero-heading"
-          >
-            <span className="gradient-text">Trust</span> through transparency.{" "}
-            <span className="gradient-text">Performance</span> through insight.
-          </motion.h1>
-          
-          {/* Subtitle */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-lg md:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed"
-            data-testid="hero-tagline"
-          >
-            Trust builds psychological safety. Safety builds engagement and wellbeing. 
-            Engagement drives productivity. Together, they create sustainable performance with fewer risks.
-          </motion.p>
-          
-          {/* CTA Buttons */}
+      <div className="container relative px-4 md:px-6 z-10 py-12">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* Left Column - Content */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center mt-12"
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
           >
-            <Link href="/demo">
-              <Button size="default" className="gap-2" data-testid="button-hero-demo">
-                Get Started
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
-            <Link href="/solutions">
-              <Button variant="outline" size="default" data-testid="button-hero-learn">
-                Learn More
-              </Button>
-            </Link>
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+            >
+              <Badge variant="secondary" className="mb-6">
+                AI-Powered Workforce Intelligence
+              </Badge>
+            </motion.div>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 leading-[1.1]"
+              data-testid="hero-heading"
+            >
+              One score.
+              <br />
+              <span className="gradient-text">Complete visibility.</span>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.35 }}
+              className="text-lg md:text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed"
+              data-testid="hero-tagline"
+            >
+              Unite performance, wellbeing, and compliance into a single metric. 
+              Make faster decisions with AI that predicts risks before they happen.
+            </motion.p>
+
+            {/* Trust indicators */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.45 }}
+              className="flex flex-wrap gap-4 mb-8"
+            >
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <CheckCircle2 className="h-4 w-4 text-chart-2" />
+                <span>ISO 27001 Certified</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <CheckCircle2 className="h-4 w-4 text-chart-2" />
+                <span>SOC 2 Type II</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <CheckCircle2 className="h-4 w-4 text-chart-2" />
+                <span>GDPR Compliant</span>
+              </div>
+            </motion.div>
+
+            {/* CTA Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.55 }}
+              className="flex flex-col sm:flex-row gap-4"
+            >
+              <Link href="/demo">
+                <Button size="lg" className="gap-2 w-full sm:w-auto" data-testid="button-hero-demo">
+                  Start Free Trial
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+              <Link href="/solutions">
+                <Button variant="outline" size="lg" className="gap-2 w-full sm:w-auto" data-testid="button-hero-watch">
+                  <Play className="h-4 w-4" />
+                  Watch Demo
+                </Button>
+              </Link>
+            </motion.div>
+
+            {/* Social proof */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.7 }}
+              className="mt-10 pt-8 border-t border-border/50"
+            >
+              <p className="text-sm text-muted-foreground mb-3">Trusted by forward-thinking teams</p>
+              <div className="flex items-center gap-6 flex-wrap">
+                <div className="flex items-center gap-2">
+                  <Users className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-sm font-medium">50,000+ employees monitored</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <TrendingUp className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-sm font-medium">34% risk reduction</span>
+                </div>
+              </div>
+            </motion.div>
           </motion.div>
-          
-          {/* AI Tagline */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            className="text-sm text-muted-foreground/80 mt-6 max-w-2xl mx-auto"
-            data-testid="hero-ai-tagline"
-          >
-            Don't be reactive with Psychological Safety. AI-native intelligence that synthesizes performance, sentiment, and team dynamics — delivering predictive insights and personalised interventions at scale.
-          </motion.p>
-          
-          {/* Hero Image */}
+
+          {/* Right Column - EP Score Visual */}
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1 }}
-            className="mt-12 relative"
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.3, ease: "easeOut" }}
+            className="relative"
           >
-            <div className="relative rounded-lg overflow-hidden bg-white/20 dark:bg-slate-800/30 backdrop-blur-sm border border-card-border shadow-soft p-2 transition-default">
-              <img 
-                src={heroTeamImage} 
-                alt="Diverse professional team collaborating in modern office" 
-                className="w-full h-auto rounded-lg object-cover max-h-[400px]"
-                data-testid="hero-team-image"
-              />
-              <div className="absolute inset-0 rounded-lg bg-gradient-to-t from-primary/10 via-transparent to-transparent pointer-events-none" />
+            {/* Main EP Score Card */}
+            <div className="relative bg-card/80 backdrop-blur-sm rounded-2xl border border-border/50 shadow-soft p-8 md:p-10">
+              {/* Header */}
+              <div className="flex items-center justify-between mb-8">
+                <div>
+                  <p className="text-sm text-muted-foreground mb-1">Organisation Health</p>
+                  <h3 className="text-xl font-semibold">EP Score Overview</h3>
+                </div>
+                <Badge variant="secondary" className="bg-chart-2/10 text-chart-2 border-chart-2/20">
+                  Live
+                </Badge>
+              </div>
+
+              {/* Central Score */}
+              <motion.div
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.5 }}
+                className="flex justify-center mb-10"
+              >
+                <div className="relative">
+                  <div className="h-40 w-40 md:h-48 md:w-48 rounded-full bg-gradient-to-br from-primary via-primary/80 to-accent flex items-center justify-center shadow-lg">
+                    <div className="h-32 w-32 md:h-40 md:w-40 rounded-full bg-card flex flex-col items-center justify-center">
+                      <span className="text-xs text-muted-foreground uppercase tracking-wide">EP Score</span>
+                      <motion.span
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.5, delay: 0.8 }}
+                        className="text-5xl md:text-6xl font-bold gradient-text"
+                      >
+                        87
+                      </motion.span>
+                      <span className="text-xs text-chart-2 font-medium flex items-center gap-1">
+                        <TrendingUp className="h-3 w-3" /> +5 this month
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Three Pillars */}
+              <div className="grid grid-cols-3 gap-4">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.7 }}
+                  className="text-center p-4 rounded-xl bg-background/50 border border-border/30"
+                >
+                  <div className="h-10 w-10 rounded-lg bg-chart-1/10 flex items-center justify-center mx-auto mb-2">
+                    <Activity className="h-5 w-5 text-chart-1" />
+                  </div>
+                  <p className="text-2xl font-bold text-chart-1">92</p>
+                  <p className="text-xs text-muted-foreground">Performance</p>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.8 }}
+                  className="text-center p-4 rounded-xl bg-background/50 border border-border/30"
+                >
+                  <div className="h-10 w-10 rounded-lg bg-chart-2/10 flex items-center justify-center mx-auto mb-2">
+                    <Heart className="h-5 w-5 text-chart-2" />
+                  </div>
+                  <p className="text-2xl font-bold text-chart-2">84</p>
+                  <p className="text-xs text-muted-foreground">Wellbeing</p>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.9 }}
+                  className="text-center p-4 rounded-xl bg-background/50 border border-border/30"
+                >
+                  <div className="h-10 w-10 rounded-lg bg-chart-3/10 flex items-center justify-center mx-auto mb-2">
+                    <Shield className="h-5 w-5 text-chart-3" />
+                  </div>
+                  <p className="text-2xl font-bold text-chart-3">89</p>
+                  <p className="text-xs text-muted-foreground">Compliance</p>
+                </motion.div>
+              </div>
+
+              {/* AI Insight */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.5, delay: 1.1 }}
+                className="mt-6 p-4 rounded-xl bg-primary/5 border border-primary/10"
+              >
+                <p className="text-sm">
+                  <span className="font-medium text-primary">AI Insight:</span>{" "}
+                  <span className="text-muted-foreground">
+                    Engineering team shows early burnout signals. Recommended: Review workload distribution.
+                  </span>
+                </p>
+              </motion.div>
             </div>
+
+            {/* Floating decorative elements */}
+            <motion.div
+              animate={{ y: [-5, 5, -5] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -top-4 -right-4 h-20 w-20 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 blur-xl"
+            />
+            <motion.div
+              animate={{ y: [5, -5, 5] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+              className="absolute -bottom-6 -left-6 h-24 w-24 rounded-xl bg-gradient-to-tr from-accent/20 to-primary/20 blur-xl"
+            />
           </motion.div>
-        </motion.div>
+        </div>
       </div>
-      
+
       {/* Scroll indicator */}
       <motion.div
         initial={{ opacity: 0 }}
@@ -199,7 +254,7 @@ export function HeroSection() {
         className="absolute bottom-8 left-1/2 -translate-x-1/2"
       >
         <motion.div
-          animate={{ y: [0, 10, 0] }}
+          animate={{ y: [0, 8, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
           className="w-6 h-10 rounded-full border-2 border-muted-foreground/30 flex justify-center pt-2"
         >
