@@ -121,10 +121,10 @@ export function PlatformSection() {
           className="text-center mb-12"
         >
           <Badge variant="secondary" className="mb-4">Platform</Badge>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+          <h2 className="text-heading-2 mb-4">
             One platform. Complete workforce intelligence.
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-body-large text-muted-foreground max-w-2xl mx-auto">
             Everperform unites performance, wellbeing, and compliance into a single AI-driven platform—giving you the complete picture of your workforce.
           </p>
         </motion.div>
@@ -136,7 +136,7 @@ export function PlatformSection() {
                 <TabsTrigger
                   key={tab.id}
                   value={tab.id}
-                  className="flex items-center gap-2 py-3 px-4 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+                  className="flex items-center gap-2 py-3 px-4 transition-all duration-200 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
                   data-testid={`tab-${tab.id}`}
                 >
                   <tab.icon className="h-4 w-4" />
@@ -166,7 +166,7 @@ export function PlatformSection() {
                           </div>
                           <span className="text-sm text-muted-foreground">{tab.subtitle}</span>
                         </div>
-                        <h3 className="text-2xl md:text-3xl font-bold mb-4">{tab.title}</h3>
+                        <h3 className="text-heading-3 mb-4">{tab.title}</h3>
                         <p className="text-muted-foreground">{tab.description}</p>
                       </div>
                       
@@ -195,7 +195,7 @@ export function PlatformSection() {
                         {/* Metrics Row */}
                         <div className="grid grid-cols-3 gap-4 mb-6">
                           {tab.metrics.map((metric) => (
-                            <div key={metric.label} className="text-center p-4 rounded-lg bg-background/80 border">
+                            <div key={metric.label} className="text-center p-4 rounded-lg bg-background/80 shadow-soft">
                               <div className={`text-2xl md:text-3xl font-bold ${metric.color}`}>
                                 {metric.value}
                               </div>
@@ -205,7 +205,7 @@ export function PlatformSection() {
                         </div>
                         
                         {/* Mock Chart/Visual */}
-                        <div className="h-48 rounded-lg bg-background/50 border flex items-center justify-center relative overflow-hidden">
+                        <div className="h-48 rounded-lg bg-background/50 shadow-soft flex items-center justify-center relative overflow-hidden">
                           <div className="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent" />
                           <div className="flex items-end gap-2 h-32 px-4">
                             {[40, 65, 45, 80, 60, 90, 75, 85, 70, 95, 80, 88].map((height, i) => (
@@ -221,7 +221,7 @@ export function PlatformSection() {
                         </div>
                         
                         {/* AI Insight Card */}
-                        <div className="mt-4 p-4 rounded-lg border bg-primary/5 border-primary/20">
+                        <div className="mt-4 p-4 rounded-lg shadow-soft bg-primary/5">
                           <div className="flex items-start gap-3">
                             <Brain className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                             <div>

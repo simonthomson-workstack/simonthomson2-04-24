@@ -19,17 +19,17 @@ export function CTASection() {
           viewport={{ once: true }}
           className="max-w-3xl mx-auto text-center"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-[hsl(var(--brand-200))] mb-6 transition-all duration-200">
             <Sparkles className="h-4 w-4 text-primary" />
             <span className="text-sm font-medium">Ready to transform your workforce intelligence?</span>
           </div>
           
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
+          <h2 className="text-heading-1 mb-6">
             Start building a culture of{" "}
             <span className="gradient-text">trust and performance</span>
           </h2>
           
-          <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
+          <p className="text-body-large text-muted-foreground mb-8 max-w-2xl mx-auto">
             Join forward-thinking organisations using Everperform to unite performance, wellbeing, 
             and compliance into one intelligent platform. Book a demo and see the EP Score in action.
           </p>

@@ -121,7 +121,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight mb-8 leading-[1.2]"
+            className="text-heading-1 tracking-tight mb-8 leading-[1.2]"
             data-testid="hero-heading"
           >
             <span className="gradient-text">Trust</span> through transparency.{" "}
@@ -178,7 +178,7 @@ export function HeroSection() {
             transition={{ duration: 0.8, delay: 1 }}
             className="mt-12 relative"
           >
-            <div className="relative rounded-2xl overflow-hidden bg-white/20 dark:bg-slate-800/30 backdrop-blur-sm border border-white/30 dark:border-white/10 shadow-xl p-2">
+            <div className="relative rounded-2xl overflow-hidden bg-[hsl(var(--background-panel))] dark:bg-slate-800/30 backdrop-blur-sm shadow-soft p-2 transition-all duration-200">
               <img 
                 src={heroTeamImage} 
                 alt="Diverse professional team collaborating in modern office" 
