@@ -1,5 +1,5 @@
-import { useState, useEffect, useId } from "react";
-import { motion, useSpring, useTransform } from "framer-motion";
+import { useState, useId } from "react";
+import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -17,32 +17,6 @@ const formatCurrency = (value: number) => {
     maximumFractionDigits: 0,
   }).format(value);
 };
-
-function AnimatedNumber({ 
-  value, 
-  format = "number" 
-}: { 
-  value: number; 
-  format?: "number" | "currency" | "multiplier";
-}) {
-  const spring = useSpring(value, { stiffness: 100, damping: 30 });
-  const display = useTransform(spring, (current) => {
-    const rounded = Math.round(current);
-    if (format === "currency") {
-      return formatCurrency(rounded);
-    }
-    if (format === "multiplier") {
-      return `${(current).toFixed(1)}×`;
-    }
-    return rounded.toLocaleString('en-AU');
-  });
-  
-  useEffect(() => {
-    spring.set(value);
-  }, [spring, value]);
-  
-  return <motion.span>{display}</motion.span>;
-}
 
 function CircularGauge({ value, maxValue = 15, id }: { value: number; maxValue?: number; id: string }) {
   const percentage = Math.min((Math.max(value, 0) / maxValue) * 100, 100);
@@ -86,7 +60,7 @@ function CircularGauge({ value, maxValue = 15, id }: { value: number; maxValue?:
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="text-xs text-muted-foreground uppercase tracking-wider">ROI</span>
         <div className="text-4xl md:text-5xl font-bold gradient-text" data-testid="text-roi-multiple">
-          <AnimatedNumber value={Math.max(value, 0)} format="multiplier" />
+          {Math.max(value, 0).toFixed(1)}×
         </div>
         <span className="text-xs text-muted-foreground">return</span>
       </div>
@@ -130,7 +104,7 @@ function SavingsBar({
           </div>
         </div>
         <span className={`font-semibold ${colorClass}`} data-testid={testId}>
-          +<AnimatedNumber value={value} format="currency" />
+          +{formatCurrency(value)}
         </span>
       </div>
       <div className="h-2 bg-muted/30 rounded-full overflow-hidden">
@@ -362,7 +336,7 @@ export function ROICalculator() {
                     <div>
                       <p className="text-xs text-muted-foreground uppercase tracking-wider">Net Annual Savings</p>
                       <p className={`text-2xl md:text-3xl font-bold tabular-nums ${netROI >= 0 ? 'text-chart-1' : 'text-destructive'}`} data-testid="text-net-savings">
-                        <AnimatedNumber value={netROI} format="currency" />
+                        {formatCurrency(netROI)}
                       </p>
                     </div>
                     <div className="text-right">
