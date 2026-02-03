@@ -1,28 +1,144 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion, useSpring, useTransform } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Calculator, TrendingUp, DollarSign, Users, Clock, ArrowRight } from "lucide-react";
+import { Calculator, TrendingUp, DollarSign, Users, Clock, ArrowRight, Sparkles } from "lucide-react";
 import { Link } from "wouter";
+
+function AnimatedNumber({ value, prefix = "", suffix = "" }: { value: number; prefix?: string; suffix?: string }) {
+  const spring = useSpring(value, { stiffness: 100, damping: 30 });
+  const display = useTransform(spring, (current) => 
+    `${prefix}${Math.round(current).toLocaleString('en-AU')}${suffix}`
+  );
+  
+  useEffect(() => {
+    spring.set(value);
+  }, [spring, value]);
+  
+  return <motion.span>{display}</motion.span>;
+}
+
+function CircularGauge({ value, maxValue = 15 }: { value: number; maxValue?: number }) {
+  const percentage = Math.min((value / maxValue) * 100, 100);
+  const circumference = 2 * Math.PI * 80;
+  const strokeDashoffset = circumference - (percentage / 100) * circumference;
+  
+  return (
+    <div className="relative w-48 h-48 mx-auto">
+      <svg className="w-full h-full transform -rotate-90" viewBox="0 0 180 180">
+        <defs>
+          <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#3831FA" />
+            <stop offset="50%" stopColor="#5B55FB" />
+            <stop offset="100%" stopColor="#10b981" />
+          </linearGradient>
+        </defs>
+        <circle
+          cx="90"
+          cy="90"
+          r="80"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="12"
+          className="text-muted/20"
+        />
+        <motion.circle
+          cx="90"
+          cy="90"
+          r="80"
+          fill="none"
+          stroke="url(#gaugeGradient)"
+          strokeWidth="12"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          initial={{ strokeDashoffset: circumference }}
+          animate={{ strokeDashoffset }}
+          transition={{ duration: 1, ease: "easeOut" }}
+        />
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <span className="text-xs text-muted-foreground uppercase tracking-wider">ROI</span>
+        <div className="text-4xl md:text-5xl font-bold gradient-text">
+          <AnimatedNumber value={parseFloat(value.toFixed(1))} suffix="×" />
+        </div>
+        <span className="text-xs text-muted-foreground">return</span>
+      </div>
+    </div>
+  );
+}
+
+function SavingsBar({ 
+  label, 
+  subLabel, 
+  value, 
+  maxValue, 
+  color, 
+  icon: Icon,
+  delay = 0 
+}: { 
+  label: string; 
+  subLabel: string;
+  value: number; 
+  maxValue: number; 
+  color: string;
+  icon: React.ElementType;
+  delay?: number;
+}) {
+  const percentage = Math.min((value / maxValue) * 100, 100);
+  
+  const formatCurrency = (val: number) => {
+    return new Intl.NumberFormat('en-AU', {
+      style: 'currency',
+      currency: 'AUD',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(val);
+  };
+  
+  return (
+    <div className="space-y-2">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <div className={`h-8 w-8 rounded-lg ${color.replace('text-', 'bg-').replace('500', '500/10')} flex items-center justify-center`}>
+            <Icon className={`h-4 w-4 ${color}`} />
+          </div>
+          <div>
+            <p className="text-sm font-medium">{label}</p>
+            <p className="text-xs text-muted-foreground">{subLabel}</p>
+          </div>
+        </div>
+        <span className={`font-semibold ${color}`}>
+          +<AnimatedNumber value={value} prefix="$" />
+        </span>
+      </div>
+      <div className="h-2 bg-muted/30 rounded-full overflow-hidden">
+        <motion.div
+          className={`h-full rounded-full ${color.replace('text-', 'bg-')}`}
+          initial={{ width: 0 }}
+          animate={{ width: `${percentage}%` }}
+          transition={{ duration: 0.8, delay, ease: "easeOut" }}
+        />
+      </div>
+    </div>
+  );
+}
 
 export function ROICalculator() {
   const [employees, setEmployees] = useState(100);
   const [avgSalary, setAvgSalary] = useState(80000);
   const [industry, setIndustry] = useState("technology");
   
-  // ROI calculations based on industry benchmarks
   const turnoverRate = industry === "technology" ? 0.15 : industry === "healthcare" ? 0.18 : 0.12;
-  const absenteeismCost = employees * avgSalary * 0.02; // 2% of salary lost to absenteeism
-  const presenteeismCost = employees * avgSalary * 0.04; // 4% of salary lost to presenteeism
-  const turnoverCost = employees * turnoverRate * avgSalary * 0.5; // 50% of salary for replacement
+  const absenteeismCost = employees * avgSalary * 0.02;
+  const presenteeismCost = employees * avgSalary * 0.04;
+  const turnoverCost = employees * turnoverRate * avgSalary * 0.5;
   
   const totalCurrentCost = absenteeismCost + presenteeismCost + turnoverCost;
   
-  // Everperform impact (conservative estimates)
   const absenteeismReduction = 0.25;
   const presenteeismReduction = 0.30;
   const turnoverReduction = 0.32;
@@ -32,9 +148,11 @@ export function ROICalculator() {
   const turnoverSavings = turnoverCost * turnoverReduction;
   
   const totalSavings = absenteeismSavings + presenteeismSavings + turnoverSavings;
-  const platformCost = employees * 15 * 12; // $15/employee/month
+  const platformCost = employees * 15 * 12;
   const netROI = totalSavings - platformCost;
-  const roiMultiple = netROI > 0 ? (totalSavings / platformCost).toFixed(1) : 0;
+  const roiMultiple = netROI > 0 ? totalSavings / platformCost : 0;
+  
+  const maxSaving = Math.max(absenteeismSavings, presenteeismSavings, turnoverSavings) * 1.2;
   
   const formatCurrency = (value: number) => {
     return new Intl.NumberFormat('en-AU', {
@@ -76,14 +194,21 @@ export function ROICalculator() {
               transition={{ duration: 0.5 }}
               viewport={{ once: true }}
             >
-              <Card className="p-6 md:p-8 shadow-soft">
-                <h3 className="text-xl font-semibold mb-6">Your Organisation</h3>
+              <Card className="p-6 md:p-8 shadow-soft h-full">
+                <h3 className="text-xl font-semibold mb-6 flex items-center gap-2">
+                  <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                    <Users className="h-4 w-4 text-primary" />
+                  </div>
+                  Your Organisation
+                </h3>
                 
                 <div className="space-y-8">
                   <div>
                     <div className="flex justify-between mb-3">
                       <Label>Number of Employees</Label>
-                      <span className="text-sm font-medium text-primary">{employees}</span>
+                      <span className="text-sm font-semibold text-primary tabular-nums">
+                        <AnimatedNumber value={employees} />
+                      </span>
                     </div>
                     <Slider
                       value={[employees]}
@@ -103,7 +228,9 @@ export function ROICalculator() {
                   <div>
                     <div className="flex justify-between mb-3">
                       <Label>Average Salary (AUD)</Label>
-                      <span className="text-sm font-medium text-primary">{formatCurrency(avgSalary)}</span>
+                      <span className="text-sm font-semibold text-primary tabular-nums">
+                        <AnimatedNumber value={avgSalary} prefix="$" />
+                      </span>
                     </div>
                     <Slider
                       value={[avgSalary]}
@@ -138,24 +265,27 @@ export function ROICalculator() {
                   </div>
                 </div>
                 
-                <div className="mt-8 p-4 rounded-lg bg-muted/50 border">
-                  <h4 className="text-sm font-medium mb-3">Current Hidden Costs</h4>
+                <div className="mt-8 p-4 rounded-lg bg-destructive/5 border border-destructive/20">
+                  <h4 className="text-sm font-medium mb-3 flex items-center gap-2">
+                    <TrendingUp className="h-4 w-4 text-destructive rotate-180" />
+                    Current Hidden Costs
+                  </h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Absenteeism costs</span>
-                      <span>{formatCurrency(absenteeismCost)}</span>
+                      <span className="text-muted-foreground">Absenteeism</span>
+                      <span className="tabular-nums">{formatCurrency(absenteeismCost)}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Presenteeism costs</span>
-                      <span>{formatCurrency(presenteeismCost)}</span>
+                      <span className="text-muted-foreground">Presenteeism</span>
+                      <span className="tabular-nums">{formatCurrency(presenteeismCost)}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Turnover costs</span>
-                      <span>{formatCurrency(turnoverCost)}</span>
+                      <span className="text-muted-foreground">Turnover</span>
+                      <span className="tabular-nums">{formatCurrency(turnoverCost)}</span>
                     </div>
-                    <div className="flex justify-between pt-2 border-t font-medium">
+                    <div className="flex justify-between pt-2 border-t border-destructive/20 font-semibold">
                       <span>Total annual cost</span>
-                      <span className="text-destructive">{formatCurrency(totalCurrentCost)}</span>
+                      <span className="text-destructive tabular-nums">{formatCurrency(totalCurrentCost)}</span>
                     </div>
                   </div>
                 </div>
@@ -169,81 +299,68 @@ export function ROICalculator() {
               transition={{ duration: 0.5, delay: 0.1 }}
               viewport={{ once: true }}
             >
-              <Card className="p-6 md:p-8 bg-gradient-to-br from-primary/5 to-accent/5 border-primary/20">
-                <h3 className="text-xl font-semibold mb-6">Your Everperform ROI</h3>
+              <Card className="p-6 md:p-8 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 border-primary/20 h-full flex flex-col">
+                <h3 className="text-xl font-semibold mb-6 flex items-center gap-2">
+                  <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                    <Sparkles className="h-4 w-4 text-primary" />
+                  </div>
+                  Your Everperform ROI
+                </h3>
                 
-                {/* Main ROI Metric */}
-                <div className="text-center p-6 rounded-xl bg-card mb-6">
-                  <div className="flex items-center justify-center gap-2 mb-2">
-                    <TrendingUp className="h-5 w-5 text-primary" />
-                    <span className="text-sm text-muted-foreground">ROI Multiple</span>
-                  </div>
-                  <div className="text-5xl md:text-6xl font-bold gradient-text mb-2">
-                    {roiMultiple}×
-                  </div>
-                  <p className="text-sm text-muted-foreground">
-                    Return on investment
-                  </p>
+                {/* Circular ROI Gauge */}
+                <div className="mb-6">
+                  <CircularGauge value={roiMultiple} maxValue={15} />
                 </div>
                 
-                {/* Savings Breakdown */}
-                <div className="space-y-4 mb-6">
-                  <div className="flex items-center justify-between p-3 rounded-lg bg-card">
-                    <div className="flex items-center gap-3">
-                      <div className="h-10 w-10 rounded-lg bg-green-500/10 flex items-center justify-center">
-                        <Users className="h-5 w-5 text-green-500" />
-                      </div>
-                      <div>
-                        <p className="text-sm font-medium">Reduced Absenteeism</p>
-                        <p className="text-xs text-muted-foreground">25% reduction</p>
-                      </div>
-                    </div>
-                    <span className="font-semibold text-green-500">+{formatCurrency(absenteeismSavings)}</span>
-                  </div>
-                  
-                  <div className="flex items-center justify-between p-3 rounded-lg bg-card">
-                    <div className="flex items-center gap-3">
-                      <div className="h-10 w-10 rounded-lg bg-accent/10 flex items-center justify-center">
-                        <Clock className="h-5 w-5 text-accent" />
-                      </div>
-                      <div>
-                        <p className="text-sm font-medium">Reduced Presenteeism</p>
-                        <p className="text-xs text-muted-foreground">30% reduction</p>
-                      </div>
-                    </div>
-                    <span className="font-semibold text-accent">+{formatCurrency(presenteeismSavings)}</span>
-                  </div>
-                  
-                  <div className="flex items-center justify-between p-3 rounded-lg bg-card">
-                    <div className="flex items-center gap-3">
-                      <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                        <DollarSign className="h-5 w-5 text-primary" />
-                      </div>
-                      <div>
-                        <p className="text-sm font-medium">Reduced Turnover</p>
-                        <p className="text-xs text-muted-foreground">32% reduction</p>
-                      </div>
-                    </div>
-                    <span className="font-semibold text-primary">+{formatCurrency(turnoverSavings)}</span>
-                  </div>
+                {/* Savings Progress Bars */}
+                <div className="space-y-5 mb-6 flex-1">
+                  <SavingsBar
+                    label="Reduced Absenteeism"
+                    subLabel="25% reduction"
+                    value={absenteeismSavings}
+                    maxValue={maxSaving}
+                    color="text-green-500"
+                    icon={Users}
+                    delay={0}
+                  />
+                  <SavingsBar
+                    label="Reduced Presenteeism"
+                    subLabel="30% reduction"
+                    value={presenteeismSavings}
+                    maxValue={maxSaving}
+                    color="text-accent"
+                    icon={Clock}
+                    delay={0.1}
+                  />
+                  <SavingsBar
+                    label="Reduced Turnover"
+                    subLabel="32% reduction"
+                    value={turnoverSavings}
+                    maxValue={maxSaving}
+                    color="text-primary"
+                    icon={DollarSign}
+                    delay={0.2}
+                  />
                 </div>
                 
-                {/* Total */}
-                <div className="p-4 rounded-xl bg-primary/10 border border-primary/20 mb-6">
+                {/* Total Summary */}
+                <div className="p-4 rounded-xl bg-gradient-to-r from-green-500/10 to-primary/10 border border-green-500/20 mb-6">
                   <div className="flex justify-between items-center">
                     <div>
-                      <p className="text-sm text-muted-foreground">Net Annual Savings</p>
-                      <p className="text-3xl font-bold text-green-500">{formatCurrency(netROI)}</p>
+                      <p className="text-xs text-muted-foreground uppercase tracking-wider">Net Annual Savings</p>
+                      <p className="text-2xl md:text-3xl font-bold text-green-500 tabular-nums">
+                        <AnimatedNumber value={netROI} prefix="$" />
+                      </p>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm text-muted-foreground">Platform Cost</p>
-                      <p className="text-lg font-medium">{formatCurrency(platformCost)}/yr</p>
+                      <p className="text-xs text-muted-foreground uppercase tracking-wider">Platform Cost</p>
+                      <p className="text-lg font-medium tabular-nums">{formatCurrency(platformCost)}/yr</p>
                     </div>
                   </div>
                 </div>
                 
                 <Link href="/demo">
-                  <Button className="w-full gap-2" size="lg" data-testid="button-get-custom-analysis">
+                  <Button className="w-full gap-2 rounded-full" size="lg" data-testid="button-get-custom-analysis">
                     Get Custom Analysis
                     <ArrowRight className="h-4 w-4" />
                   </Button>
