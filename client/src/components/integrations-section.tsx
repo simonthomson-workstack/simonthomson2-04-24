@@ -111,7 +111,16 @@ export function IntegrationsSection() {
                   className="h-24 w-24 md:h-32 md:w-32 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg mb-4"
                 >
                   <div className="h-20 w-20 md:h-28 md:w-28 rounded-xl bg-card flex flex-col items-center justify-center">
-                    <Layers className="h-8 w-8 text-primary mb-1" />
+                    <svg width="40" height="40" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className="mb-1">
+                      <defs>
+                        <linearGradient id="integrationLogoGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#3831FA" />
+                          <stop offset="50%" stopColor="#5B55FB" />
+                          <stop offset="100%" stopColor="#8380FC" />
+                        </linearGradient>
+                      </defs>
+                      <circle cx="16" cy="16" r="12" stroke="url(#integrationLogoGradient)" strokeWidth="7" fill="none" />
+                    </svg>
                     <span className="text-xs font-medium">Everperform</span>
                   </div>
                 </motion.div>
