@@ -296,11 +296,132 @@ export default function ImplementationJourney() {
         </div>
       </section>
 
-      {/* Interactive Timeline Section */}
-      <section className="py-16 relative" ref={timelineRef}>
+      {/* Visual Iconographic Timeline */}
+      <section className="py-12 relative overflow-hidden" data-testid="visual-timeline-section">
         <div className="container mx-auto px-4">
-          {/* Phase Navigation */}
-          <div className="flex items-center justify-center gap-4 mb-12">
+          {/* Timeline Track with Icons */}
+          <div className="relative max-w-5xl mx-auto">
+            {/* Background Track */}
+            <div className="absolute top-1/2 left-0 right-0 h-2 bg-muted/50 rounded-full -translate-y-1/2" />
+            
+            {/* Animated Progress Fill */}
+            <motion.div
+              className="absolute top-1/2 left-0 h-2 bg-gradient-to-r from-primary via-violet-500 to-accent rounded-full -translate-y-1/2"
+              initial={{ width: "0%" }}
+              animate={{ width: `${(activePhase / (phases.length - 1)) * 100}%` }}
+              transition={{ duration: 0.6, ease: "easeInOut" }}
+              data-testid="timeline-progress-bar"
+            />
+            
+            {/* Milestone Icons */}
+            <div className="relative flex justify-between items-center py-8">
+              {phases.map((phase, index) => {
+                const PhaseIcon = phase.icon;
+                const isActive = index === activePhase;
+                const isPast = index < activePhase;
+                const isFuture = index > activePhase;
+                
+                return (
+                  <motion.button
+                    key={phase.id}
+                    onClick={() => setActivePhase(index)}
+                    className="relative flex flex-col items-center group focus:outline-none"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.98 }}
+                    aria-label={`Go to ${phase.title} phase`}
+                    data-testid={`icon-milestone-${phase.id}`}
+                  >
+                    {/* Glow Effect for Active */}
+                    {isActive && (
+                      <motion.div
+                        className={`absolute inset-0 -m-4 rounded-full bg-gradient-to-br ${phase.color} opacity-30 blur-xl`}
+                        initial={{ scale: 0.8, opacity: 0 }}
+                        animate={{ scale: 1.2, opacity: 0.4 }}
+                        transition={{ duration: 0.5 }}
+                      />
+                    )}
+                    
+                    {/* Icon Container */}
+                    <motion.div
+                      className={`relative z-10 w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center transition-all duration-300 ${
+                        isActive
+                          ? `bg-gradient-to-br ${phase.color} shadow-xl ring-4 ring-white/20`
+                          : isPast
+                          ? `bg-gradient-to-br ${phase.color} opacity-80`
+                          : "bg-muted border-2 border-muted-foreground/20"
+                      }`}
+                      animate={{
+                        scale: isActive ? 1.1 : 1,
+                        y: isActive ? -8 : 0
+                      }}
+                      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                    >
+                      <PhaseIcon 
+                        className={`w-7 h-7 md:w-9 md:h-9 transition-all duration-300 ${
+                          isActive || isPast ? "text-white" : "text-muted-foreground/50"
+                        }`}
+                      />
+                      
+                      {/* Checkmark for Completed Phases */}
+                      {isPast && (
+                        <motion.div
+                          className="absolute -top-1 -right-1 w-6 h-6 bg-emerald-500 rounded-full flex items-center justify-center shadow-lg"
+                          initial={{ scale: 0 }}
+                          animate={{ scale: 1 }}
+                          transition={{ type: "spring", delay: 0.2 }}
+                        >
+                          <CheckCircle2 className="w-4 h-4 text-white" />
+                        </motion.div>
+                      )}
+                      
+                      {/* Pulse Animation for Active */}
+                      {isActive && (
+                        <motion.div
+                          className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${phase.color}`}
+                          animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0, 0.5] }}
+                          transition={{ duration: 2, repeat: Infinity }}
+                        />
+                      )}
+                    </motion.div>
+                    
+                    {/* Phase Label (minimal text) */}
+                    <motion.div
+                      className={`mt-3 text-center transition-opacity duration-300 ${
+                        isActive ? "opacity-100" : "opacity-60"
+                      }`}
+                      animate={{ y: isActive ? 0 : 4 }}
+                    >
+                      <span className={`text-xs md:text-sm font-medium block ${
+                        isActive ? "text-foreground" : "text-muted-foreground"
+                      }`}>
+                        {phase.week}
+                      </span>
+                    </motion.div>
+                    
+                    {/* Connecting Line Decoration (dots between icons) */}
+                    {index < phases.length - 1 && (
+                      <div className="absolute top-1/2 left-full w-full -translate-y-1/2 hidden md:flex items-center justify-center pointer-events-none">
+                        {[...Array(3)].map((_, dotIndex) => (
+                          <motion.div
+                            key={dotIndex}
+                            className={`w-2 h-2 rounded-full mx-1 ${
+                              isPast ? "bg-primary/60" : "bg-muted-foreground/20"
+                            }`}
+                            initial={{ scale: 0 }}
+                            animate={{ scale: isPast ? 1 : 0.5 }}
+                            transition={{ delay: dotIndex * 0.1 }}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </motion.button>
+                );
+              })}
+            </div>
+          </div>
+          
+          {/* Navigation Controls */}
+          <div className="flex items-center justify-center gap-6 mt-8">
             <Button
               variant="outline"
               size="icon"
@@ -312,24 +433,20 @@ export default function ImplementationJourney() {
               <ChevronLeft className="w-4 h-4" />
             </Button>
             
-            <div className="flex gap-2" role="tablist" aria-label="Implementation phases">
-              {phases.map((phase, index) => (
-                <button
-                  key={phase.id}
-                  role="tab"
-                  onClick={() => setActivePhase(index)}
-                  className={`w-3 h-3 rounded-full transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${
-                    index === activePhase
-                      ? "bg-primary scale-125"
-                      : index < activePhase
-                      ? "bg-primary/50"
-                      : "bg-muted-foreground/30"
-                  }`}
-                  aria-label={`Go to ${phase.title} phase`}
-                  aria-selected={index === activePhase}
-                  data-testid={`button-phase-${index}`}
-                />
-              ))}
+            <div className="flex items-center gap-3">
+              <motion.div
+                key={activePhase}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-center"
+              >
+                <h3 className="font-bold text-lg md:text-xl" data-testid="text-active-phase-title">
+                  {phases[activePhase].title}
+                </h3>
+                <p className="text-sm text-muted-foreground">
+                  {phases[activePhase].subtitle}
+                </p>
+              </motion.div>
             </div>
             
             <Button
@@ -343,6 +460,12 @@ export default function ImplementationJourney() {
               <ChevronRight className="w-4 h-4" />
             </Button>
           </div>
+        </div>
+      </section>
+
+      {/* Interactive Timeline Section */}
+      <section className="py-16 relative" ref={timelineRef}>
+        <div className="container mx-auto px-4">
 
           {/* Timeline Visualization - Mobile View */}
           <div className="lg:hidden">
