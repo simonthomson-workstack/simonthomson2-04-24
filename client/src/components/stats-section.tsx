@@ -1,57 +1,12 @@
 import { motion, useInView } from "framer-motion";
-import { TrendingDown, AlertTriangle, Users, DollarSign } from "lucide-react";
+import { TrendingDown, AlertTriangle, Users, DollarSign, ArrowRight, Lightbulb } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
 import { useRef, useEffect, useState } from "react";
 
-const stats = [
-  {
-    value: "$17B",
-    numericValue: 17,
-    prefix: "$",
-    suffix: "B",
-    label: "Lost annually to absenteeism & presenteeism",
-    description: "Australian economy productivity drain",
-    icon: DollarSign,
-    gradient: "from-red-500 to-orange-500",
-    bgGlow: "bg-red-500/20",
-  },
-  {
-    value: "1 in 5",
-    numericValue: 5,
-    prefix: "1 in ",
-    suffix: "",
-    label: "Directors unaware of psychosocial liability",
-    description: "Under new WHS regulations",
-    icon: AlertTriangle,
-    gradient: "from-yellow-500 to-amber-500",
-    bgGlow: "bg-yellow-500/20",
-  },
-  {
-    value: "74%",
-    numericValue: 74,
-    prefix: "",
-    suffix: "%",
-    label: "Firms manage people risk reactively",
-    description: "Missing early warning signals",
-    icon: TrendingDown,
-    gradient: "from-orange-500 to-red-500",
-    bgGlow: "bg-orange-500/20",
-  },
-  {
-    value: "19x",
-    numericValue: 19,
-    prefix: "",
-    suffix: "x",
-    label: "ROI per engaged employee",
-    description: "With Everperform intelligence",
-    icon: Users,
-    gradient: "from-green-500 to-emerald-500",
-    bgGlow: "bg-green-500/20",
-  },
-];
-
-function AnimatedNumber({ value, prefix, suffix, gradient }: { value: number; prefix: string; suffix: string; gradient: string }) {
-  const ref = useRef<HTMLDivElement>(null);
+function AnimatedNumber({ value, prefix, suffix, className }: { value: number; prefix: string; suffix: string; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true });
   const [displayValue, setDisplayValue] = useState(0);
 
@@ -75,17 +30,16 @@ function AnimatedNumber({ value, prefix, suffix, gradient }: { value: number; pr
   }, [isInView, value]);
 
   return (
-    <div ref={ref} className={`text-4xl md:text-5xl font-bold bg-gradient-to-r ${gradient} bg-clip-text text-transparent`}>
+    <span ref={ref} className={className}>
       {prefix}{displayValue}{suffix}
-    </div>
+    </span>
   );
 }
 
 export function StatsSection() {
   return (
-    <section className="py-16 md:py-20 relative overflow-hidden">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-primary/5 to-background" />
+    <section className="py-16 md:py-24 relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-primary/[0.03] to-background" />
       
       <div className="container px-4 md:px-6 relative">
         <motion.div
@@ -93,60 +47,156 @@ export function StatsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-12"
+          className="text-center mb-14"
         >
           <Badge variant="outline" className="mb-4 border-primary/30">
-            <AlertTriangle className="mr-2 h-3 w-3" />
-            The Challenge
+            <Lightbulb className="mr-2 h-3 w-3" />
+            Why It Matters
           </Badge>
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            The Performance–Wellbeing Gap
+            The hidden cost of disconnected data
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Businesses don't need more dashboards—they need intelligence that understands people.
+            When performance, wellbeing, and compliance live in silos, everyone loses.
           </p>
         </motion.div>
         
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {stats.map((stat, index) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="relative group"
-              data-testid={`stat-card-${index}`}
-            >
-              {/* Card with gradient top border */}
-              <div className="relative p-6 rounded-xl bg-card border shadow-soft hover-elevate transition-default overflow-hidden">
-                {/* Gradient accent bar */}
-                <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${stat.gradient}`} />
-                
-                {/* Icon with glow */}
-                <div className="relative mb-5">
-                  <div className={`absolute inset-0 ${stat.bgGlow} blur-xl rounded-full scale-150 opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
-                  <div className={`relative h-12 w-12 rounded-xl bg-gradient-to-br ${stat.gradient} flex items-center justify-center shadow-lg`}>
-                    <stat.icon className="h-6 w-6 text-white" />
+        {/* Bento Grid Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
+          
+          {/* Large feature card */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="md:col-span-2 lg:col-span-2 row-span-2"
+            data-testid="stat-card-main"
+          >
+            <div className="h-full p-8 md:p-10 rounded-2xl bg-gradient-to-br from-red-500/10 via-orange-500/5 to-transparent border border-red-500/20 relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-red-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+              
+              <div className="relative">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center">
+                    <DollarSign className="h-6 w-6 text-white" />
                   </div>
+                  <span className="text-sm font-medium text-red-500">Economic Impact</span>
                 </div>
                 
-                {/* Animated number */}
-                <div className="mb-3">
+                <div className="mb-4">
                   <AnimatedNumber 
-                    value={stat.numericValue} 
-                    prefix={stat.prefix} 
-                    suffix={stat.suffix}
-                    gradient={stat.gradient}
+                    value={17} 
+                    prefix="$" 
+                    suffix=" billion"
+                    className="text-5xl md:text-6xl lg:text-7xl font-bold"
                   />
                 </div>
                 
-                {/* Labels */}
-                <div className="text-sm font-medium mb-1 leading-tight">{stat.label}</div>
-                <p className="text-xs text-muted-foreground">{stat.description}</p>
+                <p className="text-xl md:text-2xl font-medium mb-3">
+                  lost annually to absenteeism and presenteeism
+                </p>
+                
+                <p className="text-muted-foreground mb-6">
+                  The Australian economy bleeds productivity when businesses can't see the connection between how people feel and how they perform.
+                </p>
+                
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
+                  Source: PwC Australia, 2024
+                </div>
               </div>
-            </motion.div>
-          ))}
+            </div>
+          </motion.div>
+          
+          {/* Smaller stat cards */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            viewport={{ once: true }}
+            data-testid="stat-card-1"
+          >
+            <div className="h-full p-6 rounded-2xl bg-card border shadow-soft">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="h-10 w-10 rounded-lg bg-yellow-500/10 flex items-center justify-center">
+                  <AlertTriangle className="h-5 w-5 text-yellow-500" />
+                </div>
+              </div>
+              
+              <div className="text-3xl md:text-4xl font-bold mb-2">
+                1 in 5
+              </div>
+              
+              <p className="text-sm font-medium mb-1">
+                Directors unaware of liability
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Under new psychosocial WHS regulations
+              </p>
+            </div>
+          </motion.div>
+          
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            viewport={{ once: true }}
+            data-testid="stat-card-2"
+          >
+            <div className="h-full p-6 rounded-2xl bg-card border shadow-soft">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="h-10 w-10 rounded-lg bg-orange-500/10 flex items-center justify-center">
+                  <TrendingDown className="h-5 w-5 text-orange-500" />
+                </div>
+              </div>
+              
+              <div className="text-3xl md:text-4xl font-bold mb-2">
+                <AnimatedNumber value={74} prefix="" suffix="%" className="" />
+              </div>
+              
+              <p className="text-sm font-medium mb-1">
+                React instead of prevent
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Missing early warning signals
+              </p>
+            </div>
+          </motion.div>
+          
+          {/* Solution highlight */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            viewport={{ once: true }}
+            className="lg:col-span-1"
+            data-testid="stat-card-solution"
+          >
+            <div className="h-full p-6 rounded-2xl bg-gradient-to-br from-primary/10 to-accent/10 border border-primary/20">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                  <Users className="h-5 w-5 text-white" />
+                </div>
+                <span className="text-xs font-medium text-primary">The Solution</span>
+              </div>
+              
+              <div className="text-3xl md:text-4xl font-bold gradient-text mb-2">
+                <AnimatedNumber value={19} prefix="" suffix="x" className="" /> ROI
+              </div>
+              
+              <p className="text-sm mb-4">
+                Return per engaged employee with connected intelligence
+              </p>
+              
+              <Link href="/demo">
+                <Button size="sm" className="w-full gap-2">
+                  See how
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </div>
+          </motion.div>
         </div>
         
         <motion.p
@@ -154,9 +204,9 @@ export function StatsSection() {
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.5 }}
           viewport={{ once: true }}
-          className="text-center text-xs text-muted-foreground mt-8"
+          className="text-center text-xs text-muted-foreground mt-10"
         >
-          Sources: PwC, Safe Work Australia, AICD, Gartner, 2023–24 (Australian data)
+          Data from PwC, Safe Work Australia, AICD, Gartner (2023–24)
         </motion.p>
       </div>
     </section>
