@@ -24,6 +24,7 @@ const footerLinks = {
     { label: "AI Intelligence Engine", href: "/#platform" },
     { label: "EP Score", href: "/#ep-score" },
     { label: "Integrations", href: "/#integrations" },
+    { label: "Discover Your Path", href: "/discover" },
   ],
   solutions: [
     { label: "For HR Leaders", href: "/solutions#hr" },
