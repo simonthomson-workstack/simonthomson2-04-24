@@ -34,7 +34,7 @@ Preferred communication style: Simple, everyday language.
 - **State Management**: TanStack React Query for server state
 - **Styling**: Tailwind CSS with CSS variables for theming (light/dark mode support)
 - **UI Components**: shadcn/ui component library (Radix UI primitives with custom styling)
-- **Animations**: Framer Motion for page transitions and interactions
+- **Animations**: Framer Motion for page transitions, interactions, and parallax scroll effects (using useScroll/useTransform hooks)
 - **Forms**: React Hook Form with Zod validation (shared schemas between client/server)
 
 ### Backend Architecture
@@ -73,6 +73,7 @@ Preferred communication style: Simple, everyday language.
 - **Schema-First Validation**: Drizzle schemas generate both TypeScript types and Zod validators
 - **Path Aliases**: `@/` for client code, `@shared/` for shared code
 - **Theme System**: CSS custom properties with light/dark mode toggle
+- **Parallax Effects**: Section-based parallax using Framer Motion's useScroll/useTransform hooks; background elements (blurred gradient blobs) move at different speeds than content to create depth; hero section has multi-layer cloud parallax with fade effects
 
 ## External Dependencies
 
