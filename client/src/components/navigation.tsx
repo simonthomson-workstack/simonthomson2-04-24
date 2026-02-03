@@ -261,8 +261,8 @@ export function Navigation() {
               <Link
                 href="/ai-studio"
                 className={cn(
-                  "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-foreground focus:bg-accent/10 focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
-                  location === "/ai-studio" && "bg-accent/10",
+                  "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-default hover:bg-primary/10 hover:text-primary focus:bg-primary/10 focus:text-primary focus:outline-none disabled:pointer-events-none disabled:opacity-50",
+                  location === "/ai-studio" && "bg-primary/10 text-primary",
                 )}
                 data-testid="nav-link-ai-studio"
               >
@@ -275,8 +275,8 @@ export function Navigation() {
               <Link
                 href="/discover"
                 className={cn(
-                  "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-foreground focus:bg-accent/10 focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
-                  location === "/discover" && "bg-accent/10",
+                  "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-default hover:bg-primary/10 hover:text-primary focus:bg-primary/10 focus:text-primary focus:outline-none disabled:pointer-events-none disabled:opacity-50",
+                  location === "/discover" && "bg-primary/10 text-primary",
                 )}
                 data-testid="nav-link-discover"
               >
@@ -289,8 +289,8 @@ export function Navigation() {
               <Link
                 href="/pricing"
                 className={cn(
-                  "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-foreground focus:bg-accent/10 focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
-                  location === "/pricing" && "bg-accent/10",
+                  "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-default hover:bg-primary/10 hover:text-primary focus:bg-primary/10 focus:text-primary focus:outline-none disabled:pointer-events-none disabled:opacity-50",
+                  location === "/pricing" && "bg-primary/10 text-primary",
                 )}
                 data-testid="nav-link-pricing"
               >
@@ -302,8 +302,8 @@ export function Navigation() {
               <Link
                 href="/about"
                 className={cn(
-                  "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-foreground focus:bg-accent/10 focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
-                  location === "/about" && "bg-accent/10",
+                  "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-default hover:bg-primary/10 hover:text-primary focus:bg-primary/10 focus:text-primary focus:outline-none disabled:pointer-events-none disabled:opacity-50",
+                  location === "/about" && "bg-primary/10 text-primary",
                 )}
                 data-testid="nav-link-about"
               >
