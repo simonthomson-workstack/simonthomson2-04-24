@@ -121,14 +121,18 @@ export function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-4 lg:col-span-1 mb-6 lg:mb-0">
-            <Link href="/" className="flex items-center gap-2 mb-4" data-testid="link-footer-logo">
-              <div className="relative h-8 w-8">
-                <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-primary to-accent opacity-90" />
-                <div className="absolute inset-[3px] rounded-lg bg-card flex items-center justify-center">
-                  <span className="text-sm font-bold gradient-text">EP</span>
-                </div>
-              </div>
-              <span className="text-lg font-bold">everperform</span>
+            <Link href="/" className="flex items-center gap-3 mb-4" data-testid="link-footer-logo">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="footerLogoGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#3831FA" />
+                    <stop offset="50%" stopColor="#5B55FB" />
+                    <stop offset="100%" stopColor="#8380FC" />
+                  </linearGradient>
+                </defs>
+                <circle cx="16" cy="16" r="12" stroke="url(#footerLogoGradient)" strokeWidth="7" fill="none" />
+              </svg>
+              <span className="text-xs font-normal tracking-[0.2em] text-primary dark:text-primary uppercase">Everperform</span>
             </Link>
             <p className="text-sm text-muted-foreground mb-4">
               AI-driven performance, wellbeing, and compliance intelligence for the modern workforce.
