@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
-import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Quote, Star } from "lucide-react";
+import { Star } from "lucide-react";
 
 const testimonials = [
   {
@@ -57,14 +57,14 @@ const testimonials = [
 
 export function TestimonialsSection() {
   return (
-    <section className="py-20 md:py-28 bg-card">
+    <section className="py-16 md:py-20 bg-card overflow-hidden">
       <div className="container px-4 md:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-12"
+          className="text-center mb-10"
         >
           <Badge variant="secondary" className="mb-4">Customer Stories</Badge>
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
@@ -74,69 +74,89 @@ export function TestimonialsSection() {
             See how organisations are using Everperform to transform their workforce intelligence.
           </p>
         </motion.div>
+      </div>
+      
+      {/* Carousel Container */}
+      <div className="relative">
+        {/* Fade edges */}
+        <div className="absolute left-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-r from-card to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-l from-card to-transparent z-10 pointer-events-none" />
         
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {testimonials.map((testimonial, index) => (
-            <motion.div
-              key={testimonial.author}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: index * 0.1 }}
-              viewport={{ once: true }}
-            >
-              <Card className="p-6 h-full flex flex-col hover-elevate" data-testid={`testimonial-card-${index}`}>
-                <div className="flex items-center gap-1 mb-4">
+        {/* Scrolling container */}
+        <motion.div
+          className="flex gap-6 py-4 px-4"
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{
+            x: {
+              repeat: Infinity,
+              repeatType: "loop",
+              duration: 45,
+              ease: "linear",
+            },
+          }}
+        >
+          {/* Double the testimonials for seamless loop */}
+          {[...testimonials, ...testimonials].map((testimonial, index) => (
+            <div key={`${testimonial.author}-${index}`} className="flex-shrink-0 w-80">
+              {/* Speech Bubble Card */}
+              <Card 
+                className="p-5 relative bg-background border shadow-soft rounded-2xl rounded-bl-sm"
+                data-testid={`testimonial-card-${index}`}
+              >
+                {/* Quote content */}
+                <div className="flex items-center gap-1 mb-3">
                   {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-yellow-500 text-yellow-500" />
+                    <Star key={i} className="h-3.5 w-3.5 fill-yellow-500 text-yellow-500" />
                   ))}
                 </div>
                 
-                <Quote className="h-8 w-8 text-primary/20 mb-3" />
-                
-                <p className="text-muted-foreground flex-grow mb-6">
+                <p className="text-sm text-muted-foreground leading-relaxed">
                   "{testimonial.quote}"
                 </p>
-                
-                <div className="flex items-center gap-3 pt-4 border-t">
-                  <Avatar>
-                    <AvatarFallback className="bg-primary/10 text-primary">
-                      {testimonial.initials}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <p className="font-medium text-sm">{testimonial.author}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {testimonial.role}, {testimonial.company}
-                    </p>
-                  </div>
-                </div>
               </Card>
-            </motion.div>
+              
+              {/* Author info below bubble */}
+              <div className="flex items-center gap-3 mt-4 ml-2">
+                <Avatar className="h-10 w-10">
+                  <AvatarFallback className="bg-primary/10 text-primary text-sm">
+                    {testimonial.initials}
+                  </AvatarFallback>
+                </Avatar>
+                <div>
+                  <p className="font-medium text-sm">{testimonial.author}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {testimonial.role}, {testimonial.company}
+                  </p>
+                </div>
+              </div>
+            </div>
           ))}
-        </div>
-        
+        </motion.div>
+      </div>
+
+      <div className="container px-4 md:px-6">
         {/* Stats Row */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
           viewport={{ once: true }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-12 border-t"
+          className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-14 pt-10 border-t"
         >
           <div className="text-center">
-            <div className="text-[30px] md:text-[36px] font-bold gradient-text mb-2">50+</div>
+            <div className="text-[28px] md:text-[32px] font-bold gradient-text mb-1">50+</div>
             <p className="text-sm text-muted-foreground">Enterprise Customers</p>
           </div>
           <div className="text-center">
-            <div className="text-[30px] md:text-[36px] font-bold gradient-text mb-2">25K+</div>
+            <div className="text-[28px] md:text-[32px] font-bold gradient-text mb-1">25K+</div>
             <p className="text-sm text-muted-foreground">Employees Supported</p>
           </div>
           <div className="text-center">
-            <div className="text-[30px] md:text-[36px] font-bold gradient-text mb-2">4.9/5</div>
+            <div className="text-[28px] md:text-[32px] font-bold gradient-text mb-1">4.9/5</div>
             <p className="text-sm text-muted-foreground">Customer Rating</p>
           </div>
           <div className="text-center">
-            <div className="text-[30px] md:text-[36px] font-bold gradient-text mb-2">98%</div>
+            <div className="text-[28px] md:text-[32px] font-bold gradient-text mb-1">98%</div>
             <p className="text-sm text-muted-foreground">Retention Rate</p>
           </div>
         </motion.div>
