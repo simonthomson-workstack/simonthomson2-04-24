@@ -43,7 +43,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 
-const DEMO_BASE_URL = "https://v2.staging.everperform.com/demo";
+const DEMO_BASE_URL = "http://192.168.0.100:3002";
 
 const interests = [
   { id: "performance", label: "Performance Intelligence" },
