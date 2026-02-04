@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Play } from "lucide-react";
 import { motion } from "framer-motion";
-import heroBg from "@assets/image_1770233893379.png";
+import heroBg from "@assets/download_1770234080059.jpeg";
 
 export function HeroSection() {
   return (
