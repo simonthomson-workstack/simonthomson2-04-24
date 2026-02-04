@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Activity, Heart, Shield, Building2, Users, User } from "lucide-react";
+import { ArrowRight, Building2, Users, User } from "lucide-react";
 import { Link } from "wouter";
 
 export function EPScoreSection() {
@@ -46,40 +46,25 @@ export function EPScoreSection() {
             </p>
             
             <div className="space-y-4 mb-8">
-              <div className="flex items-start gap-3">
-                <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <Activity className="h-4 w-4 text-primary" />
-                </div>
-                <div>
-                  <h4 className="font-medium mb-1">Real-time Intelligence</h4>
-                  <p className="text-sm text-muted-foreground">
-                    Continuously updated based on performance signals, wellbeing indicators, and compliance status.
-                  </p>
-                </div>
+              <div className="pl-4 border-l-2 border-primary/40">
+                <h4 className="font-medium mb-1">Real-time Intelligence</h4>
+                <p className="text-sm text-muted-foreground">
+                  Continuously updated based on performance signals, wellbeing indicators, and compliance status.
+                </p>
               </div>
               
-              <div className="flex items-start gap-3">
-                <div className="h-8 w-8 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <Heart className="h-4 w-4 text-accent" />
-                </div>
-                <div>
-                  <h4 className="font-medium mb-1">Predictive Analytics</h4>
-                  <p className="text-sm text-muted-foreground">
-                    AI-powered forecasting identifies trends and risks before they impact outcomes.
-                  </p>
-                </div>
+              <div className="pl-4 border-l-2 border-accent/40">
+                <h4 className="font-medium mb-1">Predictive Analytics</h4>
+                <p className="text-sm text-muted-foreground">
+                  AI-powered forecasting identifies trends and risks before they impact outcomes.
+                </p>
               </div>
               
-              <div className="flex items-start gap-3">
-                <div className="h-8 w-8 rounded-lg bg-chart-3/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <Shield className="h-4 w-4 text-chart-3" />
-                </div>
-                <div>
-                  <h4 className="font-medium mb-1">Actionable Guidance</h4>
-                  <p className="text-sm text-muted-foreground">
-                    Every score comes with recommended actions tailored to your organisation's context.
-                  </p>
-                </div>
+              <div className="pl-4 border-l-2 border-chart-3/40">
+                <h4 className="font-medium mb-1">Actionable Guidance</h4>
+                <p className="text-sm text-muted-foreground">
+                  Every score comes with recommended actions tailored to your organisation's context.
+                </p>
               </div>
             </div>
             

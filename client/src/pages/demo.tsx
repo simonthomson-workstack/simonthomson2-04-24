@@ -152,8 +152,7 @@ export default function Demo() {
               transition={{ duration: 0.5 }}
               className="text-center max-w-3xl mx-auto"
             >
-              <Badge variant="secondary" className="mb-4 gap-2">
-                <Play className="h-3 w-3" />
+              <Badge variant="secondary" className="mb-4">
                 Interactive Demo
               </Badge>
               <h1 className="text-3xl md:text-4xl font-bold mb-4">

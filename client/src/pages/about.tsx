@@ -301,8 +301,7 @@ export default function About() {
               viewport={{ once: true }}
               className="text-center mb-12"
             >
-              <Badge variant="secondary" className="mb-4 gap-2">
-                <Shield className="h-3 w-3" />
+              <Badge variant="secondary" className="mb-4">
                 Security & Compliance
               </Badge>
               <h2 className="text-2xl md:text-3xl font-bold mb-4">
@@ -340,8 +339,7 @@ export default function About() {
             <Card className="p-8 md:p-12 bg-gradient-to-br from-primary/10 to-accent/10 border-primary/20">
               <div className="grid md:grid-cols-2 gap-8 items-center">
                 <div>
-                  <Badge variant="secondary" className="mb-4 gap-2">
-                    <Briefcase className="h-3 w-3" />
+                  <Badge variant="secondary" className="mb-4">
                     Careers
                   </Badge>
                   <h2 className="text-2xl md:text-3xl font-bold mb-4">

@@ -246,7 +246,6 @@ export default function IndustryBenchmarks() {
             className="max-w-4xl mx-auto text-center"
           >
             <Badge variant="outline" className="mb-4 border-primary/50" data-testid="badge-hero">
-              <BarChart3 className="w-3 h-3 mr-1" />
               Australian Workforce Intelligence
             </Badge>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">

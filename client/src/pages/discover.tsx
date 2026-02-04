@@ -327,7 +327,6 @@ function PersonaSelection({ onSelect }: { onSelect: (persona: Persona) => void }
     >
       <div className="text-center mb-12">
         <Badge variant="outline" className="mb-4 border-primary/30">
-          <Sparkles className="mr-2 h-3 w-3" />
           Interactive Journey
         </Badge>
         <h1 className="text-4xl md:text-5xl font-bold mb-4 gradient-text" data-testid="text-discover-heading">
@@ -477,7 +476,6 @@ function PillarJourney({
                 <div className="flex flex-wrap gap-2">
                   {pillar.metrics.map((metric, i) => (
                     <Badge key={i} variant="outline" className="bg-background">
-                      <BarChart3 className="w-3 h-3 mr-1" />
                       {metric}
                     </Badge>
                   ))}
@@ -541,7 +539,6 @@ function ConvergenceReveal({ selectedPersona, onRestart }: { selectedPersona: Pe
           transition={{ type: "spring", duration: 0.8 }}
         >
           <Badge variant="outline" className="mb-4 border-primary/30">
-            <Network className="mr-2 h-3 w-3" />
             The Connection
           </Badge>
         </motion.div>

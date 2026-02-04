@@ -214,7 +214,6 @@ export default function Partners() {
               className="max-w-4xl mx-auto text-center"
             >
               <Badge variant="outline" className="mb-6 border-primary/30" data-testid="badge-partner-hero">
-                <Handshake className="mr-2 h-3 w-3" />
                 Partner Program
               </Badge>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6" data-testid="text-partner-heading">
@@ -281,7 +280,6 @@ export default function Partners() {
               className="text-center mb-12"
             >
               <Badge variant="outline" className="mb-4 border-primary/30">
-                <TrendingUp className="mr-2 h-3 w-3" />
                 Partner Benefits
               </Badge>
               <h2 className="text-3xl md:text-4xl font-bold mb-4" data-testid="text-benefits-heading">
@@ -327,7 +325,6 @@ export default function Partners() {
               className="text-center mb-12"
             >
               <Badge variant="outline" className="mb-4 border-primary/30">
-                <Users className="mr-2 h-3 w-3" />
                 Partner Types
               </Badge>
               <h2 className="text-3xl md:text-4xl font-bold mb-4" data-testid="text-types-heading">
@@ -394,7 +391,6 @@ export default function Partners() {
                 viewport={{ once: true }}
               >
                 <Badge variant="outline" className="mb-4 border-primary/30">
-                  <Sparkles className="mr-2 h-3 w-3" />
                   Why Everperform
                 </Badge>
                 <h2 className="text-3xl md:text-4xl font-bold mb-6" data-testid="text-why-heading">
@@ -482,7 +478,6 @@ export default function Partners() {
                 className="text-center mb-10"
               >
                 <Badge variant="outline" className="mb-4 border-primary/30">
-                  <Handshake className="mr-2 h-3 w-3" />
                   Join Our Network
                 </Badge>
                 <h2 className="text-3xl md:text-4xl font-bold mb-4" data-testid="text-form-heading">

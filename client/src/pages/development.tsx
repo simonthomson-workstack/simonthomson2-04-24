@@ -278,7 +278,6 @@ export default function Development() {
             className="max-w-4xl mx-auto text-center"
           >
             <Badge variant="outline" className="mb-4 border-primary/50" data-testid="badge-hero">
-              <GraduationCap className="w-3 h-3 mr-1" />
               Professional Development Services
             </Badge>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">

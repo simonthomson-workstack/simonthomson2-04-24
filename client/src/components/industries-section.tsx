@@ -13,7 +13,6 @@ import {
   ShoppingCart,
   GraduationCap,
   ArrowRight,
-  Sparkles,
 } from "lucide-react";
 
 const industries = [
@@ -98,7 +97,6 @@ export function IndustriesSection() {
             className="mb-4 border-primary/30"
             data-testid="badge-industries"
           >
-            <Sparkles className="mr-2 h-3 w-3" />
             Industry Solutions
           </Badge>
           <h2

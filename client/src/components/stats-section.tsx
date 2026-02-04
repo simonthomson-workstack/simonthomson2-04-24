@@ -1,5 +1,5 @@
 import { motion, useInView } from "framer-motion";
-import { TrendingDown, AlertTriangle, Users, DollarSign, ArrowRight, Lightbulb } from "lucide-react";
+import { TrendingDown, AlertTriangle, Users, DollarSign, ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
@@ -51,7 +51,6 @@ export function StatsSection() {
           className="text-center mb-14"
         >
           <Badge variant="outline" className="mb-4 border-primary/30">
-            <Lightbulb className="mr-2 h-3 w-3" />
             Why It Matters
           </Badge>
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
