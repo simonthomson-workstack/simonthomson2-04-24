@@ -300,64 +300,125 @@ export default function ImplementationJourney() {
       <section className="py-16 relative" ref={timelineRef} data-testid="visual-timeline-section">
         <div className="container mx-auto px-4">
 
-          {/* Navigation Controls */}
-          <div className="flex items-center justify-center gap-6 mb-10">
+          {/* Visual Timeline with Icons */}
+          <div className="relative mb-12">
+            {/* Timeline Track */}
+            <div className="hidden md:block absolute top-6 left-0 right-0 h-1 bg-muted rounded-full">
+              <motion.div
+                className="h-full bg-gradient-to-r from-primary to-accent rounded-full"
+                initial={{ width: "0%" }}
+                animate={{ width: `${(activePhase / (phases.length - 1)) * 100}%` }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
+                data-testid="timeline-progress-bar"
+              />
+            </div>
+            
+            {/* Phase Icons */}
+            <div className="flex justify-between items-start relative">
+              {phases.map((phase, index) => {
+                const PhaseIcon = phase.icon;
+                const isActive = index === activePhase;
+                const isPast = index < activePhase;
+                
+                return (
+                  <button
+                    key={phase.id}
+                    onClick={() => setActivePhase(index)}
+                    className="flex flex-col items-center group focus:outline-none flex-1"
+                    aria-label={`Go to ${phase.title} phase`}
+                    data-testid={`timeline-phase-${phase.id}`}
+                  >
+                    {/* Icon Container */}
+                    <motion.div
+                      className={`relative z-10 w-12 h-12 rounded-lg flex items-center justify-center transition-default cursor-pointer ${
+                        isActive
+                          ? "bg-primary shadow-soft ring-2 ring-primary/20"
+                          : isPast
+                          ? "bg-primary/80"
+                          : "bg-muted border border-border"
+                      }`}
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.98 }}
+                      animate={{ y: isActive ? -4 : 0 }}
+                    >
+                      <PhaseIcon 
+                        className={`w-5 h-5 transition-default ${
+                          isActive || isPast ? "text-white" : "text-muted-foreground"
+                        }`}
+                      />
+                      
+                      {/* Checkmark for Completed */}
+                      {isPast && (
+                        <motion.div
+                          className="absolute -top-1 -right-1 w-4 h-4 bg-chart-1 rounded-full flex items-center justify-center"
+                          initial={{ scale: 0 }}
+                          animate={{ scale: 1 }}
+                        >
+                          <CheckCircle2 className="w-3 h-3 text-white" />
+                        </motion.div>
+                      )}
+                    </motion.div>
+                    
+                    {/* Phase Label */}
+                    <div className={`mt-3 text-center transition-default ${
+                      isActive ? "opacity-100" : "opacity-60 group-hover:opacity-80"
+                    }`}>
+                      <span className={`text-xs font-medium block ${
+                        isActive ? "text-primary" : "text-muted-foreground"
+                      }`}>
+                        {phase.week}
+                      </span>
+                      <span className={`text-xs hidden md:block mt-0.5 ${
+                        isActive ? "text-foreground font-medium" : "text-muted-foreground"
+                      }`}>
+                        {phase.title.split(' ')[0]}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Current Phase Header with Navigation */}
+          <div className="flex items-center justify-center gap-4 mb-8">
             <Button
-              variant="outline"
+              variant="ghost"
               size="icon"
               onClick={prevPhase}
               disabled={activePhase === 0}
               aria-label="Go to previous phase"
               data-testid="button-prev-phase"
+              className="shrink-0"
             >
-              <ChevronLeft className="w-4 h-4" />
+              <ChevronLeft className="w-5 h-5" />
             </Button>
             
-            <div className="flex items-center gap-3">
-              <motion.div
-                key={activePhase}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="text-center min-w-[200px]"
-              >
-                <h3 className="font-bold text-lg md:text-xl" data-testid="text-active-phase-title">
-                  {phases[activePhase].title}
-                </h3>
-                <p className="text-sm text-muted-foreground">
-                  {phases[activePhase].week} · {phases[activePhase].subtitle}
-                </p>
-              </motion.div>
-            </div>
+            <motion.div
+              key={activePhase}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-center"
+            >
+              <h3 className="font-bold text-xl md:text-2xl" data-testid="text-active-phase-title">
+                {phases[activePhase].title}
+              </h3>
+              <p className="text-sm text-muted-foreground">
+                {phases[activePhase].subtitle}
+              </p>
+            </motion.div>
             
             <Button
-              variant="outline"
+              variant="ghost"
               size="icon"
               onClick={nextPhase}
               disabled={activePhase === phases.length - 1}
               aria-label="Go to next phase"
               data-testid="button-next-phase"
+              className="shrink-0"
             >
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-5 h-5" />
             </Button>
-          </div>
-
-          {/* Progress Indicator */}
-          <div className="flex gap-2 justify-center mb-10">
-            {phases.map((phase, index) => (
-              <button
-                key={phase.id}
-                onClick={() => setActivePhase(index)}
-                className={`h-2 rounded-full transition-default ${
-                  index === activePhase 
-                    ? "w-8 bg-primary" 
-                    : index < activePhase 
-                    ? "w-2 bg-primary/60" 
-                    : "w-2 bg-muted"
-                }`}
-                aria-label={`Go to ${phase.title}`}
-                data-testid={`progress-dot-${phase.id}`}
-              />
-            ))}
           </div>
 
           {/* Timeline Visualization - Mobile View */}
