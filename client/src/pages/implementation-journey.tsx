@@ -8,32 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "wouter";
 import {
-  Users,
-  Target,
-  Shield,
-  Brain,
-  Sparkles,
   ArrowRight,
-  CheckCircle2,
-  Clock,
-  Calendar,
-  TrendingUp,
-  MessageSquare,
-  BarChart3,
-  Heart,
-  Eye,
-  Zap,
-  Award,
-  Building2,
-  UserCheck,
-  Briefcase,
-  GraduationCap,
-  LineChart,
-  Handshake,
-  ShieldCheck,
-  Lightbulb,
-  Settings,
-  Play,
   ChevronLeft,
   ChevronRight
 } from "lucide-react";
@@ -43,16 +18,12 @@ interface Phase {
   week: string;
   title: string;
   subtitle: string;
-  icon: React.ElementType;
-  color: string;
   activities: string[];
   milestones: string[];
 }
 
 interface StakeholderValue {
   stakeholder: string;
-  icon: React.ElementType;
-  color: string;
   values: { phase: string; outcome: string }[];
 }
 
@@ -62,8 +33,6 @@ const phases: Phase[] = [
     week: "Week 1-2",
     title: "Discovery & Setup",
     subtitle: "Foundation Building",
-    icon: Settings,
-    color: "from-blue-500 to-cyan-500",
     activities: [
       "Platform configuration & integration",
       "Data source connections established",
@@ -81,8 +50,6 @@ const phases: Phase[] = [
     week: "Week 3-4",
     title: "Awareness & Education",
     subtitle: "Building Understanding",
-    icon: GraduationCap,
-    color: "from-violet-500 to-purple-500",
     activities: [
       "Executive leadership briefings",
       "Manager training workshops",
@@ -100,8 +67,6 @@ const phases: Phase[] = [
     week: "Week 5-8",
     title: "Activation & Practice",
     subtitle: "Guided Implementation",
-    icon: Play,
-    color: "from-emerald-500 to-teal-500",
     activities: [
       "First signal reviews with coaching",
       "Manager-employee conversations begin",
@@ -119,8 +84,6 @@ const phases: Phase[] = [
     week: "Month 3-4",
     title: "Embedding & Optimization",
     subtitle: "Behavioral Integration",
-    icon: Handshake,
-    color: "from-amber-500 to-orange-500",
     activities: [
       "Continuous signal refinement",
       "Advanced coaching for leaders",
@@ -138,8 +101,6 @@ const phases: Phase[] = [
     week: "Month 5-6+",
     title: "Mastery & Scale",
     subtitle: "Organizational Trust",
-    icon: Award,
-    color: "from-rose-500 to-pink-500",
     activities: [
       "Self-sustaining feedback culture",
       "Predictive insights driving action",
@@ -157,8 +118,6 @@ const phases: Phase[] = [
 const stakeholderValues: StakeholderValue[] = [
   {
     stakeholder: "HR Leaders",
-    icon: Users,
-    color: "bg-primary/10 text-primary border-primary/20",
     values: [
       { phase: "discovery", outcome: "Single source of workforce truth" },
       { phase: "awareness", outcome: "Data-driven culture narrative" },
@@ -169,8 +128,6 @@ const stakeholderValues: StakeholderValue[] = [
   },
   {
     stakeholder: "Executive Leaders",
-    icon: Building2,
-    color: "bg-accent/10 text-accent border-accent/20",
     values: [
       { phase: "discovery", outcome: "Board-ready compliance visibility" },
       { phase: "awareness", outcome: "Risk awareness across org" },
@@ -181,8 +138,6 @@ const stakeholderValues: StakeholderValue[] = [
   },
   {
     stakeholder: "People Managers",
-    icon: UserCheck,
-    color: "bg-chart-1/10 text-chart-1 border-chart-1/20",
     values: [
       { phase: "discovery", outcome: "Clear expectations established" },
       { phase: "awareness", outcome: "Blind spot awareness & coaching" },
@@ -193,8 +148,6 @@ const stakeholderValues: StakeholderValue[] = [
   },
   {
     stakeholder: "Employees",
-    icon: Heart,
-    color: "bg-chart-2/10 text-chart-2 border-chart-2/20",
     values: [
       { phase: "discovery", outcome: "Voice in the system" },
       { phase: "awareness", outcome: "Understanding the 'why'" },
@@ -208,23 +161,19 @@ const stakeholderValues: StakeholderValue[] = [
 const changeConsiderations = [
   {
     title: "Psychological Safety First",
-    description: "Create safe spaces for honest feedback without fear of retribution. Transparency works only when trust is established.",
-    icon: Shield
+    description: "Create safe spaces for honest feedback without fear of retribution. Transparency works only when trust is established."
   },
   {
     title: "Manager Coaching Priority",
-    description: "Invest heavily in coaching managers to receive and act on signals constructively, especially those with blind spots.",
-    icon: Lightbulb
+    description: "Invest heavily in coaching managers to receive and act on signals constructively, especially those with blind spots."
   },
   {
     title: "Celebrate Visible Action",
-    description: "Publicly recognize managers who respond well to feedback, creating positive role models for the organization.",
-    icon: Award
+    description: "Publicly recognize managers who respond well to feedback, creating positive role models for the organization."
   },
   {
     title: "Gradual Signal Introduction",
-    description: "Start with less sensitive signals and progressively introduce more challenging feedback as trust builds.",
-    icon: TrendingUp
+    description: "Start with less sensitive signals and progressively introduce more challenging feedback as trust builds."
   }
 ];
 
@@ -278,7 +227,6 @@ export default function ImplementationJourney() {
             className="text-center max-w-4xl mx-auto"
           >
             <Badge className="mb-4" variant="outline">
-              <Sparkles className="w-3 h-3 mr-1" />
               Change Management Roadmap
             </Badge>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
@@ -307,7 +255,6 @@ export default function ImplementationJourney() {
             className="text-center mb-12"
           >
             <Badge className="mb-4" variant="outline">
-              <Clock className="w-3 h-3 mr-1" />
               Implementation Phases
             </Badge>
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
@@ -322,23 +269,21 @@ export default function ImplementationJourney() {
           {/* Phase Tabs */}
           <div className="flex flex-wrap justify-center gap-2 mb-10">
             {phases.map((phase, index) => {
-              const PhaseIcon = phase.icon;
               const isActive = index === activePhase;
               
               return (
                 <button
                   key={phase.id}
                   onClick={() => setActivePhase(index)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-default ${
+                  className={`px-4 py-2 rounded-lg transition-default text-sm font-medium ${
                     isActive
                       ? "bg-primary text-white shadow-soft"
                       : "bg-muted hover:bg-muted/80 text-muted-foreground"
                   }`}
                   data-testid={`tab-phase-${phase.id}`}
                 >
-                  <PhaseIcon className="w-4 h-4" />
-                  <span className="text-sm font-medium hidden sm:inline">{phase.title}</span>
-                  <span className="text-sm font-medium sm:hidden">{phase.week}</span>
+                  <span className="hidden sm:inline">{phase.title}</span>
+                  <span className="sm:hidden">{phase.week}</span>
                 </button>
               );
             })}
@@ -348,7 +293,6 @@ export default function ImplementationJourney() {
           <AnimatePresence mode="wait">
             {phases.map((phase, index) => {
               if (index !== activePhase) return null;
-              const PhaseIcon = phase.icon;
               
               return (
                 <motion.div
@@ -363,13 +307,10 @@ export default function ImplementationJourney() {
                     <CardContent className="p-6 md:p-8">
                       {/* Phase Header */}
                       <div className="flex items-start gap-4 mb-6 pb-6 border-b border-border">
-                        <div className={`w-14 h-14 rounded-lg flex items-center justify-center bg-gradient-to-br ${phase.color} shadow-soft shrink-0`}>
-                          <PhaseIcon className="w-7 h-7 text-white" />
-                        </div>
                         <div className="flex-1">
-                          <Badge variant="outline" className="mb-2">
+                          <p className="text-sm text-primary font-medium mb-1">
                             {phase.week}
-                          </Badge>
+                          </p>
                           <h3 className="font-bold text-xl md:text-2xl" data-testid="text-active-phase-title">
                             {phase.title}
                           </h3>
@@ -405,8 +346,7 @@ export default function ImplementationJourney() {
                       <div className="grid md:grid-cols-2 gap-6">
                         {/* Milestones */}
                         <div>
-                          <h4 className="font-semibold text-sm text-muted-foreground mb-4 flex items-center gap-2">
-                            <Target className="w-4 h-4 text-primary" />
+                          <h4 className="font-semibold text-sm text-muted-foreground mb-4">
                             Key Milestones
                           </h4>
                           <div className="space-y-3">
@@ -416,9 +356,8 @@ export default function ImplementationJourney() {
                                 initial={{ opacity: 0, x: -10 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ delay: mIndex * 0.1 }}
-                                className="flex items-start gap-3"
+                                className="flex items-start gap-3 pl-4 border-l-2 border-primary/30"
                               >
-                                <CheckCircle2 className="w-5 h-5 text-chart-1 shrink-0 mt-0.5" />
                                 <span className="text-sm">{milestone}</span>
                               </motion.div>
                             ))}
@@ -427,8 +366,7 @@ export default function ImplementationJourney() {
 
                         {/* Activities */}
                         <div>
-                          <h4 className="font-semibold text-sm text-muted-foreground mb-4 flex items-center gap-2">
-                            <Zap className="w-4 h-4 text-accent" />
+                          <h4 className="font-semibold text-sm text-muted-foreground mb-4">
                             Activities
                           </h4>
                           <div className="space-y-3">
@@ -438,11 +376,8 @@ export default function ImplementationJourney() {
                                 initial={{ opacity: 0, x: -10 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ delay: aIndex * 0.1 }}
-                                className="flex items-start gap-3"
+                                className="flex items-start gap-3 pl-4 border-l-2 border-accent/30"
                               >
-                                <div className="w-5 h-5 rounded-full bg-accent/10 flex items-center justify-center shrink-0 mt-0.5">
-                                  <div className="w-2 h-2 rounded-full bg-accent" />
-                                </div>
                                 <span className="text-sm">{activity}</span>
                               </motion.div>
                             ))}
@@ -485,7 +420,6 @@ export default function ImplementationJourney() {
             className="text-center mb-12"
           >
             <Badge className="mb-4" variant="outline">
-              <TrendingUp className="w-3 h-3 mr-1" />
               Stakeholder Outcomes
             </Badge>
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
@@ -500,7 +434,6 @@ export default function ImplementationJourney() {
           {/* Stakeholder Value Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {stakeholderValues.map((stakeholder, sIndex) => {
-              const StakeholderIcon = stakeholder.icon;
               const currentValue = stakeholder.values.find(
                 (v) => v.phase === phases[activePhase].id
               );
@@ -515,10 +448,7 @@ export default function ImplementationJourney() {
                 >
                   <Card className="h-full shadow-soft transition-default" data-testid={`card-stakeholder-${stakeholder.stakeholder.toLowerCase().replace(/\s+/g, '-')}`}>
                     <CardContent className="p-6">
-                      <div className={`w-12 h-12 rounded-lg flex items-center justify-center mb-4 ${stakeholder.color} border`}>
-                        <StakeholderIcon className="w-6 h-6" />
-                      </div>
-                      <h3 className="font-semibold mb-2" data-testid={`text-stakeholder-${stakeholder.stakeholder.toLowerCase().replace(/\s+/g, '-')}`}>{stakeholder.stakeholder}</h3>
+                      <h3 className="font-semibold mb-3" data-testid={`text-stakeholder-${stakeholder.stakeholder.toLowerCase().replace(/\s+/g, '-')}`}>{stakeholder.stakeholder}</h3>
                       
                       <AnimatePresence mode="wait">
                         <motion.div
@@ -567,7 +497,6 @@ export default function ImplementationJourney() {
             className="text-center mb-12"
           >
             <Badge className="mb-4" variant="outline">
-              <Brain className="w-3 h-3 mr-1" />
               Critical Success Factors
             </Badge>
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
@@ -581,7 +510,6 @@ export default function ImplementationJourney() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {changeConsiderations.map((consideration, index) => {
-              const ConsiderationIcon = consideration.icon;
               return (
                 <motion.div
                   key={consideration.title}
@@ -592,9 +520,6 @@ export default function ImplementationJourney() {
                 >
                   <Card className="h-full shadow-soft transition-default" data-testid={`card-consideration-${index}`}>
                     <CardContent className="p-6">
-                      <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                        <ConsiderationIcon className="w-6 h-6 text-primary" />
-                      </div>
                       <h3 className="font-semibold mb-2" data-testid={`text-consideration-${index}`}>{consideration.title}</h3>
                       <p className="text-sm text-muted-foreground">
                         {consideration.description}
@@ -618,7 +543,6 @@ export default function ImplementationJourney() {
             className="text-center mb-12"
           >
             <Badge className="mb-4" variant="outline">
-              <Target className="w-3 h-3 mr-1" />
               The End Goal
             </Badge>
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
@@ -637,11 +561,8 @@ export default function ImplementationJourney() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <Card className="h-full shadow-soft transition-default text-center">
+              <Card className="h-full shadow-soft transition-default border-l-4 border-l-primary">
                 <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                    <Eye className="w-6 h-6 text-primary" />
-                  </div>
                   <h3 className="font-semibold mb-2">Manager Visibility</h3>
                   <p className="text-sm text-muted-foreground">
                     Leaders gain real-time insight into team dynamics and performance signals.
@@ -656,11 +577,8 @@ export default function ImplementationJourney() {
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
             >
-              <Card className="h-full shadow-soft transition-default text-center">
+              <Card className="h-full shadow-soft transition-default border-l-4 border-l-chart-1">
                 <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-lg bg-chart-1/10 flex items-center justify-center mx-auto mb-4">
-                    <Zap className="w-6 h-6 text-chart-1" />
-                  </div>
                   <h3 className="font-semibold mb-2">Timely Action</h3>
                   <p className="text-sm text-muted-foreground">
                     Respond quickly to feedback with meaningful interventions and support.
@@ -675,11 +593,8 @@ export default function ImplementationJourney() {
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
             >
-              <Card className="h-full shadow-soft transition-default text-center">
+              <Card className="h-full shadow-soft transition-default border-l-4 border-l-accent">
                 <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center mx-auto mb-4">
-                    <MessageSquare className="w-6 h-6 text-accent" />
-                  </div>
                   <h3 className="font-semibold mb-2">Direct Feedback</h3>
                   <p className="text-sm text-muted-foreground">
                     Transparent communication channels that build psychological safety.
@@ -697,11 +612,8 @@ export default function ImplementationJourney() {
             transition={{ delay: 0.3 }}
             className="text-center"
           >
-            <Card className="shadow-soft max-w-md mx-auto border-primary/20" data-testid="text-trust-equation-result">
+            <Card className="shadow-soft max-w-md mx-auto bg-gradient-to-br from-primary/5 to-accent/5" data-testid="text-trust-equation-result">
               <CardContent className="p-6">
-                <div className="w-14 h-14 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center mx-auto mb-4">
-                  <Handshake className="w-7 h-7 text-white" />
-                </div>
                 <h3 className="text-xl font-bold gradient-text mb-2">
                   Organisational Trust
                 </h3>
