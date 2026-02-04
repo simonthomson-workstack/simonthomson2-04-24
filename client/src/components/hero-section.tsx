@@ -93,21 +93,21 @@ export function HeroSection() {
             <Link href="/demo">
               <Button
                 size="lg"
-                variant="secondary"
-                className="gap-2"
-                data-testid="button-hero-demo"
+                variant="outline"
+                className="gap-2 border-white/30 text-white backdrop-blur-sm"
+                data-testid="button-hero-schedule"
               >
-                View Demo
+                <span className="line-through opacity-70">Schedule a demo</span>
               </Button>
             </Link>
             <Link href="/demo">
               <Button
                 size="lg"
-                variant="outline"
-                className="gap-2 border-white/30 text-white backdrop-blur-sm"
-                data-testid="button-hero-trial"
+                variant="secondary"
+                className="gap-2"
+                data-testid="button-hero-create-demo"
               >
-                Start Free Trial
+                Create your demo
                 <ArrowRight className="h-5 w-5" />
               </Button>
             </Link>
