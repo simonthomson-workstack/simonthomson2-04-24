@@ -39,7 +39,6 @@ export function HeroSection() {
         {/* Noise texture overlay */}
         <div className="absolute inset-0 opacity-[0.02] bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIiB4PSIwIiB5PSIwIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii43NSIgc3RpdGNoVGlsZXM9InN0aXRjaCIgdHlwZT0iZnJhY3RhbE5vaXNlIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzMDAiIGZpbHRlcj0idXJsKCNhKSIgb3BhY2l0eT0iMSIvPjwvc3ZnPg==')]" />
       </div>
-
       <div className="container relative px-4 md:px-6 z-10 py-16 md:py-24">
         <div className="max-w-5xl mx-auto text-center">
           {/* Eyebrow text */}
@@ -145,7 +144,7 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.8 }}
             className="mt-16"
           >
-            <p className="text-center text-sm text-white/60 font-medium mb-8">
+            <p className="text-sm text-white/60 font-medium mb-8 text-left">
               Trusted by over 500 forward-thinking organisations
             </p>
             
