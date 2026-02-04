@@ -9,32 +9,37 @@ const logos = [
   { name: "Horizon Group", initial: "HG" },
   { name: "Metro Systems", initial: "MS" },
   { name: "Coastal Energy", initial: "CE" },
+  { name: "Alpine Ventures", initial: "AV" },
+  { name: "Global Dynamics", initial: "GD" },
 ];
 
 export function TrustLogos() {
   return (
-    <section className="py-6 border-y bg-muted/20 overflow-hidden">
-      <div className="container px-4 md:px-6">
-        <p className="text-center text-xs text-muted-foreground mb-4">
-          Trusted by forward-thinking organisations
+    <section className="py-12 md:py-16 relative overflow-hidden">
+      {/* Subtle gradient background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-muted/30 to-background" />
+      
+      <div className="container relative px-4 md:px-6 mb-8">
+        <p className="text-center text-sm text-muted-foreground font-medium">
+          Trusted by over 500 forward-thinking organisations
         </p>
       </div>
       
-      {/* Infinite Carousel */}
+      {/* Logo Marquee */}
       <div className="relative">
-        {/* Fade edges */}
-        <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
+        {/* Gradient fade edges */}
+        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-background via-background/80 to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-background via-background/80 to-transparent z-10 pointer-events-none" />
         
         {/* Scrolling container */}
         <motion.div
-          className="flex gap-8"
+          className="flex gap-12 md:gap-16"
           animate={{ x: ["0%", "-50%"] }}
           transition={{
             x: {
               repeat: Infinity,
               repeatType: "loop",
-              duration: 20,
+              duration: 30,
               ease: "linear",
             },
           }}
@@ -43,12 +48,14 @@ export function TrustLogos() {
           {[...logos, ...logos].map((logo, index) => (
             <div
               key={`${logo.name}-${index}`}
-              className="flex items-center gap-2 text-muted-foreground/60 flex-shrink-0"
+              className="flex items-center gap-3 flex-shrink-0 opacity-60 hover:opacity-100 transition-opacity"
             >
-              <div className="h-8 w-8 rounded-md bg-muted/80 flex items-center justify-center text-xs font-bold">
+              <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-muted to-muted/50 flex items-center justify-center text-sm font-bold text-muted-foreground border border-border/50">
                 {logo.initial}
               </div>
-              <span className="text-xs font-medium whitespace-nowrap">{logo.name}</span>
+              <span className="text-sm font-medium text-muted-foreground whitespace-nowrap">
+                {logo.name}
+              </span>
             </div>
           ))}
         </motion.div>
