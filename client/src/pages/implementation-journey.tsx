@@ -609,78 +609,104 @@ export default function ImplementationJourney() {
       </section>
 
       {/* The Trust Equation */}
-      <section className="py-16 bg-gradient-to-b from-muted/30 to-background">
+      <section className="py-16 bg-muted/30">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="max-w-4xl mx-auto text-center"
+            className="text-center mb-12"
           >
             <Badge className="mb-4" variant="outline">
               <Target className="w-3 h-3 mr-1" />
               The End Goal
             </Badge>
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
               The Trust Equation
             </h2>
-            
-            <Card className="shadow-soft border-primary/20">
-              <CardContent className="p-8">
-                <div className="flex flex-wrap items-center justify-center gap-4 text-lg md:text-xl mb-6" data-testid="trust-equation-elements">
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 border border-primary/20 transition-default"
-                  >
-                    <Eye className="w-5 h-5 text-primary" />
-                    <span className="font-medium">Manager Visibility</span>
-                  </motion.div>
-                  <span className="text-muted-foreground">+</span>
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.1 }}
-                    className="flex items-center gap-2 px-4 py-2 rounded-lg bg-chart-1/10 border border-chart-1/20 transition-default"
-                  >
-                    <Zap className="w-5 h-5 text-chart-1" />
-                    <span className="font-medium">Timely Action</span>
-                  </motion.div>
-                  <span className="text-muted-foreground">+</span>
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.2 }}
-                    className="flex items-center gap-2 px-4 py-2 rounded-lg bg-accent/10 border border-accent/20 transition-default"
-                  >
-                    <MessageSquare className="w-5 h-5 text-accent" />
-                    <span className="font-medium">Direct Feedback</span>
-                  </motion.div>
-                </div>
-                
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.3 }}
-                  className="flex items-center justify-center gap-4 text-2xl md:text-3xl font-bold"
-                >
-                  <span className="text-muted-foreground">=</span>
-                  <div className="flex items-center gap-3 px-6 py-3 rounded-lg bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20" data-testid="text-trust-equation-result">
-                    <Handshake className="w-8 h-8 text-primary" />
-                    <span className="gradient-text">
-                      Organisational Trust
-                    </span>
-                  </div>
-                </motion.div>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              When employee needs are revealed through signals, and manager action 
+              and support becomes visible, you create sustainable performance.
+            </p>
+          </motion.div>
 
-                <p className="text-muted-foreground mt-6 max-w-2xl mx-auto">
-                  When employee needs are revealed through signals, and manager action 
-                  and support becomes visible, you create the holy grail of engagement 
-                  and sustainable performance.
+          {/* Three pillars leading to trust */}
+          <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-10" data-testid="trust-equation-elements">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <Card className="h-full shadow-soft transition-default text-center">
+                <CardContent className="p-6">
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                    <Eye className="w-6 h-6 text-primary" />
+                  </div>
+                  <h3 className="font-semibold mb-2">Manager Visibility</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Leaders gain real-time insight into team dynamics and performance signals.
+                  </p>
+                </CardContent>
+              </Card>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+            >
+              <Card className="h-full shadow-soft transition-default text-center">
+                <CardContent className="p-6">
+                  <div className="w-12 h-12 rounded-lg bg-chart-1/10 flex items-center justify-center mx-auto mb-4">
+                    <Zap className="w-6 h-6 text-chart-1" />
+                  </div>
+                  <h3 className="font-semibold mb-2">Timely Action</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Respond quickly to feedback with meaningful interventions and support.
+                  </p>
+                </CardContent>
+              </Card>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+            >
+              <Card className="h-full shadow-soft transition-default text-center">
+                <CardContent className="p-6">
+                  <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center mx-auto mb-4">
+                    <MessageSquare className="w-6 h-6 text-accent" />
+                  </div>
+                  <h3 className="font-semibold mb-2">Direct Feedback</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Transparent communication channels that build psychological safety.
+                  </p>
+                </CardContent>
+              </Card>
+            </motion.div>
+          </div>
+
+          {/* Result */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.3 }}
+            className="text-center"
+          >
+            <Card className="shadow-soft max-w-md mx-auto border-primary/20" data-testid="text-trust-equation-result">
+              <CardContent className="p-6">
+                <div className="w-14 h-14 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center mx-auto mb-4">
+                  <Handshake className="w-7 h-7 text-white" />
+                </div>
+                <h3 className="text-xl font-bold gradient-text mb-2">
+                  Organisational Trust
+                </h3>
+                <p className="text-sm text-muted-foreground">
+                  The foundation for sustainable engagement and high performance.
                 </p>
               </CardContent>
             </Card>
