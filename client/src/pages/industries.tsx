@@ -218,8 +218,7 @@ export default function Industries() {
               transition={{ duration: 0.6 }}
               className="max-w-4xl mx-auto text-center"
             >
-              <Badge variant="secondary" className="mb-6 gap-2" data-testid="badge-industries-hero">
-                <Sparkles className="h-3 w-3" />
+              <Badge variant="secondary" className="mb-6" data-testid="badge-industries-hero">
                 Industry Solutions
               </Badge>
               

@@ -157,8 +157,7 @@ export function ROICalculator() {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <Badge variant="secondary" className="mb-4 gap-2">
-            <Calculator className="h-3 w-3" />
+          <Badge variant="secondary" className="mb-4">
             ROI Calculator
           </Badge>
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
