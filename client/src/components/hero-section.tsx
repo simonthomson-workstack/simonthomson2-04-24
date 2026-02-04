@@ -4,6 +4,19 @@ import { ArrowRight, Play } from "lucide-react";
 import { motion } from "framer-motion";
 import heroBg from "@assets/download_1770234080059.jpeg";
 
+const trustLogos = [
+  { name: "Future Advisory", initial: "FA" },
+  { name: "TechCorp Australia", initial: "TC" },
+  { name: "Quantum Industries", initial: "QI" },
+  { name: "Northern Health", initial: "NH" },
+  { name: "Pacific Finance", initial: "PF" },
+  { name: "Horizon Group", initial: "HG" },
+  { name: "Metro Systems", initial: "MS" },
+  { name: "Coastal Energy", initial: "CE" },
+  { name: "Alpine Ventures", initial: "AV" },
+  { name: "Global Dynamics", initial: "GD" },
+];
+
 export function HeroSection() {
   return (
     <section className="relative min-h-[100vh] flex items-center overflow-hidden">
@@ -218,11 +231,56 @@ export function HeroSection() {
             {/* Floating glow under the preview */}
             <div className="absolute -bottom-20 left-1/2 -translate-x-1/2 w-3/4 h-40 bg-primary/30 rounded-full blur-[80px]" />
           </motion.div>
+
+          {/* Trust Logos */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.8 }}
+            className="mt-16"
+          >
+            <p className="text-center text-sm text-white/60 font-medium mb-8">
+              Trusted by over 500 forward-thinking organisations
+            </p>
+            
+            {/* Logo Marquee */}
+            <div className="relative">
+              {/* Gradient fade edges */}
+              <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-slate-950/80 to-transparent z-10 pointer-events-none" />
+              <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-slate-950/80 to-transparent z-10 pointer-events-none" />
+              
+              {/* Scrolling container */}
+              <motion.div
+                className="flex gap-12 md:gap-16"
+                animate={{ x: ["0%", "-50%"] }}
+                transition={{
+                  x: {
+                    repeat: Infinity,
+                    repeatType: "loop",
+                    duration: 30,
+                    ease: "linear",
+                  },
+                }}
+              >
+                {/* Double the logos for seamless loop */}
+                {[...trustLogos, ...trustLogos].map((logo, index) => (
+                  <div
+                    key={`${logo.name}-${index}`}
+                    className="flex items-center gap-3 flex-shrink-0 opacity-60 hover:opacity-100 transition-opacity"
+                  >
+                    <div className="h-10 w-10 rounded-lg bg-white/10 backdrop-blur-sm flex items-center justify-center text-sm font-bold text-white/70 border border-white/10">
+                      {logo.initial}
+                    </div>
+                    <span className="text-sm font-medium text-white/70 whitespace-nowrap">
+                      {logo.name}
+                    </span>
+                  </div>
+                ))}
+              </motion.div>
+            </div>
+          </motion.div>
         </div>
       </div>
-      
-      {/* Bottom gradient fade to next section */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
     </section>
   );
 }
