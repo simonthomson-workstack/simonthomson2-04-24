@@ -1,7 +1,8 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Play } from "lucide-react";
-import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import heroBg from "@assets/download_1770234080059.jpeg";
 import heroVideo from "@assets/Screen_Recording_2026-02-04_at_5.20.47_pm_1770236522820.mov";
 
@@ -19,8 +20,16 @@ const trustLogos = [
 ];
 
 export function HeroSection() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end start"]
+  });
+  
+  const videoScale = useTransform(scrollYProgress, [0, 0.5], [0.85, 1]);
+  
   return (
-    <section className="relative min-h-[100vh] flex items-center overflow-hidden">
+    <section ref={containerRef} className="relative min-h-[100vh] flex items-center overflow-hidden">
       {/* Background image with overlay */}
       <div className="absolute inset-0">
         {/* Background image */}
@@ -118,7 +127,8 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5 }}
-            className="relative max-w-4xl mx-auto"
+            style={{ scale: videoScale }}
+            className="relative max-w-4xl mx-auto origin-top"
           >
             {/* Glass container for video */}
             <div className="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl">
