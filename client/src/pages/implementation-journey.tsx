@@ -158,7 +158,7 @@ const stakeholderValues: StakeholderValue[] = [
   {
     stakeholder: "HR Leaders",
     icon: Users,
-    color: "bg-violet-500/20 text-violet-400 border-violet-500/30",
+    color: "bg-primary/10 text-primary border-primary/20",
     values: [
       { phase: "discovery", outcome: "Single source of workforce truth" },
       { phase: "awareness", outcome: "Data-driven culture narrative" },
@@ -170,7 +170,7 @@ const stakeholderValues: StakeholderValue[] = [
   {
     stakeholder: "Executive Leaders",
     icon: Building2,
-    color: "bg-blue-500/20 text-blue-400 border-blue-500/30",
+    color: "bg-accent/10 text-accent border-accent/20",
     values: [
       { phase: "discovery", outcome: "Board-ready compliance visibility" },
       { phase: "awareness", outcome: "Risk awareness across org" },
@@ -182,7 +182,7 @@ const stakeholderValues: StakeholderValue[] = [
   {
     stakeholder: "People Managers",
     icon: UserCheck,
-    color: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+    color: "bg-chart-1/10 text-chart-1 border-chart-1/20",
     values: [
       { phase: "discovery", outcome: "Clear expectations established" },
       { phase: "awareness", outcome: "Blind spot awareness & coaching" },
@@ -194,7 +194,7 @@ const stakeholderValues: StakeholderValue[] = [
   {
     stakeholder: "Employees",
     icon: Heart,
-    color: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+    color: "bg-chart-2/10 text-chart-2 border-chart-2/20",
     values: [
       { phase: "discovery", outcome: "Voice in the system" },
       { phase: "awareness", outcome: "Understanding the 'why'" },
@@ -283,7 +283,7 @@ export default function ImplementationJourney() {
             </Badge>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
               The Journey to{" "}
-              <span className="bg-gradient-to-r from-primary via-violet-500 to-accent bg-clip-text text-transparent">
+              <span className="gradient-text">
                 Organisational Trust
               </span>
             </h1>
@@ -334,7 +334,7 @@ export default function ImplementationJourney() {
                     {/* Glow Effect for Active */}
                     {isActive && (
                       <motion.div
-                        className={`absolute inset-0 -m-4 rounded-full bg-gradient-to-br ${phase.color} opacity-30 blur-xl`}
+                        className={`absolute inset-0 -m-4 rounded-lg bg-gradient-to-br ${phase.color} opacity-30 blur-xl`}
                         initial={{ scale: 0.8, opacity: 0 }}
                         animate={{ scale: 1.2, opacity: 0.4 }}
                         transition={{ duration: 0.5 }}
@@ -343,9 +343,9 @@ export default function ImplementationJourney() {
                     
                     {/* Icon Container */}
                     <motion.div
-                      className={`relative z-10 w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center transition-all duration-300 ${
+                      className={`relative z-10 w-16 h-16 md:w-20 md:h-20 rounded-lg flex items-center justify-center transition-default ${
                         isActive
-                          ? `bg-gradient-to-br ${phase.color} shadow-xl ring-4 ring-white/20`
+                          ? `bg-gradient-to-br ${phase.color} shadow-soft ring-4 ring-white/20`
                           : isPast
                           ? `bg-gradient-to-br ${phase.color} opacity-80`
                           : "bg-muted border-2 border-muted-foreground/20"
@@ -365,7 +365,7 @@ export default function ImplementationJourney() {
                       {/* Checkmark for Completed Phases */}
                       {isPast && (
                         <motion.div
-                          className="absolute -top-1 -right-1 w-6 h-6 bg-emerald-500 rounded-full flex items-center justify-center shadow-lg"
+                          className="absolute -top-1 -right-1 w-6 h-6 bg-chart-1 rounded-md flex items-center justify-center shadow-soft"
                           initial={{ scale: 0 }}
                           animate={{ scale: 1 }}
                           transition={{ type: "spring", delay: 0.2 }}
@@ -377,7 +377,7 @@ export default function ImplementationJourney() {
                       {/* Pulse Animation for Active */}
                       {isActive && (
                         <motion.div
-                          className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${phase.color}`}
+                          className={`absolute inset-0 rounded-lg bg-gradient-to-br ${phase.color}`}
                           animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0, 0.5] }}
                           transition={{ duration: 2, repeat: Infinity }}
                         />
@@ -485,7 +485,7 @@ export default function ImplementationJourney() {
                   >
                     {/* Phase Header */}
                     <div className="flex items-center gap-4">
-                      <div className={`w-14 h-14 rounded-full flex items-center justify-center bg-gradient-to-br ${phase.color} shadow-lg`}>
+                      <div className={`w-14 h-14 rounded-lg flex items-center justify-center bg-gradient-to-br ${phase.color} shadow-soft`}>
                         <PhaseIcon className="w-6 h-6 text-white" />
                       </div>
                       <div>
@@ -498,7 +498,7 @@ export default function ImplementationJourney() {
                     </div>
 
                     {/* Milestones Card */}
-                    <Card className="backdrop-blur-sm bg-card/80 border-primary/50" data-testid={`card-milestones-${phase.id}`}>
+                    <Card className="shadow-soft transition-default" data-testid={`card-milestones-${phase.id}`}>
                       <CardContent className="p-5">
                         <div className="text-sm font-medium text-muted-foreground mb-3">Key Milestones</div>
                         <div className="space-y-3">
@@ -513,7 +513,7 @@ export default function ImplementationJourney() {
                     </Card>
 
                     {/* Activities Card */}
-                    <Card className="backdrop-blur-sm bg-card/80 border-accent/50" data-testid={`card-activities-${phase.id}`}>
+                    <Card className="shadow-soft transition-default" data-testid={`card-activities-${phase.id}`}>
                       <CardContent className="p-5">
                         <div className="text-sm font-medium text-muted-foreground mb-3">Activities</div>
                         <div className="space-y-3">
@@ -563,15 +563,15 @@ export default function ImplementationJourney() {
                   >
                     {/* Above Timeline - Milestones */}
                     <motion.div
-                      className={`mb-8 transition-all duration-300 ${
+                      className={`mb-8 transition-default ${
                         isActive ? "opacity-100" : "opacity-40"
                       }`}
                       animate={{ y: isActive ? 0 : 10 }}
                     >
-                      <Card className={`backdrop-blur-sm ${
+                      <Card className={`transition-default ${
                         isActive 
-                          ? "bg-card/80 border-primary/50 shadow-lg shadow-primary/10" 
-                          : "bg-card/40 border-border/50"
+                          ? "shadow-soft border-primary/30" 
+                          : "border-border/50"
                       }`} data-testid={`card-milestone-desktop-${phase.id}`}>
                         <CardContent className="p-4">
                           <Badge 
@@ -616,9 +616,9 @@ export default function ImplementationJourney() {
                       variant="ghost"
                       size="icon"
                       onClick={() => setActivePhase(index)}
-                      className={`relative z-10 rounded-full transition-all duration-300 ${
+                      className={`relative z-10 rounded-lg transition-default ${
                         isActive
-                          ? `bg-gradient-to-br ${phase.color} shadow-lg`
+                          ? `bg-gradient-to-br ${phase.color} shadow-soft`
                           : isPast
                           ? "bg-primary/50"
                           : "bg-muted border-2 border-muted-foreground/30"
@@ -630,7 +630,7 @@ export default function ImplementationJourney() {
                       
                       {isActive && (
                         <motion.div
-                          className="absolute inset-0 rounded-full bg-primary/30"
+                          className="absolute inset-0 rounded-lg bg-primary/30"
                           initial={{ scale: 1 }}
                           animate={{ scale: 1.5, opacity: 0 }}
                           transition={{ duration: 1.5, repeat: Infinity }}
@@ -640,15 +640,15 @@ export default function ImplementationJourney() {
 
                     {/* Below Timeline - Activities */}
                     <motion.div
-                      className={`mt-8 transition-all duration-300 ${
+                      className={`mt-8 transition-default ${
                         isActive ? "opacity-100" : "opacity-40"
                       }`}
                       animate={{ y: isActive ? 0 : -10 }}
                     >
-                      <Card className={`backdrop-blur-sm ${
+                      <Card className={`transition-default ${
                         isActive 
-                          ? "bg-card/80 border-accent/50 shadow-lg shadow-accent/10" 
-                          : "bg-card/40 border-border/50"
+                          ? "shadow-soft border-accent/30" 
+                          : "border-border/50"
                       }`} data-testid={`card-activity-desktop-${phase.id}`}>
                         <CardContent className="p-4">
                           <div className="text-xs font-medium text-muted-foreground mb-2">Activities:</div>
@@ -729,9 +729,9 @@ export default function ImplementationJourney() {
                   viewport={{ once: true }}
                   transition={{ delay: sIndex * 0.1 }}
                 >
-                  <Card className="h-full backdrop-blur-sm bg-card/60 transition-all" data-testid={`card-stakeholder-${stakeholder.stakeholder.toLowerCase().replace(/\s+/g, '-')}`}>
+                  <Card className="h-full shadow-soft transition-default" data-testid={`card-stakeholder-${stakeholder.stakeholder.toLowerCase().replace(/\s+/g, '-')}`}>
                     <CardContent className="p-6">
-                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 ${stakeholder.color} border`}>
+                      <div className={`w-12 h-12 rounded-lg flex items-center justify-center mb-4 ${stakeholder.color} border`}>
                         <StakeholderIcon className="w-6 h-6" />
                       </div>
                       <h3 className="font-semibold mb-2" data-testid={`text-stakeholder-${stakeholder.stakeholder.toLowerCase().replace(/\s+/g, '-')}`}>{stakeholder.stakeholder}</h3>
@@ -806,9 +806,9 @@ export default function ImplementationJourney() {
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
                 >
-                  <Card className="h-full backdrop-blur-sm bg-card/60 transition-all" data-testid={`card-consideration-${index}`}>
+                  <Card className="h-full shadow-soft transition-default" data-testid={`card-consideration-${index}`}>
                     <CardContent className="p-6">
-                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                      <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                         <ConsiderationIcon className="w-6 h-6 text-primary" />
                       </div>
                       <h3 className="font-semibold mb-2" data-testid={`text-consideration-${index}`}>{consideration.title}</h3>
@@ -841,16 +841,16 @@ export default function ImplementationJourney() {
               The Trust Equation
             </h2>
             
-            <Card className="backdrop-blur-sm bg-card/80 border-primary/20">
+            <Card className="shadow-soft border-primary/20">
               <CardContent className="p-8">
                 <div className="flex flex-wrap items-center justify-center gap-4 text-lg md:text-xl mb-6" data-testid="trust-equation-elements">
                   <motion.div
                     initial={{ opacity: 0, scale: 0.8 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
-                    className="flex items-center gap-2 px-4 py-2 rounded-lg bg-violet-500/10 border border-violet-500/30"
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 border border-primary/20 transition-default"
                   >
-                    <Eye className="w-5 h-5 text-violet-400" />
+                    <Eye className="w-5 h-5 text-primary" />
                     <span className="font-medium">Manager Visibility</span>
                   </motion.div>
                   <span className="text-muted-foreground">+</span>
@@ -859,9 +859,9 @@ export default function ImplementationJourney() {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.1 }}
-                    className="flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30"
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg bg-chart-1/10 border border-chart-1/20 transition-default"
                   >
-                    <Zap className="w-5 h-5 text-emerald-400" />
+                    <Zap className="w-5 h-5 text-chart-1" />
                     <span className="font-medium">Timely Action</span>
                   </motion.div>
                   <span className="text-muted-foreground">+</span>
@@ -870,9 +870,9 @@ export default function ImplementationJourney() {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.2 }}
-                    className="flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/10 border border-blue-500/30"
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg bg-accent/10 border border-accent/20 transition-default"
                   >
-                    <MessageSquare className="w-5 h-5 text-blue-400" />
+                    <MessageSquare className="w-5 h-5 text-accent" />
                     <span className="font-medium">Direct Feedback</span>
                   </motion.div>
                 </div>
@@ -885,9 +885,9 @@ export default function ImplementationJourney() {
                   className="flex items-center justify-center gap-4 text-2xl md:text-3xl font-bold"
                 >
                   <span className="text-muted-foreground">=</span>
-                  <div className="flex items-center gap-3 px-6 py-3 rounded-xl bg-gradient-to-r from-primary/20 to-accent/20 border border-primary/30" data-testid="text-trust-equation-result">
+                  <div className="flex items-center gap-3 px-6 py-3 rounded-lg bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20" data-testid="text-trust-equation-result">
                     <Handshake className="w-8 h-8 text-primary" />
-                    <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                    <span className="gradient-text">
                       Organisational Trust
                     </span>
                   </div>
