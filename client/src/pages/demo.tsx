@@ -1,7 +1,6 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
-import { PlatformSection } from "@/components/platform-section";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -19,14 +18,12 @@ import {
 import { 
   CheckCircle2, 
   ArrowRight,
-  Sparkles,
   Loader2,
   Monitor,
-  Play,
   User,
   Calendar
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { insertDemoRequestSchema, type InsertDemoRequest } from "@shared/schema";
@@ -34,6 +31,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { usePageMeta } from "@/hooks/use-page-meta";
+import { useRef } from "react";
 import {
   Form,
   FormControl,
@@ -42,8 +40,23 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import heroBg from "@assets/download_1770234080059.jpeg";
+import heroVideo from "@assets/Screen_Recording_2026-02-04_at_5.20.47_pm_1770236522820.mov";
 
 const DEMO_BASE_URL = "https://v2.staging.everperform.com/demo/inbox/";
+
+const trustLogos = [
+  { name: "Future Advisory", initial: "FA" },
+  { name: "TechCorp Australia", initial: "TC" },
+  { name: "Quantum Industries", initial: "QI" },
+  { name: "Northern Health", initial: "NH" },
+  { name: "Pacific Finance", initial: "PF" },
+  { name: "Horizon Group", initial: "HG" },
+  { name: "Metro Systems", initial: "MS" },
+  { name: "Coastal Energy", initial: "CE" },
+  { name: "Alpine Ventures", initial: "AV" },
+  { name: "Global Dynamics", initial: "GD" },
+];
 
 const interests = [
   { id: "performance", label: "Performance Intelligence" },
@@ -56,6 +69,14 @@ const interests = [
 export default function Demo() {
   const { toast } = useToast();
   const [step, setStep] = useState<1 | 2>(1);
+  const containerRef = useRef<HTMLDivElement>(null);
+  
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end start"]
+  });
+  
+  const videoScale = useTransform(scrollYProgress, [0, 0.5], [0.85, 1]);
 
   usePageMeta({
     title: "Try the Demo | Everperform",
@@ -64,6 +85,14 @@ export default function Demo() {
     ogTitle: "Try the Demo | Everperform",
     ogDescription: "Experience Everperform in action. Try our interactive demo.",
   });
+
+  useEffect(() => {
+    if (window.location.hash === "#live-preview") {
+      setTimeout(() => {
+        document.getElementById("live-preview")?.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    }
+  }, []);
 
   const form = useForm<InsertDemoRequest>({
     resolver: zodResolver(insertDemoRequestSchema),
@@ -140,12 +169,163 @@ export default function Demo() {
     setStep(1);
   };
 
+  const scrollToLivePreview = () => {
+    document.getElementById("live-preview")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navigation />
-      <main className="flex-1 pt-16">
-        {/* Platform Section - Intercom-style with side nav */}
-        <PlatformSection />
+      <main className="flex-1">
+        {/* Hero Section with Video - Same as home page */}
+        <section ref={containerRef} className="relative min-h-[100vh] flex items-center overflow-hidden">
+          {/* Background image with overlay */}
+          <div className="absolute inset-0">
+            <img 
+              src={heroBg} 
+              alt="" 
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-slate-950/40" />
+            <div className="absolute inset-0 bg-gradient-to-b from-slate-950/30 via-transparent to-slate-950/60" />
+            <div className="absolute inset-0 opacity-[0.02] bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIiB4PSIwIiB5PSIwIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii43NSIgc3RpdGNoVGlsZXM9InN0aXRjaCIgdHlwZT0iZnJhY3RhbE5vaXNlIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzMDAiIGZpbHRlcj0idXJsKCNhKSIgb3BhY2l0eT0iMSIvPjwvc3ZnPg==')]" />
+          </div>
+          
+          <div className="container relative px-4 md:px-6 z-10 py-16 md:py-24">
+            <div className="max-w-5xl mx-auto text-left">
+              {/* Eyebrow text */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="mb-6"
+              >
+                <span className="inline-block px-4 py-2 rounded-full text-sm font-medium bg-white/10 text-white/90 backdrop-blur-sm border border-white/10">
+                  The AI-Powered Workforce Intelligence Platform
+                </span>
+              </motion.div>
+
+              {/* Main headline */}
+              <motion.h1
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.1 }}
+                className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight mb-8 text-white leading-[1.05] text-left"
+                data-testid="demo-hero-heading"
+              >
+                The EP Score.
+                <br />
+                <span className="bg-gradient-to-r from-white via-white/90 to-white/70 bg-clip-text text-transparent">
+                  Complete visibility.
+                </span>
+                <br />
+                <span className="text-white/60">
+                  One platform.
+                </span>
+              </motion.h1>
+
+              {/* Subtitle */}
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.25 }}
+                className="text-xl md:text-2xl text-white/70 mb-12 max-w-3xl leading-relaxed"
+                data-testid="demo-hero-tagline"
+              >
+                Everperform unites performance, wellbeing, and compliance into a single AI-driven platform—giving you the complete picture of your workforce.
+              </motion.p>
+
+              {/* CTA Buttons */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+                className="flex flex-col sm:flex-row gap-4 justify-start mb-16"
+              >
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="gap-2 border-white/30 text-white backdrop-blur-sm"
+                  data-testid="button-demo-schedule"
+                >
+                  <span className="line-through opacity-70">Schedule a demo</span>
+                </Button>
+                <Button
+                  size="lg"
+                  variant="secondary"
+                  className="gap-2"
+                  onClick={scrollToLivePreview}
+                  data-testid="button-demo-create"
+                >
+                  Create your demo
+                  <ArrowRight className="h-5 w-5" />
+                </Button>
+              </motion.div>
+
+              {/* Video/Product Preview */}
+              <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.5 }}
+                style={{ scale: videoScale }}
+                className="relative max-w-4xl mx-auto origin-top"
+              >
+                <div className="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl">
+                  <video
+                    src={heroVideo}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full aspect-video object-cover"
+                  />
+                </div>
+                <div className="absolute -bottom-20 left-1/2 -translate-x-1/2 w-3/4 h-40 bg-primary/30 rounded-full blur-[80px]" />
+              </motion.div>
+
+              {/* Trust Logos */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.8 }}
+                className="mt-16"
+              >
+                <p className="text-sm text-white/60 font-medium mb-8 text-left">
+                  Trusted by over 500 forward-thinking organisations
+                </p>
+                
+                <div className="relative overflow-hidden">
+                  <motion.div
+                    className="flex gap-12 md:gap-16"
+                    animate={{ x: ["0%", "-50%"] }}
+                    transition={{
+                      x: {
+                        repeat: Infinity,
+                        repeatType: "loop",
+                        duration: 30,
+                        ease: "linear",
+                      },
+                    }}
+                  >
+                    {[...trustLogos, ...trustLogos].map((logo, index) => (
+                      <div
+                        key={`${logo.name}-${index}`}
+                        className="flex items-center gap-3 flex-shrink-0 opacity-60 hover:opacity-100 transition-opacity"
+                      >
+                        <div className="h-10 w-10 rounded-lg bg-white/10 backdrop-blur-sm flex items-center justify-center text-sm font-bold text-white/70 border border-white/10">
+                          {logo.initial}
+                        </div>
+                        <span className="text-sm font-medium text-white/70 whitespace-nowrap">
+                          {logo.name}
+                        </span>
+                      </div>
+                    ))}
+                  </motion.div>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </section>
 
         {/* Live Preview Section */}
         <section id="live-preview" className="py-16 md:py-24 bg-gradient-to-b from-background to-muted/30">
@@ -169,7 +349,7 @@ export default function Demo() {
             </motion.div>
 
             <div className="grid lg:grid-cols-3 gap-6 lg:gap-8">
-              {/* Left: Demo Preview - Now larger */}
+              {/* Left: Demo Preview */}
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -178,7 +358,6 @@ export default function Demo() {
                 className="lg:col-span-2 order-2 lg:order-1"
               >
                 <Card className="overflow-hidden shadow-soft">
-                  {/* Demo Header */}
                   <div className="flex items-center justify-between px-4 py-3 bg-muted/50 border-b">
                     <div className="flex items-center gap-2">
                       <Monitor className="h-4 w-4 text-muted-foreground" />
@@ -191,7 +370,6 @@ export default function Demo() {
                     </div>
                   </div>
                   
-                  {/* Demo Iframe - Larger aspect ratio */}
                   <div className="relative bg-muted/20" style={{ aspectRatio: '16/11' }}>
                     <iframe
                       src={demoUrl}
@@ -201,7 +379,6 @@ export default function Demo() {
                     />
                   </div>
                   
-                  {/* Demo Footer */}
                   <div className="px-4 py-3 bg-muted/30 border-t">
                     <p className="text-xs text-muted-foreground text-center">
                       Type your details in the form to see them appear in the demo
