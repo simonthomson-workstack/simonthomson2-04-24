@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
+import { PlatformSection } from "@/components/platform-section";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -143,37 +144,37 @@ export default function Demo() {
     <div className="min-h-screen flex flex-col">
       <Navigation />
       <main className="flex-1 pt-16">
-        {/* Hero Header */}
-        <section className="py-8 md:py-12 bg-gradient-to-b from-primary/5 to-background">
+        {/* Platform Section - Intercom-style with side nav */}
+        <PlatformSection />
+
+        {/* Live Preview Section */}
+        <section id="live-preview" className="py-16 md:py-24 bg-gradient-to-b from-background to-muted/30">
           <div className="container px-4 md:px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="text-center max-w-3xl mx-auto"
+              viewport={{ once: true }}
+              className="text-center max-w-3xl mx-auto mb-12"
             >
               <Badge variant="secondary" className="mb-4">
                 Interactive Demo
               </Badge>
-              <h1 className="text-3xl md:text-4xl font-bold mb-4">
-                Experience Everperform
-              </h1>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">
+                Create Your Personalised Demo
+              </h2>
               <p className="text-lg text-muted-foreground">
-                Fill in your details to personalise the demo, then schedule a call with our team.
+                Fill in your details to see your name and company in the live demo, then schedule a call with our team.
               </p>
             </motion.div>
-          </div>
-        </section>
 
-        {/* Main Interactive Section */}
-        <section className="py-8 md:py-12">
-          <div className="container px-4 md:px-6">
             <div className="grid lg:grid-cols-3 gap-6 lg:gap-8">
               {/* Left: Demo Preview - Now larger */}
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6 }}
+                viewport={{ once: true }}
                 className="lg:col-span-2 order-2 lg:order-1"
               >
                 <Card className="overflow-hidden shadow-soft">
@@ -212,8 +213,9 @@ export default function Demo() {
               {/* Right: Two-Step Forms */}
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
+                viewport={{ once: true }}
                 className="lg:col-span-1 order-1 lg:order-2 space-y-4"
               >
                 {/* Step Indicator */}
@@ -503,13 +505,12 @@ export default function Demo() {
                               <div className="h-14 w-14 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-4">
                                 <CheckCircle2 className="h-7 w-7 text-green-500" />
                               </div>
-                              <h2 className="text-xl font-bold mb-2">Thank you, {watchedFields.firstName}!</h2>
+                              <h3 className="text-xl font-semibold mb-2">You're all set!</h3>
                               <p className="text-sm text-muted-foreground mb-6">
-                                We've received your request. Our team will reach out within 24 hours 
-                                to schedule your personalised demo call.
+                                We'll be in touch within 24 hours to schedule your personalised demo.
                               </p>
-                              <Button onClick={handleReset} variant="outline" size="sm" data-testid="button-submit-another">
-                                Submit Another Request
+                              <Button variant="outline" onClick={handleReset} data-testid="button-reset">
+                                Start Over
                               </Button>
                             </div>
                           </Card>
