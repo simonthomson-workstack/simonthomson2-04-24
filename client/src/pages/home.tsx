@@ -1,6 +1,5 @@
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
-import { HeroSection } from "@/components/hero-section";
 import { StatsSection } from "@/components/stats-section";
 import { PlatformSection } from "@/components/platform-section";
 import { CategorySection } from "@/components/category-section";
@@ -25,8 +24,7 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col">
       <Navigation />
-      <main className="flex-1">
-        <HeroSection />
+      <main className="flex-1 pt-16">
         <StatsSection />
         <PlatformSection />
         <CategorySection />
