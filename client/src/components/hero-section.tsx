@@ -15,23 +15,51 @@ import { motion } from "framer-motion";
 export function HeroSection() {
   return (
     <section className="relative min-h-[calc(100vh-4rem)] flex items-center overflow-hidden">
-      {/* Subtle gradient background */}
+      {/* Liquid Glass Background with Ambient Orbs */}
       <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/3 via-background to-accent/3" />
+        
+        {/* Large ambient orbs */}
         <motion.div
-          animate={{ opacity: [0.3, 0.5, 0.3] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-0 right-0 w-[800px] h-[800px] rounded-full bg-gradient-to-bl from-primary/20 to-transparent blur-[120px]"
+          animate={{ 
+            opacity: [0.25, 0.45, 0.25],
+            scale: [1, 1.1, 1],
+          }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-[-10%] right-[-5%] w-[700px] h-[700px] rounded-full bg-gradient-to-bl from-primary/25 via-primary/10 to-transparent blur-[100px]"
         />
         <motion.div
-          animate={{ opacity: [0.2, 0.4, 0.2] }}
+          animate={{ 
+            opacity: [0.2, 0.35, 0.2],
+            scale: [1, 1.15, 1],
+          }}
           transition={{
-            duration: 10,
+            duration: 12,
             repeat: Infinity,
             ease: "easeInOut",
-            delay: 2,
+            delay: 3,
           }}
-          className="absolute bottom-0 left-0 w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-accent/15 to-transparent blur-[100px]"
+          className="absolute bottom-[-15%] left-[-10%] w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-accent/20 via-accent/5 to-transparent blur-[80px]"
+        />
+        
+        {/* Smaller floating orbs for depth */}
+        <motion.div
+          animate={{ 
+            y: [-20, 20, -20],
+            x: [-10, 15, -10],
+            opacity: [0.3, 0.5, 0.3],
+          }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+          className="absolute top-[20%] left-[15%] w-[200px] h-[200px] rounded-full bg-gradient-to-r from-primary/15 to-accent/10 blur-[60px]"
+        />
+        <motion.div
+          animate={{ 
+            y: [15, -25, 15],
+            x: [10, -10, 10],
+            opacity: [0.2, 0.4, 0.2],
+          }}
+          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+          className="absolute bottom-[30%] right-[20%] w-[250px] h-[250px] rounded-full bg-gradient-to-l from-accent/15 to-primary/10 blur-[70px]"
         />
       </div>
 
@@ -48,7 +76,7 @@ export function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
-              <Badge variant="secondary" className="mb-6">
+              <Badge variant="secondary" className="mb-6 glass-badge">
                 AI-Powered Workforce Intelligence
               </Badge>
             </motion.div>
@@ -150,8 +178,8 @@ export function HeroSection() {
             transition={{ duration: 0.7, delay: 0.3, ease: "easeOut" }}
             className="relative"
           >
-            {/* Main EP Score Card */}
-            <div className="relative bg-card/80 backdrop-blur-sm rounded-2xl border border-border/50 shadow-soft p-8 md:p-10">
+            {/* Main EP Score Card - Liquid Glass */}
+            <div className="relative glass-card-elevated rounded-2xl p-8 md:p-10">
               {/* Header */}
               <div className="flex items-center justify-between mb-8">
                 <div>
@@ -197,15 +225,15 @@ export function HeroSection() {
                 </div>
               </motion.div>
 
-              {/* Three Pillars */}
+              {/* Three Pillars - Glass panels */}
               <div className="grid grid-cols-3 gap-4">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.7 }}
-                  className="text-center p-4 rounded-xl bg-background/50 border border-border/30"
+                  className="text-center p-4 rounded-xl glass-panel"
                 >
-                  <div className="h-10 w-10 rounded-lg bg-chart-1/10 flex items-center justify-center mx-auto mb-2">
+                  <div className="h-10 w-10 rounded-lg bg-chart-1/15 flex items-center justify-center mx-auto mb-2">
                     <Activity className="h-5 w-5 text-chart-1" />
                   </div>
                   <p className="text-2xl font-bold text-chart-1">92</p>
@@ -216,9 +244,9 @@ export function HeroSection() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.8 }}
-                  className="text-center p-4 rounded-xl bg-background/50 border border-border/30"
+                  className="text-center p-4 rounded-xl glass-panel"
                 >
-                  <div className="h-10 w-10 rounded-lg bg-chart-2/10 flex items-center justify-center mx-auto mb-2">
+                  <div className="h-10 w-10 rounded-lg bg-chart-2/15 flex items-center justify-center mx-auto mb-2">
                     <Heart className="h-5 w-5 text-chart-2" />
                   </div>
                   <p className="text-2xl font-bold text-chart-2">84</p>
@@ -229,9 +257,9 @@ export function HeroSection() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.9 }}
-                  className="text-center p-4 rounded-xl bg-background/50 border border-border/30"
+                  className="text-center p-4 rounded-xl glass-panel"
                 >
-                  <div className="h-10 w-10 rounded-lg bg-chart-3/10 flex items-center justify-center mx-auto mb-2">
+                  <div className="h-10 w-10 rounded-lg bg-chart-3/15 flex items-center justify-center mx-auto mb-2">
                     <Shield className="h-5 w-5 text-chart-3" />
                   </div>
                   <p className="text-2xl font-bold text-chart-3">89</p>
@@ -239,12 +267,12 @@ export function HeroSection() {
                 </motion.div>
               </div>
 
-              {/* AI Insight */}
+              {/* AI Insight - Glass panel */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.5, delay: 1.1 }}
-                className="mt-6 p-4 rounded-xl bg-primary/5 border border-primary/10"
+                className="mt-6 p-4 rounded-xl glass-panel border-l-2 border-l-primary/50"
               >
                 <p className="text-sm">
                   <span className="font-medium text-primary">AI Insight:</span>{" "}

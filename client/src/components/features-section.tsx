@@ -153,7 +153,7 @@ export function FeaturesSection() {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <Badge variant="secondary" className="mb-4">
+          <Badge variant="secondary" className="mb-4 glass-badge">
             Features
           </Badge>
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
@@ -206,8 +206,8 @@ export function FeaturesSection() {
                       style={{ width: isActive ? "320px" : "260px" }}
                     >
                       <Card
-                        className={`p-6 md:p-8 shadow-soft transition-all duration-300 ${
-                          isActive ? "ring-2 ring-primary/20" : ""
+                        className={`p-6 md:p-8 glass-card transition-all duration-300 ${
+                          isActive ? "ring-2 ring-primary/20 glass-card-elevated" : ""
                         }`}
                         data-testid={`feature-${feature.title.toLowerCase().replace(/\s+/g, "-")}`}
                       >
