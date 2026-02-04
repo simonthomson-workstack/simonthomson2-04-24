@@ -244,10 +244,7 @@ export function HeroSection() {
             </p>
             
             {/* Logo Marquee */}
-            <div className="relative">
-              {/* Gradient fade edges */}
-              <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-slate-950/80 to-transparent z-10 pointer-events-none" />
-              <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-slate-950/80 to-transparent z-10 pointer-events-none" />
+            <div className="relative overflow-hidden">
               
               {/* Scrolling container */}
               <motion.div
