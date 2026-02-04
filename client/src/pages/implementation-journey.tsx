@@ -296,349 +296,182 @@ export default function ImplementationJourney() {
         </div>
       </section>
 
-      {/* Interactive Timeline Section */}
+      {/* Implementation Phases Section */}
       <section className="py-16 relative" ref={timelineRef} data-testid="visual-timeline-section">
         <div className="container mx-auto px-4">
+          {/* Section Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
+            <Badge className="mb-4" variant="outline">
+              <Clock className="w-3 h-3 mr-1" />
+              Implementation Phases
+            </Badge>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              Your Path to Success
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              A structured approach to deploying Everperform, from initial setup 
+              to full organizational adoption.
+            </p>
+          </motion.div>
 
-          {/* Visual Timeline with Icons */}
-          <div className="relative mb-12">
-            {/* Timeline Track */}
-            <div className="hidden md:block absolute top-6 left-0 right-0 h-1 bg-muted rounded-full">
-              <motion.div
-                className="h-full bg-gradient-to-r from-primary to-accent rounded-full"
-                initial={{ width: "0%" }}
-                animate={{ width: `${(activePhase / (phases.length - 1)) * 100}%` }}
-                transition={{ duration: 0.4, ease: "easeOut" }}
-                data-testid="timeline-progress-bar"
-              />
-            </div>
-            
-            {/* Phase Icons */}
-            <div className="flex justify-between items-start relative">
-              {phases.map((phase, index) => {
-                const PhaseIcon = phase.icon;
-                const isActive = index === activePhase;
-                const isPast = index < activePhase;
-                
-                return (
-                  <button
-                    key={phase.id}
-                    onClick={() => setActivePhase(index)}
-                    className="flex flex-col items-center group focus:outline-none flex-1"
-                    aria-label={`Go to ${phase.title} phase`}
-                    data-testid={`timeline-phase-${phase.id}`}
-                  >
-                    {/* Icon Container */}
-                    <motion.div
-                      className={`relative z-10 w-12 h-12 rounded-lg flex items-center justify-center transition-default cursor-pointer ${
-                        isActive
-                          ? "bg-primary shadow-soft ring-2 ring-primary/20"
-                          : isPast
-                          ? "bg-primary/80"
-                          : "bg-muted border border-border"
-                      }`}
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.98 }}
-                      animate={{ y: isActive ? -4 : 0 }}
-                    >
-                      <PhaseIcon 
-                        className={`w-5 h-5 transition-default ${
-                          isActive || isPast ? "text-white" : "text-muted-foreground"
-                        }`}
-                      />
-                      
-                      {/* Checkmark for Completed */}
-                      {isPast && (
-                        <motion.div
-                          className="absolute -top-1 -right-1 w-4 h-4 bg-chart-1 rounded-full flex items-center justify-center"
-                          initial={{ scale: 0 }}
-                          animate={{ scale: 1 }}
-                        >
-                          <CheckCircle2 className="w-3 h-3 text-white" />
-                        </motion.div>
-                      )}
-                    </motion.div>
-                    
-                    {/* Phase Label */}
-                    <div className={`mt-3 text-center transition-default ${
-                      isActive ? "opacity-100" : "opacity-60 group-hover:opacity-80"
-                    }`}>
-                      <span className={`text-xs font-medium block ${
-                        isActive ? "text-primary" : "text-muted-foreground"
-                      }`}>
-                        {phase.week}
-                      </span>
-                      <span className={`text-xs hidden md:block mt-0.5 ${
-                        isActive ? "text-foreground font-medium" : "text-muted-foreground"
-                      }`}>
-                        {phase.title.split(' ')[0]}
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
+          {/* Phase Tabs */}
+          <div className="flex flex-wrap justify-center gap-2 mb-10">
+            {phases.map((phase, index) => {
+              const PhaseIcon = phase.icon;
+              const isActive = index === activePhase;
+              
+              return (
+                <button
+                  key={phase.id}
+                  onClick={() => setActivePhase(index)}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-default ${
+                    isActive
+                      ? "bg-primary text-white shadow-soft"
+                      : "bg-muted hover:bg-muted/80 text-muted-foreground"
+                  }`}
+                  data-testid={`tab-phase-${phase.id}`}
+                >
+                  <PhaseIcon className="w-4 h-4" />
+                  <span className="text-sm font-medium hidden sm:inline">{phase.title}</span>
+                  <span className="text-sm font-medium sm:hidden">{phase.week}</span>
+                </button>
+              );
+            })}
           </div>
 
-          {/* Current Phase Header with Navigation */}
-          <div className="flex items-center justify-center gap-4 mb-8">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={prevPhase}
-              disabled={activePhase === 0}
-              aria-label="Go to previous phase"
-              data-testid="button-prev-phase"
-              className="shrink-0"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </Button>
-            
-            <motion.div
-              key={activePhase}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-center"
-            >
-              <h3 className="font-bold text-xl md:text-2xl" data-testid="text-active-phase-title">
-                {phases[activePhase].title}
-              </h3>
-              <p className="text-sm text-muted-foreground">
-                {phases[activePhase].subtitle}
-              </p>
-            </motion.div>
-            
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={nextPhase}
-              disabled={activePhase === phases.length - 1}
-              aria-label="Go to next phase"
-              data-testid="button-next-phase"
-              className="shrink-0"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </Button>
-          </div>
-
-          {/* Timeline Visualization - Mobile View */}
-          <div className="lg:hidden">
-            <AnimatePresence mode="wait">
-              {phases.map((phase, index) => {
-                if (index !== activePhase) return null;
-                const PhaseIcon = phase.icon;
-                
-                return (
-                  <motion.div
-                    key={phase.id}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -20 }}
-                    className="space-y-6"
-                    data-testid={`card-phase-mobile-${phase.id}`}
-                  >
-                    {/* Phase Header */}
-                    <div className="flex items-center gap-4">
-                      <div className={`w-14 h-14 rounded-lg flex items-center justify-center bg-gradient-to-br ${phase.color} shadow-soft`}>
-                        <PhaseIcon className="w-6 h-6 text-white" />
-                      </div>
-                      <div>
-                        <h3 className="font-bold text-lg" data-testid={`text-phase-title-${phase.id}`}>{phase.title}</h3>
-                        <p className="text-sm text-muted-foreground">{phase.subtitle}</p>
-                      </div>
-                    </div>
-
-                    {/* Milestones Card */}
-                    <Card className="shadow-soft transition-default" data-testid={`card-milestones-${phase.id}`}>
-                      <CardContent className="p-5">
-                        <div className="text-sm font-medium text-muted-foreground mb-3">Key Milestones</div>
-                        <div className="space-y-3">
-                          {phase.milestones.map((milestone, mIndex) => (
-                            <div key={mIndex} className="flex items-start gap-3">
-                              <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                              <span className="text-sm">{milestone}</span>
-                            </div>
-                          ))}
+          {/* Phase Content Card */}
+          <AnimatePresence mode="wait">
+            {phases.map((phase, index) => {
+              if (index !== activePhase) return null;
+              const PhaseIcon = phase.icon;
+              
+              return (
+                <motion.div
+                  key={phase.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  transition={{ duration: 0.3 }}
+                  data-testid={`card-phase-${phase.id}`}
+                >
+                  <Card className="shadow-soft max-w-4xl mx-auto">
+                    <CardContent className="p-6 md:p-8">
+                      {/* Phase Header */}
+                      <div className="flex items-start gap-4 mb-6 pb-6 border-b border-border">
+                        <div className={`w-14 h-14 rounded-lg flex items-center justify-center bg-gradient-to-br ${phase.color} shadow-soft shrink-0`}>
+                          <PhaseIcon className="w-7 h-7 text-white" />
                         </div>
-                      </CardContent>
-                    </Card>
-
-                    {/* Activities Card */}
-                    <Card className="shadow-soft transition-default" data-testid={`card-activities-${phase.id}`}>
-                      <CardContent className="p-5">
-                        <div className="text-sm font-medium text-muted-foreground mb-3">Activities</div>
-                        <div className="space-y-3">
-                          {phase.activities.map((activity, aIndex) => (
-                            <div key={aIndex} className="flex items-start gap-3">
-                              <Zap className="w-4 h-4 text-accent shrink-0 mt-0.5" />
-                              <span className="text-sm">{activity}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </motion.div>
-                );
-              })}
-            </AnimatePresence>
-          </div>
-
-          {/* Timeline Visualization - Desktop View */}
-          <div className="hidden lg:block relative">
-            {/* Central Timeline Line */}
-            <div className="absolute left-0 right-0 top-1/2 h-1 bg-gradient-to-r from-primary/20 via-primary to-primary/20 transform -translate-y-1/2 rounded-full" />
-            
-            {/* Progress Indicator */}
-            <motion.div
-              className="absolute left-0 top-1/2 h-1 bg-gradient-to-r from-primary to-accent rounded-full transform -translate-y-1/2"
-              initial={{ width: "0%" }}
-              animate={{ width: `${(activePhase / (phases.length - 1)) * 100}%` }}
-              transition={{ duration: 0.5, ease: "easeOut" }}
-            />
-
-            {/* Phase Cards */}
-            <div className="grid grid-cols-5 gap-4 relative">
-              {phases.map((phase, index) => {
-                const PhaseIcon = phase.icon;
-                const isActive = index === activePhase;
-                const isPast = index < activePhase;
-
-                return (
-                  <motion.div
-                    key={phase.id}
-                    className="flex flex-col items-center"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                    data-testid={`card-phase-desktop-${phase.id}`}
-                  >
-                    {/* Above Timeline - Milestones */}
-                    <motion.div
-                      className={`mb-8 transition-default ${
-                        isActive ? "opacity-100" : "opacity-40"
-                      }`}
-                      animate={{ y: isActive ? 0 : 10 }}
-                    >
-                      <Card className={`transition-default ${
-                        isActive 
-                          ? "shadow-soft border-primary/30" 
-                          : "border-border/50"
-                      }`} data-testid={`card-milestone-desktop-${phase.id}`}>
-                        <CardContent className="p-4">
-                          <Badge 
-                            variant="outline" 
-                            className={`mb-2 text-xs bg-gradient-to-r ${phase.color} bg-clip-text text-transparent border-current`}
-                          >
+                        <div className="flex-1">
+                          <Badge variant="outline" className="mb-2">
                             {phase.week}
                           </Badge>
-                          <h3 className="font-semibold text-sm mb-1">{phase.title}</h3>
-                          <p className="text-xs text-muted-foreground mb-3">{phase.subtitle}</p>
-                          
-                          <AnimatePresence mode="wait">
-                            {isActive && (
-                              <motion.div
-                                initial={{ opacity: 0, height: 0 }}
-                                animate={{ opacity: 1, height: "auto" }}
-                                exit={{ opacity: 0, height: 0 }}
-                                className="space-y-2"
-                              >
-                                <div className="text-xs font-medium text-muted-foreground mb-1">Key Milestones:</div>
-                                {phase.milestones.map((milestone, mIndex) => (
-                                  <motion.div
-                                    key={mIndex}
-                                    initial={{ opacity: 0, x: -10 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: mIndex * 0.1 }}
-                                    className="flex items-start gap-2 text-xs"
-                                  >
-                                    <CheckCircle2 className="w-3 h-3 text-primary shrink-0 mt-0.5" />
-                                    <span>{milestone}</span>
-                                  </motion.div>
-                                ))}
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </CardContent>
-                      </Card>
-                    </motion.div>
+                          <h3 className="font-bold text-xl md:text-2xl" data-testid="text-active-phase-title">
+                            {phase.title}
+                          </h3>
+                          <p className="text-muted-foreground">{phase.subtitle}</p>
+                        </div>
+                        
+                        {/* Navigation */}
+                        <div className="flex gap-2 shrink-0">
+                          <Button
+                            variant="outline"
+                            size="icon"
+                            onClick={prevPhase}
+                            disabled={activePhase === 0}
+                            aria-label="Previous phase"
+                            data-testid="button-prev-phase"
+                          >
+                            <ChevronLeft className="w-4 h-4" />
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="icon"
+                            onClick={nextPhase}
+                            disabled={activePhase === phases.length - 1}
+                            aria-label="Next phase"
+                            data-testid="button-next-phase"
+                          >
+                            <ChevronRight className="w-4 h-4" />
+                          </Button>
+                        </div>
+                      </div>
 
-                    {/* Timeline Node */}
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => setActivePhase(index)}
-                      className={`relative z-10 rounded-lg transition-default ${
-                        isActive
-                          ? `bg-gradient-to-br ${phase.color} shadow-soft`
-                          : isPast
-                          ? "bg-primary/50"
-                          : "bg-muted border-2 border-muted-foreground/30"
-                      }`}
-                      aria-label={`Go to ${phase.title} phase`}
-                      data-testid={`node-phase-${phase.id}`}
-                    >
-                      <PhaseIcon className={`w-5 h-5 ${isActive || isPast ? "text-white" : "text-muted-foreground"}`} />
-                      
-                      {isActive && (
-                        <motion.div
-                          className="absolute inset-0 rounded-lg bg-primary/30"
-                          initial={{ scale: 1 }}
-                          animate={{ scale: 1.5, opacity: 0 }}
-                          transition={{ duration: 1.5, repeat: Infinity }}
-                        />
-                      )}
-                    </Button>
-
-                    {/* Below Timeline - Activities */}
-                    <motion.div
-                      className={`mt-8 transition-default ${
-                        isActive ? "opacity-100" : "opacity-40"
-                      }`}
-                      animate={{ y: isActive ? 0 : -10 }}
-                    >
-                      <Card className={`transition-default ${
-                        isActive 
-                          ? "shadow-soft border-accent/30" 
-                          : "border-border/50"
-                      }`} data-testid={`card-activity-desktop-${phase.id}`}>
-                        <CardContent className="p-4">
-                          <div className="text-xs font-medium text-muted-foreground mb-2">Activities:</div>
-                          <AnimatePresence mode="wait">
-                            {isActive && (
+                      {/* Two Column Layout */}
+                      <div className="grid md:grid-cols-2 gap-6">
+                        {/* Milestones */}
+                        <div>
+                          <h4 className="font-semibold text-sm text-muted-foreground mb-4 flex items-center gap-2">
+                            <Target className="w-4 h-4 text-primary" />
+                            Key Milestones
+                          </h4>
+                          <div className="space-y-3">
+                            {phase.milestones.map((milestone, mIndex) => (
                               <motion.div
-                                initial={{ opacity: 0, height: 0 }}
-                                animate={{ opacity: 1, height: "auto" }}
-                                exit={{ opacity: 0, height: 0 }}
-                                className="space-y-1.5"
+                                key={mIndex}
+                                initial={{ opacity: 0, x: -10 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: mIndex * 0.1 }}
+                                className="flex items-start gap-3"
                               >
-                                {phase.activities.map((activity, aIndex) => (
-                                  <motion.div
-                                    key={aIndex}
-                                    initial={{ opacity: 0, x: -10 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: aIndex * 0.1 }}
-                                    className="flex items-start gap-2 text-xs"
-                                  >
-                                    <Zap className="w-3 h-3 text-accent shrink-0 mt-0.5" />
-                                    <span>{activity}</span>
-                                  </motion.div>
-                                ))}
+                                <CheckCircle2 className="w-5 h-5 text-chart-1 shrink-0 mt-0.5" />
+                                <span className="text-sm">{milestone}</span>
                               </motion.div>
-                            )}
-                          </AnimatePresence>
-                          {!isActive && (
-                            <div className="text-xs text-muted-foreground">
-                              {phase.activities.length} activities
-                            </div>
-                          )}
-                        </CardContent>
-                      </Card>
-                    </motion.div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Activities */}
+                        <div>
+                          <h4 className="font-semibold text-sm text-muted-foreground mb-4 flex items-center gap-2">
+                            <Zap className="w-4 h-4 text-accent" />
+                            Activities
+                          </h4>
+                          <div className="space-y-3">
+                            {phase.activities.map((activity, aIndex) => (
+                              <motion.div
+                                key={aIndex}
+                                initial={{ opacity: 0, x: -10 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: aIndex * 0.1 }}
+                                className="flex items-start gap-3"
+                              >
+                                <div className="w-5 h-5 rounded-full bg-accent/10 flex items-center justify-center shrink-0 mt-0.5">
+                                  <div className="w-2 h-2 rounded-full bg-accent" />
+                                </div>
+                                <span className="text-sm">{activity}</span>
+                              </motion.div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Progress Indicator */}
+                      <div className="mt-8 pt-6 border-t border-border">
+                        <div className="flex items-center justify-between text-sm text-muted-foreground mb-2">
+                          <span>Phase {activePhase + 1} of {phases.length}</span>
+                          <span>{Math.round(((activePhase + 1) / phases.length) * 100)}% Complete</span>
+                        </div>
+                        <div className="h-2 bg-muted rounded-full overflow-hidden">
+                          <motion.div
+                            className="h-full bg-gradient-to-r from-primary to-accent rounded-full"
+                            initial={{ width: 0 }}
+                            animate={{ width: `${((activePhase + 1) / phases.length) * 100}%` }}
+                            transition={{ duration: 0.4 }}
+                            data-testid="timeline-progress-bar"
+                          />
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
         </div>
       </section>
 
