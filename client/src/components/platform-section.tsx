@@ -11,7 +11,10 @@ import {
   ArrowRight,
   TrendingUp,
   Users,
-  Zap
+  Zap,
+  BarChart3,
+  LineChart,
+  PieChart
 } from "lucide-react";
 import { Link } from "wouter";
 
@@ -22,16 +25,20 @@ const platformTabs = [
     icon: Activity,
     title: "Performance Intelligence",
     subtitle: "Measure, predict, and optimise team outcomes",
-    description: "Transform performance management from periodic reviews to continuous intelligence.",
+    description: "Transform performance management from periodic reviews to continuous intelligence. Our AI-driven system monitors team dynamics, identifies high performers, and provides actionable insights to drive productivity.",
     features: [
       "Real-time performance dashboards",
       "AI-powered goal tracking",
       "Manager effectiveness metrics",
       "Continuous feedback loops",
+      "Predictive productivity forecasting",
+      "Team dynamics analysis",
     ],
     gradient: "from-green-500/20 via-emerald-500/10 to-transparent",
-    accentColor: "green-500",
+    accentColor: "text-green-500",
+    bgAccent: "bg-green-500",
     metric: { value: "+23%", label: "Average productivity gain" },
+    chartData: [35, 42, 38, 55, 48, 65, 58, 72, 68, 85, 78, 92],
   },
   {
     id: "wellbeing",
@@ -39,16 +46,20 @@ const platformTabs = [
     icon: Heart,
     title: "Wellbeing Analytics",
     subtitle: "Support employee health before issues arise",
-    description: "Move from reactive wellness programs to proactive wellbeing intelligence.",
+    description: "Move from reactive wellness programs to proactive wellbeing intelligence. Detect early warning signs, track engagement trends, and create psychologically safe workplaces.",
     features: [
       "Continuous wellbeing monitoring",
       "Early burnout detection",
       "Team engagement tracking",
       "Psychological safety metrics",
+      "Work-life balance insights",
+      "Mental health trend analysis",
     ],
     gradient: "from-primary/20 via-violet-500/10 to-transparent",
-    accentColor: "primary",
+    accentColor: "text-primary",
+    bgAccent: "bg-primary",
     metric: { value: "41%", label: "Burnout prevention rate" },
+    chartData: [45, 52, 48, 62, 55, 70, 65, 78, 72, 88, 82, 95],
   },
   {
     id: "compliance",
@@ -56,16 +67,20 @@ const platformTabs = [
     icon: Shield,
     title: "Compliance Assurance",
     subtitle: "Automated psychosocial risk management",
-    description: "Stay ahead of WHS regulations with automated compliance monitoring.",
+    description: "Stay ahead of WHS regulations with automated compliance monitoring. Generate board-ready reports, maintain audit trails, and ensure your organisation meets all regulatory requirements.",
     features: [
       "Psychosocial hazard detection",
       "Risk register management",
       "Board-ready governance reports",
       "Audit trail & evidence logging",
+      "Regulatory change alerts",
+      "Automated compliance scoring",
     ],
     gradient: "from-amber-500/20 via-orange-500/10 to-transparent",
-    accentColor: "amber-500",
+    accentColor: "text-amber-500",
+    bgAccent: "bg-amber-500",
     metric: { value: "98%", label: "Compliance rate achieved" },
+    chartData: [88, 90, 89, 92, 91, 95, 94, 97, 96, 98, 97, 99],
   },
   {
     id: "ai",
@@ -73,16 +88,20 @@ const platformTabs = [
     icon: Brain,
     title: "AI Intelligence Engine",
     subtitle: "The brain powering adaptive workforce intelligence",
-    description: "Continuously learns from every interaction, improving predictions across your organisation.",
+    description: "Our AI engine continuously learns from every interaction, improving predictions across your organisation. Get personalised recommendations, automated insights, and pattern recognition at scale.",
     features: [
       "Predictive analytics & forecasting",
       "Automated insights generation",
       "Pattern recognition at scale",
       "Personalised recommendations",
+      "Natural language processing",
+      "Continuous learning models",
     ],
     gradient: "from-blue-500/20 via-cyan-500/10 to-transparent",
-    accentColor: "blue-500",
+    accentColor: "text-blue-500",
+    bgAccent: "bg-blue-500",
     metric: { value: "94%", label: "Prediction accuracy" },
+    chartData: [72, 75, 78, 82, 85, 88, 89, 91, 92, 93, 94, 94],
   },
 ];
 
@@ -91,7 +110,7 @@ export function PlatformSection() {
   const activeContent = platformTabs.find(t => t.id === activeTab) || platformTabs[0];
   
   return (
-    <section id="platform" className="py-20 md:py-28 relative overflow-hidden">
+    <section id="platform" className="relative overflow-hidden">
       {/* Dynamic gradient background */}
       <AnimatePresence mode="wait">
         <motion.div
@@ -104,180 +123,227 @@ export function PlatformSection() {
         />
       </AnimatePresence>
       
-      <div className="container relative px-4 md:px-6">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <Badge variant="secondary" className="mb-4 glass-badge">Platform</Badge>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
-            One platform.
-            <br />
-            <span className="gradient-text">Complete workforce intelligence.</span>
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Everperform unites performance, wellbeing, and compliance into a single AI-driven platform.
-          </p>
-        </motion.div>
-
-        {/* Tab Navigation */}
-        <div className="flex justify-center mb-12">
-          <div className="inline-flex p-1.5 rounded-2xl glass-card">
-            {platformTabs.map((tab) => (
-              <Button
-                key={tab.id}
-                variant={activeTab === tab.id ? "default" : "ghost"}
-                onClick={() => setActiveTab(tab.id)}
-                className="gap-2 rounded-xl"
-                data-testid={`tab-${tab.id}`}
-              >
-                <tab.icon className="h-4 w-4" />
-                <span className="hidden sm:inline">{tab.label}</span>
-              </Button>
-            ))}
+      <div className="flex min-h-screen">
+        {/* Sticky Side Navigation */}
+        <div className="hidden lg:block w-64 flex-shrink-0 border-r border-border/50">
+          <div className="sticky top-0 h-screen py-20 px-6">
+            <div className="mb-8">
+              <Badge variant="secondary" className="mb-4 glass-badge">Platform</Badge>
+              <p className="text-sm text-muted-foreground">
+                Explore our unified platform
+              </p>
+            </div>
+            
+            <nav className="space-y-2">
+              {platformTabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-all ${
+                    activeTab === tab.id 
+                      ? "bg-primary/10 border-l-2 border-primary" 
+                      : "hover:bg-muted/50"
+                  }`}
+                  data-testid={`sidenav-${tab.id}`}
+                >
+                  <div className={`w-2 h-2 rounded-full ${activeTab === tab.id ? tab.bgAccent : "bg-muted-foreground/30"}`} />
+                  <span className={`text-sm font-medium ${activeTab === tab.id ? "text-foreground" : "text-muted-foreground"}`}>
+                    {tab.label.toUpperCase()}
+                  </span>
+                </button>
+              ))}
+            </nav>
           </div>
         </div>
-
-        {/* Content */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -30 }}
-            transition={{ duration: 0.4 }}
-            className="max-w-6xl mx-auto"
-          >
-            {/* Large Product Visual */}
-            <div className="relative mb-12">
-              <div className="rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-                {/* Browser chrome */}
-                <div className="flex items-center gap-3 px-4 py-3 border-b border-white/10 bg-slate-900/80">
-                  <div className="flex gap-1.5">
-                    <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                    <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                    <div className="w-3 h-3 rounded-full bg-green-500/80" />
-                  </div>
-                  <div className="flex-1 text-center">
-                    <span className="text-xs text-white/40 font-mono">everperform.app/{activeContent.id}</span>
-                  </div>
-                </div>
+        
+        {/* Main Content Area */}
+        <div className="flex-1">
+          {/* Hero Section for active tab */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4 }}
+            >
+              {/* Dark Hero Area */}
+              <div className="relative bg-slate-950 text-white overflow-hidden">
+                {/* Gradient overlay */}
+                <div className={`absolute inset-0 bg-gradient-to-br ${activeContent.gradient} opacity-30`} />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/50" />
                 
-                {/* Dashboard content */}
-                <div className="p-6 md:p-8 lg:p-10 min-h-[400px]">
-                  <div className="grid md:grid-cols-3 gap-6">
-                    {/* Left panel - Main metric */}
-                    <div className="md:col-span-1 space-y-4">
-                      <div className={`p-6 rounded-xl bg-gradient-to-br ${activeContent.gradient} border border-white/10`}>
-                        <div className="flex items-center gap-2 mb-4">
-                          <activeContent.icon className="h-5 w-5 text-white/80" />
-                          <span className="text-sm text-white/60">{activeContent.label} Score</span>
-                        </div>
+                {/* Subtle light effect */}
+                <div className="absolute top-0 left-1/4 w-[600px] h-[400px] bg-gradient-to-br from-amber-500/20 via-orange-500/10 to-transparent blur-[100px] rounded-full" />
+                
+                <div className="relative container px-4 md:px-6 py-24 md:py-32 lg:py-40">
+                  {/* Mobile tab selector */}
+                  <div className="lg:hidden flex gap-2 mb-8 overflow-x-auto pb-2">
+                    {platformTabs.map((tab) => (
+                      <Button
+                        key={tab.id}
+                        variant={activeTab === tab.id ? "default" : "ghost"}
+                        size="sm"
+                        onClick={() => setActiveTab(tab.id)}
+                        className="flex-shrink-0 gap-2"
+                        data-testid={`mobile-tab-${tab.id}`}
+                      >
+                        <tab.icon className="h-4 w-4" />
+                        {tab.label}
+                      </Button>
+                    ))}
+                  </div>
+                  
+                  <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6 }}
+                    className="max-w-3xl"
+                  >
+                    <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                      {activeContent.title.split(" ")[0]}.{" "}
+                      <span className="text-white/60">
+                        {activeContent.title.split(" ").slice(1).join(" ")}
+                      </span>
+                    </h2>
+                    <p className="text-lg md:text-xl text-white/60 mb-8 max-w-2xl">
+                      {activeContent.description}
+                    </p>
+                    <Link href="/demo">
+                      <Button variant="outline" className="gap-2 border-white/20 text-white hover:bg-white/10" data-testid={`button-learn-${activeTab}`}>
+                        Learn more
+                        <ArrowRight className="h-4 w-4" />
+                      </Button>
+                    </Link>
+                  </motion.div>
+                </div>
+              </div>
+              
+              {/* Light Content Area */}
+              <div className="bg-background py-16 md:py-24">
+                <div className="container px-4 md:px-6">
+                  {/* Capabilities Section */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.2 }}
+                    className="mb-16"
+                  >
+                    <p className="text-sm font-medium text-muted-foreground mb-3 tracking-wider">CAPABILITIES</p>
+                    <h3 className="text-2xl md:text-3xl font-bold mb-8">
+                      Built to deliver the most comprehensive
+                      <br />
+                      <span className={activeContent.accentColor}>insights across your organisation</span>
+                    </h3>
+                    
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                      {activeContent.features.map((feature, index) => (
                         <motion.div
-                          initial={{ scale: 0.8, opacity: 0 }}
-                          animate={{ scale: 1, opacity: 1 }}
-                          transition={{ duration: 0.5, delay: 0.2 }}
-                          className="text-5xl md:text-6xl font-bold text-white mb-2"
+                          key={feature}
+                          initial={{ opacity: 0, y: 20 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.4, delay: 0.1 * index }}
+                          className="flex items-center gap-3 p-4 rounded-lg border border-border/50 bg-card/50"
                         >
-                          {activeContent.metric.value}
+                          <CheckCircle2 className={`h-5 w-5 ${activeContent.accentColor} flex-shrink-0`} />
+                          <span className="text-sm font-medium">{feature}</span>
                         </motion.div>
-                        <p className="text-sm text-white/50">{activeContent.metric.label}</p>
+                      ))}
+                    </div>
+                  </motion.div>
+                  
+                  {/* Metrics and Chart Section */}
+                  <div className="grid lg:grid-cols-2 gap-8 items-center">
+                    {/* Left - Key Metric */}
+                    <motion.div
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.5, delay: 0.3 }}
+                      className="p-8 rounded-2xl border border-border/50 bg-card/50"
+                    >
+                      <div className="flex items-center gap-3 mb-6">
+                        <div className={`p-2 rounded-lg ${activeContent.bgAccent}/10`}>
+                          <activeContent.icon className={`h-6 w-6 ${activeContent.accentColor}`} />
+                        </div>
+                        <span className="text-sm font-medium text-muted-foreground">{activeContent.label} Impact</span>
                       </div>
                       
-                      {/* Quick stats */}
-                      <div className="grid grid-cols-2 gap-3">
-                        <div className="p-4 rounded-lg bg-white/5 border border-white/5">
-                          <Users className="h-4 w-4 text-white/50 mb-2" />
-                          <div className="text-lg font-semibold text-white">2,847</div>
-                          <div className="text-xs text-white/40">Active users</div>
-                        </div>
-                        <div className="p-4 rounded-lg bg-white/5 border border-white/5">
-                          <TrendingUp className="h-4 w-4 text-green-400 mb-2" />
-                          <div className="text-lg font-semibold text-green-400">+12%</div>
-                          <div className="text-xs text-white/40">vs last month</div>
+                      <div className={`text-6xl md:text-7xl font-bold ${activeContent.accentColor} mb-3`}>
+                        {activeContent.metric.value}
+                      </div>
+                      <p className="text-lg text-muted-foreground">{activeContent.metric.label}</p>
+                      
+                      <div className="mt-8 pt-6 border-t border-border/50">
+                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                          <TrendingUp className="h-4 w-4 text-green-500" />
+                          <span>Consistent improvement over 12 months</span>
                         </div>
                       </div>
-                    </div>
+                    </motion.div>
                     
-                    {/* Right panel - Chart visualization */}
-                    <div className="md:col-span-2 p-6 rounded-xl bg-white/5 border border-white/10">
+                    {/* Right - Chart Visualization */}
+                    <motion.div
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.5, delay: 0.4 }}
+                      className="p-8 rounded-2xl border border-border/50 bg-card/50"
+                    >
                       <div className="flex items-center justify-between mb-6">
-                        <span className="text-sm text-white/60">Trend Analysis</span>
+                        <span className="text-sm font-medium text-muted-foreground">Trend Over Time</span>
                         <div className="flex gap-2">
-                          <span className="text-xs px-2 py-1 rounded bg-white/10 text-white/60">7D</span>
-                          <span className="text-xs px-2 py-1 rounded bg-primary text-white">30D</span>
-                          <span className="text-xs px-2 py-1 rounded bg-white/10 text-white/60">90D</span>
+                          <BarChart3 className="h-4 w-4 text-muted-foreground" />
+                          <LineChart className="h-4 w-4 text-muted-foreground" />
+                          <PieChart className="h-4 w-4 text-muted-foreground" />
                         </div>
                       </div>
                       
                       {/* Chart bars */}
-                      <div className="flex items-end gap-2 h-48">
-                        {[35, 45, 40, 60, 55, 70, 65, 80, 75, 85, 80, 90, 85, 95, 88].map((height, i) => (
+                      <div className="flex items-end gap-2 h-48 mb-6">
+                        {activeContent.chartData.map((height, i) => (
                           <motion.div
                             key={i}
                             initial={{ height: 0 }}
                             animate={{ height: `${height}%` }}
-                            transition={{ duration: 0.5, delay: i * 0.03 }}
-                            className="flex-1 bg-gradient-to-t from-primary to-primary/40 rounded-t"
+                            transition={{ duration: 0.5, delay: i * 0.05 }}
+                            className={`flex-1 ${activeContent.bgAccent} rounded-t opacity-80`}
                           />
                         ))}
                       </div>
                       
-                      {/* AI insight */}
-                      <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.6 }}
-                        className="mt-6 p-4 rounded-lg bg-primary/10 border border-primary/20"
-                      >
+                      {/* AI Insight */}
+                      <div className="p-4 rounded-lg bg-primary/5 border border-primary/10">
                         <div className="flex items-start gap-3">
                           <Zap className="h-5 w-5 text-primary flex-shrink-0" />
                           <div>
-                            <p className="text-sm font-medium text-white/90">AI Insight</p>
-                            <p className="text-xs text-white/60 mt-1">
-                              Based on current trajectory, expect a 15% improvement in team outcomes by end of quarter.
+                            <p className="text-sm font-medium">AI Insight</p>
+                            <p className="text-xs text-muted-foreground mt-1">
+                              Based on current trajectory, expect continued improvement in the coming quarter.
                             </p>
                           </div>
                         </div>
-                      </motion.div>
-                    </div>
+                      </div>
+                    </motion.div>
                   </div>
+                  
+                  {/* CTA */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.5 }}
+                    className="mt-12 text-center"
+                  >
+                    <Link href="/demo">
+                      <Button size="lg" className="gap-2" data-testid={`button-demo-${activeTab}`}>
+                        See {activeContent.label} in action
+                        <ArrowRight className="h-4 w-4" />
+                      </Button>
+                    </Link>
+                  </motion.div>
                 </div>
               </div>
-              
-              {/* Floating glow */}
-              <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-2/3 h-20 bg-primary/20 rounded-full blur-[60px]" />
-            </div>
-
-            {/* Feature list and CTA */}
-            <div className="grid md:grid-cols-2 gap-8 items-center">
-              <div>
-                <h3 className="text-2xl md:text-3xl font-bold mb-4">{activeContent.title}</h3>
-                <p className="text-muted-foreground mb-6">{activeContent.description}</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {activeContent.features.map((feature) => (
-                    <div key={feature} className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-primary flex-shrink-0" />
-                      <span className="text-sm">{feature}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="flex justify-center md:justify-end">
-                <Link href="/demo">
-                  <Button size="lg" className="gap-2" data-testid={`button-learn-more-${activeTab}`}>
-                    See it in action
-                    <ArrowRight className="h-4 w-4" />
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          </motion.div>
-        </AnimatePresence>
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </div>
     </section>
   );
