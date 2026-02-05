@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { Button } from "@/components/ui/button";
@@ -51,6 +51,28 @@ const interests = [
   { id: "ai", label: "AI & Predictive Analytics" },
   { id: "roi", label: "ROI Analysis" },
 ];
+
+function HubSpotMeetingsEmbed() {
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js";
+    script.type = "text/javascript";
+    script.async = true;
+    document.body.appendChild(script);
+
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
+
+  return (
+    <div 
+      className="meetings-iframe-container min-h-[500px] rounded-lg overflow-hidden"
+      data-src="https://meetings-ap1.hubspot.com/alan-antar?embed=true"
+      data-testid="hubspot-meetings-embed"
+    />
+  );
+}
 
 export default function Demo() {
   const { toast } = useToast();
@@ -490,7 +512,7 @@ export default function Demo() {
                         </motion.div>
                       )}
 
-                      {/* Success State */}
+                      {/* Success State - HubSpot Meetings Embed */}
                       {mutation.isSuccess && (
                         <motion.div
                           key="success"
@@ -499,17 +521,22 @@ export default function Demo() {
                           transition={{ duration: 0.3 }}
                         >
                           <Card className="p-5 md:p-6 shadow-soft transition-default">
-                            <div className="text-center py-6" data-testid="success-message">
-                              <div className="h-14 w-14 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-4">
-                                <CheckCircle2 className="h-7 w-7 text-green-500" />
+                            <div className="text-center mb-4" data-testid="success-message">
+                              <div className="flex items-center justify-center gap-2 mb-2">
+                                <CheckCircle2 className="h-5 w-5 text-green-500" />
+                                <h2 className="text-lg font-bold">Thank you, {watchedFields.firstName}!</h2>
                               </div>
-                              <h2 className="text-xl font-bold mb-2">Thank you, {watchedFields.firstName}!</h2>
-                              <p className="text-sm text-muted-foreground mb-6">
-                                We've received your request. Our team will reach out within 24 hours 
-                                to schedule your personalised demo call.
+                              <p className="text-sm text-muted-foreground">
+                                Schedule a time that works for you below.
                               </p>
-                              <Button onClick={handleReset} variant="outline" size="sm" data-testid="button-submit-another">
-                                Submit Another Request
+                            </div>
+                            
+                            {/* HubSpot Meetings Embed */}
+                            <HubSpotMeetingsEmbed />
+                            
+                            <div className="mt-4 text-center">
+                              <Button onClick={handleReset} variant="ghost" size="sm" data-testid="button-submit-another">
+                                Start Over
                               </Button>
                             </div>
                           </Card>
