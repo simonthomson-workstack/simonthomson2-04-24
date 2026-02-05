@@ -142,35 +142,129 @@ export function HowItWorksSection() {
               <line x1="400" y1="270" x2="400" y2="300" stroke="currentColor" strokeWidth="2" strokeOpacity="0.1" strokeDasharray="4 4" />
             </svg>
             
-            {/* Center - Everperform Icon */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-2xl bg-background border-2 border-border shadow-lg flex items-center justify-center">
+            {/* Center - Everperform Icon with pulse */}
+            <motion.div 
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-2xl bg-background border-2 border-border shadow-lg flex items-center justify-center"
+              animate={{
+                scale: [1, 1.05, 1],
+                boxShadow: [
+                  "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
+                  "0 20px 25px -5px rgba(0, 0, 0, 0.15)",
+                  "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
+                ],
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            >
               <EverperformIcon size={56} />
-            </div>
+            </motion.div>
             
-            {/* Data source node - left */}
-            <div className="absolute left-[15%] top-1/2 -translate-y-1/2 w-14 h-14 rounded-xl bg-primary flex items-center justify-center shadow-lg">
+            {/* Data source node - left with pulse */}
+            <motion.div 
+              className="absolute left-[15%] top-1/2 -translate-y-1/2 w-14 h-14 rounded-xl bg-primary flex items-center justify-center shadow-lg"
+              animate={{
+                scale: [1, 1.1, 1],
+                opacity: [0.9, 1, 0.9],
+              }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: 0,
+              }}
+            >
               <Database className="h-6 w-6 text-white" />
-            </div>
+            </motion.div>
             
-            {/* Check node - top left */}
-            <div className="absolute left-[32%] top-[15%] w-8 h-8 rounded-full bg-green-500 flex items-center justify-center shadow-md">
+            {/* Check node - top left with bounce */}
+            <motion.div 
+              className="absolute left-[32%] top-[15%] w-8 h-8 rounded-full bg-green-500 flex items-center justify-center shadow-md"
+              animate={{
+                scale: [1, 1.15, 1],
+                y: [0, -3, 0],
+              }}
+              transition={{
+                duration: 2.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: 0.5,
+              }}
+            >
               <CheckCircle className="h-4 w-4 text-white" />
-            </div>
+            </motion.div>
             
-            {/* AI node - top */}
-            <div className="absolute left-1/2 -translate-x-1/2 top-[5%] w-10 h-10 rounded-lg bg-violet-500 flex items-center justify-center shadow-md">
+            {/* AI node - top with glow pulse */}
+            <motion.div 
+              className="absolute left-1/2 -translate-x-1/2 top-[5%] w-10 h-10 rounded-lg bg-violet-500 flex items-center justify-center shadow-md"
+              animate={{
+                scale: [1, 1.1, 1],
+                boxShadow: [
+                  "0 4px 6px -1px rgba(139, 92, 246, 0.3)",
+                  "0 10px 15px -3px rgba(139, 92, 246, 0.5)",
+                  "0 4px 6px -1px rgba(139, 92, 246, 0.3)",
+                ],
+              }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: 1,
+              }}
+            >
               <Brain className="h-5 w-5 text-white" />
-            </div>
+            </motion.div>
             
-            {/* Insights node - right */}
-            <div className="absolute right-[15%] top-1/2 -translate-y-1/2 w-14 h-14 rounded-xl bg-background border-2 border-border flex items-center justify-center shadow-lg">
-              <LineChart className="h-6 w-6 text-amber-500" />
-            </div>
+            {/* Insights node - right with pulse */}
+            <motion.div 
+              className="absolute right-[15%] top-1/2 -translate-y-1/2 w-14 h-14 rounded-xl bg-background border-2 border-border flex items-center justify-center shadow-lg"
+              animate={{
+                scale: [1, 1.08, 1],
+                borderColor: ["hsl(var(--border))", "hsl(var(--primary) / 0.5)", "hsl(var(--border))"],
+              }}
+              transition={{
+                duration: 2.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: 1.5,
+              }}
+            >
+              <motion.div
+                animate={{ rotate: [0, 5, -5, 0] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <LineChart className="h-6 w-6 text-amber-500" />
+              </motion.div>
+            </motion.div>
             
-            {/* Bottom node */}
-            <div className="absolute left-1/2 -translate-x-1/2 bottom-[5%] w-8 h-8 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center">
-              <div className="w-3 h-3 rounded-full bg-primary" />
-            </div>
+            {/* Bottom node with pulse */}
+            <motion.div 
+              className="absolute left-1/2 -translate-x-1/2 bottom-[5%] w-8 h-8 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center"
+              animate={{
+                scale: [1, 1.2, 1],
+                opacity: [0.7, 1, 0.7],
+              }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: 2,
+              }}
+            >
+              <motion.div 
+                className="w-3 h-3 rounded-full bg-primary"
+                animate={{
+                  scale: [1, 1.3, 1],
+                }}
+                transition={{
+                  duration: 1.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              />
+            </motion.div>
           </div>
           
           {/* Right - Step Cards stacked */}
