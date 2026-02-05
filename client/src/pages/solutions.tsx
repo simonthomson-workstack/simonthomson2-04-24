@@ -129,9 +129,9 @@ const solutions = [
       "Risk mitigation tracking and audit trails",
     ],
     metrics: [
-      { label: "Psychosocial Risk Visibility", value: "100%", source: "Full hazard monitoring" },
-      { label: "WHS Compliance", value: "98%", source: "Regulatory alignment" },
-      { label: "Vacancy Fill Rate", value: "69%", source: "Jobs & Skills Australia" },
+      { label: "Time to Mitigation", value: "30 days", source: "Platform avg response" },
+      { label: "Risk Exposure Reduction", value: "35%", source: "WHS due diligence" },
+      { label: "Reporting Time Saved", value: "90%", source: "Automated dashboards" },
     ],
     testimonial: {
       quote: "Finally, a platform that gives the board the visibility we need into workforce risks and compliance.",
