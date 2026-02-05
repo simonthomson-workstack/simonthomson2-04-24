@@ -153,10 +153,10 @@ function OrbitingSphere({
           style={{ transform: 'translate(-50%, -50%)' }}
           data-testid={`label-pillar-${pillar.id}`}
         >
-          <h3 className="text-base md:text-lg font-bold whitespace-nowrap" data-testid={`text-pillar-${pillar.id}`}>
+          <h3 className="text-lg md:text-xl font-bold whitespace-nowrap" data-testid={`text-pillar-${pillar.id}`}>
             {pillar.label}
           </h3>
-          <p className="text-xs md:text-sm text-muted-foreground whitespace-nowrap" data-testid={`text-pillar-subtitle-${pillar.id}`}>
+          <p className="text-sm md:text-base text-muted-foreground whitespace-nowrap" data-testid={`text-pillar-subtitle-${pillar.id}`}>
             {pillar.subtitle}
           </p>
         </div>
@@ -188,7 +188,7 @@ export function ThreePillarsSection() {
         </motion.div>
 
         <div className="relative max-w-5xl mx-auto">
-          <div className="relative h-[700px] md:h-[900px]">
+          <div className="relative h-[500px] md:h-[600px]">
             <svg 
               viewBox="-500 -500 1000 1000" 
               className="w-full h-full"
@@ -223,33 +223,13 @@ export function ThreePillarsSection() {
               <motion.circle
                 cx="0"
                 cy="0"
-                r="60"
-                fill="hsl(var(--primary))"
-                fillOpacity="0.15"
-                stroke="hsl(var(--primary))"
-                strokeWidth="3"
-                filter="url(#centerGlow)"
+                r="45"
+                fill="none"
+                stroke="white"
+                strokeWidth="12"
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
-              />
-              
-              <motion.circle
-                cx="0"
-                cy="0"
-                r="60"
-                fill="none"
-                stroke="hsl(var(--primary))"
-                strokeWidth="1.5"
-                animate={{
-                  r: [60, 72, 60],
-                  strokeOpacity: [0.6, 0.25, 0.6],
-                }}
-                transition={{
-                  duration: 2.5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
               />
             </svg>
 
