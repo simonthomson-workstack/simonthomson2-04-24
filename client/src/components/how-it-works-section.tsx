@@ -187,16 +187,6 @@ export function HowItWorksSection() {
               <CheckCircle className="h-5 w-5 text-white" />
             </motion.div>
             
-            {/* Labels below icons */}
-            <div className="absolute left-[28%] top-[70%] -translate-x-1/2 text-center">
-              <p className="text-xs text-muted-foreground font-medium whitespace-nowrap">Data Sources</p>
-            </div>
-            <div className="absolute left-1/2 top-[70%] -translate-x-1/2 text-center">
-              <p className="text-xs text-muted-foreground font-medium whitespace-nowrap">Everperform AI</p>
-            </div>
-            <div className="absolute left-[72%] top-[70%] -translate-x-1/2 text-center">
-              <p className="text-xs text-muted-foreground font-medium whitespace-nowrap">Insights</p>
-            </div>
           </div>
           
           {/* Right - Step Cards stacked */}
