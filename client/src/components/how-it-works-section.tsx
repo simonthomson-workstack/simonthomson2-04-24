@@ -51,7 +51,7 @@ function EverperformIcon({ size = 48 }: { size?: number }) {
   );
 }
 
-const fullPath = "M50 150 L200 150 L200 150 L350 150 L350 150 L500 150 L500 150 L750 150";
+const fullPath = "M50 150 L750 150";
 const animationDuration = 5;
 
 export function HowItWorksSection() {
@@ -82,37 +82,37 @@ export function HowItWorksSection() {
               {/* Line 1: Start to Database icon */}
               <line 
                 x1="50" y1="150" 
-                x2="175" y2="150" 
+                x2="190" y2="150" 
                 stroke="currentColor" 
-                strokeWidth="3" 
-                strokeOpacity="0.15"
+                strokeWidth="2" 
+                strokeOpacity="0.2"
               />
               
               {/* Line 2: Database icon to Everperform icon */}
               <line 
-                x1="275" y1="150" 
+                x1="260" y1="150" 
                 x2="350" y2="150" 
                 stroke="currentColor" 
-                strokeWidth="3" 
-                strokeOpacity="0.15"
+                strokeWidth="2" 
+                strokeOpacity="0.2"
               />
               
               {/* Line 3: Everperform icon to Chart icon */}
               <line 
                 x1="450" y1="150" 
-                x2="525" y2="150" 
+                x2="540" y2="150" 
                 stroke="currentColor" 
-                strokeWidth="3" 
-                strokeOpacity="0.15"
+                strokeWidth="2" 
+                strokeOpacity="0.2"
               />
               
               {/* Line 4: Chart icon to end */}
               <line 
-                x1="625" y1="150" 
+                x1="610" y1="150" 
                 x2="750" y2="150" 
                 stroke="currentColor" 
-                strokeWidth="3" 
-                strokeOpacity="0.15"
+                strokeWidth="2" 
+                strokeOpacity="0.2"
               />
               
               {/* Animated pulsing dot traveling the full path */}
@@ -155,36 +155,36 @@ export function HowItWorksSection() {
               />
             </svg>
             
-            {/* Data source node - Database icon */}
-            <div className="absolute left-[28%] top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-xl bg-primary flex items-center justify-center shadow-lg z-10">
-              <Database className="h-6 w-6 text-white" />
+            {/* Data source node - Database icon (smaller) */}
+            <div className="absolute left-[28%] top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-lg bg-primary flex items-center justify-center shadow-md z-10">
+              <Database className="h-4 w-4 text-white" />
             </div>
             
-            {/* Center - Everperform Icon */}
+            {/* Center - Everperform Icon (keep original size) */}
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-2xl bg-background border-2 border-border shadow-lg flex items-center justify-center z-10">
               <EverperformIcon size={40} />
             </div>
             
-            {/* Insights node - Chart icon */}
-            <div className="absolute left-[72%] top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-xl bg-background border-2 border-border flex items-center justify-center shadow-lg z-10">
-              <LineChart className="h-6 w-6 text-amber-500" />
+            {/* Insights node - Chart icon (smaller) */}
+            <div className="absolute left-[72%] top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-lg bg-background border-2 border-border flex items-center justify-center shadow-md z-10">
+              <LineChart className="h-4 w-4 text-amber-500" />
             </div>
             
-            {/* Check icon - appears at end of animation */}
+            {/* Check icon - appears when dot reaches end */}
             <motion.div 
-              className="absolute right-[2%] top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-green-500 flex items-center justify-center shadow-lg z-10"
+              className="absolute right-[2%] top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-green-500 flex items-center justify-center shadow-md z-10"
               animate={{
-                scale: [0, 0, 0, 0, 1.2, 1],
-                opacity: [0, 0, 0, 0, 1, 1],
+                scale: [0, 0, 0, 1.3, 1],
+                opacity: [0, 0, 0, 1, 1],
               }}
               transition={{
                 duration: animationDuration + 0.5,
                 repeat: Infinity,
-                ease: "easeOut",
-                times: [0, 0.6, 0.75, 0.85, 0.95, 1],
+                ease: "backOut",
+                times: [0, 0.8, 0.9, 0.95, 1],
               }}
             >
-              <CheckCircle className="h-5 w-5 text-white" />
+              <CheckCircle className="h-4 w-4 text-white" />
             </motion.div>
             
           </div>
