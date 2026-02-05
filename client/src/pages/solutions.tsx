@@ -277,7 +277,7 @@ export default function Solutions() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, ease: "easeOut" }}
                   viewport={{ once: true, margin: "-100px" }}
-                  className={`grid lg:grid-cols-2 gap-12 lg:gap-16 items-center`}
+                  className={`grid lg:grid-cols-2 gap-12 lg:gap-16 items-center scroll-mt-24`}
                 >
                   <div className={index % 2 === 1 ? "lg:order-2" : ""}>
                     <motion.div
@@ -342,7 +342,7 @@ export default function Solutions() {
                           <img 
                             src={solution.image} 
                             alt={solution.title}
-                            className="w-full h-full object-cover"
+                            className="w-full h-full object-cover object-top"
                           />
                           <div className={`absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent`} />
                           <div className={`absolute inset-0 bg-gradient-to-br ${solution.gradient} opacity-40`} />
