@@ -70,14 +70,16 @@ export function HeroSection() {
             className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight mb-8 text-white leading-[1.05] text-left"
             data-testid="hero-heading"
           >
-            The EP Score.
+            <span className="bg-gradient-to-r from-white via-white/90 to-white/70 bg-clip-text text-transparent">
+              Trust
+            </span>{" "}
+            through transparency.
             <br />
             <span className="bg-gradient-to-r from-white via-white/90 to-white/70 bg-clip-text text-transparent">
-              Complete visibility.
-            </span>
-            <br />
+              Performance
+            </span>{" "}
             <span className="text-white/60">
-              One platform.
+              through insight.
             </span>
           </motion.h1>
 
@@ -89,7 +91,7 @@ export function HeroSection() {
             className="text-xl md:text-2xl text-white/70 mb-12 max-w-3xl leading-relaxed"
             data-testid="hero-tagline"
           >
-            Everperform unites performance, wellbeing, and compliance into a single AI-driven platform—giving you the complete picture of your workforce.
+            Trust builds psychological safety. Safety builds engagement and wellbeing. Engagement drives productivity. Together, they create sustainable performance with fewer risks.
           </motion.p>
 
           {/* CTA Buttons */}
