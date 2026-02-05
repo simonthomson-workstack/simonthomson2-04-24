@@ -18,6 +18,11 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 
+import platformPerformanceImg from "@/assets/images/platform-performance.jpg";
+import platformWellbeingImg from "@/assets/images/platform-wellbeing.jpg";
+import platformComplianceImg from "@/assets/images/platform-compliance.jpg";
+import platformAiImg from "@/assets/images/platform-ai.jpg";
+
 const platformTabs = [
   {
     id: "performance",
@@ -34,11 +39,15 @@ const platformTabs = [
       "Predictive productivity forecasting",
       "Team dynamics analysis",
     ],
-    gradient: "from-green-500/20 via-emerald-500/10 to-transparent",
+    gradient: "from-green-500/10 via-emerald-500/5 to-transparent",
+    heroGradient: "bg-gradient-to-r from-green-500/10 via-emerald-500/5 to-transparent",
+    overlayGradient: "bg-gradient-to-t from-green-500/20 to-transparent",
     accentColor: "text-green-500",
     bgAccent: "bg-green-500",
     metric: { value: "+23%", label: "Average productivity gain" },
     chartData: [35, 42, 38, 55, 48, 65, 58, 72, 68, 85, 78, 92],
+    image: platformPerformanceImg,
+    imageAlt: "Team collaborating on performance goals",
   },
   {
     id: "wellbeing",
@@ -55,11 +64,15 @@ const platformTabs = [
       "Work-life balance insights",
       "Mental health trend analysis",
     ],
-    gradient: "from-primary/20 via-violet-500/10 to-transparent",
+    gradient: "from-primary/10 via-violet-500/5 to-transparent",
+    heroGradient: "bg-gradient-to-r from-violet-500/10 via-purple-500/5 to-transparent",
+    overlayGradient: "bg-gradient-to-t from-violet-500/20 to-transparent",
     accentColor: "text-primary",
     bgAccent: "bg-primary",
     metric: { value: "41%", label: "Burnout prevention rate" },
     chartData: [45, 52, 48, 62, 55, 70, 65, 78, 72, 88, 82, 95],
+    image: platformWellbeingImg,
+    imageAlt: "Employee wellness and mindfulness",
   },
   {
     id: "compliance",
@@ -76,11 +89,15 @@ const platformTabs = [
       "Regulatory change alerts",
       "Automated compliance scoring",
     ],
-    gradient: "from-amber-500/20 via-orange-500/10 to-transparent",
+    gradient: "from-amber-500/10 via-orange-500/5 to-transparent",
+    heroGradient: "bg-gradient-to-r from-amber-500/10 via-orange-500/5 to-transparent",
+    overlayGradient: "bg-gradient-to-t from-amber-500/20 to-transparent",
     accentColor: "text-amber-500",
     bgAccent: "bg-amber-500",
     metric: { value: "98%", label: "Compliance rate achieved" },
     chartData: [88, 90, 89, 92, 91, 95, 94, 97, 96, 98, 97, 99],
+    image: platformComplianceImg,
+    imageAlt: "Professional reviewing compliance documents",
   },
   {
     id: "ai",
@@ -97,11 +114,15 @@ const platformTabs = [
       "Natural language processing",
       "Continuous learning models",
     ],
-    gradient: "from-blue-500/20 via-cyan-500/10 to-transparent",
+    gradient: "from-blue-500/10 via-cyan-500/5 to-transparent",
+    heroGradient: "bg-gradient-to-r from-blue-500/10 via-cyan-500/5 to-transparent",
+    overlayGradient: "bg-gradient-to-t from-blue-500/20 to-transparent",
     accentColor: "text-blue-500",
     bgAccent: "bg-blue-500",
     metric: { value: "94%", label: "Prediction accuracy" },
     chartData: [72, 75, 78, 82, 85, 88, 89, 91, 92, 93, 94, 94],
+    image: platformAiImg,
+    imageAlt: "Data analytics and AI technology",
   },
 ];
 
@@ -157,7 +178,7 @@ export function PlatformSection() {
               transition={{ duration: 0.4 }}
             >
               {/* Hero Area */}
-              <div className="relative py-24 md:py-32 lg:py-40">
+              <div className={`relative py-24 md:py-32 lg:py-40 transition-all duration-500 ${activeContent.heroGradient}`}>
                 <div className="container px-4 md:px-6">
                   {/* Mobile tab selector */}
                   <div className="lg:hidden flex gap-2 mb-8 overflow-x-auto pb-2">
@@ -176,28 +197,45 @@ export function PlatformSection() {
                     ))}
                   </div>
                   
-                  <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
-                    className="max-w-3xl"
-                  >
-                    <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-                      {activeContent.title.split(" ")[0]}.{" "}
-                      <span className="text-muted-foreground">
-                        {activeContent.title.split(" ").slice(1).join(" ")}
-                      </span>
-                    </h2>
-                    <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl">
-                      {activeContent.description}
-                    </p>
-                    <Link href="/demo">
-                      <Button variant="outline" className="gap-2" data-testid={`button-learn-${activeTab}`}>
-                        Learn more
-                        <ArrowRight className="h-4 w-4" />
-                      </Button>
-                    </Link>
-                  </motion.div>
+                  <div className="grid lg:grid-cols-2 gap-12 items-center">
+                    <motion.div
+                      initial={{ opacity: 0, y: 30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.6 }}
+                    >
+                      <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                        {activeContent.title.split(" ")[0]}.{" "}
+                        <span className="text-muted-foreground">
+                          {activeContent.title.split(" ").slice(1).join(" ")}
+                        </span>
+                      </h2>
+                      <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl">
+                        {activeContent.description}
+                      </p>
+                      <Link href="/demo">
+                        <Button variant="outline" className="gap-2" data-testid={`button-learn-${activeTab}`}>
+                          Learn more
+                          <ArrowRight className="h-4 w-4" />
+                        </Button>
+                      </Link>
+                    </motion.div>
+                    
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.95 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.6, delay: 0.2 }}
+                      className="hidden lg:block"
+                    >
+                      <div className="relative aspect-square max-w-md ml-auto rounded-2xl overflow-hidden shadow-2xl border border-border/20">
+                        <img 
+                          src={activeContent.image} 
+                          alt={activeContent.imageAlt}
+                          className="w-full h-full object-cover"
+                        />
+                        <div className={`absolute inset-0 ${activeContent.overlayGradient} mix-blend-overlay`} />
+                      </div>
+                    </motion.div>
+                  </div>
                 </div>
               </div>
               
