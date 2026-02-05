@@ -99,7 +99,7 @@ function HubSpotMeetingsEmbed({
     const mappedInterests = interests
       .map(i => interestMapping[i])
       .filter(Boolean)
-      .join(",");
+      .join(";");
     if (mappedInterests) params.set("interested_in", mappedInterests);
     
     return `https://meetings-ap1.hubspot.com/alan-antar?${params.toString()}`;
