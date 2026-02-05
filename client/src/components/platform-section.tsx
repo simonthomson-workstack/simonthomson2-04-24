@@ -127,14 +127,13 @@ export function PlatformSection() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-all ${
+                  className={`w-full flex items-center px-4 py-3 rounded-lg text-left transition-all ${
                     activeTab === tab.id 
                       ? "bg-primary/10 border-l-2 border-primary" 
                       : "hover:bg-muted/50"
                   }`}
                   data-testid={`sidenav-${tab.id}`}
                 >
-                  <div className={`w-2 h-2 rounded-full ${activeTab === tab.id ? tab.bgAccent : "bg-muted-foreground/30"}`} />
                   <span className={`text-sm font-medium ${activeTab === tab.id ? "text-foreground" : "text-muted-foreground"}`}>
                     {tab.label.toUpperCase()}
                   </span>
