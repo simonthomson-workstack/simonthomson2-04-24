@@ -17,16 +17,16 @@ import {
   Sparkles,
   TrendingUp
 } from "lucide-react";
-import { motion, useInView, useSpring, useTransform } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { Link } from "wouter";
 import { CTASection } from "@/components/cta-section";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { useRef, useEffect, useState } from "react";
 
-import personaHrLeader from "@assets/images/persona-hr-leader.jpg";
-import personaBoardDirector from "@assets/images/persona-board-director.jpg";
-import personaPeopleManager from "@assets/images/persona-people-manager.jpg";
-import personaCompliance from "@assets/images/persona-compliance.jpg";
+import personaHrLeader from "@/assets/images/persona-hr-leader.jpg";
+import personaBoardDirector from "@/assets/images/persona-board-director.jpg";
+import personaPeopleManager from "@/assets/images/persona-people-manager.jpg";
+import personaCompliance from "@/assets/images/persona-compliance.jpg";
 
 function AnimatedCounter({ 
   value, 
@@ -131,7 +131,7 @@ const solutions = [
     metrics: [
       { label: "Risk Visibility", value: "100%" },
       { label: "Compliance Rate", value: "98%" },
-      { label: "Audit Ready", value: "100%" },
+      { label: "Audit Ready", value: "Always" },
     ],
     testimonial: {
       quote: "Finally, a platform that gives the board the visibility we need into workforce risks and compliance.",
@@ -287,13 +287,11 @@ export default function Solutions() {
                       viewport={{ once: true }}
                     >
                       <div className="flex items-center gap-4 mb-6">
-                        <motion.div 
+                        <div 
                           className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${solution.gradient} flex items-center justify-center shadow-lg`}
-                          whileHover={{ scale: 1.05, rotate: 5 }}
-                          transition={{ type: "spring", stiffness: 400 }}
                         >
                           <solution.icon className="h-7 w-7 text-primary" />
-                        </motion.div>
+                        </div>
                         <div>
                           <h2 className="text-3xl md:text-4xl font-bold">{solution.title}</h2>
                           <p className="text-muted-foreground text-lg">{solution.subtitle}</p>
@@ -367,7 +365,6 @@ export default function Solutions() {
                                   whileInView={{ opacity: 1, y: 0 }}
                                   transition={{ duration: 0.5, delay: 0.2 + metricIndex * 0.1 }}
                                   viewport={{ once: true }}
-                                  whileHover={{ scale: 1.02 }}
                                 >
                                   <div className="text-2xl md:text-3xl font-bold text-primary mb-1">
                                     {parsed.num > 0 ? (
@@ -449,12 +446,11 @@ export default function Solutions() {
                     className="p-6 h-full hover-elevate shadow-soft transition-all duration-300 group border-border/50 hover:border-primary/30" 
                     data-testid={`usecase-${useCase.title.toLowerCase().replace(/\s+/g, '-')}`}
                   >
-                    <motion.div 
-                      className="h-14 w-14 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300"
-                      whileHover={{ rotate: 5 }}
+                    <div 
+                      className="h-14 w-14 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center mb-5"
                     >
                       <useCase.icon className="h-7 w-7 text-primary" />
-                    </motion.div>
+                    </div>
                     <h3 className="text-xl font-semibold mb-3">{useCase.title}</h3>
                     <p className="text-muted-foreground leading-relaxed">{useCase.description}</p>
                   </Card>
