@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Database, Brain, LineChart, CheckCircle } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import backgroundImage from "@assets/image_1770294100576.jpg";
 
 const steps = [
   {
@@ -56,12 +57,14 @@ const animationDuration = 5;
 
 export function HowItWorksSection() {
   return (
-    <section className="py-24 md:py-32 bg-muted/30 relative overflow-hidden">
-      {/* Subtle background pattern */}
-      <div className="absolute inset-0 opacity-[0.03]" style={{
-        backgroundImage: `radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)`,
-        backgroundSize: '32px 32px'
-      }} />
+    <section className="py-24 md:py-32 relative overflow-hidden">
+      {/* Background image */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${backgroundImage})` }}
+      />
+      {/* Slight overlay for better text contrast */}
+      <div className="absolute inset-0 bg-background/30 dark:bg-background/60" />
       
       <div className="container relative px-4 md:px-6">
         {/* Header */}
