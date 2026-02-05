@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -129,48 +130,94 @@ function HeroSection() {
 
 /* ============================================
    SECTION 2: PEOPLE SOLUTIONS
-   - Floating people images around central content
+   - Scrolling people columns on each side (carousel effect)
    - Icon, heading, subtext, CTA in center
-   - CoreShift-inspired layout
+   - CoreShift-inspired layout with parallax scroll
    ============================================ */
 function PeopleSolutionsSection() {
-  const floatingPeople = [
-    { position: "top-8 left-8 md:left-16", size: "w-20 h-28 md:w-24 md:h-32", delay: 0, initials: "JM", color: "from-amber-400 to-orange-500" },
-    { position: "top-16 left-24 md:left-44", size: "w-24 h-32 md:w-32 md:h-44", delay: 0.1, initials: "KL", color: "from-sky-400 to-blue-500" },
-    { position: "bottom-24 left-4 md:left-12", size: "w-16 h-20 md:w-20 md:h-24", delay: 0.2, initials: "RB", color: "from-emerald-400 to-teal-500" },
-    { position: "bottom-8 left-20 md:left-36", size: "w-20 h-24 md:w-24 md:h-28", delay: 0.3, initials: "AT", color: "from-violet-400 to-purple-500" },
-    { position: "top-4 right-20 md:right-44", size: "w-20 h-24 md:w-24 md:h-28", delay: 0.15, initials: "SW", color: "from-rose-400 to-pink-500" },
-    { position: "top-20 right-4 md:right-12", size: "w-24 h-32 md:w-28 md:h-36", delay: 0.25, initials: "YC", color: "from-cyan-400 to-blue-500" },
-    { position: "bottom-16 right-16 md:right-36", size: "w-20 h-28 md:w-24 md:h-32", delay: 0.35, initials: "MP", color: "from-lime-400 to-green-500" },
-    { position: "bottom-4 right-4 md:right-8", size: "w-16 h-20 md:w-20 md:h-24", delay: 0.4, initials: "DK", color: "from-amber-400 to-yellow-500" },
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const leftColumnY = useTransform(scrollYProgress, [0, 1], [100, -100]);
+  const rightColumnY = useTransform(scrollYProgress, [0, 1], [-100, 100]);
+
+  const leftPeople = [
+    { initials: "JM", color: "from-amber-400 to-orange-500" },
+    { initials: "KL", color: "from-sky-400 to-blue-500" },
+    { initials: "RB", color: "from-emerald-400 to-teal-500" },
+    { initials: "AT", color: "from-violet-400 to-purple-500" },
+    { initials: "NW", color: "from-rose-400 to-pink-500" },
+    { initials: "TG", color: "from-cyan-400 to-blue-500" },
+  ];
+
+  const rightPeople = [
+    { initials: "SW", color: "from-rose-400 to-pink-500" },
+    { initials: "YC", color: "from-cyan-400 to-blue-500" },
+    { initials: "MP", color: "from-lime-400 to-green-500" },
+    { initials: "DK", color: "from-amber-400 to-yellow-500" },
+    { initials: "HL", color: "from-indigo-400 to-purple-500" },
+    { initials: "BJ", color: "from-teal-400 to-emerald-500" },
   ];
 
   return (
-    <section className="py-20 md:py-32 relative overflow-hidden bg-muted/30 min-h-[600px] md:min-h-[700px]">
-      {/* Floating People Cards */}
-      {floatingPeople.map((person, index) => (
+    <section
+      ref={sectionRef}
+      className="py-20 md:py-32 relative overflow-hidden bg-muted/30 min-h-[600px] md:min-h-[700px]"
+    >
+      {/* Left Scrolling Column */}
+      <div className="absolute left-4 md:left-12 lg:left-24 top-0 bottom-0 w-24 md:w-32 lg:w-40 hidden md:flex items-center overflow-hidden">
         <motion.div
-          key={index}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: person.delay }}
-          viewport={{ once: true }}
-          className={`absolute ${person.position} ${person.size} hidden md:block`}
+          style={{ y: leftColumnY }}
+          className="flex flex-col gap-4 md:gap-6"
         >
-          <div className={`w-full h-full rounded-2xl bg-gradient-to-br ${person.color} shadow-lg flex items-center justify-center overflow-hidden`}>
-            <span className="text-white font-bold text-lg md:text-xl opacity-80">
-              {person.initials}
-            </span>
-          </div>
+          {[...leftPeople, ...leftPeople].map((person, index) => (
+            <div
+              key={`left-${index}`}
+              className="w-20 h-28 md:w-28 md:h-36 lg:w-32 lg:h-44 rounded-2xl bg-gradient-to-br shadow-lg flex items-center justify-center flex-shrink-0"
+              style={{
+                backgroundImage: `linear-gradient(to bottom right, var(--tw-gradient-stops))`,
+              }}
+            >
+              <div className={`w-full h-full rounded-2xl bg-gradient-to-br ${person.color} shadow-lg flex items-center justify-center`}>
+                <span className="text-white font-bold text-lg md:text-xl lg:text-2xl opacity-80">
+                  {person.initials}
+                </span>
+              </div>
+            </div>
+          ))}
         </motion.div>
-      ))}
+      </div>
 
-      {/* Mobile: Show smaller floating elements */}
-      <div className="absolute inset-0 md:hidden">
-        <div className="absolute top-4 left-4 w-12 h-16 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 shadow-lg" />
-        <div className="absolute top-8 right-8 w-14 h-18 rounded-xl bg-gradient-to-br from-sky-400 to-blue-500 shadow-lg" />
-        <div className="absolute bottom-12 left-8 w-10 h-14 rounded-xl bg-gradient-to-br from-violet-400 to-purple-500 shadow-lg" />
-        <div className="absolute bottom-8 right-4 w-12 h-16 rounded-xl bg-gradient-to-br from-rose-400 to-pink-500 shadow-lg" />
+      {/* Right Scrolling Column */}
+      <div className="absolute right-4 md:right-12 lg:right-24 top-0 bottom-0 w-24 md:w-32 lg:w-40 hidden md:flex items-center overflow-hidden">
+        <motion.div
+          style={{ y: rightColumnY }}
+          className="flex flex-col gap-4 md:gap-6"
+        >
+          {[...rightPeople, ...rightPeople].map((person, index) => (
+            <div
+              key={`right-${index}`}
+              className="w-20 h-28 md:w-28 md:h-36 lg:w-32 lg:h-44 rounded-2xl shadow-lg flex items-center justify-center flex-shrink-0"
+            >
+              <div className={`w-full h-full rounded-2xl bg-gradient-to-br ${person.color} shadow-lg flex items-center justify-center`}>
+                <span className="text-white font-bold text-lg md:text-xl lg:text-2xl opacity-80">
+                  {person.initials}
+                </span>
+              </div>
+            </div>
+          ))}
+        </motion.div>
+      </div>
+
+      {/* Mobile: Show static floating elements */}
+      <div className="absolute inset-0 md:hidden pointer-events-none">
+        <div className="absolute top-8 left-4 w-14 h-20 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 shadow-lg opacity-60" />
+        <div className="absolute top-16 right-6 w-12 h-16 rounded-xl bg-gradient-to-br from-sky-400 to-blue-500 shadow-lg opacity-60" />
+        <div className="absolute bottom-20 left-6 w-10 h-14 rounded-xl bg-gradient-to-br from-violet-400 to-purple-500 shadow-lg opacity-60" />
+        <div className="absolute bottom-12 right-4 w-14 h-18 rounded-xl bg-gradient-to-br from-rose-400 to-pink-500 shadow-lg opacity-60" />
       </div>
 
       {/* Central Content */}
