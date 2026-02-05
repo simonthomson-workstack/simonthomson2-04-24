@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import heroBg from "@assets/download_1770234080059.jpeg";
-import heroVideo from "@assets/Screen_Recording_2026-02-04_at_5.20.47_pm_1770236522820.mov";
+import heroVideo from "@assets/Screen_Recording_2026-02-04_at_9.59.57_pm_1770253258203.mov";
 
 const trustLogos = [
   { name: "Future Advisory", initial: "FA" },
