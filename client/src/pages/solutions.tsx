@@ -184,7 +184,7 @@ const solutions = [
     ],
     metrics: [
       { label: "Audit Prep Reduction", value: "75%", source: "Automated documentation" },
-      { label: "Risk Register Coverage", value: "100%", source: "Full hazard tracking" },
+      { label: "Validated Psychosocial Risk Coverage", value: "100%", source: "Full hazard tracking" },
       { label: "Turnover Tracking", value: "10.8%", source: "National benchmark (Mercer)" },
     ],
     testimonial: {
