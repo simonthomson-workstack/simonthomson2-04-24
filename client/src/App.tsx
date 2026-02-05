@@ -19,6 +19,7 @@ import IndustryBenchmarks from "@/pages/industry-benchmarks";
 import Development from "@/pages/development";
 import Discover from "@/pages/discover";
 import ImplementationJourney from "@/pages/implementation-journey";
+import Landing from "@/pages/landing";
 import NotFound from "@/pages/not-found";
 
 function ScrollToTop() {
@@ -52,6 +53,7 @@ function Router() {
           path="/implementation-journey"
           component={ImplementationJourney}
         />
+        <Route path="/landing" component={Landing} />
         <Route component={NotFound} />
       </Switch>
     </>
