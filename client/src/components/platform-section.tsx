@@ -118,19 +118,20 @@ export function PlatformSection() {
             <div className="mb-8">
               <Badge variant="secondary" className="mb-4 glass-badge">Platform</Badge>
               <p className="text-sm text-muted-foreground">
-                Explore our unified platform
+                Discover how we unify your organisation's priorities
               </p>
             </div>
             
-            <nav className="space-y-2">
+            <nav className="space-y-2 p-3 rounded-xl border border-primary/20 bg-gradient-to-br from-primary/5 via-transparent to-primary/5 animate-pulse-subtle">
+              <p className="text-xs font-medium text-primary/70 uppercase tracking-wider mb-3 px-1">Select a pillar</p>
               {platformTabs.map((tab) => (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-all ${
                     activeTab === tab.id 
-                      ? "bg-primary/10 border-l-2 border-primary" 
-                      : "hover:bg-muted/50"
+                      ? "bg-primary/10 border-l-2 border-primary shadow-sm" 
+                      : "hover:bg-muted/50 hover:border-l-2 hover:border-primary/30"
                   }`}
                   data-testid={`sidenav-${tab.id}`}
                 >
