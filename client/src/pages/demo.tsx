@@ -242,13 +242,22 @@ export default function Demo() {
         {/* Main Interactive Section */}
         <section className="py-8 md:py-12">
           <div className="container px-4 md:px-6">
-            <div className="grid lg:grid-cols-3 gap-6 lg:gap-8">
-              {/* Left: Demo Preview - Now larger */}
+            <motion.div 
+              className="grid gap-6 lg:gap-8"
+              animate={{
+                gridTemplateColumns: mutation.isSuccess 
+                  ? "1fr 2fr"  // Shrink preview, expand calendar
+                  : "2fr 1fr"  // Normal: large preview, small form
+              }}
+              transition={{ duration: 0.5, ease: "easeInOut" }}
+              style={{ display: "grid" }}
+            >
+              {/* Left: Demo Preview - Shrinks on success */}
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6 }}
-                className="lg:col-span-2 order-2 lg:order-1"
+                className="order-2 lg:order-1"
               >
                 <Card className="overflow-hidden shadow-soft">
                   {/* Demo Header */}
@@ -283,12 +292,12 @@ export default function Demo() {
                 </Card>
               </motion.div>
 
-              {/* Right: Two-Step Forms */}
+              {/* Right: Two-Step Forms / Calendar - Expands on success */}
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="lg:col-span-1 order-1 lg:order-2 space-y-4"
+                className="order-1 lg:order-2 space-y-4"
               >
                 {/* Step Indicator */}
                 <div className="flex items-center gap-2 px-1">
@@ -593,7 +602,7 @@ export default function Demo() {
                               companySize={watchedFields.companySize}
                               phone={watchedFields.phone}
                               message={watchedFields.message}
-                              interests={watchedFields.interests}
+                              interests={watchedFields.interests || []}
                             />
                             
                             <div className="mt-4 text-center">
@@ -608,7 +617,7 @@ export default function Demo() {
                   </form>
                 </Form>
               </motion.div>
-            </div>
+            </motion.div>
           </div>
         </section>
       </main>
