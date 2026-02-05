@@ -168,7 +168,7 @@ function OrbitingSphere({
 export function ThreePillarsSection() {
   return (
     <section className="relative py-12 md:py-16 overflow-hidden bg-background">
-      <div className="container px-4 md:px-6 relative z-10">
+      <div className="container px-4 md:px-6 relative z-10 pl-[14px] pr-[14px]">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
