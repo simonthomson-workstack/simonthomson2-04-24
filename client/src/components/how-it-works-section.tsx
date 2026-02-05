@@ -79,52 +79,42 @@ export function HowItWorksSection() {
         <div className="grid lg:grid-cols-[1fr_320px] gap-8 items-center max-w-6xl mx-auto">
           {/* Left - Animated Flow Diagram */}
           <div className="relative h-64 md:h-72">
-            {/* Flow diagram SVG */}
+            {/* Flow diagram SVG with separate line segments */}
             <svg viewBox="0 0 800 300" className="w-full h-full" fill="none" preserveAspectRatio="xMidYMid meet">
-              {/* Full continuous line */}
+              {/* Line 1: Start to Database icon */}
               <line 
                 x1="50" y1="150" 
+                x2="190" y2="150" 
+                stroke="currentColor" 
+                strokeWidth="2" 
+                strokeOpacity="0.2"
+              />
+              
+              {/* Line 2: Database icon to Everperform icon */}
+              <line 
+                x1="260" y1="150" 
+                x2="350" y2="150" 
+                stroke="currentColor" 
+                strokeWidth="2" 
+                strokeOpacity="0.2"
+              />
+              
+              {/* Line 3: Everperform icon to Chart icon */}
+              <line 
+                x1="450" y1="150" 
+                x2="540" y2="150" 
+                stroke="currentColor" 
+                strokeWidth="2" 
+                strokeOpacity="0.2"
+              />
+              
+              {/* Line 4: Chart icon to end */}
+              <line 
+                x1="610" y1="150" 
                 x2="750" y2="150" 
                 stroke="currentColor" 
                 strokeWidth="2" 
-                strokeOpacity="0.15"
-              />
-              
-              {/* Animated blue dot traveling along the path */}
-              <motion.circle
-                r="8"
-                cy="150"
-                fill="hsl(var(--primary))"
-                animate={{
-                  cx: [50, 750],
-                }}
-                transition={{
-                  duration: animationDuration,
-                  repeat: Infinity,
-                  ease: "linear",
-                  repeatDelay: 1,
-                }}
-                style={{
-                  filter: "drop-shadow(0 0 12px hsl(var(--primary)))",
-                }}
-              />
-              
-              {/* Trailing glow */}
-              <motion.circle
-                r="16"
-                cy="150"
-                fill="hsl(var(--primary))"
-                opacity={0.15}
-                animate={{
-                  cx: [50, 750],
-                }}
-                transition={{
-                  duration: animationDuration,
-                  repeat: Infinity,
-                  ease: "linear",
-                  repeatDelay: 1,
-                  delay: 0.03,
-                }}
+                strokeOpacity="0.2"
               />
             </svg>
             
