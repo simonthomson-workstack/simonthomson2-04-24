@@ -44,7 +44,7 @@ export function HeroSection() {
         <div className="absolute inset-0 opacity-[0.02] bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIiB4PSIwIiB5PSIwIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii43NSIgc3RpdGNoVGlsZXM9InN0aXRjaCIgdHlwZT0iZnJhY3RhbE5vaXNlIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzMDAiIGZpbHRlcj0idXJsKCNhKSIgb3BhY2l0eT0iMSIvPjwvc3ZnPg==')]" />
       </div>
       
-      <div className="container relative px-4 md:px-6 z-10 py-16 md:py-24">
+      <div className="container relative px-4 md:px-6 z-10 py-8 md:py-12">
         <AnimatePresence mode="wait">
           {!isExpanded ? (
             <motion.div
@@ -53,7 +53,7 @@ export function HeroSection() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
-              className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center"
+              className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-center"
             >
               {/* Left side - Compact text */}
               <div className="flex-1 text-left">
@@ -61,7 +61,7 @@ export function HeroSection() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6 }}
-                  className="mb-4"
+                  className="mb-3"
                 >
                   <span className="inline-block px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 text-white/90 backdrop-blur-sm border border-white/10">
                     The AI-Powered Workforce Intelligence Platform
@@ -72,7 +72,7 @@ export function HeroSection() {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, delay: 0.1 }}
-                  className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight mb-4 text-white leading-[1.1]"
+                  className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3 text-white leading-[1.1]"
                   data-testid="hero-heading"
                 >
                   <span className="bg-gradient-to-r from-white via-white/90 to-white/70 bg-clip-text text-transparent">
@@ -92,7 +92,7 @@ export function HeroSection() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.25 }}
-                  className="text-sm md:text-base text-white/70 mb-6 max-w-lg leading-relaxed"
+                  className="text-base md:text-lg text-white/70 mb-4 max-w-xl leading-relaxed"
                   data-testid="hero-tagline"
                 >
                   Trust builds psychological safety. Safety builds engagement and wellbeing. Engagement drives productivity.
@@ -102,7 +102,7 @@ export function HeroSection() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.4 }}
-                  className="flex flex-col sm:flex-row gap-3"
+                  className="flex flex-col sm:flex-row gap-2"
                 >
                   <Link href="/demo">
                     <Button
@@ -133,7 +133,7 @@ export function HeroSection() {
                 initial={{ opacity: 0, x: 40 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8, delay: 0.3 }}
-                className="w-full lg:w-[380px] flex-shrink-0"
+                className="w-full lg:w-[480px] flex-shrink-0"
                 onClick={() => setIsExpanded(true)}
                 role="button"
                 tabIndex={0}
@@ -194,7 +194,7 @@ export function HeroSection() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className="mb-6"
+                className="mb-4"
               >
                 <span className="inline-block px-4 py-2 rounded-full text-sm font-medium bg-white/10 text-white/90 backdrop-blur-sm border border-white/10">
                   The AI-Powered Workforce Intelligence Platform
@@ -206,7 +206,7 @@ export function HeroSection() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.1 }}
-                className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-8 text-white leading-[1.1] text-left"
+                className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 text-white leading-[1.1] text-left"
                 data-testid="hero-heading-expanded"
               >
                 <span className="bg-gradient-to-r from-white via-white/90 to-white/70 bg-clip-text text-transparent">
@@ -227,7 +227,7 @@ export function HeroSection() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.25 }}
-                className="text-xl md:text-2xl text-white/70 mb-12 max-w-3xl leading-relaxed"
+                className="text-xl md:text-2xl text-white/70 mb-6 max-w-3xl leading-relaxed"
                 data-testid="hero-tagline-expanded"
               >
                 Trust builds psychological safety. Safety builds engagement and wellbeing. Engagement drives productivity. Together, they create sustainable performance with fewer risks.
@@ -238,7 +238,7 @@ export function HeroSection() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.4 }}
-                className="flex flex-col sm:flex-row gap-4 justify-start mb-16"
+                className="flex flex-col sm:flex-row gap-4 justify-start mb-8"
               >
                 <Link href="/demo">
                   <Button
@@ -290,9 +290,9 @@ export function HeroSection() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.8 }}
-                className="mt-16"
+                className="mt-8"
               >
-                <p className="text-sm text-white/60 font-medium mb-8 text-left">
+                <p className="text-sm text-white/60 font-medium mb-4 text-left">
                   Trusted by over 500 forward-thinking organisations
                 </p>
                 
