@@ -239,31 +239,6 @@ export function ThreePillarsSection() {
               />
             </svg>
 
-            <motion.div
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              data-testid="container-pillars-center-logo"
-            >
-              <motion.div
-                className="p-5 rounded-full bg-primary/20 border-2 border-primary/40"
-                animate={{
-                  boxShadow: [
-                    "0 0 30px 10px rgba(139, 92, 246, 0.25)",
-                    "0 0 50px 20px rgba(139, 92, 246, 0.4)",
-                    "0 0 30px 10px rgba(139, 92, 246, 0.25)",
-                  ],
-                }}
-                transition={{
-                  duration: 3,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              >
-                <EverperformIcon size={48} />
-              </motion.div>
-            </motion.div>
           </div>
         </div>
 
