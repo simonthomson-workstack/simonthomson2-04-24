@@ -61,9 +61,9 @@ export function HeroSection() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6 }}
-                  className="mb-3"
+                  className="mb-4"
                 >
-                  <span className="inline-block px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 text-white/90 backdrop-blur-sm border border-white/10">
+                  <span className="inline-block px-4 py-2 rounded-full text-sm font-medium bg-white/10 text-white/90 backdrop-blur-sm border border-white/10">
                     The AI-Powered Workforce Intelligence Platform
                   </span>
                 </motion.div>
@@ -72,7 +72,7 @@ export function HeroSection() {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, delay: 0.1 }}
-                  className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3 text-white leading-[1.1]"
+                  className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 text-white leading-[1.1]"
                   data-testid="hero-heading"
                 >
                   <span className="bg-gradient-to-r from-white via-white/90 to-white/70 bg-clip-text text-transparent">
@@ -92,7 +92,7 @@ export function HeroSection() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.25 }}
-                  className="text-base md:text-lg text-white/70 mb-4 max-w-xl leading-relaxed"
+                  className="text-lg md:text-xl text-white/70 mb-5 max-w-xl leading-relaxed"
                   data-testid="hero-tagline"
                 >
                   Trust builds psychological safety. Safety builds engagement and wellbeing. Engagement drives productivity.
