@@ -167,14 +167,14 @@ function OrbitingSphere({
 
 export function ThreePillarsSection() {
   return (
-    <section className="relative py-24 md:py-32 overflow-hidden bg-background">
+    <section className="relative py-12 md:py-16 overflow-hidden bg-background">
       <div className="container px-4 md:px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16 md:mb-20"
+          className="text-center mb-8 md:mb-10"
         >
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6" data-testid="text-pillars-heading">
             Three pillars.{" "}
@@ -261,7 +261,7 @@ export function ThreePillarsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-6 md:mt-10 grid md:grid-cols-3 gap-6 md:gap-8 max-w-4xl mx-auto"
+          className="mt-3 md:mt-5 grid md:grid-cols-3 gap-6 md:gap-8 max-w-4xl mx-auto"
         >
           {pillarsData.map((pillar, index) => (
             <motion.div
