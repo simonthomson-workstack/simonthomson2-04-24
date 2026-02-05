@@ -1,5 +1,6 @@
 import { motion, useAnimationFrame, useMotionValue, useTransform } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef } from "react";
+import { Activity, Heart, Shield } from "lucide-react";
 
 function EverperformIcon({ size = 48 }: { size?: number }) {
   return (
@@ -34,6 +35,7 @@ const pillarsData = [
     id: "performance",
     label: "Performance",
     subtitle: "Measurable outcomes",
+    icon: Activity,
     orbitRadius: 120,
     orbitSpeed: 0.3,
     startAngle: -90,
@@ -44,6 +46,7 @@ const pillarsData = [
     id: "wellbeing",
     label: "Wellbeing",
     subtitle: "Human sustainability",
+    icon: Heart,
     orbitRadius: 120,
     orbitSpeed: 0.25,
     startAngle: 150,
@@ -54,6 +57,7 @@ const pillarsData = [
     id: "compliance",
     label: "Compliance",
     subtitle: "Organisational trust",
+    icon: Shield,
     orbitRadius: 120,
     orbitSpeed: 0.35,
     startAngle: 30,
@@ -303,8 +307,8 @@ export function ThreePillarsSection() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               data-testid={`card-pillar-info-${pillar.id}`}
             >
-              <div className="inline-flex p-3 rounded-full bg-blue-500/10 mb-4">
-                <div className="w-4 h-4 rounded-full bg-gradient-to-br from-blue-300 via-blue-500 to-blue-700" />
+              <div className="inline-flex p-2 rounded-lg bg-primary/10 mb-4">
+                <pillar.icon className="w-5 h-5 text-primary" />
               </div>
               <h3 className="text-lg font-bold mb-2" data-testid={`text-pillar-info-${pillar.id}`}>
                 {pillar.label}
