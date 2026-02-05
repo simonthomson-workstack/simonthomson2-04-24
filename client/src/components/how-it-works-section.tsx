@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Database, Brain, LineChart, CheckCircle } from "lucide-react";
+import { Database, Brain, LineChart } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import backgroundImage from "@assets/image_1770294100576.jpg";
 
@@ -52,7 +52,7 @@ function EverperformIcon({ size = 48 }: { size?: number }) {
   );
 }
 
-const animationDuration = 4;
+const animationDuration = 6;
 
 export function HowItWorksSection() {
   return (
@@ -135,16 +135,17 @@ export function HowItWorksSection() {
                 boxShadow: [
                   "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
                   "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
-                  "0 0 30px 8px hsl(var(--primary) / 0.6)",
-                  "0 0 30px 8px hsl(var(--primary) / 0.6)",
+                  "0 0 30px 10px hsl(var(--primary) / 0.7)",
+                  "0 0 30px 10px hsl(var(--primary) / 0.7)",
+                  "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
                   "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
                 ],
               }}
               transition={{
                 duration: animationDuration + 1,
                 repeat: Infinity,
-                ease: "easeInOut",
-                times: [0, 0.2, 0.25, 0.35, 0.4],
+                ease: "easeOut",
+                times: [0, 0.22, 0.25, 0.32, 0.38, 1],
               }}
             >
               <Database className="h-4 w-4 text-white" />
@@ -155,63 +156,48 @@ export function HowItWorksSection() {
               <motion.div 
                 className="w-16 h-16 rounded-2xl bg-background border-2 border-border flex items-center justify-center"
                 animate={{
-                  scale: [1, 1, 1.15, 1.15, 1],
+                  scale: [1, 1, 1.15, 1.15, 1, 1],
                   boxShadow: [
                     "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
                     "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
-                    "0 0 40px 12px hsl(var(--primary) / 0.4)",
-                    "0 0 40px 12px hsl(var(--primary) / 0.4)",
+                    "0 0 40px 14px hsl(var(--primary) / 0.5)",
+                    "0 0 40px 14px hsl(var(--primary) / 0.5)",
+                    "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
                     "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
                   ],
                 }}
                 transition={{
                   duration: animationDuration + 1,
                   repeat: Infinity,
-                  ease: "easeInOut",
-                  times: [0, 0.45, 0.5, 0.6, 0.65],
+                  ease: "easeOut",
+                  times: [0, 0.47, 0.50, 0.57, 0.63, 1],
                 }}
               >
                 <EverperformIcon size={40} />
               </motion.div>
             </div>
             
-            {/* Insights node - Chart icon with glow effect */}
+            {/* Insights node - Chart icon with amber glow effect */}
             <motion.div 
               className="absolute left-[72%] top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-lg bg-background border-2 border-border flex items-center justify-center z-10"
               animate={{
                 boxShadow: [
                   "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
                   "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
-                  "0 0 30px 8px hsl(251 91% 95% / 0.8)",
-                  "0 0 30px 8px hsl(251 91% 95% / 0.8)",
+                  "0 0 30px 10px rgba(245, 158, 11, 0.6)",
+                  "0 0 30px 10px rgba(245, 158, 11, 0.6)",
+                  "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
                   "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
                 ],
               }}
               transition={{
                 duration: animationDuration + 1,
                 repeat: Infinity,
-                ease: "easeInOut",
-                times: [0, 0.68, 0.73, 0.83, 0.88],
+                ease: "easeOut",
+                times: [0, 0.72, 0.75, 0.82, 0.88, 1],
               }}
             >
               <LineChart className="h-4 w-4 text-amber-500" />
-            </motion.div>
-            
-            {/* Check icon - appears when dot reaches end */}
-            <motion.div 
-              className="absolute right-[2%] top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-green-500 flex items-center justify-center z-10"
-              animate={{
-                scale: [0, 0, 1.2, 1],
-                opacity: [0, 0, 1, 1],
-              }}
-              transition={{
-                duration: animationDuration + 1,
-                repeat: Infinity,
-                ease: "backOut",
-                times: [0, 0.9, 0.95, 1],
-              }}
-            >
-              <CheckCircle className="h-4 w-4 text-white" />
             </motion.div>
             
           </div>
