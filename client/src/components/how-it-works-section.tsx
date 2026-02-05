@@ -52,7 +52,6 @@ function EverperformIcon({ size = 48 }: { size?: number }) {
   );
 }
 
-const fullPath = "M50 150 L750 150";
 const animationDuration = 4;
 
 export function HowItWorksSection() {
@@ -94,9 +93,10 @@ export function HowItWorksSection() {
               {/* Animated blue dot traveling along the path */}
               <motion.circle
                 r="8"
+                cy="150"
                 fill="hsl(var(--primary))"
                 animate={{
-                  offsetDistance: ["0%", "100%"],
+                  cx: [50, 750],
                 }}
                 transition={{
                   duration: animationDuration,
@@ -105,7 +105,6 @@ export function HowItWorksSection() {
                   repeatDelay: 1,
                 }}
                 style={{
-                  offsetPath: `path('${fullPath}')`,
                   filter: "drop-shadow(0 0 12px hsl(var(--primary)))",
                 }}
               />
@@ -113,20 +112,18 @@ export function HowItWorksSection() {
               {/* Trailing glow */}
               <motion.circle
                 r="16"
+                cy="150"
                 fill="hsl(var(--primary))"
                 opacity={0.15}
                 animate={{
-                  offsetDistance: ["0%", "100%"],
+                  cx: [50, 750],
                 }}
                 transition={{
                   duration: animationDuration,
                   repeat: Infinity,
                   ease: "linear",
                   repeatDelay: 1,
-                  delay: 0.02,
-                }}
-                style={{
-                  offsetPath: `path('${fullPath}')`,
+                  delay: 0.03,
                 }}
               />
             </svg>
@@ -154,27 +151,29 @@ export function HowItWorksSection() {
             </motion.div>
             
             {/* Center - Everperform Icon with expansion effect */}
-            <motion.div 
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-2xl bg-background border-2 border-border flex items-center justify-center z-10"
-              animate={{
-                scale: [1, 1, 1.15, 1.15, 1],
-                boxShadow: [
-                  "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
-                  "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
-                  "0 0 40px 12px hsl(var(--primary) / 0.4)",
-                  "0 0 40px 12px hsl(var(--primary) / 0.4)",
-                  "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
-                ],
-              }}
-              transition={{
-                duration: animationDuration + 1,
-                repeat: Infinity,
-                ease: "easeInOut",
-                times: [0, 0.45, 0.5, 0.6, 0.65],
-              }}
-            >
-              <EverperformIcon size={40} />
-            </motion.div>
+            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
+              <motion.div 
+                className="w-16 h-16 rounded-2xl bg-background border-2 border-border flex items-center justify-center"
+                animate={{
+                  scale: [1, 1, 1.15, 1.15, 1],
+                  boxShadow: [
+                    "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
+                    "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
+                    "0 0 40px 12px hsl(var(--primary) / 0.4)",
+                    "0 0 40px 12px hsl(var(--primary) / 0.4)",
+                    "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
+                  ],
+                }}
+                transition={{
+                  duration: animationDuration + 1,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  times: [0, 0.45, 0.5, 0.6, 0.65],
+                }}
+              >
+                <EverperformIcon size={40} />
+              </motion.div>
+            </div>
             
             {/* Insights node - Chart icon with glow effect */}
             <motion.div 
