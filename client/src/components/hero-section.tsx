@@ -109,7 +109,7 @@ export function HeroSection() {
                 <span className="line-through opacity-70">Schedule a demo</span>
               </Button>
             </Link>
-            <Link href="/demo#live-preview">
+            <Link href="/demo">
               <Button
                 size="lg"
                 variant="secondary"
