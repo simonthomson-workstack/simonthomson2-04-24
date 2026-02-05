@@ -53,7 +53,7 @@ function EverperformIcon({ size = 48 }: { size?: number }) {
 }
 
 const fullPath = "M50 150 L750 150";
-const animationDuration = 5;
+const animationDuration = 4;
 
 export function HowItWorksSection() {
   return (
@@ -80,45 +80,18 @@ export function HowItWorksSection() {
         <div className="grid lg:grid-cols-[1fr_320px] gap-8 items-center max-w-6xl mx-auto">
           {/* Left - Animated Flow Diagram */}
           <div className="relative h-64 md:h-72">
-            {/* Flow diagram SVG with 3 separate lines */}
+            {/* Flow diagram SVG */}
             <svg viewBox="0 0 800 300" className="w-full h-full" fill="none" preserveAspectRatio="xMidYMid meet">
-              {/* Line 1: Start to Database icon */}
+              {/* Full continuous line */}
               <line 
                 x1="50" y1="150" 
-                x2="190" y2="150" 
-                stroke="currentColor" 
-                strokeWidth="2" 
-                strokeOpacity="0.2"
-              />
-              
-              {/* Line 2: Database icon to Everperform icon */}
-              <line 
-                x1="260" y1="150" 
-                x2="350" y2="150" 
-                stroke="currentColor" 
-                strokeWidth="2" 
-                strokeOpacity="0.2"
-              />
-              
-              {/* Line 3: Everperform icon to Chart icon */}
-              <line 
-                x1="450" y1="150" 
-                x2="540" y2="150" 
-                stroke="currentColor" 
-                strokeWidth="2" 
-                strokeOpacity="0.2"
-              />
-              
-              {/* Line 4: Chart icon to end */}
-              <line 
-                x1="610" y1="150" 
                 x2="750" y2="150" 
                 stroke="currentColor" 
                 strokeWidth="2" 
-                strokeOpacity="0.2"
+                strokeOpacity="0.15"
               />
               
-              {/* Animated pulsing dot traveling the full path */}
+              {/* Animated blue dot traveling along the path */}
               <motion.circle
                 r="8"
                 fill="hsl(var(--primary))"
@@ -129,19 +102,19 @@ export function HowItWorksSection() {
                   duration: animationDuration,
                   repeat: Infinity,
                   ease: "linear",
-                  repeatDelay: 0.5,
+                  repeatDelay: 1,
                 }}
                 style={{
                   offsetPath: `path('${fullPath}')`,
-                  filter: "drop-shadow(0 0 10px hsl(var(--primary)))",
+                  filter: "drop-shadow(0 0 12px hsl(var(--primary)))",
                 }}
               />
               
               {/* Trailing glow */}
               <motion.circle
-                r="14"
+                r="16"
                 fill="hsl(var(--primary))"
-                opacity={0.2}
+                opacity={0.15}
                 animate={{
                   offsetDistance: ["0%", "100%"],
                 }}
@@ -149,8 +122,8 @@ export function HowItWorksSection() {
                   duration: animationDuration,
                   repeat: Infinity,
                   ease: "linear",
-                  repeatDelay: 0.5,
-                  delay: 0.03,
+                  repeatDelay: 1,
+                  delay: 0.02,
                 }}
                 style={{
                   offsetPath: `path('${fullPath}')`,
@@ -158,33 +131,85 @@ export function HowItWorksSection() {
               />
             </svg>
             
-            {/* Data source node - Database icon (smaller) */}
-            <div className="absolute left-[28%] top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-lg bg-primary flex items-center justify-center shadow-md z-10">
+            {/* Data source node - Database icon with glow effect */}
+            <motion.div 
+              className="absolute left-[28%] top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-lg bg-primary flex items-center justify-center z-10"
+              animate={{
+                boxShadow: [
+                  "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+                  "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+                  "0 0 30px 8px hsl(var(--primary) / 0.6)",
+                  "0 0 30px 8px hsl(var(--primary) / 0.6)",
+                  "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+                ],
+              }}
+              transition={{
+                duration: animationDuration + 1,
+                repeat: Infinity,
+                ease: "easeInOut",
+                times: [0, 0.2, 0.25, 0.35, 0.4],
+              }}
+            >
               <Database className="h-4 w-4 text-white" />
-            </div>
+            </motion.div>
             
-            {/* Center - Everperform Icon (keep original size) */}
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-2xl bg-background border-2 border-border shadow-lg flex items-center justify-center z-10">
+            {/* Center - Everperform Icon with expansion effect */}
+            <motion.div 
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-2xl bg-background border-2 border-border flex items-center justify-center z-10"
+              animate={{
+                scale: [1, 1, 1.15, 1.15, 1],
+                boxShadow: [
+                  "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
+                  "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
+                  "0 0 40px 12px hsl(var(--primary) / 0.4)",
+                  "0 0 40px 12px hsl(var(--primary) / 0.4)",
+                  "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
+                ],
+              }}
+              transition={{
+                duration: animationDuration + 1,
+                repeat: Infinity,
+                ease: "easeInOut",
+                times: [0, 0.45, 0.5, 0.6, 0.65],
+              }}
+            >
               <EverperformIcon size={40} />
-            </div>
+            </motion.div>
             
-            {/* Insights node - Chart icon (smaller) */}
-            <div className="absolute left-[72%] top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-lg bg-background border-2 border-border flex items-center justify-center shadow-md z-10">
+            {/* Insights node - Chart icon with glow effect */}
+            <motion.div 
+              className="absolute left-[72%] top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-lg bg-background border-2 border-border flex items-center justify-center z-10"
+              animate={{
+                boxShadow: [
+                  "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+                  "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+                  "0 0 30px 8px hsl(251 91% 95% / 0.8)",
+                  "0 0 30px 8px hsl(251 91% 95% / 0.8)",
+                  "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+                ],
+              }}
+              transition={{
+                duration: animationDuration + 1,
+                repeat: Infinity,
+                ease: "easeInOut",
+                times: [0, 0.68, 0.73, 0.83, 0.88],
+              }}
+            >
               <LineChart className="h-4 w-4 text-amber-500" />
-            </div>
+            </motion.div>
             
             {/* Check icon - appears when dot reaches end */}
             <motion.div 
-              className="absolute right-[2%] top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-green-500 flex items-center justify-center shadow-md z-10"
+              className="absolute right-[2%] top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-green-500 flex items-center justify-center z-10"
               animate={{
-                scale: [0, 0, 0, 1.3, 1],
-                opacity: [0, 0, 0, 1, 1],
+                scale: [0, 0, 1.2, 1],
+                opacity: [0, 0, 1, 1],
               }}
               transition={{
-                duration: animationDuration + 0.5,
+                duration: animationDuration + 1,
                 repeat: Infinity,
                 ease: "backOut",
-                times: [0, 0.8, 0.9, 0.95, 1],
+                times: [0, 0.9, 0.95, 1],
               }}
             >
               <CheckCircle className="h-4 w-4 text-white" />
