@@ -270,13 +270,13 @@ export function HeroSection() {
                 transition={{ duration: 0.6, delay: 0.8 }}
                 className="mt-8"
               >
-                <p className="text-sm text-white/60 font-medium mb-4 text-left">
+                <p className="text-base text-white/60 font-medium mb-5 text-left">
                   Trusted by over 500 forward-thinking organisations
                 </p>
                 
                 <div className="relative overflow-hidden">
                   <motion.div
-                    className="flex gap-12 md:gap-16"
+                    className="flex gap-14 md:gap-20"
                     animate={{ x: ["0%", "-50%"] }}
                     transition={{
                       x: {
@@ -290,12 +290,12 @@ export function HeroSection() {
                     {[...trustLogos, ...trustLogos].map((logo, index) => (
                       <div
                         key={`${logo.name}-${index}`}
-                        className="flex items-center gap-3 flex-shrink-0 opacity-60 hover:opacity-100 transition-opacity"
+                        className="flex items-center gap-4 flex-shrink-0 opacity-60 hover:opacity-100 transition-opacity"
                       >
-                        <div className="h-10 w-10 rounded-lg bg-white/10 backdrop-blur-sm flex items-center justify-center text-sm font-bold text-white/70 border border-white/10">
+                        <div className="h-14 w-14 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center text-lg font-bold text-white/70 border border-white/10">
                           {logo.initial}
                         </div>
-                        <span className="text-sm font-medium text-white/70 whitespace-nowrap">
+                        <span className="text-base font-medium text-white/70 whitespace-nowrap">
                           {logo.name}
                         </span>
                       </div>
