@@ -5,21 +5,21 @@ import { Card } from "@/components/ui/card";
 const steps = [
   {
     icon: Database,
-    iconBg: "bg-green-500",
+    iconColor: "text-green-500",
     title: "We connect to your existing systems.",
-    description: "Everperform seamlessly integrates with your HRIS, surveys, and productivity tools to gather workforce data securely and automatically.",
+    description: "Everperform seamlessly integrates with your HRIS, surveys, and productivity tools to gather workforce data securely.",
   },
   {
     icon: Brain,
-    iconBg: "bg-violet-500",
+    iconColor: "text-violet-500",
     title: "AI analyzes patterns in real-time.",
-    description: "Our AI engine processes performance, wellbeing, and compliance signals to identify trends, risks, and opportunities before they become issues.",
+    description: "Our AI engine processes performance, wellbeing, and compliance signals to identify trends and risks.",
   },
   {
     icon: LineChart,
-    iconBg: "bg-primary",
+    iconColor: "text-primary",
     title: "The system improves with every interaction.",
-    description: "Everperform gets better by learning from your data, and teams get better by using insights—resulting in better outcomes for your organisation.",
+    description: "Everperform learns from your data, resulting in better outcomes for your organisation.",
   },
 ];
 
@@ -200,8 +200,8 @@ export function HowItWorksSection() {
           </div>
         </div>
         
-        {/* Step Cards */}
-        <div className="max-w-xl mx-auto space-y-4">
+        {/* Step Cards - Row Layout */}
+        <div className="grid md:grid-cols-3 gap-4 max-w-5xl mx-auto">
           {steps.map((step, index) => (
             <motion.div
               key={step.title}
@@ -210,12 +210,10 @@ export function HowItWorksSection() {
               transition={{ duration: 0.5, delay: 0.1 * index }}
               viewport={{ once: true }}
             >
-              <Card className="p-6 bg-card/80 backdrop-blur-sm border-border/50">
-                <div className={`inline-flex w-10 h-10 rounded-lg ${step.iconBg} items-center justify-center mb-4`}>
-                  <step.icon className="h-5 w-5 text-white" />
-                </div>
-                <h3 className="text-lg font-semibold mb-2">{step.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{step.description}</p>
+              <Card className="p-5 bg-card/80 backdrop-blur-sm border-border/50 h-full">
+                <step.icon className={`h-5 w-5 ${step.iconColor} mb-4`} />
+                <h3 className="text-sm font-semibold mb-2">{step.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
               </Card>
             </motion.div>
           ))}
