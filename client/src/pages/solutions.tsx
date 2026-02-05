@@ -102,9 +102,9 @@ const solutions = [
       "ROI tracking for people programs and initiatives",
     ],
     metrics: [
-      { label: "Reduced Turnover", value: "32%" },
-      { label: "Time Saved", value: "15hrs/week" },
-      { label: "Better Decisions", value: "94%" },
+      { label: "Turnover Reduction", value: "40%", source: "Regrettable departure intervention" },
+      { label: "Absenteeism Savings", value: "$4K", source: "Per FTE annually (DHS 2023)" },
+      { label: "Burnout Detection", value: "81%", source: "Workforce visibility (GoodHabitz)" },
     ],
     testimonial: {
       quote: "Everperform has transformed how we approach people strategy. We now have real data to back every decision.",
@@ -129,9 +129,9 @@ const solutions = [
       "Risk mitigation tracking and audit trails",
     ],
     metrics: [
-      { label: "Risk Visibility", value: "100%" },
-      { label: "Compliance Rate", value: "98%" },
-      { label: "Audit Ready", value: "Always" },
+      { label: "Psychosocial Risk Visibility", value: "100%", source: "Full hazard monitoring" },
+      { label: "WHS Compliance", value: "98%", source: "Regulatory alignment" },
+      { label: "Vacancy Fill Rate", value: "69%", source: "Jobs & Skills Australia" },
     ],
     testimonial: {
       quote: "Finally, a platform that gives the board the visibility we need into workforce risks and compliance.",
@@ -156,9 +156,9 @@ const solutions = [
       "Performance tracking and goal alignment",
     ],
     metrics: [
-      { label: "Team Engagement", value: "+28%" },
-      { label: "Early Detection", value: "3 weeks" },
-      { label: "Manager Confidence", value: "91%" },
+      { label: "Burnout Prevention", value: "61%", source: "Early intervention (Foremind)" },
+      { label: "Early Detection", value: "3wks", source: "Before issues escalate" },
+      { label: "Presenteeism Visibility", value: "3x", source: "Hidden cost detection" },
     ],
     testimonial: {
       quote: "I can now spot team issues before they escalate. It's like having a coach in my pocket.",
@@ -183,9 +183,9 @@ const solutions = [
       "Incident documentation and follow-up",
     ],
     metrics: [
-      { label: "Automation Rate", value: "85%" },
-      { label: "Risk Reduction", value: "67%" },
-      { label: "Time Saved", value: "75%" },
+      { label: "Audit Prep Reduction", value: "75%", source: "Automated documentation" },
+      { label: "Risk Register Coverage", value: "100%", source: "Full hazard tracking" },
+      { label: "Turnover Tracking", value: "10.8%", source: "National benchmark (Mercer)" },
     ],
     testimonial: {
       quote: "Compliance used to be a nightmare. Now it's automated and I can focus on actually reducing risks.",
@@ -360,7 +360,7 @@ export default function Solutions() {
                               return (
                                 <motion.div 
                                   key={metric.label} 
-                                  className="text-center p-4 rounded-xl bg-gradient-to-br from-muted/50 to-muted/30 border border-border/50 hover-elevate"
+                                  className="text-center p-3 rounded-xl bg-gradient-to-br from-muted/50 to-muted/30 border border-border/50 hover-elevate"
                                   initial={{ opacity: 0, y: 20 }}
                                   whileInView={{ opacity: 1, y: 0 }}
                                   transition={{ duration: 0.5, delay: 0.2 + metricIndex * 0.1 }}
@@ -378,7 +378,10 @@ export default function Solutions() {
                                       metric.value
                                     )}
                                   </div>
-                                  <p className="text-xs text-muted-foreground font-medium">{metric.label}</p>
+                                  <p className="text-xs text-foreground font-medium mb-1">{metric.label}</p>
+                                  {'source' in metric && (
+                                    <p className="text-[10px] text-muted-foreground/70 leading-tight">{metric.source}</p>
+                                  )}
                                 </motion.div>
                               );
                             })}
