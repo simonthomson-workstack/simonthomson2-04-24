@@ -9,7 +9,8 @@ const steps = [
     iconColor: "text-emerald-400",
     number: "01",
     title: "Connect your data",
-    description: "Seamlessly integrate with your HRIS, surveys, and productivity tools to gather workforce data securely.",
+    description:
+      "Seamlessly integrate with your HRIS, surveys, and productivity tools to gather workforce data securely.",
   },
   {
     icon: Brain,
@@ -17,7 +18,8 @@ const steps = [
     iconColor: "text-violet-400",
     number: "02",
     title: "AI finds the patterns",
-    description: "Our AI engine processes performance, wellbeing, and compliance signals to identify trends and risks.",
+    description:
+      "Our AI engine processes performance, wellbeing, and compliance signals to identify trends and risks.",
   },
   {
     icon: LineChart,
@@ -25,7 +27,8 @@ const steps = [
     iconColor: "text-amber-400",
     number: "03",
     title: "Drive better outcomes",
-    description: "Get actionable insights that improve continuously as the system learns from your organisation.",
+    description:
+      "Get actionable insights that improve continuously as the system learns from your organisation.",
   },
 ];
 
@@ -34,7 +37,6 @@ export function HowItWorksSection() {
     <section className="py-20 md:py-28 bg-primary/5 dark:bg-primary/10 relative overflow-hidden">
       {/* Subtle gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-transparent to-background/50" />
-      
       <div className="container relative px-4 md:px-6">
         {/* Header */}
         <div className="text-center mb-16">
@@ -44,7 +46,6 @@ export function HowItWorksSection() {
             <span className="text-muted-foreground">as one.</span>
           </h2>
         </div>
-        
         {/* Main content - Steps in a horizontal flow */}
         <div className="max-w-5xl mx-auto">
           <div className="grid md:grid-cols-3 gap-6 md:gap-4">
@@ -63,24 +64,33 @@ export function HowItWorksSection() {
                     <ArrowRight className="w-5 h-5 text-muted-foreground/50" />
                   </div>
                 )}
-                
-                <Card className="p-6 h-full" data-testid={`card-step-${index + 1}`}>
+
+                <Card
+                  className="p-6 h-full"
+                  data-testid={`card-step-${index + 1}`}
+                >
                   {/* Step number */}
-                  <span className="text-xs font-mono text-muted-foreground/60 mb-4 block">{step.number}</span>
-                  
+                  <span className="text-xs font-mono text-muted-foreground/60 mb-4 block">
+                    {step.number}
+                  </span>
+
                   {/* Large icon */}
-                  <div className={`w-16 h-16 rounded-2xl ${step.iconBg} flex items-center justify-center mb-5`}>
+                  <div
+                    className={`w-16 h-16 rounded-2xl ${step.iconBg} flex items-center justify-center mb-5`}
+                  >
                     <step.icon className={`w-8 h-8 ${step.iconColor}`} />
                   </div>
-                  
+
                   {/* Content */}
                   <h3 className="text-lg font-semibold mb-2">{step.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {step.description}
+                  </p>
                 </Card>
               </motion.div>
             ))}
           </div>
-          
+
           {/* Bottom convergence indicator */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -95,16 +105,18 @@ export function HowItWorksSection() {
               <div className="w-3 h-3 rounded-full bg-primary/30 border border-primary/50" />
               <div className="w-16 h-px bg-gradient-to-l from-transparent to-primary/50" />
             </div>
-            
+
             {/* EP Score result */}
-            <div 
+            <div
               className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-primary/10 border border-primary/20"
               data-testid="indicator-ep-score"
             >
               <div className="w-8 h-8 rounded-full bg-primary/30 flex items-center justify-center">
                 <span className="text-sm font-bold text-primary">EP</span>
               </div>
-              <span className="text-sm font-medium text-muted-foreground">Your unified EP Score</span>
+              <span className="text-sm font-medium text-muted-foreground">
+                Your unified EP Score
+              </span>
             </div>
           </motion.div>
         </div>

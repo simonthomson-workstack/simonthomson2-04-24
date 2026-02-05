@@ -26,6 +26,7 @@ import {
   Handshake,
   Factory,
   Compass,
+  Route,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -85,7 +86,7 @@ const platformItems = [
     title: "Implementation Journey",
     href: "/implementation-journey",
     description: "Change management roadmap for deploying Everperform",
-    icon: Target,
+    icon: Route,
   },
 ];
 

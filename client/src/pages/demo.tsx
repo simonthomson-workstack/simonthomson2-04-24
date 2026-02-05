@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { Button } from "@/components/ui/button";
@@ -51,6 +51,80 @@ const interests = [
   { id: "ai", label: "AI & Predictive Analytics" },
   { id: "roi", label: "ROI Analysis" },
 ];
+
+const interestMapping: Record<string, string> = {
+  performance: "performance_intelligence",
+  wellbeing: "wellbeing_analytics",
+  compliance: "whs_compliance",
+  ai: "ai_&_predictive_analytics",
+  roi: "roi_analysis",
+};
+
+interface HubSpotMeetingsEmbedProps {
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  company?: string;
+  jobTitle?: string;
+  companySize?: string;
+  phone?: string | null;
+  message?: string | null;
+  interests?: string[];
+}
+
+function HubSpotMeetingsEmbed({
+  firstName,
+  lastName,
+  email,
+  company,
+  jobTitle,
+  companySize,
+  phone,
+  message,
+  interests = [],
+}: HubSpotMeetingsEmbedProps) {
+  const meetingUrl = useMemo(() => {
+    const params = new URLSearchParams();
+    params.set("embed", "true");
+    
+    if (firstName) params.set("firstname", firstName);
+    if (lastName) params.set("lastname", lastName);
+    if (email) params.set("email", email);
+    if (company) params.set("company", company);
+    if (jobTitle) params.set("jobtitle", jobTitle);
+    if (companySize) params.set("company_size", companySize);
+    if (phone) params.set("phone", phone);
+    if (message) params.set("additional_notes", message);
+    
+    const mappedInterests = interests
+      .map(i => interestMapping[i])
+      .filter(Boolean)
+      .join(";");
+    if (mappedInterests) params.set("interested_in", mappedInterests);
+    
+    return `https://meetings-ap1.hubspot.com/alan-antar?${params.toString()}`;
+  }, [firstName, lastName, email, company, jobTitle, companySize, phone, message, interests]);
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js";
+    script.type = "text/javascript";
+    script.async = true;
+    document.body.appendChild(script);
+
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
+
+  return (
+    <div 
+      className="meetings-iframe-container min-h-[500px] rounded-lg overflow-hidden"
+      data-src={meetingUrl}
+      data-testid="hubspot-meetings-embed"
+    />
+  );
+}
 
 export default function Demo() {
   const { toast } = useToast();
@@ -169,7 +243,7 @@ export default function Demo() {
         <section className="py-8 md:py-12">
           <div className="container px-4 md:px-6">
             <div className="grid lg:grid-cols-3 gap-6 lg:gap-8">
-              {/* Left: Demo Preview - Now larger */}
+              {/* Left: Demo Preview */}
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -209,7 +283,7 @@ export default function Demo() {
                 </Card>
               </motion.div>
 
-              {/* Right: Two-Step Forms */}
+              {/* Right: Two-Step Forms / Calendar */}
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -490,7 +564,7 @@ export default function Demo() {
                         </motion.div>
                       )}
 
-                      {/* Success State */}
+                      {/* Success State - HubSpot Meetings Embed */}
                       {mutation.isSuccess && (
                         <motion.div
                           key="success"
@@ -499,17 +573,32 @@ export default function Demo() {
                           transition={{ duration: 0.3 }}
                         >
                           <Card className="p-5 md:p-6 shadow-soft transition-default">
-                            <div className="text-center py-6" data-testid="success-message">
-                              <div className="h-14 w-14 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-4">
-                                <CheckCircle2 className="h-7 w-7 text-green-500" />
+                            <div className="text-center mb-4" data-testid="success-message">
+                              <div className="flex items-center justify-center gap-2 mb-2">
+                                <CheckCircle2 className="h-5 w-5 text-green-500" />
+                                <h2 className="text-lg font-bold">Thank you, {watchedFields.firstName}!</h2>
                               </div>
-                              <h2 className="text-xl font-bold mb-2">Thank you, {watchedFields.firstName}!</h2>
-                              <p className="text-sm text-muted-foreground mb-6">
-                                We've received your request. Our team will reach out within 24 hours 
-                                to schedule your personalised demo call.
+                              <p className="text-sm text-muted-foreground">
+                                Schedule a time that works for you below.
                               </p>
-                              <Button onClick={handleReset} variant="outline" size="sm" data-testid="button-submit-another">
-                                Submit Another Request
+                            </div>
+                            
+                            {/* HubSpot Meetings Embed */}
+                            <HubSpotMeetingsEmbed 
+                              firstName={watchedFields.firstName}
+                              lastName={watchedFields.lastName}
+                              email={watchedFields.email}
+                              company={watchedFields.company}
+                              jobTitle={watchedFields.jobTitle}
+                              companySize={watchedFields.companySize}
+                              phone={watchedFields.phone}
+                              message={watchedFields.message}
+                              interests={watchedFields.interests || []}
+                            />
+                            
+                            <div className="mt-4 text-center">
+                              <Button onClick={handleReset} variant="ghost" size="sm" data-testid="button-submit-another">
+                                Start Over
                               </Button>
                             </div>
                           </Card>
