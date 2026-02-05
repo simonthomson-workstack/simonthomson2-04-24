@@ -90,7 +90,7 @@ export function HeroSection() {
         >
           <Link href="/demo">
             <span
-              className="text-white/80 underline underline-offset-4 decoration-white/40 text-base font-medium cursor-pointer transition-colors hover:text-white hover:decoration-white/70"
+              className="text-white/50 line-through text-base font-medium cursor-pointer italic"
               data-testid="link-schedule-demo"
             >
               Schedule a demo
@@ -98,9 +98,9 @@ export function HeroSection() {
           </Link>
           <Link href="/demo">
             <Button
-              variant="outline"
+              variant="secondary"
               size="lg"
-              className="gap-2 rounded-full border-white/30 text-white bg-white/5 backdrop-blur-sm"
+              className="gap-2 rounded-full px-8 text-base"
               data-testid="button-hero-create-demo"
             >
               Create your demo
