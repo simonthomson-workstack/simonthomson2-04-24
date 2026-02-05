@@ -30,39 +30,31 @@ function EverperformIcon({ size = 48 }: { size?: number }) {
   );
 }
 
+const SPHERE_RADIUS = 140;
+const ORBIT_RADIUS = 280;
+const ORBIT_SPEED = 0.2;
+
 const pillarsData = [
   {
     id: "performance",
     label: "Performance",
     subtitle: "Measurable outcomes",
     icon: Activity,
-    orbitRadius: 120,
-    orbitSpeed: 0.3,
     startAngle: -90,
-    floatAmplitude: 8,
-    floatFrequency: 2,
   },
   {
     id: "wellbeing",
     label: "Wellbeing",
     subtitle: "Human sustainability",
     icon: Heart,
-    orbitRadius: 120,
-    orbitSpeed: 0.25,
-    startAngle: 150,
-    floatAmplitude: 10,
-    floatFrequency: 2.5,
+    startAngle: 30,
   },
   {
     id: "compliance",
     label: "Compliance",
     subtitle: "Organisational trust",
     icon: Shield,
-    orbitRadius: 120,
-    orbitSpeed: 0.35,
-    startAngle: 30,
-    floatAmplitude: 6,
-    floatFrequency: 1.8,
+    startAngle: 150,
   },
 ];
 
@@ -74,39 +66,30 @@ function OrbitingSphere({
   index: number;
 }) {
   const angle = useMotionValue(pillar.startAngle * (Math.PI / 180));
-  const floatOffset = useMotionValue(0);
   const timeRef = useRef(0);
 
   useAnimationFrame((t) => {
     const deltaTime = (t - timeRef.current) / 1000;
     timeRef.current = t;
-    
-    angle.set(angle.get() + pillar.orbitSpeed * deltaTime);
-    floatOffset.set(Math.sin(t / 1000 * pillar.floatFrequency) * pillar.floatAmplitude);
+    angle.set(angle.get() + ORBIT_SPEED * deltaTime);
   });
 
   const cx = useTransform(() => {
-    const currentAngle = angle.get();
-    const currentRadius = pillar.orbitRadius + floatOffset.get();
-    return Math.cos(currentAngle) * currentRadius;
+    return Math.cos(angle.get()) * ORBIT_RADIUS;
   });
 
   const cy = useTransform(() => {
-    const currentAngle = angle.get();
-    const currentRadius = pillar.orbitRadius + floatOffset.get();
-    return Math.sin(currentAngle) * currentRadius;
+    return Math.sin(angle.get()) * ORBIT_RADIUS;
   });
 
   const labelX = useTransform(() => {
-    const currentAngle = angle.get();
-    const labelDistance = pillar.orbitRadius + 65;
-    return Math.cos(currentAngle) * labelDistance;
+    const labelDistance = ORBIT_RADIUS + SPHERE_RADIUS + 30;
+    return Math.cos(angle.get()) * labelDistance;
   });
 
   const labelY = useTransform(() => {
-    const currentAngle = angle.get();
-    const labelDistance = pillar.orbitRadius + 65;
-    return Math.sin(currentAngle) * labelDistance;
+    const labelDistance = ORBIT_RADIUS + SPHERE_RADIUS + 30;
+    return Math.sin(angle.get()) * labelDistance;
   });
 
   return (
@@ -114,8 +97,9 @@ function OrbitingSphere({
       <motion.circle
         cx={cx}
         cy={cy}
-        r="28"
+        r={SPHERE_RADIUS}
         fill="url(#sphereGradient)"
+        fillOpacity={0.7}
         filter="url(#sphereGlow)"
         initial={{ opacity: 0, scale: 0 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -126,28 +110,21 @@ function OrbitingSphere({
       <motion.circle
         cx={cx}
         cy={cy}
-        r="28"
+        r={SPHERE_RADIUS}
         fill="none"
         stroke="#60a5fa"
-        strokeWidth="1"
+        strokeWidth="2"
+        strokeOpacity={0.3}
         initial={{ opacity: 0 }}
-        animate={{ 
-          opacity: 1,
-          r: [28, 34, 28],
-          strokeOpacity: [0.4, 0.15, 0.4],
-        }}
-        transition={{
-          opacity: { duration: 0.6, delay: index * 0.2 },
-          r: { duration: 3, repeat: Infinity, ease: "easeInOut" },
-          strokeOpacity: { duration: 3, repeat: Infinity, ease: "easeInOut" },
-        }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6, delay: index * 0.2 }}
       />
 
       <motion.foreignObject
-        x={-100}
-        y={-30}
-        width={200}
-        height={60}
+        x={-120}
+        y={-35}
+        width={240}
+        height={70}
         style={{
           x: labelX,
           y: labelY,
@@ -162,10 +139,10 @@ function OrbitingSphere({
           style={{ transform: 'translate(-50%, -50%)' }}
           data-testid={`label-pillar-${pillar.id}`}
         >
-          <h3 className="text-sm md:text-base font-bold whitespace-nowrap" data-testid={`text-pillar-${pillar.id}`}>
+          <h3 className="text-base md:text-lg font-bold whitespace-nowrap" data-testid={`text-pillar-${pillar.id}`}>
             {pillar.label}
           </h3>
-          <p className="text-xs text-muted-foreground whitespace-nowrap" data-testid={`text-pillar-subtitle-${pillar.id}`}>
+          <p className="text-xs md:text-sm text-muted-foreground whitespace-nowrap" data-testid={`text-pillar-subtitle-${pillar.id}`}>
             {pillar.subtitle}
           </p>
         </div>
@@ -196,10 +173,10 @@ export function ThreePillarsSection() {
           </p>
         </motion.div>
 
-        <div className="relative max-w-2xl mx-auto">
-          <div className="relative h-[420px] md:h-[480px]">
+        <div className="relative max-w-5xl mx-auto">
+          <div className="relative h-[700px] md:h-[900px]">
             <svg 
-              viewBox="-220 -220 440 440" 
+              viewBox="-500 -500 1000 1000" 
               className="w-full h-full"
               style={{ overflow: 'visible' }}
             >
@@ -210,14 +187,14 @@ export function ThreePillarsSection() {
                   <stop offset="100%" stopColor="#1e40af" stopOpacity="0.8" />
                 </radialGradient>
                 <filter id="sphereGlow" x="-50%" y="-50%" width="200%" height="200%">
-                  <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                  <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
                   <feMerge>
                     <feMergeNode in="coloredBlur"/>
                     <feMergeNode in="SourceGraphic"/>
                   </feMerge>
                 </filter>
                 <filter id="centerGlow" x="-100%" y="-100%" width="300%" height="300%">
-                  <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+                  <feGaussianBlur stdDeviation="12" result="coloredBlur"/>
                   <feMerge>
                     <feMergeNode in="coloredBlur"/>
                     <feMergeNode in="SourceGraphic"/>
@@ -232,11 +209,11 @@ export function ThreePillarsSection() {
               <motion.circle
                 cx="0"
                 cy="0"
-                r="40"
+                r="60"
                 fill="hsl(var(--primary))"
                 fillOpacity="0.15"
                 stroke="hsl(var(--primary))"
-                strokeWidth="2"
+                strokeWidth="3"
                 filter="url(#centerGlow)"
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
@@ -246,12 +223,12 @@ export function ThreePillarsSection() {
               <motion.circle
                 cx="0"
                 cy="0"
-                r="40"
+                r="60"
                 fill="none"
                 stroke="hsl(var(--primary))"
-                strokeWidth="1"
+                strokeWidth="1.5"
                 animate={{
-                  r: [40, 48, 40],
+                  r: [60, 72, 60],
                   strokeOpacity: [0.6, 0.25, 0.6],
                 }}
                 transition={{
@@ -270,12 +247,12 @@ export function ThreePillarsSection() {
               data-testid="container-pillars-center-logo"
             >
               <motion.div
-                className="p-4 rounded-full bg-primary/20 border-2 border-primary/40"
+                className="p-5 rounded-full bg-primary/20 border-2 border-primary/40"
                 animate={{
                   boxShadow: [
-                    "0 0 25px 8px rgba(139, 92, 246, 0.25)",
-                    "0 0 45px 18px rgba(139, 92, 246, 0.4)",
-                    "0 0 25px 8px rgba(139, 92, 246, 0.25)",
+                    "0 0 30px 10px rgba(139, 92, 246, 0.25)",
+                    "0 0 50px 20px rgba(139, 92, 246, 0.4)",
+                    "0 0 30px 10px rgba(139, 92, 246, 0.25)",
                   ],
                 }}
                 transition={{
@@ -284,7 +261,7 @@ export function ThreePillarsSection() {
                   ease: "easeInOut",
                 }}
               >
-                <EverperformIcon size={36} />
+                <EverperformIcon size={48} />
               </motion.div>
             </motion.div>
           </div>
