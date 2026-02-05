@@ -52,7 +52,59 @@ const interests = [
   { id: "roi", label: "ROI Analysis" },
 ];
 
-function HubSpotMeetingsEmbed() {
+const interestMapping: Record<string, string> = {
+  performance: "performance_intelligence",
+  wellbeing: "wellbeing_analytics",
+  compliance: "whs_compliance",
+  ai: "ai_&_predictive_analytics",
+  roi: "roi_analysis",
+};
+
+interface HubSpotMeetingsEmbedProps {
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  company?: string;
+  jobTitle?: string;
+  companySize?: string;
+  phone?: string | null;
+  message?: string | null;
+  interests?: string[];
+}
+
+function HubSpotMeetingsEmbed({
+  firstName,
+  lastName,
+  email,
+  company,
+  jobTitle,
+  companySize,
+  phone,
+  message,
+  interests = [],
+}: HubSpotMeetingsEmbedProps) {
+  const meetingUrl = useMemo(() => {
+    const params = new URLSearchParams();
+    params.set("embed", "true");
+    
+    if (firstName) params.set("firstname", firstName);
+    if (lastName) params.set("lastname", lastName);
+    if (email) params.set("email", email);
+    if (company) params.set("company", company);
+    if (jobTitle) params.set("jobtitle", jobTitle);
+    if (companySize) params.set("company_size", companySize);
+    if (phone) params.set("phone", phone);
+    if (message) params.set("additional_notes", message);
+    
+    const mappedInterests = interests
+      .map(i => interestMapping[i])
+      .filter(Boolean)
+      .join(",");
+    if (mappedInterests) params.set("interested_in", mappedInterests);
+    
+    return `https://meetings-ap1.hubspot.com/alan-antar?${params.toString()}`;
+  }, [firstName, lastName, email, company, jobTitle, companySize, phone, message, interests]);
+
   useEffect(() => {
     const script = document.createElement("script");
     script.src = "https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js";
@@ -68,7 +120,7 @@ function HubSpotMeetingsEmbed() {
   return (
     <div 
       className="meetings-iframe-container min-h-[500px] rounded-lg overflow-hidden"
-      data-src="https://meetings-ap1.hubspot.com/alan-antar?embed=true"
+      data-src={meetingUrl}
       data-testid="hubspot-meetings-embed"
     />
   );
@@ -532,7 +584,17 @@ export default function Demo() {
                             </div>
                             
                             {/* HubSpot Meetings Embed */}
-                            <HubSpotMeetingsEmbed />
+                            <HubSpotMeetingsEmbed 
+                              firstName={watchedFields.firstName}
+                              lastName={watchedFields.lastName}
+                              email={watchedFields.email}
+                              company={watchedFields.company}
+                              jobTitle={watchedFields.jobTitle}
+                              companySize={watchedFields.companySize}
+                              phone={watchedFields.phone}
+                              message={watchedFields.message}
+                              interests={watchedFields.interests}
+                            />
                             
                             <div className="mt-4 text-center">
                               <Button onClick={handleReset} variant="ghost" size="sm" data-testid="button-submit-another">
