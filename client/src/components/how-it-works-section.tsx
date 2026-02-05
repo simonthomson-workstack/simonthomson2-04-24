@@ -51,7 +51,8 @@ function EverperformIcon({ size = 48 }: { size?: number }) {
   );
 }
 
-const flowPath = "M150 150 C150 80 200 40 350 40 L450 40 C600 40 650 80 650 150 C650 220 600 260 450 260 L350 260 C200 260 150 220 150 150";
+const straightFlowPath = "M80 150 L320 150 L480 150 L720 150";
+const animationDuration = 4;
 
 export function HowItWorksSection() {
   return (
@@ -75,196 +76,168 @@ export function HowItWorksSection() {
         {/* Main content - Chart and Cards in a row */}
         <div className="grid lg:grid-cols-[1fr_320px] gap-8 items-center max-w-6xl mx-auto">
           {/* Left - Animated Flow Diagram */}
-          <div className="relative h-72 md:h-96">
+          <div className="relative h-72 md:h-80">
             {/* Flow diagram SVG */}
             <svg viewBox="0 0 800 300" className="w-full h-full" fill="none" preserveAspectRatio="xMidYMid meet">
-              {/* Main loop path - rounded rectangle shape */}
+              {/* Main straight line path */}
               <path
-                d={flowPath}
+                d={straightFlowPath}
                 stroke="currentColor"
-                strokeWidth="4"
+                strokeWidth="3"
                 strokeOpacity="0.15"
                 fill="none"
                 strokeLinecap="round"
               />
               
-              {/* Animated flowing dots on path */}
+              {/* Animated pulsing dot traveling the path */}
               <motion.circle
-                r="6"
+                r="8"
                 fill="hsl(var(--primary))"
                 animate={{
                   offsetDistance: ["0%", "100%"],
                 }}
                 transition={{
-                  duration: 10,
+                  duration: animationDuration,
                   repeat: Infinity,
-                  ease: "linear",
+                  ease: "easeInOut",
+                  repeatDelay: 1,
                 }}
                 style={{
-                  offsetPath: `path('${flowPath}')`,
-                }}
-              />
-              <motion.circle
-                r="6"
-                fill="hsl(var(--primary))"
-                animate={{
-                  offsetDistance: ["33%", "133%"],
-                }}
-                transition={{
-                  duration: 10,
-                  repeat: Infinity,
-                  ease: "linear",
-                }}
-                style={{
-                  offsetPath: `path('${flowPath}')`,
-                }}
-              />
-              <motion.circle
-                r="6"
-                fill="hsl(var(--primary))"
-                animate={{
-                  offsetDistance: ["66%", "166%"],
-                }}
-                transition={{
-                  duration: 10,
-                  repeat: Infinity,
-                  ease: "linear",
-                }}
-                style={{
-                  offsetPath: `path('${flowPath}')`,
+                  offsetPath: `path('${straightFlowPath}')`,
+                  filter: "drop-shadow(0 0 8px hsl(var(--primary)))",
                 }}
               />
               
-              {/* Connecting lines extending outward */}
-              <line x1="50" y1="150" x2="130" y2="150" stroke="currentColor" strokeWidth="2" strokeOpacity="0.1" strokeDasharray="4 4" />
-              <line x1="670" y1="150" x2="750" y2="150" stroke="currentColor" strokeWidth="2" strokeOpacity="0.1" strokeDasharray="4 4" />
-              <line x1="400" y1="0" x2="400" y2="30" stroke="currentColor" strokeWidth="2" strokeOpacity="0.1" strokeDasharray="4 4" />
-              <line x1="400" y1="270" x2="400" y2="300" stroke="currentColor" strokeWidth="2" strokeOpacity="0.1" strokeDasharray="4 4" />
-            </svg>
-            
-            {/* Center - Everperform Icon with pulse */}
-            <motion.div 
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-2xl bg-background border-2 border-border shadow-lg flex items-center justify-center"
-              animate={{
-                scale: [1, 1.05, 1],
-                boxShadow: [
-                  "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
-                  "0 20px 25px -5px rgba(0, 0, 0, 0.15)",
-                  "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
-                ],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            >
-              <EverperformIcon size={56} />
-            </motion.div>
-            
-            {/* Data source node - left with pulse */}
-            <motion.div 
-              className="absolute left-[15%] top-1/2 -translate-y-1/2 w-14 h-14 rounded-xl bg-primary flex items-center justify-center shadow-lg"
-              animate={{
-                scale: [1, 1.1, 1],
-                opacity: [0.9, 1, 0.9],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: 0,
-              }}
-            >
-              <Database className="h-6 w-6 text-white" />
-            </motion.div>
-            
-            {/* Check node - top left with bounce */}
-            <motion.div 
-              className="absolute left-[32%] top-[15%] w-8 h-8 rounded-full bg-green-500 flex items-center justify-center shadow-md"
-              animate={{
-                scale: [1, 1.15, 1],
-                y: [0, -3, 0],
-              }}
-              transition={{
-                duration: 2.5,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: 0.5,
-              }}
-            >
-              <CheckCircle className="h-4 w-4 text-white" />
-            </motion.div>
-            
-            {/* AI node - top with glow pulse */}
-            <motion.div 
-              className="absolute left-1/2 -translate-x-1/2 top-[5%] w-10 h-10 rounded-lg bg-violet-500 flex items-center justify-center shadow-md"
-              animate={{
-                scale: [1, 1.1, 1],
-                boxShadow: [
-                  "0 4px 6px -1px rgba(139, 92, 246, 0.3)",
-                  "0 10px 15px -3px rgba(139, 92, 246, 0.5)",
-                  "0 4px 6px -1px rgba(139, 92, 246, 0.3)",
-                ],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: 1,
-              }}
-            >
-              <Brain className="h-5 w-5 text-white" />
-            </motion.div>
-            
-            {/* Insights node - right with pulse */}
-            <motion.div 
-              className="absolute right-[15%] top-1/2 -translate-y-1/2 w-14 h-14 rounded-xl bg-background border-2 border-border flex items-center justify-center shadow-lg"
-              animate={{
-                scale: [1, 1.08, 1],
-                borderColor: ["hsl(var(--border))", "hsl(var(--primary) / 0.5)", "hsl(var(--border))"],
-              }}
-              transition={{
-                duration: 2.5,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: 1.5,
-              }}
-            >
-              <motion.div
-                animate={{ rotate: [0, 5, -5, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <LineChart className="h-6 w-6 text-amber-500" />
-              </motion.div>
-            </motion.div>
-            
-            {/* Bottom node with pulse */}
-            <motion.div 
-              className="absolute left-1/2 -translate-x-1/2 bottom-[5%] w-8 h-8 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center"
-              animate={{
-                scale: [1, 1.2, 1],
-                opacity: [0.7, 1, 0.7],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: 2,
-              }}
-            >
-              <motion.div 
-                className="w-3 h-3 rounded-full bg-primary"
+              {/* Trailing glow effect */}
+              <motion.circle
+                r="12"
+                fill="hsl(var(--primary))"
+                opacity={0.3}
                 animate={{
-                  scale: [1, 1.3, 1],
+                  offsetDistance: ["0%", "100%"],
                 }}
                 transition={{
-                  duration: 1.5,
+                  duration: animationDuration,
                   repeat: Infinity,
                   ease: "easeInOut",
+                  repeatDelay: 1,
+                  delay: 0.05,
+                }}
+                style={{
+                  offsetPath: `path('${straightFlowPath}')`,
                 }}
               />
+              
+              {/* Second trailing dot */}
+              <motion.circle
+                r="5"
+                fill="hsl(var(--primary))"
+                opacity={0.5}
+                animate={{
+                  offsetDistance: ["0%", "100%"],
+                }}
+                transition={{
+                  duration: animationDuration,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  repeatDelay: 1,
+                  delay: 0.1,
+                }}
+                style={{
+                  offsetPath: `path('${straightFlowPath}')`,
+                }}
+              />
+            </svg>
+            
+            {/* Data source node - left (Server/Database) */}
+            <motion.div 
+              className="absolute left-[8%] top-1/2 -translate-y-1/2 w-16 h-16 rounded-xl bg-primary flex items-center justify-center shadow-lg"
+              animate={{
+                scale: [1, 1.08, 1],
+              }}
+              transition={{
+                duration: animationDuration + 1,
+                repeat: Infinity,
+                ease: "easeInOut",
+                times: [0, 0.15, 0.3],
+              }}
+            >
+              <Database className="h-7 w-7 text-white" />
             </motion.div>
+            
+            {/* Center - Everperform Icon */}
+            <motion.div 
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-2xl bg-background border-2 border-border shadow-lg flex items-center justify-center"
+              animate={{
+                scale: [1, 1, 1.1, 1.1, 1],
+                borderColor: [
+                  "hsl(var(--border))",
+                  "hsl(var(--border))",
+                  "hsl(var(--primary) / 0.5)",
+                  "hsl(var(--primary) / 0.5)",
+                  "hsl(var(--border))",
+                ],
+              }}
+              transition={{
+                duration: animationDuration + 1,
+                repeat: Infinity,
+                ease: "easeInOut",
+                times: [0, 0.35, 0.45, 0.55, 0.7],
+              }}
+            >
+              <EverperformIcon size={48} />
+            </motion.div>
+            
+            {/* Insights node - right (Chart) */}
+            <motion.div 
+              className="absolute right-[8%] top-1/2 -translate-y-1/2 w-16 h-16 rounded-xl bg-background border-2 border-border flex items-center justify-center shadow-lg"
+              animate={{
+                scale: [1, 1, 1, 1.1, 1],
+                borderColor: [
+                  "hsl(var(--border))",
+                  "hsl(var(--border))",
+                  "hsl(var(--border))",
+                  "hsl(var(--amber-500) / 0.5)",
+                  "hsl(var(--border))",
+                ],
+              }}
+              transition={{
+                duration: animationDuration + 1,
+                repeat: Infinity,
+                ease: "easeInOut",
+                times: [0, 0.6, 0.75, 0.85, 1],
+              }}
+            >
+              <LineChart className="h-7 w-7 text-amber-500" />
+            </motion.div>
+            
+            {/* Check icon - appears at end of animation */}
+            <motion.div 
+              className="absolute right-[5%] top-[25%] w-10 h-10 rounded-full bg-green-500 flex items-center justify-center shadow-lg"
+              animate={{
+                scale: [0, 0, 0, 1.2, 1],
+                opacity: [0, 0, 0, 1, 1],
+              }}
+              transition={{
+                duration: animationDuration + 1,
+                repeat: Infinity,
+                ease: "easeOut",
+                times: [0, 0.7, 0.8, 0.9, 1],
+              }}
+            >
+              <CheckCircle className="h-5 w-5 text-white" />
+            </motion.div>
+            
+            {/* Labels below icons */}
+            <div className="absolute left-[8%] top-[68%] -translate-x-1/2 text-center">
+              <p className="text-xs text-muted-foreground font-medium">Data Sources</p>
+            </div>
+            <div className="absolute left-1/2 top-[68%] -translate-x-1/2 text-center">
+              <p className="text-xs text-muted-foreground font-medium">Everperform AI</p>
+            </div>
+            <div className="absolute right-[8%] top-[68%] translate-x-1/2 text-center">
+              <p className="text-xs text-muted-foreground font-medium">Insights</p>
+            </div>
           </div>
           
           {/* Right - Step Cards stacked */}
