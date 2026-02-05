@@ -242,22 +242,13 @@ export default function Demo() {
         {/* Main Interactive Section */}
         <section className="py-8 md:py-12">
           <div className="container px-4 md:px-6">
-            <motion.div 
-              className="grid gap-6 lg:gap-8"
-              animate={{
-                gridTemplateColumns: mutation.isSuccess 
-                  ? "1fr 2fr"  // Shrink preview, expand calendar
-                  : "2fr 1fr"  // Normal: large preview, small form
-              }}
-              transition={{ duration: 0.5, ease: "easeInOut" }}
-              style={{ display: "grid" }}
-            >
-              {/* Left: Demo Preview - Shrinks on success */}
+            <div className="grid lg:grid-cols-3 gap-6 lg:gap-8">
+              {/* Left: Demo Preview */}
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6 }}
-                className="order-2 lg:order-1"
+                className="lg:col-span-2 order-2 lg:order-1"
               >
                 <Card className="overflow-hidden shadow-soft">
                   {/* Demo Header */}
@@ -292,12 +283,12 @@ export default function Demo() {
                 </Card>
               </motion.div>
 
-              {/* Right: Two-Step Forms / Calendar - Expands on success */}
+              {/* Right: Two-Step Forms / Calendar */}
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="order-1 lg:order-2 space-y-4"
+                className="lg:col-span-1 order-1 lg:order-2 space-y-4"
               >
                 {/* Step Indicator */}
                 <div className="flex items-center gap-2 px-1">
@@ -617,7 +608,7 @@ export default function Demo() {
                   </form>
                 </Form>
               </motion.div>
-            </motion.div>
+            </div>
           </div>
         </section>
       </main>
