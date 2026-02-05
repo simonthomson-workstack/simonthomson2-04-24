@@ -155,11 +155,9 @@ export function PlatformSection() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
             >
-              {/* Clean Hero Area */}
-              <div className="relative bg-slate-950 text-white overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900 to-slate-950" />
-                
-                <div className="relative container px-4 md:px-6 py-24 md:py-32 lg:py-40">
+              {/* Hero Area */}
+              <div className="relative py-24 md:py-32 lg:py-40">
+                <div className="container px-4 md:px-6">
                   {/* Mobile tab selector */}
                   <div className="lg:hidden flex gap-2 mb-8 overflow-x-auto pb-2">
                     {platformTabs.map((tab) => (
@@ -185,15 +183,15 @@ export function PlatformSection() {
                   >
                     <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
                       {activeContent.title.split(" ")[0]}.{" "}
-                      <span className="text-white/60">
+                      <span className="text-muted-foreground">
                         {activeContent.title.split(" ").slice(1).join(" ")}
                       </span>
                     </h2>
-                    <p className="text-lg md:text-xl text-white/60 mb-8 max-w-2xl">
+                    <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl">
                       {activeContent.description}
                     </p>
                     <Link href="/demo">
-                      <Button variant="outline" className="gap-2 border-white/20 text-white hover:bg-white/10" data-testid={`button-learn-${activeTab}`}>
+                      <Button variant="outline" className="gap-2" data-testid={`button-learn-${activeTab}`}>
                         Learn more
                         <ArrowRight className="h-4 w-4" />
                       </Button>
