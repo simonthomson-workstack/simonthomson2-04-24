@@ -83,9 +83,7 @@ export function HeroSection() {
                   <span className="bg-gradient-to-r from-white via-white/90 to-white/70 bg-clip-text text-transparent">
                     Performance
                   </span>{" "}
-                  <span className="text-white/60">
-                    through insight.
-                  </span>
+                  through <span className="text-glimmer">insight.</span>
                 </motion.h1>
 
                 <motion.p
@@ -203,9 +201,7 @@ export function HeroSection() {
                 <span className="bg-gradient-to-r from-white via-white/90 to-white/70 bg-clip-text text-transparent">
                   Performance
                 </span>{" "}
-                <span className="text-white/60">
-                  through insight.
-                </span>
+                through <span className="text-glimmer">insight.</span>
               </motion.h1>
 
               {/* Subtitle */}
