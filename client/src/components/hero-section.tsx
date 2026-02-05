@@ -98,34 +98,6 @@ export function HeroSection() {
                   Trust builds psychological safety. Safety builds engagement and wellbeing. Engagement drives productivity.
                 </motion.p>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.4 }}
-                  className="flex flex-col sm:flex-row gap-2"
-                >
-                  <Link href="/demo">
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="gap-2 border-white/30 text-white backdrop-blur-sm"
-                      data-testid="button-hero-schedule"
-                    >
-                      <span className="line-through opacity-70">Schedule a demo</span>
-                    </Button>
-                  </Link>
-                  <Link href="/demo">
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      className="gap-2"
-                      data-testid="button-hero-create-demo"
-                    >
-                      Create your demo
-                      <ArrowRight className="h-4 w-4" />
-                    </Button>
-                  </Link>
-                </motion.div>
               </div>
 
               {/* Right side - Compact demo preview */}
@@ -134,20 +106,22 @@ export function HeroSection() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8, delay: 0.3 }}
                 className="w-full lg:w-[480px] flex-shrink-0"
-                onClick={() => setIsExpanded(true)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setIsExpanded(true);
-                  }
-                }}
-                aria-label="Click to expand demo preview"
-                data-testid="demo-preview-compact"
               >
-                <div className="relative cursor-pointer group">
-                  <div className="relative rounded-xl overflow-hidden border border-white/20 shadow-xl transition-opacity duration-300 group-hover:opacity-90">
+                <div 
+                  className="relative cursor-pointer group"
+                  onClick={() => setIsExpanded(true)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setIsExpanded(true);
+                    }
+                  }}
+                  aria-label="Click to expand demo preview"
+                  data-testid="demo-preview-compact"
+                >
+                  <div className="relative rounded-xl overflow-hidden border border-primary/30 shadow-xl transition-opacity duration-300 group-hover:opacity-90">
                     <video
                       src={heroVideo}
                       autoPlay
@@ -155,17 +129,29 @@ export function HeroSection() {
                       muted
                       playsInline
                       className="w-full aspect-video object-cover"
+                      style={{ filter: 'saturate(1.1) hue-rotate(-10deg)' }}
                     />
-                    <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-                      <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                    <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-primary/20 group-hover:opacity-50 transition-opacity flex items-center justify-center">
+                      <div className="w-12 h-12 rounded-full bg-primary/30 backdrop-blur-sm flex items-center justify-center border border-primary/40">
                         <Play className="w-5 h-5 text-white fill-white" />
                       </div>
                     </div>
                   </div>
-                  <p className="text-xs text-white/50 text-center mt-3">
+                  <p className="text-xs text-white/50 text-center mt-2">
                     Click to expand demo
                   </p>
                 </div>
+                <Link href="/demo" className="block mt-3">
+                  <Button
+                    size="default"
+                    variant="secondary"
+                    className="w-full gap-2"
+                    data-testid="button-hero-create-demo"
+                  >
+                    Create your demo
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </Link>
               </motion.div>
             </motion.div>
           ) : (
@@ -233,23 +219,37 @@ export function HeroSection() {
                 Trust builds psychological safety. Safety builds engagement and wellbeing. Engagement drives productivity. Together, they create sustainable performance with fewer risks.
               </motion.p>
 
-              {/* CTA Buttons */}
+              {/* Video/Product Preview - Expanded */}
+              <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.4 }}
+                style={{ scale: videoScale }}
+                className="relative max-w-4xl mx-auto origin-top mb-6"
+                data-testid="demo-preview-expanded"
+              >
+                <div className="relative rounded-2xl overflow-hidden border border-primary/30 shadow-2xl">
+                  <video
+                    src={heroVideo}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full aspect-video object-cover"
+                    style={{ filter: 'saturate(1.1) hue-rotate(-10deg)' }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-primary/20 pointer-events-none" />
+                </div>
+                <div className="absolute -bottom-20 left-1/2 -translate-x-1/2 w-3/4 h-40 bg-primary/30 rounded-full blur-[80px]" />
+              </motion.div>
+
+              {/* CTA Button */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-                className="flex flex-col sm:flex-row gap-4 justify-start mb-8"
+                transition={{ duration: 0.6, delay: 0.5 }}
+                className="flex justify-center mb-8"
               >
-                <Link href="/demo">
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="gap-2 border-white/30 text-white backdrop-blur-sm"
-                    data-testid="button-hero-schedule-expanded"
-                  >
-                    <span className="line-through opacity-70">Schedule a demo</span>
-                  </Button>
-                </Link>
                 <Link href="/demo">
                   <Button
                     size="lg"
@@ -261,28 +261,6 @@ export function HeroSection() {
                     <ArrowRight className="h-5 w-5" />
                   </Button>
                 </Link>
-              </motion.div>
-
-              {/* Video/Product Preview - Expanded */}
-              <motion.div
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.5 }}
-                style={{ scale: videoScale }}
-                className="relative max-w-4xl mx-auto origin-top"
-                data-testid="demo-preview-expanded"
-              >
-                <div className="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl">
-                  <video
-                    src={heroVideo}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="w-full aspect-video object-cover"
-                  />
-                </div>
-                <div className="absolute -bottom-20 left-1/2 -translate-x-1/2 w-3/4 h-40 bg-primary/30 rounded-full blur-[80px]" />
               </motion.div>
 
               {/* Trust Logos */}
