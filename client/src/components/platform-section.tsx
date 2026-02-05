@@ -110,19 +110,7 @@ export function PlatformSection() {
   const activeContent = platformTabs.find(t => t.id === activeTab) || platformTabs[0];
   
   return (
-    <section id="platform" className="relative overflow-hidden">
-      {/* Dynamic gradient background */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activeTab}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.5 }}
-          className={`absolute inset-0 bg-gradient-to-br ${activeContent.gradient}`}
-        />
-      </AnimatePresence>
-      
+    <section id="platform" className="relative overflow-hidden bg-background">
       <div className="flex min-h-screen">
         {/* Sticky Side Navigation */}
         <div className="hidden lg:block w-64 flex-shrink-0 border-r border-border/50">
@@ -167,14 +155,9 @@ export function PlatformSection() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
             >
-              {/* Dark Hero Area */}
+              {/* Clean Hero Area */}
               <div className="relative bg-slate-950 text-white overflow-hidden">
-                {/* Gradient overlay */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${activeContent.gradient} opacity-30`} />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/50" />
-                
-                {/* Subtle light effect */}
-                <div className="absolute top-0 left-1/4 w-[600px] h-[400px] bg-gradient-to-br from-amber-500/20 via-orange-500/10 to-transparent blur-[100px] rounded-full" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900 to-slate-950" />
                 
                 <div className="relative container px-4 md:px-6 py-24 md:py-32 lg:py-40">
                   {/* Mobile tab selector */}
