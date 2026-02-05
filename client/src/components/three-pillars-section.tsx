@@ -1,38 +1,5 @@
-import { motion, useAnimationFrame, useMotionValue, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 import { Activity, Heart, Shield } from "lucide-react";
-
-function EverperformIcon({ size = 48 }: { size?: number }) {
-  return (
-    <svg 
-      width={size} 
-      height={size} 
-      viewBox="0 0 32 32" 
-      fill="none" 
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <defs>
-        <linearGradient id="pillarsLogoGradient" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#7C3AED" />
-          <stop offset="50%" stopColor="#8B5CF6" />
-          <stop offset="100%" stopColor="#A78BFA" />
-        </linearGradient>
-      </defs>
-      <circle 
-        cx="16" 
-        cy="16" 
-        r="12" 
-        stroke="url(#pillarsLogoGradient)" 
-        strokeWidth="7" 
-        fill="none"
-      />
-    </svg>
-  );
-}
-
-const SPHERE_RADIUS = 140;
-const ORBIT_RADIUS = 180;
-const ORBIT_SPEED = 0.2;
 
 const pillarsData = [
   {
@@ -40,135 +7,25 @@ const pillarsData = [
     label: "Performance",
     subtitle: "Measurable outcomes",
     icon: Activity,
-    startAngle: -90,
   },
   {
     id: "wellbeing",
     label: "Wellbeing",
     subtitle: "Human sustainability",
     icon: Heart,
-    startAngle: 30,
   },
   {
     id: "compliance",
     label: "Compliance",
     subtitle: "Organisational trust",
     icon: Shield,
-    startAngle: 150,
   },
 ];
-
-function OrbitingSphere({ 
-  pillar, 
-  index 
-}: { 
-  pillar: typeof pillarsData[0]; 
-  index: number;
-}) {
-  const angle = useMotionValue(pillar.startAngle * (Math.PI / 180));
-  const timeRef = useRef(0);
-
-  useAnimationFrame((t) => {
-    const deltaTime = (t - timeRef.current) / 1000;
-    timeRef.current = t;
-    angle.set(angle.get() + ORBIT_SPEED * deltaTime);
-  });
-
-  const cx = useTransform(() => {
-    return Math.cos(angle.get()) * ORBIT_RADIUS;
-  });
-
-  const cy = useTransform(() => {
-    return Math.sin(angle.get()) * ORBIT_RADIUS;
-  });
-
-  const labelX = useTransform(() => {
-    const labelDistance = ORBIT_RADIUS + SPHERE_RADIUS + 30;
-    return Math.cos(angle.get()) * labelDistance;
-  });
-
-  const labelY = useTransform(() => {
-    const labelDistance = ORBIT_RADIUS + SPHERE_RADIUS + 30;
-    return Math.sin(angle.get()) * labelDistance;
-  });
-
-  return (
-    <>
-      <motion.line
-        x1="0"
-        y1="0"
-        x2={cx}
-        y2={cy}
-        stroke="#60a5fa"
-        strokeWidth="1"
-        strokeOpacity="0.4"
-        strokeDasharray="4 4"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: index * 0.2 }}
-      />
-      
-      <motion.circle
-        cx={cx}
-        cy={cy}
-        r={SPHERE_RADIUS}
-        fill="url(#sphereGradient)"
-        fillOpacity={0.7}
-        filter="url(#sphereGlow)"
-        initial={{ opacity: 0, scale: 0 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.6, delay: index * 0.2 }}
-        data-testid={`sphere-pillar-${pillar.id}`}
-      />
-      
-      <motion.circle
-        cx={cx}
-        cy={cy}
-        r={SPHERE_RADIUS}
-        fill="none"
-        stroke="#60a5fa"
-        strokeWidth="2"
-        strokeOpacity={0.3}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: index * 0.2 }}
-      />
-
-      <motion.foreignObject
-        x={-120}
-        y={-35}
-        width={240}
-        height={70}
-        style={{
-          x: labelX,
-          y: labelY,
-          overflow: 'visible',
-        }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
-      >
-        <div 
-          className="flex flex-col items-center text-center pointer-events-none"
-          style={{ transform: 'translate(-50%, -50%)' }}
-          data-testid={`label-pillar-${pillar.id}`}
-        >
-          <h3 className="text-lg md:text-xl font-bold whitespace-nowrap" data-testid={`text-pillar-${pillar.id}`}>
-            {pillar.label}
-          </h3>
-          <p className="text-sm md:text-base text-muted-foreground whitespace-nowrap" data-testid={`text-pillar-subtitle-${pillar.id}`}>
-            {pillar.subtitle}
-          </p>
-        </div>
-      </motion.foreignObject>
-    </>
-  );
-}
 
 export function ThreePillarsSection() {
   return (
     <section className="relative py-12 md:py-16 overflow-hidden bg-background">
-      <div className="container px-4 md:px-6 relative z-10 pl-[14px] pr-[14px]">
+      <div className="container px-4 md:px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -187,61 +44,150 @@ export function ThreePillarsSection() {
           </p>
         </motion.div>
 
-        <div className="relative max-w-5xl mx-auto">
-          <div className="relative h-[500px] md:h-[600px]">
+        {/* Static Venn Diagram */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="relative max-w-2xl mx-auto"
+        >
+          <div className="relative aspect-square max-w-[500px] mx-auto" data-testid="diagram-venn-pillars">
             <svg 
-              viewBox="-500 -500 1000 1000" 
+              viewBox="0 0 400 400" 
               className="w-full h-full"
-              style={{ overflow: 'visible' }}
             >
+              {/* Circle definitions with blend mode for overlapping effect */}
               <defs>
-                <radialGradient id="sphereGradient" cx="30%" cy="30%" r="70%">
-                  <stop offset="0%" stopColor="#93c5fd" stopOpacity="1" />
-                  <stop offset="50%" stopColor="#3b82f6" stopOpacity="0.9" />
-                  <stop offset="100%" stopColor="#1e40af" stopOpacity="0.8" />
-                </radialGradient>
-                <filter id="sphereGlow" x="-50%" y="-50%" width="200%" height="200%">
-                  <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+                <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="2" result="blur"/>
                   <feMerge>
-                    <feMergeNode in="coloredBlur"/>
-                    <feMergeNode in="SourceGraphic"/>
-                  </feMerge>
-                </filter>
-                <filter id="centerGlow" x="-100%" y="-100%" width="300%" height="300%">
-                  <feGaussianBlur stdDeviation="12" result="coloredBlur"/>
-                  <feMerge>
-                    <feMergeNode in="coloredBlur"/>
+                    <feMergeNode in="blur"/>
                     <feMergeNode in="SourceGraphic"/>
                   </feMerge>
                 </filter>
               </defs>
 
-              {pillarsData.map((pillar, index) => (
-                <OrbitingSphere key={pillar.id} pillar={pillar} index={index} />
-              ))}
+              {/* Performance circle - top center */}
+              <circle
+                cx="200"
+                cy="140"
+                r="110"
+                fill="#818cf8"
+                fillOpacity="0.7"
+                data-testid="circle-pillar-performance"
+              />
+              
+              {/* Wellbeing circle - bottom left */}
+              <circle
+                cx="140"
+                cy="250"
+                r="110"
+                fill="#818cf8"
+                fillOpacity="0.7"
+                data-testid="circle-pillar-wellbeing"
+              />
+              
+              {/* Compliance circle - bottom right */}
+              <circle
+                cx="260"
+                cy="250"
+                r="110"
+                fill="#818cf8"
+                fillOpacity="0.7"
+                data-testid="circle-pillar-compliance"
+              />
 
-              <motion.circle
-                cx="0"
-                cy="0"
-                r="45"
+              {/* Center white ring */}
+              <circle
+                cx="200"
+                cy="210"
+                r="18"
                 fill="none"
                 stroke="white"
-                strokeWidth="12"
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
+                strokeWidth="8"
+                filter="url(#softGlow)"
+                data-testid="circle-center-ring"
               />
-            </svg>
 
+              {/* Performance label */}
+              <text
+                x="200"
+                y="115"
+                textAnchor="middle"
+                fill="white"
+                fontWeight="bold"
+                style={{ fontSize: '22px' }}
+                data-testid="text-pillar-performance"
+              >
+                Performance
+              </text>
+              <text
+                x="200"
+                y="140"
+                textAnchor="middle"
+                fill="rgba(255, 255, 255, 0.8)"
+                style={{ fontSize: '14px' }}
+                data-testid="text-pillar-subtitle-performance"
+              >
+                Measurable outcomes
+              </text>
+
+              {/* Wellbeing label */}
+              <text
+                x="115"
+                y="260"
+                textAnchor="middle"
+                fill="white"
+                fontWeight="bold"
+                style={{ fontSize: '22px' }}
+                data-testid="text-pillar-wellbeing"
+              >
+                Wellbeing
+              </text>
+              <text
+                x="115"
+                y="285"
+                textAnchor="middle"
+                fill="rgba(255, 255, 255, 0.8)"
+                style={{ fontSize: '14px' }}
+                data-testid="text-pillar-subtitle-wellbeing"
+              >
+                Human sustainability
+              </text>
+
+              {/* Compliance label */}
+              <text
+                x="285"
+                y="260"
+                textAnchor="middle"
+                fill="white"
+                fontWeight="bold"
+                style={{ fontSize: '22px' }}
+                data-testid="text-pillar-compliance"
+              >
+                Compliance
+              </text>
+              <text
+                x="285"
+                y="285"
+                textAnchor="middle"
+                fill="rgba(255, 255, 255, 0.8)"
+                style={{ fontSize: '14px' }}
+                data-testid="text-pillar-subtitle-compliance"
+              >
+                Organisational trust
+              </text>
+            </svg>
           </div>
-        </div>
+        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-3 md:mt-5 grid md:grid-cols-3 gap-6 md:gap-8 max-w-4xl mx-auto"
+          className="mt-8 md:mt-12 grid md:grid-cols-3 gap-6 md:gap-8 max-w-4xl mx-auto"
         >
           {pillarsData.map((pillar, index) => (
             <motion.div
