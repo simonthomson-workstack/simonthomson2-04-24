@@ -1,6 +1,7 @@
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { HeroSection } from "@/components/hero-section";
+import { ThreePillarsSection } from "@/components/three-pillars-section";
 import { HowItWorksSection } from "@/components/how-it-works-section";
 import { StatsSection } from "@/components/stats-section";
 import { PlatformSection } from "@/components/platform-section";
@@ -28,6 +29,7 @@ export default function Home() {
       <Navigation />
       <main className="flex-1">
         <HeroSection />
+        <ThreePillarsSection />
         <HowItWorksSection />
         <StatsSection />
         <PlatformSection />
