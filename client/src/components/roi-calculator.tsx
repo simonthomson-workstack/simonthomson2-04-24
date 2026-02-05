@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { TrendingUp, DollarSign, Users, Clock, ArrowRight, Sparkles, UserMinus, AlertTriangle, TrendingDown, Brain } from "lucide-react";
+import { TrendingUp, DollarSign, Users, Clock, ArrowRight, Sparkles, UserMinus, AlertTriangle, TrendingDown, Brain, ExternalLink } from "lucide-react";
 import { Link } from "wouter";
 
 const formatCurrency = (value: number) => {
@@ -236,6 +236,12 @@ export function ROICalculator() {
                 <p className="text-[10px] text-muted-foreground/60 mt-0.5">{stat.source}</p>
               </Card>
             ))}
+          </div>
+          <div className="text-center mt-4">
+            <Link href="/workforce-insights" className="inline-flex items-center gap-1 text-sm text-primary hover:underline" data-testid="link-workforce-insights">
+              View detailed research insights
+              <ExternalLink className="h-3 w-3" />
+            </Link>
           </div>
         </motion.div>
         
