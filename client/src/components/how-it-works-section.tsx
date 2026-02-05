@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { Database, Brain, LineChart, CheckCircle } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
@@ -50,6 +51,8 @@ function EverperformIcon({ size = 48 }: { size?: number }) {
   );
 }
 
+const flowPath = "M150 150 C150 80 200 40 350 40 L450 40 C600 40 650 80 650 150 C650 220 600 260 450 260 L350 260 C200 260 150 220 150 150";
+
 export function HowItWorksSection() {
   return (
     <section className="py-24 md:py-32 bg-muted/30 relative overflow-hidden">
@@ -71,13 +74,13 @@ export function HowItWorksSection() {
         
         {/* Main content - Chart and Cards in a row */}
         <div className="grid lg:grid-cols-[1fr_320px] gap-8 items-center max-w-6xl mx-auto">
-          {/* Left - Static Flow Diagram */}
+          {/* Left - Animated Flow Diagram */}
           <div className="relative h-72 md:h-96">
             {/* Flow diagram SVG */}
             <svg viewBox="0 0 800 300" className="w-full h-full" fill="none" preserveAspectRatio="xMidYMid meet">
               {/* Main loop path - rounded rectangle shape */}
               <path
-                d="M150 150 C150 80 200 40 350 40 L450 40 C600 40 650 80 650 150 C650 220 600 260 450 260 L350 260 C200 260 150 220 150 150"
+                d={flowPath}
                 stroke="currentColor"
                 strokeWidth="4"
                 strokeOpacity="0.15"
@@ -85,14 +88,52 @@ export function HowItWorksSection() {
                 strokeLinecap="round"
               />
               
-              {/* Static dots along the path */}
-              <circle cx="200" cy="70" r="4" fill="hsl(var(--primary))" opacity="0.6" />
-              <circle cx="350" cy="40" r="4" fill="hsl(var(--primary))" opacity="0.6" />
-              <circle cx="500" cy="70" r="4" fill="hsl(var(--primary))" opacity="0.6" />
-              <circle cx="600" cy="150" r="4" fill="hsl(var(--primary))" opacity="0.6" />
-              <circle cx="500" cy="230" r="4" fill="hsl(var(--primary))" opacity="0.6" />
-              <circle cx="350" cy="260" r="4" fill="hsl(var(--primary))" opacity="0.6" />
-              <circle cx="200" cy="230" r="4" fill="hsl(var(--primary))" opacity="0.6" />
+              {/* Animated flowing dots on path */}
+              <motion.circle
+                r="6"
+                fill="hsl(var(--primary))"
+                animate={{
+                  offsetDistance: ["0%", "100%"],
+                }}
+                transition={{
+                  duration: 10,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+                style={{
+                  offsetPath: `path('${flowPath}')`,
+                }}
+              />
+              <motion.circle
+                r="6"
+                fill="hsl(var(--primary))"
+                animate={{
+                  offsetDistance: ["33%", "133%"],
+                }}
+                transition={{
+                  duration: 10,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+                style={{
+                  offsetPath: `path('${flowPath}')`,
+                }}
+              />
+              <motion.circle
+                r="6"
+                fill="hsl(var(--primary))"
+                animate={{
+                  offsetDistance: ["66%", "166%"],
+                }}
+                transition={{
+                  duration: 10,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+                style={{
+                  offsetPath: `path('${flowPath}')`,
+                }}
+              />
               
               {/* Connecting lines extending outward */}
               <line x1="50" y1="150" x2="130" y2="150" stroke="currentColor" strokeWidth="2" strokeOpacity="0.1" strokeDasharray="4 4" />
