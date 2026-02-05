@@ -31,7 +31,7 @@ function EverperformIcon({ size = 48 }: { size?: number }) {
 }
 
 const SPHERE_RADIUS = 140;
-const ORBIT_RADIUS = 280;
+const ORBIT_RADIUS = 180;
 const ORBIT_SPEED = 0.2;
 
 const pillarsData = [
@@ -94,6 +94,20 @@ function OrbitingSphere({
 
   return (
     <>
+      <motion.line
+        x1="0"
+        y1="0"
+        x2={cx}
+        y2={cy}
+        stroke="#60a5fa"
+        strokeWidth="1"
+        strokeOpacity="0.4"
+        strokeDasharray="4 4"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6, delay: index * 0.2 }}
+      />
+      
       <motion.circle
         cx={cx}
         cy={cy}
