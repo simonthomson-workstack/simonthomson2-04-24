@@ -58,27 +58,112 @@ const staggerItem = {
 
 /* ============================================
    SECTION 1: HERO
-   - Full-width bold hero
+   - Full-width bold hero with scrolling people columns
    - Strong headline with gradient accent
    - Subhead with value proposition
    - Prominent CTA buttons
+   - Parallax scrolling people cards on each side
    ============================================ */
 function HeroSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  const leftColumnY = useTransform(scrollYProgress, [0, 1], [0, -150]);
+  const rightColumnY = useTransform(scrollYProgress, [0, 1], [0, 150]);
+
+  const leftPeople = [
+    { initials: "JM", color: "from-amber-400 to-orange-500" },
+    { initials: "KL", color: "from-sky-400 to-blue-500" },
+    { initials: "RB", color: "from-emerald-400 to-teal-500" },
+    { initials: "AT", color: "from-violet-400 to-purple-500" },
+    { initials: "NW", color: "from-rose-400 to-pink-500" },
+    { initials: "TG", color: "from-cyan-400 to-blue-500" },
+  ];
+
+  const rightPeople = [
+    { initials: "SW", color: "from-rose-400 to-pink-500" },
+    { initials: "YC", color: "from-cyan-400 to-blue-500" },
+    { initials: "MP", color: "from-lime-400 to-green-500" },
+    { initials: "DK", color: "from-amber-400 to-yellow-500" },
+    { initials: "HL", color: "from-indigo-400 to-purple-500" },
+    { initials: "BJ", color: "from-teal-400 to-emerald-500" },
+  ];
+
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-background via-background to-primary/5">
-      {/* Background elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 -left-20 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-accent/10 rounded-full blur-3xl" />
+    <section
+      ref={sectionRef}
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-muted/30"
+    >
+      {/* Left Scrolling Column */}
+      <div className="absolute left-4 md:left-12 lg:left-24 top-0 bottom-0 w-24 md:w-32 lg:w-40 hidden md:flex items-center overflow-hidden">
+        <motion.div
+          style={{ y: leftColumnY }}
+          className="flex flex-col gap-4 md:gap-6"
+        >
+          {[...leftPeople, ...leftPeople].map((person, index) => (
+            <motion.div
+              key={`left-${index}`}
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              className="w-20 h-28 md:w-28 md:h-36 lg:w-32 lg:h-44 rounded-2xl shadow-lg flex items-center justify-center flex-shrink-0"
+            >
+              <div className={`w-full h-full rounded-2xl bg-gradient-to-br ${person.color} shadow-lg flex items-center justify-center`}>
+                <span className="text-white font-bold text-lg md:text-xl lg:text-2xl opacity-80">
+                  {person.initials}
+                </span>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
 
+      {/* Right Scrolling Column */}
+      <div className="absolute right-4 md:right-12 lg:right-24 top-0 bottom-0 w-24 md:w-32 lg:w-40 hidden md:flex items-center overflow-hidden">
+        <motion.div
+          style={{ y: rightColumnY }}
+          className="flex flex-col gap-4 md:gap-6"
+        >
+          {[...rightPeople, ...rightPeople].map((person, index) => (
+            <motion.div
+              key={`right-${index}`}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              className="w-20 h-28 md:w-28 md:h-36 lg:w-32 lg:h-44 rounded-2xl shadow-lg flex items-center justify-center flex-shrink-0"
+            >
+              <div className={`w-full h-full rounded-2xl bg-gradient-to-br ${person.color} shadow-lg flex items-center justify-center`}>
+                <span className="text-white font-bold text-lg md:text-xl lg:text-2xl opacity-80">
+                  {person.initials}
+                </span>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
+
+      {/* Mobile: Show static floating elements */}
+      <div className="absolute inset-0 md:hidden pointer-events-none">
+        <div className="absolute top-20 left-4 w-14 h-20 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 shadow-lg opacity-60" />
+        <div className="absolute top-32 right-6 w-12 h-16 rounded-xl bg-gradient-to-br from-sky-400 to-blue-500 shadow-lg opacity-60" />
+        <div className="absolute bottom-32 left-6 w-10 h-14 rounded-xl bg-gradient-to-br from-violet-400 to-purple-500 shadow-lg opacity-60" />
+        <div className="absolute bottom-20 right-4 w-14 h-18 rounded-xl bg-gradient-to-br from-rose-400 to-pink-500 shadow-lg opacity-60" />
+      </div>
+
+      {/* Central Content */}
       <div className="container relative px-4 md:px-6 py-20 md:py-32">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div {...fadeInUp}>
-            <Badge variant="secondary" className="mb-6 text-sm px-4 py-1.5">
-              <Sparkles className="h-3.5 w-3.5 mr-2" />
-              The Future of Workforce Intelligence
-            </Badge>
+        <div className="max-w-2xl mx-auto text-center">
+          {/* Icon */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
+            className="mx-auto mb-6 w-16 h-16 rounded-2xl bg-background shadow-lg flex items-center justify-center"
+          >
+            <Users className="h-8 w-8 text-primary" />
           </motion.div>
 
           <motion.h1
@@ -94,7 +179,7 @@ function HeroSection() {
           <motion.p
             {...fadeInUp}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10"
+            className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto mb-10"
           >
             One platform to measure, predict, and improve your workforce outcomes.
             Transform data into actionable insights that drive real results.
@@ -129,7 +214,7 @@ function HeroSection() {
 }
 
 /* ============================================
-   SECTION 2: PEOPLE SOLUTIONS
+   SECTION 2: PEOPLE SOLUTIONS (Secondary Hero)
    - Scrolling people columns on each side (carousel effect)
    - Icon, heading, subtext, CTA in center
    - CoreShift-inspired layout with parallax scroll
@@ -678,25 +763,22 @@ export default function Landing() {
   return (
     <div className="min-h-screen flex flex-col">
       <main className="flex-1">
-        {/* Section 1: Hero */}
+        {/* Section 1: Hero with scrolling people columns */}
         <HeroSection />
 
-        {/* Section 2: People Solutions */}
-        <PeopleSolutionsSection />
-
-        {/* Section 3: Features Grid */}
+        {/* Section 2: Features Grid */}
         <FeaturesGrid />
 
-        {/* Section 4: Benefits Section */}
+        {/* Section 3: Benefits Section */}
         <BenefitsSection />
 
-        {/* Section 5: Stats Section */}
+        {/* Section 4: Stats Section */}
         <StatsSection />
 
-        {/* Section 6: Testimonials */}
+        {/* Section 5: Testimonials */}
         <TestimonialsSection />
 
-        {/* Section 7: Final CTA */}
+        {/* Section 6: Final CTA */}
         <CTASection />
       </main>
 
