@@ -78,14 +78,14 @@ function PillarCircle({ pillar, isHovered, isActive, onHover, onClick }: PillarC
       
       <motion.text
         x={pillar.cx}
-        y={pillar.cy - 8}
+        y={pillar.cy - 6}
         textAnchor="middle"
         dominantBaseline="middle"
         fill="white"
         fontWeight="bold"
-        style={{ fontSize: '22px', pointerEvents: 'none' }}
+        style={{ fontSize: '18px', pointerEvents: 'none' }}
         animate={{ 
-          scale: isHovered || isActive ? 1.1 : 1,
+          scale: isHovered || isActive ? 1.05 : 1,
         }}
         transition={{ duration: 0.3 }}
         data-testid={`text-pillar-${pillar.id}`}
@@ -95,11 +95,11 @@ function PillarCircle({ pillar, isHovered, isActive, onHover, onClick }: PillarC
       
       <motion.text
         x={pillar.cx}
-        y={pillar.cy + 18}
+        y={pillar.cy + 14}
         textAnchor="middle"
         dominantBaseline="middle"
         fill="rgba(255, 255, 255, 0.8)"
-        style={{ fontSize: '14px', pointerEvents: 'none' }}
+        style={{ fontSize: '11px', pointerEvents: 'none' }}
         data-testid={`text-pillar-subtitle-${pillar.id}`}
       >
         {pillar.subtitle}
