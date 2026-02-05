@@ -128,42 +128,84 @@ function HeroSection() {
 }
 
 /* ============================================
-   SECTION 2: TRUST BAR
-   - Logo strip showing trusted companies
-   - Simple horizontal scroll on mobile
+   SECTION 2: PEOPLE SOLUTIONS
+   - Floating people images around central content
+   - Icon, heading, subtext, CTA in center
+   - CoreShift-inspired layout
    ============================================ */
-function TrustBar() {
-  const companies = [
-    "Acme Corp",
-    "Globex",
-    "Initech",
-    "Umbrella",
-    "Stark Industries",
-    "Wayne Enterprises",
+function PeopleSolutionsSection() {
+  const floatingPeople = [
+    { position: "top-8 left-8 md:left-16", size: "w-20 h-28 md:w-24 md:h-32", delay: 0, initials: "JM", color: "from-amber-400 to-orange-500" },
+    { position: "top-16 left-24 md:left-44", size: "w-24 h-32 md:w-32 md:h-44", delay: 0.1, initials: "KL", color: "from-sky-400 to-blue-500" },
+    { position: "bottom-24 left-4 md:left-12", size: "w-16 h-20 md:w-20 md:h-24", delay: 0.2, initials: "RB", color: "from-emerald-400 to-teal-500" },
+    { position: "bottom-8 left-20 md:left-36", size: "w-20 h-24 md:w-24 md:h-28", delay: 0.3, initials: "AT", color: "from-violet-400 to-purple-500" },
+    { position: "top-4 right-20 md:right-44", size: "w-20 h-24 md:w-24 md:h-28", delay: 0.15, initials: "SW", color: "from-rose-400 to-pink-500" },
+    { position: "top-20 right-4 md:right-12", size: "w-24 h-32 md:w-28 md:h-36", delay: 0.25, initials: "YC", color: "from-cyan-400 to-blue-500" },
+    { position: "bottom-16 right-16 md:right-36", size: "w-20 h-28 md:w-24 md:h-32", delay: 0.35, initials: "MP", color: "from-lime-400 to-green-500" },
+    { position: "bottom-4 right-4 md:right-8", size: "w-16 h-20 md:w-20 md:h-24", delay: 0.4, initials: "DK", color: "from-amber-400 to-yellow-500" },
   ];
 
   return (
-    <section className="py-12 md:py-16 border-y bg-muted/30">
-      <div className="container px-4 md:px-6">
-        <motion.p
-          {...fadeInUp}
-          className="text-center text-sm text-muted-foreground mb-8"
+    <section className="py-20 md:py-32 relative overflow-hidden bg-muted/30 min-h-[600px] md:min-h-[700px]">
+      {/* Floating People Cards */}
+      {floatingPeople.map((person, index) => (
+        <motion.div
+          key={index}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: person.delay }}
+          viewport={{ once: true }}
+          className={`absolute ${person.position} ${person.size} hidden md:block`}
         >
-          Trusted by leading organisations worldwide
-        </motion.p>
+          <div className={`w-full h-full rounded-2xl bg-gradient-to-br ${person.color} shadow-lg flex items-center justify-center overflow-hidden`}>
+            <span className="text-white font-bold text-lg md:text-xl opacity-80">
+              {person.initials}
+            </span>
+          </div>
+        </motion.div>
+      ))}
+
+      {/* Mobile: Show smaller floating elements */}
+      <div className="absolute inset-0 md:hidden">
+        <div className="absolute top-4 left-4 w-12 h-16 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 shadow-lg" />
+        <div className="absolute top-8 right-8 w-14 h-18 rounded-xl bg-gradient-to-br from-sky-400 to-blue-500 shadow-lg" />
+        <div className="absolute bottom-12 left-8 w-10 h-14 rounded-xl bg-gradient-to-br from-violet-400 to-purple-500 shadow-lg" />
+        <div className="absolute bottom-8 right-4 w-12 h-16 rounded-xl bg-gradient-to-br from-rose-400 to-pink-500 shadow-lg" />
+      </div>
+
+      {/* Central Content */}
+      <div className="container relative px-4 md:px-6 h-full flex items-center justify-center">
         <motion.div
           {...fadeInUp}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="flex flex-wrap items-center justify-center gap-8 md:gap-12"
+          className="text-center max-w-xl mx-auto py-16"
         >
-          {companies.map((company) => (
-            <div
-              key={company}
-              className="text-lg md:text-xl font-semibold text-muted-foreground/50"
+          {/* Icon */}
+          <div className="mx-auto mb-6 w-16 h-16 rounded-2xl bg-background shadow-lg flex items-center justify-center">
+            <Users className="h-8 w-8 text-primary" />
+          </div>
+
+          {/* Heading */}
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
+            Core HR
+            <br />
+            solutions
+          </h2>
+
+          {/* Subtext */}
+          <p className="text-lg text-muted-foreground mb-8 max-w-md mx-auto">
+            Streamline HR processes in one centralized platform, enhancing team transparency.
+          </p>
+
+          {/* CTA */}
+          <Link href="/solutions">
+            <Button
+              size="lg"
+              className="rounded-full px-8"
+              data-testid="button-people-solutions-learn"
             >
-              {company}
-            </div>
-          ))}
+              Learn more
+            </Button>
+          </Link>
         </motion.div>
       </div>
     </section>
@@ -592,8 +634,8 @@ export default function Landing() {
         {/* Section 1: Hero */}
         <HeroSection />
 
-        {/* Section 2: Trust Bar */}
-        <TrustBar />
+        {/* Section 2: People Solutions */}
+        <PeopleSolutionsSection />
 
         {/* Section 3: Features Grid */}
         <FeaturesGrid />
