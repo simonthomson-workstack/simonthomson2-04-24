@@ -67,7 +67,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight mb-8 text-white leading-[1.05] text-left"
+            className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-8 text-white leading-[1.1] text-left"
             data-testid="hero-heading"
           >
             <span className="bg-gradient-to-r from-white via-white/90 to-white/70 bg-clip-text text-transparent">
