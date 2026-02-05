@@ -125,17 +125,19 @@ export function HowItWorksSection() {
                 boxShadow: [
                   "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
                   "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
-                  "0 0 30px 10px hsl(var(--primary) / 0.7)",
-                  "0 0 30px 10px hsl(var(--primary) / 0.7)",
+                  "0 0 20px 6px hsl(var(--primary) / 0.4)",
+                  "0 0 30px 12px hsl(var(--primary) / 0.7)",
+                  "0 0 30px 12px hsl(var(--primary) / 0.7)",
+                  "0 0 20px 6px hsl(var(--primary) / 0.4)",
                   "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
                   "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
                 ],
               }}
               transition={{
-                duration: animationDuration + 1,
+                duration: animationDuration + 2,
                 repeat: Infinity,
-                ease: "easeOut",
-                times: [0, 0.22, 0.25, 0.32, 0.38, 1],
+                ease: "easeInOut",
+                times: [0, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 1],
               }}
             >
               <Database className="h-4 w-4 text-white" />
@@ -146,21 +148,23 @@ export function HowItWorksSection() {
               <motion.div 
                 className="w-16 h-16 rounded-2xl bg-background border-2 border-border flex items-center justify-center"
                 animate={{
-                  scale: [1, 1, 1.15, 1.15, 1, 1],
+                  scale: [1, 1, 1.05, 1.12, 1.12, 1.05, 1, 1],
                   boxShadow: [
                     "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
                     "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
-                    "0 0 40px 14px hsl(var(--primary) / 0.5)",
-                    "0 0 40px 14px hsl(var(--primary) / 0.5)",
+                    "0 0 25px 8px hsl(var(--primary) / 0.3)",
+                    "0 0 40px 16px hsl(var(--primary) / 0.5)",
+                    "0 0 40px 16px hsl(var(--primary) / 0.5)",
+                    "0 0 25px 8px hsl(var(--primary) / 0.3)",
                     "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
                     "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
                   ],
                 }}
                 transition={{
-                  duration: animationDuration + 1,
+                  duration: animationDuration + 2,
                   repeat: Infinity,
-                  ease: "easeOut",
-                  times: [0, 0.47, 0.50, 0.57, 0.63, 1],
+                  ease: "easeInOut",
+                  times: [0, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 1],
                 }}
               >
                 <EverperformIcon size={40} />
@@ -174,17 +178,19 @@ export function HowItWorksSection() {
                 boxShadow: [
                   "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
                   "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
-                  "0 0 30px 10px rgba(245, 158, 11, 0.6)",
-                  "0 0 30px 10px rgba(245, 158, 11, 0.6)",
+                  "0 0 20px 6px rgba(245, 158, 11, 0.35)",
+                  "0 0 30px 12px rgba(245, 158, 11, 0.6)",
+                  "0 0 30px 12px rgba(245, 158, 11, 0.6)",
+                  "0 0 20px 6px rgba(245, 158, 11, 0.35)",
                   "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
                   "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
                 ],
               }}
               transition={{
-                duration: animationDuration + 1,
+                duration: animationDuration + 2,
                 repeat: Infinity,
-                ease: "easeOut",
-                times: [0, 0.72, 0.75, 0.82, 0.88, 1],
+                ease: "easeInOut",
+                times: [0, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 1],
               }}
             >
               <LineChart className="h-4 w-4 text-amber-500" />
