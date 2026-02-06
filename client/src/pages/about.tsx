@@ -20,6 +20,15 @@ import { Link } from "wouter";
 import { CTASection } from "@/components/cta-section";
 import { usePageMeta } from "@/hooks/use-page-meta";
 
+import teamWadeImg from "@assets/team-wade.png";
+import teamMattImg from "@assets/team-matt.png";
+import teamNathanImg from "@assets/team-nathan.png";
+import teamAlokImg from "@assets/team-alok.png";
+import teamPetaImg from "@assets/team-peta.png";
+import teamSimonImg from "@assets/team-simon.png";
+import teamDanielImg from "@assets/team-daniel.png";
+import teamTomImg from "@assets/team-tom.png";
+
 const values = [
   {
     icon: Target,
@@ -46,45 +55,59 @@ const values = [
 const team = [
   {
     name: "Wade Keenan",
-    role: "Founder & Chair",
+    role: "Co-CEO (Product & Tech)",
     initials: "WK",
-    bio: "Founded Everperform in 2014. 15+ years at Visy Industries. Studied at Stanford & INSEAD. Also founder of Lucent.",
+    image: teamWadeImg,
+    bio: "Entrepreneur and product innovator with a background in elite sport, mathematics and technology, specialising in building high-performance teams and systems.",
   },
   {
-    name: "Daniel Spitty",
-    role: "Chief Product Officer",
-    initials: "DS",
-    bio: "Former CEO. Passionate about scaling early-stage software companies. Co-hosts 'The Performance Experiment' podcast.",
-  },
-  {
-    name: "Tom Boyd",
-    role: "Head of Performance Advisory",
-    initials: "TB",
-    bio: "Focus on high performance & sustainability. Co-hosts 'The Performance Experiment' podcast with Daniel Spitty.",
-  },
-  {
-    name: "Peta Sitcheff",
-    role: "Professional Development Lead",
-    initials: "PS",
-    bio: "University of Queensland graduate. Expert in coaching, training, and leadership development.",
-  },
-  {
-    name: "Matt Von der Muhll",
-    role: "Executive",
+    name: "Matt Von der Muhl",
+    role: "Co-CEO (Commercial & Ops)",
     initials: "MV",
-    bio: "Dynamic executive specialising in early-stage companies. Based in Melbourne.",
+    image: teamMattImg,
+    bio: "Global commercial executive leader with a proven track record in scaling, M&A and multiple exits across international technology ventures.",
   },
   {
-    name: "Simon Thomson",
-    role: "Team Member",
-    initials: "ST",
-    bio: "RMIT graduate. Based in Melbourne.",
+    name: "Nathan Callaghan",
+    role: "Chief People Officer",
+    initials: "NC",
+    image: teamNathanImg,
+    bio: "People & Culture executive known for driving performance through leadership, engagement and culture, designing human-centred systems that deliver measurable results.",
   },
   {
     name: "Alok Nabi",
-    role: "Team Member",
+    role: "Chief Technology Officer",
     initials: "AN",
-    bio: "Contributing to Everperform's mission of transforming workforce intelligence.",
+    image: teamAlokImg,
+    bio: "Engineering and SaaS leader experienced in building secure, scalable platforms across startups and enterprise, previously with Koverd, Shadowboxer and PrecisionLender.",
+  },
+  {
+    name: "Peta Sitcheff",
+    role: "Head of Client Services",
+    initials: "PS",
+    image: teamPetaImg,
+    bio: "Sales and partnerships executive with 25 years in health and med-tech, recognised for values-led growth and wellbeing advocacy as a Beyond Blue ambassador.",
+  },
+  {
+    name: "Simon Thomson",
+    role: "Head of Commercial",
+    initials: "ST",
+    image: teamSimonImg,
+    bio: "Entrepreneur with 25 years in property and design, helping organisations align performance, culture and systems for sustainable results.",
+  },
+  {
+    name: "Daniel Spitty",
+    role: "Director - Sales Enablement",
+    initials: "DS",
+    image: teamDanielImg,
+    bio: "Operations specialist and former KPMG consultant with 20 years in performance software, focused on delivery excellence and continuous improvement.",
+  },
+  {
+    name: "Tom Boyd",
+    role: "Head of Performance",
+    initials: "TB",
+    image: teamTomImg,
+    bio: "Leads client performance programs and champions workplace wellbeing through partnerships with WorkSafe Victoria, Movember and community foundations.",
   },
 ];
 
@@ -276,7 +299,8 @@ export default function About() {
                   viewport={{ once: true }}
                 >
                   <Card className="p-6 text-center hover-elevate shadow-soft transition-default" data-testid={`team-${member.initials.toLowerCase()}`}>
-                    <Avatar className="h-16 w-16 mx-auto mb-4">
+                    <Avatar className="h-20 w-20 mx-auto mb-4">
+                      <AvatarImage src={member.image} alt={member.name} className="object-cover" />
                       <AvatarFallback className="bg-primary/10 text-primary text-lg">
                         {member.initials}
                       </AvatarFallback>
