@@ -162,7 +162,13 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
                 return (
                   <button
                     key={tab.id}
-                    onClick={() => setActiveTab(tab.id)}
+                    onClick={() => {
+                      setActiveTab(tab.id);
+                      const section = document.getElementById('platform');
+                      if (section) {
+                        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }
+                    }}
                     className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-lg text-left transition-all duration-200 overflow-visible ${
                       isActive 
                         ? `${tab.accentBg} ${tab.accentBorder} border` 
