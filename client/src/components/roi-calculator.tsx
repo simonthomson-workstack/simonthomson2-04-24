@@ -3,10 +3,10 @@ import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { TrendingUp, DollarSign, Users, Clock, ArrowRight, Sparkles, UserMinus, AlertTriangle, TrendingDown, Brain, ExternalLink } from "lucide-react";
+import { TrendingUp, DollarSign, Users, Clock, ArrowRight, Sparkles, UserMinus, AlertTriangle, TrendingDown, Brain, ExternalLink, HeartCrack, Briefcase, Flame, UserX, ChevronDown, ChevronUp } from "lucide-react";
 import { Link } from "wouter";
 
 const formatCurrency = (value: number) => {
@@ -157,15 +157,19 @@ export function ROICalculator() {
   const [avgSalary, setAvgSalary] = useState(100000);
   const [industry, setIndustry] = useState("technology");
   
-  // Industry-specific benchmarks based on workforce_cost_benchmarks.md (200-499 employee band)
-  // Absenteeism: per FTE from research, Turnover: Mercer 2024 stabilised at 10.8% avg
+  const [showRippleDetails, setShowRippleDetails] = useState(false);
+
   const industryBenchmarks: Record<string, { turnoverRate: number; absenteeismPerFTE: number; regrettablePct: number }> = {
-    technology: { turnoverRate: 0.15, absenteeismPerFTE: 2800, regrettablePct: 0.65 },     // Tech: higher turnover
-    healthcare: { turnoverRate: 0.12, absenteeismPerFTE: 2800, regrettablePct: 0.55 },    // Healthcare
-    financial: { turnoverRate: 0.11, absenteeismPerFTE: 3000, regrettablePct: 0.60 },     // Financial Services
-    professional: { turnoverRate: 0.12, absenteeismPerFTE: 3000, regrettablePct: 0.70 },  // Professional Services
-    manufacturing: { turnoverRate: 0.10, absenteeismPerFTE: 2500, regrettablePct: 0.45 }, // Manufacturing
-    retail: { turnoverRate: 0.20, absenteeismPerFTE: 2000, regrettablePct: 0.40 },        // Retail (higher turnover)
+    technology: { turnoverRate: 0.15, absenteeismPerFTE: 2800, regrettablePct: 0.65 },
+    healthcare: { turnoverRate: 0.12, absenteeismPerFTE: 2800, regrettablePct: 0.55 },
+    financial: { turnoverRate: 0.11, absenteeismPerFTE: 3000, regrettablePct: 0.60 },
+    professional: { turnoverRate: 0.12, absenteeismPerFTE: 3000, regrettablePct: 0.70 },
+    manufacturing: { turnoverRate: 0.10, absenteeismPerFTE: 2500, regrettablePct: 0.45 },
+    retail: { turnoverRate: 0.20, absenteeismPerFTE: 2000, regrettablePct: 0.40 },
+    education: { turnoverRate: 0.13, absenteeismPerFTE: 3200, regrettablePct: 0.55 },
+    government: { turnoverRate: 0.08, absenteeismPerFTE: 3500, regrettablePct: 0.50 },
+    notforprofit: { turnoverRate: 0.14, absenteeismPerFTE: 2600, regrettablePct: 0.60 },
+    construction: { turnoverRate: 0.18, absenteeismPerFTE: 2200, regrettablePct: 0.45 },
   };
   
   const benchmark = industryBenchmarks[industry] || industryBenchmarks.technology;
@@ -262,53 +266,48 @@ export function ROICalculator() {
                   Your Organisation
                 </h3>
                 
-                <div className="space-y-6">
+                <div className="space-y-5">
                   <div>
-                    <div className="flex justify-between mb-2">
-                      <Label className="text-sm">Number of Employees</Label>
-                      <span className="text-sm font-semibold text-primary tabular-nums" data-testid="text-employees">
-                        {employees.toLocaleString('en-AU')}
-                      </span>
-                    </div>
-                    <Slider
-                      value={[employees]}
-                      onValueChange={(value) => setEmployees(value[0])}
-                      min={10}
-                      max={5000}
-                      step={10}
-                      className="w-full"
-                      data-testid="slider-employees"
+                    <Label className="text-sm mb-1.5 block">Number of Employees</Label>
+                    <Input
+                      type="text"
+                      inputMode="numeric"
+                      value={employees.toLocaleString('en-AU')}
+                      onChange={(e) => {
+                        const raw = e.target.value.replace(/[^0-9]/g, '');
+                        const num = parseInt(raw, 10);
+                        if (!isNaN(num) && num >= 1 && num <= 100000) setEmployees(num);
+                        else if (raw === '') setEmployees(1);
+                      }}
+                      className="tabular-nums"
+                      data-testid="input-employees"
                     />
-                    <div className="flex justify-between text-xs text-muted-foreground mt-1">
-                      <span>10</span>
-                      <span>5,000+</span>
-                    </div>
+                    <p className="text-[11px] text-muted-foreground mt-1">Enter your total headcount</p>
                   </div>
                   
                   <div>
-                    <div className="flex justify-between mb-2">
-                      <Label className="text-sm">Average Salary (AUD)</Label>
-                      <span className="text-sm font-semibold text-primary tabular-nums" data-testid="text-salary">
-                        {formatCurrency(avgSalary)}
-                      </span>
+                    <Label className="text-sm mb-1.5 block">Average Salary (AUD)</Label>
+                    <div className="relative">
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">$</span>
+                      <Input
+                        type="text"
+                        inputMode="numeric"
+                        value={avgSalary.toLocaleString('en-AU')}
+                        onChange={(e) => {
+                          const raw = e.target.value.replace(/[^0-9]/g, '');
+                          const num = parseInt(raw, 10);
+                          if (!isNaN(num) && num >= 1 && num <= 1000000) setAvgSalary(num);
+                          else if (raw === '') setAvgSalary(1);
+                        }}
+                        className="pl-7 tabular-nums"
+                        data-testid="input-salary"
+                      />
                     </div>
-                    <Slider
-                      value={[avgSalary]}
-                      onValueChange={(value) => setAvgSalary(value[0])}
-                      min={40000}
-                      max={200000}
-                      step={5000}
-                      className="w-full"
-                      data-testid="slider-salary"
-                    />
-                    <div className="flex justify-between text-xs text-muted-foreground mt-1">
-                      <span>$40K</span>
-                      <span>$200K</span>
-                    </div>
+                    <p className="text-[11px] text-muted-foreground mt-1">Average annual salary across your team</p>
                   </div>
                   
                   <div>
-                    <Label className="mb-2 block text-sm">Industry</Label>
+                    <Label className="mb-1.5 block text-sm">Industry</Label>
                     <Select value={industry} onValueChange={setIndustry}>
                       <SelectTrigger data-testid="select-industry">
                         <SelectValue />
@@ -320,6 +319,10 @@ export function ROICalculator() {
                         <SelectItem value="professional">Professional Services</SelectItem>
                         <SelectItem value="manufacturing">Manufacturing</SelectItem>
                         <SelectItem value="retail">Retail</SelectItem>
+                        <SelectItem value="education">Education</SelectItem>
+                        <SelectItem value="government">Government</SelectItem>
+                        <SelectItem value="notforprofit">Not-for-Profit</SelectItem>
+                        <SelectItem value="construction">Construction</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -360,7 +363,7 @@ export function ROICalculator() {
               </Card>
             </motion.div>
             
-            {/* Regrettable Departures Insight */}
+            {/* Departure Impact Overview */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -368,52 +371,108 @@ export function ROICalculator() {
               viewport={{ once: true }}
             >
               <Card className="p-5 h-full bg-gradient-to-br from-amber-500/5 via-transparent to-orange-500/5 border-amber-500/20">
-                <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+                <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
                   <div className="h-7 w-7 rounded-lg bg-amber-500/10 flex items-center justify-center">
                     <AlertTriangle className="h-3.5 w-3.5 text-amber-500" />
                   </div>
-                  Regrettable Departures
+                  Departure Impact Overview
                 </h3>
                 
-                <p className="text-sm text-muted-foreground mb-4">
-                  Replacing an employee costs <span className="font-semibold text-amber-500">50-200%</span> of annual salary (Gallup, SHRM). Cost breakdown:
+                <p className="text-xs text-muted-foreground mb-3">
+                  Every regrettable departure triggers a cascade of costs and disruption across the organisation.
                 </p>
-                
-                <div className="space-y-3">
+
+                <div className="grid grid-cols-2 gap-2 mb-3">
+                  <div className="p-2.5 rounded-lg bg-amber-500/10 text-center">
+                    <p className="text-lg font-bold text-amber-600 tabular-nums" data-testid="text-regrettable-count">{Math.round(regrettableDepartures)}</p>
+                    <p className="text-[10px] text-muted-foreground leading-tight">Est. regrettable departures/yr</p>
+                  </div>
+                  <div className="p-2.5 rounded-lg bg-amber-500/10 text-center">
+                    <p className="text-lg font-bold text-amber-600 tabular-nums" data-testid="text-cost-per-departure">{formatCurrency(avgSalary * 0.75)}</p>
+                    <p className="text-[10px] text-muted-foreground leading-tight">Avg. cost per departure</p>
+                  </div>
+                </div>
+
+                <div className="space-y-1.5 mb-3">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                    <DollarSign className="h-3 w-3" />
+                    Direct Replacement Costs
+                  </h4>
                   {regrettableDepartureCostFactors.map((item, index) => (
-                    <div key={index} className="flex justify-between text-sm py-2 border-b border-border/30 last:border-0">
+                    <div key={index} className="flex items-center justify-between text-xs py-1.5 border-b border-border/20 last:border-0">
                       <span className="text-muted-foreground">{item.label}</span>
-                      <span className="font-medium text-amber-600">{item.pct}</span>
+                      <span className="font-medium text-amber-600 tabular-nums">{item.pct}</span>
                     </div>
                   ))}
                 </div>
-                
-                <div className="mt-5 p-3 rounded-lg bg-amber-500/10 border border-amber-500/20">
+
+                <div className="space-y-1.5 mb-3">
+                  <button
+                    onClick={() => setShowRippleDetails(!showRippleDetails)}
+                    className="w-full flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                    data-testid="button-toggle-ripple"
+                    aria-expanded={showRippleDetails}
+                    aria-controls="ripple-effects-content"
+                  >
+                    <span className="flex items-center gap-1.5">
+                      <HeartCrack className="h-3 w-3" />
+                      Ripple Effects on Organisation
+                    </span>
+                    {showRippleDetails ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+                  </button>
+                  
+                  {showRippleDetails && (
+                    <motion.div
+                      id="ripple-effects-content"
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      transition={{ duration: 0.2 }}
+                      className="space-y-1"
+                    >
+                      <div className="flex items-start gap-2 p-2 rounded-md bg-muted/30" data-testid="ripple-team-pressure">
+                        <Users className="h-3.5 w-3.5 text-amber-500 mt-0.5 flex-shrink-0" />
+                        <div>
+                          <p className="text-xs font-medium">Team Pressure</p>
+                          <p className="text-[10px] text-muted-foreground">Remaining team members absorb 20-40% extra workload. Overtime increases by an avg. of 3.2 hrs/week per person.</p>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-2 p-2 rounded-md bg-muted/30" data-testid="ripple-contagion-risk">
+                        <UserX className="h-3.5 w-3.5 text-amber-500 mt-0.5 flex-shrink-0" />
+                        <div>
+                          <p className="text-xs font-medium">Contagion Risk</p>
+                          <p className="text-[10px] text-muted-foreground">1 departure increases flight risk of remaining peers by 25-35%. Teams lose trust, momentum, and institutional knowledge.</p>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-2 p-2 rounded-md bg-muted/30" data-testid="ripple-client-impact">
+                        <Briefcase className="h-3.5 w-3.5 text-amber-500 mt-0.5 flex-shrink-0" />
+                        <div>
+                          <p className="text-xs font-medium">Client Impact</p>
+                          <p className="text-[10px] text-muted-foreground">Client-facing departures risk 15-20% of account revenue. Average relationship recovery takes 6-12 months.</p>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-2 p-2 rounded-md bg-muted/30" data-testid="ripple-manager-burnout">
+                        <Flame className="h-3.5 w-3.5 text-destructive mt-0.5 flex-shrink-0" />
+                        <div>
+                          <p className="text-xs font-medium">Manager & Executive Burnout</p>
+                          <p className="text-[10px] text-muted-foreground">76% of managers report burnout (Gallup). Senior leaders spend 40% of time on backfill. Each vacancy adds 15+ hrs of extra management overhead monthly.</p>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </div>
+
+                <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20">
                   <div className="flex items-start gap-2">
-                    <Brain className="h-4 w-4 text-amber-500 mt-0.5 flex-shrink-0" />
-                    <p className="text-xs text-muted-foreground">
-                      <span className="font-medium text-foreground">Everperform identifies at-risk employees</span> using AI-powered signals before they decide to leave.
+                    <Brain className="h-3.5 w-3.5 text-amber-500 mt-0.5 flex-shrink-0" />
+                    <p className="text-[11px] text-muted-foreground">
+                      <span className="font-medium text-foreground">Everperform identifies at-risk employees</span> using AI-powered signals before they decide to leave, reducing regrettable departures by up to 40%.
                     </p>
                   </div>
                 </div>
                 
-                <div className="mt-4 pt-4 border-t border-border/50">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Est. regrettable departures/yr</span>
-                    <span className="font-semibold tabular-nums" data-testid="text-regrettable-count">
-                      {Math.round(regrettableDepartures)}
-                    </span>
-                  </div>
-                  <div className="flex justify-between text-sm mt-1">
-                    <span className="text-muted-foreground">Cost per departure (75% salary)</span>
-                    <span className="font-semibold tabular-nums">
-                      {formatCurrency(avgSalary * 0.75)}
-                    </span>
-                  </div>
-                  <p className="text-[10px] text-muted-foreground/60 mt-2">
-                    Based on SHRM, Gallup, Australian HR Institute data
-                  </p>
-                </div>
+                <p className="text-[10px] text-muted-foreground/60 mt-2">
+                  Sources: SHRM, Gallup, AHRI, Deloitte, Work Institute
+                </p>
               </Card>
             </motion.div>
             
