@@ -12,8 +12,8 @@ const steps = [
     glowColor: "rgba(16, 185, 129, 0.4)",
     number: "01",
     title: "Connect your workforce data",
-    description: "Integrate your HRIS, engagement surveys, WHS platforms, and productivity tools into one secure pipeline. Everperform ingests signals from BambooHR, Workday, Slack, Jira, and safety systems — so nothing falls through the cracks.",
-    details: ["HRIS & Payroll", "Engagement Surveys", "WHS & Safety Platforms", "Productivity Tools"],
+    description: "Integrate your HRIS, practice management systems, and wellbeing platforms into one secure pipeline. Everperform unifies people data across performance reviews, employee health signals, and compliance records — so nothing falls through the cracks.",
+    details: ["HRIS & People Systems", "Practice Management", "Wellbeing Platforms", "Engagement Surveys"],
   },
   {
     icon: Brain,
