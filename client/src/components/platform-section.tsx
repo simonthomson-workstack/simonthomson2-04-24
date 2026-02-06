@@ -262,7 +262,7 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
               </div>
               
               {/* Content Area */}
-              <div className="py-10 md:py-16 lg:py-24 border-t border-white/[0.06]">
+              <div className="py-6 md:py-10 lg:py-14 border-t border-white/[0.06]">
                 <div className="px-4 md:px-8 lg:px-12 max-w-5xl">
                   {/* Capabilities Grid */}
                   <motion.div
