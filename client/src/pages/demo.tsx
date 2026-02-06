@@ -5,12 +5,26 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
 import { 
   ArrowRight,
+  ArrowLeft,
   Monitor,
   Play,
   User,
-  Calendar
+  Calendar,
+  Briefcase,
+  Phone,
+  MessageSquare,
+  Check
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useForm } from "react-hook-form";
@@ -112,6 +126,7 @@ function HubSpotMeetingsEmbed({
 
 export default function Demo() {
   const [step, setStep] = useState<1 | 2>(1);
+  const [showCalendar, setShowCalendar] = useState(false);
 
   usePageMeta({
     title: "Try the Demo | Everperform",
@@ -166,9 +181,18 @@ export default function Demo() {
     }
   };
 
+  const canProceedToCalendar = watchedFields.jobTitle && watchedFields.companySize;
+
+  const handleShowCalendar = () => {
+    if (canProceedToCalendar) {
+      setShowCalendar(true);
+    }
+  };
+
   const handleReset = () => {
     form.reset();
     setStep(1);
+    setShowCalendar(false);
   };
 
   return (
@@ -360,7 +384,7 @@ export default function Demo() {
                         </motion.div>
                       )}
 
-                      {/* Step 2: Schedule Call - HubSpot Meetings Embed */}
+                      {/* Step 2: Schedule Details Form, then Calendar */}
                       {step === 2 && (
                         <motion.div
                           key="step2"
@@ -369,35 +393,203 @@ export default function Demo() {
                           exit={{ opacity: 0, x: -20 }}
                           transition={{ duration: 0.3 }}
                         >
-                          <Card className="p-5 md:p-6 shadow-soft transition-default">
-                            <div className="text-center mb-4" data-testid="schedule-message">
-                              <div className="flex items-center justify-center gap-2 mb-2">
-                                <Calendar className="h-5 w-5 text-primary" />
-                                <h2 className="text-lg font-bold">Schedule Your Call, {watchedFields.firstName}!</h2>
-                              </div>
-                              <p className="text-sm text-muted-foreground">
-                                Pick a time that works for you below.
-                              </p>
-                            </div>
-                            
-                            <HubSpotMeetingsEmbed 
-                              firstName={watchedFields.firstName}
-                              lastName={watchedFields.lastName}
-                              email={watchedFields.email}
-                              company={watchedFields.company}
-                              jobTitle={watchedFields.jobTitle}
-                              companySize={watchedFields.companySize}
-                              phone={watchedFields.phone}
-                              message={watchedFields.message}
-                              interests={watchedFields.interests || []}
-                            />
-                            
-                            <div className="mt-4 text-center">
-                              <Button onClick={handleReset} variant="ghost" size="sm" data-testid="button-start-over">
-                                Start Over
-                              </Button>
-                            </div>
-                          </Card>
+                          <AnimatePresence mode="wait">
+                            {!showCalendar ? (
+                              <motion.div
+                                key="schedule-form"
+                                initial={{ opacity: 0, x: 20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                exit={{ opacity: 0, x: -20 }}
+                                transition={{ duration: 0.3 }}
+                              >
+                                <Card className="p-5 md:p-6 shadow-soft transition-default">
+                                  <div className="flex items-center gap-2 mb-4">
+                                    <Briefcase className="h-4 w-4 text-primary" />
+                                    <h2 className="text-lg font-semibold">Schedule Details</h2>
+                                  </div>
+
+                                  <p className="text-sm text-muted-foreground mb-5">
+                                    Tell us a bit more so we can tailor the call to your needs.
+                                  </p>
+
+                                  <div className="space-y-4">
+                                    <FormField
+                                      control={form.control}
+                                      name="jobTitle"
+                                      render={({ field }) => (
+                                        <FormItem>
+                                          <FormLabel className="text-xs">Job Title *</FormLabel>
+                                          <FormControl>
+                                            <Input placeholder="Head of People & Culture" {...field} data-testid="input-job-title" className="h-9" />
+                                          </FormControl>
+                                          <FormMessage />
+                                        </FormItem>
+                                      )}
+                                    />
+
+                                    <FormField
+                                      control={form.control}
+                                      name="companySize"
+                                      render={({ field }) => (
+                                        <FormItem>
+                                          <FormLabel className="text-xs">Company Size *</FormLabel>
+                                          <Select onValueChange={field.onChange} value={field.value}>
+                                            <FormControl>
+                                              <SelectTrigger data-testid="select-company-size" className="h-9">
+                                                <SelectValue placeholder="Select size" />
+                                              </SelectTrigger>
+                                            </FormControl>
+                                            <SelectContent>
+                                              <SelectItem value="1-50">1-50 employees</SelectItem>
+                                              <SelectItem value="51-200">51-200 employees</SelectItem>
+                                              <SelectItem value="201-500">201-500 employees</SelectItem>
+                                              <SelectItem value="501-1000">501-1,000 employees</SelectItem>
+                                              <SelectItem value="1001-5000">1,001-5,000 employees</SelectItem>
+                                              <SelectItem value="5001+">5,001+ employees</SelectItem>
+                                            </SelectContent>
+                                          </Select>
+                                          <FormMessage />
+                                        </FormItem>
+                                      )}
+                                    />
+
+                                    <FormField
+                                      control={form.control}
+                                      name="phone"
+                                      render={({ field }) => (
+                                        <FormItem>
+                                          <FormLabel className="text-xs">Phone (optional)</FormLabel>
+                                          <FormControl>
+                                            <Input type="tel" placeholder="+61 400 000 000" {...field} value={field.value || ""} data-testid="input-phone" className="h-9" />
+                                          </FormControl>
+                                          <FormMessage />
+                                        </FormItem>
+                                      )}
+                                    />
+
+                                    <div>
+                                      <FormLabel className="text-xs mb-2 block">Interested In</FormLabel>
+                                      <div className="flex flex-wrap gap-2">
+                                        {interests.map((interest) => {
+                                          const selected = watchedFields.interests?.includes(interest.id) || false;
+                                          return (
+                                            <label
+                                              key={interest.id}
+                                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer border transition-colors ${
+                                                selected
+                                                  ? "bg-primary/10 border-primary/30 text-primary"
+                                                  : "bg-muted/50 border-border text-muted-foreground hover-elevate"
+                                              }`}
+                                              data-testid={`interest-${interest.id}`}
+                                            >
+                                              <Checkbox
+                                                checked={selected}
+                                                onCheckedChange={(checked) => {
+                                                  const current = watchedFields.interests || [];
+                                                  if (checked) {
+                                                    form.setValue("interests", [...current, interest.id]);
+                                                  } else {
+                                                    form.setValue("interests", current.filter((i: string) => i !== interest.id));
+                                                  }
+                                                }}
+                                                className="hidden"
+                                              />
+                                              {selected && <Check className="h-3 w-3" />}
+                                              {interest.label}
+                                            </label>
+                                          );
+                                        })}
+                                      </div>
+                                    </div>
+
+                                    <FormField
+                                      control={form.control}
+                                      name="message"
+                                      render={({ field }) => (
+                                        <FormItem>
+                                          <FormLabel className="text-xs">Anything else? (optional)</FormLabel>
+                                          <FormControl>
+                                            <Textarea 
+                                              placeholder="Tell us what you'd like to discuss..." 
+                                              {...field} 
+                                              value={field.value || ""} 
+                                              data-testid="input-message" 
+                                              className="resize-none text-sm"
+                                              rows={3}
+                                            />
+                                          </FormControl>
+                                          <FormMessage />
+                                        </FormItem>
+                                      )}
+                                    />
+
+                                    <div className="flex gap-2">
+                                      <Button
+                                        type="button"
+                                        variant="outline"
+                                        onClick={() => setStep(1)}
+                                        data-testid="button-back-step1"
+                                      >
+                                        <ArrowLeft className="h-4 w-4" />
+                                      </Button>
+                                      <Button 
+                                        type="button"
+                                        className="flex-1 gap-2" 
+                                        onClick={handleShowCalendar}
+                                        disabled={!canProceedToCalendar}
+                                        data-testid="button-show-calendar"
+                                      >
+                                        Pick a Time
+                                        <Calendar className="h-4 w-4" />
+                                      </Button>
+                                    </div>
+                                  </div>
+                                </Card>
+                              </motion.div>
+                            ) : (
+                              <motion.div
+                                key="calendar-embed"
+                                initial={{ opacity: 0, x: 20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                exit={{ opacity: 0, x: -20 }}
+                                transition={{ duration: 0.3 }}
+                              >
+                                <Card className="p-5 md:p-6 shadow-soft transition-default">
+                                  <div className="text-center mb-4" data-testid="schedule-message">
+                                    <div className="flex items-center justify-center gap-2 mb-2">
+                                      <Calendar className="h-5 w-5 text-primary" />
+                                      <h2 className="text-lg font-bold">Pick a Time, {watchedFields.firstName}!</h2>
+                                    </div>
+                                    <p className="text-sm text-muted-foreground">
+                                      Choose a time that works for you below.
+                                    </p>
+                                  </div>
+                                  
+                                  <HubSpotMeetingsEmbed 
+                                    firstName={watchedFields.firstName}
+                                    lastName={watchedFields.lastName}
+                                    email={watchedFields.email}
+                                    company={watchedFields.company}
+                                    jobTitle={watchedFields.jobTitle}
+                                    companySize={watchedFields.companySize}
+                                    phone={watchedFields.phone}
+                                    message={watchedFields.message}
+                                    interests={watchedFields.interests || []}
+                                  />
+                                  
+                                  <div className="mt-4 flex items-center justify-between">
+                                    <Button onClick={() => setShowCalendar(false)} variant="ghost" size="sm" data-testid="button-back-details">
+                                      <ArrowLeft className="h-4 w-4 mr-1" />
+                                      Back
+                                    </Button>
+                                    <Button onClick={handleReset} variant="ghost" size="sm" data-testid="button-start-over">
+                                      Start Over
+                                    </Button>
+                                  </div>
+                                </Card>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
                         </motion.div>
                       )}
                     </AnimatePresence>
