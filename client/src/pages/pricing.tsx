@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle2, ArrowRight, HelpCircle, Building2, Rocket, Crown, UserCheck } from "lucide-react";
 import { motion } from "framer-motion";
+import { useState } from "react";
 import { Link } from "wouter";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import {
@@ -19,7 +20,8 @@ const plans = [
     name: "Standard",
     audience: "For Boards & Executives",
     description: "Provides leadership and HR with a strategic, organisation-wide view. Utilise AI-powered insights to monitor governance, mitigate risk, and proactively shape your culture.",
-    price: 20,
+    annualPrice: 20,
+    monthlyPrice: 24,
     icon: Crown,
     popular: false,
     features: [
@@ -36,7 +38,8 @@ const plans = [
     name: "Pro",
     audience: "For Team Leaders",
     description: "Equips managers with the tools and AI-coaching they need to lead effectively. Turn insights into action with team-level data, guided conversations, and proactive alerts.",
-    price: 30,
+    annualPrice: 30,
+    monthlyPrice: 36,
     icon: Rocket,
     popular: true,
     features: [
@@ -52,7 +55,8 @@ const plans = [
     name: "Pro+",
     audience: "For Team Members",
     description: "Empowers every individual with personalised tools and confidential AI-coaching. Enable employees to take ownership of their growth, wellbeing, and performance.",
-    price: 35,
+    annualPrice: 35,
+    monthlyPrice: 42,
     icon: UserCheck,
     popular: false,
     features: [
@@ -68,7 +72,8 @@ const plans = [
     name: "Enterprise",
     audience: "For Large Scale Clients",
     description: "A specialised program for large organisations requiring the highest level of governance, security, and dedicated support.",
-    price: null,
+    annualPrice: null,
+    monthlyPrice: null,
     icon: Building2,
     popular: false,
     features: [
@@ -85,7 +90,7 @@ const plans = [
 const faqs = [
   {
     question: "How is pricing calculated?",
-    answer: "Pricing is per employee profile per month, billed annually. Standard starts at $20, Pro at $30, and Pro+ at $35 per employee profile. Enterprise pricing is custom-tailored to your organisation's needs.",
+    answer: "Pricing is per employee profile per month. You can choose monthly or annual billing. Annual billing saves you 20% \u2014 Standard is $20/month (vs $24 monthly), Pro is $30/month (vs $36), and Pro+ is $35/month (vs $42). Enterprise pricing is custom-tailored to your organisation's needs.",
   },
   {
     question: "What's the difference between Standard, Pro, and Pro+?",
@@ -110,12 +115,14 @@ const faqs = [
 ];
 
 export default function Pricing() {
+  const [isAnnual, setIsAnnual] = useState(true);
+
   usePageMeta({
     title: "Pricing | Everperform",
     description: "Simple, transparent pricing for Everperform. Choose the plan that fits your organisation. All plans include performance, wellbeing, and AI intelligence features.",
     canonical: "https://everperform.com/pricing",
     ogTitle: "Pricing | Everperform",
-    ogDescription: "Choose the right plan for your organisation. Start with a 14-day free trial.",
+    ogDescription: "Choose the right plan for your organisation.",
   });
 
   return (
@@ -135,10 +142,24 @@ export default function Pricing() {
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
                 Simple, transparent pricing
               </h1>
-              <p className="text-lg text-muted-foreground mb-4">
+              <p className="text-lg text-muted-foreground mb-8">
                 Choose the plan that fits your organisation. All plans include our core 
                 performance, wellbeing, and AI intelligence features.
               </p>
+              <div className="flex items-center justify-center gap-4" data-testid="billing-toggle">
+                <span className={`text-sm font-medium transition-colors ${!isAnnual ? "text-foreground" : "text-muted-foreground"}`}>Monthly</span>
+                <button
+                  onClick={() => setIsAnnual(!isAnnual)}
+                  className={`relative inline-flex h-7 w-12 items-center rounded-full transition-colors ${isAnnual ? "bg-primary" : "bg-muted-foreground/30"}`}
+                  data-testid="button-billing-toggle"
+                >
+                  <span className={`inline-block h-5 w-5 rounded-full bg-white transition-transform ${isAnnual ? "translate-x-6" : "translate-x-1"}`} />
+                </button>
+                <span className={`text-sm font-medium transition-colors ${isAnnual ? "text-foreground" : "text-muted-foreground"}`}>Annual</span>
+                {isAnnual && (
+                  <Badge variant="secondary" className="text-xs">Save 20%</Badge>
+                )}
+              </div>
             </motion.div>
           </div>
         </section>
@@ -175,13 +196,13 @@ export default function Pricing() {
                     </div>
                     
                     <div className="mb-6">
-                      {plan.price ? (
+                      {plan.annualPrice ? (
                         <>
                           <div className="flex items-baseline gap-1">
-                            <span className="text-4xl font-bold">${plan.price}</span>
+                            <span className="text-4xl font-bold">${isAnnual ? plan.annualPrice : plan.monthlyPrice}</span>
                           </div>
                           <p className="text-sm text-muted-foreground mt-1">
-                            per employee profile / month, billed annually
+                            per employee profile / month{isAnnual ? ", billed annually" : ""}
                           </p>
                         </>
                       ) : (
