@@ -238,7 +238,7 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
               {/* Hero Area */}
               <div className="relative py-6 md:py-10 lg:py-14">
                 <div className="relative px-4 md:px-8 lg:px-12">
-                  <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-6 lg:gap-12 items-center max-w-5xl mx-auto">
+                  <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-6 lg:gap-12 items-center max-w-5xl">
                     <motion.div
                       initial={{ opacity: 0, y: 30 }}
                       animate={{ opacity: 1, y: 0 }}
