@@ -187,11 +187,12 @@ export default function Pricing() {
                       </Badge>
                     )}
                     
-                    <div className="mb-6">
-                      <div className="flex items-center gap-3 mb-2">
-                        <h3 className="text-xl font-bold">{plan.name}</h3>
-                      </div>
-                      <p className="text-xs text-muted-foreground mb-3">{plan.audience}</p>
+                    <div className="mb-4">
+                      <h3 className="text-xl font-bold mb-1">{plan.name}</h3>
+                      <p className="text-xs text-muted-foreground">{plan.audience}</p>
+                    </div>
+
+                    <div className="mb-4 min-h-[80px]">
                       <p className="text-sm text-muted-foreground">{plan.description}</p>
                     </div>
                     
