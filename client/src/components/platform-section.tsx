@@ -18,10 +18,6 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 
-import platformPerformanceImg from "@/assets/images/platform-performance.jpg";
-import platformWellbeingImg from "@/assets/images/platform-wellbeing.jpg";
-import platformComplianceImg from "@/assets/images/platform-compliance.jpg";
-import platformAiImg from "@/assets/images/platform-ai.jpg";
 
 const platformTabs = [
   {
@@ -47,8 +43,6 @@ const platformTabs = [
     chartBarColor: "bg-emerald-400",
     metric: { value: "+23%", label: "Average productivity gain" },
     chartData: [35, 42, 38, 55, 48, 65, 58, 72, 68, 85, 78, 92],
-    image: platformPerformanceImg,
-    imageAlt: "Team collaborating on performance goals",
   },
   {
     id: "wellbeing",
@@ -73,8 +67,6 @@ const platformTabs = [
     chartBarColor: "bg-violet-400",
     metric: { value: "41%", label: "Burnout prevention rate" },
     chartData: [45, 52, 48, 62, 55, 70, 65, 78, 72, 88, 82, 95],
-    image: platformWellbeingImg,
-    imageAlt: "Employee wellness and mindfulness",
   },
   {
     id: "compliance",
@@ -99,8 +91,6 @@ const platformTabs = [
     chartBarColor: "bg-amber-400",
     metric: { value: "98%", label: "Compliance rate achieved" },
     chartData: [88, 90, 89, 92, 91, 95, 94, 97, 96, 98, 97, 99],
-    image: platformComplianceImg,
-    imageAlt: "Professional reviewing compliance documents",
   },
   {
     id: "ai",
@@ -125,8 +115,6 @@ const platformTabs = [
     chartBarColor: "bg-blue-400",
     metric: { value: "94%", label: "Prediction accuracy" },
     chartData: [72, 75, 78, 82, 85, 88, 89, 91, 92, 93, 94, 94],
-    image: platformAiImg,
-    imageAlt: "Data analytics and AI technology",
   },
 ];
 
@@ -219,10 +207,10 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
               transition={{ duration: 0.4 }}
             >
               {/* Hero Area */}
-              <div className="relative py-12 md:py-20 lg:py-32">
-                <div className="relative px-5 md:px-8 lg:px-12 max-w-5xl">
+              <div className="relative py-10 md:py-16 lg:py-28">
+                <div className="relative px-4 md:px-8 lg:px-12 max-w-4xl">
                   {/* Mobile tab selector */}
-                  <div className="lg:hidden flex gap-2 mb-8 overflow-x-auto pb-2 -mx-1 px-1 scrollbar-hide">
+                  <div className="lg:hidden flex gap-2 mb-6 md:mb-8 overflow-x-auto pb-2 -mx-1 px-1 scrollbar-hide">
                     {platformTabs.map((tab) => (
                       <Button
                         key={tab.id}
@@ -238,76 +226,36 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
                     ))}
                   </div>
                   
-                  <div className="grid md:grid-cols-2 gap-8 md:gap-10 lg:gap-16 items-center">
-                    <motion.div
-                      initial={{ opacity: 0, y: 30 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.6 }}
-                    >
-                      <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${activeContent.accentBg} ${activeContent.accentBorder} border mb-4 md:mb-6`}>
-                        <activeContent.icon className={`h-3.5 w-3.5 ${activeContent.accentColor}`} />
-                        <span className={`text-xs font-medium ${activeContent.accentColor}`}>{activeContent.label}</span>
-                      </div>
-                      
-                      <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-4 md:mb-6 leading-[1.08] text-white">
-                        {activeContent.title}
-                      </h2>
-                      <p className="text-base md:text-lg lg:text-xl text-white/60 mb-6 md:mb-8 max-w-xl leading-relaxed">
-                        {activeContent.description}
-                      </p>
-                      <div className="flex flex-wrap gap-3">
-                        <Link href="/demo">
-                          <Button className="gap-2" data-testid={`button-demo-hero-${activeTab}`}>
-                            See it in action
-                            <ArrowRight className="h-4 w-4" />
-                          </Button>
-                        </Link>
-                        <Link href="/demo">
-                          <Button variant="outline" className="gap-2 backdrop-blur-md bg-white/[0.08]" data-testid={`button-learn-${activeTab}`}>
-                            Learn more
-                          </Button>
-                        </Link>
-                      </div>
-                    </motion.div>
+                  <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6 }}
+                  >
+                    <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${activeContent.accentBg} ${activeContent.accentBorder} border mb-4 md:mb-6`}>
+                      <activeContent.icon className={`h-3.5 w-3.5 ${activeContent.accentColor}`} />
+                      <span className={`text-xs font-medium ${activeContent.accentColor}`}>{activeContent.label}</span>
+                    </div>
                     
-                    <motion.div
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.6, delay: 0.2 }}
-                      className="hidden md:block"
-                    >
-                      <div className="relative aspect-[4/3] max-w-lg ml-auto rounded-xl overflow-hidden border border-white/10 shadow-2xl">
-                        <img 
-                          src={activeContent.image} 
-                          alt={activeContent.imageAlt}
-                          className="w-full h-full object-cover"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                        
-                        {/* Floating metric card on image */}
-                        <motion.div 
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.5, delay: 0.5 }}
-                          className="absolute bottom-3 left-3 right-3 md:bottom-4 md:left-4 md:right-4 rounded-lg bg-black/50 backdrop-blur-2xl border border-white/10 p-3 md:p-4"
-                        >
-                          <div className="flex items-center justify-between gap-3">
-                            <div>
-                              <p className="text-[10px] md:text-xs text-white/50 uppercase tracking-wider">Key Impact</p>
-                              <p className={`text-xl md:text-2xl font-bold ${activeContent.accentColor}`}>{activeContent.metric.value}</p>
-                            </div>
-                            <div className="text-right">
-                              <p className="text-[10px] md:text-xs text-white/70">{activeContent.metric.label}</p>
-                              <div className="flex items-center gap-1 mt-1 justify-end">
-                                <TrendingUp className="h-3 w-3 text-emerald-400" />
-                                <span className="text-[11px] text-emerald-400">Verified</span>
-                              </div>
-                            </div>
-                          </div>
-                        </motion.div>
-                      </div>
-                    </motion.div>
-                  </div>
+                    <h2 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-3 md:mb-6 leading-[1.08] text-white">
+                      {activeContent.title}
+                    </h2>
+                    <p className="text-sm md:text-lg lg:text-xl text-white/60 mb-5 md:mb-8 max-w-2xl leading-relaxed">
+                      {activeContent.description}
+                    </p>
+                    <div className="flex flex-wrap gap-3">
+                      <Link href="/demo">
+                        <Button className="gap-2" data-testid={`button-demo-hero-${activeTab}`}>
+                          See it in action
+                          <ArrowRight className="h-4 w-4" />
+                        </Button>
+                      </Link>
+                      <Link href="/demo">
+                        <Button variant="outline" className="gap-2 backdrop-blur-md bg-white/[0.08]" data-testid={`button-learn-${activeTab}`}>
+                          Learn more
+                        </Button>
+                      </Link>
+                    </div>
+                  </motion.div>
                 </div>
               </div>
               
