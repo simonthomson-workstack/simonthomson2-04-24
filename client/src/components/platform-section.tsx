@@ -145,12 +145,13 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
     <section id="platform" className="relative">
       <div className="flex min-h-screen">
         {/* Sticky Side Navigation */}
-        <div className="hidden lg:block w-72 flex-shrink-0 glass-panel border-r border-border/30">
-          <div className="sticky top-0 h-screen flex flex-col justify-center px-6 z-50">
+        <div className={`hidden lg:block w-72 flex-shrink-0 relative ${activeContent.heroGradient} border-r border-white/10`}>
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-white/[0.04] via-transparent to-transparent" />
+          <div className="sticky top-0 h-screen flex flex-col justify-center px-6 z-50 relative">
             <div className="mb-10">
-              <Badge variant="secondary" className="mb-3 glass-badge" data-testid="badge-platform">Platform</Badge>
-              <h3 className="text-lg font-semibold mb-1">Explore the pillars</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <Badge variant="secondary" className="mb-3 bg-white/10 text-white border-white/20" data-testid="badge-platform">Platform</Badge>
+              <h3 className="text-lg font-semibold mb-1 text-white">Explore the pillars</h3>
+              <p className="text-sm text-white/50 leading-relaxed">
                 Discover how we unify your organisation's priorities
               </p>
             </div>
@@ -165,20 +166,20 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
                     className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-lg text-left transition-all duration-200 overflow-visible ${
                       isActive 
                         ? `${tab.accentBg} ${tab.accentBorder} border` 
-                        : "hover-elevate border border-transparent"
+                        : "hover:bg-white/[0.06] border border-transparent"
                     }`}
                     data-testid={`sidenav-${tab.id}`}
                   >
                     <div className={`flex items-center justify-center w-8 h-8 rounded-md transition-colors ${
-                      isActive ? tab.accentBg : "bg-muted"
+                      isActive ? tab.accentBg : "bg-white/10"
                     }`}>
-                      <tab.icon className={`h-4 w-4 transition-colors ${isActive ? tab.accentColor : "text-muted-foreground"}`} />
+                      <tab.icon className={`h-4 w-4 transition-colors ${isActive ? tab.accentColor : "text-white/50"}`} />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <span className={`text-sm font-medium block ${isActive ? "text-foreground" : "text-muted-foreground"}`}>
+                      <span className={`text-sm font-medium block ${isActive ? "text-white" : "text-white/70"}`}>
                         {tab.label}
                       </span>
-                      <span className="text-[11px] text-muted-foreground/70 block truncate">
+                      <span className="text-[11px] text-white/40 block truncate">
                         {tab.subtitle}
                       </span>
                     </div>
@@ -190,9 +191,9 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
               })}
             </nav>
 
-            <div className="mt-10 pt-6 border-t border-border/30">
+            <div className="mt-10 pt-6 border-t border-white/10">
               <Link href="/demo">
-                <Button variant="outline" size="sm" className="w-full gap-2" data-testid="button-sidebar-demo">
+                <Button variant="outline" size="sm" className="w-full gap-2 text-white border-white/20 bg-white/[0.06] hover:bg-white/[0.12]" data-testid="button-sidebar-demo">
                   Book a demo
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Button>
