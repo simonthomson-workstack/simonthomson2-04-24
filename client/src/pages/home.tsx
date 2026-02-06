@@ -17,11 +17,11 @@ import { CTASection } from "@/components/cta-section";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { useTheme } from "@/components/theme-provider";
 
-const tabAccentColors: Record<string, { light: string; dark: string }> = {
-  performance: { light: '#BBF7D0', dark: '#022c22' },
-  wellbeing:   { light: '#DDD6FE', dark: '#2e1065' },
-  compliance:  { light: '#FDE68A', dark: '#451a03' },
-  ai:          { light: '#BFDBFE', dark: '#172554' },
+const tabGradients: Record<string, { from: string; via: string; to: string }> = {
+  performance: { from: '#022c22', via: '#020617', to: '#020617' },
+  wellbeing:   { from: '#2e1065', via: '#020617', to: '#020617' },
+  compliance:  { from: '#451a03', via: '#020617', to: '#020617' },
+  ai:          { from: '#172554', via: '#020617', to: '#020617' },
 };
 
 const defaultBg = { light: '#F8FAFC', dark: '#020617' };
@@ -71,9 +71,7 @@ export default function Home() {
 
     let rafId: number;
     const normal = isDark ? defaultBg.dark : defaultBg.light;
-    const accent = isDark
-      ? (tabAccentColors[activeTab]?.dark ?? defaultBg.dark)
-      : (tabAccentColors[activeTab]?.light ?? defaultBg.light);
+    const gradient = tabGradients[activeTab] ?? { from: normal, via: normal, to: normal };
 
     const computeAndApply = () => {
       const rect = platformEl.getBoundingClientRect();
@@ -97,9 +95,17 @@ export default function Home() {
       }
 
       const smooth = progress * progress * (3 - 2 * progress);
-      const color = interpolateColor(normal, accent, smooth);
-      container.style.backgroundColor = color;
-      container.style.setProperty('--scroll-bg', color);
+
+      if (smooth < 0.005) {
+        container.style.background = normal;
+        container.style.setProperty('--scroll-bg', normal);
+      } else {
+        const fromC = interpolateColor(normal, gradient.from, smooth);
+        const viaC = interpolateColor(normal, gradient.via, smooth);
+        const toC = interpolateColor(normal, gradient.to, smooth);
+        container.style.background = `linear-gradient(to bottom right, ${fromC}, ${viaC}, ${toC})`;
+        container.style.setProperty('--scroll-bg', viaC);
+      }
     };
 
     computeAndApply();
@@ -126,7 +132,7 @@ export default function Home() {
       ref={containerRef}
       className="min-h-screen flex flex-col"
       style={{
-        backgroundColor: normalBg,
+        background: normalBg,
         '--scroll-bg': normalBg,
       } as React.CSSProperties}
     >
