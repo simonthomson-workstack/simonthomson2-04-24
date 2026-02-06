@@ -243,7 +243,7 @@ export function StatsSection() {
                 >
                   <div className={`text-4xl md:text-5xl font-bold mb-2 ${
                     index === 0 ? "text-destructive" : 
-                    index === 3 ? "text-chart-2" : ""
+                    index === 3 ? "text-chart-1" : ""
                   }`}>
                     <AnimatedNumber 
                       value={stat.value} 
