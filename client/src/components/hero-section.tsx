@@ -84,32 +84,6 @@ export function HeroSection() {
               Trust builds psychological safety. Safety builds engagement and wellbeing. Engagement drives productivity.
             </motion.p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.35 }}
-              className="flex flex-wrap items-center gap-4"
-            >
-              <Link href="/demo">
-                <span
-                  className="text-white/50 line-through text-base font-medium cursor-pointer italic"
-                  data-testid="link-schedule-demo"
-                >
-                  Schedule a demo
-                </span>
-              </Link>
-              <Link href="/demo">
-                <Button
-                  variant="secondary"
-                  size="lg"
-                  className="gap-2 rounded-full px-8 text-base"
-                  data-testid="button-hero-create-demo"
-                >
-                  Create your demo
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
-            </motion.div>
           </div>
 
           <motion.div
@@ -117,7 +91,7 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45 }}
             style={{ scale: videoScale }}
-            className="relative w-full lg:w-[420px] xl:w-[480px] origin-top self-start"
+            className="relative w-full lg:w-[520px] xl:w-[580px] origin-top self-start"
             data-testid="demo-preview"
           >
             <div className="relative rounded-xl overflow-hidden border border-primary/30 shadow-2xl">
@@ -133,6 +107,24 @@ export function HeroSection() {
               <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-primary/20 pointer-events-none" />
             </div>
             <div className="absolute -bottom-16 left-1/2 -translate-x-1/2 w-3/4 h-32 bg-primary/20 rounded-full blur-[60px]" />
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.6 }}
+              className="flex justify-end mt-4"
+            >
+              <Link href="/demo">
+                <Button
+                  variant="secondary"
+                  size="lg"
+                  className="gap-2 rounded-full px-8 text-base"
+                  data-testid="button-hero-create-demo"
+                >
+                  Create your demo
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </motion.div>
           </motion.div>
         </div>
       </div>
