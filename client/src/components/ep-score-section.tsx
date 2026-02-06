@@ -17,7 +17,7 @@ export function EPScoreSection() {
   const backgroundY = useTransform(scrollYProgress, [0, 1], [80, -80]);
 
   return (
-    <section ref={sectionRef} id="ep-score" className="py-20 md:py-28 relative overflow-hidden">
+    <section ref={sectionRef} id="ep-score" className="py-20 md:py-28 relative overflow-hidden bg-background">
       {/* Parallax background */}
       <motion.div 
         className="absolute inset-0 pointer-events-none"
