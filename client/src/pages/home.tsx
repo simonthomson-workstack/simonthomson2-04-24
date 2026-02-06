@@ -78,7 +78,7 @@ export default function Home() {
       const vh = window.innerHeight;
       const entryStart = vh * 0.50;
       const entryEnd = vh * 0.10;
-      const exitThreshold = 0.78;
+      const exitThreshold = 0.92;
       const sectionScrollFraction = rect.height > 0 ? (vh - rect.top) / rect.height : 0;
 
       let progress = 0;
