@@ -210,14 +210,14 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
               <div className="relative py-10 md:py-16 lg:py-28">
                 <div className="relative px-4 md:px-8 lg:px-12 max-w-4xl">
                   {/* Mobile tab selector */}
-                  <div className="lg:hidden flex gap-2 mb-6 md:mb-8 overflow-x-auto pb-2 -mx-1 px-1 scrollbar-hide">
+                  <div className="lg:hidden flex flex-wrap gap-2 mb-6 md:mb-8">
                     {platformTabs.map((tab) => (
                       <Button
                         key={tab.id}
                         variant={activeTab === tab.id ? "default" : "ghost"}
                         size="sm"
                         onClick={() => setActiveTab(tab.id)}
-                        className={`flex-shrink-0 gap-1.5 text-xs ${activeTab !== tab.id ? "text-white/70" : ""}`}
+                        className={`gap-1.5 text-xs ${activeTab !== tab.id ? "text-white/70" : ""}`}
                         data-testid={`mobile-tab-${tab.id}`}
                       >
                         <tab.icon className="h-3.5 w-3.5" />
