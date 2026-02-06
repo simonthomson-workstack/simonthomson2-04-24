@@ -3,11 +3,9 @@ import { Footer } from "@/components/footer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { CheckCircle2, ArrowRight, HelpCircle, Building2, Users, Rocket } from "lucide-react";
+import { CheckCircle2, ArrowRight, HelpCircle, Building2, Rocket, Crown, UserCheck } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { useState } from "react";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import {
   Accordion,
@@ -18,64 +16,67 @@ import {
 
 const plans = [
   {
-    name: "Starter",
-    description: "For growing teams getting started with workforce intelligence",
-    monthlyPrice: 12,
-    annualPrice: 10,
-    icon: Users,
+    name: "Standard",
+    audience: "For Boards & Executives",
+    description: "Provides leadership and HR with a strategic, organisation-wide view. Utilise AI-powered insights to monitor governance, mitigate risk, and proactively shape your culture.",
+    price: 20,
+    icon: Crown,
     popular: false,
     features: [
-      "Up to 100 employees",
-      "EP Score tracking",
-      "Basic performance dashboards",
-      "Wellbeing pulse surveys",
-      "Email support",
-      "Standard integrations",
-      "Monthly reporting",
-      "Team-level insights",
+      "Executive & HR Access",
+      "Automated Data Collection",
+      "Unlimited Pulse Surveys",
+      "Governance-focused Reporting",
+      "Benchmark Comparisons",
+      "Proactive Actions for Leadership",
     ],
-    cta: "Start Free Trial",
+    cta: "Choose Standard",
   },
   {
-    name: "Growth",
-    description: "For organisations ready to scale their people intelligence",
-    monthlyPrice: 18,
-    annualPrice: 15,
+    name: "Pro",
+    audience: "For Team Leaders",
+    description: "Equips managers with the tools and AI-coaching they need to lead effectively. Turn insights into action with team-level data, guided conversations, and proactive alerts.",
+    price: 30,
     icon: Rocket,
     popular: true,
     features: [
-      "Up to 500 employees",
-      "Everything in Starter",
-      "Advanced AI analytics",
-      "Predictive insights",
-      "Compliance monitoring",
-      "Manager guidance tools",
-      "Custom integrations",
-      "Priority support",
-      "Weekly reporting",
-      "API access",
+      "Everything in Standard, plus:",
+      "Manager-level Access & Tools",
+      "AI Coaching for Managers",
+      "Team Conversation Guides",
+      "Priority & Task Management",
     ],
-    cta: "Start Free Trial",
+    cta: "Choose Pro",
+  },
+  {
+    name: "Pro+",
+    audience: "For Team Members",
+    description: "Empowers every individual with personalised tools and confidential AI-coaching. Enable employees to take ownership of their growth, wellbeing, and performance.",
+    price: 35,
+    icon: UserCheck,
+    popular: false,
+    features: [
+      "Everything in Pro, plus:",
+      "Individual Employee Access",
+      "Personalised AI Recommendations",
+      "Self-improvement Tools",
+      "Confidential Personal Insights",
+    ],
+    cta: "Choose Pro+",
   },
   {
     name: "Enterprise",
-    description: "For large organisations with advanced compliance needs",
-    monthlyPrice: null,
-    annualPrice: null,
+    audience: "For Large Scale Clients",
+    description: "A specialised program for large organisations requiring the highest level of governance, security, and dedicated support.",
+    price: null,
     icon: Building2,
     popular: false,
     features: [
-      "Unlimited employees",
-      "Everything in Growth",
-      "Full WHS compliance suite",
-      "Board governance dashboards",
-      "Custom AI models",
-      "Dedicated success manager",
-      "SLA guarantee",
-      "On-premise deployment option",
-      "SSO & advanced security",
-      "Custom reporting",
-      "Training & onboarding",
+      "Everything in Pro+, plus:",
+      "Personalised Program Design",
+      "Enterprise-grade Security & SSO",
+      "Premium VIP Support",
+      "Dedicated Success Manager",
     ],
     cta: "Contact Sales",
   },
@@ -84,33 +85,31 @@ const plans = [
 const faqs = [
   {
     question: "How is pricing calculated?",
-    answer: "Pricing is based on the number of active employees in your organisation. We offer volume discounts for larger teams and annual billing saves you 17% compared to monthly billing.",
+    answer: "Pricing is per employee profile per month, billed annually. Standard starts at $20, Pro at $30, and Pro+ at $35 per employee profile. Enterprise pricing is custom-tailored to your organisation's needs.",
   },
   {
-    question: "What's included in the free trial?",
-    answer: "All Growth plan features are available during your 14-day free trial. No credit card required. You'll have full access to the platform and can invite your team to explore the features.",
+    question: "What's the difference between Standard, Pro, and Pro+?",
+    answer: "Standard is designed for boards and executives with governance-focused reporting and strategic insights. Pro adds manager-level tools including AI coaching and team conversation guides. Pro+ extends access to every individual employee with personalised AI recommendations and self-improvement tools.",
   },
   {
     question: "Can I change plans later?",
     answer: "Absolutely. You can upgrade or downgrade your plan at any time. Changes take effect at the start of your next billing cycle, and we'll prorate any differences.",
   },
   {
-    question: "What integrations are included?",
-    answer: "Starter includes connections to major HRIS and productivity tools. Growth adds custom integrations via our API. Enterprise includes dedicated integration support and custom connectors.",
+    question: "What does the Enterprise plan include?",
+    answer: "Enterprise includes everything in Pro+, plus personalised program design, enterprise-grade security and SSO, premium VIP support, and a dedicated success manager. Contact us to discuss your requirements.",
   },
   {
     question: "How does the compliance module work?",
-    answer: "Our compliance features automatically track psychosocial risk indicators, generate audit-ready reports, and provide evidence logging for WHS requirements. Enterprise includes the full compliance suite with board-level governance dashboards.",
+    answer: "Our compliance features automatically track psychosocial risk indicators, generate audit-ready reports, and provide evidence logging for WHS requirements. All plans include governance-focused reporting, with Enterprise offering the most comprehensive compliance capabilities.",
   },
   {
     question: "Is my data secure?",
-    answer: "Yes. We're SOC 2 Type II certified, ISO 27001 compliant, and meet GDPR requirements. Data is encrypted in transit and at rest, with role-based access controls and full audit trails.",
+    answer: "Yes. We're SOC 2 Type II certified, ISO 27001 compliant, and meet GDPR requirements. Data is encrypted in transit and at rest, with role-based access controls and full audit trails. Enterprise plans include additional security features including SSO.",
   },
 ];
 
 export default function Pricing() {
-  const [billingPeriod, setBillingPeriod] = useState<"monthly" | "annual">("annual");
-
   usePageMeta({
     title: "Pricing | Everperform",
     description: "Simple, transparent pricing for Everperform. Choose the plan that fits your organisation. All plans include performance, wellbeing, and AI intelligence features.",
@@ -136,23 +135,10 @@ export default function Pricing() {
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
                 Simple, transparent pricing
               </h1>
-              <p className="text-lg text-muted-foreground mb-8">
+              <p className="text-lg text-muted-foreground mb-4">
                 Choose the plan that fits your organisation. All plans include our core 
                 performance, wellbeing, and AI intelligence features.
               </p>
-              
-              {/* Billing Toggle */}
-              <div className="flex items-center justify-center gap-4 mb-4">
-                <Tabs value={billingPeriod} onValueChange={(v) => setBillingPeriod(v as "monthly" | "annual")} className="inline-flex">
-                  <TabsList>
-                    <TabsTrigger value="monthly" data-testid="tab-monthly">Monthly</TabsTrigger>
-                    <TabsTrigger value="annual" data-testid="tab-annual">
-                      Annual
-                      <Badge variant="secondary" className="ml-2 text-xs">Save 17%</Badge>
-                    </TabsTrigger>
-                  </TabsList>
-                </Tabs>
-              </div>
             </motion.div>
           </div>
         </section>
@@ -160,7 +146,7 @@ export default function Pricing() {
         {/* Pricing Cards */}
         <section className="py-12 md:py-16">
           <div className="container px-4 md:px-6">
-            <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
               {plans.map((plan, index) => (
                 <motion.div
                   key={plan.name}
@@ -181,30 +167,28 @@ export default function Pricing() {
                     )}
                     
                     <div className="mb-6">
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                          <plan.icon className="h-5 w-5 text-primary" />
-                        </div>
+                      <div className="flex items-center gap-3 mb-2">
                         <h3 className="text-xl font-bold">{plan.name}</h3>
                       </div>
+                      <p className="text-xs text-muted-foreground mb-3">{plan.audience}</p>
                       <p className="text-sm text-muted-foreground">{plan.description}</p>
                     </div>
                     
                     <div className="mb-6">
-                      {plan.monthlyPrice ? (
-                        <div className="flex items-baseline gap-1">
-                          <span className="text-4xl font-bold">
-                            ${billingPeriod === "annual" ? plan.annualPrice : plan.monthlyPrice}
-                          </span>
-                          <span className="text-muted-foreground">/employee/month</span>
-                        </div>
+                      {plan.price ? (
+                        <>
+                          <div className="flex items-baseline gap-1">
+                            <span className="text-4xl font-bold">${plan.price}</span>
+                          </div>
+                          <p className="text-sm text-muted-foreground mt-1">
+                            per employee profile / month, billed annually
+                          </p>
+                        </>
                       ) : (
-                        <div className="text-2xl font-bold">Custom Pricing</div>
-                      )}
-                      {billingPeriod === "annual" && plan.monthlyPrice && (
-                        <p className="text-sm text-muted-foreground mt-1">
-                          Billed annually (${plan.annualPrice! * 12}/employee/year)
-                        </p>
+                        <>
+                          <div className="text-4xl font-bold">Custom</div>
+                          <p className="text-sm text-muted-foreground mt-1">Let's talk</p>
+                        </>
                       )}
                     </div>
                     
@@ -253,52 +237,48 @@ export default function Pricing() {
             </motion.div>
             
             <div className="overflow-x-auto">
-              <table className="w-full max-w-4xl mx-auto" data-testid="pricing-comparison-table">
+              <table className="w-full max-w-5xl mx-auto" data-testid="pricing-comparison-table">
                 <thead>
                   <tr className="border-b">
                     <th className="text-left py-4 px-4 font-medium">Feature</th>
-                    <th className="text-center py-4 px-4 font-medium">Starter</th>
-                    <th className="text-center py-4 px-4 font-medium">Growth</th>
+                    <th className="text-center py-4 px-4 font-medium">Standard</th>
+                    <th className="text-center py-4 px-4 font-medium">Pro</th>
+                    <th className="text-center py-4 px-4 font-medium">Pro+</th>
                     <th className="text-center py-4 px-4 font-medium">Enterprise</th>
                   </tr>
                 </thead>
                 <tbody>
                   {[
-                    { feature: "EP Score Tracking", starter: true, growth: true, enterprise: true },
-                    { feature: "Performance Dashboards", starter: "Basic", growth: "Advanced", enterprise: "Custom" },
-                    { feature: "Wellbeing Analytics", starter: true, growth: true, enterprise: true },
-                    { feature: "AI Predictive Insights", starter: false, growth: true, enterprise: true },
-                    { feature: "Compliance Monitoring", starter: false, growth: "Basic", enterprise: "Full Suite" },
-                    { feature: "Manager Guidance", starter: false, growth: true, enterprise: true },
-                    { feature: "Board Dashboards", starter: false, growth: false, enterprise: true },
-                    { feature: "API Access", starter: false, growth: true, enterprise: true },
-                    { feature: "Custom Integrations", starter: false, growth: true, enterprise: true },
-                    { feature: "SSO", starter: false, growth: false, enterprise: true },
-                    { feature: "Dedicated Support", starter: false, growth: false, enterprise: true },
+                    { feature: "Executive & HR Access", standard: true, pro: true, proPlus: true, enterprise: true },
+                    { feature: "Automated Data Collection", standard: true, pro: true, proPlus: true, enterprise: true },
+                    { feature: "Unlimited Pulse Surveys", standard: true, pro: true, proPlus: true, enterprise: true },
+                    { feature: "Governance-focused Reporting", standard: true, pro: true, proPlus: true, enterprise: true },
+                    { feature: "Benchmark Comparisons", standard: true, pro: true, proPlus: true, enterprise: true },
+                    { feature: "Proactive Actions for Leadership", standard: true, pro: true, proPlus: true, enterprise: true },
+                    { feature: "Manager-level Access & Tools", standard: false, pro: true, proPlus: true, enterprise: true },
+                    { feature: "AI Coaching for Managers", standard: false, pro: true, proPlus: true, enterprise: true },
+                    { feature: "Team Conversation Guides", standard: false, pro: true, proPlus: true, enterprise: true },
+                    { feature: "Priority & Task Management", standard: false, pro: true, proPlus: true, enterprise: true },
+                    { feature: "Individual Employee Access", standard: false, pro: false, proPlus: true, enterprise: true },
+                    { feature: "Personalised AI Recommendations", standard: false, pro: false, proPlus: true, enterprise: true },
+                    { feature: "Self-improvement Tools", standard: false, pro: false, proPlus: true, enterprise: true },
+                    { feature: "Confidential Personal Insights", standard: false, pro: false, proPlus: true, enterprise: true },
+                    { feature: "Personalised Program Design", standard: false, pro: false, proPlus: false, enterprise: true },
+                    { feature: "Enterprise-grade Security & SSO", standard: false, pro: false, proPlus: false, enterprise: true },
+                    { feature: "Premium VIP Support", standard: false, pro: false, proPlus: false, enterprise: true },
+                    { feature: "Dedicated Success Manager", standard: false, pro: false, proPlus: false, enterprise: true },
                   ].map((row) => (
                     <tr key={row.feature} className="border-b">
                       <td className="py-3 px-4 text-sm">{row.feature}</td>
-                      <td className="py-3 px-4 text-center text-sm">
-                        {typeof row.starter === "boolean" ? (
-                          row.starter ? <CheckCircle2 className="h-4 w-4 text-primary mx-auto" /> : <span className="text-muted-foreground">—</span>
-                        ) : (
-                          row.starter
-                        )}
-                      </td>
-                      <td className="py-3 px-4 text-center text-sm">
-                        {typeof row.growth === "boolean" ? (
-                          row.growth ? <CheckCircle2 className="h-4 w-4 text-primary mx-auto" /> : <span className="text-muted-foreground">—</span>
-                        ) : (
-                          row.growth
-                        )}
-                      </td>
-                      <td className="py-3 px-4 text-center text-sm">
-                        {typeof row.enterprise === "boolean" ? (
-                          row.enterprise ? <CheckCircle2 className="h-4 w-4 text-primary mx-auto" /> : <span className="text-muted-foreground">—</span>
-                        ) : (
-                          row.enterprise
-                        )}
-                      </td>
+                      {(["standard", "pro", "proPlus", "enterprise"] as const).map((tier) => (
+                        <td key={tier} className="py-3 px-4 text-center text-sm">
+                          {typeof row[tier] === "boolean" ? (
+                            row[tier] ? <CheckCircle2 className="h-4 w-4 text-primary mx-auto" /> : <span className="text-muted-foreground">—</span>
+                          ) : (
+                            row[tier]
+                          )}
+                        </td>
+                      ))}
                     </tr>
                   ))}
                 </tbody>
@@ -352,12 +332,12 @@ export default function Pricing() {
               Ready to get started?
             </h2>
             <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
-              Start your 14-day free trial today. No credit card required.
+              Book a demo to see how Everperform can transform your workforce intelligence.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/demo">
                 <Button size="lg" className="gap-2" data-testid="button-pricing-cta">
-                  Start Free Trial
+                  Book a Demo
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
