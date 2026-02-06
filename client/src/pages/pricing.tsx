@@ -130,7 +130,7 @@ export default function Pricing() {
       <Navigation />
       <main className="flex-1 pt-16">
         {/* Hero */}
-        <section className="py-20 md:py-28 bg-gradient-to-b from-background to-card">
+        <section className="py-12 md:py-16 bg-gradient-to-b from-background to-card">
           <div className="container px-4 md:px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
