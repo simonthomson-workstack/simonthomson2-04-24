@@ -45,7 +45,7 @@ export function CategorySection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <Badge variant="secondary" className="mb-4">The EP Score</Badge>
+          <Badge variant="default" className="mb-4 text-sm px-4 py-1.5">The EP Score</Badge>
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Three pillars. One unified score.
           </h2>
