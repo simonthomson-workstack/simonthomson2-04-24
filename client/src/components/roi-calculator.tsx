@@ -431,24 +431,32 @@ export function ROICalculator() {
                   ))}
                 </div>
 
-                <div className="space-y-1.5 mb-3">
+                <div className="mb-3">
                   <button
                     onClick={() => setShowRippleDetails(!showRippleDetails)}
-                    className="w-full flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted-foreground py-1.5 rounded-md transition-colors"
+                    className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg bg-destructive/5 border border-destructive/15 hover-elevate active-elevate-2 cursor-pointer transition-colors"
                     data-testid="button-toggle-ripple"
                     aria-expanded={showRippleDetails}
                     aria-controls="ripple-effects-content"
                   >
-                    <span className="flex items-center gap-1.5">
-                      <HeartCrack className="h-3 w-3" />
-                      Ripple Effects on Organisation
+                    <span className="flex items-center gap-2">
+                      <div className="h-6 w-6 rounded-md bg-destructive/10 flex items-center justify-center flex-shrink-0">
+                        <HeartCrack className="h-3 w-3 text-destructive" />
+                      </div>
+                      <span className="text-xs font-semibold text-foreground">Ripple Effects on Organisation</span>
                     </span>
-                    <motion.span
-                      animate={{ rotate: showRippleDetails ? 180 : 0 }}
-                      transition={{ duration: 0.25 }}
-                    >
-                      <ChevronDown className="h-3 w-3" />
-                    </motion.span>
+                    <span className="flex items-center gap-1.5">
+                      <Badge variant="secondary" className="text-[9px] px-1.5 py-0">
+                        4 impacts
+                      </Badge>
+                      <motion.span
+                        animate={{ rotate: showRippleDetails ? 180 : 0 }}
+                        transition={{ duration: 0.25 }}
+                        className="flex items-center justify-center"
+                      >
+                        <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
+                      </motion.span>
+                    </span>
                   </button>
                   
                   <AnimatePresence>
@@ -458,36 +466,55 @@ export function ROICalculator() {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.25, ease: "easeInOut" }}
-                        className="space-y-1 overflow-hidden"
+                        transition={{ duration: 0.3, ease: "easeInOut" }}
+                        className="overflow-hidden"
                       >
-                        <div className="flex items-start gap-2 p-2 rounded-md bg-muted/30 border border-border/20" data-testid="ripple-team-pressure">
-                          <Users className="h-3.5 w-3.5 text-muted-foreground mt-0.5 flex-shrink-0" />
-                          <div>
-                            <p className="text-xs font-medium">Team Pressure</p>
-                            <p className="text-[10px] text-muted-foreground">Remaining team members absorb 20-40% extra workload. Overtime increases by an avg. of 3.2 hrs/week per person.</p>
-                          </div>
-                        </div>
-                        <div className="flex items-start gap-2 p-2 rounded-md bg-muted/30 border border-border/20" data-testid="ripple-contagion-risk">
-                          <UserX className="h-3.5 w-3.5 text-muted-foreground mt-0.5 flex-shrink-0" />
-                          <div>
-                            <p className="text-xs font-medium">Contagion Risk</p>
-                            <p className="text-[10px] text-muted-foreground">1 departure increases flight risk of remaining peers by 25-35%. Teams lose trust, momentum, and institutional knowledge.</p>
-                          </div>
-                        </div>
-                        <div className="flex items-start gap-2 p-2 rounded-md bg-muted/30 border border-border/20" data-testid="ripple-client-impact">
-                          <Briefcase className="h-3.5 w-3.5 text-muted-foreground mt-0.5 flex-shrink-0" />
-                          <div>
-                            <p className="text-xs font-medium">Client Impact</p>
-                            <p className="text-[10px] text-muted-foreground">Client-facing departures risk 15-20% of account revenue. Average relationship recovery takes 6-12 months.</p>
-                          </div>
-                        </div>
-                        <div className="flex items-start gap-2 p-2 rounded-md bg-muted/30 border border-border/20" data-testid="ripple-manager-burnout">
-                          <Flame className="h-3.5 w-3.5 text-destructive mt-0.5 flex-shrink-0" />
-                          <div>
-                            <p className="text-xs font-medium">Manager & Executive Burnout</p>
-                            <p className="text-[10px] text-muted-foreground">76% of managers report burnout (Gallup). Senior leaders spend 40% of time on backfill. Each vacancy adds 15+ hrs of extra management overhead monthly.</p>
-                          </div>
+                        <div className="space-y-1.5 pt-2">
+                          {[
+                            {
+                              icon: Users,
+                              iconColor: "text-muted-foreground",
+                              title: "Team Pressure",
+                              description: "Remaining team members absorb 20-40% extra workload. Overtime increases by an avg. of 3.2 hrs/week per person.",
+                              testId: "ripple-team-pressure",
+                            },
+                            {
+                              icon: UserX,
+                              iconColor: "text-muted-foreground",
+                              title: "Contagion Risk",
+                              description: "1 departure increases flight risk of remaining peers by 25-35%. Teams lose trust, momentum, and institutional knowledge.",
+                              testId: "ripple-contagion-risk",
+                            },
+                            {
+                              icon: Briefcase,
+                              iconColor: "text-muted-foreground",
+                              title: "Client Impact",
+                              description: "Client-facing departures risk 15-20% of account revenue. Average relationship recovery takes 6-12 months.",
+                              testId: "ripple-client-impact",
+                            },
+                            {
+                              icon: Flame,
+                              iconColor: "text-destructive",
+                              title: "Manager & Executive Burnout",
+                              description: "76% of managers report burnout (Gallup). Senior leaders spend 40% of time on backfill. Each vacancy adds 15+ hrs of extra management overhead monthly.",
+                              testId: "ripple-manager-burnout",
+                            },
+                          ].map((item, index) => (
+                            <motion.div
+                              key={item.testId}
+                              initial={{ opacity: 0, x: -8 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ duration: 0.2, delay: index * 0.06 }}
+                              className="flex items-start gap-2 p-2 rounded-md bg-muted/30 border border-border/20"
+                              data-testid={item.testId}
+                            >
+                              <item.icon className={`h-3.5 w-3.5 ${item.iconColor} mt-0.5 flex-shrink-0`} />
+                              <div>
+                                <p className="text-xs font-medium">{item.title}</p>
+                                <p className="text-[10px] text-muted-foreground">{item.description}</p>
+                              </div>
+                            </motion.div>
+                          ))}
                         </div>
                       </motion.div>
                     )}
