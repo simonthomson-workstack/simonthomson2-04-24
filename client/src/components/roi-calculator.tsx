@@ -1,5 +1,5 @@
 import { useState, useId } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { TrendingUp, DollarSign, Users, Clock, ArrowRight, Sparkles, UserMinus, AlertTriangle, TrendingDown, Brain, ExternalLink, HeartCrack, Briefcase, Flame, UserX, ChevronDown, ChevronUp } from "lucide-react";
+import { TrendingUp, DollarSign, Users, Clock, ArrowRight, Sparkles, UserMinus, AlertTriangle, TrendingDown, Brain, ExternalLink, HeartCrack, Briefcase, Flame, UserX, ChevronDown } from "lucide-react";
 import { Link } from "wouter";
 
 const formatCurrency = (value: number) => {
@@ -395,10 +395,10 @@ export function ROICalculator() {
               transition={{ duration: 0.5, delay: 0.05 }}
               viewport={{ once: true }}
             >
-              <Card className="p-5 h-full bg-gradient-to-br from-amber-500/5 via-transparent to-orange-500/5 border-amber-500/20">
+              <Card className="p-5 h-full border-border/60">
                 <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
-                  <div className="h-7 w-7 rounded-lg bg-amber-500/10 flex items-center justify-center">
-                    <AlertTriangle className="h-3.5 w-3.5 text-amber-500" />
+                  <div className="h-7 w-7 rounded-lg bg-destructive/10 flex items-center justify-center">
+                    <AlertTriangle className="h-3.5 w-3.5 text-destructive" />
                   </div>
                   Departure Impact Overview
                 </h3>
@@ -408,12 +408,12 @@ export function ROICalculator() {
                 </p>
 
                 <div className="grid grid-cols-2 gap-2 mb-3">
-                  <div className="p-2.5 rounded-lg bg-amber-500/10 text-center">
-                    <p className="text-lg font-bold text-amber-600 tabular-nums" data-testid="text-regrettable-count">{Math.round(regrettableDepartures)}</p>
+                  <div className="p-2.5 rounded-lg bg-muted/50 border border-border/30 text-center hover-elevate cursor-default">
+                    <p className="text-lg font-bold text-destructive tabular-nums" data-testid="text-regrettable-count">{Math.round(regrettableDepartures)}</p>
                     <p className="text-[10px] text-muted-foreground leading-tight">Est. regrettable departures/yr</p>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-amber-500/10 text-center">
-                    <p className="text-lg font-bold text-amber-600 tabular-nums" data-testid="text-cost-per-departure">{formatCurrency(avgSalary * 0.75)}</p>
+                  <div className="p-2.5 rounded-lg bg-muted/50 border border-border/30 text-center hover-elevate cursor-default">
+                    <p className="text-lg font-bold text-destructive tabular-nums" data-testid="text-cost-per-departure">{formatCurrency(avgSalary * 0.75)}</p>
                     <p className="text-[10px] text-muted-foreground leading-tight">Avg. cost per departure</p>
                   </div>
                 </div>
@@ -426,7 +426,7 @@ export function ROICalculator() {
                   {regrettableDepartureCostFactors.map((item, index) => (
                     <div key={index} className="flex items-center justify-between text-xs py-1.5 border-b border-border/20 last:border-0">
                       <span className="text-muted-foreground">{item.label}</span>
-                      <span className="font-medium text-amber-600 tabular-nums">{item.pct}</span>
+                      <span className="font-medium text-foreground tabular-nums">{item.pct}</span>
                     </div>
                   ))}
                 </div>
@@ -434,7 +434,7 @@ export function ROICalculator() {
                 <div className="space-y-1.5 mb-3">
                   <button
                     onClick={() => setShowRippleDetails(!showRippleDetails)}
-                    className="w-full flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                    className="w-full flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted-foreground py-1.5 rounded-md transition-colors"
                     data-testid="button-toggle-ripple"
                     aria-expanded={showRippleDetails}
                     aria-controls="ripple-effects-content"
@@ -443,52 +443,60 @@ export function ROICalculator() {
                       <HeartCrack className="h-3 w-3" />
                       Ripple Effects on Organisation
                     </span>
-                    {showRippleDetails ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+                    <motion.span
+                      animate={{ rotate: showRippleDetails ? 180 : 0 }}
+                      transition={{ duration: 0.25 }}
+                    >
+                      <ChevronDown className="h-3 w-3" />
+                    </motion.span>
                   </button>
                   
-                  {showRippleDetails && (
-                    <motion.div
-                      id="ripple-effects-content"
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      transition={{ duration: 0.2 }}
-                      className="space-y-1"
-                    >
-                      <div className="flex items-start gap-2 p-2 rounded-md bg-muted/30" data-testid="ripple-team-pressure">
-                        <Users className="h-3.5 w-3.5 text-amber-500 mt-0.5 flex-shrink-0" />
-                        <div>
-                          <p className="text-xs font-medium">Team Pressure</p>
-                          <p className="text-[10px] text-muted-foreground">Remaining team members absorb 20-40% extra workload. Overtime increases by an avg. of 3.2 hrs/week per person.</p>
+                  <AnimatePresence>
+                    {showRippleDetails && (
+                      <motion.div
+                        id="ripple-effects-content"
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.25, ease: "easeInOut" }}
+                        className="space-y-1 overflow-hidden"
+                      >
+                        <div className="flex items-start gap-2 p-2 rounded-md bg-muted/30 border border-border/20" data-testid="ripple-team-pressure">
+                          <Users className="h-3.5 w-3.5 text-muted-foreground mt-0.5 flex-shrink-0" />
+                          <div>
+                            <p className="text-xs font-medium">Team Pressure</p>
+                            <p className="text-[10px] text-muted-foreground">Remaining team members absorb 20-40% extra workload. Overtime increases by an avg. of 3.2 hrs/week per person.</p>
+                          </div>
                         </div>
-                      </div>
-                      <div className="flex items-start gap-2 p-2 rounded-md bg-muted/30" data-testid="ripple-contagion-risk">
-                        <UserX className="h-3.5 w-3.5 text-amber-500 mt-0.5 flex-shrink-0" />
-                        <div>
-                          <p className="text-xs font-medium">Contagion Risk</p>
-                          <p className="text-[10px] text-muted-foreground">1 departure increases flight risk of remaining peers by 25-35%. Teams lose trust, momentum, and institutional knowledge.</p>
+                        <div className="flex items-start gap-2 p-2 rounded-md bg-muted/30 border border-border/20" data-testid="ripple-contagion-risk">
+                          <UserX className="h-3.5 w-3.5 text-muted-foreground mt-0.5 flex-shrink-0" />
+                          <div>
+                            <p className="text-xs font-medium">Contagion Risk</p>
+                            <p className="text-[10px] text-muted-foreground">1 departure increases flight risk of remaining peers by 25-35%. Teams lose trust, momentum, and institutional knowledge.</p>
+                          </div>
                         </div>
-                      </div>
-                      <div className="flex items-start gap-2 p-2 rounded-md bg-muted/30" data-testid="ripple-client-impact">
-                        <Briefcase className="h-3.5 w-3.5 text-amber-500 mt-0.5 flex-shrink-0" />
-                        <div>
-                          <p className="text-xs font-medium">Client Impact</p>
-                          <p className="text-[10px] text-muted-foreground">Client-facing departures risk 15-20% of account revenue. Average relationship recovery takes 6-12 months.</p>
+                        <div className="flex items-start gap-2 p-2 rounded-md bg-muted/30 border border-border/20" data-testid="ripple-client-impact">
+                          <Briefcase className="h-3.5 w-3.5 text-muted-foreground mt-0.5 flex-shrink-0" />
+                          <div>
+                            <p className="text-xs font-medium">Client Impact</p>
+                            <p className="text-[10px] text-muted-foreground">Client-facing departures risk 15-20% of account revenue. Average relationship recovery takes 6-12 months.</p>
+                          </div>
                         </div>
-                      </div>
-                      <div className="flex items-start gap-2 p-2 rounded-md bg-muted/30" data-testid="ripple-manager-burnout">
-                        <Flame className="h-3.5 w-3.5 text-destructive mt-0.5 flex-shrink-0" />
-                        <div>
-                          <p className="text-xs font-medium">Manager & Executive Burnout</p>
-                          <p className="text-[10px] text-muted-foreground">76% of managers report burnout (Gallup). Senior leaders spend 40% of time on backfill. Each vacancy adds 15+ hrs of extra management overhead monthly.</p>
+                        <div className="flex items-start gap-2 p-2 rounded-md bg-muted/30 border border-border/20" data-testid="ripple-manager-burnout">
+                          <Flame className="h-3.5 w-3.5 text-destructive mt-0.5 flex-shrink-0" />
+                          <div>
+                            <p className="text-xs font-medium">Manager & Executive Burnout</p>
+                            <p className="text-[10px] text-muted-foreground">76% of managers report burnout (Gallup). Senior leaders spend 40% of time on backfill. Each vacancy adds 15+ hrs of extra management overhead monthly.</p>
+                          </div>
                         </div>
-                      </div>
-                    </motion.div>
-                  )}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
 
-                <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20">
+                <div className="p-2.5 rounded-lg bg-primary/5 border border-primary/15">
                   <div className="flex items-start gap-2">
-                    <Brain className="h-3.5 w-3.5 text-amber-500 mt-0.5 flex-shrink-0" />
+                    <Brain className="h-3.5 w-3.5 text-primary mt-0.5 flex-shrink-0" />
                     <p className="text-[11px] text-muted-foreground">
                       <span className="font-medium text-foreground">Everperform identifies at-risk employees</span> using AI-powered signals before they decide to leave, reducing regrettable departures by up to 40%.
                     </p>
