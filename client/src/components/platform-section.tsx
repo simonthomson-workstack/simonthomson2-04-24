@@ -17,7 +17,17 @@ import {
   PieChart
 } from "lucide-react";
 import { Link } from "wouter";
+import pillarPerformanceImg from "@assets/pillar-performance.jpg";
+import pillarWellbeingImg from "@assets/pillar-wellbeing.jpg";
+import pillarComplianceImg from "@assets/pillar-compliance.jpg";
+import pillarAiImg from "@assets/pillar-ai.jpg";
 
+const pillarImages: Record<string, string> = {
+  performance: pillarPerformanceImg,
+  wellbeing: pillarWellbeingImg,
+  compliance: pillarComplianceImg,
+  ai: pillarAiImg,
+};
 
 const platformTabs = [
   {
@@ -227,37 +237,57 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
 
               {/* Hero Area */}
               <div className="relative py-6 md:py-10 lg:py-14">
-                <div className="relative px-4 md:px-8 lg:px-12 max-w-4xl">
-                  <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
-                  >
-                    <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${activeContent.accentBg} ${activeContent.accentBorder} border mb-4 md:mb-6`}>
-                      <activeContent.icon className={`h-3.5 w-3.5 ${activeContent.accentColor}`} />
-                      <span className={`text-xs font-medium ${activeContent.accentColor}`}>{activeContent.label}</span>
-                    </div>
+                <div className="relative px-4 md:px-8 lg:px-12">
+                  <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-6 lg:gap-10 items-center">
+                    <motion.div
+                      initial={{ opacity: 0, y: 30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.6 }}
+                      className="max-w-2xl"
+                    >
+                      <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${activeContent.accentBg} ${activeContent.accentBorder} border mb-4 md:mb-6`}>
+                        <activeContent.icon className={`h-3.5 w-3.5 ${activeContent.accentColor}`} />
+                        <span className={`text-xs font-medium ${activeContent.accentColor}`}>{activeContent.label}</span>
+                      </div>
+                      
+                      <h2 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-3 md:mb-6 leading-[1.08] text-white">
+                        {activeContent.title}
+                      </h2>
+                      <p className="text-sm md:text-lg lg:text-xl text-white/60 mb-5 md:mb-8 leading-relaxed">
+                        {activeContent.description}
+                      </p>
+                      <div className="flex flex-wrap gap-3">
+                        <Link href="/demo">
+                          <Button className="gap-2" data-testid={`button-demo-hero-${activeTab}`}>
+                            See it in action
+                            <ArrowRight className="h-4 w-4" />
+                          </Button>
+                        </Link>
+                        <Link href="/demo">
+                          <Button variant="outline" className="gap-2 backdrop-blur-md bg-white/[0.08]" data-testid={`button-learn-${activeTab}`}>
+                            Learn more
+                          </Button>
+                        </Link>
+                      </div>
+                    </motion.div>
                     
-                    <h2 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-3 md:mb-6 leading-[1.08] text-white">
-                      {activeContent.title}
-                    </h2>
-                    <p className="text-sm md:text-lg lg:text-xl text-white/60 mb-5 md:mb-8 max-w-2xl leading-relaxed">
-                      {activeContent.description}
-                    </p>
-                    <div className="flex flex-wrap gap-3">
-                      <Link href="/demo">
-                        <Button className="gap-2" data-testid={`button-demo-hero-${activeTab}`}>
-                          See it in action
-                          <ArrowRight className="h-4 w-4" />
-                        </Button>
-                      </Link>
-                      <Link href="/demo">
-                        <Button variant="outline" className="gap-2 backdrop-blur-md bg-white/[0.08]" data-testid={`button-learn-${activeTab}`}>
-                          Learn more
-                        </Button>
-                      </Link>
-                    </div>
-                  </motion.div>
+                    <motion.div
+                      key={activeTab}
+                      initial={{ opacity: 0, scale: 0.95 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.5, delay: 0.1 }}
+                      className="hidden lg:block"
+                    >
+                      <div className="w-64 xl:w-80 aspect-square rounded-md overflow-hidden border border-white/10">
+                        <img
+                          src={pillarImages[activeTab]}
+                          alt={`${activeContent.label} illustration`}
+                          className="w-full h-full object-cover"
+                          data-testid={`img-pillar-${activeTab}`}
+                        />
+                      </div>
+                    </motion.div>
+                  </div>
                 </div>
               </div>
               
