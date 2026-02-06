@@ -114,7 +114,7 @@ export function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.45 }}
           style={{ scale: videoScale }}
-          className="relative max-w-4xl origin-top mb-8"
+          className="relative max-w-4xl mx-auto origin-top mb-8"
           data-testid="demo-preview"
         >
           <div className="relative rounded-2xl overflow-hidden border border-primary/30 shadow-2xl">
