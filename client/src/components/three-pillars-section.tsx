@@ -1,49 +1,70 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect, useRef, useCallback } from "react";
-import { Activity, Heart, Shield, TrendingUp, Users, BarChart3, ShieldCheck, FileCheck, Scale, X } from "lucide-react";
+import { Activity, Heart, Shield, TrendingUp, Users, BarChart3, ShieldCheck, FileCheck, Scale, X, Brain, Gauge, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const pillarsData = [
   {
     id: "performance",
     label: "Performance",
-    subtitle: "Measurable outcomes",
+    subtitle: "Measurable Outcomes",
     icon: Activity,
+    iconColor: "text-primary",
+    iconBg: "bg-primary/10",
     cx: 200,
     cy: 120,
-    description: "Track and elevate workforce performance with real-time analytics, goal alignment, and outcome-based assessments that drive meaningful results across your organisation.",
+    title: "Performance Intelligence",
+    description: "Transform performance management from periodic reviews to continuous intelligence. Our AI-driven system monitors team dynamics, identifies high performers, and provides actionable insights to drive productivity.",
+    metric: { value: "+23%", label: "Average productivity gain" },
     features: [
-      { icon: TrendingUp, text: "Real-time performance tracking" },
-      { icon: BarChart3, text: "Goal alignment & OKR management" },
-      { icon: Users, text: "360-degree feedback loops" },
+      { icon: BarChart3, text: "Real-time performance dashboards" },
+      { icon: TrendingUp, text: "AI-powered goal tracking" },
+      { icon: Gauge, text: "Manager effectiveness metrics" },
+      { icon: MessageSquare, text: "Continuous feedback loops" },
+      { icon: Brain, text: "Predictive productivity forecasting" },
+      { icon: Users, text: "Team dynamics analysis" },
     ],
   },
   {
     id: "wellbeing",
     label: "Wellbeing",
-    subtitle: "Human sustainability",
+    subtitle: "Human Sustainability",
     icon: Heart,
+    iconColor: "text-red-500 dark:text-red-400",
+    iconBg: "bg-red-500/10",
     cx: 120,
     cy: 260,
-    description: "Prioritise your people's mental and physical health with proactive wellbeing insights, burnout detection, and engagement tools that foster a thriving workplace culture.",
+    title: "Wellbeing Analytics",
+    description: "Move from reactive wellness programs to proactive wellbeing intelligence. Detect early warning signs, track engagement trends, and create psychologically safe workplaces.",
+    metric: { value: "41%", label: "Burnout prevention rate" },
     features: [
-      { icon: Heart, text: "Burnout & stress detection" },
-      { icon: Users, text: "Engagement pulse surveys" },
-      { icon: Activity, text: "Work-life balance analytics" },
+      { icon: Activity, text: "Continuous wellbeing monitoring" },
+      { icon: Heart, text: "Early burnout detection" },
+      { icon: Users, text: "Team engagement tracking" },
+      { icon: Shield, text: "Psychological safety metrics" },
+      { icon: Scale, text: "Work-life balance insights" },
+      { icon: Brain, text: "Mental health trend analysis" },
     ],
   },
   {
     id: "compliance",
     label: "Compliance",
-    subtitle: "Organisational trust",
+    subtitle: "Organisational Trust",
     icon: Shield,
+    iconColor: "text-emerald-600 dark:text-emerald-400",
+    iconBg: "bg-emerald-500/10",
     cx: 280,
     cy: 260,
-    description: "Maintain regulatory alignment and organisational integrity with automated compliance monitoring, policy enforcement, and audit-ready reporting that builds stakeholder trust.",
+    title: "Compliance Assurance",
+    description: "Stay ahead of WHS regulations with automated compliance monitoring. Generate board-ready reports, maintain audit trails, and ensure your organisation meets all regulatory requirements.",
+    metric: { value: "98%", label: "Compliance rate achieved" },
     features: [
-      { icon: ShieldCheck, text: "Automated compliance monitoring" },
-      { icon: FileCheck, text: "Audit-ready reporting" },
-      { icon: Scale, text: "Policy enforcement & tracking" },
+      { icon: ShieldCheck, text: "Psychosocial hazard detection" },
+      { icon: FileCheck, text: "Risk register management" },
+      { icon: BarChart3, text: "Board-ready governance reports" },
+      { icon: FileCheck, text: "Audit trail & evidence logging" },
+      { icon: Activity, text: "Regulatory change alerts" },
+      { icon: Scale, text: "Automated compliance scoring" },
     ],
   },
 ];
@@ -157,7 +178,7 @@ function PillarModal({ pillar, onClose }: { pillar: typeof pillarsData[0]; onClo
       <motion.div
         ref={modalRef}
         tabIndex={-1}
-        className="relative z-10 w-full max-w-md rounded-xl border border-border bg-card/95 backdrop-blur-md p-6 md:p-8 outline-none"
+        className="relative z-10 w-full max-w-lg rounded-xl border border-border bg-card/95 backdrop-blur-md p-6 md:p-8 outline-none"
         initial={{ opacity: 0, scale: 0.92, y: 16 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.92, y: 16 }}
@@ -165,14 +186,14 @@ function PillarModal({ pillar, onClose }: { pillar: typeof pillarsData[0]; onClo
         onClick={(e) => e.stopPropagation()}
         data-testid={`modal-content-${pillar.id}`}
       >
-        <div className="flex items-center justify-between gap-3 mb-4">
+        <div className="flex items-center justify-between gap-3 mb-2">
           <div className="flex items-center gap-3">
-            <div className="inline-flex p-2.5 rounded-lg bg-primary/10">
-              <pillar.icon className="w-6 h-6 text-primary" />
+            <div className={`inline-flex p-2.5 rounded-lg ${pillar.iconBg}`}>
+              <pillar.icon className={`w-6 h-6 ${pillar.iconColor}`} />
             </div>
             <div>
               <h3 id={`modal-heading-${pillar.id}`} className="text-xl font-bold" data-testid={`modal-title-${pillar.id}`}>
-                {pillar.label}
+                {pillar.title}
               </h3>
               <p className="text-sm text-muted-foreground">{pillar.subtitle}</p>
             </div>
@@ -188,22 +209,27 @@ function PillarModal({ pillar, onClose }: { pillar: typeof pillarsData[0]; onClo
           </Button>
         </div>
 
-        <p className="text-sm leading-relaxed text-muted-foreground mb-6" data-testid={`modal-description-${pillar.id}`}>
+        <div className="flex items-baseline gap-2 mb-4 ml-14">
+          <span className={`text-2xl font-bold ${pillar.iconColor}`}>{pillar.metric.value}</span>
+          <span className="text-xs text-muted-foreground">{pillar.metric.label}</span>
+        </div>
+
+        <p className="text-sm leading-relaxed text-muted-foreground mb-5" data-testid={`modal-description-${pillar.id}`}>
           {pillar.description}
         </p>
 
-        <div className="space-y-3">
+        <div className="grid grid-cols-2 gap-2">
           {pillar.features.map((feature, i) => (
             <motion.div
               key={i}
-              className="flex items-center gap-3 p-3 rounded-lg bg-muted/50"
+              className="flex items-center gap-2.5 p-2.5 rounded-lg bg-muted/50"
               initial={{ opacity: 0, x: -12 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.3, delay: 0.1 + i * 0.08 }}
+              transition={{ duration: 0.3, delay: 0.1 + i * 0.06 }}
               data-testid={`modal-feature-${pillar.id}-${i}`}
             >
-              <feature.icon className="w-4 h-4 text-primary shrink-0" />
-              <span className="text-sm">{feature.text}</span>
+              <feature.icon className={`w-3.5 h-3.5 ${pillar.iconColor} shrink-0`} />
+              <span className="text-xs">{feature.text}</span>
             </motion.div>
           ))}
         </div>
@@ -281,7 +307,7 @@ export function ThreePillarsSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex flex-col gap-4 w-full md:w-[280px] shrink-0"
+            className="flex flex-col gap-4 w-full md:w-[336px] shrink-0"
           >
             {pillarsData.map((pillar, index) => (
               <motion.div
@@ -310,8 +336,8 @@ export function ThreePillarsSection() {
                 data-testid={`card-pillar-info-${pillar.id}`}
               >
                 <div className="flex items-center gap-3">
-                  <div className="inline-flex p-2 rounded-lg bg-primary/10 shrink-0">
-                    <pillar.icon className="w-5 h-5 text-primary" />
+                  <div className={`inline-flex p-2 rounded-lg ${pillar.iconBg} shrink-0`}>
+                    <pillar.icon className={`w-5 h-5 ${pillar.iconColor}`} />
                   </div>
                   <div>
                     <h3 className="text-base font-bold" data-testid={`text-pillar-info-${pillar.id}`}>
