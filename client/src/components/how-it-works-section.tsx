@@ -77,7 +77,7 @@ function TimelineNode({ step, index, isInView }: { step: typeof steps[0]; index:
   return (
     <div className="flex flex-col items-center flex-1 min-w-0">
       <motion.div
-        className={`relative w-12 h-12 rounded-xl bg-card border-2 ${step.accentColor} flex items-center justify-center z-10`}
+        className={`relative w-14 h-14 rounded-xl bg-card border-2 ${step.accentColor} flex items-center justify-center z-10`}
         initial={{ scale: 0.6, opacity: 0 }}
         animate={isInView ? { scale: 1, opacity: 1 } : {}}
         transition={{ duration: 0.5, delay: delay + 0.3 }}
@@ -98,11 +98,11 @@ function TimelineNode({ step, index, isInView }: { step: typeof steps[0]; index:
             ease: "easeInOut",
           }}
         />
-        <step.icon className={`h-5 w-5 ${step.iconColor} relative z-10`} />
+        <step.icon className={`h-6 w-6 ${step.iconColor} relative z-10`} />
       </motion.div>
 
       <motion.div
-        className="mt-1 text-xs font-bold text-muted-foreground/60"
+        className="mt-1.5 text-sm font-bold text-muted-foreground/60"
         initial={{ opacity: 0 }}
         animate={isInView ? { opacity: 1 } : {}}
         transition={{ duration: 0.4, delay: delay + 0.5 }}
