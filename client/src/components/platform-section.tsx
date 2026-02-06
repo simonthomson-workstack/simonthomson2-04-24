@@ -144,7 +144,7 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
   return (
     <section id="platform" className={`relative ${activeContent.heroGradient}`}>
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-white/[0.03] via-transparent to-transparent" />
-      <div className="flex min-h-screen relative">
+      <div className="flex lg:min-h-screen relative">
         {/* Sticky Side Navigation */}
         <div className="hidden lg:block w-72 flex-shrink-0">
           <div className="sticky top-0 h-screen flex flex-col justify-center px-6 z-50">
@@ -312,25 +312,23 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
               </div>
               
               {/* Content Area */}
-              <div className="py-12 md:py-16 lg:py-24 border-t border-white/[0.06]">
-                <div className="px-5 md:px-8 lg:px-12 max-w-5xl">
+              <div className="py-10 md:py-16 lg:py-24 border-t border-white/[0.06]">
+                <div className="px-4 md:px-8 lg:px-12 max-w-5xl">
                   {/* Capabilities Grid */}
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.1 }}
-                    className="mb-12 md:mb-20"
+                    className="mb-10 md:mb-20"
                   >
-                    <div className="flex items-end justify-between mb-6 md:mb-8 flex-wrap gap-4">
-                      <div>
-                        <p className={`text-sm font-semibold ${activeContent.accentColor} mb-2 tracking-wider uppercase`}>Capabilities</p>
-                        <h3 className="text-xl md:text-2xl lg:text-3xl font-bold text-white">
-                          What you get with {activeContent.label}
-                        </h3>
-                      </div>
+                    <div className="mb-5 md:mb-8">
+                      <p className={`text-xs md:text-sm font-semibold ${activeContent.accentColor} mb-1.5 md:mb-2 tracking-wider uppercase`}>Capabilities</p>
+                      <h3 className="text-lg md:text-2xl lg:text-3xl font-bold text-white">
+                        What you get with {activeContent.label}
+                      </h3>
                     </div>
                     
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-3">
                       {activeContent.features.map((feature, index) => (
                         <motion.div
                           key={feature}
@@ -338,11 +336,11 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.3, delay: 0.05 * index }}
                         >
-                          <div className="p-3 md:p-4 flex items-start gap-3 rounded-lg bg-white/[0.05] border border-white/10">
+                          <div className="p-3 md:p-4 flex items-start gap-2.5 md:gap-3 rounded-lg bg-white/[0.05] border border-white/10">
                             <div className={`flex-shrink-0 mt-0.5 w-5 h-5 rounded-full ${activeContent.accentBg} flex items-center justify-center`}>
                               <CheckCircle2 className={`h-3.5 w-3.5 ${activeContent.accentColor}`} />
                             </div>
-                            <span className="text-sm font-medium leading-snug text-white/80">{feature}</span>
+                            <span className="text-xs md:text-sm font-medium leading-snug text-white/80">{feature}</span>
                           </div>
                         </motion.div>
                       ))}
@@ -350,31 +348,31 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
                   </motion.div>
                   
                   {/* Metrics and Chart Section */}
-                  <div className="grid md:grid-cols-2 gap-4 md:gap-6 items-stretch">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6 items-stretch">
                     {/* Left - Key Metric */}
                     <motion.div
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.5, delay: 0.2 }}
                     >
-                      <div className="p-5 md:p-8 h-full flex flex-col justify-between rounded-lg bg-white/[0.05] border border-white/10">
+                      <div className="p-4 md:p-8 h-full flex flex-col justify-between rounded-lg bg-white/[0.05] border border-white/10">
                         <div>
-                          <div className="flex items-center gap-3 mb-6 md:mb-8">
-                            <div className={`p-2 md:p-2.5 rounded-lg ${activeContent.accentBg}`}>
+                          <div className="flex items-center gap-2.5 md:gap-3 mb-4 md:mb-8">
+                            <div className={`p-1.5 md:p-2.5 rounded-lg ${activeContent.accentBg}`}>
                               <activeContent.icon className={`h-4 w-4 md:h-5 md:w-5 ${activeContent.accentColor}`} />
                             </div>
-                            <span className="text-sm font-medium text-white/50">{activeContent.label} Impact</span>
+                            <span className="text-xs md:text-sm font-medium text-white/50">{activeContent.label} Impact</span>
                           </div>
                           
-                          <div className={`text-4xl md:text-6xl lg:text-7xl font-bold ${activeContent.accentColor} mb-2 tracking-tight`}>
+                          <div className={`text-3xl md:text-6xl lg:text-7xl font-bold ${activeContent.accentColor} mb-1 md:mb-2 tracking-tight`}>
                             {activeContent.metric.value}
                           </div>
-                          <p className="text-base md:text-lg text-white/50">{activeContent.metric.label}</p>
+                          <p className="text-sm md:text-lg text-white/50">{activeContent.metric.label}</p>
                         </div>
                         
-                        <div className="mt-6 md:mt-8 pt-4 md:pt-6 border-t border-white/10">
-                          <div className="flex items-center gap-2 text-sm text-white/50">
-                            <TrendingUp className="h-4 w-4 text-emerald-400" />
+                        <div className="mt-4 md:mt-8 pt-3 md:pt-6 border-t border-white/10">
+                          <div className="flex items-center gap-2 text-xs md:text-sm text-white/50">
+                            <TrendingUp className="h-3.5 w-3.5 md:h-4 md:w-4 text-emerald-400 flex-shrink-0" />
                             <span>Consistent improvement over 12 months</span>
                           </div>
                         </div>
@@ -383,22 +381,22 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
                     
                     {/* Right - Chart Visualization */}
                     <motion.div
-                      initial={{ opacity: 0, x: 20 }}
-                      animate={{ opacity: 1, x: 0 }}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.5, delay: 0.3 }}
                     >
-                      <div className="p-5 md:p-8 h-full flex flex-col rounded-lg bg-white/[0.05] border border-white/10">
-                        <div className="flex items-center justify-between mb-4 md:mb-6 flex-wrap gap-2">
-                          <span className="text-sm font-medium text-white/50">Trend Over Time</span>
-                          <div className="flex gap-2">
-                            <BarChart3 className="h-4 w-4 text-white/30" />
-                            <LineChart className="h-4 w-4 text-white/30" />
-                            <PieChart className="h-4 w-4 text-white/30" />
+                      <div className="p-4 md:p-8 h-full flex flex-col rounded-lg bg-white/[0.05] border border-white/10">
+                        <div className="flex items-center justify-between mb-3 md:mb-6 flex-wrap gap-2">
+                          <span className="text-xs md:text-sm font-medium text-white/50">Trend Over Time</span>
+                          <div className="flex gap-1.5 md:gap-2">
+                            <BarChart3 className="h-3.5 w-3.5 md:h-4 md:w-4 text-white/30" />
+                            <LineChart className="h-3.5 w-3.5 md:h-4 md:w-4 text-white/30" />
+                            <PieChart className="h-3.5 w-3.5 md:h-4 md:w-4 text-white/30" />
                           </div>
                         </div>
                         
                         {/* Chart bars */}
-                        <div className="flex items-end gap-1 md:gap-1.5 h-36 md:h-48 mb-4 md:mb-6 flex-1">
+                        <div className="flex items-end gap-[3px] md:gap-1.5 h-28 md:h-48 mb-3 md:mb-6 flex-1">
                           {activeContent.chartData.map((height, i) => (
                             <motion.div
                               key={i}
@@ -411,12 +409,12 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
                         </div>
                         
                         {/* AI Insight */}
-                        <div className={`p-3 md:p-4 rounded-lg ${activeContent.accentBg} ${activeContent.accentBorder} border`}>
+                        <div className={`p-2.5 md:p-4 rounded-lg ${activeContent.accentBg} ${activeContent.accentBorder} border`}>
                           <div className="flex items-start gap-2 md:gap-3">
-                            <Zap className={`h-4 w-4 ${activeContent.accentColor} flex-shrink-0 mt-0.5`} />
+                            <Zap className={`h-3.5 w-3.5 md:h-4 md:w-4 ${activeContent.accentColor} flex-shrink-0 mt-0.5`} />
                             <div>
-                              <p className="text-sm font-medium text-white">AI Insight</p>
-                              <p className="text-xs text-white/50 mt-0.5">
+                              <p className="text-xs md:text-sm font-medium text-white">AI Insight</p>
+                              <p className="text-[11px] md:text-xs text-white/50 mt-0.5">
                                 Based on current trajectory, expect continued improvement in the coming quarter.
                               </p>
                             </div>
@@ -431,10 +429,10 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.4 }}
-                    className="mt-10 md:mt-16 text-center"
+                    className="mt-8 md:mt-16 text-center"
                   >
                     <Link href="/demo">
-                      <Button size="lg" className="gap-2" data-testid={`button-demo-${activeTab}`}>
+                      <Button size="lg" className="gap-2 w-full sm:w-auto" data-testid={`button-demo-${activeTab}`}>
                         See {activeContent.label} in action
                         <ArrowRight className="h-4 w-4" />
                       </Button>
