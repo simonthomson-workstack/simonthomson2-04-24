@@ -246,16 +246,16 @@ export function ThreePillarsSection() {
   const activePillarData = pillarsData.find(p => p.id === activePillar) || null;
 
   return (
-    <section className="relative py-12 md:py-16 overflow-hidden">
+    <section className="relative py-8 md:py-10 overflow-hidden">
       <div className="container px-4 md:px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-8 md:mb-10"
+          className="text-center mb-5 md:mb-6"
         >
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6" data-testid="text-pillars-heading">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3" data-testid="text-pillars-heading">
             Three pillars.{" "}
             <span className="text-muted-foreground">
               One unified platform.
@@ -266,20 +266,20 @@ export function ThreePillarsSection() {
           </p>
         </motion.div>
 
-        <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12 max-w-5xl mx-auto">
+        <div className="flex flex-col md:flex-row items-center gap-4 md:gap-6 max-w-5xl mx-auto">
           {/* Left side: Pillar cards stacked vertically */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex flex-col gap-4 w-full md:w-[336px] shrink-0"
+            className="flex flex-col gap-2.5 w-full md:w-[336px] shrink-0"
           >
             {pillarsData.map((pillar, index) => (
               <motion.div
                 key={pillar.id}
                 tabIndex={0}
-                className={`p-5 rounded-xl border cursor-pointer hover-elevate toggle-elevate ${
+                className={`p-4 rounded-xl border cursor-pointer hover-elevate toggle-elevate ${
                   activePillar === pillar.id 
                     ? 'toggle-elevated bg-muted border-primary/50' 
                     : 'bg-muted/50 border-border'
@@ -328,7 +328,7 @@ export function ThreePillarsSection() {
             transition={{ duration: 0.6 }}
             className="relative flex-1 w-full"
           >
-            <div className="relative aspect-square max-w-[420px] mx-auto" data-testid="diagram-venn-pillars">
+            <div className="relative aspect-square max-w-[360px] mx-auto" data-testid="diagram-venn-pillars">
               <svg 
                 viewBox="0 0 400 400" 
                 className="w-full h-full"
@@ -389,7 +389,7 @@ export function ThreePillarsSection() {
         <AnimatePresence>
           {activePillarData && (
             <motion.div
-              className="mt-6 max-w-5xl mx-auto"
+              className="mt-4 max-w-5xl mx-auto"
               layout
             >
               <PillarDetailPanel
