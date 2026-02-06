@@ -117,7 +117,7 @@ export function ThreePillarsSection() {
   };
 
   return (
-    <section className="relative py-12 md:py-16 overflow-hidden bg-background">
+    <section className="relative py-12 md:py-16 overflow-hidden">
       <div className="container px-4 md:px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

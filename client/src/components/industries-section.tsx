@@ -114,8 +114,8 @@ export function IndustriesSection() {
       {/* Two-Row Carousel Container */}
       <div className="relative space-y-4">
         {/* Fade edges */}
-        <div className="absolute left-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
+        <div className="absolute left-0 top-0 bottom-0 w-24 md:w-40 z-10 pointer-events-none" style={{ background: 'linear-gradient(to right, var(--scroll-bg, hsl(var(--background))), transparent)' }} />
+        <div className="absolute right-0 top-0 bottom-0 w-24 md:w-40 z-10 pointer-events-none" style={{ background: 'linear-gradient(to left, var(--scroll-bg, hsl(var(--background))), transparent)' }} />
 
         {/* Top row - scrolling left */}
         <motion.div

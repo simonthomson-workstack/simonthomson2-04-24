@@ -135,7 +135,7 @@ export function PlatformSection() {
   const activeContent = platformTabs.find(t => t.id === activeTab) || platformTabs[0];
   
   return (
-    <section id="platform" className="relative bg-background">
+    <section id="platform" className="relative">
       <div className="flex min-h-screen">
         {/* Sticky Side Navigation */}
         <div className="hidden lg:block w-72 flex-shrink-0 glass-panel border-r border-border/30">
@@ -300,7 +300,7 @@ export function PlatformSection() {
               </div>
               
               {/* Light Content Area */}
-              <div className="bg-background py-16 md:py-24">
+              <div className="py-16 md:py-24">
                 <div className="container px-6 md:px-10">
                   {/* Capabilities Grid */}
                   <motion.div

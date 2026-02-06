@@ -66,7 +66,7 @@ export function IntegrationsSection() {
   const backgroundY = useTransform(scrollYProgress, [0, 1], [60, -60]);
 
   return (
-    <section ref={sectionRef} id="integrations" className="py-20 md:py-28 bg-card relative overflow-hidden">
+    <section ref={sectionRef} id="integrations" className="py-20 md:py-28 relative overflow-hidden">
       {/* Parallax background */}
       <motion.div 
         className="absolute inset-0 pointer-events-none"
