@@ -63,7 +63,7 @@ export function HeroSection() {
               className="text-5xl md:text-6xl lg:text-6xl xl:text-7xl font-bold tracking-tight mb-8 text-white leading-[1.08]"
               data-testid="hero-heading"
             >
-              <span className="bg-gradient-to-r from-white via-white/90 to-white/70 bg-clip-text text-transparent">
+              <span className="text-glimmer-alt">
                 Trust
               </span>{" "}
               through transparency.
