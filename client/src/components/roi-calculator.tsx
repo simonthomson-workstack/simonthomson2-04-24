@@ -259,7 +259,7 @@ export function ROICalculator() {
               transition={{ duration: 0.5 }}
               viewport={{ once: true }}
             >
-              <Card className="p-5 shadow-soft h-full">
+              <Card className="p-5 h-full">
                 <h3 className="text-lg font-semibold mb-5 flex items-center gap-2">
                   <div className="h-7 w-7 rounded-lg bg-primary/10 flex items-center justify-center">
                     <Users className="h-3.5 w-3.5 text-primary" />
