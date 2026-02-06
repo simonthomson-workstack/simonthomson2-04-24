@@ -10,8 +10,8 @@ const pillarsData = [
     icon: Activity,
     iconColor: "text-primary",
     iconBg: "bg-primary/10",
-    cx: 200,
-    cy: 120,
+    cx: 250,
+    cy: 150,
     title: "Performance Intelligence",
     description: "Transform performance management from periodic reviews to continuous intelligence. Our AI-driven system monitors team dynamics, identifies high performers, and provides actionable insights to drive productivity.",
     metric: { value: "+23%", label: "Average productivity gain" },
@@ -31,8 +31,8 @@ const pillarsData = [
     icon: Heart,
     iconColor: "text-red-500 dark:text-red-400",
     iconBg: "bg-red-500/10",
-    cx: 120,
-    cy: 260,
+    cx: 150,
+    cy: 310,
     title: "Wellbeing Analytics",
     description: "Move from reactive wellness programs to proactive wellbeing intelligence. Detect early warning signs, track engagement trends, and create psychologically safe workplaces.",
     metric: { value: "41%", label: "Burnout prevention rate" },
@@ -52,8 +52,8 @@ const pillarsData = [
     icon: Shield,
     iconColor: "text-emerald-600 dark:text-emerald-400",
     iconBg: "bg-emerald-500/10",
-    cx: 280,
-    cy: 260,
+    cx: 350,
+    cy: 310,
     title: "Compliance Assurance",
     description: "Stay ahead of WHS regulations with automated compliance monitoring. Generate board-ready reports, maintain audit trails, and ensure your organisation meets all regulatory requirements.",
     metric: { value: "98%", label: "Compliance rate achieved" },
@@ -102,7 +102,7 @@ function PillarCircle({ pillar, isHovered, isActive, onHover, onClick }: PillarC
       <motion.circle
         cx={pillar.cx}
         cy={pillar.cy}
-        r="110"
+        r="135"
         fill="#818cf8"
         initial={{ fillOpacity: 0.7, scale: 1 }}
         animate={{ 
@@ -117,12 +117,12 @@ function PillarCircle({ pillar, isHovered, isActive, onHover, onClick }: PillarC
       
       <motion.text
         x={pillar.cx}
-        y={pillar.cy - 6}
+        y={pillar.cy - 8}
         textAnchor="middle"
         dominantBaseline="middle"
         fill="white"
         fontWeight="bold"
-        style={{ fontSize: '18px', pointerEvents: 'none' }}
+        style={{ fontSize: '22px', pointerEvents: 'none' }}
         animate={{ 
           scale: isHovered || isActive ? 1.05 : 1,
         }}
@@ -134,11 +134,11 @@ function PillarCircle({ pillar, isHovered, isActive, onHover, onClick }: PillarC
       
       <motion.text
         x={pillar.cx}
-        y={pillar.cy + 14}
+        y={pillar.cy + 16}
         textAnchor="middle"
         dominantBaseline="middle"
         fill="rgba(255, 255, 255, 0.8)"
-        style={{ fontSize: '11px', pointerEvents: 'none' }}
+        style={{ fontSize: '13px', pointerEvents: 'none' }}
         data-testid={`text-pillar-subtitle-${pillar.id}`}
       >
         {pillar.subtitle}
@@ -273,13 +273,13 @@ export function ThreePillarsSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex flex-col gap-2.5 w-full md:w-[336px] shrink-0"
+            className="flex flex-col gap-3 w-full md:w-[380px] shrink-0"
           >
             {pillarsData.map((pillar, index) => (
               <motion.div
                 key={pillar.id}
                 tabIndex={0}
-                className={`p-4 rounded-xl border cursor-pointer hover-elevate toggle-elevate ${
+                className={`p-5 rounded-xl border cursor-pointer hover-elevate toggle-elevate ${
                   activePillar === pillar.id 
                     ? 'toggle-elevated bg-muted border-primary/50' 
                     : 'bg-muted/50 border-border'
@@ -294,12 +294,12 @@ export function ThreePillarsSection() {
                 onBlur={handleHoverEnd}
                 data-testid={`card-pillar-info-${pillar.id}`}
               >
-                <div className="flex items-center gap-3">
-                  <div className={`inline-flex p-2 rounded-lg ${pillar.iconBg} shrink-0`}>
-                    <pillar.icon className={`w-5 h-5 ${pillar.iconColor}`} />
+                <div className="flex items-center gap-4">
+                  <div className={`inline-flex p-2.5 rounded-lg ${pillar.iconBg} shrink-0`}>
+                    <pillar.icon className={`w-6 h-6 ${pillar.iconColor}`} />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold" data-testid={`text-pillar-info-${pillar.id}`}>
+                    <h3 className="text-lg font-bold" data-testid={`text-pillar-info-${pillar.id}`}>
                       {pillar.label}
                     </h3>
                     <p className="text-sm text-muted-foreground" data-testid={`text-pillar-info-subtitle-${pillar.id}`}>
@@ -328,9 +328,9 @@ export function ThreePillarsSection() {
             transition={{ duration: 0.6 }}
             className="relative flex-1 w-full"
           >
-            <div className="relative aspect-square max-w-[360px] mx-auto" data-testid="diagram-venn-pillars">
+            <div className="relative aspect-square max-w-[480px] mx-auto" data-testid="diagram-venn-pillars">
               <svg 
-                viewBox="0 0 400 400" 
+                viewBox="0 0 500 470" 
                 className="w-full h-full"
               >
                 <defs>
@@ -362,9 +362,9 @@ export function ThreePillarsSection() {
                 ))}
 
                 <motion.circle
-                  cx="200"
-                  cy="200"
-                  r="18"
+                  cx="250"
+                  cy="257"
+                  r="22"
                   fill="none"
                   stroke="white"
                   strokeWidth="8"
@@ -378,7 +378,7 @@ export function ThreePillarsSection() {
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
-                  style={{ transformOrigin: '200px 200px' }}
+                  style={{ transformOrigin: '250px 257px' }}
                   data-testid="circle-center-ring"
                 />
               </svg>
