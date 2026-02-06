@@ -144,7 +144,7 @@ export function FeaturesSection() {
   const visibleCards = getVisibleIndices();
 
   return (
-    <section className="py-20 md:py-28 overflow-hidden">
+    <section className="py-12 md:py-16 overflow-hidden">
       <div className="container px-4 md:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
