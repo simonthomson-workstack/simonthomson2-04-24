@@ -543,7 +543,7 @@ export function ROICalculator() {
               transition={{ duration: 0.5, delay: 0.1 }}
               viewport={{ once: true }}
             >
-              <Card className="p-5 bg-primary/[0.03] h-full flex flex-col">
+              <Card className="p-5 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 border-primary/20 h-full flex flex-col">
                 <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
                   <div className="h-7 w-7 rounded-lg bg-primary/10 flex items-center justify-center">
                     <Sparkles className="h-3.5 w-3.5 text-primary" />
