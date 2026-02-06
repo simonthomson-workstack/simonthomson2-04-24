@@ -1,7 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect, useRef, useCallback } from "react";
-import { Activity, Heart, Shield, TrendingUp, Users, BarChart3, ShieldCheck, FileCheck, Scale, X, Brain, Gauge, MessageSquare } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Activity, Heart, Shield, TrendingUp, Users, BarChart3, ShieldCheck, FileCheck, Scale, Brain, Gauge, MessageSquare } from "lucide-react";
 
 const pillarsData = [
   {
@@ -148,92 +147,60 @@ function PillarCircle({ pillar, isHovered, isActive, onHover, onClick }: PillarC
   );
 }
 
-function PillarModal({ pillar, onClose }: { pillar: typeof pillarsData[0]; onClose: () => void }) {
-  const modalRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', handleEscape);
-    modalRef.current?.focus();
-    return () => document.removeEventListener('keydown', handleEscape);
-  }, [onClose]);
-
+function PillarDetailPanel({ pillar, onMouseEnter, onMouseLeave }: { 
+  pillar: typeof pillarsData[0]; 
+  onMouseEnter: () => void;
+  onMouseLeave: () => void;
+}) {
   return (
     <motion.div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.25 }}
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby={`modal-heading-${pillar.id}`}
-      data-testid={`modal-overlay-${pillar.id}`}
+      className="rounded-xl border border-border bg-card/95 backdrop-blur-md p-5 md:p-6"
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 8 }}
+      transition={{ duration: 0.2, ease: "easeOut" }}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      role="tooltip"
+      aria-label={`Details about ${pillar.title}`}
+      data-testid={`panel-detail-${pillar.id}`}
     >
-      <div className="absolute inset-0 bg-background/60 backdrop-blur-sm" />
+      <div className="flex items-center gap-3 mb-2">
+        <div className={`inline-flex p-2 rounded-lg ${pillar.iconBg}`}>
+          <pillar.icon className={`w-5 h-5 ${pillar.iconColor}`} />
+        </div>
+        <div>
+          <h3 className="text-lg font-bold" data-testid={`panel-title-${pillar.id}`}>
+            {pillar.title}
+          </h3>
+          <p className="text-xs text-muted-foreground">{pillar.subtitle}</p>
+        </div>
+      </div>
 
-      <motion.div
-        ref={modalRef}
-        tabIndex={-1}
-        className="relative z-10 w-full max-w-lg rounded-xl border border-border bg-card/95 backdrop-blur-md p-6 md:p-8 outline-none"
-        initial={{ opacity: 0, scale: 0.92, y: 16 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.92, y: 16 }}
-        transition={{ duration: 0.3, ease: "easeOut" }}
-        onClick={(e) => e.stopPropagation()}
-        data-testid={`modal-content-${pillar.id}`}
-      >
-        <div className="flex items-center justify-between gap-3 mb-2">
-          <div className="flex items-center gap-3">
-            <div className={`inline-flex p-2.5 rounded-lg ${pillar.iconBg}`}>
-              <pillar.icon className={`w-6 h-6 ${pillar.iconColor}`} />
-            </div>
-            <div>
-              <h3 id={`modal-heading-${pillar.id}`} className="text-xl font-bold" data-testid={`modal-title-${pillar.id}`}>
-                {pillar.title}
-              </h3>
-              <p className="text-sm text-muted-foreground">{pillar.subtitle}</p>
-            </div>
-          </div>
-          <Button
-            size="icon"
-            variant="ghost"
-            onClick={onClose}
-            aria-label="Close"
-            data-testid={`button-modal-close-${pillar.id}`}
+      <div className="flex items-baseline gap-2 mb-3 ml-11">
+        <span className={`text-xl font-bold ${pillar.iconColor}`}>{pillar.metric.value}</span>
+        <span className="text-xs text-muted-foreground">{pillar.metric.label}</span>
+      </div>
+
+      <p className="text-sm leading-relaxed text-muted-foreground mb-4" data-testid={`panel-description-${pillar.id}`}>
+        {pillar.description}
+      </p>
+
+      <div className="grid grid-cols-2 gap-2">
+        {pillar.features.map((feature, i) => (
+          <motion.div
+            key={i}
+            className="flex items-center gap-2 p-2 rounded-lg bg-muted/50"
+            initial={{ opacity: 0, x: -8 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.2, delay: 0.05 + i * 0.04 }}
+            data-testid={`panel-feature-${pillar.id}-${i}`}
           >
-            <X className="w-4 h-4" />
-          </Button>
-        </div>
-
-        <div className="flex items-baseline gap-2 mb-4 ml-14">
-          <span className={`text-2xl font-bold ${pillar.iconColor}`}>{pillar.metric.value}</span>
-          <span className="text-xs text-muted-foreground">{pillar.metric.label}</span>
-        </div>
-
-        <p className="text-sm leading-relaxed text-muted-foreground mb-5" data-testid={`modal-description-${pillar.id}`}>
-          {pillar.description}
-        </p>
-
-        <div className="grid grid-cols-2 gap-2">
-          {pillar.features.map((feature, i) => (
-            <motion.div
-              key={i}
-              className="flex items-center gap-2.5 p-2.5 rounded-lg bg-muted/50"
-              initial={{ opacity: 0, x: -12 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.3, delay: 0.1 + i * 0.06 }}
-              data-testid={`modal-feature-${pillar.id}-${i}`}
-            >
-              <feature.icon className={`w-3.5 h-3.5 ${pillar.iconColor} shrink-0`} />
-              <span className="text-xs">{feature.text}</span>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
+            <feature.icon className={`w-3.5 h-3.5 ${pillar.iconColor} shrink-0`} />
+            <span className="text-xs">{feature.text}</span>
+          </motion.div>
+        ))}
+      </div>
     </motion.div>
   );
 }
@@ -241,41 +208,40 @@ function PillarModal({ pillar, onClose }: { pillar: typeof pillarsData[0]; onClo
 export function ThreePillarsSection() {
   const [hoveredPillar, setHoveredPillar] = useState<string | null>(null);
   const [activePillar, setActivePillar] = useState<string | null>(null);
-  const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const leaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearLeaveTimer = useCallback(() => {
+    if (leaveTimerRef.current) {
+      clearTimeout(leaveTimerRef.current);
+      leaveTimerRef.current = null;
+    }
+  }, []);
 
   const handleHoverStart = useCallback((id: string) => {
+    clearLeaveTimer();
     setHoveredPillar(id);
-    if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
-    hoverTimerRef.current = setTimeout(() => {
-      setActivePillar(id);
-    }, 600);
-  }, []);
+    setActivePillar(id);
+  }, [clearLeaveTimer]);
 
   const handleHoverEnd = useCallback(() => {
-    setHoveredPillar(null);
-    if (hoverTimerRef.current) {
-      clearTimeout(hoverTimerRef.current);
-      hoverTimerRef.current = null;
-    }
-  }, []);
+    clearLeaveTimer();
+    leaveTimerRef.current = setTimeout(() => {
+      setHoveredPillar(null);
+      setActivePillar(null);
+    }, 150);
+  }, [clearLeaveTimer]);
 
-  const handleClick = useCallback((id: string) => {
-    if (hoverTimerRef.current) {
-      clearTimeout(hoverTimerRef.current);
-      hoverTimerRef.current = null;
-    }
-    setActivePillar(prev => prev === id ? null : id);
-  }, []);
+  const handlePanelMouseEnter = useCallback(() => {
+    clearLeaveTimer();
+  }, [clearLeaveTimer]);
 
-  const handleModalClose = useCallback(() => {
-    setActivePillar(null);
-  }, []);
+  const handlePanelMouseLeave = useCallback(() => {
+    handleHoverEnd();
+  }, [handleHoverEnd]);
 
   useEffect(() => {
-    return () => {
-      if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
-    };
-  }, []);
+    return () => clearLeaveTimer();
+  }, [clearLeaveTimer]);
 
   const activePillarData = pillarsData.find(p => p.id === activePillar) || null;
 
@@ -312,9 +278,8 @@ export function ThreePillarsSection() {
             {pillarsData.map((pillar, index) => (
               <motion.div
                 key={pillar.id}
-                role="button"
                 tabIndex={0}
-                className={`p-5 rounded-xl border cursor-pointer hover-elevate active-elevate-2 toggle-elevate ${
+                className={`p-5 rounded-xl border cursor-pointer hover-elevate toggle-elevate ${
                   activePillar === pillar.id 
                     ? 'toggle-elevated bg-muted border-primary/50' 
                     : 'bg-muted/50 border-border'
@@ -325,14 +290,8 @@ export function ThreePillarsSection() {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 onMouseEnter={() => handleHoverStart(pillar.id)}
                 onMouseLeave={handleHoverEnd}
-                onClick={() => handleClick(pillar.id)}
-                aria-pressed={activePillar === pillar.id}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    handleClick(pillar.id);
-                  }
-                }}
+                onFocus={() => handleHoverStart(pillar.id)}
+                onBlur={handleHoverEnd}
                 data-testid={`card-pillar-info-${pillar.id}`}
               >
                 <div className="flex items-center gap-3">
@@ -357,7 +316,7 @@ export function ThreePillarsSection() {
               animate={{ opacity: 1 }}
               transition={{ delay: 1 }}
             >
-              Hover or click on each pillar to explore
+              Hover over each pillar to explore
             </motion.p>
           </motion.div>
 
@@ -398,7 +357,7 @@ export function ThreePillarsSection() {
                     isHovered={hoveredPillar === pillar.id}
                     isActive={activePillar === pillar.id}
                     onHover={(id) => id ? handleHoverStart(id) : handleHoverEnd()}
-                    onClick={handleClick}
+                    onClick={(id) => handleHoverStart(id)}
                   />
                 ))}
 
@@ -426,16 +385,22 @@ export function ThreePillarsSection() {
             </div>
           </motion.div>
         </div>
-      </div>
 
-      <AnimatePresence>
-        {activePillarData && (
-          <PillarModal
-            pillar={activePillarData}
-            onClose={handleModalClose}
-          />
-        )}
-      </AnimatePresence>
+        <AnimatePresence>
+          {activePillarData && (
+            <motion.div
+              className="mt-6 max-w-5xl mx-auto"
+              layout
+            >
+              <PillarDetailPanel
+                pillar={activePillarData}
+                onMouseEnter={handlePanelMouseEnter}
+                onMouseLeave={handlePanelMouseLeave}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </section>
   );
 }
