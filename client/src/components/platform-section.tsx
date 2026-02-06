@@ -206,26 +206,28 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
             >
+              {/* Sticky mobile tab selector */}
+              <div className="lg:hidden sticky top-0 z-[9999] px-4 py-3 backdrop-blur-xl bg-slate-950/80 border-b border-white/[0.06]">
+                <div className="flex flex-wrap gap-2">
+                  {platformTabs.map((tab) => (
+                    <Button
+                      key={tab.id}
+                      variant={activeTab === tab.id ? "default" : "ghost"}
+                      size="sm"
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`gap-1.5 text-xs ${activeTab !== tab.id ? "text-white/70" : ""}`}
+                      data-testid={`mobile-tab-${tab.id}`}
+                    >
+                      <tab.icon className="h-3.5 w-3.5" />
+                      {tab.label}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+
               {/* Hero Area */}
               <div className="relative py-10 md:py-16 lg:py-28">
                 <div className="relative px-4 md:px-8 lg:px-12 max-w-4xl">
-                  {/* Mobile tab selector */}
-                  <div className="lg:hidden flex flex-wrap gap-2 mb-6 md:mb-8">
-                    {platformTabs.map((tab) => (
-                      <Button
-                        key={tab.id}
-                        variant={activeTab === tab.id ? "default" : "ghost"}
-                        size="sm"
-                        onClick={() => setActiveTab(tab.id)}
-                        className={`gap-1.5 text-xs ${activeTab !== tab.id ? "text-white/70" : ""}`}
-                        data-testid={`mobile-tab-${tab.id}`}
-                      >
-                        <tab.icon className="h-3.5 w-3.5" />
-                        {tab.label}
-                      </Button>
-                    ))}
-                  </div>
-                  
                   <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
