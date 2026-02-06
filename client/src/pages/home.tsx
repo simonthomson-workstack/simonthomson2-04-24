@@ -78,7 +78,8 @@ export default function Home() {
       const vh = window.innerHeight;
       const entryStart = vh * 0.50;
       const entryEnd = vh * 0.10;
-      const exitZone = vh * 0.50;
+      const exitThreshold = 0.65;
+      const sectionScrollFraction = rect.height > 0 ? (vh - rect.top) / rect.height : 0;
 
       let progress = 0;
 
@@ -88,8 +89,8 @@ export default function Home() {
         progress = 0;
       } else if (rect.top > entryEnd) {
         progress = 1 - (rect.top - entryEnd) / (entryStart - entryEnd);
-      } else if (rect.bottom < exitZone) {
-        progress = rect.bottom / exitZone;
+      } else if (sectionScrollFraction > exitThreshold) {
+        progress = Math.max(0, 1 - (sectionScrollFraction - exitThreshold) / (1 - exitThreshold));
       } else {
         progress = 1;
       }
