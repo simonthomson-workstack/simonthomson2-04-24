@@ -94,17 +94,19 @@ export function HeroSection() {
             className="relative w-full lg:w-[575px] xl:w-[641px] lg:mt-[68px] origin-top self-start"
             data-testid="demo-preview"
           >
-            <div className="relative rounded-xl overflow-hidden border border-primary/30 shadow-2xl">
-              <video
-                src={heroVideo}
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full aspect-video object-cover"
-                style={{ filter: 'saturate(1.1) hue-rotate(-10deg)' }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-primary/20 pointer-events-none" />
+            <div className="metallic-border-glimmer shadow-2xl">
+              <div className="relative bg-black">
+                <video
+                  src={heroVideo}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="w-full aspect-video object-cover"
+                  style={{ filter: 'saturate(1.1) hue-rotate(-10deg)' }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-primary/20 pointer-events-none" />
+              </div>
             </div>
             <div className="absolute -bottom-16 left-1/2 -translate-x-1/2 w-3/4 h-32 bg-primary/20 rounded-full blur-[60px]" />
             <motion.div
