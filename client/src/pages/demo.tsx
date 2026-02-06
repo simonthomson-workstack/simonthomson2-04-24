@@ -246,8 +246,8 @@ export default function Demo() {
                     </div>
                   </div>
                   
-                  {/* Demo Iframe - Larger aspect ratio */}
-                  <div className="relative bg-muted/20" style={{ aspectRatio: '16/11' }}>
+                  {/* Desktop: Live iframe */}
+                  <div className="relative bg-muted/20 hidden md:block" style={{ aspectRatio: '16/11' }}>
                     <iframe
                       src={demoUrl}
                       className="absolute inset-0 w-full h-full border-0"
@@ -255,9 +255,20 @@ export default function Demo() {
                       data-testid="demo-iframe"
                     />
                   </div>
+
+                  {/* Mobile: Blocked placeholder */}
+                  <div className="relative bg-muted/10 md:hidden flex flex-col items-center justify-center text-center px-6 py-16">
+                    <div className="p-4 rounded-full bg-muted/30 mb-4">
+                      <Monitor className="h-8 w-8 text-muted-foreground" />
+                    </div>
+                    <h3 className="text-base font-semibold mb-2">Desktop Only</h3>
+                    <p className="text-sm text-muted-foreground max-w-xs">
+                      The live preview is best experienced on a larger screen. Please visit this page on a desktop or tablet.
+                    </p>
+                  </div>
                   
                   {/* Demo Footer */}
-                  <div className="px-4 py-3 bg-muted/30 border-t">
+                  <div className="px-4 py-3 bg-muted/30 border-t hidden md:block">
                     <p className="text-xs text-muted-foreground text-center">
                       Type your details in the form to see them appear in the demo
                     </p>
