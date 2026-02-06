@@ -17,10 +17,10 @@ import {
   PieChart
 } from "lucide-react";
 import { Link } from "wouter";
-import pillarPerformanceImg from "@assets/pillar-performance.jpg";
-import pillarWellbeingImg from "@assets/pillar-wellbeing.jpg";
-import pillarComplianceImg from "@assets/pillar-compliance.jpg";
-import pillarAiImg from "@assets/pillar-ai.jpg";
+import pillarPerformanceImg from "@assets/pillar-performance.png";
+import pillarWellbeingImg from "@assets/pillar-wellbeing.png";
+import pillarComplianceImg from "@assets/pillar-compliance.png";
+import pillarAiImg from "@assets/pillar-ai.png";
 
 const pillarImages: Record<string, string> = {
   performance: pillarPerformanceImg,
@@ -238,12 +238,12 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
               {/* Hero Area */}
               <div className="relative py-6 md:py-10 lg:py-14">
                 <div className="relative px-4 md:px-8 lg:px-12">
-                  <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-6 lg:gap-10 items-center">
+                  <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-6 lg:gap-12 items-center max-w-5xl mx-auto">
                     <motion.div
                       initial={{ opacity: 0, y: 30 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.6 }}
-                      className="max-w-2xl"
+                      className="max-w-xl"
                     >
                       <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${activeContent.accentBg} ${activeContent.accentBorder} border mb-4 md:mb-6`}>
                         <activeContent.icon className={`h-3.5 w-3.5 ${activeContent.accentColor}`} />
@@ -276,9 +276,9 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
                       initial={{ opacity: 0, scale: 0.95 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.5, delay: 0.1 }}
-                      className="hidden lg:block"
+                      className="hidden lg:flex justify-center"
                     >
-                      <div className="w-64 xl:w-80 aspect-square rounded-md overflow-hidden border border-white/10">
+                      <div className="w-72 xl:w-96 aspect-square rounded-xl overflow-hidden border border-white/10">
                         <img
                           src={pillarImages[activeTab]}
                           alt={`${activeContent.label} illustration`}
