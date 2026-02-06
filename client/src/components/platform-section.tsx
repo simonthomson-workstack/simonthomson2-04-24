@@ -207,7 +207,7 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
               transition={{ duration: 0.4 }}
             >
               {/* Sticky mobile tab selector */}
-              <div className="lg:hidden sticky top-0 z-[9999] px-4 py-3 backdrop-blur-xl bg-slate-950/80 border-b border-white/[0.06]">
+              <div className={`lg:hidden sticky top-0 z-[9999] px-4 py-3 backdrop-blur-xl border-b border-white/[0.06] ${activeContent.heroGradient}`}>
                 <div className="flex flex-wrap gap-2">
                   {platformTabs.map((tab) => (
                     <Button
