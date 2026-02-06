@@ -182,10 +182,10 @@ export default function Pricing() {
                     data-testid={`pricing-card-${plan.name.toLowerCase()}`}
                   >
                     <div className="h-[52px] mb-3">
-                      <div className="flex items-center gap-2 flex-wrap">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
                         <h3 className="text-xl font-bold leading-tight">{plan.name}</h3>
                         {plan.popular && (
-                          <Badge className="text-[10px] px-1.5 py-0">Popular</Badge>
+                          <Badge className="text-xs px-2.5 py-0.5">Popular</Badge>
                         )}
                       </div>
                       <p className="text-xs text-muted-foreground mt-1">{plan.audience}</p>
