@@ -159,7 +159,7 @@ const personas: Record<Exclude<Persona, null>, PersonaData> = {
   }
 };
 
-const stepLabels = ["Select Your Role", "Pillar 1", "Pillar 2", "Pillar 3", "The Connection"];
+const stepLabels = ["Select Your Role", "Phase 1", "Phase 2", "Phase 3", "The Connection"];
 
 export default function Discover() {
   usePageMeta({
@@ -372,7 +372,7 @@ function PersonaSelection({ onSelect }: { onSelect: (persona: Persona) => void }
         animate={{ opacity: 1 }}
         transition={{ delay: 0.5 }}
       >
-        Each journey explores the three pillars of workforce intelligence from your unique perspective.
+        Each journey explores the three phases of workforce intelligence from your unique perspective.
       </motion.p>
     </motion.div>
   );
@@ -408,7 +408,7 @@ function PillarJourney({
         </div>
         <div>
           <p className="text-sm text-muted-foreground">{persona.title}'s Journey</p>
-          <h2 className="text-2xl font-bold">Pillar {pillarIndex + 1}: {pillar.title}</h2>
+          <h2 className="text-2xl font-bold">Phase {pillarIndex + 1}: {pillar.title}</h2>
         </div>
       </div>
 
@@ -494,7 +494,7 @@ function PillarJourney({
       >
         <Button variant="ghost" onClick={onPrev} className="rounded-full" data-testid="button-journey-prev">
           <ArrowLeft className="mr-2 w-4 h-4" />
-          {pillarIndex === 0 ? "Choose Different Role" : "Previous Pillar"}
+          {pillarIndex === 0 ? "Choose Different Role" : "Previous Phase"}
         </Button>
         
         <div className="flex gap-2">
@@ -513,7 +513,7 @@ function PillarJourney({
         </div>
 
         <Button onClick={onNext} className="rounded-full" data-testid="button-journey-next">
-          {pillarIndex === 2 ? "See The Connection" : "Next Pillar"}
+          {pillarIndex === 2 ? "See The Connection" : "Next Phase"}
           <ArrowRight className="ml-2 w-4 h-4" />
         </Button>
       </motion.div>
@@ -558,7 +558,7 @@ function ConvergenceReveal({ selectedPersona, onRestart }: { selectedPersona: Pe
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
         >
-          You've explored the three pillars from your perspective as a <span className="text-primary font-medium">{selectedPersona.title}</span>. 
+          You've explored the three phases from your perspective as a <span className="text-primary font-medium">{selectedPersona.title}</span>. 
           Now see how your journey connects with others across your organization.
         </motion.p>
       </div>
