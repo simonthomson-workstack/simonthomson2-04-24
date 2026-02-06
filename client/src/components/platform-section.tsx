@@ -130,8 +130,15 @@ const platformTabs = [
   },
 ];
 
-export function PlatformSection() {
-  const [activeTab, setActiveTab] = useState("performance");
+interface PlatformSectionProps {
+  activeTab?: string;
+  onTabChange?: (tab: string) => void;
+}
+
+export function PlatformSection({ activeTab: externalTab, onTabChange }: PlatformSectionProps = {}) {
+  const [internalTab, setInternalTab] = useState("performance");
+  const activeTab = externalTab ?? internalTab;
+  const setActiveTab = onTabChange ?? setInternalTab;
   const activeContent = platformTabs.find(t => t.id === activeTab) || platformTabs[0];
   
   return (
