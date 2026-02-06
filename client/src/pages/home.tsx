@@ -79,18 +79,19 @@ export default function Home() {
       const entryStart = vh * 0.50;
       const entryEnd = vh * 0.10;
       const exitThreshold = 0.92;
+      const exitEnd = 1.20;
       const sectionScrollFraction = rect.height > 0 ? (vh - rect.top) / rect.height : 0;
 
       let progress = 0;
 
-      if (rect.bottom <= 0 || rect.top >= vh) {
+      if (sectionScrollFraction > exitEnd || rect.top >= vh) {
         progress = 0;
       } else if (rect.top > entryStart) {
         progress = 0;
       } else if (rect.top > entryEnd) {
         progress = 1 - (rect.top - entryEnd) / (entryStart - entryEnd);
       } else if (sectionScrollFraction > exitThreshold) {
-        progress = Math.max(0, 1 - (sectionScrollFraction - exitThreshold) / (1 - exitThreshold));
+        progress = Math.max(0, 1 - (sectionScrollFraction - exitThreshold) / (exitEnd - exitThreshold));
       } else {
         progress = 1;
       }
