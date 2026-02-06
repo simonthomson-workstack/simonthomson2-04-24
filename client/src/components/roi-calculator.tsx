@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { TrendingUp, DollarSign, Users, Clock, ArrowRight, Sparkles, UserMinus, AlertTriangle, TrendingDown, Brain, ExternalLink, HeartCrack, Briefcase, Flame, UserX, ChevronDown, ChevronUp } from "lucide-react";
 import { Link } from "wouter";
@@ -282,7 +283,19 @@ export function ROICalculator() {
                       className="tabular-nums"
                       data-testid="input-employees"
                     />
-                    <p className="text-[11px] text-muted-foreground mt-1">Enter your total headcount</p>
+                    <Slider
+                      value={[employees]}
+                      onValueChange={(value) => setEmployees(value[0])}
+                      min={10}
+                      max={5000}
+                      step={10}
+                      className="w-full mt-2"
+                      data-testid="slider-employees"
+                    />
+                    <div className="flex justify-between text-[10px] text-muted-foreground mt-0.5">
+                      <span>10</span>
+                      <span>5,000</span>
+                    </div>
                   </div>
                   
                   <div>
@@ -303,7 +316,19 @@ export function ROICalculator() {
                         data-testid="input-salary"
                       />
                     </div>
-                    <p className="text-[11px] text-muted-foreground mt-1">Average annual salary across your team</p>
+                    <Slider
+                      value={[avgSalary]}
+                      onValueChange={(value) => setAvgSalary(value[0])}
+                      min={40000}
+                      max={300000}
+                      step={5000}
+                      className="w-full mt-2"
+                      data-testid="slider-salary"
+                    />
+                    <div className="flex justify-between text-[10px] text-muted-foreground mt-0.5">
+                      <span>$40K</span>
+                      <span>$300K</span>
+                    </div>
                   </div>
                   
                   <div>
