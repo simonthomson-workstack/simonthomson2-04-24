@@ -131,11 +131,11 @@ export function PlatformSection() {
   const activeContent = platformTabs.find(t => t.id === activeTab) || platformTabs[0];
   
   return (
-    <section id="platform" className="relative overflow-hidden bg-background">
+    <section id="platform" className="relative bg-background">
       <div className="flex min-h-screen">
         {/* Sticky Side Navigation */}
         <div className="hidden lg:block w-64 flex-shrink-0 border-r border-border/50">
-          <div className="sticky top-0 h-screen py-20 px-6">
+          <div className="sticky top-0 h-screen py-20 px-6 z-50">
             <div className="mb-8">
               <Badge variant="secondary" className="mb-4 glass-badge">Platform</Badge>
               <p className="text-sm text-muted-foreground">
