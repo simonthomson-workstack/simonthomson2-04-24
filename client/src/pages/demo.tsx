@@ -40,7 +40,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 
-const DEMO_BASE_URL = "https://v2.staging.everperform.com/demo/inbox/";
+const DEMO_BASE_URL = "https://v2.staging.everperform.com/demo/reports/heatmap/";
 
 const interests = [
   { id: "performance", label: "Performance Intelligence" },
