@@ -144,14 +144,14 @@ export function FeaturesSection() {
   const visibleCards = getVisibleIndices();
 
   return (
-    <section className="py-12 md:py-16 overflow-hidden">
+    <section className="py-6 md:py-10 overflow-hidden">
       <div className="container px-4 md:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-12"
+          className="text-center mb-6"
         >
           <Badge variant="secondary" className="mb-4 glass-badge">
             Features
@@ -246,7 +246,7 @@ export function FeaturesSection() {
             </Button>
           </div>
 
-          <div className="flex justify-center gap-2 mt-8">
+          <div className="flex justify-center gap-2 mt-4">
             {features.map((_, index) => (
               <button
                 key={index}
