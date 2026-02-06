@@ -292,7 +292,7 @@ export function ROICalculator() {
                       className="w-full mt-2"
                       data-testid="slider-employees"
                     />
-                    <div className="flex justify-between text-[10px] text-muted-foreground mt-0.5">
+                    <div className="flex justify-between text-xs text-muted-foreground mt-0.5">
                       <span>10</span>
                       <span>5,000</span>
                     </div>
@@ -325,7 +325,7 @@ export function ROICalculator() {
                       className="w-full mt-2"
                       data-testid="slider-salary"
                     />
-                    <div className="flex justify-between text-[10px] text-muted-foreground mt-0.5">
+                    <div className="flex justify-between text-xs text-muted-foreground mt-0.5">
                       <span>$40K</span>
                       <span>$300K</span>
                     </div>
