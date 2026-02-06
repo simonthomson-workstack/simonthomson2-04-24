@@ -78,7 +78,7 @@ export default function Home() {
       const vh = window.innerHeight;
       const entryStart = vh * 0.50;
       const entryEnd = vh * 0.10;
-      const exitZone = vh * 0.25;
+      const exitZone = vh * 0.50;
 
       let progress = 0;
 
