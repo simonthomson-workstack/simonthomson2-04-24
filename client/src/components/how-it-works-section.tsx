@@ -72,7 +72,7 @@ function EverperformIcon({ size = 48 }: { size?: number }) {
 }
 
 function TimelineNode({ step, index, isInView }: { step: typeof steps[0]; index: number; isInView: boolean }) {
-  const delay = index * 1.2;
+  const delay = index * 0.5;
   
   return (
     <div className="flex flex-col items-center flex-1 min-w-0">
@@ -80,7 +80,7 @@ function TimelineNode({ step, index, isInView }: { step: typeof steps[0]; index:
         className={`relative w-14 h-14 rounded-xl bg-card border-2 ${step.accentColor} flex items-center justify-center z-10`}
         initial={{ scale: 0.6, opacity: 0 }}
         animate={isInView ? { scale: 1, opacity: 1 } : {}}
-        transition={{ duration: 0.5, delay: delay + 0.3 }}
+        transition={{ duration: 0.3, delay: delay + 0.1 }}
       >
         <motion.div
           className="absolute inset-0 rounded-xl"
@@ -94,7 +94,7 @@ function TimelineNode({ step, index, isInView }: { step: typeof steps[0]; index:
           transition={{
             duration: 2.5,
             repeat: Infinity,
-            delay: delay + 1,
+            delay: delay + 0.5,
             ease: "easeInOut",
           }}
         />
@@ -105,7 +105,7 @@ function TimelineNode({ step, index, isInView }: { step: typeof steps[0]; index:
         className="mt-1.5 text-sm font-bold text-muted-foreground/60"
         initial={{ opacity: 0 }}
         animate={isInView ? { opacity: 1 } : {}}
-        transition={{ duration: 0.4, delay: delay + 0.5 }}
+        transition={{ duration: 0.3, delay: delay + 0.2 }}
       >
         {step.number}
       </motion.div>
@@ -114,14 +114,14 @@ function TimelineNode({ step, index, isInView }: { step: typeof steps[0]; index:
 }
 
 function StepCard({ step, index, isInView }: { step: typeof steps[0]; index: number; isInView: boolean }) {
-  const delay = index * 1.2 + 0.6;
+  const delay = index * 0.5 + 0.3;
 
   return (
     <motion.div
       className="flex-1 min-w-0"
       initial={{ opacity: 0, y: 24 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, delay, ease: "easeOut" }}
+      transition={{ duration: 0.4, delay, ease: "easeOut" }}
     >
       <Card
         className={`p-4 bg-card/90 backdrop-blur-sm border-border/50 h-full`}
@@ -152,7 +152,7 @@ export function HowItWorksSection() {
   const isInView = useInView(sectionRef, { once: true, amount: 0.3 });
 
   return (
-    <section className="py-12 md:py-16 relative overflow-hidden" ref={sectionRef}>
+    <section className="py-6 md:py-10 relative overflow-hidden" ref={sectionRef}>
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${backgroundImage})` }}
@@ -160,7 +160,7 @@ export function HowItWorksSection() {
       <div className="absolute inset-0 bg-background/30 dark:bg-background/60" />
       
       <div className="container relative px-4 md:px-6">
-        <div className="text-center mb-8">
+        <div className="text-center mb-5">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
             Built to work together
             <br />
@@ -182,8 +182,8 @@ export function HowItWorksSection() {
                         initial={{ width: "0%" }}
                         animate={isInView ? { width: "100%" } : {}}
                         transition={{
-                          duration: 0.8,
-                          delay: index * 1.2 + 0.8,
+                          duration: 0.5,
+                          delay: index * 0.5 + 0.3,
                           ease: "easeInOut",
                         }}
                       />
@@ -192,8 +192,8 @@ export function HowItWorksSection() {
                         initial={{ left: "0%", opacity: 0 }}
                         animate={isInView ? { left: ["0%", "100%"], opacity: [0, 1, 0] } : {}}
                         transition={{
-                          duration: 0.8,
-                          delay: index * 1.2 + 0.8,
+                          duration: 0.5,
+                          delay: index * 0.5 + 0.3,
                           ease: "easeInOut",
                         }}
                       >
@@ -215,8 +215,8 @@ export function HowItWorksSection() {
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 4 }}
-            className="flex items-center justify-center gap-4 mt-6"
+            transition={{ duration: 0.4, delay: 1.8 }}
+            className="flex items-center justify-center gap-4 mt-4"
           >
             <div className="h-px w-12 bg-gradient-to-r from-transparent to-border" />
             
