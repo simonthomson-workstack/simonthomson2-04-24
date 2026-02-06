@@ -15,7 +15,12 @@ import {
   Heart,
   FileCheck,
   Sparkles,
-  TrendingUp
+  TrendingUp,
+  BarChart3,
+  Search,
+  FileText,
+  ShieldCheck,
+  RefreshCw
 } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 import { Link } from "wouter";
@@ -218,6 +223,70 @@ const useCases = [
   },
 ];
 
+const roleCards = [
+  {
+    label: "Governance & Risk",
+    title: "Board Director",
+    description: "Mitigate liability and ensure psychosocial compliance. Protect the firm's reputation.",
+    icon: Shield,
+    anchor: "board",
+  },
+  {
+    label: "Growth & ROI",
+    title: "CEO & Executive",
+    description: "Drive sustainable growth. Optimise performance and prevent margin leaks.",
+    icon: BarChart3,
+    anchor: "hr",
+  },
+  {
+    label: "Culture & Retention",
+    title: "HR & People Leader",
+    description: "Proactive intervention. Turn engagement data into action before burnout strikes.",
+    icon: Users,
+    anchor: "hr",
+  },
+  {
+    label: "Team Effectiveness",
+    title: "Team Manager",
+    description: "Real-time capacity management. Lead effectively with AI-driven coaching tools.",
+    icon: Target,
+    anchor: "managers",
+  },
+];
+
+const orchestrationPhases = [
+  {
+    phase: "Phase 1",
+    title: "The Diagnostic",
+    description: "We ingest existing data to instantly reveal where your organisation is \"flying blind\" on burnout and availability.",
+    icon: Search,
+    steps: [
+      { title: "Establish the Baseline", description: "See the true state of workforce availability and energy." },
+      { title: "Expose Hidden Risks", description: "Identify where high performance is actually masking high burnout risk." },
+    ],
+  },
+  {
+    phase: "Phase 2",
+    title: "The Defensibility",
+    description: "We transform raw insights into a defensible legal record, moving you from \"gut feel\" to documented compliance.",
+    icon: FileText,
+    steps: [
+      { title: "Digitise Duty of Care", description: "Automatically populate a Risk Register to satisfy legal due diligence." },
+      { title: "Equip Your Leaders", description: "Provide AI guides so managers can address risks safely and effectively." },
+    ],
+  },
+  {
+    phase: "Phase 3",
+    title: "The Governance",
+    description: "We embed a repeatable cycle. The system proves that \"reasonable steps\" are being taken, protecting your reputation.",
+    icon: ShieldCheck,
+    steps: [
+      { title: "Prove Reasonable Steps", description: "Create an automatic audit trail of every coaching intervention." },
+      { title: "Close the Loop", description: "Validate that risks are being managed, protecting the firm's assets." },
+    ],
+  },
+];
+
 export default function Solutions() {
   usePageMeta({
     title: "Solutions | Everperform",
@@ -242,7 +311,7 @@ export default function Solutions() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="text-center max-w-3xl mx-auto"
+              className="text-center max-w-3xl mx-auto mb-16"
             >
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -251,17 +320,48 @@ export default function Solutions() {
               >
                 <Badge variant="secondary" className="mb-4 gap-1">
                   <Sparkles className="h-3 w-3" />
-                  Solutions
+                  Solutions by Role
                 </Badge>
               </motion.div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 bg-gradient-to-r from-foreground via-foreground to-foreground/70 bg-clip-text">
-                Built for every leader in your organisation
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+                Intelligence for Every{" "}
+                <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Level of Leadership</span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground">
-                Whether you're in HR, on the board, managing teams, or overseeing compliance—
-                Everperform gives you the intelligence you need to make better people decisions.
+                From the Boardroom to the front lines, Everperform connects compliance, performance, and wellbeing.
+                Select your role to see how we solve your specific challenges.
               </p>
             </motion.div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
+              {roleCards.map((role, index) => (
+                <motion.div
+                  key={role.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.1 * index }}
+                >
+                  <a
+                    href={`#${role.anchor}`}
+                    data-testid={`link-role-${role.title.toLowerCase().replace(/\s+/g, '-')}`}
+                    className="block h-full"
+                  >
+                    <Card 
+                      className="p-5 h-full hover-elevate cursor-pointer border-border/50"
+                    >
+                      <p className="text-xs font-medium text-primary mb-2">{role.label}</p>
+                      <div className="flex items-center gap-2.5 mb-3">
+                        <div className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                          <role.icon className="h-4 w-4 text-primary" />
+                        </div>
+                        <h3 className="text-base font-semibold">{role.title}</h3>
+                      </div>
+                      <p className="text-sm text-muted-foreground leading-relaxed">{role.description}</p>
+                    </Card>
+                  </a>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </section>
         
@@ -411,6 +511,87 @@ export default function Solutions() {
           </div>
         </section>
         
+        {/* Intelligent Risk Orchestration */}
+        <section className="py-16 md:py-24 bg-gradient-to-b from-background via-primary/3 to-card relative overflow-hidden">
+          <div className="absolute inset-0 opacity-20">
+            <div className="absolute top-1/3 right-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px]" />
+            <div className="absolute bottom-1/3 left-1/4 w-[400px] h-[400px] bg-accent/10 rounded-full blur-[100px]" />
+          </div>
+          <div className="container px-4 md:px-6 relative z-10">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
+              <Badge variant="secondary" className="mb-4 gap-1">
+                <RefreshCw className="h-3 w-3" />
+                System Intelligence
+              </Badge>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+                Intelligent Risk Orchestration
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+                An AI-driven cycle that moves your organisation from reactive risk to proactive immunity. 
+                We reveal the hidden vulnerabilities in your system and provide the proof that you are managing them.
+              </p>
+            </motion.div>
+
+            <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+              {orchestrationPhases.map((phase, index) => (
+                <motion.div
+                  key={phase.title}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.15 }}
+                  viewport={{ once: true }}
+                >
+                  <Card 
+                    className="p-6 h-full border-border/50"
+                    data-testid={`orchestration-phase-${index + 1}`}
+                  >
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                        <phase.icon className="h-5 w-5 text-primary" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-medium text-primary">{phase.phase}</p>
+                        <h3 className="text-lg font-semibold">{phase.title}</h3>
+                      </div>
+                    </div>
+
+                    <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
+                      {phase.description}
+                    </p>
+
+                    <div className="space-y-3">
+                      {phase.steps.map((step, stepIndex) => (
+                        <motion.div
+                          key={step.title}
+                          initial={{ opacity: 0, x: -10 }}
+                          whileInView={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.4, delay: 0.2 + stepIndex * 0.1 }}
+                          viewport={{ once: true }}
+                          className="flex items-start gap-3"
+                        >
+                          <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span className="text-xs font-bold text-primary">{stepIndex + 1}</span>
+                          </div>
+                          <div>
+                            <p className="text-sm font-medium">{step.title}</p>
+                            <p className="text-xs text-muted-foreground leading-relaxed">{step.description}</p>
+                          </div>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </Card>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Use Cases */}
         <section className="py-16 md:py-24 bg-gradient-to-b from-card via-card to-background relative overflow-hidden">
           <div className="absolute inset-0 opacity-20">
