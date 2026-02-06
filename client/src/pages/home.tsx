@@ -18,10 +18,10 @@ import { usePageMeta } from "@/hooks/use-page-meta";
 import { useTheme } from "@/components/theme-provider";
 
 const tabAccentColors: Record<string, { light: string; dark: string }> = {
-  performance: { light: '#DCFCE7', dark: '#052E16' },
-  wellbeing:   { light: '#EDE9FE', dark: '#1E1035' },
-  compliance:  { light: '#FEF3C7', dark: '#2D1B06' },
-  ai:          { light: '#DBEAFE', dark: '#0C1A3A' },
+  performance: { light: '#BBF7D0', dark: '#022c22' },
+  wellbeing:   { light: '#DDD6FE', dark: '#2e1065' },
+  compliance:  { light: '#FDE68A', dark: '#451a03' },
+  ai:          { light: '#BFDBFE', dark: '#172554' },
 };
 
 const defaultBg = { light: '#F8FAFC', dark: '#020617' };
@@ -78,16 +78,20 @@ export default function Home() {
     const computeAndApply = () => {
       const rect = platformEl.getBoundingClientRect();
       const vh = window.innerHeight;
-      const transitionZone = vh * 0.35;
+      const entryStart = vh * 0.50;
+      const entryEnd = vh * 0.10;
+      const exitZone = vh * 0.25;
 
       let progress = 0;
 
       if (rect.bottom <= 0 || rect.top >= vh) {
         progress = 0;
-      } else if (rect.top >= vh - transitionZone) {
-        progress = 1 - (rect.top - (vh - transitionZone)) / transitionZone;
-      } else if (rect.bottom <= transitionZone) {
-        progress = rect.bottom / transitionZone;
+      } else if (rect.top > entryStart) {
+        progress = 0;
+      } else if (rect.top > entryEnd) {
+        progress = 1 - (rect.top - entryEnd) / (entryStart - entryEnd);
+      } else if (rect.bottom < exitZone) {
+        progress = rect.bottom / exitZone;
       } else {
         progress = 1;
       }
