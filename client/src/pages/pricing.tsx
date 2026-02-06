@@ -187,34 +187,34 @@ export default function Pricing() {
                       </Badge>
                     )}
                     
-                    <div className="mb-4">
-                      <h3 className="text-xl font-bold mb-1">{plan.name}</h3>
-                      <p className="text-xs text-muted-foreground">{plan.audience}</p>
+                    <div className="h-[52px] mb-3">
+                      <h3 className="text-xl font-bold leading-tight">{plan.name}</h3>
+                      <p className="text-xs text-muted-foreground mt-1">{plan.audience}</p>
                     </div>
 
-                    <div className="mb-4 min-h-[80px]">
-                      <p className="text-sm text-muted-foreground">{plan.description}</p>
+                    <div className="h-[72px] mb-3">
+                      <p className="text-sm text-muted-foreground line-clamp-4">{plan.description}</p>
                     </div>
                     
-                    <div className="mb-6">
+                    <div className="h-[64px] mb-4">
                       {plan.annualPrice ? (
                         <>
                           <div className="flex items-baseline gap-1">
                             <span className="text-4xl font-bold">${isAnnual ? plan.annualPrice : plan.monthlyPrice}</span>
                           </div>
-                          <p className="text-sm text-muted-foreground mt-1">
-                            per employee profile / month{isAnnual ? ", billed annually" : ""}
+                          <p className="text-xs text-muted-foreground mt-1">
+                            per employee / month{isAnnual ? ", billed annually" : ""}
                           </p>
                         </>
                       ) : (
                         <>
                           <div className="text-4xl font-bold">Custom</div>
-                          <p className="text-sm text-muted-foreground mt-1">Let's talk</p>
+                          <p className="text-xs text-muted-foreground mt-1">Let's talk</p>
                         </>
                       )}
                     </div>
                     
-                    <ul className="space-y-3 flex-grow mb-6">
+                    <ul className="space-y-2.5 flex-grow mb-6">
                       {plan.features.map((feature) => (
                         <li key={feature} className="flex items-start gap-2">
                           <CheckCircle2 className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
