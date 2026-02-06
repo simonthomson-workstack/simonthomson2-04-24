@@ -144,6 +144,7 @@ export default function Home() {
         <ThreePillarsSection />
         <HowItWorksSection />
         <StatsSection />
+        <ROICalculator />
         <div ref={platformRef}>
           <PlatformSection activeTab={activeTab} onTabChange={setActiveTab} />
         </div>
@@ -151,7 +152,6 @@ export default function Home() {
         <EPScoreSection />
         <FeaturesSection />
         <IndustriesSection />
-        <ROICalculator />
         <TestimonialsSection />
         <IntegrationsSection />
         <CTASection />
