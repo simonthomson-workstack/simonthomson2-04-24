@@ -5,21 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { 
-  CheckCircle2, 
   ArrowRight,
-  Sparkles,
-  Loader2,
   Monitor,
   Play,
   User,
@@ -29,9 +16,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { insertDemoRequestSchema, type InsertDemoRequest } from "@shared/schema";
-import { useMutation } from "@tanstack/react-query";
-import { useToast } from "@/hooks/use-toast";
-import { apiRequest, queryClient } from "@/lib/queryClient";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import {
   Form,
@@ -127,7 +111,6 @@ function HubSpotMeetingsEmbed({
 }
 
 export default function Demo() {
-  const { toast } = useToast();
   const [step, setStep] = useState<1 | 2>(1);
 
   usePageMeta({
@@ -175,30 +158,6 @@ export default function Demo() {
     return queryString ? `${DEMO_BASE_URL}?${queryString}` : DEMO_BASE_URL;
   }, [watchedFields.firstName, watchedFields.lastName, watchedFields.company, watchedFields.email]);
 
-  const mutation = useMutation({
-    mutationFn: async (data: InsertDemoRequest) => {
-      return apiRequest("POST", "/api/demo-request", data);
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/demo-request"] });
-      toast({
-        title: "Demo request submitted!",
-        description: "We'll be in touch within 24 hours to schedule your call.",
-      });
-    },
-    onError: () => {
-      toast({
-        title: "Something went wrong",
-        description: "Please try again or contact us directly.",
-        variant: "destructive",
-      });
-    },
-  });
-
-  const onSubmit = (data: InsertDemoRequest) => {
-    mutation.mutate(data);
-  };
-
   const canProceedToStep2 = watchedFields.firstName && watchedFields.lastName && watchedFields.email && watchedFields.company;
 
   const handleStep1Continue = () => {
@@ -208,7 +167,6 @@ export default function Demo() {
   };
 
   const handleReset = () => {
-    mutation.reset();
     form.reset();
     setStep(1);
   };
@@ -308,10 +266,10 @@ export default function Demo() {
                 </div>
 
                 <Form {...form}>
-                  <form onSubmit={form.handleSubmit(onSubmit)}>
+                  <div>
                     <AnimatePresence mode="wait">
                       {/* Step 1: Personalise Demo */}
-                      {step === 1 && !mutation.isSuccess && (
+                      {step === 1 && (
                         <motion.div
                           key="step1"
                           initial={{ opacity: 0, x: 20 }}
@@ -402,8 +360,8 @@ export default function Demo() {
                         </motion.div>
                       )}
 
-                      {/* Step 2: Schedule Demo */}
-                      {step === 2 && !mutation.isSuccess && (
+                      {/* Step 2: Schedule Call - HubSpot Meetings Embed */}
+                      {step === 2 && (
                         <motion.div
                           key="step2"
                           initial={{ opacity: 0, x: 20 }}
@@ -412,178 +370,16 @@ export default function Demo() {
                           transition={{ duration: 0.3 }}
                         >
                           <Card className="p-5 md:p-6 shadow-soft transition-default">
-                            <div className="flex items-center gap-2 mb-4">
-                              <Calendar className="h-4 w-4 text-primary" />
-                              <h2 className="text-lg font-semibold">Schedule Your Call</h2>
-                            </div>
-
-                            <p className="text-sm text-muted-foreground mb-5">
-                              Tell us a bit more so we can prepare a tailored demo for you.
-                            </p>
-                            
-                            <div className="space-y-4">
-                              <div className="grid grid-cols-2 gap-3">
-                                <FormField
-                                  control={form.control}
-                                  name="jobTitle"
-                                  render={({ field }) => (
-                                    <FormItem>
-                                      <FormLabel className="text-xs">Job Title *</FormLabel>
-                                      <FormControl>
-                                        <Input placeholder="HR Director" {...field} data-testid="input-job-title" className="h-9" />
-                                      </FormControl>
-                                      <FormMessage />
-                                    </FormItem>
-                                  )}
-                                />
-                                <FormField
-                                  control={form.control}
-                                  name="companySize"
-                                  render={({ field }) => (
-                                    <FormItem>
-                                      <FormLabel className="text-xs">Company Size *</FormLabel>
-                                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                        <FormControl>
-                                          <SelectTrigger data-testid="select-company-size" className="h-9">
-                                            <SelectValue placeholder="Select" />
-                                          </SelectTrigger>
-                                        </FormControl>
-                                        <SelectContent>
-                                          <SelectItem value="1-50">1-50</SelectItem>
-                                          <SelectItem value="51-200">51-200</SelectItem>
-                                          <SelectItem value="201-500">201-500</SelectItem>
-                                          <SelectItem value="501-1000">501-1,000</SelectItem>
-                                          <SelectItem value="1001-5000">1,001-5,000</SelectItem>
-                                          <SelectItem value="5000+">5,000+</SelectItem>
-                                        </SelectContent>
-                                      </Select>
-                                      <FormMessage />
-                                    </FormItem>
-                                  )}
-                                />
-                              </div>
-
-                              <FormField
-                                control={form.control}
-                                name="phone"
-                                render={({ field }) => (
-                                  <FormItem>
-                                    <FormLabel className="text-xs">Phone (Optional)</FormLabel>
-                                    <FormControl>
-                                      <Input type="tel" placeholder="+61 400 000 000" {...field} value={field.value || ""} data-testid="input-phone" className="h-9" />
-                                    </FormControl>
-                                    <FormMessage />
-                                  </FormItem>
-                                )}
-                              />
-                              
-                              <div>
-                                <Label className="text-xs font-medium mb-2 block">Interested in:</Label>
-                                <div className="grid grid-cols-2 gap-2">
-                                  {interests.map((interest) => (
-                                    <div key={interest.id} className="flex items-center gap-2">
-                                      <Checkbox
-                                        id={interest.id}
-                                        onCheckedChange={(checked) => {
-                                          const current = form.getValues("interests") || [];
-                                          if (checked) {
-                                            form.setValue("interests", [...current, interest.id]);
-                                          } else {
-                                            form.setValue("interests", current.filter((i) => i !== interest.id));
-                                          }
-                                        }}
-                                        data-testid={`checkbox-${interest.id}`}
-                                      />
-                                      <label htmlFor={interest.id} className="text-xs cursor-pointer">
-                                        {interest.label}
-                                      </label>
-                                    </div>
-                                  ))}
-                                </div>
-                              </div>
-                              
-                              <FormField
-                                control={form.control}
-                                name="message"
-                                render={({ field }) => (
-                                  <FormItem>
-                                    <FormLabel className="text-xs">Additional Notes</FormLabel>
-                                    <FormControl>
-                                      <Textarea
-                                        placeholder="Any specific challenges or goals..."
-                                        className="resize-none text-sm"
-                                        rows={2}
-                                        {...field}
-                                        value={field.value || ""}
-                                        data-testid="textarea-message"
-                                      />
-                                    </FormControl>
-                                    <FormMessage />
-                                  </FormItem>
-                                )}
-                              />
-
-                              <div className="flex gap-3">
-                                <Button 
-                                  type="button"
-                                  variant="outline"
-                                  className="flex-1"
-                                  onClick={() => setStep(1)}
-                                  data-testid="button-back-step1"
-                                >
-                                  Back
-                                </Button>
-                                <Button 
-                                  type="submit" 
-                                  className="flex-1 gap-2" 
-                                  disabled={mutation.isPending}
-                                  data-testid="button-submit-demo"
-                                >
-                                  {mutation.isPending ? (
-                                    <>
-                                      <Loader2 className="h-4 w-4 animate-spin" />
-                                      Submitting...
-                                    </>
-                                  ) : (
-                                    <>
-                                      Schedule Call
-                                      <ArrowRight className="h-4 w-4" />
-                                    </>
-                                  )}
-                                </Button>
-                              </div>
-                              
-                              <p className="text-[10px] text-center text-muted-foreground">
-                                By submitting, you agree to our{" "}
-                                <a href="/privacy" className="text-primary hover:underline" data-testid="link-privacy">Privacy Policy</a>
-                                {" "}and{" "}
-                                <a href="/terms" className="text-primary hover:underline" data-testid="link-terms">Terms</a>.
-                              </p>
-                            </div>
-                          </Card>
-                        </motion.div>
-                      )}
-
-                      {/* Success State - HubSpot Meetings Embed */}
-                      {mutation.isSuccess && (
-                        <motion.div
-                          key="success"
-                          initial={{ opacity: 0, scale: 0.95 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{ duration: 0.3 }}
-                        >
-                          <Card className="p-5 md:p-6 shadow-soft transition-default">
-                            <div className="text-center mb-4" data-testid="success-message">
+                            <div className="text-center mb-4" data-testid="schedule-message">
                               <div className="flex items-center justify-center gap-2 mb-2">
-                                <CheckCircle2 className="h-5 w-5 text-green-500" />
-                                <h2 className="text-lg font-bold">Thank you, {watchedFields.firstName}!</h2>
+                                <Calendar className="h-5 w-5 text-primary" />
+                                <h2 className="text-lg font-bold">Schedule Your Call, {watchedFields.firstName}!</h2>
                               </div>
                               <p className="text-sm text-muted-foreground">
-                                Schedule a time that works for you below.
+                                Pick a time that works for you below.
                               </p>
                             </div>
                             
-                            {/* HubSpot Meetings Embed */}
                             <HubSpotMeetingsEmbed 
                               firstName={watchedFields.firstName}
                               lastName={watchedFields.lastName}
@@ -597,7 +393,7 @@ export default function Demo() {
                             />
                             
                             <div className="mt-4 text-center">
-                              <Button onClick={handleReset} variant="ghost" size="sm" data-testid="button-submit-another">
+                              <Button onClick={handleReset} variant="ghost" size="sm" data-testid="button-start-over">
                                 Start Over
                               </Button>
                             </div>
@@ -605,7 +401,7 @@ export default function Demo() {
                         </motion.div>
                       )}
                     </AnimatePresence>
-                  </form>
+                  </div>
                 </Form>
               </motion.div>
             </div>
