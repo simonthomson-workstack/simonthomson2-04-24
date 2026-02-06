@@ -182,7 +182,7 @@ export default function Pricing() {
                     data-testid={`pricing-card-${plan.name.toLowerCase()}`}
                   >
                     {plan.popular && (
-                      <Badge className="absolute -top-3 left-1/2 -translate-x-1/2">
+                      <Badge className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2">
                         Most Popular
                       </Badge>
                     )}
