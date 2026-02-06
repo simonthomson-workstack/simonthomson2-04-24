@@ -191,7 +191,7 @@ export default function Pricing() {
                       <p className="text-xs text-muted-foreground mt-1">{plan.audience}</p>
                     </div>
 
-                    <div className="h-[72px] mb-3">
+                    <div className="h-[72px] mb-6">
                       <p className="text-sm text-muted-foreground line-clamp-4">{plan.description}</p>
                     </div>
                     
