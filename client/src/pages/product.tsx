@@ -237,7 +237,7 @@ export default function Product() {
   };
 
   return (
-    <div className="h-screen bg-background overflow-hidden">
+    <div className="fixed inset-0 bg-background flex flex-col">
       <Navigation />
 
       {/* Sticky Progress Bar */}
@@ -277,12 +277,12 @@ export default function Product() {
       </div>
 
       {/* Scroll Container */}
-      <div ref={containerRef} className="pt-[7rem] snap-y snap-mandatory h-[calc(100vh-7rem)] overflow-y-auto" data-testid="product-scroll-container">
+      <div ref={containerRef} className="mt-[7rem] flex-1 snap-y snap-mandatory overflow-y-auto" data-testid="product-scroll-container">
         {sections.map((section, index) => (
           <div
             key={section.id}
             ref={(el) => setSectionRef(el, index)}
-            className="min-h-screen flex items-center relative snap-start snap-always"
+            className="h-[calc(100vh-7rem)] flex items-center relative snap-start snap-always"
             data-testid={`section-${section.id}`}
           >
             {section.backgroundVideo && (
@@ -302,7 +302,7 @@ export default function Product() {
         ))}
 
         {/* Final CTA */}
-        <div className="min-h-[50vh] flex items-center justify-center relative snap-start">
+        <div className="h-[calc(100vh-7rem)] flex items-center justify-center relative snap-start snap-always">
           <div className="absolute inset-0 bg-gradient-to-t from-muted via-muted/30 to-transparent" />
           <div className="relative text-center px-4 max-w-2xl mx-auto">
             <Badge variant="secondary" className="mb-4" data-testid="badge-product-cta">
