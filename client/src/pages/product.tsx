@@ -428,14 +428,14 @@ function StandardSection({
         transition={{ duration: 0.6, delay: 0.15 }}
         className={isTextLeft ? "lg:order-2" : "lg:order-1"}
       >
-        <div className={`relative aspect-[4/3] rounded-xl border ${section.accentBorder} bg-card backdrop-blur-sm overflow-hidden`}>
+        <div className={`relative ${section.demoVideo ? "aspect-video" : "aspect-[4/3]"} rounded-xl border ${section.accentBorder} bg-card backdrop-blur-sm overflow-hidden`}>
           {section.demoVideo ? (
             <video
               autoPlay
               loop
               muted
               playsInline
-              className="absolute inset-0 w-full h-full object-fill"
+              className="absolute inset-0 w-full h-full object-contain"
               src={section.demoVideo}
               data-testid={`video-demo-${section.id}`}
             />
