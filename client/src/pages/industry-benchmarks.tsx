@@ -507,7 +507,7 @@ export default function IndustryBenchmarks() {
                           {index === 0 && <Leaf className="w-4 h-4 text-green-600" />}
                           {index === 1 && <Truck className="w-4 h-4 text-blue-600" />}
                           {index === 2 && <HardHat className="w-4 h-4 text-amber-600" />}
-                          {index === 3 && <Building2 className="w-4 h-4 text-gray-600" />}
+                          {index === 3 && <Building2 className="w-4 h-4 text-muted-foreground" />}
                           {index === 4 && <Heart className="w-4 h-4 text-rose-600" />}
                         </div>
                         <div className="flex-1 min-w-0">
@@ -556,7 +556,7 @@ export default function IndustryBenchmarks() {
                             className={`h-3 rounded-full ${
                               index === 0 ? 'bg-red-500' : 
                               index === 1 ? 'bg-amber-500' : 
-                              index === 2 ? 'bg-purple-500' : 'bg-gray-400'
+                              index === 2 ? 'bg-purple-500' : 'bg-muted-foreground/60'
                             }`}
                             style={{ width: `${cause.percentage}%` }}
                           />

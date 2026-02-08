@@ -115,7 +115,7 @@ const industries = [
       "Transparent reporting for public accountability"
     ],
     compliance: ["Public Service Act", "WHS Regulations", "Anti-corruption Frameworks"],
-    color: "from-slate-500/10 to-gray-500/10"
+    color: "from-primary/5 to-primary/10"
   },
   {
     id: "professional-services",
