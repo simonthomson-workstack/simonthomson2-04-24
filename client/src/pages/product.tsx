@@ -26,6 +26,9 @@ import videoTopLeft from "@assets/video_top_left_1770560098663.mp4";
 import videoTopRight from "@assets/video_top_right_1770560098663.mp4";
 import videoBottomLeft from "@assets/video_bottom_left_1770560098662.mp4";
 import videoBottomRight from "@assets/video_bottom_right_1770560098663.mp4";
+import demoHeatmap from "@assets/heatmap_1770587471324.mov";
+import demoPulses from "@assets/pulses_1770587471324.mov";
+import demoInbox from "@assets/inbox_1770587471324.mov";
 
 const sections = [
   {
@@ -51,6 +54,7 @@ const sections = [
     mediaLabel: "Video: Heatmap Demo",
     mediaDescription: "Interactive heatmap showing team performance across departments",
     backgroundVideo: videoTopLeft,
+    demoVideo: demoHeatmap,
   },
   {
     id: "pulse",
@@ -75,6 +79,7 @@ const sections = [
     mediaLabel: "Video: Pulse Survey Experience",
     mediaDescription: "Pulse selection interface and resulting report dashboard",
     backgroundVideo: videoTopRight,
+    demoVideo: demoPulses,
   },
   {
     id: "insights",
@@ -99,6 +104,7 @@ const sections = [
     mediaLabel: "Image: Insights Dashboard",
     mediaDescription: "Scrollable insights feed with AI-powered recommendations",
     backgroundVideo: videoBottomLeft,
+    demoVideo: undefined as string | undefined,
   },
   {
     id: "inbox",
@@ -123,6 +129,7 @@ const sections = [
     mediaLabel: "Video: Inbox & Actions Demo",
     mediaDescription: "Action items feed with AI guide and issue management",
     backgroundVideo: videoBottomRight,
+    demoVideo: demoInbox,
   },
   {
     id: "performance",
@@ -142,6 +149,7 @@ const sections = [
     mediaLabel: "",
     mediaDescription: "",
     backgroundVideo: undefined as string | undefined,
+    demoVideo: undefined as string | undefined,
   },
 ];
 
@@ -421,17 +429,29 @@ function StandardSection({
         className={isTextLeft ? "lg:order-2" : "lg:order-1"}
       >
         <div className={`relative aspect-[4/3] rounded-xl border ${section.accentBorder} bg-card backdrop-blur-sm overflow-hidden`}>
-          <div className="absolute inset-0 flex flex-col items-center justify-center p-6 md:p-8 text-center">
-            <div className={`p-4 rounded-xl ${section.accentBg} mb-4`}>
-              <Play className={`h-8 w-8 ${section.accentColor}`} />
+          {section.demoVideo ? (
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="absolute inset-0 w-full h-full object-cover"
+              src={section.demoVideo}
+              data-testid={`video-demo-${section.id}`}
+            />
+          ) : (
+            <div className="absolute inset-0 flex flex-col items-center justify-center p-6 md:p-8 text-center">
+              <div className={`p-4 rounded-xl ${section.accentBg} mb-4`}>
+                <Play className={`h-8 w-8 ${section.accentColor}`} />
+              </div>
+              <p className={`text-sm font-semibold ${section.accentColor} mb-1`} data-testid={`text-media-label-${section.id}`}>
+                {section.mediaLabel}
+              </p>
+              <p className="text-xs text-muted-foreground max-w-xs">
+                {section.mediaDescription}
+              </p>
             </div>
-            <p className={`text-sm font-semibold ${section.accentColor} mb-1`} data-testid={`text-media-label-${section.id}`}>
-              {section.mediaLabel}
-            </p>
-            <p className="text-xs text-muted-foreground max-w-xs">
-              {section.mediaDescription}
-            </p>
-          </div>
+          )}
           <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientLight} opacity-30 dark:hidden pointer-events-none`} />
           <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientDark} opacity-20 hidden dark:block pointer-events-none`} />
           <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
