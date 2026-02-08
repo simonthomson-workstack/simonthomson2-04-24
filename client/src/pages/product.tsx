@@ -54,7 +54,7 @@ const sections = [
     mediaLabel: "Video: Heatmap Demo",
     mediaDescription: "Interactive heatmap showing team performance across departments",
     backgroundVideo: videoTopLeft,
-    demoVideo: demoHeatmap,
+    demoVideo: demoPulses,
   },
   {
     id: "pulse",
@@ -79,7 +79,7 @@ const sections = [
     mediaLabel: "Video: Pulse Survey Experience",
     mediaDescription: "Pulse selection interface and resulting report dashboard",
     backgroundVideo: videoTopRight,
-    demoVideo: demoPulses,
+    demoVideo: demoHeatmap,
   },
   {
     id: "insights",
@@ -435,7 +435,7 @@ function StandardSection({
               loop
               muted
               playsInline
-              className="absolute inset-0 w-full h-full object-cover"
+              className="absolute inset-0 w-full h-full object-contain bg-card"
               src={section.demoVideo}
               data-testid={`video-demo-${section.id}`}
             />
