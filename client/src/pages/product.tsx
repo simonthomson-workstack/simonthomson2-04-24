@@ -22,6 +22,10 @@ import {
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { usePageMeta } from "@/hooks/use-page-meta";
+import videoTopLeft from "@assets/video_top_left_1770560098663.mp4";
+import videoTopRight from "@assets/video_top_right_1770560098663.mp4";
+import videoBottomLeft from "@assets/video_bottom_left_1770560098662.mp4";
+import videoBottomRight from "@assets/video_bottom_right_1770560098663.mp4";
 
 const sections = [
   {
@@ -46,6 +50,7 @@ const sections = [
     ],
     mediaLabel: "Video: Heatmap Demo",
     mediaDescription: "Interactive heatmap showing team performance across departments",
+    backgroundVideo: videoTopLeft,
   },
   {
     id: "pulse",
@@ -69,6 +74,7 @@ const sections = [
     ],
     mediaLabel: "Video: Pulse Survey Experience",
     mediaDescription: "Pulse selection interface and resulting report dashboard",
+    backgroundVideo: videoTopRight,
   },
   {
     id: "insights",
@@ -92,6 +98,7 @@ const sections = [
     ],
     mediaLabel: "Image: Insights Dashboard",
     mediaDescription: "Scrollable insights feed with AI-powered recommendations",
+    backgroundVideo: videoBottomLeft,
   },
   {
     id: "inbox",
@@ -115,6 +122,7 @@ const sections = [
     ],
     mediaLabel: "Video: Inbox & Actions Demo",
     mediaDescription: "Action items feed with AI guide and issue management",
+    backgroundVideo: videoBottomRight,
   },
   {
     id: "performance",
@@ -133,6 +141,7 @@ const sections = [
     bullets: [],
     mediaLabel: "",
     mediaDescription: "",
+    backgroundVideo: undefined as string | undefined,
   },
 ];
 
@@ -273,6 +282,18 @@ export default function Product() {
             className="min-h-screen flex items-center relative scroll-mt-[7rem]"
             data-testid={`section-${section.id}`}
           >
+            {section.backgroundVideo && (
+              <div className="absolute inset-0 overflow-hidden">
+                <video
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="absolute inset-0 w-full h-full object-cover blur-sm opacity-15 dark:opacity-10"
+                  src={section.backgroundVideo}
+                />
+              </div>
+            )}
             <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientLight} opacity-60 dark:hidden`} />
             <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientDark} opacity-40 hidden dark:block`} />
 
