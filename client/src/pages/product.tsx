@@ -283,16 +283,7 @@ export default function Product() {
             data-testid={`section-${section.id}`}
           >
             {section.backgroundVideo && (
-              <div className="absolute inset-0 overflow-hidden">
-                <video
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="absolute inset-0 w-full h-full object-cover blur-sm opacity-15 dark:opacity-10"
-                  src={section.backgroundVideo}
-                />
-              </div>
+              <SectionVideo src={section.backgroundVideo} sectionIndex={index} activeSection={activeSection} />
             )}
             <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientLight} opacity-60 dark:hidden`} />
             <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientDark} opacity-40 hidden dark:block`} />
@@ -329,6 +320,34 @@ export default function Product() {
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+function SectionVideo({ src, sectionIndex, activeSection }: { src: string; sectionIndex: number; activeSection: number }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const hasPlayed = useRef(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (activeSection === sectionIndex && !hasPlayed.current) {
+      hasPlayed.current = true;
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    }
+  }, [activeSection, sectionIndex]);
+
+  return (
+    <div className="absolute inset-0 overflow-hidden">
+      <video
+        ref={videoRef}
+        muted
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover blur-sm opacity-15 dark:opacity-10"
+        src={src}
+      />
     </div>
   );
 }
