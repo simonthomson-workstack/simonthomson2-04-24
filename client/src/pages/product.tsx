@@ -290,7 +290,7 @@ export default function Product() {
           <div
             key={section.id}
             ref={(el) => setSectionRef(el, index)}
-            className="h-[calc(100vh-7rem)] flex items-center relative snap-start snap-always"
+            className={`h-[calc(100vh-7rem)] flex relative snap-start snap-always ${section.layout === "full" ? "items-stretch" : "items-center"}`}
             data-testid={`section-${section.id}`}
           >
             {section.backgroundVideo && (
@@ -299,7 +299,7 @@ export default function Product() {
             <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientLight} opacity-60 dark:hidden`} />
             <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientDark} opacity-40 hidden dark:block`} />
 
-            <div className="relative w-full max-w-7xl mx-auto px-4 md:px-8 lg:px-12 py-12 md:py-0">
+            <div className={`relative w-full max-w-7xl mx-auto px-4 md:px-8 lg:px-12 ${section.layout === "full" ? "h-full overflow-y-auto py-6" : "py-12 md:py-0"}`}>
               {section.layout === "full" ? (
                 <PerformanceSection section={section} />
               ) : (
