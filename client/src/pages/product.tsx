@@ -208,6 +208,9 @@ export default function Product() {
   }, []);
 
   useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -219,7 +222,7 @@ export default function Product() {
           }
         });
       },
-      { threshold: 0.6 }
+      { root: container, threshold: 0.6 }
     );
 
     sectionRefs.current.forEach((ref) => {
@@ -230,7 +233,7 @@ export default function Product() {
   }, []);
 
   const scrollToSection = (index: number) => {
-    sectionRefs.current[index]?.scrollIntoView({ behavior: "smooth" });
+    sectionRefs.current[index]?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
@@ -274,12 +277,12 @@ export default function Product() {
       </div>
 
       {/* Scroll Container */}
-      <div ref={containerRef} className="pt-[7rem]" data-testid="product-scroll-container">
+      <div ref={containerRef} className="pt-[7rem] snap-y snap-mandatory h-[calc(100vh-7rem)] overflow-y-auto" data-testid="product-scroll-container">
         {sections.map((section, index) => (
           <div
             key={section.id}
             ref={(el) => setSectionRef(el, index)}
-            className="min-h-screen flex items-center relative scroll-mt-[7rem]"
+            className="min-h-screen flex items-center relative snap-start snap-always"
             data-testid={`section-${section.id}`}
           >
             {section.backgroundVideo && (
@@ -299,7 +302,7 @@ export default function Product() {
         ))}
 
         {/* Final CTA */}
-        <div className="min-h-[50vh] flex items-center justify-center relative">
+        <div className="min-h-[50vh] flex items-center justify-center relative snap-start">
           <div className="absolute inset-0 bg-gradient-to-t from-muted via-muted/30 to-transparent" />
           <div className="relative text-center px-4 max-w-2xl mx-auto">
             <Badge variant="secondary" className="mb-4" data-testid="badge-product-cta">
@@ -326,14 +329,14 @@ export default function Product() {
 
 function SectionVideo({ src, sectionIndex, activeSection }: { src: string; sectionIndex: number; activeSection: number }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const hasPlayed = useRef(false);
+  const started = useRef(false);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    if (activeSection === sectionIndex && !hasPlayed.current) {
-      hasPlayed.current = true;
+    if (activeSection === sectionIndex && !started.current) {
+      started.current = true;
       video.currentTime = 0;
       video.play().catch(() => {});
     }
@@ -343,6 +346,7 @@ function SectionVideo({ src, sectionIndex, activeSection }: { src: string; secti
     <div className="absolute inset-0 overflow-hidden">
       <video
         ref={videoRef}
+        loop
         muted
         playsInline
         className="absolute inset-0 w-full h-full object-cover blur-sm opacity-15 dark:opacity-10"
