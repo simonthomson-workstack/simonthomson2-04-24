@@ -193,11 +193,11 @@ const performanceDataSources = [
 ];
 
 const orgMetrics = [
-  { left: "Billed Hours", right: "EP Score", trend: "+12%" },
-  { left: "% Target Achieved", right: "Wellbeing Index", trend: "+8%" },
-  { left: "Overtime Hours", right: "Burnout Risk", trend: "-23%" },
-  { left: "Utilisation Rate", right: "Engagement Score", trend: "+15%" },
-  { left: "Sick Leave Days", right: "Compliance Score", trend: "+5%" },
+  { left: "Billed Hours", right: "EP Score", trend: "+12%", positive: true, icon: Clock },
+  { left: "% Target Achieved", right: "Wellbeing Index", trend: "+8%", positive: true, icon: Target },
+  { left: "Overtime Hours", right: "Burnout Risk", trend: "-23%", positive: true, icon: Clock },
+  { left: "Utilisation Rate", right: "Engagement Score", trend: "+15%", positive: true, icon: BarChart3 },
+  { left: "Sick Leave Days", right: "Compliance Score", trend: "+5%", positive: true, icon: Users },
 ];
 
 export default function Product() {
@@ -538,38 +538,60 @@ function PerformanceSection({ section }: { section: (typeof sections)[4] }) {
         transition={{ duration: 0.5, delay: 0.4 }}
       >
         <div className="rounded-xl bg-card border border-[hsl(var(--primary)/0.2)] overflow-hidden max-w-3xl mx-auto" data-testid="card-org-metrics">
-          <div className="px-4 md:px-6 py-3 md:py-4 border-b border-border flex items-center gap-3 flex-wrap">
-            <Building2 className="h-4 w-4 text-[hsl(var(--primary))]" />
-            <h4 className="text-sm font-semibold text-foreground">Organisation Metrics Table</h4>
+          <div className="px-5 md:px-6 py-4 md:py-5 border-b border-border/60 flex items-center justify-between flex-wrap gap-3">
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-lg bg-[hsl(var(--primary)/0.1)]">
+                <Building2 className="h-4 w-4 text-[hsl(var(--primary))]" />
+              </div>
+              <div>
+                <h4 className="text-sm font-semibold text-foreground">Organisation Metrics</h4>
+                <p className="text-[10px] text-muted-foreground">Objective vs Subjective correlations</p>
+              </div>
+            </div>
             <Badge variant="secondary" className="text-[10px]">
               Custom Combinations
             </Badge>
           </div>
-          <div className="divide-y divide-border/50">
-            <div className="grid grid-cols-3 px-4 md:px-6 py-2.5 text-[10px] md:text-xs text-muted-foreground uppercase tracking-wider font-medium">
-              <span>Objective Metric</span>
-              <span className="text-center">vs</span>
-              <span className="text-right">Subjective Metric</span>
+          <div className="px-5 md:px-6">
+            <div className="grid grid-cols-[1fr,auto,1fr,auto] items-center gap-x-3 py-3 text-[10px] md:text-xs text-muted-foreground uppercase tracking-wider font-medium border-b border-border/40">
+              <span>Objective</span>
+              <span />
+              <span className="text-right">Subjective</span>
+              <span className="text-right w-12">Impact</span>
             </div>
             {orgMetrics.map((metric, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
+                initial={{ opacity: 0, x: -10 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: 0.05 * i }}
-                className="grid grid-cols-3 items-center px-4 md:px-6 py-3 md:py-3.5"
+                transition={{ duration: 0.3, delay: 0.06 * i }}
+                className={`grid grid-cols-[1fr,auto,1fr,auto] items-center gap-x-3 py-3.5 ${i < orgMetrics.length - 1 ? "border-b border-border/30" : ""}`}
               >
-                <span className="text-xs md:text-sm text-foreground/70">{metric.left}</span>
-                <div className="flex items-center justify-center">
-                  <Brain className="h-3 w-3 text-[hsl(var(--primary)/0.5)]" />
+                <div className="flex items-center gap-2.5">
+                  <div className="p-1.5 rounded-md bg-muted">
+                    <metric.icon className="h-3 w-3 text-muted-foreground" />
+                  </div>
+                  <span className="text-xs md:text-sm text-foreground">{metric.left}</span>
                 </div>
-                <div className="flex items-center justify-end gap-2 flex-wrap">
-                  <span className="text-xs md:text-sm text-foreground/70">{metric.right}</span>
-                  <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">{metric.trend}</span>
+                <div className="flex items-center justify-center px-2">
+                  <div className="p-1 rounded-full bg-[hsl(var(--primary)/0.08)]">
+                    <Brain className="h-3 w-3 text-[hsl(var(--primary)/0.6)]" />
+                  </div>
+                </div>
+                <span className="text-xs md:text-sm text-foreground text-right">{metric.right}</span>
+                <div className={`text-right w-12 text-xs font-semibold px-1.5 py-0.5 rounded-md ${metric.trend.startsWith("-") ? "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10" : "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10"}`}>
+                  {metric.trend}
                 </div>
               </motion.div>
             ))}
+          </div>
+          <div className="px-5 md:px-6 py-3 border-t border-border/40 flex items-center justify-between flex-wrap gap-2">
+            <span className="text-[10px] text-muted-foreground">AI-powered correlation analysis</span>
+            <div className="flex items-center gap-1.5">
+              <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="text-[10px] text-muted-foreground">Live data</span>
+            </div>
           </div>
         </div>
       </motion.div>
