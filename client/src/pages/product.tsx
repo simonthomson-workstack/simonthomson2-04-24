@@ -33,7 +33,8 @@ const sections = [
     accentBg: "bg-emerald-500/10",
     accentBorder: "border-emerald-500/20",
     dotColor: "bg-emerald-500 dark:bg-emerald-400",
-    gradient: "from-emerald-100/60 dark:from-emerald-950/50",
+    gradientLight: "from-emerald-200/80 via-emerald-100/40 to-transparent",
+    gradientDark: "from-emerald-950/50 via-emerald-900/20 to-transparent",
     title: "See your entire organisation at a glance",
     description:
       "The Heatmap gives you an instant, colour-coded view of performance, wellbeing, and compliance across every team and individual. Spot trends before they become problems, identify high performers, and understand where support is needed most.",
@@ -55,7 +56,8 @@ const sections = [
     accentBg: "bg-violet-500/10",
     accentBorder: "border-violet-500/20",
     dotColor: "bg-violet-500 dark:bg-violet-400",
-    gradient: "from-violet-100/60 dark:from-violet-950/50",
+    gradientLight: "from-violet-200/80 via-violet-100/40 to-transparent",
+    gradientDark: "from-violet-950/50 via-violet-900/20 to-transparent",
     title: "Capture the voice of your workforce",
     description:
       "Pulse surveys are short, targeted check-ins that give you a real-time read on how your people are feeling. Select from pre-built pulse templates or create your own, then watch the insights flow into rich, actionable reports.",
@@ -77,7 +79,8 @@ const sections = [
     accentBg: "bg-sky-500/10",
     accentBorder: "border-sky-500/20",
     dotColor: "bg-sky-500 dark:bg-sky-400",
-    gradient: "from-sky-100/60 dark:from-sky-950/50",
+    gradientLight: "from-sky-200/80 via-sky-100/40 to-transparent",
+    gradientDark: "from-sky-950/50 via-sky-900/20 to-transparent",
     title: "Discover what the data is really telling you",
     description:
       "Scroll through intelligent reports that surface the insights that matter. Our AI analyses patterns across performance, wellbeing, and compliance data to deliver recommendations you can act on immediately.",
@@ -99,7 +102,8 @@ const sections = [
     accentBg: "bg-amber-500/10",
     accentBorder: "border-amber-500/20",
     dotColor: "bg-amber-500 dark:bg-amber-400",
-    gradient: "from-amber-100/60 dark:from-amber-950/50",
+    gradientLight: "from-amber-200/80 via-amber-100/40 to-transparent",
+    gradientDark: "from-amber-950/50 via-amber-900/20 to-transparent",
     title: "Your command centre for action",
     description:
       "The Inbox brings together everything that needs your attention. Review action items, add issues, track follow-ups, and let the AI guide you through prioritised next steps. Nothing falls through the cracks.",
@@ -117,11 +121,12 @@ const sections = [
     label: "Performance",
     icon: BarChart3,
     layout: "full" as const,
-    accentColor: "text-blue-600 dark:text-blue-400",
-    accentBg: "bg-blue-500/10",
-    accentBorder: "border-blue-500/20",
-    dotColor: "bg-blue-500 dark:bg-blue-400",
-    gradient: "from-blue-100/60 dark:from-blue-950/50",
+    accentColor: "text-[hsl(var(--primary))] dark:text-blue-400",
+    accentBg: "bg-[hsl(var(--primary)/0.1)]",
+    accentBorder: "border-[hsl(var(--primary)/0.2)]",
+    dotColor: "bg-[hsl(var(--primary))] dark:bg-blue-400",
+    gradientLight: "from-[hsl(var(--primary)/0.15)] via-[hsl(var(--primary)/0.05)] to-transparent",
+    gradientDark: "from-blue-950/50 via-blue-900/20 to-transparent",
     title: "Where subjective meets objective",
     description:
       "This is where Everperform truly differentiates. Combine how your people feel (pulse data) with hard facts (time, billing, targets, and employee data) to build the complete picture of workforce performance.",
@@ -220,11 +225,11 @@ export default function Product() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950">
+    <div className="min-h-screen bg-background">
       <Navigation />
 
       {/* Sticky Progress Bar */}
-      <div className="fixed top-16 left-0 right-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-white/[0.06]" data-testid="product-progress-bar">
+      <div className="fixed top-16 left-0 right-0 z-40 backdrop-blur-xl bg-background/80 border-b border-border" data-testid="product-progress-bar">
         <div className="max-w-5xl mx-auto px-4 md:px-6">
           <div className="flex items-center gap-1 md:gap-2 py-2.5 overflow-x-auto scrollbar-hide">
             {sections.map((section, index) => {
@@ -242,15 +247,15 @@ export default function Product() {
                       isActive
                         ? `${section.accentBg} ${section.accentColor} ${section.accentBorder} border`
                         : isPast
-                          ? "text-slate-500 dark:text-white/60 bg-slate-100 dark:bg-white/[0.04]"
-                          : "text-slate-300 dark:text-white/30 bg-transparent"
+                          ? "text-muted-foreground bg-muted"
+                          : "text-muted-foreground/50 bg-transparent"
                     }`}
                   >
                     <section.icon className="h-3.5 w-3.5" />
                     <span className="hidden sm:inline">{section.label}</span>
                   </div>
                   {index < sections.length - 1 && (
-                    <ChevronRight className={`h-3 w-3 flex-shrink-0 ${isPast ? "text-slate-300 dark:text-white/30" : "text-slate-200 dark:text-white/10"}`} />
+                    <ChevronRight className={`h-3 w-3 flex-shrink-0 ${isPast ? "text-muted-foreground/50" : "text-border"}`} />
                   )}
                 </button>
               );
@@ -268,7 +273,8 @@ export default function Product() {
             className="min-h-screen flex items-center relative scroll-mt-[7rem]"
             data-testid={`section-${section.id}`}
           >
-            <div className={`absolute inset-0 bg-gradient-to-br ${section.gradient} via-transparent to-transparent opacity-40`} />
+            <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientLight} opacity-60 dark:hidden`} />
+            <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientDark} opacity-40 hidden dark:block`} />
 
             <div className="relative w-full max-w-7xl mx-auto px-4 md:px-8 lg:px-12 py-12 md:py-0">
               {section.layout === "full" ? (
@@ -282,15 +288,15 @@ export default function Product() {
 
         {/* Final CTA */}
         <div className="min-h-[50vh] flex items-center justify-center relative">
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-100 dark:from-slate-950 via-slate-50/50 dark:via-slate-900/50 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-muted via-muted/30 to-transparent" />
           <div className="relative text-center px-4 max-w-2xl mx-auto">
-            <Badge variant="secondary" className="mb-4 bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white border-slate-200 dark:border-white/20" data-testid="badge-product-cta">
+            <Badge variant="secondary" className="mb-4" data-testid="badge-product-cta">
               Ready to see it live?
             </Badge>
-            <h2 className="text-3xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4" data-testid="text-product-cta-title">
+            <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4" data-testid="text-product-cta-title">
               Experience the full platform
             </h2>
-            <p className="text-base md:text-lg text-slate-500 dark:text-white/50 mb-8">
+            <p className="text-base md:text-lg text-muted-foreground mb-8">
               Book a personalised demo and see how Everperform can transform your workforce intelligence.
             </p>
             <Link href="/demo">
@@ -330,11 +336,11 @@ function StandardSection({
           <span className={`text-xs font-medium ${section.accentColor}`}>{section.label}</span>
         </div>
 
-        <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white mb-4 md:mb-6 leading-[1.1]" data-testid={`text-title-${section.id}`}>
+        <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 md:mb-6 leading-[1.1]" data-testid={`text-title-${section.id}`}>
           {section.title}
         </h2>
 
-        <p className="text-sm md:text-base lg:text-lg text-slate-500 dark:text-white/55 mb-6 md:mb-8 leading-relaxed max-w-xl">
+        <p className="text-sm md:text-base lg:text-lg text-muted-foreground mb-6 md:mb-8 leading-relaxed max-w-xl">
           {section.description}
         </p>
 
@@ -349,13 +355,13 @@ function StandardSection({
               className="flex items-start gap-3"
             >
               <div className={`mt-1.5 w-1.5 h-1.5 rounded-full ${section.dotColor} flex-shrink-0`} />
-              <span className="text-sm text-slate-600 dark:text-white/70">{bullet}</span>
+              <span className="text-sm text-foreground/70">{bullet}</span>
             </motion.li>
           ))}
         </ul>
 
         <Link href="/demo">
-          <Button variant="outline" className="gap-2 backdrop-blur-md bg-slate-50/60 dark:bg-white/[0.06]" data-testid={`button-demo-${section.id}`}>
+          <Button variant="outline" className="gap-2" data-testid={`button-demo-${section.id}`}>
             See {section.label} in action
             <ArrowRight className="h-4 w-4" />
           </Button>
@@ -370,7 +376,7 @@ function StandardSection({
         transition={{ duration: 0.6, delay: 0.15 }}
         className={isTextLeft ? "lg:order-2" : "lg:order-1"}
       >
-        <div className={`relative aspect-[4/3] rounded-xl border ${section.accentBorder} bg-slate-50 dark:bg-white/[0.03] backdrop-blur-sm overflow-hidden`}>
+        <div className={`relative aspect-[4/3] rounded-xl border ${section.accentBorder} bg-card backdrop-blur-sm overflow-hidden`}>
           <div className="absolute inset-0 flex flex-col items-center justify-center p-6 md:p-8 text-center">
             <div className={`p-4 rounded-xl ${section.accentBg} mb-4`}>
               <Play className={`h-8 w-8 ${section.accentColor}`} />
@@ -378,12 +384,13 @@ function StandardSection({
             <p className={`text-sm font-semibold ${section.accentColor} mb-1`} data-testid={`text-media-label-${section.id}`}>
               {section.mediaLabel}
             </p>
-            <p className="text-xs text-slate-400 dark:text-white/40 max-w-xs">
+            <p className="text-xs text-muted-foreground max-w-xs">
               {section.mediaDescription}
             </p>
           </div>
-          <div className={`absolute inset-0 bg-gradient-to-br ${section.gradient} via-transparent to-transparent opacity-20 pointer-events-none`} />
-          <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-slate-200 dark:via-white/10 to-transparent" />
+          <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientLight} opacity-30 dark:hidden pointer-events-none`} />
+          <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientDark} opacity-20 hidden dark:block pointer-events-none`} />
+          <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
         </div>
       </motion.div>
     </div>
@@ -405,10 +412,10 @@ function PerformanceSection({ section }: { section: (typeof sections)[4] }) {
           <span className={`text-xs font-medium ${section.accentColor}`}>{section.label}</span>
         </div>
 
-        <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white mb-4 md:mb-6 leading-[1.1]" data-testid="text-title-performance">
+        <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 md:mb-6 leading-[1.1]" data-testid="text-title-performance">
           {section.title}
         </h2>
-        <p className="text-sm md:text-base lg:text-lg text-slate-500 dark:text-white/55 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-sm md:text-base lg:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
           {section.description}
         </p>
       </motion.div>
@@ -423,16 +430,16 @@ function PerformanceSection({ section }: { section: (typeof sections)[4] }) {
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.08 * i }}
           >
-            <div className={`p-4 md:p-5 rounded-lg bg-slate-50 dark:bg-white/[0.04] border ${source.border}`} data-testid={`card-data-${source.title.toLowerCase().replace(/\s+/g, "-")}`}>
+            <div className={`p-4 md:p-5 rounded-lg bg-card border ${source.border}`} data-testid={`card-data-${source.title.toLowerCase().replace(/\s+/g, "-")}`}>
               <div className="flex items-center gap-2.5 mb-3">
                 <div className={`p-2 rounded-lg ${source.bg}`}>
                   <source.icon className={`h-4 w-4 ${source.color}`} />
                 </div>
-                <h4 className="text-sm font-semibold text-slate-900 dark:text-white">{source.title}</h4>
+                <h4 className="text-sm font-semibold text-foreground">{source.title}</h4>
               </div>
               <ul className="space-y-1.5">
                 {source.items.map((item, j) => (
-                  <li key={j} className="flex items-center gap-2 text-xs text-slate-500 dark:text-white/50">
+                  <li key={j} className="flex items-center gap-2 text-xs text-muted-foreground">
                     <div className={`w-1 h-1 rounded-full ${source.dotBg} flex-shrink-0`} />
                     {item}
                   </li>
@@ -451,12 +458,12 @@ function PerformanceSection({ section }: { section: (typeof sections)[4] }) {
         transition={{ duration: 0.5, delay: 0.3 }}
         className="flex items-center justify-center gap-3 mb-8 md:mb-12"
       >
-        <div className="h-px flex-1 max-w-[80px] bg-gradient-to-r from-transparent to-slate-200 dark:to-white/20" />
-        <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10">
-          <Layers className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-          <span className="text-xs font-medium text-slate-600 dark:text-white/70">Combined into</span>
+        <div className="h-px flex-1 max-w-[80px] bg-gradient-to-r from-transparent to-border" />
+        <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-muted border border-border">
+          <Layers className="h-4 w-4 text-[hsl(var(--primary))]" />
+          <span className="text-xs font-medium text-muted-foreground">Combined into</span>
         </div>
-        <div className="h-px flex-1 max-w-[80px] bg-gradient-to-l from-transparent to-slate-200 dark:to-white/20" />
+        <div className="h-px flex-1 max-w-[80px] bg-gradient-to-l from-transparent to-border" />
       </motion.div>
 
       {/* Organisation Metrics Table */}
@@ -466,16 +473,16 @@ function PerformanceSection({ section }: { section: (typeof sections)[4] }) {
         viewport={{ once: true }}
         transition={{ duration: 0.5, delay: 0.4 }}
       >
-        <div className="rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-blue-500/20 overflow-hidden max-w-3xl mx-auto" data-testid="card-org-metrics">
-          <div className="px-4 md:px-6 py-3 md:py-4 border-b border-slate-200 dark:border-white/[0.06] flex items-center gap-3 flex-wrap">
-            <Building2 className="h-4 w-4 text-blue-600 dark:text-blue-400 flex-shrink-0" />
-            <h4 className="text-sm font-semibold text-slate-900 dark:text-white">Organisation Metrics Table</h4>
-            <Badge variant="secondary" className="bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20 text-[10px]">
+        <div className="rounded-xl bg-card border border-[hsl(var(--primary)/0.2)] overflow-hidden max-w-3xl mx-auto" data-testid="card-org-metrics">
+          <div className="px-4 md:px-6 py-3 md:py-4 border-b border-border flex items-center gap-3 flex-wrap">
+            <Building2 className="h-4 w-4 text-[hsl(var(--primary))]" />
+            <h4 className="text-sm font-semibold text-foreground">Organisation Metrics Table</h4>
+            <Badge variant="secondary" className="text-[10px]">
               Custom Combinations
             </Badge>
           </div>
-          <div className="divide-y divide-slate-100 dark:divide-white/[0.04]">
-            <div className="grid grid-cols-3 px-4 md:px-6 py-2.5 text-[10px] md:text-xs text-slate-400 dark:text-white/40 uppercase tracking-wider font-medium">
+          <div className="divide-y divide-border/50">
+            <div className="grid grid-cols-3 px-4 md:px-6 py-2.5 text-[10px] md:text-xs text-muted-foreground uppercase tracking-wider font-medium">
               <span>Objective Metric</span>
               <span className="text-center">vs</span>
               <span className="text-right">Subjective Metric</span>
@@ -489,12 +496,12 @@ function PerformanceSection({ section }: { section: (typeof sections)[4] }) {
                 transition={{ duration: 0.3, delay: 0.05 * i }}
                 className="grid grid-cols-3 items-center px-4 md:px-6 py-3 md:py-3.5"
               >
-                <span className="text-xs md:text-sm text-slate-600 dark:text-white/70">{metric.left}</span>
+                <span className="text-xs md:text-sm text-foreground/70">{metric.left}</span>
                 <div className="flex items-center justify-center">
-                  <Brain className="h-3 w-3 text-blue-400/50" />
+                  <Brain className="h-3 w-3 text-[hsl(var(--primary)/0.5)]" />
                 </div>
                 <div className="flex items-center justify-end gap-2 flex-wrap">
-                  <span className="text-xs md:text-sm text-slate-600 dark:text-white/70">{metric.right}</span>
+                  <span className="text-xs md:text-sm text-foreground/70">{metric.right}</span>
                   <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">{metric.trend}</span>
                 </div>
               </motion.div>
