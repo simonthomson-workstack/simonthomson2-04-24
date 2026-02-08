@@ -20,6 +20,7 @@ import Development from "@/pages/development";
 import Discover from "@/pages/discover";
 import ImplementationJourney from "@/pages/implementation-journey";
 import WorkforceInsights from "@/pages/workforce-insights";
+import Product from "@/pages/product";
 import NotFound from "@/pages/not-found";
 
 function ScrollToTop() {
@@ -54,6 +55,7 @@ function Router() {
           component={ImplementationJourney}
         />
         <Route path="/workforce-insights" component={WorkforceInsights} />
+        <Route path="/product" component={Product} />
         <Route component={NotFound} />
       </Switch>
     </>
