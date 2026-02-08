@@ -241,7 +241,7 @@ export default function Product() {
       <Navigation />
 
       {/* Sticky Progress Bar */}
-      <div className="fixed top-16 left-0 right-0 z-40 backdrop-blur-xl bg-background/80 border-b border-border" data-testid="product-progress-bar">
+      <div className="fixed top-16 left-0 right-0 z-40 glass-nav border-b border-border" data-testid="product-progress-bar">
         <div className="max-w-5xl mx-auto px-4 md:px-6">
           <div className="flex items-center gap-1 md:gap-2 py-2.5 overflow-x-auto scrollbar-hide">
             {sections.map((section, index) => {
