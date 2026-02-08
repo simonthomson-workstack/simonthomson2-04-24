@@ -311,7 +311,8 @@ export default function Product() {
 
         {/* Final CTA */}
         <div className="h-[calc(100vh-7rem)] flex items-center justify-center relative snap-start snap-always">
-          <div className="absolute inset-0 bg-gradient-to-t from-muted via-muted/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[hsl(var(--primary)/0.12)] via-violet-200/40 to-transparent dark:from-[hsl(var(--primary)/0.15)] dark:via-violet-950/30 dark:to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-muted/60 via-transparent to-transparent" />
           <div className="relative text-center px-4 max-w-2xl mx-auto">
             <Badge variant="secondary" className="mb-4" data-testid="badge-product-cta">
               Ready to see it live?
