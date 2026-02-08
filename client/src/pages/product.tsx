@@ -55,6 +55,7 @@ const sections = [
     mediaDescription: "Interactive heatmap showing team performance across departments",
     backgroundVideo: videoTopLeft,
     demoVideo: demoPulses,
+    demoPath: "/demo/reports/heatmap",
   },
   {
     id: "pulse",
@@ -80,6 +81,7 @@ const sections = [
     mediaDescription: "Pulse selection interface and resulting report dashboard",
     backgroundVideo: videoTopRight,
     demoVideo: demoHeatmap,
+    demoPath: "/demo/reports/pulses",
   },
   {
     id: "insights",
@@ -105,6 +107,7 @@ const sections = [
     mediaDescription: "Scrollable insights feed with AI-powered recommendations",
     backgroundVideo: videoBottomLeft,
     demoVideo: undefined as string | undefined,
+    demoPath: "/demo/reports/insights",
   },
   {
     id: "inbox",
@@ -130,6 +133,7 @@ const sections = [
     mediaDescription: "Action items feed with AI guide and issue management",
     backgroundVideo: videoBottomRight,
     demoVideo: demoInbox,
+    demoPath: "/demo/inbox",
   },
   {
     id: "performance",
@@ -150,6 +154,7 @@ const sections = [
     mediaDescription: "",
     backgroundVideo: undefined as string | undefined,
     demoVideo: undefined as string | undefined,
+    demoPath: "/demo",
   },
 ];
 
@@ -413,7 +418,7 @@ function StandardSection({
           ))}
         </ul>
 
-        <Link href="/demo">
+        <Link href={section.demoPath}>
           <Button variant="outline" className="gap-2" data-testid={`button-demo-${section.id}`}>
             See {section.label} in action
             <ArrowRight className="h-4 w-4" />

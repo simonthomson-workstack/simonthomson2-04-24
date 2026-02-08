@@ -31,6 +31,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { insertDemoRequestSchema, type InsertDemoRequest } from "@shared/schema";
 import { usePageMeta } from "@/hooks/use-page-meta";
+import { useRoute } from "wouter";
 import {
   Form,
   FormControl,
@@ -40,7 +41,8 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 
-const DEMO_BASE_URL = "https://v2.staging.everperform.com/demo/reports/heatmap/";
+const DEMO_STAGING_BASE = "https://v2.staging.everperform.com";
+const DEMO_DEFAULT_PATH = "/demo/reports/heatmap/";
 
 const interests = [
   { id: "performance", label: "Performance Intelligence" },
@@ -127,6 +129,11 @@ function HubSpotMeetingsEmbed({
 export default function Demo() {
   const [step, setStep] = useState<1 | 2>(1);
   const [showCalendar, setShowCalendar] = useState(false);
+  const [, routeParams] = useRoute("/demo/:rest*");
+
+  const restPath = routeParams?.["rest*"];
+  const demoPath = restPath ? `/${restPath}` : DEMO_DEFAULT_PATH;
+  const demoBasePath = demoPath.endsWith("/") ? demoPath : `${demoPath}/`;
 
   usePageMeta({
     title: "Try the Demo | Everperform",
@@ -154,6 +161,7 @@ export default function Demo() {
   const watchedFields = form.watch();
   
   const demoUrl = useMemo(() => {
+    const baseUrl = `${DEMO_STAGING_BASE}${demoBasePath}`;
     const params = new URLSearchParams();
     
     if (watchedFields.firstName) {
@@ -170,8 +178,8 @@ export default function Demo() {
     }
     
     const queryString = params.toString();
-    return queryString ? `${DEMO_BASE_URL}?${queryString}` : DEMO_BASE_URL;
-  }, [watchedFields.firstName, watchedFields.lastName, watchedFields.company, watchedFields.email]);
+    return queryString ? `${baseUrl}?${queryString}` : baseUrl;
+  }, [watchedFields.firstName, watchedFields.lastName, watchedFields.company, watchedFields.email, demoBasePath]);
 
   const canProceedToStep2 = watchedFields.firstName && watchedFields.lastName && watchedFields.email && watchedFields.company;
 

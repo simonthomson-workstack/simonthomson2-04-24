@@ -45,6 +45,7 @@ function Router() {
         <Route path="/industries" component={Industries} />
         <Route path="/partners" component={Partners} />
         <Route path="/about" component={About} />
+        <Route path="/demo/:rest*" component={Demo} />
         <Route path="/demo" component={Demo} />
         <Route path="/ai-studio" component={AIStudio} />
         <Route path="/industry-benchmarks" component={IndustryBenchmarks} />
