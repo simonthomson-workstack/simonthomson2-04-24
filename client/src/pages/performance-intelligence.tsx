@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import heroImage from "@assets/hulki-okan-tabak-PaoG427w_As-unsplash_1770618611764.jpg";
 import { motion } from "framer-motion";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
@@ -252,24 +253,30 @@ export default function PerformanceIntelligence() {
       <Navigation />
       <main className="flex-1 pt-16">
         {/* Hero */}
-        <section className="py-20 md:py-28 bg-gradient-to-b from-background via-primary/5 to-card relative overflow-hidden">
-          <div className="absolute top-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full bg-primary/10 blur-3xl pointer-events-none" />
-          <div className="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] rounded-full bg-accent/10 blur-3xl pointer-events-none" />
-          <div className="container mx-auto px-4 md:px-6 relative z-10">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="max-w-3xl"
-            >
-              <Badge variant="secondary" data-testid="badge-hero">Performance Intelligence</Badge>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mt-6 mb-6">
-                Where <span className="text-primary">feeling</span> meets <span className="text-primary">fact</span>.
-              </h1>
-              <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
-                Everperform connects <strong className="text-foreground">subjective sentiment data</strong> — how people feel — with <strong className="text-foreground">objective performance data</strong> — what the numbers say — to give every level of management the intelligence to act before small signals become big problems.
-              </p>
-            </motion.div>
+        <section className="relative overflow-hidden">
+          <img
+            src={heroImage}
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40" />
+          <div className="relative z-10 py-24 md:py-36">
+            <div className="container mx-auto px-4 md:px-6">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="max-w-3xl"
+              >
+                <Badge variant="secondary" data-testid="badge-hero">Performance Intelligence</Badge>
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mt-6 mb-6 text-white">
+                  Where <span className="text-primary">feeling</span> meets <span className="text-primary">fact</span>.
+                </h1>
+                <p className="text-lg text-gray-300 max-w-2xl leading-relaxed">
+                  Everperform connects <strong className="text-white">subjective sentiment data</strong> — how people feel — with <strong className="text-white">objective performance data</strong> — what the numbers say — to give every level of management the intelligence to act before small signals become big problems.
+                </p>
+              </motion.div>
+            </div>
           </div>
         </section>
 
