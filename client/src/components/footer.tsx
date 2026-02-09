@@ -5,6 +5,8 @@ import { Separator } from "@/components/ui/separator";
 import {
   Linkedin,
   Twitter,
+  Facebook,
+  Instagram,
   Mail,
   MapPin,
   Phone,
@@ -177,7 +179,7 @@ export function Footer() {
             </p>
             <div className="flex items-center gap-3">
               <a
-                href="https://linkedin.com/company/everperform"
+                href="https://www.linkedin.com/company/everperform/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary transition-colors"
@@ -186,13 +188,31 @@ export function Footer() {
                 <Linkedin className="h-5 w-5" />
               </a>
               <a
-                href="https://twitter.com/everperform"
+                href="https://x.com/everperform"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary transition-colors"
                 data-testid="link-twitter"
               >
                 <Twitter className="h-5 w-5" />
+              </a>
+              <a
+                href="https://www.facebook.com/everperform/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-primary transition-colors"
+                data-testid="link-facebook"
+              >
+                <Facebook className="h-5 w-5" />
+              </a>
+              <a
+                href="https://www.instagram.com/everperform/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-primary transition-colors"
+                data-testid="link-instagram"
+              >
+                <Instagram className="h-5 w-5" />
               </a>
               <a
                 href="mailto:hello@everperform.com"
