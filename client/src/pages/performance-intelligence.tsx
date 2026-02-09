@@ -730,7 +730,7 @@ export default function PerformanceIntelligence() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.1 }}
                 >
-                  <Card className="p-5 relative overflow-visible" data-testid={`card-trend-${i}`}>
+                  <Card className="p-5 relative overflow-visible h-full flex flex-col" data-testid={`card-trend-${i}`}>
                     <div className={`absolute top-0 left-0 right-0 h-[3px] ${card.color} rounded-t-md`} />
                     <div className="flex items-start justify-between gap-2 mb-3 flex-wrap">
                       <div className="flex items-center gap-2">
@@ -739,7 +739,7 @@ export default function PerformanceIntelligence() {
                       </div>
                       <span className={`text-xl font-bold ${card.textColor}`}>{card.count}</span>
                     </div>
-                    <p className="text-xs text-muted-foreground leading-relaxed mb-3">{card.desc}</p>
+                    <p className="text-xs text-muted-foreground leading-relaxed mb-3 flex-1">{card.desc}</p>
                     <div className="h-10 flex items-end gap-[3px]">
                       {card.bars.map((h, j) => (
                         <div
@@ -864,8 +864,8 @@ export default function PerformanceIntelligence() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.08 }}
                 >
-                  <Card className={`p-0 overflow-visible border-t-[3px] ${profile.borderColor}`} data-testid={`card-profile-${profile.id}`}>
-                    <div className="p-4 pb-3">
+                  <Card className={`p-0 overflow-visible border-t-[3px] h-full flex flex-col ${profile.borderColor}`} data-testid={`card-profile-${profile.id}`}>
+                    <div className="p-4 pb-3 flex-1">
                       <div className="flex items-center gap-3 mb-3">
                         <div className={`w-9 h-9 rounded-full ${profile.avatarBg} flex items-center justify-center text-white font-bold text-xs flex-shrink-0`}>
                           {profile.initials}
@@ -888,7 +888,7 @@ export default function PerformanceIntelligence() {
                         ))}
                       </div>
                     </div>
-                    <div className="px-4 py-3 bg-muted/30 border-t border-border/50">
+                    <div className="px-4 py-3 bg-muted/30 border-t border-border/50 mt-auto">
                       <p className="text-[9px] uppercase tracking-wide text-primary font-semibold mb-1">Intelligence</p>
                       <p className="text-[11px] text-muted-foreground leading-snug">{profile.insight}</p>
                     </div>
