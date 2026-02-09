@@ -72,24 +72,24 @@ const gauges = [
 ];
 
 const quadrantDots = [
-  { color: "bg-red-500", top: "18%", left: "72%", size: 12, tip: "Sarah M. — 112% target, WB 8.1 → declining" },
-  { color: "bg-red-500", top: "12%", left: "82%", size: 10, tip: "James K. — 118% target, 52hr avg week" },
-  { color: "bg-red-500", top: "22%", left: "88%", size: 14, tip: "Priya S. — 125% target, WB dropped 2.1 pts" },
-  { color: "bg-red-500", top: "8%", left: "76%", size: 9, tip: "Tom R. — 105% target, 3 sick days this month" },
-  { color: "bg-amber-500", top: "15%", left: "18%", size: 10, tip: "Alex D. — 62% target, WB 8.4, low engagement" },
-  { color: "bg-amber-500", top: "20%", left: "28%", size: 11, tip: "Lisa T. — 58% target, WB 7.9, role clarity low" },
-  { color: "bg-amber-500", top: "10%", left: "14%", size: 9, tip: "Mark W. — 55% target, WB 8.8, overqualified" },
-  { color: "bg-orange-500", top: "78%", left: "15%", size: 12, tip: "Chris B. — 45% target, WB 3.2, no actions taken" },
-  { color: "bg-orange-500", top: "85%", left: "22%", size: 10, tip: "Emma L. — 52% target, WB 4.1, leave increasing" },
-  { color: "bg-orange-500", top: "72%", left: "30%", size: 11, tip: "David H. — 60% target, WB 4.8, flagged twice" },
-  { color: "bg-purple-500", top: "75%", left: "78%", size: 11, tip: "Rachel N. — 98% target, WB 4.5, overtime 12hr/wk" },
-  { color: "bg-purple-500", top: "82%", left: "85%", size: 13, tip: "Jordan P. — 106% target, WB 3.8, 'struggling' flag" },
-  { color: "bg-purple-500", top: "68%", left: "72%", size: 10, tip: "Nina F. — 92% target, WB 5.1, no leave taken" },
-  { color: "bg-green-500", top: "42%", left: "48%", size: 10, tip: "Sam R. — 88% target, WB 7.4, stable" },
-  { color: "bg-green-500", top: "38%", left: "55%", size: 9, tip: "Kate M. — 92% target, WB 7.8, improving" },
-  { color: "bg-green-500", top: "45%", left: "42%", size: 11, tip: "Ben C. — 85% target, WB 7.1, engaged" },
-  { color: "bg-green-500", top: "48%", left: "58%", size: 10, tip: "Amy W. — 95% target, WB 7.6, thriving" },
-  { color: "bg-green-500", top: "35%", left: "50%", size: 8, tip: "Ryan J. — 82% target, WB 8.0, balanced" },
+  { color: "bg-red-500", top: "18%", left: "72%", size: 18, tip: "Sarah M. — 112% target, WB 8.1 → declining" },
+  { color: "bg-red-500", top: "12%", left: "82%", size: 15, tip: "James K. — 118% target, 52hr avg week" },
+  { color: "bg-red-500", top: "22%", left: "88%", size: 20, tip: "Priya S. — 125% target, WB dropped 2.1 pts" },
+  { color: "bg-red-500", top: "8%", left: "76%", size: 14, tip: "Tom R. — 105% target, 3 sick days this month" },
+  { color: "bg-amber-500", top: "15%", left: "18%", size: 15, tip: "Alex D. — 62% target, WB 8.4, low engagement" },
+  { color: "bg-amber-500", top: "20%", left: "28%", size: 16, tip: "Lisa T. — 58% target, WB 7.9, role clarity low" },
+  { color: "bg-amber-500", top: "10%", left: "14%", size: 14, tip: "Mark W. — 55% target, WB 8.8, overqualified" },
+  { color: "bg-orange-500", top: "78%", left: "15%", size: 18, tip: "Chris B. — 45% target, WB 3.2, no actions taken" },
+  { color: "bg-orange-500", top: "85%", left: "22%", size: 15, tip: "Emma L. — 52% target, WB 4.1, leave increasing" },
+  { color: "bg-orange-500", top: "72%", left: "30%", size: 16, tip: "David H. — 60% target, WB 4.8, flagged twice" },
+  { color: "bg-purple-500", top: "75%", left: "78%", size: 16, tip: "Rachel N. — 98% target, WB 4.5, overtime 12hr/wk" },
+  { color: "bg-purple-500", top: "82%", left: "85%", size: 19, tip: "Jordan P. — 106% target, WB 3.8, 'struggling' flag" },
+  { color: "bg-purple-500", top: "68%", left: "72%", size: 15, tip: "Nina F. — 92% target, WB 5.1, no leave taken" },
+  { color: "bg-green-500", top: "42%", left: "48%", size: 15, tip: "Sam R. — 88% target, WB 7.4, stable" },
+  { color: "bg-green-500", top: "38%", left: "55%", size: 14, tip: "Kate M. — 92% target, WB 7.8, improving" },
+  { color: "bg-green-500", top: "45%", left: "42%", size: 16, tip: "Ben C. — 85% target, WB 7.1, engaged" },
+  { color: "bg-green-500", top: "48%", left: "58%", size: 15, tip: "Amy W. — 95% target, WB 7.6, thriving" },
+  { color: "bg-green-500", top: "35%", left: "50%", size: 13, tip: "Ryan J. — 82% target, WB 8.0, balanced" },
 ];
 
 const scatterDots = [
@@ -519,44 +519,44 @@ export default function PerformanceIntelligence() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="max-w-[680px] mx-auto mt-8"
+              className="max-w-[960px] mx-auto mt-8"
             >
-              <div className="relative w-full aspect-[1/1] bg-muted/30 rounded-md border overflow-visible">
+              <div className="relative w-full aspect-[16/10] bg-muted/30 rounded-md border overflow-visible">
                 {/* Top-left: Boredom */}
-                <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-amber-500/8 dark:bg-amber-500/5 border-b-2 border-r-2 border-dashed border-border/30 flex flex-col items-center justify-center p-4">
-                  <Zap className="w-7 h-7 text-amber-500 mb-2" />
-                  <span className="text-sm font-bold text-amber-600 dark:text-amber-400">Boredom Risk</span>
-                  <span className="text-[11px] text-muted-foreground text-center mt-1 leading-tight">High wellbeing, low output. Underutilised or coasting.</span>
+                <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-amber-500/8 dark:bg-amber-500/5 border-b-2 border-r-2 border-dashed border-border/30 flex flex-col items-center justify-center p-6">
+                  <Zap className="w-10 h-10 text-amber-500 mb-2" />
+                  <span className="text-base font-bold text-amber-600 dark:text-amber-400">Boredom Risk</span>
+                  <span className="text-sm text-muted-foreground text-center mt-1 leading-tight">High wellbeing, low output. Underutilised or coasting.</span>
                 </div>
                 {/* Top-right: Burnout */}
-                <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-red-500/6 dark:bg-red-500/5 border-b-2 border-dashed border-border/30 flex flex-col items-center justify-center p-4">
-                  <Flame className="w-7 h-7 text-red-500 mb-2" />
-                  <span className="text-sm font-bold text-red-600 dark:text-red-400">Burnout Risk</span>
-                  <span className="text-[11px] text-muted-foreground text-center mt-1 leading-tight">High wellbeing + high output — but for how long?</span>
+                <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-red-500/6 dark:bg-red-500/5 border-b-2 border-dashed border-border/30 flex flex-col items-center justify-center p-6">
+                  <Flame className="w-10 h-10 text-red-500 mb-2" />
+                  <span className="text-base font-bold text-red-600 dark:text-red-400">Burnout Risk</span>
+                  <span className="text-sm text-muted-foreground text-center mt-1 leading-tight">High wellbeing + high output — but for how long?</span>
                 </div>
                 {/* Bottom-left: Resignation */}
-                <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-orange-500/6 dark:bg-orange-500/5 border-r-2 border-dashed border-border/30 flex flex-col items-center justify-center p-4">
-                  <LogOut className="w-7 h-7 text-orange-500 mb-2" />
-                  <span className="text-sm font-bold text-orange-600 dark:text-orange-400">Resignation Risk</span>
-                  <span className="text-[11px] text-muted-foreground text-center mt-1 leading-tight">Low wellbeing, low output. Disengaged.</span>
+                <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-orange-500/6 dark:bg-orange-500/5 border-r-2 border-dashed border-border/30 flex flex-col items-center justify-center p-6">
+                  <LogOut className="w-10 h-10 text-orange-500 mb-2" />
+                  <span className="text-base font-bold text-orange-600 dark:text-orange-400">Resignation Risk</span>
+                  <span className="text-sm text-muted-foreground text-center mt-1 leading-tight">Low wellbeing, low output. Disengaged.</span>
                 </div>
                 {/* Bottom-right: Role Risk */}
-                <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-purple-500/6 dark:bg-purple-500/5 flex flex-col items-center justify-center p-4">
-                  <UserX className="w-7 h-7 text-purple-500 mb-2" />
-                  <span className="text-sm font-bold text-purple-600 dark:text-purple-400">Role Risk</span>
-                  <span className="text-[11px] text-muted-foreground text-center mt-1 leading-tight">Low wellbeing, high output. Unsustainable.</span>
+                <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-purple-500/6 dark:bg-purple-500/5 flex flex-col items-center justify-center p-6">
+                  <UserX className="w-10 h-10 text-purple-500 mb-2" />
+                  <span className="text-base font-bold text-purple-600 dark:text-purple-400">Role Risk</span>
+                  <span className="text-sm text-muted-foreground text-center mt-1 leading-tight">Low wellbeing, high output. Unsustainable.</span>
                 </div>
 
                 {/* Center circle */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120px] h-[120px] md:w-[130px] md:h-[130px] bg-gradient-to-br from-primary to-primary/80 rounded-full flex flex-col items-center justify-center text-primary-foreground shadow-lg z-[5]">
-                  <span className="text-[10px] uppercase tracking-wider opacity-80">Optimal</span>
-                  <span className="text-xs font-bold text-center leading-tight">Performance Culture Zone</span>
-                  <span className="text-xl font-bold mt-1">38%</span>
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150px] h-[150px] md:w-[170px] md:h-[170px] bg-gradient-to-br from-primary to-primary/80 rounded-full flex flex-col items-center justify-center text-primary-foreground shadow-lg z-[5]">
+                  <span className="text-xs uppercase tracking-wider opacity-80">Optimal</span>
+                  <span className="text-sm font-bold text-center leading-tight">Performance Culture Zone</span>
+                  <span className="text-2xl font-bold mt-1">38%</span>
                 </div>
 
                 {/* Axis labels */}
-                <span className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[11px] font-semibold text-muted-foreground uppercase tracking-wide z-[3]">Performance Output →</span>
-                <span className="absolute left-2 top-1/2 -translate-y-1/2 -rotate-90 text-[11px] font-semibold text-muted-foreground uppercase tracking-wide z-[3] origin-center">Wellbeing Score →</span>
+                <span className="absolute bottom-2 left-1/2 -translate-x-1/2 text-xs font-semibold text-muted-foreground uppercase tracking-wide z-[3]">Performance Output →</span>
+                <span className="absolute left-2 top-1/2 -translate-y-1/2 -rotate-90 text-xs font-semibold text-muted-foreground uppercase tracking-wide z-[3] origin-center">Wellbeing Score →</span>
 
                 {/* Dots */}
                 {quadrantDots.map((dot, i) => (
