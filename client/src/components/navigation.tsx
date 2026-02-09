@@ -34,9 +34,9 @@ import { cn } from "@/lib/utils";
 const platformItems = [
   {
     title: "Performance Intelligence",
-    href: "/#platform",
+    href: "/performance-intelligence",
     description:
-      "Measure and optimize team performance with AI-driven insights",
+      "Where feeling meets fact — subjective sentiment meets objective performance data",
     icon: Activity,
   },
   {
