@@ -273,226 +273,143 @@ export default function PerformanceIntelligence() {
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, scale: 0.85 }}
+                initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.9, delay: 0.3 }}
-                className="flex-shrink-0 w-[280px] h-[280px] md:w-[380px] md:h-[380px] relative"
+                transition={{ duration: 0.8, delay: 0.3 }}
+                className="flex-shrink-0 w-[280px] h-[240px] md:w-[380px] md:h-[320px] relative"
                 data-testid="icon-feeling-meets-fact"
               >
-                {/* Outer orbiting rings */}
-                <motion.div
-                  className="absolute inset-0"
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-                >
-                  <div className="absolute inset-[5%] rounded-full border border-primary/10" />
-                  <div className="absolute top-[5%] left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-primary/30" />
-                  <div className="absolute bottom-[5%] left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-primary/20" />
-                </motion.div>
-                <motion.div
-                  className="absolute inset-0"
-                  animate={{ rotate: -360 }}
-                  transition={{ duration: 55, repeat: Infinity, ease: "linear" }}
-                >
-                  <div className="absolute inset-[12%] rounded-full border border-dashed border-primary/8" />
-                  <div className="absolute top-[12%] left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-amber-400/40" />
-                  <div className="absolute right-[12%] top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-teal-400/30" />
-                </motion.div>
-
-                <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full relative z-10">
+                <svg viewBox="0 0 440 340" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
                   <defs>
-                    <linearGradient id="gearBody" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#94a3b8" stopOpacity="0.35" />
-                      <stop offset="50%" stopColor="#64748b" stopOpacity="0.25" />
-                      <stop offset="100%" stopColor="#475569" stopOpacity="0.2" />
+                    <linearGradient id="gearMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#94a3b8" stopOpacity="0.5" />
+                      <stop offset="50%" stopColor="#64748b" stopOpacity="0.4" />
+                      <stop offset="100%" stopColor="#94a3b8" stopOpacity="0.35" />
                     </linearGradient>
-                    <linearGradient id="gearFace" x1="20%" y1="0%" x2="80%" y2="100%">
-                      <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.12" />
-                      <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0.04" />
+                    <linearGradient id="gearInnerFace" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#1e293b" stopOpacity="0.85" />
+                      <stop offset="100%" stopColor="#0f172a" stopOpacity="0.75" />
                     </linearGradient>
-                    <linearGradient id="heartFill" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#fb923c" stopOpacity="0.28" />
-                      <stop offset="40%" stopColor="#f97316" stopOpacity="0.22" />
-                      <stop offset="100%" stopColor="#ea580c" stopOpacity="0.15" />
+                    <linearGradient id="heartSolid" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#fdba74" stopOpacity="0.55" />
+                      <stop offset="50%" stopColor="#f59e0b" stopOpacity="0.45" />
+                      <stop offset="100%" stopColor="#ea580c" stopOpacity="0.35" />
                     </linearGradient>
-                    <linearGradient id="heartSheen" x1="30%" y1="0%" x2="70%" y2="60%">
-                      <stop offset="0%" stopColor="#fff" stopOpacity="0.15" />
+                    <linearGradient id="heartHighlight" x1="20%" y1="0%" x2="80%" y2="50%">
+                      <stop offset="0%" stopColor="#fff" stopOpacity="0.2" />
                       <stop offset="100%" stopColor="#fff" stopOpacity="0" />
                     </linearGradient>
-                    <radialGradient id="convergenceGlow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.8" />
-                      <stop offset="40%" stopColor="hsl(var(--primary))" stopOpacity="0.3" />
+                    <radialGradient id="meetGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.9" />
+                      <stop offset="50%" stopColor="hsl(var(--primary))" stopOpacity="0.25" />
                       <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0" />
                     </radialGradient>
-                    <radialGradient id="warmGlow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stopColor="#f97316" stopOpacity="0.4" />
-                      <stop offset="100%" stopColor="#f97316" stopOpacity="0" />
-                    </radialGradient>
-                    <filter id="softGlow">
-                      <feGaussianBlur stdDeviation="3" result="blur" />
-                      <feMerge>
-                        <feMergeNode in="blur" />
-                        <feMergeNode in="SourceGraphic" />
-                      </feMerge>
+                    <filter id="glow">
+                      <feGaussianBlur stdDeviation="4" result="blur" />
+                      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
                     </filter>
                   </defs>
 
-                  {/* === GEAR (Performance / Data) — left === */}
-                  <motion.g
-                    animate={{ rotate: [0, 360] }}
-                    transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-                    style={{ transformOrigin: "135px 195px" }}
-                  >
-                    {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((angle) => (
+                  {/* === GEAR — solid metallic cog, left side === */}
+                  <g>
+                    {/* Gear teeth — 10 bold teeth */}
+                    {[0, 36, 72, 108, 144, 180, 216, 252, 288, 324].map((angle) => (
                       <rect
                         key={angle}
-                        x="127"
-                        y="105"
-                        width="16"
-                        height="20"
-                        rx="3"
-                        fill="url(#gearBody)"
-                        stroke="#64748b"
-                        strokeWidth="0.5"
-                        strokeOpacity="0.3"
-                        transform={`rotate(${angle} 135 195)`}
+                        x="122"
+                        y="72"
+                        width="20"
+                        height="26"
+                        rx="4"
+                        fill="url(#gearMetal)"
+                        stroke="#475569"
+                        strokeWidth="1.5"
+                        strokeOpacity="0.5"
+                        transform={`rotate(${angle} 132 170)`}
                       />
                     ))}
-                    <circle cx="135" cy="195" r="72" fill="url(#gearBody)" stroke="#64748b" strokeWidth="1.2" strokeOpacity="0.2" />
-                    <circle cx="135" cy="195" r="62" fill="url(#gearFace)" stroke="hsl(var(--primary))" strokeWidth="0.8" strokeOpacity="0.25" />
-                  </motion.g>
-
-                  {/* Circuit board pattern (stationary over gear) */}
-                  <g opacity="0.5">
-                    <line x1="100" y1="175" x2="125" y2="175" stroke="hsl(var(--primary))" strokeWidth="1.2" />
-                    <line x1="125" y1="175" x2="125" y2="190" stroke="hsl(var(--primary))" strokeWidth="1.2" />
-                    <line x1="125" y1="190" x2="150" y2="190" stroke="hsl(var(--primary))" strokeWidth="1.2" />
-                    <line x1="150" y1="190" x2="150" y2="210" stroke="hsl(var(--primary))" strokeWidth="1.2" />
-                    <line x1="110" y1="200" x2="135" y2="200" stroke="hsl(var(--primary))" strokeWidth="1" strokeOpacity="0.7" />
-                    <line x1="135" y1="200" x2="135" y2="220" stroke="hsl(var(--primary))" strokeWidth="1" strokeOpacity="0.7" />
-                    <line x1="108" y1="185" x2="120" y2="185" stroke="hsl(var(--primary))" strokeWidth="1" strokeOpacity="0.6" />
-                    <line x1="120" y1="185" x2="120" y2="205" stroke="hsl(var(--primary))" strokeWidth="1" strokeOpacity="0.6" />
-                    <line x1="140" y1="170" x2="160" y2="170" stroke="hsl(var(--primary))" strokeWidth="1" strokeOpacity="0.5" />
-                    <line x1="160" y1="170" x2="160" y2="185" stroke="hsl(var(--primary))" strokeWidth="1" strokeOpacity="0.5" />
-                    {/* Nodes */}
-                    <circle cx="100" cy="175" r="2.5" fill="hsl(var(--primary))" opacity="0.6" />
-                    <circle cx="150" cy="210" r="2.5" fill="hsl(var(--primary))" opacity="0.6" />
-                    <circle cx="135" cy="220" r="2" fill="hsl(var(--primary))" opacity="0.5" />
-                    <circle cx="110" cy="200" r="2" fill="hsl(var(--primary))" opacity="0.5" />
-                    <circle cx="108" cy="185" r="2" fill="hsl(var(--primary))" opacity="0.4" />
-                    <circle cx="160" cy="185" r="2" fill="hsl(var(--primary))" opacity="0.5" />
-                    <circle cx="140" cy="170" r="2" fill="hsl(var(--primary))" opacity="0.4" />
-                  </g>
-
-                  {/* Bar chart inside gear */}
-                  <g>
-                    <rect x="115" y="180" width="40" height="30" rx="3" fill="hsl(var(--primary))" opacity="0.08" stroke="hsl(var(--primary))" strokeWidth="0.8" strokeOpacity="0.2" />
-                    <rect x="120" y="198" width="5" height="9" rx="1" fill="hsl(var(--primary))" opacity="0.45" />
-                    <rect x="127" y="192" width="5" height="15" rx="1" fill="hsl(var(--primary))" opacity="0.55" />
-                    <rect x="134" y="195" width="5" height="12" rx="1" fill="hsl(var(--primary))" opacity="0.45" />
-                    <rect x="141" y="187" width="5" height="20" rx="1" fill="hsl(var(--primary))" opacity="0.65" />
-                    <polyline points="122,199 130,193 137,196 144,188" stroke="hsl(var(--primary))" strokeWidth="1.5" fill="none" strokeOpacity="0.8" strokeLinecap="round" strokeLinejoin="round" />
-                  </g>
-
-                  {/* === HEART (Wellbeing / People) — right === */}
-                  <g transform="translate(275, 195)">
-                    <path
-                      d="M0,58 C0,58 -72,-12 -72,-42 C-72,-65 -50,-78 -34,-78 C-17,-78 -6,-66 0,-52 C6,-66 17,-78 34,-78 C50,-78 72,-65 72,-42 C72,-12 0,58 0,58Z"
-                      fill="url(#heartFill)"
-                      stroke="#f97316"
-                      strokeWidth="1.2"
-                      strokeOpacity="0.3"
-                    />
-                    <path
-                      d="M0,58 C0,58 -72,-12 -72,-42 C-72,-65 -50,-78 -34,-78 C-17,-78 -6,-66 0,-52 C6,-66 17,-78 34,-78 C50,-78 72,-65 72,-42 C72,-12 0,58 0,58Z"
-                      fill="url(#heartSheen)"
-                    />
-
-                    {/* Flowing wave lines */}
-                    <motion.g
-                      animate={{ y: [0, -3, 0, 3, 0] }}
-                      transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                    >
-                      <path d="M-38,-8 C-28,-18 -14,-2 0,-14 C14,-2 28,-18 38,-8" stroke="#fdba74" strokeWidth="1.5" fill="none" opacity="0.4" strokeLinecap="round" />
-                      <path d="M-32,4 C-22,-6 -8,8 6,-4 C18,8 30,-6 36,4" stroke="#fdba74" strokeWidth="1.5" fill="none" opacity="0.35" strokeLinecap="round" />
-                      <path d="M-26,16 C-16,6 -2,20 12,10 C24,20 30,6 34,16" stroke="#fdba74" strokeWidth="1.2" fill="none" opacity="0.25" strokeLinecap="round" />
-                    </motion.g>
-
-                    {/* People silhouettes */}
-                    <g opacity="0.5">
-                      <circle cx="0" cy="-44" r="8" stroke="#ea580c" strokeWidth="1.5" fill="none" />
-                      <path d="M-12,-30 Q0,-36 12,-30" stroke="#ea580c" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-                      <circle cx="-18" cy="-42" r="5.5" stroke="#ea580c" strokeWidth="1.2" fill="none" opacity="0.7" />
-                      <circle cx="18" cy="-42" r="5.5" stroke="#ea580c" strokeWidth="1.2" fill="none" opacity="0.7" />
-                      <path d="M-26,-32 Q-18,-36 -10,-33" stroke="#ea580c" strokeWidth="1" fill="none" strokeLinecap="round" opacity="0.6" />
-                      <path d="M10,-33 Q18,-36 26,-32" stroke="#ea580c" strokeWidth="1" fill="none" strokeLinecap="round" opacity="0.6" />
+                    {/* Outer ring */}
+                    <circle cx="132" cy="170" r="80" fill="url(#gearMetal)" stroke="#475569" strokeWidth="2" strokeOpacity="0.4" />
+                    {/* Dark inner face */}
+                    <circle cx="132" cy="170" r="66" fill="url(#gearInnerFace)" stroke="#334155" strokeWidth="1.5" strokeOpacity="0.5" />
+                    {/* Circuit traces on dark face */}
+                    <g stroke="hsl(var(--primary))" strokeWidth="1.5" strokeLinecap="round" opacity="0.7">
+                      <line x1="100" y1="150" x2="120" y2="150" />
+                      <line x1="120" y1="150" x2="120" y2="168" />
+                      <line x1="120" y1="168" x2="145" y2="168" />
+                      <line x1="145" y1="168" x2="145" y2="185" />
+                      <line x1="105" y1="178" x2="130" y2="178" />
+                      <line x1="130" y1="178" x2="130" y2="195" />
+                      <line x1="140" y1="145" x2="160" y2="145" />
+                      <line x1="160" y1="145" x2="160" y2="162" />
                     </g>
-
-                    {/* Inner warm glow */}
-                    <circle cx="0" cy="8" r="18" fill="url(#warmGlow)" />
-                    <motion.circle
-                      cx="0" cy="8" r="8"
-                      fill="#f97316"
-                      opacity="0.2"
-                      animate={{ r: [7, 10, 7], opacity: [0.15, 0.25, 0.15] }}
-                      transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                    />
+                    {/* Circuit nodes */}
+                    <g fill="hsl(var(--primary))">
+                      <circle cx="100" cy="150" r="3" opacity="0.8" />
+                      <circle cx="145" cy="185" r="3" opacity="0.8" />
+                      <circle cx="130" cy="195" r="3" opacity="0.7" />
+                      <circle cx="140" cy="145" r="2.5" opacity="0.6" />
+                      <circle cx="160" cy="162" r="3" opacity="0.8" />
+                      <circle cx="105" cy="178" r="2.5" opacity="0.6" />
+                    </g>
+                    {/* Bar chart — bold and clear */}
+                    <g>
+                      <rect x="108" y="153" width="48" height="34" rx="3" fill="hsl(var(--primary))" opacity="0.08" />
+                      <rect x="113" y="174" width="7" height="10" rx="1.5" fill="hsl(var(--primary))" opacity="0.6" />
+                      <rect x="123" y="165" width="7" height="19" rx="1.5" fill="hsl(var(--primary))" opacity="0.75" />
+                      <rect x="133" y="170" width="7" height="14" rx="1.5" fill="hsl(var(--primary))" opacity="0.6" />
+                      <rect x="143" y="160" width="7" height="24" rx="1.5" fill="hsl(var(--primary))" opacity="0.85" />
+                      <polyline points="116,175 127,167 137,171 147,161" stroke="hsl(var(--primary))" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                    </g>
+                    {/* Center hole */}
+                    <circle cx="132" cy="170" r="12" fill="#0f172a" opacity="0.6" stroke="#334155" strokeWidth="1" />
                   </g>
 
-                  {/* === CONVERGENCE ZONE — center overlap === */}
-                  {/* Energy streams from gear to heart */}
-                  <motion.g
-                    animate={{ opacity: [0.3, 0.7, 0.3] }}
-                    transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-                  >
-                    <line x1="175" y1="185" x2="200" y2="190" stroke="hsl(var(--primary))" strokeWidth="1.5" strokeDasharray="3 4" />
-                    <line x1="178" y1="195" x2="200" y2="195" stroke="hsl(var(--primary))" strokeWidth="1.5" strokeDasharray="3 4" />
-                    <line x1="175" y1="205" x2="200" y2="200" stroke="hsl(var(--primary))" strokeWidth="1.5" strokeDasharray="3 4" />
-                  </motion.g>
-                  <motion.g
-                    animate={{ opacity: [0.3, 0.7, 0.3] }}
-                    transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
-                  >
-                    <line x1="210" y1="190" x2="235" y2="185" stroke="#f97316" strokeWidth="1.5" strokeDasharray="3 4" />
-                    <line x1="210" y1="195" x2="232" y2="195" stroke="#f97316" strokeWidth="1.5" strokeDasharray="3 4" />
-                    <line x1="210" y1="200" x2="235" y2="205" stroke="#f97316" strokeWidth="1.5" strokeDasharray="3 4" />
-                  </motion.g>
+                  {/* === HEART — solid warm shape, right side === */}
+                  <g transform="translate(310, 170)">
+                    {/* Main heart shape — solid fill */}
+                    <path
+                      d="M0,65 C0,65 -82,-12 -82,-48 C-82,-74 -58,-88 -40,-88 C-20,-88 -7,-74 0,-58 C7,-74 20,-88 40,-88 C58,-88 82,-74 82,-48 C82,-12 0,65 0,65Z"
+                      fill="url(#heartSolid)"
+                      stroke="#ea580c"
+                      strokeWidth="2"
+                      strokeOpacity="0.4"
+                    />
+                    {/* Highlight sheen */}
+                    <path
+                      d="M0,65 C0,65 -82,-12 -82,-48 C-82,-74 -58,-88 -40,-88 C-20,-88 -7,-74 0,-58 C7,-74 20,-88 40,-88 C58,-88 82,-74 82,-48 C82,-12 0,65 0,65Z"
+                      fill="url(#heartHighlight)"
+                    />
+                    {/* Wave lines — thicker, bolder */}
+                    <path d="M-42,-6 C-30,-20 -14,0 0,-16 C14,0 30,-20 42,-6" stroke="white" strokeWidth="2.5" fill="none" opacity="0.25" strokeLinecap="round" />
+                    <path d="M-36,8 C-24,-6 -8,12 6,-4 C20,12 34,-6 40,8" stroke="white" strokeWidth="2.5" fill="none" opacity="0.2" strokeLinecap="round" />
+                    <path d="M-28,22 C-16,10 0,26 14,14 C26,26 34,10 38,22" stroke="white" strokeWidth="2" fill="none" opacity="0.15" strokeLinecap="round" />
+                    {/* People — solid, clear */}
+                    <g stroke="white" strokeWidth="2.5" fill="none" opacity="0.4" strokeLinecap="round">
+                      <circle cx="0" cy="-50" r="10" />
+                      <path d="M-14,-34 Q0,-40 14,-34" />
+                    </g>
+                    <g stroke="white" strokeWidth="2" fill="none" opacity="0.25" strokeLinecap="round">
+                      <circle cx="-22" cy="-48" r="7" />
+                      <circle cx="22" cy="-48" r="7" />
+                    </g>
+                  </g>
 
-                  {/* Central convergence glow */}
+                  {/* === CONVERGENCE POINT — where they meet === */}
                   <motion.circle
-                    cx="205"
-                    cy="195"
-                    r="24"
-                    fill="url(#convergenceGlow)"
-                    animate={{ r: [18, 28, 18], opacity: [0.4, 0.8, 0.4] }}
+                    cx="220"
+                    cy="170"
+                    r="22"
+                    fill="url(#meetGlow)"
+                    animate={{ r: [18, 26, 18], opacity: [0.5, 1, 0.5] }}
                     transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                   />
-                  <circle cx="205" cy="195" r="7" fill="hsl(var(--primary))" opacity="0.6" filter="url(#softGlow)" />
-                  <circle cx="205" cy="195" r="3" fill="white" opacity="0.8" />
+                  <circle cx="220" cy="170" r="8" fill="hsl(var(--primary))" opacity="0.8" filter="url(#glow)" />
+                  <circle cx="220" cy="170" r="3.5" fill="white" opacity="0.9" />
 
-                  {/* Floating data particles */}
-                  {[
-                    { cx: 90, cy: 155, r: 1.5, delay: 0 },
-                    { cx: 170, cy: 140, r: 1, delay: 0.8 },
-                    { cx: 160, cy: 230, r: 1.5, delay: 1.5 },
-                    { cx: 240, cy: 140, r: 1, delay: 0.4 },
-                    { cx: 310, cy: 150, r: 1.5, delay: 1 },
-                    { cx: 320, cy: 240, r: 1, delay: 2 },
-                  ].map((p, i) => (
-                    <motion.circle
-                      key={`particle-${i}`}
-                      cx={p.cx}
-                      cy={p.cy}
-                      r={p.r}
-                      fill="hsl(var(--primary))"
-                      animate={{ opacity: [0, 0.6, 0], y: [0, -8, 0] }}
-                      transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: p.delay }}
-                    />
-                  ))}
-
-                  {/* Labels */}
-                  <text x="135" y="250" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="10" fontWeight="600" letterSpacing="0.05em" opacity="0.6">PERFORMANCE</text>
-                  <text x="275" y="270" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="10" fontWeight="600" letterSpacing="0.05em" opacity="0.6">WELLBEING</text>
+                  {/* Labels — bold and clear */}
+                  <text x="132" y="272" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="11" fontWeight="700" letterSpacing="0.08em" opacity="0.55">PERFORMANCE</text>
+                  <text x="310" y="272" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="11" fontWeight="700" letterSpacing="0.08em" opacity="0.55">WELLBEING</text>
                 </svg>
               </motion.div>
             </div>
