@@ -224,7 +224,7 @@ function StatCard({ stat, icon: Icon }: { stat: typeof performanceStats[0]; icon
 
 export default function IndustryBenchmarks() {
   usePageMeta({
-    title: "Industry Benchmarks - Australian Workforce Statistics | Everperform",
+    title: "Industry Benchmarks | Everperform",
     description: "Comprehensive Australian industry benchmarks for performance, wellbeing, and compliance. Real data from ABS, Safe Work Australia, and Everperform analytics.",
   });
 

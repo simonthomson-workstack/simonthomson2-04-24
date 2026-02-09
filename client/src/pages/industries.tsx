@@ -194,7 +194,7 @@ const itemVariants = {
 
 export default function Industries() {
   usePageMeta({
-    title: "Industries | Everperform - AI-Powered Workforce Intelligence for Every Sector",
+    title: "Industries | Everperform",
     description: "Discover how Everperform serves Healthcare, Financial Services, Manufacturing, Technology, Government, Professional Services, Retail, and Education with tailored workforce intelligence solutions.",
     canonical: "https://everperform.com/industries",
     ogTitle: "Industries We Serve | Everperform",

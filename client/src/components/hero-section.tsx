@@ -34,7 +34,7 @@ export function HeroSection() {
       <div className="absolute inset-0">
         <img
           src={heroBg}
-          alt=""
+          alt="Everperform workforce intelligence platform hero background"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-slate-950/40" />

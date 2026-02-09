@@ -207,7 +207,7 @@ const orgMetrics = [
 
 export default function Product() {
   usePageMeta({
-    title: "Product Tour | Everperform - Workforce Intelligence Platform",
+    title: "Product Tour | Everperform",
     description:
       "Explore the Everperform platform: Heatmap, Pulse surveys, AI Insights, Inbox actions, and Performance intelligence that combines subjective and objective data.",
   });

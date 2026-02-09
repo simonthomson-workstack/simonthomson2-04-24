@@ -152,7 +152,7 @@ export default function Partners() {
   const [submitted, setSubmitted] = useState(false);
 
   usePageMeta({
-    title: "Partner Program | Everperform - Grow Your Business with AI Workforce Intelligence",
+    title: "Partner Program | Everperform",
     description: "Join the Everperform partner program. Help organizations improve performance, wellbeing, and compliance while growing your consulting or technology business.",
     canonical: "https://everperform.com/partners",
     ogTitle: "Become an Everperform Partner",
