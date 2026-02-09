@@ -44,5 +44,11 @@ integrations = ["javascript_mem_db:1.0.0"]
 [userenv]
 
 [userenv.shared]
+
+[userenv.development]
 VITE_PUBLIC_POSTHOG_KEY = "phc_7L2JhQGOy2my6E3yEsBSBXsrHsJe0jXH7DjpwvvrDS"
+VITE_PUBLIC_POSTHOG_HOST = "https://eu.i.posthog.com"
+
+[userenv.production]
+VITE_PUBLIC_POSTHOG_KEY = "phc_jUEq9TT9eJgPzv2ztCCnEss1fWzmUlAP1pkaUUUYj8K"
 VITE_PUBLIC_POSTHOG_HOST = "https://eu.i.posthog.com"
