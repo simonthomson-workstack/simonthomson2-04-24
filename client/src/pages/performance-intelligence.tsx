@@ -256,163 +256,20 @@ export default function PerformanceIntelligence() {
           <div className="absolute top-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full bg-primary/10 blur-3xl pointer-events-none" />
           <div className="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] rounded-full bg-accent/10 blur-3xl pointer-events-none" />
           <div className="container mx-auto px-4 md:px-6 relative z-10">
-            <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className="max-w-3xl flex-1"
-              >
-                <Badge variant="secondary" data-testid="badge-hero">Performance Intelligence</Badge>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mt-6 mb-6">
-                  Where <span className="text-primary">feeling</span> meets <span className="text-primary">fact</span>.
-                </h1>
-                <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
-                  Everperform connects <strong className="text-foreground">subjective sentiment data</strong> — how people feel — with <strong className="text-foreground">objective performance data</strong> — what the numbers say — to give every level of management the intelligence to act before small signals become big problems.
-                </p>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
-                className="flex-shrink-0 w-[280px] h-[240px] md:w-[380px] md:h-[320px] relative"
-                data-testid="icon-feeling-meets-fact"
-              >
-                <svg viewBox="0 0 440 340" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-                  <defs>
-                    <linearGradient id="gearMetal" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#94a3b8" stopOpacity="0.5" />
-                      <stop offset="50%" stopColor="#64748b" stopOpacity="0.4" />
-                      <stop offset="100%" stopColor="#94a3b8" stopOpacity="0.35" />
-                    </linearGradient>
-                    <linearGradient id="gearInnerFace" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#1e293b" stopOpacity="0.85" />
-                      <stop offset="100%" stopColor="#0f172a" stopOpacity="0.75" />
-                    </linearGradient>
-                    <linearGradient id="heartSolid" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#fdba74" stopOpacity="0.55" />
-                      <stop offset="50%" stopColor="#f59e0b" stopOpacity="0.45" />
-                      <stop offset="100%" stopColor="#ea580c" stopOpacity="0.35" />
-                    </linearGradient>
-                    <linearGradient id="heartHighlight" x1="20%" y1="0%" x2="80%" y2="50%">
-                      <stop offset="0%" stopColor="#fff" stopOpacity="0.2" />
-                      <stop offset="100%" stopColor="#fff" stopOpacity="0" />
-                    </linearGradient>
-                    <radialGradient id="meetGlow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.9" />
-                      <stop offset="50%" stopColor="hsl(var(--primary))" stopOpacity="0.25" />
-                      <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0" />
-                    </radialGradient>
-                    <filter id="glow">
-                      <feGaussianBlur stdDeviation="4" result="blur" />
-                      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-                    </filter>
-                  </defs>
-
-                  {/* === GEAR — solid metallic cog, left side === */}
-                  <g>
-                    {/* Gear teeth — 10 bold teeth */}
-                    {[0, 36, 72, 108, 144, 180, 216, 252, 288, 324].map((angle) => (
-                      <rect
-                        key={angle}
-                        x="122"
-                        y="72"
-                        width="20"
-                        height="26"
-                        rx="4"
-                        fill="url(#gearMetal)"
-                        stroke="#475569"
-                        strokeWidth="1.5"
-                        strokeOpacity="0.5"
-                        transform={`rotate(${angle} 132 170)`}
-                      />
-                    ))}
-                    {/* Outer ring */}
-                    <circle cx="132" cy="170" r="80" fill="url(#gearMetal)" stroke="#475569" strokeWidth="2" strokeOpacity="0.4" />
-                    {/* Dark inner face */}
-                    <circle cx="132" cy="170" r="66" fill="url(#gearInnerFace)" stroke="#334155" strokeWidth="1.5" strokeOpacity="0.5" />
-                    {/* Circuit traces on dark face */}
-                    <g stroke="hsl(var(--primary))" strokeWidth="1.5" strokeLinecap="round" opacity="0.7">
-                      <line x1="100" y1="150" x2="120" y2="150" />
-                      <line x1="120" y1="150" x2="120" y2="168" />
-                      <line x1="120" y1="168" x2="145" y2="168" />
-                      <line x1="145" y1="168" x2="145" y2="185" />
-                      <line x1="105" y1="178" x2="130" y2="178" />
-                      <line x1="130" y1="178" x2="130" y2="195" />
-                      <line x1="140" y1="145" x2="160" y2="145" />
-                      <line x1="160" y1="145" x2="160" y2="162" />
-                    </g>
-                    {/* Circuit nodes */}
-                    <g fill="hsl(var(--primary))">
-                      <circle cx="100" cy="150" r="3" opacity="0.8" />
-                      <circle cx="145" cy="185" r="3" opacity="0.8" />
-                      <circle cx="130" cy="195" r="3" opacity="0.7" />
-                      <circle cx="140" cy="145" r="2.5" opacity="0.6" />
-                      <circle cx="160" cy="162" r="3" opacity="0.8" />
-                      <circle cx="105" cy="178" r="2.5" opacity="0.6" />
-                    </g>
-                    {/* Bar chart — bold and clear */}
-                    <g>
-                      <rect x="108" y="153" width="48" height="34" rx="3" fill="hsl(var(--primary))" opacity="0.08" />
-                      <rect x="113" y="174" width="7" height="10" rx="1.5" fill="hsl(var(--primary))" opacity="0.6" />
-                      <rect x="123" y="165" width="7" height="19" rx="1.5" fill="hsl(var(--primary))" opacity="0.75" />
-                      <rect x="133" y="170" width="7" height="14" rx="1.5" fill="hsl(var(--primary))" opacity="0.6" />
-                      <rect x="143" y="160" width="7" height="24" rx="1.5" fill="hsl(var(--primary))" opacity="0.85" />
-                      <polyline points="116,175 127,167 137,171 147,161" stroke="hsl(var(--primary))" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                    </g>
-                    {/* Center hole */}
-                    <circle cx="132" cy="170" r="12" fill="#0f172a" opacity="0.6" stroke="#334155" strokeWidth="1" />
-                  </g>
-
-                  {/* === HEART — solid warm shape, right side === */}
-                  <g transform="translate(310, 170)">
-                    {/* Main heart shape — solid fill */}
-                    <path
-                      d="M0,65 C0,65 -82,-12 -82,-48 C-82,-74 -58,-88 -40,-88 C-20,-88 -7,-74 0,-58 C7,-74 20,-88 40,-88 C58,-88 82,-74 82,-48 C82,-12 0,65 0,65Z"
-                      fill="url(#heartSolid)"
-                      stroke="#ea580c"
-                      strokeWidth="2"
-                      strokeOpacity="0.4"
-                    />
-                    {/* Highlight sheen */}
-                    <path
-                      d="M0,65 C0,65 -82,-12 -82,-48 C-82,-74 -58,-88 -40,-88 C-20,-88 -7,-74 0,-58 C7,-74 20,-88 40,-88 C58,-88 82,-74 82,-48 C82,-12 0,65 0,65Z"
-                      fill="url(#heartHighlight)"
-                    />
-                    {/* Wave lines — thicker, bolder */}
-                    <path d="M-42,-6 C-30,-20 -14,0 0,-16 C14,0 30,-20 42,-6" stroke="white" strokeWidth="2.5" fill="none" opacity="0.25" strokeLinecap="round" />
-                    <path d="M-36,8 C-24,-6 -8,12 6,-4 C20,12 34,-6 40,8" stroke="white" strokeWidth="2.5" fill="none" opacity="0.2" strokeLinecap="round" />
-                    <path d="M-28,22 C-16,10 0,26 14,14 C26,26 34,10 38,22" stroke="white" strokeWidth="2" fill="none" opacity="0.15" strokeLinecap="round" />
-                    {/* People — solid, clear */}
-                    <g stroke="white" strokeWidth="2.5" fill="none" opacity="0.4" strokeLinecap="round">
-                      <circle cx="0" cy="-50" r="10" />
-                      <path d="M-14,-34 Q0,-40 14,-34" />
-                    </g>
-                    <g stroke="white" strokeWidth="2" fill="none" opacity="0.25" strokeLinecap="round">
-                      <circle cx="-22" cy="-48" r="7" />
-                      <circle cx="22" cy="-48" r="7" />
-                    </g>
-                  </g>
-
-                  {/* === CONVERGENCE POINT — where they meet === */}
-                  <motion.circle
-                    cx="220"
-                    cy="170"
-                    r="22"
-                    fill="url(#meetGlow)"
-                    animate={{ r: [18, 26, 18], opacity: [0.5, 1, 0.5] }}
-                    transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                  />
-                  <circle cx="220" cy="170" r="8" fill="hsl(var(--primary))" opacity="0.8" filter="url(#glow)" />
-                  <circle cx="220" cy="170" r="3.5" fill="white" opacity="0.9" />
-
-                  {/* Labels — bold and clear */}
-                  <text x="132" y="272" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="11" fontWeight="700" letterSpacing="0.08em" opacity="0.55">PERFORMANCE</text>
-                  <text x="310" y="272" textAnchor="middle" fill="hsl(var(--muted-foreground))" fontSize="11" fontWeight="700" letterSpacing="0.08em" opacity="0.55">WELLBEING</text>
-                </svg>
-              </motion.div>
-            </div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="max-w-3xl"
+            >
+              <Badge variant="secondary" data-testid="badge-hero">Performance Intelligence</Badge>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mt-6 mb-6">
+                Where <span className="text-primary">feeling</span> meets <span className="text-primary">fact</span>.
+              </h1>
+              <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
+                Everperform connects <strong className="text-foreground">subjective sentiment data</strong> — how people feel — with <strong className="text-foreground">objective performance data</strong> — what the numbers say — to give every level of management the intelligence to act before small signals become big problems.
+              </p>
+            </motion.div>
           </div>
         </section>
 
