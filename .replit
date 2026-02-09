@@ -40,3 +40,9 @@ waitForPort = 5000
 
 [agent]
 integrations = ["javascript_mem_db:1.0.0"]
+
+[userenv]
+
+[userenv.shared]
+VITE_PUBLIC_POSTHOG_KEY = "phc_7L2JhQGOy2my6E3yEsBSBXsrHsJe0jXH7DjpwvvrDS"
+VITE_PUBLIC_POSTHOG_HOST = "https://eu.i.posthog.com"
