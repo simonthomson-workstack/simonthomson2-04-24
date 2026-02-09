@@ -93,38 +93,38 @@ const quadrantDots = [
 ];
 
 const scatterDots = [
-  { color: "bg-red-500", left: "78%", top: "15%", size: 8, tip: "J. Kim — 118%, WB 8.6 ↓" },
-  { color: "bg-red-500", left: "82%", top: "22%", size: 9, tip: "S. Martinez — 112%, WB 7.8 ↓↓" },
-  { color: "bg-red-500", left: "88%", top: "18%", size: 7, tip: "P. Shah — 125%, WB 8.2 ↓" },
-  { color: "bg-red-500", left: "75%", top: "28%", size: 10, tip: "T. Roberts — 108%, WB 7.2 ↓↓↓" },
-  { color: "bg-red-500", left: "85%", top: "12%", size: 8, tip: "A. Chen — 130%, WB 8.8 ↓" },
-  { color: "bg-red-500", left: "92%", top: "25%", size: 7, tip: "M. O'Brien — 128%, WB 7.5 ↓↓" },
-  { color: "bg-purple-500", left: "76%", top: "65%", size: 9, tip: "R. Nguyen — 98%, WB 4.5" },
-  { color: "bg-purple-500", left: "82%", top: "72%", size: 8, tip: "J. Park — 106%, WB 3.8" },
-  { color: "bg-purple-500", left: "72%", top: "60%", size: 10, tip: "N. Foster — 92%, WB 5.1" },
-  { color: "bg-purple-500", left: "86%", top: "68%", size: 7, tip: "L. Thompson — 110%, WB 4.2" },
-  { color: "bg-amber-500", left: "18%", top: "15%", size: 8, tip: "A. Davis — 42%, WB 8.4" },
-  { color: "bg-amber-500", left: "22%", top: "20%", size: 9, tip: "L. Turner — 48%, WB 7.9" },
-  { color: "bg-amber-500", left: "14%", top: "10%", size: 7, tip: "M. Walker — 35%, WB 8.8" },
-  { color: "bg-amber-500", left: "26%", top: "25%", size: 8, tip: "B. Lee — 55%, WB 7.6" },
-  { color: "bg-orange-500", left: "16%", top: "78%", size: 9, tip: "C. Brown — 38%, WB 3.2" },
-  { color: "bg-orange-500", left: "22%", top: "85%", size: 8, tip: "E. Lewis — 45%, WB 2.8" },
-  { color: "bg-orange-500", left: "28%", top: "72%", size: 10, tip: "D. Harris — 52%, WB 4.1" },
-  { color: "bg-orange-500", left: "12%", top: "82%", size: 7, tip: "F. Young — 30%, WB 2.5" },
-  { color: "bg-orange-500", left: "30%", top: "80%", size: 8, tip: "G. King — 48%, WB 3.6" },
-  { color: "bg-green-500", left: "48%", top: "32%", size: 7, tip: "K. Morris — 78%, WB 7.4" },
-  { color: "bg-green-500", left: "55%", top: "28%", size: 8, tip: "S. Rogers — 85%, WB 7.8" },
-  { color: "bg-green-500", left: "42%", top: "35%", size: 7, tip: "B. Cooper — 72%, WB 7.1" },
-  { color: "bg-green-500", left: "52%", top: "40%", size: 9, tip: "A. Wilson — 82%, WB 6.8" },
-  { color: "bg-green-500", left: "58%", top: "30%", size: 7, tip: "L. Phillips — 90%, WB 7.6" },
-  { color: "bg-green-500", left: "45%", top: "26%", size: 8, tip: "R. James — 75%, WB 8.0" },
-  { color: "bg-green-500", left: "62%", top: "35%", size: 7, tip: "N. Baker — 92%, WB 7.3" },
-  { color: "bg-green-500", left: "50%", top: "38%", size: 8, tip: "T. Green — 80%, WB 6.9" },
-  { color: "bg-green-500", left: "40%", top: "30%", size: 6, tip: "J. Adams — 70%, WB 7.5" },
-  { color: "bg-green-500", left: "56%", top: "42%", size: 7, tip: "M. Hall — 86%, WB 6.6" },
-  { color: "bg-gray-400", left: "35%", top: "50%", size: 6, tip: "W. Robinson — 65%, WB 5.8" },
-  { color: "bg-gray-400", left: "65%", top: "52%", size: 6, tip: "V. Taylor — 90%, WB 5.5" },
-  { color: "bg-gray-400", left: "38%", top: "55%", size: 6, tip: "U. Clark — 68%, WB 5.2" },
+  { color: "bg-red-500", left: "78%", top: "15%", size: 15, tip: "J. Kim — 118%, WB 8.6 ↓" },
+  { color: "bg-red-500", left: "82%", top: "22%", size: 16, tip: "S. Martinez — 112%, WB 7.8 ↓↓" },
+  { color: "bg-red-500", left: "88%", top: "18%", size: 16, tip: "P. Shah — 125%, WB 8.2 ↓" },
+  { color: "bg-red-500", left: "75%", top: "28%", size: 18, tip: "T. Roberts — 108%, WB 7.2 ↓↓↓" },
+  { color: "bg-red-500", left: "85%", top: "12%", size: 15, tip: "A. Chen — 130%, WB 8.8 ↓" },
+  { color: "bg-red-500", left: "92%", top: "25%", size: 14, tip: "M. O'Brien — 128%, WB 7.5 ↓↓" },
+  { color: "bg-purple-500", left: "76%", top: "65%", size: 16, tip: "R. Nguyen — 98%, WB 4.5" },
+  { color: "bg-purple-500", left: "82%", top: "72%", size: 15, tip: "J. Park — 106%, WB 3.8" },
+  { color: "bg-purple-500", left: "72%", top: "60%", size: 18, tip: "N. Foster — 92%, WB 5.1" },
+  { color: "bg-purple-500", left: "86%", top: "68%", size: 14, tip: "L. Thompson — 110%, WB 4.2" },
+  { color: "bg-amber-500", left: "18%", top: "15%", size: 15, tip: "A. Davis — 42%, WB 8.4" },
+  { color: "bg-amber-500", left: "22%", top: "20%", size: 16, tip: "L. Turner — 48%, WB 7.9" },
+  { color: "bg-amber-500", left: "14%", top: "10%", size: 14, tip: "M. Walker — 35%, WB 8.8" },
+  { color: "bg-amber-500", left: "26%", top: "25%", size: 15, tip: "B. Lee — 55%, WB 7.6" },
+  { color: "bg-orange-500", left: "16%", top: "78%", size: 16, tip: "C. Brown — 38%, WB 3.2" },
+  { color: "bg-orange-500", left: "22%", top: "85%", size: 15, tip: "E. Lewis — 45%, WB 2.8" },
+  { color: "bg-orange-500", left: "28%", top: "72%", size: 18, tip: "D. Harris — 52%, WB 4.1" },
+  { color: "bg-orange-500", left: "12%", top: "82%", size: 14, tip: "F. Young — 30%, WB 2.5" },
+  { color: "bg-orange-500", left: "30%", top: "80%", size: 15, tip: "G. King — 48%, WB 3.6" },
+  { color: "bg-green-500", left: "48%", top: "32%", size: 14, tip: "K. Morris — 78%, WB 7.4" },
+  { color: "bg-green-500", left: "55%", top: "28%", size: 15, tip: "S. Rogers — 85%, WB 7.8" },
+  { color: "bg-green-500", left: "42%", top: "35%", size: 14, tip: "B. Cooper — 72%, WB 7.1" },
+  { color: "bg-green-500", left: "52%", top: "40%", size: 16, tip: "A. Wilson — 82%, WB 6.8" },
+  { color: "bg-green-500", left: "58%", top: "30%", size: 14, tip: "L. Phillips — 90%, WB 7.6" },
+  { color: "bg-green-500", left: "45%", top: "26%", size: 15, tip: "R. James — 75%, WB 8.0" },
+  { color: "bg-green-500", left: "62%", top: "35%", size: 14, tip: "N. Baker — 92%, WB 7.3" },
+  { color: "bg-green-500", left: "50%", top: "38%", size: 15, tip: "T. Green — 80%, WB 6.9" },
+  { color: "bg-green-500", left: "40%", top: "30%", size: 13, tip: "J. Adams — 70%, WB 7.5" },
+  { color: "bg-green-500", left: "56%", top: "42%", size: 14, tip: "M. Hall — 86%, WB 6.6" },
+  { color: "bg-gray-400", left: "35%", top: "50%", size: 12, tip: "W. Robinson — 65%, WB 5.8" },
+  { color: "bg-gray-400", left: "65%", top: "52%", size: 12, tip: "V. Taylor — 90%, WB 5.5" },
+  { color: "bg-gray-400", left: "38%", top: "55%", size: 12, tip: "U. Clark — 68%, WB 5.2" },
 ];
 
 const trendCards = [
@@ -197,17 +197,18 @@ const decisionLayers = [
 ];
 
 function ScatterDot({ color, top, left, size, tip }: { color: string; top: string; left: string; size: number; tip: string }) {
+  const hitSize = Math.max(size + 12, 28);
   return (
     <div
-      className="group absolute z-[4] cursor-pointer"
-      style={{ top, left }}
+      className="group absolute z-[4] cursor-pointer flex items-center justify-center"
+      style={{ top, left, width: hitSize, height: hitSize, marginLeft: -hitSize / 2, marginTop: -hitSize / 2 }}
     >
       <div
         className={`${color} rounded-full border-2 border-white dark:border-gray-800 shadow-md`}
         style={{ width: size, height: size }}
         title={tip}
       />
-      <div className="invisible group-hover:visible absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-foreground text-background px-3 py-1.5 rounded-md text-xs whitespace-nowrap z-20 pointer-events-none">
+      <div className="invisible group-hover:visible absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-foreground text-background px-3 py-2 rounded-md text-sm whitespace-nowrap z-20 pointer-events-none shadow-lg">
         {tip}
       </div>
     </div>
@@ -659,13 +660,29 @@ export default function PerformanceIntelligence() {
               transition={{ duration: 0.5 }}
               className="max-w-[900px] mx-auto mt-8"
             >
-              <Card className="relative h-[480px] p-0 overflow-visible">
+              <Card className="relative h-[600px] p-0 overflow-visible">
+                {/* Quadrant backgrounds */}
+                <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-amber-500/8 dark:bg-amber-500/5 rounded-tl-md z-[1]" />
+                <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-red-500/8 dark:bg-red-500/5 rounded-tr-md z-[1]" />
+                <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-orange-500/8 dark:bg-orange-500/5 rounded-bl-md z-[1]" />
+                <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-purple-500/8 dark:bg-purple-500/5 rounded-br-md z-[1]" />
+
+                {/* Quadrant divider lines */}
+                <div className="absolute left-0 right-0 top-1/2 h-[2px] bg-border/60 z-[2]" />
+                <div className="absolute top-0 bottom-0 left-1/2 w-[2px] bg-border/60 z-[2]" />
+
+                {/* Quadrant labels */}
+                <span className="absolute top-3 left-4 text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wide z-[3]">Boredom Risk</span>
+                <span className="absolute top-3 right-4 text-xs font-bold text-red-600 dark:text-red-400 uppercase tracking-wide z-[3]">Burnout Risk</span>
+                <span className="absolute bottom-10 left-4 text-xs font-bold text-orange-600 dark:text-orange-400 uppercase tracking-wide z-[3]">Resignation Risk</span>
+                <span className="absolute bottom-10 right-4 text-xs font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wide z-[3]">Role Risk</span>
+
                 {/* Grid lines */}
                 {[20, 40, 60, 80].map((p) => (
-                  <div key={`h-${p}`} className="absolute left-[50px] right-4 h-px bg-border/50" style={{ top: `${p}%` }} />
+                  <div key={`h-${p}`} className="absolute left-[60px] right-4 h-px bg-border/30" style={{ top: `${p}%` }} />
                 ))}
                 {[25, 50, 75].map((p) => (
-                  <div key={`v-${p}`} className="absolute top-4 bottom-9 w-px bg-border/50" style={{ left: `${p}%` }} />
+                  <div key={`v-${p}`} className="absolute top-4 bottom-10 w-px bg-border/30" style={{ left: `${p}%` }} />
                 ))}
 
                 {/* Y axis labels */}
@@ -675,8 +692,9 @@ export default function PerformanceIntelligence() {
                   { v: "5.0", t: "58%" },
                   { v: "3.0", t: "78%" },
                 ].map((l) => (
-                  <span key={l.v} className="absolute left-1.5 text-[10px] text-muted-foreground" style={{ top: l.t }}>{l.v}</span>
+                  <span key={l.v} className="absolute left-2 text-xs font-medium text-muted-foreground z-[3]" style={{ top: l.t }}>{l.v}</span>
                 ))}
+                <span className="absolute left-1 top-1/2 -translate-y-1/2 -rotate-90 text-xs font-semibold text-muted-foreground uppercase tracking-wide z-[3] origin-center">Wellbeing Score</span>
 
                 {/* X axis labels */}
                 {[
@@ -684,15 +702,15 @@ export default function PerformanceIntelligence() {
                   { v: "70%", l: "48%" },
                   { v: "100%", l: "73%" },
                 ].map((l) => (
-                  <span key={l.v} className="absolute bottom-1 text-[10px] text-muted-foreground" style={{ left: l.l }}>{l.v}</span>
+                  <span key={l.v} className="absolute bottom-1.5 text-xs font-medium text-muted-foreground z-[3]" style={{ left: l.l }}>{l.v}</span>
                 ))}
-                <span className="absolute bottom-1 right-2 text-[10px] text-muted-foreground">130%</span>
-                <span className="absolute bottom-5 left-1/2 -translate-x-1/2 text-[11px] font-semibold text-muted-foreground">% of Target Achieved →</span>
+                <span className="absolute bottom-1.5 right-3 text-xs font-medium text-muted-foreground z-[3]">130%</span>
+                <span className="absolute bottom-6 left-1/2 -translate-x-1/2 text-xs font-semibold text-muted-foreground z-[3]">% of Target Achieved →</span>
 
-                {/* Performance Culture Zone */}
-                <div className="absolute flex flex-col items-center justify-center border-2 border-dashed border-primary/25 bg-primary/5 rounded-md" style={{ left: "35%", top: "22%", width: "30%", height: "32%" }}>
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-primary">Performance Culture Zone</span>
-                  <span className="text-xl font-bold text-primary">38.2%</span>
+                {/* Performance Culture Zone - background */}
+                <div className="absolute flex flex-col items-center justify-center border-2 border-dashed border-primary/20 bg-primary/5 rounded-md z-[2]" style={{ left: "33%", top: "20%", width: "34%", height: "34%" }}>
+                  <span className="text-xs font-semibold uppercase tracking-wide text-primary/40">Performance Culture Zone</span>
+                  <span className="text-2xl font-bold text-primary/40">38.2%</span>
                 </div>
 
                 {/* Dots */}
