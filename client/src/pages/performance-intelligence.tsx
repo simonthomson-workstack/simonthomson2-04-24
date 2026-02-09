@@ -28,6 +28,7 @@ import {
   AlertTriangle,
   CheckCircle2,
   Activity,
+  BrainCircuit,
 } from "lucide-react";
 
 const sectionNavItems = [
@@ -319,18 +320,18 @@ export default function PerformanceIntelligence() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
               >
-                <Card className="p-6 bg-blue-50/50 dark:bg-blue-950/20 border h-full">
-                  <h3 className="text-lg font-bold mb-1">Objective Data</h3>
-                  <p className="text-sm text-muted-foreground italic mb-4">Factual, measurable, system-generated</p>
-                  <div className="space-y-1">
+                <Card className="p-4 bg-blue-50/50 dark:bg-blue-950/20 border h-full">
+                  <h3 className="text-sm font-bold mb-0.5">Objective Data</h3>
+                  <p className="text-xs text-muted-foreground italic mb-2">Factual, measurable, system-generated</p>
+                  <div className="space-y-0">
                     {objectiveData.map((item) => (
-                      <div key={item.title} className="flex items-start gap-3 py-3 border-b border-border/50 last:border-b-0">
-                        <div className="w-8 h-8 rounded-md bg-blue-500/15 flex items-center justify-center flex-shrink-0">
-                          <item.icon className="w-4 h-4 text-blue-500" />
+                      <div key={item.title} className="flex items-start gap-2 py-2 border-b border-border/50 last:border-b-0">
+                        <div className="w-6 h-6 rounded-md bg-blue-500/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+                          <item.icon className="w-3 h-3 text-blue-500" />
                         </div>
                         <div>
-                          <h4 className="text-sm font-semibold">{item.title}</h4>
-                          <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
+                          <h4 className="text-xs font-semibold leading-tight">{item.title}</h4>
+                          <p className="text-[10px] text-muted-foreground leading-snug">{item.desc}</p>
                         </div>
                       </div>
                     ))}
@@ -350,19 +351,20 @@ export default function PerformanceIntelligence() {
                   animate={{ opacity: [0.4, 1, 0.4], scale: [0.9, 1.1, 0.9] }}
                   transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <ArrowRight className="w-8 h-8 text-primary" />
+                  <ArrowRight className="w-10 h-10 text-primary" />
                 </motion.div>
-                <Card className="bg-foreground text-background rounded-md p-4 text-center w-[130px] mx-4 lg:mx-0 lg:my-4">
+                <Card className="bg-foreground text-background rounded-md p-5 text-center w-[170px] mx-4 lg:mx-0 lg:my-4">
+                  <BrainCircuit className="w-8 h-8 text-primary mx-auto mb-2" />
                   <p className="text-[10px] uppercase tracking-wider text-primary font-semibold">Powered by</p>
-                  <p className="text-sm font-bold mt-1">Everperform Intelligence</p>
-                  <p className="text-[10px] opacity-50 mt-1">AI correlation engine</p>
+                  <p className="text-base font-bold mt-1 leading-tight">Everperform Intelligence</p>
+                  <p className="text-[10px] opacity-50 mt-1.5">AI correlation engine</p>
                 </Card>
                 <motion.div
                   animate={{ opacity: [0.4, 1, 0.4], scale: [0.9, 1.1, 0.9] }}
                   transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 1 }}
                   className="rotate-180 lg:rotate-0"
                 >
-                  <ArrowRight className="w-8 h-8 text-primary rotate-180" />
+                  <ArrowRight className="w-10 h-10 text-primary rotate-180" />
                 </motion.div>
               </motion.div>
 
@@ -373,18 +375,18 @@ export default function PerformanceIntelligence() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.3 }}
               >
-                <Card className="p-6 bg-teal-50/50 dark:bg-teal-950/20 border h-full">
-                  <h3 className="text-lg font-bold mb-1">Subjective Data</h3>
-                  <p className="text-sm text-muted-foreground italic mb-4">Sentiment, feeling, human-reported</p>
-                  <div className="space-y-1">
+                <Card className="p-4 bg-teal-50/50 dark:bg-teal-950/20 border h-full">
+                  <h3 className="text-sm font-bold mb-0.5">Subjective Data</h3>
+                  <p className="text-xs text-muted-foreground italic mb-2">Sentiment, feeling, human-reported</p>
+                  <div className="space-y-0">
                     {subjectiveData.map((item) => (
-                      <div key={item.title} className="flex items-start gap-3 py-3 border-b border-border/50 last:border-b-0">
-                        <div className="w-8 h-8 rounded-md bg-teal-500/15 flex items-center justify-center flex-shrink-0">
-                          <item.icon className="w-4 h-4 text-teal-500" />
+                      <div key={item.title} className="flex items-start gap-2 py-2 border-b border-border/50 last:border-b-0">
+                        <div className="w-6 h-6 rounded-md bg-teal-500/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+                          <item.icon className="w-3 h-3 text-teal-500" />
                         </div>
                         <div>
-                          <h4 className="text-sm font-semibold">{item.title}</h4>
-                          <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
+                          <h4 className="text-xs font-semibold leading-tight">{item.title}</h4>
+                          <p className="text-[10px] text-muted-foreground leading-snug">{item.desc}</p>
                         </div>
                       </div>
                     ))}
