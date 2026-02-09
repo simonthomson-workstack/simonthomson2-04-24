@@ -760,100 +760,123 @@ export default function PerformanceIntelligence() {
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-10">
-              {/* Profile 1: Priya Shah */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-              >
-                <Card className="p-6 relative" data-testid="card-profile-priya">
-                  <div className="flex items-center gap-4 mb-5">
-                    <div className="w-12 h-12 rounded-full bg-red-500 flex items-center justify-center text-white font-bold text-base">PS</div>
-                    <div>
-                      <h4 className="text-base font-semibold">Priya Shah</h4>
-                      <p className="text-xs text-muted-foreground">Senior Accountant — Audit & Assurance</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+              {[
+                {
+                  id: "priya",
+                  initials: "PS",
+                  name: "Priya Shah",
+                  role: "Senior Accountant",
+                  avatarBg: "bg-red-500",
+                  badgeText: "Burnout Risk",
+                  badgeIcon: Flame,
+                  badgeBg: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300",
+                  accentColor: "text-red-500",
+                  borderColor: "border-t-red-500",
+                  stats: [
+                    { label: "Target", value: "125%", color: "text-red-500" },
+                    { label: "EP Score", value: "6.1 ↓", color: "text-red-500" },
+                    { label: "Avg Week", value: "54 hrs", color: "" },
+                    { label: "Sick Leave", value: "6 days", color: "text-amber-500" },
+                  ],
+                  insight: "Wellbeing down 2.1 pts in 8 weeks. Workload flagged twice, sick leave doubling. 60% probability of medical leave within 12 weeks.",
+                },
+                {
+                  id: "jordan",
+                  initials: "JP",
+                  name: "Jordan Park",
+                  role: "Manager — Advisory",
+                  avatarBg: "bg-purple-500",
+                  badgeText: "Role Risk",
+                  badgeIcon: UserX,
+                  badgeBg: "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300",
+                  accentColor: "text-purple-500",
+                  borderColor: "border-t-purple-500",
+                  stats: [
+                    { label: "Target", value: "106%", color: "" },
+                    { label: "EP Score", value: "3.8 ↓", color: "text-purple-500" },
+                    { label: "Leave", value: "0 days", color: "text-red-500" },
+                    { label: "Role Clarity", value: "2.4", color: "text-red-500" },
+                  ],
+                  insight: "Critically low wellbeing for 3 months. Zero leave taken, role clarity lowest in team. Resignation event likely without urgent intervention.",
+                },
+                {
+                  id: "chris",
+                  initials: "CB",
+                  name: "Chris Barnes",
+                  role: "Graduate — Tax",
+                  avatarBg: "bg-orange-500",
+                  badgeText: "Resignation Risk",
+                  badgeIcon: LogOut,
+                  badgeBg: "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300",
+                  accentColor: "text-orange-500",
+                  borderColor: "border-t-orange-500",
+                  stats: [
+                    { label: "Target", value: "45%", color: "text-orange-500" },
+                    { label: "EP Score", value: "3.2 ↓", color: "text-red-500" },
+                    { label: "Engagement", value: "Low", color: "text-orange-500" },
+                    { label: "Actions", value: "0", color: "text-red-500" },
+                  ],
+                  insight: "Both performance and wellbeing critically low. No manager actions recorded in 10 weeks. High flight risk — disengagement pattern typical of pre-resignation.",
+                },
+                {
+                  id: "sam",
+                  initials: "SR",
+                  name: "Sam Reynolds",
+                  role: "Senior Analyst",
+                  avatarBg: "bg-green-500",
+                  badgeText: "Optimal",
+                  badgeIcon: CheckCircle2,
+                  badgeBg: "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300",
+                  accentColor: "text-green-500",
+                  borderColor: "border-t-green-500",
+                  stats: [
+                    { label: "Target", value: "88%", color: "text-green-500" },
+                    { label: "EP Score", value: "7.4", color: "text-green-500" },
+                    { label: "Trend", value: "Stable", color: "text-green-500" },
+                    { label: "Leave", value: "Balanced", color: "" },
+                  ],
+                  insight: "Sustainable performance with healthy wellbeing. Engaged, balanced workload, and taking regular leave. A model for what good looks like.",
+                },
+              ].map((profile, i) => (
+                <motion.div
+                  key={profile.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.08 }}
+                >
+                  <Card className={`p-0 overflow-visible border-t-[3px] ${profile.borderColor}`} data-testid={`card-profile-${profile.id}`}>
+                    <div className="p-4 pb-3">
+                      <div className="flex items-center gap-3 mb-3">
+                        <div className={`w-9 h-9 rounded-full ${profile.avatarBg} flex items-center justify-center text-white font-bold text-xs flex-shrink-0`}>
+                          {profile.initials}
+                        </div>
+                        <div className="min-w-0">
+                          <h4 className="text-sm font-semibold leading-tight truncate">{profile.name}</h4>
+                          <p className="text-[10px] text-muted-foreground truncate">{profile.role}</p>
+                        </div>
+                      </div>
+                      <Badge variant="secondary" className={`${profile.badgeBg} text-[10px] gap-1 mb-3`}>
+                        <profile.badgeIcon className="w-3 h-3" />
+                        {profile.badgeText}
+                      </Badge>
+                      <div className="grid grid-cols-2 gap-2">
+                        {profile.stats.map((stat) => (
+                          <div key={stat.label} className="p-2 rounded-md bg-muted/50">
+                            <p className="text-[9px] uppercase tracking-wide text-muted-foreground">{stat.label}</p>
+                            <p className={`text-sm font-bold ${stat.color}`}>{stat.value}</p>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                  <Badge variant="destructive" className="absolute top-4 right-4">Burnout Risk</Badge>
-                  <div className="grid grid-cols-2 gap-3 mb-4">
-                    <div className="p-3 rounded-md bg-muted/50">
-                      <p className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">Target Progress</p>
-                      <p className="text-lg font-bold text-red-500">125%</p>
-                      <p className="text-[10px] text-muted-foreground">1,625 of 1,300 hrs YTD</p>
+                    <div className="px-4 py-3 bg-muted/30 border-t border-border/50">
+                      <p className="text-[9px] uppercase tracking-wide text-primary font-semibold mb-1">Intelligence</p>
+                      <p className="text-[11px] text-muted-foreground leading-snug">{profile.insight}</p>
                     </div>
-                    <div className="p-3 rounded-md bg-muted/50">
-                      <p className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">EP Score</p>
-                      <p className="text-lg font-bold text-red-500">6.1 ↓</p>
-                      <p className="text-[10px] text-muted-foreground">Was 8.2 eight weeks ago</p>
-                    </div>
-                    <div className="p-3 rounded-md bg-muted/50">
-                      <p className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">Avg Week</p>
-                      <p className="text-lg font-bold">54 hrs</p>
-                      <p className="text-[10px] text-muted-foreground">Overtime: 14 hrs/wk</p>
-                    </div>
-                    <div className="p-3 rounded-md bg-muted/50">
-                      <p className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">Sick Leave</p>
-                      <p className="text-lg font-bold text-amber-500">6 days</p>
-                      <p className="text-[10px] text-muted-foreground">↑ 4 days vs last quarter</p>
-                    </div>
-                  </div>
-                  <div className="p-4 rounded-md bg-muted/50">
-                    <p className="text-[10px] uppercase tracking-wide text-primary font-semibold mb-2">Everperform Intelligence</p>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                      Priya's billing data shows a star performer. Her pulse data tells a different story — wellbeing down 2.1 points in 8 weeks, "workload" flagged twice, sick leave doubling. Without intervention, historical patterns suggest 60% probability of medical leave within 12 weeks.
-                    </p>
-                  </div>
-                </Card>
-              </motion.div>
-
-              {/* Profile 2: Jordan Park */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-              >
-                <Card className="p-6 relative" data-testid="card-profile-jordan">
-                  <div className="flex items-center gap-4 mb-5">
-                    <div className="w-12 h-12 rounded-full bg-purple-500 flex items-center justify-center text-white font-bold text-base">JP</div>
-                    <div>
-                      <h4 className="text-base font-semibold">Jordan Park</h4>
-                      <p className="text-xs text-muted-foreground">Manager — Advisory</p>
-                    </div>
-                  </div>
-                  <Badge variant="secondary" className="absolute top-4 right-4 bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300">Role Risk</Badge>
-                  <div className="grid grid-cols-2 gap-3 mb-4">
-                    <div className="p-3 rounded-md bg-muted/50">
-                      <p className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">Target Progress</p>
-                      <p className="text-lg font-bold">106%</p>
-                      <p className="text-[10px] text-muted-foreground">1,378 of 1,300 hrs YTD</p>
-                    </div>
-                    <div className="p-3 rounded-md bg-muted/50">
-                      <p className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">EP Score</p>
-                      <p className="text-lg font-bold text-purple-500">3.8 ↓</p>
-                      <p className="text-[10px] text-muted-foreground">Consistently low 12 wks</p>
-                    </div>
-                    <div className="p-3 rounded-md bg-muted/50">
-                      <p className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">Leave Taken</p>
-                      <p className="text-lg font-bold text-red-500">0 days</p>
-                      <p className="text-[10px] text-muted-foreground">No leave in 6 months</p>
-                    </div>
-                    <div className="p-3 rounded-md bg-muted/50">
-                      <p className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">Role Clarity</p>
-                      <p className="text-lg font-bold text-red-500">2.4</p>
-                      <p className="text-[10px] text-muted-foreground">Lowest in team</p>
-                    </div>
-                  </div>
-                  <div className="p-4 rounded-md bg-muted/50">
-                    <p className="text-[10px] uppercase tracking-wide text-primary font-semibold mb-2">Everperform Intelligence</p>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                      Jordan is delivering results through sheer willpower — but wellbeing has been critically low for 3 months. Zero leave taken, role clarity at 2.4, and "lack of direction" noted in comments. This is a resignation event waiting to happen. A role clarity and workload conversation is urgent.
-                    </p>
-                  </div>
-                </Card>
-              </motion.div>
+                  </Card>
+                </motion.div>
+              ))}
             </div>
           </div>
         </section>
