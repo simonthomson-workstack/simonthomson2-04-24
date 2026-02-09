@@ -318,9 +318,7 @@ export function Footer() {
             <a
               href="mailto:hello@everperform.com"
               className="hover:text-foreground transition-colors"
-            >
-              hello@everperform.com
-            </a>
+            >sales@everperform.com</a>
           </div>
           <div className="flex items-center gap-2" data-testid="contact-phone">
             <Phone className="h-4 w-4" />
