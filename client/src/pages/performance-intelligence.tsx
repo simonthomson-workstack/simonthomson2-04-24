@@ -522,36 +522,36 @@ export default function PerformanceIntelligence() {
               className="max-w-[960px] mx-auto mt-8"
             >
               <div className="relative w-full aspect-[16/10] bg-muted/30 rounded-md border overflow-visible">
+                {/* Center circle - background layer */}
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[160px] h-[160px] md:w-[190px] md:h-[190px] bg-primary/8 dark:bg-primary/10 border-2 border-dashed border-primary/20 rounded-full flex flex-col items-center justify-center z-[1]">
+                  <span className="text-[10px] uppercase tracking-wider text-primary/50">Optimal</span>
+                  <span className="text-xs font-semibold text-center leading-tight text-primary/40">Performance Culture Zone</span>
+                  <span className="text-xl font-bold mt-1 text-primary/50">38%</span>
+                </div>
+
                 {/* Top-left: Boredom */}
-                <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-amber-500/8 dark:bg-amber-500/5 border-b-2 border-r-2 border-dashed border-border/30 flex flex-col items-center justify-center p-6">
+                <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-amber-500/10 dark:bg-amber-500/8 border-b-[3px] border-r-[3px] border-border/40 flex flex-col items-center justify-center p-6 z-[2]">
                   <Zap className="w-10 h-10 text-amber-500 mb-2" />
                   <span className="text-base font-bold text-amber-600 dark:text-amber-400">Boredom Risk</span>
                   <span className="text-sm text-muted-foreground text-center mt-1 leading-tight">High wellbeing, low output. Underutilised or coasting.</span>
                 </div>
                 {/* Top-right: Burnout */}
-                <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-red-500/6 dark:bg-red-500/5 border-b-2 border-dashed border-border/30 flex flex-col items-center justify-center p-6">
+                <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-red-500/10 dark:bg-red-500/8 border-b-[3px] border-border/40 flex flex-col items-center justify-center p-6 z-[2]">
                   <Flame className="w-10 h-10 text-red-500 mb-2" />
                   <span className="text-base font-bold text-red-600 dark:text-red-400">Burnout Risk</span>
                   <span className="text-sm text-muted-foreground text-center mt-1 leading-tight">High wellbeing + high output — but for how long?</span>
                 </div>
                 {/* Bottom-left: Resignation */}
-                <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-orange-500/6 dark:bg-orange-500/5 border-r-2 border-dashed border-border/30 flex flex-col items-center justify-center p-6">
+                <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-orange-500/10 dark:bg-orange-500/8 border-r-[3px] border-border/40 flex flex-col items-center justify-center p-6 z-[2]">
                   <LogOut className="w-10 h-10 text-orange-500 mb-2" />
                   <span className="text-base font-bold text-orange-600 dark:text-orange-400">Resignation Risk</span>
                   <span className="text-sm text-muted-foreground text-center mt-1 leading-tight">Low wellbeing, low output. Disengaged.</span>
                 </div>
                 {/* Bottom-right: Role Risk */}
-                <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-purple-500/6 dark:bg-purple-500/5 flex flex-col items-center justify-center p-6">
+                <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-purple-500/10 dark:bg-purple-500/8 flex flex-col items-center justify-center p-6 z-[2]">
                   <UserX className="w-10 h-10 text-purple-500 mb-2" />
                   <span className="text-base font-bold text-purple-600 dark:text-purple-400">Role Risk</span>
                   <span className="text-sm text-muted-foreground text-center mt-1 leading-tight">Low wellbeing, high output. Unsustainable.</span>
-                </div>
-
-                {/* Center circle */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150px] h-[150px] md:w-[170px] md:h-[170px] bg-gradient-to-br from-primary to-primary/80 rounded-full flex flex-col items-center justify-center text-primary-foreground shadow-lg z-[5]">
-                  <span className="text-xs uppercase tracking-wider opacity-80">Optimal</span>
-                  <span className="text-sm font-bold text-center leading-tight">Performance Culture Zone</span>
-                  <span className="text-2xl font-bold mt-1">38%</span>
                 </div>
 
                 {/* Axis labels */}
