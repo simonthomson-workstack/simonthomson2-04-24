@@ -17,6 +17,7 @@ import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
+import posthog from 'posthog-js';
 
 const footerLinks = {
   platform: [
@@ -83,6 +84,7 @@ export function Footer() {
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
+    posthog.capture('newsletter_subscribed', { email_domain: email.split('@')[1] });
     mutation.mutate(email);
   };
 
@@ -184,6 +186,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary transition-colors"
                 data-testid="link-linkedin"
+                onClick={() => posthog.capture('social_link_clicked', { platform: 'linkedin' })}
               >
                 <Linkedin className="h-5 w-5" />
               </a>
@@ -193,6 +196,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary transition-colors"
                 data-testid="link-twitter"
+                onClick={() => posthog.capture('social_link_clicked', { platform: 'twitter' })}
               >
                 <Twitter className="h-5 w-5" />
               </a>
@@ -202,6 +206,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary transition-colors"
                 data-testid="link-facebook"
+                onClick={() => posthog.capture('social_link_clicked', { platform: 'facebook' })}
               >
                 <Facebook className="h-5 w-5" />
               </a>
@@ -211,6 +216,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary transition-colors"
                 data-testid="link-instagram"
+                onClick={() => posthog.capture('social_link_clicked', { platform: 'instagram' })}
               >
                 <Instagram className="h-5 w-5" />
               </a>
@@ -218,6 +224,7 @@ export function Footer() {
                 href="mailto:hello@everperform.com"
                 className="text-muted-foreground hover:text-primary transition-colors"
                 data-testid="link-email-footer"
+                onClick={() => posthog.capture('email_link_clicked', { location: 'footer' })}
               >
                 <Mail className="h-5 w-5" />
               </a>

@@ -1,3 +1,4 @@
+import posthog from 'posthog-js';
 import { useRef } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -63,7 +64,7 @@ export function CTASection() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/demo">
+            <Link href="/demo" onClick={() => posthog.capture('cta_clicked', { cta_name: 'book_demo', location: 'cta_section' })}>
               <Button
                 size="lg"
                 className="w-full sm:w-auto gap-2"

@@ -1,3 +1,4 @@
+import posthog from 'posthog-js';
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -124,6 +125,7 @@ export function Navigation() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleNavClick = (href: string) => {
+    posthog.capture('navigation_clicked', { destination: href });
     if (href.startsWith("/#")) {
       if (location !== "/") {
         setLocation("/");
@@ -331,7 +333,7 @@ export function Navigation() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Link href="/demo" className="hidden sm:block">
+          <Link href="/demo" className="hidden sm:block" onClick={() => posthog.capture('cta_clicked', { cta_name: 'get_demo', location: 'navigation' })}>
             <Button data-testid="button-get-demo">Get a Demo</Button>
           </Link>
 
@@ -432,7 +434,7 @@ export function Navigation() {
                 </Link>
                 <Link
                   href="/demo"
-                  onClick={() => setMobileOpen(false)}
+                  onClick={() => { posthog.capture('cta_clicked', { cta_name: 'get_demo', location: 'mobile_navigation' }); setMobileOpen(false); }}
                   className="mt-4"
                 >
                   <Button className="w-full" data-testid="button-mobile-demo">

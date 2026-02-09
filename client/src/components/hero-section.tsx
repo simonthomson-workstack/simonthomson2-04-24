@@ -1,3 +1,4 @@
+import posthog from 'posthog-js';
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
@@ -88,7 +89,7 @@ export function HeroSection() {
           transition={{ duration: 0.6, delay: 0.35 }}
           className="flex flex-wrap items-center gap-4 mb-12"
         >
-          <Link href="/demo">
+          <Link href="/demo" onClick={() => posthog.capture('cta_clicked', { cta_name: 'schedule_demo', location: 'hero' })}>
             <span
               className="text-white/50 line-through text-base font-medium cursor-pointer italic"
               data-testid="link-schedule-demo"
@@ -96,7 +97,7 @@ export function HeroSection() {
               Schedule a demo
             </span>
           </Link>
-          <Link href="/demo">
+          <Link href="/demo" onClick={() => posthog.capture('cta_clicked', { cta_name: 'create_demo', location: 'hero' })}>
             <Button
               variant="secondary"
               size="lg"

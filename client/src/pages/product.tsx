@@ -22,6 +22,7 @@ import {
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { usePageMeta } from "@/hooks/use-page-meta";
+import posthog from 'posthog-js';
 import videoTopLeft from "@assets/video_top_left_1770560098663.mp4";
 import videoTopRight from "@assets/video_top_right_1770560098663.mp4";
 import videoBottomLeft from "@assets/video_bottom_left_1770560098662.mp4";
@@ -231,6 +232,7 @@ export default function Product() {
             const index = sectionRefs.current.indexOf(entry.target as HTMLDivElement);
             if (index !== -1) {
               setActiveSection(index);
+              posthog.capture('product_section_viewed', { section: sections[index].id });
             }
           }
         });
@@ -246,6 +248,7 @@ export default function Product() {
   }, []);
 
   const scrollToSection = (index: number) => {
+    posthog.capture('product_section_clicked', { section: sections[index].id });
     sectionRefs.current[index]?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 

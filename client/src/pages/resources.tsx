@@ -22,6 +22,7 @@ import {
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { usePageMeta } from "@/hooks/use-page-meta";
+import posthog from 'posthog-js';
 
 type ResourceCategory = "performance" | "wellbeing" | "compliance" | "policy";
 type ResourceType = "article" | "research" | "legislation" | "guide" | "government";
@@ -1634,7 +1635,7 @@ function ResourceCard({ resource }: { resource: Resource }) {
   };
 
   return (
-    <a href={resource.url} target="_blank" rel="noopener noreferrer">
+    <a href={resource.url} target="_blank" rel="noopener noreferrer" onClick={() => posthog.capture('resource_link_clicked', { resource_title: resource.title, resource_source: resource.source, resource_category: resource.category })}>
       <Card className="p-6 h-full flex flex-col hover-elevate shadow-soft transition-default" data-testid={`resource-${resource.id}`}>
         <div className="flex items-start gap-3 mb-4">
           <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
@@ -2036,7 +2037,7 @@ export default function Resources() {
 
         <section className="py-12 md:py-16 bg-card">
           <div className="container px-4 md:px-6">
-            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+            <Tabs value={activeTab} onValueChange={(v) => { posthog.capture('resource_tab_changed', { tab: v }); setActiveTab(v); }} className="w-full">
               <TabsList className="grid w-full grid-cols-2 md:grid-cols-5 mb-8 h-auto gap-2 bg-transparent">
                 {tabConfig.map((tab) => (
                   <TabsTrigger

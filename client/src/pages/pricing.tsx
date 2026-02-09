@@ -15,6 +15,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import posthog from 'posthog-js';
 
 const plans = [
   {
@@ -143,7 +144,7 @@ export default function Pricing() {
               
               {/* Billing Toggle */}
               <div className="flex items-center justify-center gap-4 mb-4">
-                <Tabs value={billingPeriod} onValueChange={(v) => setBillingPeriod(v as "monthly" | "annual")} className="inline-flex">
+                <Tabs value={billingPeriod} onValueChange={(v) => { posthog.capture('pricing_toggle_changed', { period: v }); setBillingPeriod(v as "monthly" | "annual"); }} className="inline-flex">
                   <TabsList>
                     <TabsTrigger value="monthly" data-testid="tab-monthly">Monthly</TabsTrigger>
                     <TabsTrigger value="annual" data-testid="tab-annual">
@@ -217,7 +218,7 @@ export default function Pricing() {
                       ))}
                     </ul>
                     
-                    <Link href="/demo">
+                    <Link href="/demo" onClick={() => posthog.capture('pricing_plan_selected', { plan: plan.name, billing_period: billingPeriod, cta: plan.cta })}>
                       <Button 
                         className="w-full gap-2" 
                         variant={plan.popular ? "default" : "outline"}
@@ -355,13 +356,13 @@ export default function Pricing() {
               Start your 14-day free trial today. No credit card required.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/demo">
+              <Link href="/demo" onClick={() => posthog.capture('cta_clicked', { cta_name: 'start_free_trial', location: 'pricing_bottom_cta' })}>
                 <Button size="lg" className="gap-2" data-testid="button-pricing-cta">
                   Start Free Trial
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
-              <Link href="/demo">
+              <Link href="/demo" onClick={() => posthog.capture('cta_clicked', { cta_name: 'contact_sales', location: 'pricing_bottom_cta' })}>
                 <Button size="lg" variant="outline" data-testid="button-contact-sales">
                   Contact Sales
                 </Button>

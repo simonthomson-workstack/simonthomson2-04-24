@@ -32,6 +32,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { insertDemoRequestSchema, type InsertDemoRequest } from "@shared/schema";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { useSearch } from "wouter";
+import posthog from 'posthog-js';
 import {
   Form,
   FormControl,
@@ -183,6 +184,10 @@ export default function Demo() {
 
   const handleStep1Continue = () => {
     if (canProceedToStep2) {
+      posthog.capture('demo_form_started', {
+        has_first_name: !!watchedFields.firstName,
+        has_company: !!watchedFields.company,
+      });
       setStep(2);
     }
   };
@@ -191,11 +196,17 @@ export default function Demo() {
 
   const handleShowCalendar = () => {
     if (canProceedToCalendar) {
+      posthog.capture('demo_form_submitted', {
+        company_size: watchedFields.companySize,
+        interests: watchedFields.interests,
+        job_title: watchedFields.jobTitle,
+      });
       setShowCalendar(true);
     }
   };
 
   const handleReset = () => {
+    posthog.capture('demo_reset');
     form.reset();
     setStep(1);
     setShowCalendar(false);

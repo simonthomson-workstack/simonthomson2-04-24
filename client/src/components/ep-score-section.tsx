@@ -1,3 +1,4 @@
+import posthog from 'posthog-js';
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
@@ -68,7 +69,7 @@ export function EPScoreSection() {
               </div>
             </div>
             
-            <Link href="/demo">
+            <Link href="/demo" onClick={() => posthog.capture('cta_clicked', { cta_name: 'see_ep_score', location: 'ep_score_section' })}>
               <Button className="gap-2" data-testid="button-see-ep-score">
                 See EP Score in Action
                 <ArrowRight className="h-4 w-4" />
