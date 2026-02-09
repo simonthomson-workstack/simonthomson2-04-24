@@ -55,7 +55,7 @@ const sections = [
     mediaDescription: "Interactive heatmap showing team performance across departments",
     backgroundVideo: videoTopLeft,
     demoVideo: demoPulses,
-    demoPath: "/demo/reports/heatmap",
+    demoPath: "/demo?view=reports/heatmap",
   },
   {
     id: "pulse",
@@ -81,7 +81,7 @@ const sections = [
     mediaDescription: "Pulse selection interface and resulting report dashboard",
     backgroundVideo: videoTopRight,
     demoVideo: demoHeatmap,
-    demoPath: "/demo/reports/pulses",
+    demoPath: "/demo?view=reports/pulses",
   },
   {
     id: "insights",
@@ -107,7 +107,7 @@ const sections = [
     mediaDescription: "Scrollable insights feed with AI-powered recommendations",
     backgroundVideo: videoBottomLeft,
     demoVideo: undefined as string | undefined,
-    demoPath: "/demo/reports/insights",
+    demoPath: "/demo?view=reports/insights",
   },
   {
     id: "inbox",
@@ -133,7 +133,7 @@ const sections = [
     mediaDescription: "Action items feed with AI guide and issue management",
     backgroundVideo: videoBottomRight,
     demoVideo: demoInbox,
-    demoPath: "/demo/inbox",
+    demoPath: "/demo?view=inbox",
   },
   {
     id: "performance",

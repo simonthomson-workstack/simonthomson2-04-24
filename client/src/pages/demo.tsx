@@ -31,7 +31,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { insertDemoRequestSchema, type InsertDemoRequest } from "@shared/schema";
 import { usePageMeta } from "@/hooks/use-page-meta";
-import { useRoute } from "wouter";
+import { useSearch } from "wouter";
 import {
   Form,
   FormControl,
@@ -129,11 +129,9 @@ function HubSpotMeetingsEmbed({
 export default function Demo() {
   const [step, setStep] = useState<1 | 2>(1);
   const [showCalendar, setShowCalendar] = useState(false);
-  const [, routeParams] = useRoute("/demo/:rest*");
-
-  const restPath = routeParams?.["rest*"];
-  const demoPath = restPath ? `/${restPath}` : DEMO_DEFAULT_PATH;
-  const demoBasePath = demoPath.endsWith("/") ? demoPath : `${demoPath}/`;
+  const searchString = useSearch();
+  const viewParam = new URLSearchParams(searchString).get("view");
+  const demoBasePath = viewParam ? `/demo/${viewParam}/` : DEMO_DEFAULT_PATH;
 
   usePageMeta({
     title: "Try the Demo | Everperform",
