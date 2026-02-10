@@ -35,11 +35,10 @@ import { cn } from "@/lib/utils";
 // Combined Platform dropdown: Platform features + Solutions + Industries
 const platformItems = [
   {
-    title: "Performance Intelligence",
-    href: "/performance-intelligence",
-    description:
-      "Where feeling meets fact — subjective sentiment meets objective performance data",
-    icon: Activity,
+    title: "Compliance Assurance",
+    href: "/#platform",
+    description: "Automated psychosocial risk management and WHS compliance",
+    icon: Shield,
   },
   {
     title: "Wellbeing Analytics",
@@ -48,10 +47,11 @@ const platformItems = [
     icon: Heart,
   },
   {
-    title: "Compliance Assurance",
-    href: "/#platform",
-    description: "Automated psychosocial risk management and WHS compliance",
-    icon: Shield,
+    title: "Performance Intelligence",
+    href: "/performance-intelligence",
+    description:
+      "Where feeling meets fact — subjective sentiment meets objective performance data",
+    icon: Activity,
   },
   {
     title: "AI Intelligence Engine",
