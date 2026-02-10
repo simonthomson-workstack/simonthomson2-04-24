@@ -31,18 +31,18 @@
   --liquid-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0.7) 100%);
 
   /* Everperform backgrounds: #FFFFFF, #F8FAFC */
-  --background: 210 40% 98%;
+  --background: 0deg 0% 100%;
 
   /* Everperform text: #020617 */
-  --foreground: 222 84% 5%;
+  --foreground: 222.86deg 84% 4.9%;
 
   /* Everperform borders: #e9eae6 or #CBD5E1 */
-  --border: 214 32% 91%;
+  --border: 214.29deg 30.43% 90.98%;
 
   /* Everperform panel: #fbfbf9 */
-  --card: 40 20% 98%;
+  --card: 60deg 20% 98.04%;
 
-  --card-foreground: 222 84% 5%;
+  --card-foreground: 222.86deg 84% 4.9%;
 
   --card-border: 40 13% 91%;
 
@@ -70,39 +70,39 @@
   --popover-border: 40 13% 91%;
 
   /* Primary: Everperform brand-600 (#3831FA) */
-  --primary: 243 95% 59%;
+  --primary: 242.09deg 95.26% 58.63%;
 
   --primary-foreground: 0 0% 100%;
 
   /* Secondary: Soft neutral */
-  --secondary: 210 40% 96%;
+  --secondary: 210deg 40% 98.04%;
 
-  --secondary-foreground: 222 84% 5%;
+  --secondary-foreground: 222.86deg 84% 4.9%;
 
   /* Muted: Everperform text-subtle #475569 */
-  --muted: 210 40% 96%;
+  --muted: 210deg 40% 98.04%;
 
-  --muted-foreground: 215 16% 47%;
+  --muted-foreground: 214.74deg 15.83% 47.06%;
 
   /* Accent: Teal/Cyan for highlights */
-  --accent: 187 92% 42%;
+  --accent: 232.82deg 100% 72.16%;
 
   --accent-foreground: 0 0% 100%;
 
   /* Destructive: #DC2626 */
-  --destructive: 0 84% 50%;
+  --destructive: 0deg 72.22% 50.59%;
 
   --destructive-foreground: 0 0% 100%;
 
-  --input: 214 32% 91%;
-  --ring: 243 95% 59%;
+  --input: 0deg 0% 100%;
+  --ring: 242.09deg 95.26% 58.63%;
 
   /* Chart colors - Performance, Wellbeing, Compliance triangle */
-  --chart-1: 243 95% 59%;
-  --chart-2: 187 92% 42%;
-  --chart-3: 142 71% 45%;
-  --chart-4: 38 92% 50%;
-  --chart-5: 0 84% 50%;
+  --chart-1: 242.09deg 95.26% 58.63%;
+  --chart-2: 232.82deg 100% 72.16%;
+  --chart-3: 228.12deg 100% 80.2%;
+  --chart-4: 222.86deg 100% 93.14%;
+  --chart-5: 0deg 72.22% 50.59%;
 
   /* Everperform Design System - Typography (Open Sauce One with fallbacks) */
   --font-sans: 'Open Sauce One', 'Open Sans', 'Plus Jakarta Sans', 'Inter', sans-serif;
