@@ -21,6 +21,7 @@ import Discover from "@/pages/discover";
 import ImplementationJourney from "@/pages/implementation-journey";
 import WorkforceInsights from "@/pages/workforce-insights";
 import PerformanceIntelligence from "@/pages/performance-intelligence";
+import Product from "@/pages/product";
 import NotFound from "@/pages/not-found";
 
 function ScrollToTop() {
@@ -56,6 +57,7 @@ function Router() {
         />
         <Route path="/workforce-insights" component={WorkforceInsights} />
         <Route path="/performance-intelligence" component={PerformanceIntelligence} />
+        <Route path="/product" component={Product} />
         <Route component={NotFound} />
       </Switch>
     </>
