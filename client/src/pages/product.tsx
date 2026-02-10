@@ -377,6 +377,41 @@ function SectionVideo({ src, sectionIndex, activeSection }: { src: string; secti
   );
 }
 
+function DemoVideo({ src, testId }: { src: string; testId: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const onCanPlay = () => setReady(true);
+    video.addEventListener("canplay", onCanPlay);
+    if (video.readyState >= 3) setReady(true);
+    return () => video.removeEventListener("canplay", onCanPlay);
+  }, []);
+
+  return (
+    <>
+      <video
+        ref={videoRef}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${ready ? 'opacity-100' : 'opacity-0'}`}
+        src={src}
+        data-testid={testId}
+      />
+      {!ready && (
+        <div className="absolute inset-0 flex items-center justify-center bg-card">
+          <div className="w-8 h-8 border-2 border-muted-foreground/30 border-t-muted-foreground/80 rounded-full animate-spin" />
+        </div>
+      )}
+    </>
+  );
+}
+
 function StandardSection({
   section,
   index,
@@ -449,16 +484,7 @@ function StandardSection({
       >
         <div className={`relative w-full rounded-xl border ${section.accentBorder} bg-card backdrop-blur-sm overflow-hidden shadow-lg`} style={{ aspectRatio: "16 / 10" }}>
           {section.demoVideo ? (
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              className="absolute inset-0 w-full h-full object-cover"
-              src={section.demoVideo}
-              data-testid={`video-demo-${section.id}`}
-            />
+            <DemoVideo src={section.demoVideo} testId={`video-demo-${section.id}`} />
           ) : (
             <div className="absolute inset-0 flex flex-col items-center justify-center p-6 md:p-8 text-center">
               <div className={`p-4 rounded-xl ${section.accentBg} mb-4`}>
