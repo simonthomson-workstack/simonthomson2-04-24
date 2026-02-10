@@ -114,7 +114,7 @@ export function Footer() {
                 <Instagram className="h-5 w-5" />
               </a>
               <a
-                href="mailto:hello@everperform.com"
+                href="mailto:sales@everperform.com"
                 className="text-muted-foreground hover:text-primary transition-colors"
                 data-testid="link-email-footer"
                 onClick={() => posthog.capture('email_link_clicked', { location: 'footer' })}

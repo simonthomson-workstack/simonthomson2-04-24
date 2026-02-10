@@ -680,7 +680,7 @@ export default function Development() {
                       Book Free Consultation
                     </Button>
                   </Link>
-                  <a href="mailto:hello@everperform.com">
+                  <a href="mailto:sales@everperform.com">
                     <Button size="lg" variant="outline" className="gap-2" data-testid="button-cta-email">
                       <MessageSquare className="w-4 h-4" />
                       Email Us
