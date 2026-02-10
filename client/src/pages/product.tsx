@@ -387,14 +387,14 @@ function StandardSection({
   return (
     <div className="relative h-full w-full flex items-center justify-center">
       {/* Centred video — the hero of the section */}
-      <div className="absolute inset-6 md:inset-10 lg:inset-14 rounded-2xl overflow-hidden border border-border/30 bg-card shadow-2xl">
+      <div className="absolute inset-6 md:inset-10 lg:inset-14 rounded-2xl overflow-hidden border border-border/30 bg-black/5 dark:bg-white/5 shadow-2xl">
         {section.demoVideo ? (
           <video
             autoPlay
             loop
             muted
             playsInline
-            className="absolute inset-0 w-full h-full object-cover"
+            className="absolute inset-0 w-full h-full object-contain"
             src={section.demoVideo}
             data-testid={`video-demo-${section.id}`}
           />
@@ -405,9 +405,6 @@ function StandardSection({
             </div>
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-black/5 pointer-events-none" />
-        <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientLight} opacity-10 dark:hidden pointer-events-none`} />
-        <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientDark} opacity-10 hidden dark:block pointer-events-none`} />
       </div>
 
       {/* Floating cards overlaid on the video */}
