@@ -7,19 +7,6 @@ import { useRef } from "react";
 import heroBg from "@assets/download_1770234080059.jpeg";
 import heroVideo from "@assets/Screen_Recording_2026-02-05_at_5.39.07_pm_1770325039976.mov";
 
-const trustLogos = [
-  { name: "Future Advisory", initial: "FA" },
-  { name: "TechCorp Australia", initial: "TC" },
-  { name: "Quantum Industries", initial: "QI" },
-  { name: "Northern Health", initial: "NH" },
-  { name: "Pacific Finance", initial: "PF" },
-  { name: "Horizon Group", initial: "HG" },
-  { name: "Metro Systems", initial: "MS" },
-  { name: "Coastal Energy", initial: "CE" },
-  { name: "Alpine Ventures", initial: "AV" },
-  { name: "Global Dynamics", initial: "GD" },
-];
-
 export function HeroSection() {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -132,48 +119,6 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div className="relative z-10 pb-10">
-        <div className="container px-4 md:px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-          >
-            <p className="text-base text-white/60 font-medium mb-5">
-              Trusted by over 500 forward-thinking organisations
-            </p>
-
-            <div className="relative overflow-hidden">
-              <motion.div
-                className="flex gap-14 md:gap-20"
-                animate={{ x: ["0%", "-50%"] }}
-                transition={{
-                  x: {
-                    repeat: Infinity,
-                    repeatType: "loop",
-                    duration: 30,
-                    ease: "linear",
-                  },
-                }}
-              >
-                {[...trustLogos, ...trustLogos].map((logo, index) => (
-                  <div
-                    key={`${logo.name}-${index}`}
-                    className="flex items-center gap-4 flex-shrink-0 opacity-60 hover:opacity-100 transition-opacity"
-                  >
-                    <div className="h-14 w-14 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center text-lg font-bold text-white/70 border border-white/10">
-                      {logo.initial}
-                    </div>
-                    <span className="text-base font-medium text-white/70 whitespace-nowrap">
-                      {logo.name}
-                    </span>
-                  </div>
-                ))}
-              </motion.div>
-            </div>
-          </motion.div>
-        </div>
-      </div>
     </section>
   );
 }
