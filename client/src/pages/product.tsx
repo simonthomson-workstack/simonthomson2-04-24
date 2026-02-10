@@ -385,46 +385,61 @@ function StandardSection({
   const isTextLeft = section.layout === "text-left";
 
   return (
-    <div className="flex flex-col h-full justify-center gap-4">
-      {/* Compact header row */}
+    <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-6 lg:gap-10 items-center h-full">
+      {/* Text Side — compact */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, x: isTextLeft ? -30 : 30 }}
+        whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.5 }}
-        transition={{ duration: 0.5 }}
-        className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3 lg:gap-8"
+        transition={{ duration: 0.6 }}
+        className={isTextLeft ? "lg:order-1" : "lg:order-2"}
       >
-        <div className="flex-1 min-w-0">
-          <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${section.accentBg} ${section.accentBorder} border mb-3`}>
-            <section.icon className={`h-3.5 w-3.5 ${section.accentColor}`} />
-            <span className={`text-xs font-medium ${section.accentColor}`}>{section.label}</span>
-          </div>
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-2 leading-[1.1]" data-testid={`text-title-${section.id}`}>
-            {section.title}
-          </h2>
-          <p className="text-sm md:text-base text-muted-foreground leading-relaxed max-w-2xl">
-            {section.description}
-          </p>
+        <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${section.accentBg} ${section.accentBorder} border mb-4`}>
+          <section.icon className={`h-3.5 w-3.5 ${section.accentColor}`} />
+          <span className={`text-xs font-medium ${section.accentColor}`}>{section.label}</span>
         </div>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 lg:flex-shrink-0">
+
+        <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-3 leading-[1.1]" data-testid={`text-title-${section.id}`}>
+          {section.title}
+        </h2>
+
+        <p className="text-sm md:text-base text-muted-foreground mb-4 leading-relaxed">
+          {section.description}
+        </p>
+
+        <ul className="space-y-2 mb-5">
           {section.bullets.map((bullet, i) => (
-            <span key={i} className="flex items-center gap-2 text-xs text-foreground/70">
-              <div className={`w-1.5 h-1.5 rounded-full ${section.dotColor} flex-shrink-0`} />
-              {bullet}
-            </span>
+            <motion.li
+              key={i}
+              initial={{ opacity: 0, x: -10 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, delay: 0.1 * i }}
+              className="flex items-start gap-2.5"
+            >
+              <div className={`mt-1.5 w-1.5 h-1.5 rounded-full ${section.dotColor} flex-shrink-0`} />
+              <span className="text-sm text-foreground/70">{bullet}</span>
+            </motion.li>
           ))}
-        </div>
+        </ul>
+
+        <Link href={section.demoPath}>
+          <Button variant="outline" className="gap-2" data-testid={`button-demo-${section.id}`}>
+            See {section.label} in action
+            <ArrowRight className="h-4 w-4" />
+          </Button>
+        </Link>
       </motion.div>
 
-      {/* Full-width video */}
+      {/* Media Side — large video (2/3 of width) */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.6, delay: 0.1 }}
-        className="flex-1 min-h-0"
+        initial={{ opacity: 0, x: isTextLeft ? 30 : -30 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.6, delay: 0.15 }}
+        className={`${isTextLeft ? "lg:order-2" : "lg:order-1"} flex items-center`}
       >
-        <div className={`relative w-full h-full rounded-xl border ${section.accentBorder} bg-card backdrop-blur-sm overflow-hidden shadow-lg`}>
+        <div className={`relative w-full rounded-xl border ${section.accentBorder} bg-card backdrop-blur-sm overflow-hidden shadow-lg`} style={{ aspectRatio: "16 / 10" }}>
           {section.demoVideo ? (
             <video
               autoPlay
@@ -450,14 +465,6 @@ function StandardSection({
           )}
           <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientLight} opacity-15 dark:hidden pointer-events-none`} />
           <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientDark} opacity-10 hidden dark:block pointer-events-none`} />
-          <div className="absolute bottom-3 right-3 z-10">
-            <Link href={section.demoPath}>
-              <Button variant="outline" className="gap-2 backdrop-blur-md bg-background/60" data-testid={`button-demo-${section.id}`}>
-                See {section.label} in action
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
-          </div>
         </div>
       </motion.div>
     </div>
