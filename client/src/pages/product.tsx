@@ -27,10 +27,10 @@ import videoTopLeft from "@assets/video_top_left_1770560098663.mp4";
 import videoTopRight from "@assets/video_top_right_1770560098663.mp4";
 import videoBottomLeft from "@assets/video_bottom_left_1770560098662.mp4";
 import videoBottomRight from "@assets/video_bottom_right_1770560098663.mp4";
-import demoHeatmap from "@assets/heatmap-video-1770650017893_1770681718527.mp4";
-import demoPulses from "@assets/pulse-video-1770657717281_1770681738997.mp4";
-import demoInbox from "@assets/inbox-video-1770681864579_1770681877136.mp4";
-import demoInsights from "@assets/inbox-video-1770693866265_1770694060098.mp4";
+import demoHeatmap from "@assets/Product_-_Heatmap_1770754917662.mp4";
+import demoPulses from "@assets/Product_-_Pulse_1770755298052.mp4";
+import demoInsights from "@assets/Product_-_Pulse_-_Insight_1770754917662.mp4";
+import demoInbox from "@assets/Product_-_Inbox_1770754917662.mp4";
 
 const sections = [
   {
@@ -56,7 +56,7 @@ const sections = [
     mediaLabel: "Video: Heatmap Demo",
     mediaDescription: "Interactive heatmap showing team performance across departments",
     backgroundVideo: videoTopLeft,
-    demoVideo: demoPulses,
+    demoVideo: demoHeatmap,
     demoPath: "/demo?view=reports/heatmap",
   },
   {
@@ -82,7 +82,7 @@ const sections = [
     mediaLabel: "Video: Pulse Survey Experience",
     mediaDescription: "Pulse selection interface and resulting report dashboard",
     backgroundVideo: videoTopRight,
-    demoVideo: demoHeatmap,
+    demoVideo: demoPulses,
     demoPath: "/demo?view=reports/pulses",
   },
   {
