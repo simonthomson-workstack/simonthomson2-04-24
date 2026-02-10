@@ -214,8 +214,8 @@ export function ROICalculator() {
           viewport={{ once: true }}
           className="text-center mb-10"
         >
-          <Badge variant="secondary" className="mb-4">Problem</Badge>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">The cost of disconnected people</h2>
+          <Badge variant="secondary" className="mb-4">ROI</Badge>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4"><span className="text-primary">Problem statement:</span> the cost of disconnection</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             See how Everperform can transform people costs into measurable returns for your organisation.
           </p>
