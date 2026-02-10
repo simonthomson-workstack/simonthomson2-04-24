@@ -309,7 +309,7 @@ export default function Product() {
             <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientLight} opacity-60 dark:hidden`} />
             <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientDark} opacity-40 hidden dark:block`} />
 
-            <div className={`relative w-full ${section.layout === "full" ? "max-w-7xl mx-auto px-4 md:px-8 lg:px-12 h-full overflow-y-auto py-6" : "h-full"}`}>
+            <div className={`relative w-full max-w-7xl mx-auto px-4 md:px-8 lg:px-12 ${section.layout === "full" ? "h-full overflow-y-auto py-6" : "py-12 md:py-0"}`}>
               {section.layout === "full" ? (
                 <PerformanceSection section={section} />
               ) : (
@@ -382,87 +382,91 @@ function StandardSection({
   section: (typeof sections)[0];
   index: number;
 }) {
-  const videoOnLeft = index % 2 === 0;
+  const isTextLeft = section.layout === "text-left";
 
   return (
-    <div className="relative h-full w-full overflow-visible flex items-center justify-center">
-      {/* Video — larger, centered */}
-      <div className="relative w-[85%] md:w-[80%]">
-        {/* Video container */}
-        <div className="rounded-2xl overflow-hidden border border-border/30 bg-black/5 dark:bg-white/5 shadow-2xl">
+    <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 items-center h-full py-8 lg:py-12">
+      {/* Text Side — compact */}
+      <motion.div
+        initial={{ opacity: 0, x: isTextLeft ? -30 : 30 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{ duration: 0.6 }}
+        className={`lg:w-[30%] flex-shrink-0 ${isTextLeft ? "lg:order-1" : "lg:order-2"}`}
+      >
+        <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${section.accentBg} ${section.accentBorder} border mb-4`}>
+          <section.icon className={`h-3.5 w-3.5 ${section.accentColor}`} />
+          <span className={`text-xs font-medium ${section.accentColor}`}>{section.label}</span>
+        </div>
+
+        <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-3 leading-[1.1]" data-testid={`text-title-${section.id}`}>
+          {section.title}
+        </h2>
+
+        <p className="text-sm md:text-base text-muted-foreground mb-4 leading-relaxed">
+          {section.description}
+        </p>
+
+        <ul className="space-y-2 mb-5">
+          {section.bullets.map((bullet, i) => (
+            <motion.li
+              key={i}
+              initial={{ opacity: 0, x: -10 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, delay: 0.1 * i }}
+              className="flex items-start gap-2.5"
+            >
+              <div className={`mt-1.5 w-1.5 h-1.5 rounded-full ${section.dotColor} flex-shrink-0`} />
+              <span className="text-sm text-foreground/70">{bullet}</span>
+            </motion.li>
+          ))}
+        </ul>
+
+        <Link href={section.demoPath}>
+          <Button variant="outline" className="gap-2" data-testid={`button-demo-${section.id}`}>
+            See {section.label} in action
+            <ArrowRight className="h-4 w-4" />
+          </Button>
+        </Link>
+      </motion.div>
+
+      {/* Media Side — fills available height */}
+      <motion.div
+        initial={{ opacity: 0, x: isTextLeft ? 30 : -30 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.6, delay: 0.15 }}
+        className={`${isTextLeft ? "lg:order-2" : "lg:order-1"} flex-1 min-w-0 h-full flex items-center`}
+      >
+        <div className={`relative w-full h-full max-h-[75vh] rounded-xl border ${section.accentBorder} bg-card backdrop-blur-sm overflow-hidden shadow-lg`}>
           {section.demoVideo ? (
             <video
               autoPlay
               loop
               muted
               playsInline
-              className="w-full h-auto block"
+              className="absolute inset-0 w-full h-full object-contain"
               src={section.demoVideo}
               data-testid={`video-demo-${section.id}`}
             />
           ) : (
-            <div className="aspect-video flex items-center justify-center">
-              <div className={`p-6 rounded-xl ${section.accentBg}`}>
-                <Play className={`h-12 w-12 ${section.accentColor}`} />
+            <div className="absolute inset-0 flex flex-col items-center justify-center p-6 md:p-8 text-center">
+              <div className={`p-4 rounded-xl ${section.accentBg} mb-4`}>
+                <Play className={`h-8 w-8 ${section.accentColor}`} />
               </div>
+              <p className={`text-sm font-semibold ${section.accentColor} mb-1`} data-testid={`text-media-label-${section.id}`}>
+                {section.mediaLabel}
+              </p>
+              <p className="text-xs text-muted-foreground max-w-xs">
+                {section.mediaDescription}
+              </p>
             </div>
           )}
+          <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientLight} opacity-15 dark:hidden pointer-events-none`} />
+          <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientDark} opacity-10 hidden dark:block pointer-events-none`} />
         </div>
-
-        {/* Main info card — straddles the bottom edge */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
-          className={`absolute -bottom-8 md:-bottom-10 z-10 ${videoOnLeft ? "-right-4 md:-right-8" : "-left-4 md:-left-8"} max-w-xs md:max-w-sm`}
-        >
-          <div className="rounded-xl bg-background/85 dark:bg-background/75 backdrop-blur-2xl border border-border/50 shadow-2xl p-3 md:p-4">
-            <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${section.accentBg} border ${section.accentBorder} mb-2`}>
-              <section.icon className={`h-3.5 w-3.5 ${section.accentColor}`} />
-              <span className={`text-xs font-medium ${section.accentColor}`}>{section.label}</span>
-            </div>
-
-            <h2 className="text-base md:text-lg lg:text-xl font-bold text-foreground mb-1 leading-[1.15]" data-testid={`text-title-${section.id}`}>
-              {section.title}
-            </h2>
-
-            <p className="text-xs text-muted-foreground mb-2.5 leading-relaxed line-clamp-2">
-              {section.description}
-            </p>
-
-            <Link href={section.demoPath}>
-              <Button size="sm" className="gap-2" data-testid={`button-demo-${section.id}`}>
-                See {section.label} in action
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Button>
-            </Link>
-          </div>
-        </motion.div>
-
-        {/* Bullet cards — straddle the top edge, opposite corner */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className={`absolute -top-4 md:-top-6 z-10 ${videoOnLeft ? "-left-4 md:-left-6" : "-right-4 md:-right-6"} hidden lg:flex flex-col gap-1.5`}
-        >
-          {section.bullets.map((bullet, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, x: videoOnLeft ? -20 : 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.3, delay: 0.3 + 0.08 * i }}
-              className="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-background/85 dark:bg-background/75 backdrop-blur-2xl border border-border/50 shadow-xl"
-            >
-              <div className={`w-2 h-2 rounded-full ${section.dotColor} flex-shrink-0`} />
-              <span className="text-xs font-medium text-foreground">{bullet}</span>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
+      </motion.div>
     </div>
   );
 }
