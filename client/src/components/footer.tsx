@@ -1,6 +1,4 @@
 import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import {
   Linkedin,
@@ -10,13 +8,7 @@ import {
   Mail,
   MapPin,
   Phone,
-  ArrowRight,
-  Loader2,
 } from "lucide-react";
-import { useState } from "react";
-import { useToast } from "@/hooks/use-toast";
-import { useMutation } from "@tanstack/react-query";
-import { apiRequest, queryClient } from "@/lib/queryClient";
 import posthog from 'posthog-js';
 
 const footerLinks = {
@@ -57,82 +49,9 @@ const footerLinks = {
 };
 
 export function Footer() {
-  const [email, setEmail] = useState("");
-  const { toast } = useToast();
-
-  const mutation = useMutation({
-    mutationFn: async (emailAddress: string) => {
-      return apiRequest("POST", "/api/newsletter", { email: emailAddress });
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/newsletter"] });
-      toast({
-        title: "Subscribed!",
-        description: "You'll receive our latest insights and updates.",
-      });
-      setEmail("");
-    },
-    onError: () => {
-      toast({
-        title: "Subscription failed",
-        description: "Please try again later.",
-        variant: "destructive",
-      });
-    },
-  });
-
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email) return;
-    posthog.capture('newsletter_subscribed', { email_domain: email.split('@')[1] });
-    mutation.mutate(email);
-  };
-
   return (
     <footer className="bg-card/80 backdrop-blur-sm border-t border-border/50">
       <div className="container px-4 md:px-6 py-12 md:py-16">
-        {/* Newsletter Section */}
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-12">
-          <div className="max-w-md">
-            <h3 className="text-xl font-semibold mb-2">
-              Stay ahead with workforce intelligence
-            </h3>
-            <p className="text-muted-foreground">
-              Get the latest insights on performance, wellbeing, and compliance
-              delivered to your inbox.
-            </p>
-          </div>
-          <form
-            onSubmit={handleNewsletterSubmit}
-            className="flex gap-2 w-full max-w-md"
-          >
-            <Input
-              type="email"
-              placeholder="Enter your email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="flex-1"
-              data-testid="input-newsletter-email"
-            />
-            <Button
-              type="submit"
-              disabled={mutation.isPending}
-              data-testid="button-newsletter-submit"
-            >
-              {mutation.isPending ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <>
-                  Subscribe
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </>
-              )}
-            </Button>
-          </form>
-        </div>
-
-        <Separator className="mb-12" />
-
         {/* Links Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
           {/* Brand Column */}
