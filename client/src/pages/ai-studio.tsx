@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
+import { IntegrationsSection } from "@/components/integrations-section";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -252,6 +253,8 @@ export default function AIStudio() {
           </div>
         </div>
       </section>
+
+      <IntegrationsSection />
 
       {/* Use Cases */}
       <section className="py-20">

@@ -12,7 +12,6 @@ import { FeaturesSection } from "@/components/features-section";
 import { IndustriesSection } from "@/components/industries-section";
 import { ROICalculator } from "@/components/roi-calculator";
 import { TestimonialsSection } from "@/components/testimonials-section";
-import { IntegrationsSection } from "@/components/integrations-section";
 import { CTASection } from "@/components/cta-section";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { useTheme } from "@/components/theme-provider";
@@ -153,7 +152,6 @@ export default function Home() {
         <FeaturesSection />
         <IndustriesSection />
         <TestimonialsSection />
-        <IntegrationsSection />
         <CTASection />
       </main>
       <Footer />
