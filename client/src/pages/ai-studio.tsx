@@ -204,6 +204,8 @@ export default function AIStudio() {
         </div>
       </section>
 
+      <IntegrationsSection />
+
       {/* Automation Categories */}
       <section className="py-20 bg-muted/30">
         <div className="container px-4 md:px-6">
@@ -253,8 +255,6 @@ export default function AIStudio() {
           </div>
         </div>
       </section>
-
-      <IntegrationsSection />
 
       {/* Use Cases */}
       <section className="py-20">
