@@ -84,7 +84,7 @@ function AnimatedNodesBackground() {
             ctx.beginPath();
             ctx.moveTo(nodeA.x, nodeA.y);
             ctx.lineTo(nodeB.x, nodeB.y);
-            ctx.strokeStyle = `rgba(220, 38, 38, ${opacity})`;
+            ctx.strokeStyle = `rgba(56, 49, 250, ${opacity})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -94,7 +94,7 @@ function AnimatedNodesBackground() {
       nodes.forEach((node) => {
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(220, 38, 38, 0.6)";
+        ctx.fillStyle = "rgba(56, 49, 250, 0.6)";
         ctx.fill();
       });
 
@@ -243,7 +243,7 @@ export function StatsSection() {
                 >
                   <div className={`text-4xl md:text-5xl font-bold mb-2 ${
                     index === 0 ? "text-destructive" : 
-                    index === 3 ? "text-emerald-400" : ""
+                    index === 3 ? "text-primary" : ""
                   }`}>
                     <AnimatedNumber 
                       value={stat.value} 

@@ -40,7 +40,7 @@ const serviceGroups = [
     subtitle: "Personalized Growth Programs",
     description: "Transform individuals and teams with tailored coaching programs that build sustainable performance, resilience, and leadership capability.",
     icon: Users,
-    color: "from-blue-500 to-cyan-500",
+    color: "from-primary to-accent",
     services: [
       {
         name: "Executive Coaching",
@@ -78,7 +78,7 @@ const serviceGroups = [
     subtitle: "Experiential Learning Programs",
     description: "Practical, evidence-based training delivered by facilitators with lived experience. Our programs leave participants empowered with tools they can use immediately.",
     icon: GraduationCap,
-    color: "from-purple-500 to-pink-500",
+    color: "from-primary to-primary/70",
     services: [
       {
         name: "Know Your Limits Masterclass",
@@ -131,7 +131,7 @@ const serviceGroups = [
     subtitle: "Strategic Guidance & Thought Leadership",
     description: "Access expert advisory services, compelling keynote speakers, and strategic consulting to drive culture change and elevate your organization's approach to people, performance, and wellbeing.",
     icon: Mic2,
-    color: "from-amber-500 to-orange-500",
+    color: "from-accent to-accent/70",
     services: [
       {
         name: "Keynote Speaking",
@@ -361,7 +361,7 @@ export default function Development() {
                       <div className="space-y-2">
                         {service.features.map((feature) => (
                           <div key={feature} className="flex items-center gap-2 text-sm">
-                            <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0" />
+                            <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
                             <span>{feature}</span>
                           </div>
                         ))}
@@ -469,7 +469,7 @@ export default function Development() {
                   <CardContent className="p-6">
                     <div className="flex gap-1 mb-4">
                       {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                        <Star key={i} className="w-4 h-4 fill-primary text-primary" />
                       ))}
                     </div>
                     <p className="text-sm italic mb-4">"{testimonial.quote}"</p>
@@ -641,9 +641,9 @@ export default function Development() {
             viewport={{ once: true }}
             className="max-w-2xl mx-auto mt-12"
           >
-            <Card className="border-amber-500/30 bg-amber-500/5">
+            <Card className="border-accent/30 bg-accent/5">
               <CardContent className="p-4 flex items-center gap-3">
-                <Calendar className="w-5 h-5 text-amber-500 shrink-0" />
+                <Calendar className="w-5 h-5 text-accent shrink-0" />
                 <p className="text-sm">
                   <strong>Please note:</strong> September and October book quickly due to R U OK? Day and Mental Health Awareness Month. 
                   Plan ahead to secure your preferred dates.

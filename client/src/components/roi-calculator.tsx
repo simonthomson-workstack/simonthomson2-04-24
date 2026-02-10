@@ -583,7 +583,7 @@ export function ROICalculator() {
                     subLabel="40% fewer departures"
                     value={regrettableSavings}
                     maxValue={maxSaving}
-                    colorClass="text-amber-500"
+                    colorClass="text-accent"
                     icon={UserMinus}
                     delay={0.2}
                     testId="text-regrettable-savings"

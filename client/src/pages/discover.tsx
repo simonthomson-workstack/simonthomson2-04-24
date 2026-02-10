@@ -57,8 +57,8 @@ const personas: Record<Exclude<Persona, null>, PersonaData> = {
     title: "HR Leader",
     subtitle: "Chief People Officer, HR Director, Head of People & Culture",
     icon: Users,
-    color: "text-violet-500",
-    gradient: "from-violet-500/20 to-purple-500/20",
+    color: "text-primary",
+    gradient: "from-primary/20 to-primary/10",
     pillars: [
       {
         title: "Talent Optimization",
@@ -92,8 +92,8 @@ const personas: Record<Exclude<Persona, null>, PersonaData> = {
     title: "Board Director",
     subtitle: "Non-Executive Director, Board Member, Audit Committee Chair",
     icon: Building2,
-    color: "text-blue-500",
-    gradient: "from-blue-500/20 to-cyan-500/20",
+    color: "text-primary",
+    gradient: "from-primary/20 to-accent/20",
     pillars: [
       {
         title: "Strategic Oversight",
@@ -127,8 +127,8 @@ const personas: Record<Exclude<Persona, null>, PersonaData> = {
     title: "People Manager",
     subtitle: "Team Lead, Department Manager, Operations Manager",
     icon: UserCheck,
-    color: "text-emerald-500",
-    gradient: "from-emerald-500/20 to-teal-500/20",
+    color: "text-accent",
+    gradient: "from-accent/20 to-accent/10",
     pillars: [
       {
         title: "Team Productivity",
@@ -242,7 +242,7 @@ export default function Discover() {
         >
           <div className="absolute top-20 left-10 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
           <div className="absolute bottom-20 right-10 w-80 h-80 bg-accent/5 rounded-full blur-3xl" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-violet-500/3 rounded-full blur-3xl" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/[0.03] rounded-full blur-3xl" />
         </motion.div>
 
         <div className="container px-4 md:px-6 py-12 relative">
@@ -392,7 +392,7 @@ function PillarJourney({
   completedPillars: number[];
 }) {
   const pillar = persona.pillars[pillarIndex];
-  const pillarColors = ["from-violet-500 to-purple-600", "from-rose-500 to-pink-600", "from-blue-500 to-cyan-600"];
+  const pillarColors = ["from-primary to-primary/80", "from-accent to-accent/80", "from-primary/80 to-accent"];
   
   return (
     <motion.div
@@ -459,14 +459,14 @@ function PillarJourney({
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
         >
-          <Card className="border-emerald-500/20 bg-emerald-500/5 shadow-soft">
+          <Card className="border-accent/20 bg-accent/5 shadow-soft">
             <CardContent className="p-6">
               <div className="flex items-start gap-4 mb-6">
-                <div className="w-12 h-12 rounded-lg bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
-                  <Zap className="w-6 h-6 text-emerald-500" />
+                <div className="w-12 h-12 rounded-lg bg-accent/20 flex items-center justify-center flex-shrink-0">
+                  <Zap className="w-6 h-6 text-accent" />
                 </div>
                 <div>
-                  <Badge className="mb-2 bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border-emerald-500/30">The Solution</Badge>
+                  <Badge className="mb-2 bg-accent/20 text-accent border-accent/30">The Solution</Badge>
                   <p className="text-lg">{pillar.solution}</p>
                 </div>
               </div>
@@ -744,8 +744,8 @@ function ConvergenceReveal({ selectedPersona, onRestart }: { selectedPersona: Pe
                 className="flex items-center gap-4 p-4 rounded-lg bg-card/50 border border-border/50 hover-elevate transition-default"
                 whileHover={{ scale: 1.02 }}
               >
-                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-violet-500/20 to-violet-500/5 flex items-center justify-center flex-shrink-0">
-                  <BarChart3 className="w-6 h-6 text-violet-500" />
+                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center flex-shrink-0">
+                  <BarChart3 className="w-6 h-6 text-primary" />
                 </div>
                 <div>
                   <p className="font-medium text-sm">Data-Driven Insights</p>
@@ -757,8 +757,8 @@ function ConvergenceReveal({ selectedPersona, onRestart }: { selectedPersona: Pe
                 className="flex items-center gap-4 p-4 rounded-lg bg-card/50 border border-border/50 hover-elevate transition-default"
                 whileHover={{ scale: 1.02 }}
               >
-                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-rose-500/20 to-rose-500/5 flex items-center justify-center flex-shrink-0">
-                  <Users className="w-6 h-6 text-rose-500" />
+                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-accent/20 to-accent/5 flex items-center justify-center flex-shrink-0">
+                  <Users className="w-6 h-6 text-accent" />
                 </div>
                 <div>
                   <p className="font-medium text-sm">Employee Experience</p>
@@ -770,8 +770,8 @@ function ConvergenceReveal({ selectedPersona, onRestart }: { selectedPersona: Pe
                 className="flex items-center gap-4 p-4 rounded-lg bg-card/50 border border-border/50 hover-elevate transition-default"
                 whileHover={{ scale: 1.02 }}
               >
-                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-500/20 to-blue-500/5 flex items-center justify-center flex-shrink-0">
-                  <Network className="w-6 h-6 text-blue-500" />
+                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center flex-shrink-0">
+                  <Network className="w-6 h-6 text-primary" />
                 </div>
                 <div>
                   <p className="font-medium text-sm">Connected Context</p>

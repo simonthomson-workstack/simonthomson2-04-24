@@ -106,7 +106,7 @@ export function TestimonialsSection() {
                 {/* Quote content */}
                 <div className="flex items-center gap-1 mb-3">
                   {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="h-3.5 w-3.5 fill-yellow-500 text-yellow-500" />
+                    <Star key={i} className="h-3.5 w-3.5 fill-primary text-primary" />
                   ))}
                 </div>
                 

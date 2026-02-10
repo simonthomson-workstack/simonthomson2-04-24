@@ -65,67 +65,67 @@ const metricCombinations = [
 ];
 
 const gauges = [
-  { value: "82%", label: "Utilisation", sub: "Target: 78%", color: "text-blue-500", stroke: "#3b82f6", offset: 42.7 },
-  { value: "7.2", label: "EP Score", sub: "↓ 0.4 this month", color: "text-teal-500", stroke: "#14b8a6", offset: 64.1 },
-  { value: "3", label: "At Risk", sub: "of 24 people", color: "text-amber-500", stroke: "#f59e0b", offset: 160 },
-  { value: "85%", label: "Target Progress", sub: "YTD billable hrs", color: "text-green-500", stroke: "#22c55e", offset: 32 },
-  { value: "4.2", label: "Avg Sick Days", sub: "Per person / qtr", color: "text-red-500", stroke: "#ef4444", offset: 150 },
+  { value: "82%", label: "Utilisation", sub: "Target: 78%", color: "text-primary", stroke: "#3b82f6", offset: 42.7 },
+  { value: "7.2", label: "EP Score", sub: "↓ 0.4 this month", color: "text-accent", stroke: "#14b8a6", offset: 64.1 },
+  { value: "3", label: "At Risk", sub: "of 24 people", color: "text-primary/70", stroke: "#f59e0b", offset: 160 },
+  { value: "85%", label: "Target Progress", sub: "YTD billable hrs", color: "text-accent", stroke: "#22c55e", offset: 32 },
+  { value: "4.2", label: "Avg Sick Days", sub: "Per person / qtr", color: "text-destructive", stroke: "#ef4444", offset: 150 },
 ];
 
 const quadrantDots = [
-  { color: "bg-red-500", top: "18%", left: "72%", size: 18, tip: "Sarah M. — 112% target, WB 8.1 → declining" },
-  { color: "bg-red-500", top: "12%", left: "82%", size: 15, tip: "James K. — 118% target, 52hr avg week" },
-  { color: "bg-red-500", top: "22%", left: "88%", size: 20, tip: "Priya S. — 125% target, WB dropped 2.1 pts" },
-  { color: "bg-red-500", top: "8%", left: "76%", size: 14, tip: "Tom R. — 105% target, 3 sick days this month" },
-  { color: "bg-amber-500", top: "15%", left: "18%", size: 15, tip: "Alex D. — 62% target, WB 8.4, low engagement" },
-  { color: "bg-amber-500", top: "20%", left: "28%", size: 16, tip: "Lisa T. — 58% target, WB 7.9, role clarity low" },
-  { color: "bg-amber-500", top: "10%", left: "14%", size: 14, tip: "Mark W. — 55% target, WB 8.8, overqualified" },
-  { color: "bg-orange-500", top: "78%", left: "15%", size: 18, tip: "Chris B. — 45% target, WB 3.2, no actions taken" },
-  { color: "bg-orange-500", top: "85%", left: "22%", size: 15, tip: "Emma L. — 52% target, WB 4.1, leave increasing" },
-  { color: "bg-orange-500", top: "72%", left: "30%", size: 16, tip: "David H. — 60% target, WB 4.8, flagged twice" },
-  { color: "bg-purple-500", top: "75%", left: "78%", size: 16, tip: "Rachel N. — 98% target, WB 4.5, overtime 12hr/wk" },
-  { color: "bg-purple-500", top: "82%", left: "85%", size: 19, tip: "Jordan P. — 106% target, WB 3.8, 'struggling' flag" },
-  { color: "bg-purple-500", top: "68%", left: "72%", size: 15, tip: "Nina F. — 92% target, WB 5.1, no leave taken" },
-  { color: "bg-green-500", top: "42%", left: "48%", size: 15, tip: "Sam R. — 88% target, WB 7.4, stable" },
-  { color: "bg-green-500", top: "38%", left: "55%", size: 14, tip: "Kate M. — 92% target, WB 7.8, improving" },
-  { color: "bg-green-500", top: "45%", left: "42%", size: 16, tip: "Ben C. — 85% target, WB 7.1, engaged" },
-  { color: "bg-green-500", top: "48%", left: "58%", size: 15, tip: "Amy W. — 95% target, WB 7.6, thriving" },
-  { color: "bg-green-500", top: "35%", left: "50%", size: 13, tip: "Ryan J. — 82% target, WB 8.0, balanced" },
+  { color: "bg-destructive", top: "18%", left: "72%", size: 18, tip: "Sarah M. — 112% target, WB 8.1 → declining" },
+  { color: "bg-destructive", top: "12%", left: "82%", size: 15, tip: "James K. — 118% target, 52hr avg week" },
+  { color: "bg-destructive", top: "22%", left: "88%", size: 20, tip: "Priya S. — 125% target, WB dropped 2.1 pts" },
+  { color: "bg-destructive", top: "8%", left: "76%", size: 14, tip: "Tom R. — 105% target, 3 sick days this month" },
+  { color: "bg-primary/60", top: "15%", left: "18%", size: 15, tip: "Alex D. — 62% target, WB 8.4, low engagement" },
+  { color: "bg-primary/60", top: "20%", left: "28%", size: 16, tip: "Lisa T. — 58% target, WB 7.9, role clarity low" },
+  { color: "bg-primary/60", top: "10%", left: "14%", size: 14, tip: "Mark W. — 55% target, WB 8.8, overqualified" },
+  { color: "bg-destructive/70", top: "78%", left: "15%", size: 18, tip: "Chris B. — 45% target, WB 3.2, no actions taken" },
+  { color: "bg-destructive/70", top: "85%", left: "22%", size: 15, tip: "Emma L. — 52% target, WB 4.1, leave increasing" },
+  { color: "bg-destructive/70", top: "72%", left: "30%", size: 16, tip: "David H. — 60% target, WB 4.8, flagged twice" },
+  { color: "bg-primary", top: "75%", left: "78%", size: 16, tip: "Rachel N. — 98% target, WB 4.5, overtime 12hr/wk" },
+  { color: "bg-primary", top: "82%", left: "85%", size: 19, tip: "Jordan P. — 106% target, WB 3.8, 'struggling' flag" },
+  { color: "bg-primary", top: "68%", left: "72%", size: 15, tip: "Nina F. — 92% target, WB 5.1, no leave taken" },
+  { color: "bg-accent", top: "42%", left: "48%", size: 15, tip: "Sam R. — 88% target, WB 7.4, stable" },
+  { color: "bg-accent", top: "38%", left: "55%", size: 14, tip: "Kate M. — 92% target, WB 7.8, improving" },
+  { color: "bg-accent", top: "45%", left: "42%", size: 16, tip: "Ben C. — 85% target, WB 7.1, engaged" },
+  { color: "bg-accent", top: "48%", left: "58%", size: 15, tip: "Amy W. — 95% target, WB 7.6, thriving" },
+  { color: "bg-accent", top: "35%", left: "50%", size: 13, tip: "Ryan J. — 82% target, WB 8.0, balanced" },
 ];
 
 const scatterDots = [
-  { color: "bg-red-500", left: "78%", top: "15%", size: 15, tip: "J. Kim — 118%, WB 8.6 ↓" },
-  { color: "bg-red-500", left: "82%", top: "22%", size: 16, tip: "S. Martinez — 112%, WB 7.8 ↓↓" },
-  { color: "bg-red-500", left: "88%", top: "18%", size: 16, tip: "P. Shah — 125%, WB 8.2 ↓" },
-  { color: "bg-red-500", left: "75%", top: "28%", size: 18, tip: "T. Roberts — 108%, WB 7.2 ↓↓↓" },
-  { color: "bg-red-500", left: "85%", top: "12%", size: 15, tip: "A. Chen — 130%, WB 8.8 ↓" },
-  { color: "bg-red-500", left: "92%", top: "25%", size: 14, tip: "M. O'Brien — 128%, WB 7.5 ↓↓" },
-  { color: "bg-purple-500", left: "76%", top: "65%", size: 16, tip: "R. Nguyen — 98%, WB 4.5" },
-  { color: "bg-purple-500", left: "82%", top: "72%", size: 15, tip: "J. Park — 106%, WB 3.8" },
-  { color: "bg-purple-500", left: "72%", top: "60%", size: 18, tip: "N. Foster — 92%, WB 5.1" },
-  { color: "bg-purple-500", left: "86%", top: "68%", size: 14, tip: "L. Thompson — 110%, WB 4.2" },
-  { color: "bg-amber-500", left: "18%", top: "15%", size: 15, tip: "A. Davis — 42%, WB 8.4" },
-  { color: "bg-amber-500", left: "22%", top: "20%", size: 16, tip: "L. Turner — 48%, WB 7.9" },
-  { color: "bg-amber-500", left: "14%", top: "10%", size: 14, tip: "M. Walker — 35%, WB 8.8" },
-  { color: "bg-amber-500", left: "26%", top: "25%", size: 15, tip: "B. Lee — 55%, WB 7.6" },
-  { color: "bg-orange-500", left: "16%", top: "78%", size: 16, tip: "C. Brown — 38%, WB 3.2" },
-  { color: "bg-orange-500", left: "22%", top: "85%", size: 15, tip: "E. Lewis — 45%, WB 2.8" },
-  { color: "bg-orange-500", left: "28%", top: "72%", size: 18, tip: "D. Harris — 52%, WB 4.1" },
-  { color: "bg-orange-500", left: "12%", top: "82%", size: 14, tip: "F. Young — 30%, WB 2.5" },
-  { color: "bg-orange-500", left: "30%", top: "80%", size: 15, tip: "G. King — 48%, WB 3.6" },
-  { color: "bg-green-500", left: "48%", top: "32%", size: 14, tip: "K. Morris — 78%, WB 7.4" },
-  { color: "bg-green-500", left: "55%", top: "28%", size: 15, tip: "S. Rogers — 85%, WB 7.8" },
-  { color: "bg-green-500", left: "42%", top: "35%", size: 14, tip: "B. Cooper — 72%, WB 7.1" },
-  { color: "bg-green-500", left: "52%", top: "40%", size: 16, tip: "A. Wilson — 82%, WB 6.8" },
-  { color: "bg-green-500", left: "58%", top: "30%", size: 14, tip: "L. Phillips — 90%, WB 7.6" },
-  { color: "bg-green-500", left: "45%", top: "26%", size: 15, tip: "R. James — 75%, WB 8.0" },
-  { color: "bg-green-500", left: "62%", top: "35%", size: 14, tip: "N. Baker — 92%, WB 7.3" },
-  { color: "bg-green-500", left: "50%", top: "38%", size: 15, tip: "T. Green — 80%, WB 6.9" },
-  { color: "bg-green-500", left: "40%", top: "30%", size: 13, tip: "J. Adams — 70%, WB 7.5" },
-  { color: "bg-green-500", left: "56%", top: "42%", size: 14, tip: "M. Hall — 86%, WB 6.6" },
-  { color: "bg-gray-400", left: "35%", top: "50%", size: 12, tip: "W. Robinson — 65%, WB 5.8" },
-  { color: "bg-gray-400", left: "65%", top: "52%", size: 12, tip: "V. Taylor — 90%, WB 5.5" },
-  { color: "bg-gray-400", left: "38%", top: "55%", size: 12, tip: "U. Clark — 68%, WB 5.2" },
+  { color: "bg-destructive", left: "78%", top: "15%", size: 15, tip: "J. Kim — 118%, WB 8.6 ↓" },
+  { color: "bg-destructive", left: "82%", top: "22%", size: 16, tip: "S. Martinez — 112%, WB 7.8 ↓↓" },
+  { color: "bg-destructive", left: "88%", top: "18%", size: 16, tip: "P. Shah — 125%, WB 8.2 ↓" },
+  { color: "bg-destructive", left: "75%", top: "28%", size: 18, tip: "T. Roberts — 108%, WB 7.2 ↓↓↓" },
+  { color: "bg-destructive", left: "85%", top: "12%", size: 15, tip: "A. Chen — 130%, WB 8.8 ↓" },
+  { color: "bg-destructive", left: "92%", top: "25%", size: 14, tip: "M. O'Brien — 128%, WB 7.5 ↓↓" },
+  { color: "bg-primary", left: "76%", top: "65%", size: 16, tip: "R. Nguyen — 98%, WB 4.5" },
+  { color: "bg-primary", left: "82%", top: "72%", size: 15, tip: "J. Park — 106%, WB 3.8" },
+  { color: "bg-primary", left: "72%", top: "60%", size: 18, tip: "N. Foster — 92%, WB 5.1" },
+  { color: "bg-primary", left: "86%", top: "68%", size: 14, tip: "L. Thompson — 110%, WB 4.2" },
+  { color: "bg-primary/60", left: "18%", top: "15%", size: 15, tip: "A. Davis — 42%, WB 8.4" },
+  { color: "bg-primary/60", left: "22%", top: "20%", size: 16, tip: "L. Turner — 48%, WB 7.9" },
+  { color: "bg-primary/60", left: "14%", top: "10%", size: 14, tip: "M. Walker — 35%, WB 8.8" },
+  { color: "bg-primary/60", left: "26%", top: "25%", size: 15, tip: "B. Lee — 55%, WB 7.6" },
+  { color: "bg-destructive/70", left: "16%", top: "78%", size: 16, tip: "C. Brown — 38%, WB 3.2" },
+  { color: "bg-destructive/70", left: "22%", top: "85%", size: 15, tip: "E. Lewis — 45%, WB 2.8" },
+  { color: "bg-destructive/70", left: "28%", top: "72%", size: 18, tip: "D. Harris — 52%, WB 4.1" },
+  { color: "bg-destructive/70", left: "12%", top: "82%", size: 14, tip: "F. Young — 30%, WB 2.5" },
+  { color: "bg-destructive/70", left: "30%", top: "80%", size: 15, tip: "G. King — 48%, WB 3.6" },
+  { color: "bg-accent", left: "48%", top: "32%", size: 14, tip: "K. Morris — 78%, WB 7.4" },
+  { color: "bg-accent", left: "55%", top: "28%", size: 15, tip: "S. Rogers — 85%, WB 7.8" },
+  { color: "bg-accent", left: "42%", top: "35%", size: 14, tip: "B. Cooper — 72%, WB 7.1" },
+  { color: "bg-accent", left: "52%", top: "40%", size: 16, tip: "A. Wilson — 82%, WB 6.8" },
+  { color: "bg-accent", left: "58%", top: "30%", size: 14, tip: "L. Phillips — 90%, WB 7.6" },
+  { color: "bg-accent", left: "45%", top: "26%", size: 15, tip: "R. James — 75%, WB 8.0" },
+  { color: "bg-accent", left: "62%", top: "35%", size: 14, tip: "N. Baker — 92%, WB 7.3" },
+  { color: "bg-accent", left: "50%", top: "38%", size: 15, tip: "T. Green — 80%, WB 6.9" },
+  { color: "bg-accent", left: "40%", top: "30%", size: 13, tip: "J. Adams — 70%, WB 7.5" },
+  { color: "bg-accent", left: "56%", top: "42%", size: 14, tip: "M. Hall — 86%, WB 6.6" },
+  { color: "bg-muted-foreground", left: "35%", top: "50%", size: 12, tip: "W. Robinson — 65%, WB 5.8" },
+  { color: "bg-muted-foreground", left: "65%", top: "52%", size: 12, tip: "V. Taylor — 90%, WB 5.5" },
+  { color: "bg-muted-foreground", left: "38%", top: "55%", size: 12, tip: "U. Clark — 68%, WB 5.2" },
 ];
 
 const trendCards = [
@@ -134,8 +134,8 @@ const trendCards = [
     icon: Flame,
     count: "6",
     desc: "High performers with declining wellbeing. Averaging 48+ hrs/week with 2+ pulse score drops in 8 weeks.",
-    color: "bg-red-500",
-    textColor: "text-red-500",
+    color: "bg-destructive",
+    textColor: "text-destructive",
     bars: [35, 42, 50, 58, 65, 72, 78, 85, 90, 95, 98, 100],
   },
   {
@@ -143,8 +143,8 @@ const trendCards = [
     icon: Zap,
     count: "4",
     desc: "Wellbeing stable but output significantly below target. Engagement flat or declining. Development gap likely.",
-    color: "bg-amber-500",
-    textColor: "text-amber-500",
+    color: "bg-primary/60",
+    textColor: "text-primary",
     bars: [60, 58, 55, 52, 50, 48, 46, 44, 42, 40, 38, 36],
   },
   {
@@ -152,8 +152,8 @@ const trendCards = [
     icon: LogOut,
     count: "5",
     desc: "Both performance and wellbeing below thresholds. Disengagement pattern. Avg time in this zone before exit: 14 weeks.",
-    color: "bg-orange-500",
-    textColor: "text-orange-500",
+    color: "bg-destructive/70",
+    textColor: "text-destructive",
     bars: [55, 62, 68, 75, 80, 85, 88, 90, 92, 95, 98, 100],
   },
   {
@@ -161,8 +161,8 @@ const trendCards = [
     icon: CheckCircle2,
     count: "38%",
     desc: "Sustainable performers. Target 70–100% with wellbeing above 6.5 and stable or improving trends.",
-    color: "bg-green-500",
-    textColor: "text-green-500",
+    color: "bg-accent",
+    textColor: "text-accent",
     bars: [65, 68, 72, 75, 78, 80, 82, 84, 86, 88, 90, 92],
   },
 ];
@@ -328,14 +328,14 @@ export default function PerformanceIntelligence() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
               >
-                <Card className="p-4 bg-blue-50/50 dark:bg-blue-950/20 border h-full">
+                <Card className="p-4 bg-primary/5 border h-full">
                   <h3 className="text-sm font-bold mb-0.5">Objective Data</h3>
                   <p className="text-xs text-muted-foreground italic mb-2">Factual, measurable, system-generated</p>
                   <div className="space-y-0">
                     {objectiveData.map((item) => (
                       <div key={item.title} className="flex items-start gap-2 py-2 border-b border-border/50 last:border-b-0">
-                        <div className="w-6 h-6 rounded-md bg-blue-500/15 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <item.icon className="w-3 h-3 text-blue-500" />
+                        <div className="w-6 h-6 rounded-md bg-primary/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+                          <item.icon className="w-3 h-3 text-primary" />
                         </div>
                         <div>
                           <h4 className="text-xs font-semibold leading-tight">{item.title}</h4>
@@ -383,14 +383,14 @@ export default function PerformanceIntelligence() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.3 }}
               >
-                <Card className="p-4 bg-teal-50/50 dark:bg-teal-950/20 border h-full">
+                <Card className="p-4 bg-accent/5 border h-full">
                   <h3 className="text-sm font-bold mb-0.5">Subjective Data</h3>
                   <p className="text-xs text-muted-foreground italic mb-2">Sentiment, feeling, human-reported</p>
                   <div className="space-y-0">
                     {subjectiveData.map((item) => (
                       <div key={item.title} className="flex items-start gap-2 py-2 border-b border-border/50 last:border-b-0">
-                        <div className="w-6 h-6 rounded-md bg-teal-500/15 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <item.icon className="w-3 h-3 text-teal-500" />
+                        <div className="w-6 h-6 rounded-md bg-accent/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+                          <item.icon className="w-3 h-3 text-accent" />
                         </div>
                         <div>
                           <h4 className="text-xs font-semibold leading-tight">{item.title}</h4>
@@ -410,7 +410,7 @@ export default function PerformanceIntelligence() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <Card className="p-6 mt-8 bg-teal-50/50 dark:bg-teal-950/20 border-teal-200/50 dark:border-teal-800/30">
+              <Card className="p-6 mt-8 bg-accent/5 border-accent/20">
                 <div className="flex items-center gap-2 mb-3">
                   <Lightbulb className="w-5 h-5 text-primary" />
                   <h4 className="text-sm font-bold text-primary">The Convergence Insight</h4>
@@ -538,9 +538,9 @@ export default function PerformanceIntelligence() {
                 </div>
 
                 {/* Top-left: Boredom */}
-                <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-amber-500/10 dark:bg-amber-500/8 border-b-[3px] border-r-[3px] border-border/40 flex flex-col items-center justify-center p-6 z-[2]">
-                  <Zap className="w-10 h-10 text-amber-500 mb-2" />
-                  <span className="text-base font-bold text-amber-600 dark:text-amber-400">Boredom Risk</span>
+                <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-primary/10 dark:bg-primary/[0.08] border-b-[3px] border-r-[3px] border-border/40 flex flex-col items-center justify-center p-6 z-[2]">
+                  <Zap className="w-10 h-10 text-primary mb-2" />
+                  <span className="text-base font-bold text-primary">Boredom Risk</span>
                   <span className="text-sm text-muted-foreground text-center mt-1 leading-tight">High wellbeing, low output. Underutilised or coasting.</span>
                 </div>
                 {/* Top-right: Burnout */}
@@ -550,15 +550,15 @@ export default function PerformanceIntelligence() {
                   <span className="text-sm text-muted-foreground text-center mt-1 leading-tight">High wellbeing + high output — but for how long?</span>
                 </div>
                 {/* Bottom-left: Resignation */}
-                <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-orange-500/10 dark:bg-orange-500/8 border-r-[3px] border-border/40 flex flex-col items-center justify-center p-6 z-[2]">
-                  <LogOut className="w-10 h-10 text-orange-500 mb-2" />
-                  <span className="text-base font-bold text-orange-600 dark:text-orange-400">Resignation Risk</span>
+                <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-destructive/10 dark:bg-destructive/[0.08] border-r-[3px] border-border/40 flex flex-col items-center justify-center p-6 z-[2]">
+                  <LogOut className="w-10 h-10 text-destructive mb-2" />
+                  <span className="text-base font-bold text-destructive">Resignation Risk</span>
                   <span className="text-sm text-muted-foreground text-center mt-1 leading-tight">Low wellbeing, low output. Disengaged.</span>
                 </div>
                 {/* Bottom-right: Role Risk */}
-                <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-purple-500/10 dark:bg-purple-500/8 flex flex-col items-center justify-center p-6 z-[2]">
-                  <UserX className="w-10 h-10 text-purple-500 mb-2" />
-                  <span className="text-base font-bold text-purple-600 dark:text-purple-400">Role Risk</span>
+                <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-primary/10 dark:bg-primary/[0.08] flex flex-col items-center justify-center p-6 z-[2]">
+                  <UserX className="w-10 h-10 text-primary mb-2" />
+                  <span className="text-base font-bold text-primary">Role Risk</span>
                   <span className="text-sm text-muted-foreground text-center mt-1 leading-tight">Low wellbeing, high output. Unsustainable.</span>
                 </div>
 
@@ -577,9 +577,9 @@ export default function PerformanceIntelligence() {
             <div className="flex flex-wrap gap-5 justify-center mt-6">
               {[
                 { color: "bg-red-500", label: "Burnout Risk" },
-                { color: "bg-amber-500", label: "Boredom Risk" },
-                { color: "bg-orange-500", label: "Resignation Risk" },
-                { color: "bg-purple-500", label: "Role Risk" },
+                { color: "bg-primary/60", label: "Boredom Risk" },
+                { color: "bg-destructive/70", label: "Resignation Risk" },
+                { color: "bg-primary", label: "Role Risk" },
                 { color: "bg-green-500", label: "Optimal" },
               ].map((item) => (
                 <div key={item.label} className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -596,7 +596,7 @@ export default function PerformanceIntelligence() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <Card className="p-6 mt-8 bg-teal-50/50 dark:bg-teal-950/20 border-teal-200/50 dark:border-teal-800/30">
+              <Card className="p-6 mt-8 bg-accent/5 border-accent/20">
                 <div className="flex items-center gap-2 mb-3">
                   <Lightbulb className="w-5 h-5 text-primary" />
                   <h4 className="text-sm font-bold text-primary">The Quadrant Insight</h4>
@@ -669,20 +669,20 @@ export default function PerformanceIntelligence() {
             >
               <Card className="relative h-[600px] p-0 overflow-visible">
                 {/* Quadrant backgrounds */}
-                <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-amber-500/8 dark:bg-amber-500/5 rounded-tl-md z-[1]" />
+                <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-primary/[0.08] dark:bg-primary/5 rounded-tl-md z-[1]" />
                 <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-red-500/8 dark:bg-red-500/5 rounded-tr-md z-[1]" />
-                <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-orange-500/8 dark:bg-orange-500/5 rounded-bl-md z-[1]" />
-                <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-purple-500/8 dark:bg-purple-500/5 rounded-br-md z-[1]" />
+                <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-destructive/[0.08] dark:bg-destructive/5 rounded-bl-md z-[1]" />
+                <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-primary/[0.08] dark:bg-primary/5 rounded-br-md z-[1]" />
 
                 {/* Quadrant divider lines */}
                 <div className="absolute left-0 right-0 top-1/2 h-[2px] bg-border/60 z-[2]" />
                 <div className="absolute top-0 bottom-0 left-1/2 w-[2px] bg-border/60 z-[2]" />
 
                 {/* Quadrant labels */}
-                <span className="absolute top-3 left-4 text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wide z-[3]">Boredom Risk</span>
+                <span className="absolute top-3 left-4 text-xs font-bold text-primary uppercase tracking-wide z-[3]">Boredom Risk</span>
                 <span className="absolute top-3 right-4 text-xs font-bold text-red-600 dark:text-red-400 uppercase tracking-wide z-[3]">Burnout Risk</span>
-                <span className="absolute bottom-10 left-4 text-xs font-bold text-orange-600 dark:text-orange-400 uppercase tracking-wide z-[3]">Resignation Risk</span>
-                <span className="absolute bottom-10 right-4 text-xs font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wide z-[3]">Role Risk</span>
+                <span className="absolute bottom-10 left-4 text-xs font-bold text-destructive uppercase tracking-wide z-[3]">Resignation Risk</span>
+                <span className="absolute bottom-10 right-4 text-xs font-bold text-primary uppercase tracking-wide z-[3]">Role Risk</span>
 
                 {/* Grid lines */}
                 {[20, 40, 60, 80].map((p) => (
@@ -802,7 +802,7 @@ export default function PerformanceIntelligence() {
                     { label: "Target", value: "125%", color: "text-red-500" },
                     { label: "EP Score", value: "6.1 ↓", color: "text-red-500" },
                     { label: "Avg Week", value: "54 hrs", color: "" },
-                    { label: "Sick Leave", value: "6 days", color: "text-amber-500" },
+                    { label: "Sick Leave", value: "6 days", color: "text-primary" },
                   ],
                   insight: "Wellbeing down 2.1 pts in 8 weeks. Workload flagged twice, sick leave doubling. 60% probability of medical leave within 12 weeks.",
                 },
@@ -811,15 +811,15 @@ export default function PerformanceIntelligence() {
                   initials: "JP",
                   name: "Jordan Park",
                   role: "Manager — Advisory",
-                  avatarBg: "bg-purple-500",
+                  avatarBg: "bg-primary",
                   badgeText: "Role Risk",
                   badgeIcon: UserX,
-                  badgeBg: "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300",
-                  accentColor: "text-purple-500",
+                  badgeBg: "bg-primary/10 text-primary",
+                  accentColor: "text-primary",
                   borderColor: "border-t-purple-500",
                   stats: [
                     { label: "Target", value: "106%", color: "" },
-                    { label: "EP Score", value: "3.8 ↓", color: "text-purple-500" },
+                    { label: "EP Score", value: "3.8 ↓", color: "text-primary" },
                     { label: "Leave", value: "0 days", color: "text-red-500" },
                     { label: "Role Clarity", value: "2.4", color: "text-red-500" },
                   ],
@@ -830,16 +830,16 @@ export default function PerformanceIntelligence() {
                   initials: "CB",
                   name: "Chris Barnes",
                   role: "Graduate — Tax",
-                  avatarBg: "bg-orange-500",
+                  avatarBg: "bg-destructive/70",
                   badgeText: "Resignation Risk",
                   badgeIcon: LogOut,
-                  badgeBg: "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300",
-                  accentColor: "text-orange-500",
+                  badgeBg: "bg-destructive/10 text-destructive",
+                  accentColor: "text-destructive",
                   borderColor: "border-t-orange-500",
                   stats: [
-                    { label: "Target", value: "45%", color: "text-orange-500" },
+                    { label: "Target", value: "45%", color: "text-destructive" },
                     { label: "EP Score", value: "3.2 ↓", color: "text-red-500" },
-                    { label: "Engagement", value: "Low", color: "text-orange-500" },
+                    { label: "Engagement", value: "Low", color: "text-destructive" },
                     { label: "Actions", value: "0", color: "text-red-500" },
                   ],
                   insight: "Both performance and wellbeing critically low. No manager actions recorded in 10 weeks. High flight risk — disengagement pattern typical of pre-resignation.",

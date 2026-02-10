@@ -37,12 +37,12 @@ const sections = [
     label: "Heatmap",
     icon: Map,
     layout: "text-left" as const,
-    accentColor: "text-emerald-600 dark:text-emerald-400",
-    accentBg: "bg-emerald-500/10",
-    accentBorder: "border-emerald-500/20",
-    dotColor: "bg-emerald-500 dark:bg-emerald-400",
-    gradientLight: "from-emerald-200/80 via-emerald-100/40 to-transparent",
-    gradientDark: "from-emerald-950/50 via-emerald-900/20 to-transparent",
+    accentColor: "text-accent",
+    accentBg: "bg-accent/10",
+    accentBorder: "border-accent/20",
+    dotColor: "bg-accent",
+    gradientLight: "from-accent/20 via-accent/10 to-transparent",
+    gradientDark: "from-accent/15 via-accent/5 to-transparent",
     title: "See your entire organisation at a glance",
     description:
       "The Heatmap gives you an instant, colour-coded view of performance, wellbeing, and compliance across every team and individual. Spot trends before they become problems, identify high performers, and understand where support is needed most.",
@@ -63,12 +63,12 @@ const sections = [
     label: "Pulse",
     icon: HeartPulse,
     layout: "text-right" as const,
-    accentColor: "text-violet-600 dark:text-violet-400",
-    accentBg: "bg-violet-500/10",
-    accentBorder: "border-violet-500/20",
-    dotColor: "bg-violet-500 dark:bg-violet-400",
-    gradientLight: "from-violet-200/80 via-violet-100/40 to-transparent",
-    gradientDark: "from-violet-950/50 via-violet-900/20 to-transparent",
+    accentColor: "text-primary",
+    accentBg: "bg-primary/10",
+    accentBorder: "border-primary/20",
+    dotColor: "bg-primary",
+    gradientLight: "from-primary/20 via-primary/10 to-transparent",
+    gradientDark: "from-primary/15 via-primary/5 to-transparent",
     title: "Capture the voice of your workforce",
     description:
       "Pulse surveys are short, targeted check-ins that give you a real-time read on how your people are feeling. Select from pre-built pulse templates or create your own, then watch the insights flow into rich, actionable reports.",
@@ -89,12 +89,12 @@ const sections = [
     label: "Insights",
     icon: LineChart,
     layout: "text-left" as const,
-    accentColor: "text-sky-600 dark:text-sky-400",
-    accentBg: "bg-sky-500/10",
-    accentBorder: "border-sky-500/20",
-    dotColor: "bg-sky-500 dark:bg-sky-400",
-    gradientLight: "from-sky-200/80 via-sky-100/40 to-transparent",
-    gradientDark: "from-sky-950/50 via-sky-900/20 to-transparent",
+    accentColor: "text-accent",
+    accentBg: "bg-accent/10",
+    accentBorder: "border-accent/20",
+    dotColor: "bg-accent",
+    gradientLight: "from-accent/20 via-accent/10 to-transparent",
+    gradientDark: "from-accent/15 via-accent/5 to-transparent",
     title: "Discover what the data is really telling you",
     description:
       "Scroll through intelligent reports that surface the insights that matter. Our AI analyses patterns across performance, wellbeing, and compliance data to deliver recommendations you can act on immediately.",
@@ -115,12 +115,12 @@ const sections = [
     label: "Inbox",
     icon: Inbox,
     layout: "text-right" as const,
-    accentColor: "text-amber-600 dark:text-amber-400",
-    accentBg: "bg-amber-500/10",
-    accentBorder: "border-amber-500/20",
-    dotColor: "bg-amber-500 dark:bg-amber-400",
-    gradientLight: "from-amber-200/80 via-amber-100/40 to-transparent",
-    gradientDark: "from-amber-950/50 via-amber-900/20 to-transparent",
+    accentColor: "text-primary",
+    accentBg: "bg-primary/10",
+    accentBorder: "border-primary/20",
+    dotColor: "bg-primary",
+    gradientLight: "from-primary/20 via-primary/10 to-transparent",
+    gradientDark: "from-primary/15 via-primary/5 to-transparent",
     title: "Your command centre for action",
     description:
       "The Inbox brings together everything that needs your attention. Review action items, add issues, track follow-ups, and let the AI guide you through prioritised next steps. Nothing falls through the cracks.",
@@ -141,12 +141,12 @@ const sections = [
     label: "Performance",
     icon: BarChart3,
     layout: "full" as const,
-    accentColor: "text-[hsl(var(--primary))] dark:text-blue-400",
-    accentBg: "bg-[hsl(var(--primary)/0.1)]",
-    accentBorder: "border-[hsl(var(--primary)/0.2)]",
-    dotColor: "bg-[hsl(var(--primary))] dark:bg-blue-400",
-    gradientLight: "from-[hsl(var(--primary)/0.15)] via-[hsl(var(--primary)/0.05)] to-transparent",
-    gradientDark: "from-blue-950/50 via-blue-900/20 to-transparent",
+    accentColor: "text-primary",
+    accentBg: "bg-primary/10",
+    accentBorder: "border-primary/20",
+    dotColor: "bg-primary",
+    gradientLight: "from-primary/15 via-primary/5 to-transparent",
+    gradientDark: "from-primary/15 via-primary/5 to-transparent",
     title: "Where subjective meets objective",
     description:
       "This is where Everperform truly differentiates. Combine how your people feel (pulse data) with hard facts (time, billing, targets, and employee data) to build the complete picture of workforce performance.",
@@ -164,37 +164,37 @@ const performanceDataSources = [
     icon: Clock,
     title: "Time Data",
     items: ["Productive time", "Downtime", "Focus hours", "Meeting load"],
-    color: "text-cyan-600 dark:text-cyan-400",
-    bg: "bg-cyan-500/10",
-    border: "border-cyan-500/20",
-    dotBg: "bg-cyan-500 dark:bg-cyan-400",
+    color: "text-accent",
+    bg: "bg-accent/10",
+    border: "border-accent/20",
+    dotBg: "bg-accent",
   },
   {
     icon: DollarSign,
     title: "Billing Data",
     items: ["Revenue-earning hours", "Internal cost centre", "Client allocation", "Utilisation rate"],
-    color: "text-emerald-600 dark:text-emerald-400",
-    bg: "bg-emerald-500/10",
-    border: "border-emerald-500/20",
-    dotBg: "bg-emerald-500 dark:bg-emerald-400",
+    color: "text-accent",
+    bg: "bg-accent/10",
+    border: "border-accent/20",
+    dotBg: "bg-accent",
   },
   {
     icon: Target,
     title: "Targets Data",
     items: ["Expected output metrics", "e.g. 1,300/1,700 hrs/yr", "Goal completion rate", "Quota attainment"],
-    color: "text-amber-600 dark:text-amber-400",
-    bg: "bg-amber-500/10",
-    border: "border-amber-500/20",
-    dotBg: "bg-amber-500 dark:bg-amber-400",
+    color: "text-primary",
+    bg: "bg-primary/10",
+    border: "border-primary/20",
+    dotBg: "bg-primary",
   },
   {
     icon: Users,
     title: "Employee Data",
     items: ["Availability & FTE", "Sick leave & holidays", "Hours worked", "Overtime tracking"],
-    color: "text-violet-600 dark:text-violet-400",
-    bg: "bg-violet-500/10",
-    border: "border-violet-500/20",
-    dotBg: "bg-violet-500 dark:bg-violet-400",
+    color: "text-primary",
+    bg: "bg-primary/10",
+    border: "border-primary/20",
+    dotBg: "bg-primary",
   },
 ];
 
@@ -320,7 +320,7 @@ export default function Product() {
 
         {/* Final CTA */}
         <div className="h-[calc(100vh-7rem)] flex items-center justify-center relative snap-start snap-always">
-          <div className="absolute inset-0 bg-gradient-to-br from-[hsl(var(--primary)/0.12)] via-violet-200/40 to-transparent dark:from-[hsl(var(--primary)/0.15)] dark:via-violet-950/30 dark:to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/[0.12] via-primary/10 to-transparent dark:from-primary/15 dark:via-primary/[0.08] dark:to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-muted/60 via-transparent to-transparent" />
           <div className="relative text-center px-4 max-w-2xl mx-auto">
             <Badge variant="secondary" className="mb-4" data-testid="badge-product-cta">
@@ -534,7 +534,7 @@ function PerformanceSection({ section }: { section: (typeof sections)[4] }) {
       >
         <div className="h-px flex-1 max-w-[80px] bg-gradient-to-r from-transparent to-border" />
         <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-muted border border-border">
-          <Layers className="h-4 w-4 text-[hsl(var(--primary))]" />
+          <Layers className="h-4 w-4 text-primary" />
           <span className="text-xs font-medium text-muted-foreground">Combined into</span>
         </div>
         <div className="h-px flex-1 max-w-[80px] bg-gradient-to-l from-transparent to-border" />
@@ -547,7 +547,7 @@ function PerformanceSection({ section }: { section: (typeof sections)[4] }) {
         viewport={{ once: true }}
         transition={{ duration: 0.5, delay: 0.4 }}
       >
-        <div className="rounded-xl bg-card border border-[hsl(var(--primary)/0.2)] overflow-hidden max-w-3xl mx-auto" data-testid="card-org-metrics">
+        <div className="rounded-xl bg-card border border-primary/20 overflow-hidden max-w-3xl mx-auto" data-testid="card-org-metrics">
           <div className="px-5 md:px-6 py-4 md:py-5 border-b border-border/60 flex items-center justify-between flex-wrap gap-3">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-[hsl(var(--primary)/0.1)]">
@@ -590,7 +590,7 @@ function PerformanceSection({ section }: { section: (typeof sections)[4] }) {
                   </div>
                 </div>
                 <span className="text-xs md:text-sm text-foreground text-right">{metric.right}</span>
-                <div className={`text-right w-12 text-xs font-semibold px-1.5 py-0.5 rounded-md ${metric.trend.startsWith("-") ? "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10" : "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10"}`}>
+                <div className={`text-right w-12 text-xs font-semibold px-1.5 py-0.5 rounded-md ${metric.trend.startsWith("-") ? "text-accent bg-accent/10" : "text-accent bg-accent/10"}`}>
                   {metric.trend}
                 </div>
               </motion.div>
@@ -599,7 +599,7 @@ function PerformanceSection({ section }: { section: (typeof sections)[4] }) {
           <div className="px-5 md:px-6 py-3 border-t border-border/40 flex items-center justify-between flex-wrap gap-2">
             <span className="text-[10px] text-muted-foreground">AI-powered correlation analysis</span>
             <div className="flex items-center gap-1.5">
-              <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
               <span className="text-[10px] text-muted-foreground">Live data</span>
             </div>
           </div>

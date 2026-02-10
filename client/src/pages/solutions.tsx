@@ -97,7 +97,7 @@ const solutions = [
     description: "Transform HR from a support function to a strategic powerhouse. Get the insights you need to make data-driven people decisions that impact business outcomes.",
     icon: Users,
     image: personaHrLeader,
-    gradient: "from-emerald-500/20 via-teal-500/10 to-cyan-500/20",
+    gradient: "from-primary/20 via-primary/10 to-accent/20",
     accentColor: "emerald",
     benefits: [
       "Real-time visibility into workforce health and engagement",
@@ -124,7 +124,7 @@ const solutions = [
     description: "Fulfil your fiduciary duty with confidence. Get board-ready reports on psychosocial risk, workforce health, and compliance status—all in one dashboard.",
     icon: Building2,
     image: personaBoardDirector,
-    gradient: "from-blue-500/20 via-indigo-500/10 to-violet-500/20",
+    gradient: "from-primary/20 via-accent/10 to-primary/20",
     accentColor: "blue",
     benefits: [
       "Board-level governance dashboards",
@@ -151,7 +151,7 @@ const solutions = [
     description: "Get the real-time insights and recommendations you need to support your team effectively. No more guessing—know exactly when and how to help.",
     icon: Target,
     image: personaPeopleManager,
-    gradient: "from-amber-500/20 via-orange-500/10 to-rose-500/20",
+    gradient: "from-accent/20 via-primary/10 to-accent/20",
     accentColor: "amber",
     benefits: [
       "Real-time team health and engagement visibility",
@@ -178,7 +178,7 @@ const solutions = [
     description: "Stay ahead of WHS regulations with automated monitoring, evidence collection, and audit-ready documentation. Reduce compliance burden while improving outcomes.",
     icon: Shield,
     image: personaCompliance,
-    gradient: "from-purple-500/20 via-fuchsia-500/10 to-pink-500/20",
+    gradient: "from-primary/15 via-accent/10 to-primary/20",
     accentColor: "purple",
     benefits: [
       "Automated psychosocial hazard detection",

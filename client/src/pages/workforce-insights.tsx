@@ -36,10 +36,10 @@ const heroStats = [
 ];
 
 const burnoutByDemographic = [
-  { group: "Gen Z (18-25)", percentage: 85, color: "bg-rose-500" },
-  { group: "Millennials (26-41)", percentage: 81, color: "bg-orange-500" },
-  { group: "Gen X (42-57)", percentage: 75, color: "bg-amber-500" },
-  { group: "Baby Boomers (58+)", percentage: 61, color: "bg-yellow-500" },
+  { group: "Gen Z (18-25)", percentage: 85, color: "bg-destructive" },
+  { group: "Millennials (26-41)", percentage: 81, color: "bg-destructive/80" },
+  { group: "Gen X (42-57)", percentage: 75, color: "bg-primary" },
+  { group: "Baby Boomers (58+)", percentage: 61, color: "bg-primary/70" },
 ];
 
 const burnoutSources = [
@@ -291,8 +291,8 @@ export default function WorkforceInsights() {
                 transition={{ duration: 0.6 }}
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="h-10 w-10 rounded-xl bg-rose-500/10 flex items-center justify-center">
-                    <Brain className="h-5 w-5 text-rose-500" />
+                  <div className="h-10 w-10 rounded-xl bg-destructive/10 flex items-center justify-center">
+                    <Brain className="h-5 w-5 text-destructive" />
                   </div>
                   <h2 className="text-3xl md:text-4xl font-bold">Burnout Crisis</h2>
                 </div>
@@ -307,7 +307,7 @@ export default function WorkforceInsights() {
                     <div key={index} className="space-y-2">
                       <div className="flex justify-between text-sm">
                         <span className="font-medium">{demo.group}</span>
-                        <span className="font-semibold text-rose-500">{demo.percentage}%</span>
+                        <span className="font-semibold text-destructive">{demo.percentage}%</span>
                       </div>
                       <ProgressBar percentage={demo.percentage} color={demo.color} delay={index * 0.15} />
                     </div>
@@ -325,9 +325,9 @@ export default function WorkforceInsights() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
-                <Card className="p-6 bg-gradient-to-br from-rose-500/5 via-transparent to-orange-500/5 border-rose-500/20">
+                <Card className="p-6 bg-gradient-to-br from-destructive/5 via-transparent to-destructive/3 border-destructive/20">
                   <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                    <BarChart3 className="h-5 w-5 text-rose-500" />
+                    <BarChart3 className="h-5 w-5 text-destructive" />
                     Research Findings
                   </h3>
                   <div className="space-y-4">
@@ -339,7 +339,7 @@ export default function WorkforceInsights() {
                     ))}
                   </div>
                   
-                  <div className="mt-6 p-4 rounded-lg bg-rose-500/10 border border-rose-500/20">
+                  <div className="mt-6 p-4 rounded-lg bg-destructive/10 border border-destructive/20">
                     <p className="text-sm">
                       <span className="font-semibold">Key Insight:</span> Burnout is highest in Technology and Professional Services, 
                       while Government roles show lower rates due to job security buffers.
@@ -378,8 +378,8 @@ export default function WorkforceInsights() {
               >
                 <Card className="p-6 h-full">
                   <div className="flex items-center gap-3 mb-6">
-                    <div className="h-10 w-10 rounded-xl bg-blue-500/10 flex items-center justify-center">
-                      <Clock className="h-5 w-5 text-blue-500" />
+                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                      <Clock className="h-5 w-5 text-primary" />
                     </div>
                     <div>
                       <h3 className="text-xl font-semibold">Absenteeism</h3>
@@ -388,19 +388,19 @@ export default function WorkforceInsights() {
                   </div>
                   
                   <div className="grid grid-cols-2 gap-4 mb-6">
-                    <div className="p-4 rounded-lg bg-blue-500/5 text-center">
-                      <p className="text-3xl font-bold text-blue-500">{absenteeismData.avgDays}</p>
+                    <div className="p-4 rounded-lg bg-primary/5 text-center">
+                      <p className="text-3xl font-bold text-primary">{absenteeismData.avgDays}</p>
                       <p className="text-xs text-muted-foreground">Avg. days absent/year</p>
                     </div>
-                    <div className="p-4 rounded-lg bg-blue-500/5 text-center">
-                      <p className="text-3xl font-bold text-blue-500">${absenteeismData.costPerDay}</p>
+                    <div className="p-4 rounded-lg bg-primary/5 text-center">
+                      <p className="text-3xl font-bold text-primary">${absenteeismData.costPerDay}</p>
                       <p className="text-xs text-muted-foreground">Cost per day</p>
                     </div>
                   </div>
                   
-                  <div className="p-4 rounded-lg bg-blue-500/10 border border-blue-500/20 mb-6">
+                  <div className="p-4 rounded-lg bg-primary/10 border border-primary/20 mb-6">
                     <div className="text-center">
-                      <p className="text-4xl font-bold text-blue-500">{formatCurrency(absenteeismData.costPerEmployee)}</p>
+                      <p className="text-4xl font-bold text-primary">{formatCurrency(absenteeismData.costPerEmployee)}</p>
                       <p className="text-sm text-muted-foreground">Average cost per employee per year</p>
                       <p className="text-[10px] text-muted-foreground/60 mt-1">DHS Absence Management Report, 2023</p>
                     </div>
@@ -424,10 +424,10 @@ export default function WorkforceInsights() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.15 }}
               >
-                <Card className="p-6 h-full bg-gradient-to-br from-purple-500/5 via-transparent to-indigo-500/5 border-purple-500/20">
+                <Card className="p-6 h-full bg-gradient-to-br from-primary/5 via-transparent to-primary/3 border-primary/20">
                   <div className="flex items-center gap-3 mb-6">
-                    <div className="h-10 w-10 rounded-xl bg-purple-500/10 flex items-center justify-center">
-                      <Activity className="h-5 w-5 text-purple-500" />
+                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                      <Activity className="h-5 w-5 text-primary" />
                     </div>
                     <div>
                       <h3 className="text-xl font-semibold">Presenteeism</h3>
@@ -439,7 +439,7 @@ export default function WorkforceInsights() {
                     <div className="relative h-32 flex items-center justify-center">
                       <div className="absolute inset-0 flex items-end justify-center gap-8 px-4">
                         <motion.div 
-                          className="w-24 bg-blue-500/30 rounded-t-lg flex items-end justify-center pb-2"
+                          className="w-24 bg-primary/30 rounded-t-lg flex items-end justify-center pb-2"
                           initial={{ height: 0 }}
                           whileInView={{ height: "40%" }}
                           viewport={{ once: true }}
@@ -448,7 +448,7 @@ export default function WorkforceInsights() {
                           <span className="text-xs font-medium">1×</span>
                         </motion.div>
                         <motion.div 
-                          className="w-24 bg-purple-500 rounded-t-lg flex items-end justify-center pb-2"
+                          className="w-24 bg-primary rounded-t-lg flex items-end justify-center pb-2"
                           initial={{ height: 0 }}
                           whileInView={{ height: "100%" }}
                           viewport={{ once: true }}
@@ -464,9 +464,9 @@ export default function WorkforceInsights() {
                     </div>
                   </div>
                   
-                  <div className="p-4 rounded-lg bg-purple-500/10 border border-purple-500/20 mb-6">
+                  <div className="p-4 rounded-lg bg-primary/10 border border-primary/20 mb-6">
                     <div className="text-center">
-                      <p className="text-4xl font-bold text-purple-500">$35 Billion</p>
+                      <p className="text-4xl font-bold text-primary">$35 Billion</p>
                       <p className="text-sm text-muted-foreground">Annual national cost</p>
                       <p className="text-[10px] text-muted-foreground/60 mt-1">AIHW, PwC, YourLifeChoices, 2024</p>
                     </div>
@@ -487,7 +487,7 @@ export default function WorkforceInsights() {
         </section>
 
         {/* Regrettable Departures Section */}
-        <section className="py-16 md:py-24 bg-gradient-to-br from-amber-500/5 via-transparent to-orange-500/5">
+        <section className="py-16 md:py-24 bg-gradient-to-br from-accent/5 via-transparent to-accent/3">
           <div className="container px-4 md:px-6">
             <div className="max-w-6xl mx-auto">
               <motion.div
@@ -497,15 +497,15 @@ export default function WorkforceInsights() {
                 className="text-center mb-12"
               >
                 <div className="flex items-center justify-center gap-3 mb-4">
-                  <div className="h-12 w-12 rounded-xl bg-amber-500/10 flex items-center justify-center">
-                    <UserMinus className="h-6 w-6 text-amber-500" />
+                  <div className="h-12 w-12 rounded-xl bg-accent/10 flex items-center justify-center">
+                    <UserMinus className="h-6 w-6 text-accent" />
                   </div>
                 </div>
                 <h2 className="text-3xl md:text-4xl font-bold mb-4">
                   The Cost of Losing Key Talent
                 </h2>
                 <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                  Replacing an employee costs <span className="font-semibold text-amber-500">50-200%</span> of their annual salary, 
+                  Replacing an employee costs <span className="font-semibold text-accent">50-200%</span> of their annual salary, 
                   with senior roles at the higher end.
                 </p>
                 <p className="text-sm text-muted-foreground mt-2">Source: Gallup, SHRM, Australian HR Institute</p>
@@ -521,11 +521,11 @@ export default function WorkforceInsights() {
                     transition={{ duration: 0.5, delay: index * 0.1 }}
                   >
                     <Card className="p-5 h-full text-center">
-                      <div className="h-16 w-16 rounded-full bg-amber-500/10 flex items-center justify-center mx-auto mb-4">
-                        <span className="text-2xl font-bold text-amber-500">{item.avgPct}%</span>
+                      <div className="h-16 w-16 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-4">
+                        <span className="text-2xl font-bold text-accent">{item.avgPct}%</span>
                       </div>
                       <h4 className="font-semibold mb-1">{item.category}</h4>
-                      <p className="text-sm text-amber-600 font-medium mb-2">{item.range}</p>
+                      <p className="text-sm text-accent font-medium mb-2">{item.range}</p>
                       <p className="text-xs text-muted-foreground">{item.description}</p>
                     </Card>
                   </motion.div>
@@ -539,27 +539,27 @@ export default function WorkforceInsights() {
               >
                 <Card className="p-6 md:p-8">
                   <h3 className="text-xl font-semibold mb-6 flex items-center gap-2">
-                    <DollarSign className="h-5 w-5 text-amber-500" />
+                    <DollarSign className="h-5 w-5 text-accent" />
                     Replacement Cost by Role Level
                   </h3>
                   <div className="grid md:grid-cols-3 gap-6">
                     <div className="p-4 rounded-lg bg-muted/30 text-center">
                       <p className="text-sm text-muted-foreground mb-2">Entry Level</p>
-                      <p className="text-2xl font-bold text-amber-500">33-50%</p>
+                      <p className="text-2xl font-bold text-accent">33-50%</p>
                       <p className="text-xs text-muted-foreground mt-1">of annual salary</p>
                       <p className="text-lg font-semibold mt-2">{formatCurrency(70000 * 0.4)}</p>
                       <p className="text-[10px] text-muted-foreground">Based on $70k salary</p>
                     </div>
-                    <div className="p-4 rounded-lg bg-amber-500/10 border border-amber-500/20 text-center">
+                    <div className="p-4 rounded-lg bg-accent/10 border border-accent/20 text-center">
                       <p className="text-sm text-muted-foreground mb-2">Mid-Level</p>
-                      <p className="text-2xl font-bold text-amber-500">75-100%</p>
+                      <p className="text-2xl font-bold text-accent">75-100%</p>
                       <p className="text-xs text-muted-foreground mt-1">of annual salary</p>
                       <p className="text-lg font-semibold mt-2">{formatCurrency(100000 * 0.875)}</p>
                       <p className="text-[10px] text-muted-foreground">Based on $100k salary</p>
                     </div>
                     <div className="p-4 rounded-lg bg-muted/30 text-center">
                       <p className="text-sm text-muted-foreground mb-2">Senior/Executive</p>
-                      <p className="text-2xl font-bold text-amber-500">150-213%</p>
+                      <p className="text-2xl font-bold text-accent">150-213%</p>
                       <p className="text-xs text-muted-foreground mt-1">of annual salary</p>
                       <p className="text-lg font-semibold mt-2">{formatCurrency(150000 * 1.8)}</p>
                       <p className="text-[10px] text-muted-foreground">Based on $150k salary</p>
@@ -618,10 +618,10 @@ export default function WorkforceInsights() {
                 <thead>
                   <tr className="border-b border-border">
                     <th className="text-left p-3 font-semibold">Industry</th>
-                    <th className="text-right p-3 font-semibold text-blue-500">Absenteeism</th>
-                    <th className="text-right p-3 font-semibold text-purple-500">Presenteeism</th>
-                    <th className="text-right p-3 font-semibold text-rose-500">Burnout</th>
-                    <th className="text-right p-3 font-semibold text-amber-500">Departures</th>
+                    <th className="text-right p-3 font-semibold text-primary">Absenteeism</th>
+                    <th className="text-right p-3 font-semibold text-primary">Presenteeism</th>
+                    <th className="text-right p-3 font-semibold text-destructive">Burnout</th>
+                    <th className="text-right p-3 font-semibold text-accent">Departures</th>
                     <th className="text-right p-3 font-semibold text-green-500">Unfilled</th>
                     <th className="text-right p-3 font-semibold">Total/FTE</th>
                     <th className="text-center p-3 font-semibold">Turnover</th>
@@ -643,10 +643,10 @@ export default function WorkforceInsights() {
                           <p className="text-xs text-muted-foreground">{row.highlight}</p>
                         </div>
                       </td>
-                      <td className="text-right p-3 tabular-nums text-blue-500">{formatCurrency(row.absenteeism)}</td>
-                      <td className="text-right p-3 tabular-nums text-purple-500">{formatCurrency(row.presenteeism)}</td>
-                      <td className="text-right p-3 tabular-nums text-rose-500">{formatCurrency(row.burnout)}</td>
-                      <td className="text-right p-3 tabular-nums text-amber-500">{formatCurrency(row.departures)}</td>
+                      <td className="text-right p-3 tabular-nums text-primary">{formatCurrency(row.absenteeism)}</td>
+                      <td className="text-right p-3 tabular-nums text-primary">{formatCurrency(row.presenteeism)}</td>
+                      <td className="text-right p-3 tabular-nums text-destructive">{formatCurrency(row.burnout)}</td>
+                      <td className="text-right p-3 tabular-nums text-accent">{formatCurrency(row.departures)}</td>
                       <td className="text-right p-3 tabular-nums text-green-500">{formatCurrency(row.unfilled)}</td>
                       <td className="text-right p-3 tabular-nums font-semibold">{formatCurrency(row.total)}</td>
                       <td className="text-center p-3">

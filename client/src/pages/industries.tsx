@@ -282,7 +282,7 @@ export default function Industries() {
                       {/* Challenges */}
                       <div>
                         <div className="flex items-center gap-2 mb-3">
-                          <AlertTriangle className="h-4 w-4 text-amber-500" />
+                          <AlertTriangle className="h-4 w-4 text-destructive" />
                           <span className="text-sm font-medium">Key Challenges</span>
                         </div>
                         <ul className="space-y-2">

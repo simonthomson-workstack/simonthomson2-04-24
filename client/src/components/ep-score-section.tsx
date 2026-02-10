@@ -103,7 +103,7 @@ export function EPScoreSection() {
                     </div>
                     <div className="text-right">
                       <div className="text-3xl font-bold gradient-text">87</div>
-                      <p className="text-xs text-green-500">+3.2% MoM</p>
+                      <p className="text-xs text-primary">+3.2% MoM</p>
                     </div>
                   </div>
                   <div className="h-2 rounded-full bg-muted overflow-hidden">
@@ -126,7 +126,7 @@ export function EPScoreSection() {
                     </div>
                     <div className="flex items-baseline gap-2">
                       <span className="text-2xl font-bold">82</span>
-                      <span className="text-xs text-yellow-500">-1.5%</span>
+                      <span className="text-xs text-chart-5">-1.5%</span>
                     </div>
                     <div className="h-1.5 rounded-full bg-muted overflow-hidden mt-2">
                       <motion.div
@@ -146,7 +146,7 @@ export function EPScoreSection() {
                     </div>
                     <div className="flex items-baseline gap-2">
                       <span className="text-2xl font-bold">91</span>
-                      <span className="text-xs text-green-500">+4.2%</span>
+                      <span className="text-xs text-primary">+4.2%</span>
                     </div>
                     <div className="h-1.5 rounded-full bg-muted overflow-hidden mt-2">
                       <motion.div
@@ -166,7 +166,7 @@ export function EPScoreSection() {
                     </div>
                     <div className="flex items-baseline gap-2">
                       <span className="text-2xl font-bold">88</span>
-                      <span className="text-xs text-green-500">+2.1%</span>
+                      <span className="text-xs text-primary">+2.1%</span>
                     </div>
                     <div className="h-1.5 rounded-full bg-muted overflow-hidden mt-2">
                       <motion.div
@@ -186,7 +186,7 @@ export function EPScoreSection() {
                     </div>
                     <div className="flex items-baseline gap-2">
                       <span className="text-2xl font-bold">85</span>
-                      <span className="text-xs text-green-500">+1.8%</span>
+                      <span className="text-xs text-primary">+1.8%</span>
                     </div>
                     <div className="h-1.5 rounded-full bg-muted overflow-hidden mt-2">
                       <motion.div

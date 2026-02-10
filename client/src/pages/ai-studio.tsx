@@ -38,28 +38,28 @@ const automationCategories = [
     title: "Conversational AI",
     description: "Build intelligent chatbots and virtual assistants that understand context and provide meaningful responses to employees and managers.",
     features: ["Natural language understanding", "Multi-turn conversations", "Contextual memory", "Sentiment analysis"],
-    color: "from-blue-500 to-cyan-500",
+    color: "from-primary to-accent",
   },
   {
     icon: Workflow,
     title: "Workflow Automation",
     description: "Design and deploy automated workflows that streamline HR processes, approvals, and routine tasks across your organization.",
     features: ["Visual workflow builder", "Conditional logic", "Multi-step processes", "Error handling"],
-    color: "from-purple-500 to-pink-500",
+    color: "from-primary to-primary/70",
   },
   {
     icon: Brain,
     title: "Intelligent Agents",
     description: "Create autonomous AI agents that can analyze data, make recommendations, and take actions on behalf of your team.",
     features: ["Goal-oriented behavior", "Learning capabilities", "Decision making", "Task prioritization"],
-    color: "from-amber-500 to-orange-500",
+    color: "from-accent to-accent/70",
   },
   {
     icon: BarChart3,
     title: "Predictive Analytics",
     description: "Build custom predictive models that forecast trends, identify risks, and surface opportunities before they emerge.",
     features: ["Trend forecasting", "Risk prediction", "Anomaly detection", "Pattern recognition"],
-    color: "from-green-500 to-emerald-500",
+    color: "from-accent/80 to-primary/80",
   },
 ];
 
@@ -416,7 +416,7 @@ export default function AIStudio() {
                     transition={{ delay: index * 0.1 }}
                     className="flex items-start gap-3"
                   >
-                    <CheckCircle2 className="w-5 h-5 text-green-500 mt-0.5 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-primary mt-0.5 shrink-0" />
                     <span>{benefit}</span>
                   </motion.div>
                 ))}

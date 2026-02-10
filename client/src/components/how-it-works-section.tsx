@@ -7,9 +7,9 @@ import backgroundImage from "@assets/image_1770294100576.webp";
 const steps = [
   {
     icon: Database,
-    iconColor: "text-emerald-400",
-    accentColor: "border-emerald-500/30",
-    glowColor: "rgba(16, 185, 129, 0.4)",
+    iconColor: "text-primary",
+    accentColor: "border-primary/30",
+    glowColor: "rgba(56, 49, 250, 0.4)",
     number: "01",
     title: "Connect your workforce data",
     description: "Integrate your HRIS, practice management systems, and wellbeing platforms into one secure pipeline. Everperform unifies people data across performance reviews, employee health signals, and compliance records — so nothing falls through the cracks.",
@@ -17,9 +17,9 @@ const steps = [
   },
   {
     icon: Brain,
-    iconColor: "text-violet-400",
-    accentColor: "border-violet-500/30",
-    glowColor: "rgba(139, 92, 246, 0.4)",
+    iconColor: "text-accent",
+    accentColor: "border-accent/30",
+    glowColor: "rgba(101, 113, 255, 0.4)",
     number: "02",
     title: "AI maps the patterns",
     description: "Our AI engine cross-references performance metrics, wellbeing signals, and compliance data to surface hidden correlations — identifying burnout risk, psychosocial hazards, and productivity trends before they become problems.",
@@ -27,9 +27,9 @@ const steps = [
   },
   {
     icon: LineChart,
-    iconColor: "text-amber-400",
-    accentColor: "border-amber-500/30",
-    glowColor: "rgba(245, 158, 11, 0.4)",
+    iconColor: "text-chart-2",
+    accentColor: "border-chart-2/30",
+    glowColor: "rgba(101, 113, 255, 0.4)",
     number: "03",
     title: "Drive measurable outcomes",
     description: "Receive a unified EP Score linking performance, wellbeing, and compliance at every level — from individual to organisation. Actionable guidance adapts continuously as the system learns your workforce patterns.",
@@ -38,9 +38,9 @@ const steps = [
 ];
 
 const pillars = [
-  { icon: TrendingUp, label: "Performance", color: "text-emerald-400" },
-  { icon: Heart, label: "Wellbeing", color: "text-rose-400" },
-  { icon: Shield, label: "Compliance", color: "text-blue-400" },
+  { icon: TrendingUp, label: "Performance", color: "text-primary" },
+  { icon: Heart, label: "Wellbeing", color: "text-destructive" },
+  { icon: Shield, label: "Compliance", color: "text-accent" },
 ];
 
 function EverperformIcon({ size = 48 }: { size?: number }) {
@@ -54,9 +54,9 @@ function EverperformIcon({ size = 48 }: { size?: number }) {
     >
       <defs>
         <linearGradient id="flowLogoGradient" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#7C3AED" />
-          <stop offset="50%" stopColor="#8B5CF6" />
-          <stop offset="100%" stopColor="#A78BFA" />
+          <stop offset="0%" stopColor="#3831FA" />
+          <stop offset="50%" stopColor="#5B55FB" />
+          <stop offset="100%" stopColor="#8380FC" />
         </linearGradient>
       </defs>
       <circle 

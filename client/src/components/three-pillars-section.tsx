@@ -29,8 +29,8 @@ const pillarsData = [
     label: "Wellbeing",
     subtitle: "Human Sustainability",
     icon: Heart,
-    iconColor: "text-red-500 dark:text-red-400",
-    iconBg: "bg-red-500/10",
+    iconColor: "text-destructive",
+    iconBg: "bg-destructive/10",
     cx: 150,
     cy: 310,
     title: "Wellbeing Analytics",
@@ -50,8 +50,8 @@ const pillarsData = [
     label: "Compliance",
     subtitle: "Organisational Trust",
     icon: Shield,
-    iconColor: "text-emerald-600 dark:text-emerald-400",
-    iconBg: "bg-emerald-500/10",
+    iconColor: "text-accent dark:text-accent",
+    iconBg: "bg-accent/10",
     cx: 350,
     cy: 310,
     title: "Compliance Assurance",
@@ -103,7 +103,7 @@ function PillarCircle({ pillar, isHovered, isActive, onHover, onClick }: PillarC
         cx={pillar.cx}
         cy={pillar.cy}
         r="135"
-        fill="#818cf8"
+        fill="#3831FA"
         initial={{ fillOpacity: 0.7, scale: 1 }}
         animate={{ 
           fillOpacity: opacity,

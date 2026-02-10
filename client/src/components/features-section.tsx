@@ -58,64 +58,64 @@ const features = [
     title: "Continuous Monitoring",
     description:
       "Move beyond annual surveys to always-on intelligence that captures the pulse of your workforce.",
-    color: "text-yellow-500",
-    bgColor: "bg-yellow-500/10",
+    color: "text-chart-5",
+    bgColor: "bg-chart-5/10",
   },
   {
     icon: BarChart3,
     title: "Executive Dashboards",
     description:
       "Board-ready visualisations that translate complex data into actionable strategic insights.",
-    color: "text-blue-500",
-    bgColor: "bg-blue-500/10",
+    color: "text-primary",
+    bgColor: "bg-primary/10",
   },
   {
     icon: Bell,
     title: "Smart Alerts",
     description:
       "Proactive notifications when teams or individuals show early warning signs of issues.",
-    color: "text-red-500",
-    bgColor: "bg-red-500/10",
+    color: "text-destructive",
+    bgColor: "bg-destructive/10",
   },
   {
     icon: FileCheck,
     title: "Evidence Logging",
     description:
       "Automatic documentation of actions, interventions, and outcomes for complete audit trails.",
-    color: "text-green-500",
-    bgColor: "bg-green-500/10",
+    color: "text-chart-3",
+    bgColor: "bg-chart-3/10",
   },
   {
     icon: Target,
     title: "Goal Alignment",
     description:
       "Connect individual objectives to team and organisational outcomes with intelligent tracking.",
-    color: "text-purple-500",
-    bgColor: "bg-purple-500/10",
+    color: "text-chart-1",
+    bgColor: "bg-chart-1/10",
   },
   {
     icon: Clock,
     title: "Time Intelligence",
     description:
       "Understand work patterns, capacity, and sustainable performance over time.",
-    color: "text-orange-500",
-    bgColor: "bg-orange-500/10",
+    color: "text-chart-4",
+    bgColor: "bg-chart-4/10",
   },
   {
     icon: Lock,
     title: "Enterprise Security",
     description:
       "SOC 2, ISO 27001, GDPR compliant with role-based access and full audit trails.",
-    color: "text-slate-500",
-    bgColor: "bg-slate-500/10",
+    color: "text-muted-foreground",
+    bgColor: "bg-muted",
   },
   {
     icon: Sparkles,
     title: "Adaptive Learning",
     description:
       "The platform gets smarter over time, adapting to your organisation's unique patterns.",
-    color: "text-pink-500",
-    bgColor: "bg-pink-500/10",
+    color: "text-accent",
+    bgColor: "bg-accent/10",
   },
 ];
 

@@ -145,13 +145,13 @@ const everperformScores = {
 };
 
 const categoryScores = [
-  { name: "Fulfilment", score: 74.95, change: 0.12, color: "from-green-500 to-emerald-500" },
-  { name: "Flow", score: 72.79, change: 0.08, color: "from-blue-500 to-cyan-500" },
-  { name: "Connection", score: 72.45, change: 0.19, color: "from-purple-500 to-pink-500" },
-  { name: "Capacity", score: 71.53, change: -0.08, color: "from-amber-500 to-orange-500" },
-  { name: "Growth", score: 71.19, change: 0.56, color: "from-indigo-500 to-violet-500" },
-  { name: "Mindset", score: 69.72, change: 0.06, color: "from-rose-500 to-red-500" },
-  { name: "Energy", score: 67.77, change: 0.28, color: "from-teal-500 to-green-500" },
+  { name: "Fulfilment", score: 74.95, change: 0.12, color: "from-primary to-accent" },
+  { name: "Flow", score: 72.79, change: 0.08, color: "from-primary/80 to-accent/80" },
+  { name: "Connection", score: 72.45, change: 0.19, color: "from-primary to-primary/70" },
+  { name: "Capacity", score: 71.53, change: -0.08, color: "from-accent to-accent/70" },
+  { name: "Growth", score: 71.19, change: 0.56, color: "from-primary/70 to-primary" },
+  { name: "Mindset", score: 69.72, change: 0.06, color: "from-destructive/80 to-destructive" },
+  { name: "Energy", score: 67.77, change: 0.28, color: "from-accent/80 to-accent" },
 ];
 
 const industryRisks = [
@@ -303,7 +303,7 @@ export default function IndustryBenchmarks() {
                 <CardContent className="relative p-6 text-center">
                   <p className="text-sm text-muted-foreground mb-1">Overall EP Score</p>
                   <p className="text-4xl font-bold gradient-text">{everperformScores.overall.score}</p>
-                  <p className="text-sm text-green-600 flex items-center justify-center gap-1 mt-1">
+                  <p className="text-sm text-accent flex items-center justify-center gap-1 mt-1">
                     <TrendingUp className="w-3 h-3" />
                     +{everperformScores.overall.change}% YoY
                   </p>
@@ -319,7 +319,7 @@ export default function IndustryBenchmarks() {
             >
               <Card className="h-full">
                 <CardContent className="p-6 text-center">
-                  <Activity className="w-6 h-6 text-blue-500 mx-auto mb-2" />
+                  <Activity className="w-6 h-6 text-primary mx-auto mb-2" />
                   <p className="text-sm text-muted-foreground mb-1">Productivity</p>
                   <p className="text-2xl font-bold">{everperformScores.productivity.score}</p>
                   <Badge variant="outline" className="text-xs mt-1">Stable</Badge>
@@ -335,10 +335,10 @@ export default function IndustryBenchmarks() {
             >
               <Card className="h-full">
                 <CardContent className="p-6 text-center">
-                  <Heart className="w-6 h-6 text-rose-500 mx-auto mb-2" />
+                  <Heart className="w-6 h-6 text-accent mx-auto mb-2" />
                   <p className="text-sm text-muted-foreground mb-1">Wellbeing</p>
                   <p className="text-2xl font-bold">{everperformScores.wellbeing.score}</p>
-                  <Badge className="text-xs mt-1 bg-green-500/10 text-green-600">Improving</Badge>
+                  <Badge className="text-xs mt-1 bg-accent/10 text-accent">Improving</Badge>
                 </CardContent>
               </Card>
             </motion.div>
@@ -351,7 +351,7 @@ export default function IndustryBenchmarks() {
             >
               <Card className="h-full">
                 <CardContent className="p-6 text-center">
-                  <Users className="w-6 h-6 text-purple-500 mx-auto mb-2" />
+                  <Users className="w-6 h-6 text-primary mx-auto mb-2" />
                   <p className="text-sm text-muted-foreground mb-1">Relationships</p>
                   <p className="text-2xl font-bold">{everperformScores.relationships.score}</p>
                   <Badge variant="outline" className="text-xs mt-1">Stable</Badge>
@@ -495,7 +495,7 @@ export default function IndustryBenchmarks() {
               <Card>
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2">
-                    <AlertTriangle className="w-5 h-5 text-amber-500" />
+                    <AlertTriangle className="w-5 h-5 text-destructive" />
                     High-Risk Industries
                   </CardTitle>
                   <CardDescription>Fatality rates per 100,000 workers</CardDescription>
@@ -505,17 +505,17 @@ export default function IndustryBenchmarks() {
                     {industryRisks.map((industry, index) => (
                       <div key={industry.industry} className="flex items-center gap-3">
                         <div className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center shrink-0">
-                          {index === 0 && <Leaf className="w-4 h-4 text-green-600" />}
-                          {index === 1 && <Truck className="w-4 h-4 text-blue-600" />}
-                          {index === 2 && <HardHat className="w-4 h-4 text-amber-600" />}
-                          {index === 3 && <Building2 className="w-4 h-4 text-gray-600" />}
-                          {index === 4 && <Heart className="w-4 h-4 text-rose-600" />}
+                          {index === 0 && <Leaf className="w-4 h-4 text-accent" />}
+                          {index === 1 && <Truck className="w-4 h-4 text-primary" />}
+                          {index === 2 && <HardHat className="w-4 h-4 text-primary" />}
+                          {index === 3 && <Building2 className="w-4 h-4 text-muted-foreground" />}
+                          {index === 4 && <Heart className="w-4 h-4 text-destructive" />}
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium truncate">{industry.industry}</p>
                           <div className="w-full bg-muted rounded-full h-2 mt-1">
                             <div 
-                              className="bg-gradient-to-r from-amber-500 to-red-500 h-2 rounded-full"
+                              className="bg-gradient-to-r from-primary to-destructive h-2 rounded-full"
                               style={{ width: `${(industry.rate / 10) * 100}%` }}
                             />
                           </div>
@@ -539,7 +539,7 @@ export default function IndustryBenchmarks() {
               <Card>
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2">
-                    <Brain className="w-5 h-5 text-purple-500" />
+                    <Brain className="w-5 h-5 text-primary" />
                     Mental Health Claim Causes
                   </CardTitle>
                   <CardDescription>Primary drivers of psychological injury claims</CardDescription>
@@ -555,9 +555,9 @@ export default function IndustryBenchmarks() {
                         <div className="w-full bg-muted rounded-full h-3">
                           <div 
                             className={`h-3 rounded-full ${
-                              index === 0 ? 'bg-red-500' : 
-                              index === 1 ? 'bg-amber-500' : 
-                              index === 2 ? 'bg-purple-500' : 'bg-gray-400'
+                              index === 0 ? 'bg-destructive' : 
+                              index === 1 ? 'bg-primary' : 
+                              index === 2 ? 'bg-accent' : 'bg-muted-foreground'
                             }`}
                             style={{ width: `${cause.percentage}%` }}
                           />
@@ -614,7 +614,7 @@ export default function IndustryBenchmarks() {
                       <CardTitle className="text-lg">{insight.title}</CardTitle>
                       <Badge className={`${
                         insight.type === 'critical' ? 'bg-red-500/10 text-red-600' :
-                        insight.type === 'warning' ? 'bg-amber-500/10 text-amber-600' :
+                        insight.type === 'warning' ? 'bg-primary/10 text-primary' :
                         'bg-green-500/10 text-green-600'
                       }`}>
                         {insight.type === 'critical' ? 'Critical' : 
@@ -666,8 +666,8 @@ export default function IndustryBenchmarks() {
                   </div>
                   <div className="space-y-3">
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-full bg-amber-500/10 flex items-center justify-center">
-                        <Brain className="w-4 h-4 text-amber-500" />
+                      <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                        <Brain className="w-4 h-4 text-primary" />
                       </div>
                       <h3 className="font-semibold">Wellbeing Emergency</h3>
                     </div>
