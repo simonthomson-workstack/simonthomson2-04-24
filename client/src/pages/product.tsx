@@ -382,12 +382,14 @@ function StandardSection({
   section: (typeof sections)[0];
   index: number;
 }) {
-  const isTextLeft = section.layout === "text-left";
+  const videoOnLeft = index % 2 === 0;
 
   return (
-    <div className="relative h-full w-full overflow-visible flex items-center justify-center">
-      {/* Centred video — half section size */}
-      <div className="absolute inset-[15%] md:inset-[18%] lg:inset-[20%] rounded-2xl overflow-hidden border border-border/30 bg-black/5 dark:bg-white/5 shadow-2xl">
+    <div className="relative h-full w-full overflow-visible">
+      {/* Video — alternates left/right, takes ~60% width */}
+      <div
+        className={`absolute top-[8%] bottom-[8%] ${videoOnLeft ? "left-[3%] right-[38%]" : "left-[38%] right-[3%]"} rounded-2xl overflow-hidden border border-border/30 bg-black/5 dark:bg-white/5 shadow-2xl`}
+      >
         {section.demoVideo ? (
           <video
             autoPlay
@@ -407,15 +409,15 @@ function StandardSection({
         )}
       </div>
 
-      {/* Floating cards — positioned at the edges, partially outside the video */}
+      {/* Floating cards — on the opposite side of the video */}
       <div className="absolute inset-0 z-10 pointer-events-none">
-        {/* Main info card — bottom corner, offset outward */}
+        {/* Main info card */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6 }}
-          className={`pointer-events-auto absolute bottom-6 md:bottom-10 ${isTextLeft ? "left-2 md:left-4 lg:left-6" : "right-2 md:right-4 lg:right-6"} max-w-sm md:max-w-md`}
+          className={`pointer-events-auto absolute bottom-[12%] ${videoOnLeft ? "right-[4%] lg:right-[6%]" : "left-[4%] lg:left-[6%]"} max-w-sm md:max-w-md`}
         >
           <div className="rounded-xl bg-background/85 dark:bg-background/75 backdrop-blur-2xl border border-border/50 shadow-2xl p-4 md:p-5">
             <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${section.accentBg} border ${section.accentBorder} mb-3`}>
@@ -440,18 +442,18 @@ function StandardSection({
           </div>
         </motion.div>
 
-        {/* Floating bullet cards — top opposite corner, offset outward */}
+        {/* Floating bullet cards — top area, same side as main card */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className={`pointer-events-auto absolute top-8 md:top-12 ${isTextLeft ? "right-2 md:right-4 lg:right-6" : "left-2 md:left-4 lg:left-6"} hidden lg:flex flex-col gap-2`}
+          className={`pointer-events-auto absolute top-[10%] ${videoOnLeft ? "right-[4%] lg:right-[6%]" : "left-[4%] lg:left-[6%]"} hidden lg:flex flex-col gap-2`}
         >
           {section.bullets.map((bullet, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, x: isTextLeft ? 20 : -20 }}
+              initial={{ opacity: 0, x: videoOnLeft ? 20 : -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.3, delay: 0.3 + 0.08 * i }}
