@@ -385,7 +385,7 @@ function StandardSection({
   const isTextLeft = section.layout === "text-left";
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center">
+    <div className="grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-6 md:gap-10 lg:gap-12 items-center h-full">
       {/* Text Side */}
       <motion.div
         initial={{ opacity: 0, x: isTextLeft ? -30 : 30 }}
@@ -399,15 +399,15 @@ function StandardSection({
           <span className={`text-xs font-medium ${section.accentColor}`}>{section.label}</span>
         </div>
 
-        <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 md:mb-6 leading-[1.1]" data-testid={`text-title-${section.id}`}>
+        <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-3 md:mb-5 leading-[1.1]" data-testid={`text-title-${section.id}`}>
           {section.title}
         </h2>
 
-        <p className="text-sm md:text-base lg:text-lg text-muted-foreground mb-6 md:mb-8 leading-relaxed max-w-xl">
+        <p className="text-sm md:text-base text-muted-foreground mb-5 md:mb-6 leading-relaxed max-w-xl">
           {section.description}
         </p>
 
-        <ul className="space-y-3 mb-6 md:mb-8">
+        <ul className="space-y-2.5 mb-5 md:mb-6">
           {section.bullets.map((bullet, i) => (
             <motion.li
               key={i}
@@ -431,15 +431,15 @@ function StandardSection({
         </Link>
       </motion.div>
 
-      {/* Media Side */}
+      {/* Media Side — larger video */}
       <motion.div
         initial={{ opacity: 0, x: isTextLeft ? 30 : -30 }}
         whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, amount: 0.5 }}
+        viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.6, delay: 0.15 }}
-        className={isTextLeft ? "lg:order-2" : "lg:order-1"}
+        className={`${isTextLeft ? "lg:order-2" : "lg:order-1"} flex items-center`}
       >
-        <div className={`relative ${section.demoVideo ? "aspect-video" : "aspect-[4/3]"} rounded-xl border ${section.accentBorder} bg-card backdrop-blur-sm overflow-hidden`}>
+        <div className={`relative w-full rounded-xl border ${section.accentBorder} bg-card backdrop-blur-sm overflow-hidden shadow-lg`} style={{ aspectRatio: "16 / 10" }}>
           {section.demoVideo ? (
             <video
               autoPlay
@@ -463,9 +463,8 @@ function StandardSection({
               </p>
             </div>
           )}
-          <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientLight} opacity-30 dark:hidden pointer-events-none`} />
-          <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientDark} opacity-20 hidden dark:block pointer-events-none`} />
-          <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
+          <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientLight} opacity-20 dark:hidden pointer-events-none`} />
+          <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientDark} opacity-15 hidden dark:block pointer-events-none`} />
         </div>
       </motion.div>
     </div>
