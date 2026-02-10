@@ -115,7 +115,7 @@ const industries = [
       "Transparent reporting for public accountability"
     ],
     compliance: ["Public Service Act", "WHS Regulations", "Anti-corruption Frameworks"],
-    color: "from-primary/5 to-primary/10"
+    color: "from-slate-500/10 to-gray-500/10"
   },
   {
     id: "professional-services",
@@ -194,7 +194,7 @@ const itemVariants = {
 
 export default function Industries() {
   usePageMeta({
-    title: "Industries | Everperform",
+    title: "Industries | Everperform - AI-Powered Workforce Intelligence for Every Sector",
     description: "Discover how Everperform serves Healthcare, Financial Services, Manufacturing, Technology, Government, Professional Services, Retail, and Education with tailored workforce intelligence solutions.",
     canonical: "https://everperform.com/industries",
     ogTitle: "Industries We Serve | Everperform",

@@ -50,7 +50,7 @@ function interpolateColor(color1: string, color2: string, factor: number): strin
 
 export default function Home() {
   usePageMeta({
-    title: "Everperform | Workforce Intelligence Platform",
+    title: "Everperform | AI-Powered Performance, Wellbeing & Compliance Intelligence",
     description: "Everperform unites performance, wellbeing, and compliance data into one AI-driven platform. Create the best signals to improve organisational trust.",
     canonical: "https://everperform.com",
     ogTitle: "Everperform | AI-Powered Workforce Intelligence",

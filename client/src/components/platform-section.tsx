@@ -1,4 +1,3 @@
-import posthog from 'posthog-js';
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
@@ -162,7 +161,6 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
                   <button
                     key={tab.id}
                     onClick={() => {
-                      posthog.capture('platform_tab_changed', { tab: tab.id });
                       setActiveTab(tab.id);
                       const section = document.getElementById('platform');
                       if (section) {
@@ -226,7 +224,7 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
                       key={tab.id}
                       variant={activeTab === tab.id ? "default" : "ghost"}
                       size="sm"
-                      onClick={() => { posthog.capture('platform_tab_changed', { tab: tab.id }); setActiveTab(tab.id); }}
+                      onClick={() => setActiveTab(tab.id)}
                       className={`gap-1.5 text-xs ${activeTab !== tab.id ? "text-white/70" : ""}`}
                       data-testid={`mobile-tab-${tab.id}`}
                     >
@@ -259,13 +257,13 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
                         {activeContent.description}
                       </p>
                       <div className="flex flex-wrap gap-3">
-                        <Link href="/demo" onClick={() => posthog.capture('cta_clicked', { cta_name: 'see_it_in_action', location: 'platform_section', tab: activeTab })}>
+                        <Link href="/demo">
                           <Button className="gap-2" data-testid={`button-demo-hero-${activeTab}`}>
                             See it in action
                             <ArrowRight className="h-4 w-4" />
                           </Button>
                         </Link>
-                        <Link href="/demo" onClick={() => posthog.capture('cta_clicked', { cta_name: 'learn_more', location: 'platform_section', tab: activeTab })}>
+                        <Link href="/demo">
                           <Button variant="outline" className="gap-2 backdrop-blur-md bg-white/[0.08]" data-testid={`button-learn-${activeTab}`}>
                             Learn more
                           </Button>

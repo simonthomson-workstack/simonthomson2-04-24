@@ -29,7 +29,6 @@ import {
   Zap
 } from "lucide-react";
 import { Link } from "wouter";
-import posthog from 'posthog-js';
 
 type Persona = "hr-leader" | "board-director" | "people-manager" | null;
 type JourneyStep = "selection" | "pillar-1" | "pillar-2" | "pillar-3" | "convergence";
@@ -183,14 +182,12 @@ export default function Discover() {
   const backgroundY = useTransform(scrollYProgress, [0, 1], [100, -100]);
 
   const handlePersonaSelect = (persona: Persona) => {
-    posthog.capture('persona_selected', { persona });
     setSelectedPersona(persona);
     setCurrentStep("pillar-1");
     setCompletedPillars([]);
   };
 
   const handleNextStep = () => {
-    posthog.capture('discover_step_completed', { step: currentStep, persona: selectedPersona });
     if (currentStep === "pillar-1") {
       setCompletedPillars([...completedPillars, 0]);
       setCurrentStep("pillar-2");
@@ -217,7 +214,6 @@ export default function Discover() {
   };
 
   const handleRestart = () => {
-    posthog.capture('discover_restarted');
     setSelectedPersona(null);
     setCurrentStep("selection");
     setCompletedPillars([]);

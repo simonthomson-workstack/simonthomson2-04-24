@@ -22,7 +22,6 @@ import {
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { usePageMeta } from "@/hooks/use-page-meta";
-import posthog from 'posthog-js';
 
 type ResourceCategory = "performance" | "wellbeing" | "compliance" | "policy";
 type ResourceType = "article" | "research" | "legislation" | "guide" | "government";
@@ -62,11 +61,11 @@ const tagColors: Record<string, string> = {
   "Compliance": "bg-orange-500/10 text-orange-600 dark:text-orange-400",
   "WHS": "bg-red-500/10 text-red-600 dark:text-red-400",
   "Psychosocial Risk": "bg-rose-500/10 text-rose-600 dark:text-rose-400",
-  "Regulations": "bg-primary/10 text-primary",
+  "Regulations": "bg-slate-500/10 text-slate-600 dark:text-slate-400",
   "Safety": "bg-red-500/10 text-red-600 dark:text-red-400",
-  "ISO Standards": "bg-primary/10 text-primary",
+  "ISO Standards": "bg-gray-500/10 text-gray-600 dark:text-gray-400",
   "Risk Management": "bg-orange-500/10 text-orange-600 dark:text-orange-400",
-  "Legislation": "bg-primary/10 text-primary",
+  "Legislation": "bg-slate-500/10 text-slate-600 dark:text-slate-400",
   "Government": "bg-blue-500/10 text-blue-600 dark:text-blue-400",
   "Guidelines": "bg-teal-500/10 text-teal-600 dark:text-teal-400",
   "Policy": "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
@@ -1635,7 +1634,7 @@ function ResourceCard({ resource }: { resource: Resource }) {
   };
 
   return (
-    <a href={resource.url} target="_blank" rel="noopener noreferrer" onClick={() => posthog.capture('resource_link_clicked', { resource_title: resource.title, resource_source: resource.source, resource_category: resource.category })}>
+    <a href={resource.url} target="_blank" rel="noopener noreferrer">
       <Card className="p-6 h-full flex flex-col hover-elevate shadow-soft transition-default" data-testid={`resource-${resource.id}`}>
         <div className="flex items-start gap-3 mb-4">
           <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
@@ -2037,7 +2036,7 @@ export default function Resources() {
 
         <section className="py-12 md:py-16 bg-card">
           <div className="container px-4 md:px-6">
-            <Tabs value={activeTab} onValueChange={(v) => { posthog.capture('resource_tab_changed', { tab: v }); setActiveTab(v); }} className="w-full">
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
               <TabsList className="grid w-full grid-cols-2 md:grid-cols-5 mb-8 h-auto gap-2 bg-transparent">
                 {tabConfig.map((tab) => (
                   <TabsTrigger

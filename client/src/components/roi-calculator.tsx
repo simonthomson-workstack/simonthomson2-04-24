@@ -1,4 +1,3 @@
-import posthog from 'posthog-js';
 import { useState, useId } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
@@ -617,7 +616,7 @@ export function ROICalculator() {
                   </div>
                 </div>
                 
-                <Link href="/demo" onClick={() => posthog.capture('cta_clicked', { cta_name: 'get_custom_analysis', location: 'roi_calculator' })}>
+                <Link href="/demo">
                   <Button className="w-full gap-2" size="default" data-testid="button-get-custom-analysis">
                     Get Custom Analysis
                     <ArrowRight className="h-4 w-4" />
