@@ -110,7 +110,7 @@ const sections = [
     mediaDescription: "Scrollable insights feed with AI-powered recommendations",
     backgroundVideo: videoBottomLeft,
     demoVideo: demoInsights,
-    demoPath: "/demo?view=reports/insights",
+    demoPath: "/demo?view=reports/pulses",
   },
   {
     id: "inbox",
