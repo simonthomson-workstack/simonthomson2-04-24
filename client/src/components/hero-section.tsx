@@ -3,12 +3,14 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useEffect, useState } from "react";
 import heroBg from "@assets/download_1770234080059.webp";
 import heroVideo from "@assets/Website_main_video_1770731900043.mp4";
 
 export function HeroSection() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoReady, setVideoReady] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -16,6 +18,25 @@ export function HeroSection() {
   });
 
   const videoScale = useTransform(scrollYProgress, [0, 0.5], [0.85, 1]);
+
+  useEffect(() => {
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "video";
+    link.href = heroVideo;
+    link.type = "video/mp4";
+    document.head.appendChild(link);
+
+    const video = videoRef.current;
+    if (!video) return;
+    const onCanPlay = () => setVideoReady(true);
+    video.addEventListener("canplay", onCanPlay);
+    if (video.readyState >= 3) setVideoReady(true);
+    return () => {
+      video.removeEventListener("canplay", onCanPlay);
+      document.head.removeChild(link);
+    };
+  }, []);
 
   return (
     <section ref={containerRef} className="relative min-h-[100vh] flex flex-col overflow-hidden">
@@ -85,14 +106,21 @@ export function HeroSection() {
             <div className="metallic-border-glimmer shadow-2xl">
               <div className="relative bg-black">
                 <video
+                  ref={videoRef}
                   src={heroVideo}
                   autoPlay
                   loop
                   muted
                   playsInline
-                  className="w-full aspect-video object-cover"
+                  preload="auto"
+                  className={`w-full aspect-video object-cover transition-opacity duration-500 ${videoReady ? 'opacity-100' : 'opacity-0'}`}
                   style={{ filter: 'saturate(1.1) hue-rotate(-10deg)' }}
                 />
+                {!videoReady && (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-8 h-8 border-2 border-white/30 border-t-white/80 rounded-full animate-spin" />
+                  </div>
+                )}
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-primary/20 pointer-events-none" />
               </div>
             </div>

@@ -369,6 +369,7 @@ function SectionVideo({ src, sectionIndex, activeSection }: { src: string; secti
         loop
         muted
         playsInline
+        preload="metadata"
         className="absolute inset-0 w-full h-full object-cover blur-sm opacity-15 dark:opacity-10"
         src={src}
       />
@@ -453,6 +454,7 @@ function StandardSection({
               loop
               muted
               playsInline
+              preload="auto"
               className="absolute inset-0 w-full h-full object-cover"
               src={section.demoVideo}
               data-testid={`video-demo-${section.id}`}
