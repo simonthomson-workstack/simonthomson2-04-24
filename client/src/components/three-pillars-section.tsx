@@ -103,7 +103,7 @@ function PillarCircle({ pillar, isHovered, isActive, onHover, onClick }: PillarC
         cx={pillar.cx}
         cy={pillar.cy}
         r="135"
-        fill="#3831FA"
+        fill="hsl(var(--primary))"
         initial={{ fillOpacity: 0.7, scale: 1 }}
         animate={{ 
           fillOpacity: opacity,

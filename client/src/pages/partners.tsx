@@ -367,7 +367,7 @@ export default function Partners() {
                         <ul className="space-y-1">
                           {type.benefits.map((benefit, i) => (
                             <li key={i} className="flex items-center gap-2 text-sm text-muted-foreground">
-                              <CheckCircle className="h-4 w-4 text-green-500 shrink-0" />
+                              <CheckCircle className="h-4 w-4 text-accent shrink-0" />
                               {benefit}
                             </li>
                           ))}
@@ -494,8 +494,8 @@ export default function Partners() {
                   animate={{ opacity: 1, scale: 1 }}
                   className="text-center py-12"
                 >
-                  <div className="w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-6">
-                    <CheckCircle className="h-8 w-8 text-green-500" />
+                  <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-6">
+                    <CheckCircle className="h-8 w-8 text-accent" />
                   </div>
                   <h3 className="text-2xl font-bold mb-2">Application Submitted!</h3>
                   <p className="text-muted-foreground mb-6">

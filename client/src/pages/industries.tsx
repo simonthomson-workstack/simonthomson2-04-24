@@ -43,7 +43,7 @@ const industries = [
       "Automated compliance tracking for healthcare regulations"
     ],
     compliance: ["HIPAA", "OSHA Healthcare Standards", "Joint Commission"],
-    color: "from-red-500/10 to-pink-500/10"
+    color: "from-destructive/10 to-destructive/5"
   },
   {
     id: "financial-services",
@@ -61,7 +61,7 @@ const industries = [
       "Performance intelligence that balances productivity with wellbeing"
     ],
     compliance: ["APRA CPS 230", "ASIC Requirements", "SOX Compliance"],
-    color: "from-blue-500/10 to-indigo-500/10"
+    color: "from-primary/10 to-primary/5"
   },
   {
     id: "manufacturing",
@@ -79,7 +79,7 @@ const industries = [
       "Cross-site visibility into workforce wellbeing metrics"
     ],
     compliance: ["WHS Act", "ISO 45001", "SafeWork Australia"],
-    color: "from-orange-500/10 to-amber-500/10"
+    color: "from-[hsl(var(--chart-4))]/10 to-[hsl(var(--chart-4))]/5"
   },
   {
     id: "technology",
@@ -97,7 +97,7 @@ const industries = [
       "Burnout prevention through workload and wellbeing analytics"
     ],
     compliance: ["SOC 2", "Remote Work Policies", "Data Privacy Standards"],
-    color: "from-purple-500/10 to-violet-500/10"
+    color: "from-[hsl(var(--chart-2))]/10 to-[hsl(var(--chart-2))]/5"
   },
   {
     id: "government",
@@ -133,7 +133,7 @@ const industries = [
       "Intelligent workload distribution to prevent burnout"
     ],
     compliance: ["Professional Standards", "Industry Certifications", "Privacy Regulations"],
-    color: "from-teal-500/10 to-cyan-500/10"
+    color: "from-accent/10 to-accent/5"
   },
   {
     id: "retail",
@@ -151,7 +151,7 @@ const industries = [
       "Correlation analytics between staff wellbeing and sales performance"
     ],
     compliance: ["Fair Work Regulations", "Retail Industry Awards", "WHS Retail Standards"],
-    color: "from-green-500/10 to-emerald-500/10"
+    color: "from-[hsl(var(--chart-3))]/10 to-[hsl(var(--chart-3))]/5"
   },
   {
     id: "education",
@@ -169,7 +169,7 @@ const industries = [
       "Psychosocial risk management for educational environments"
     ],
     compliance: ["Education Standards", "Child Safety Regulations", "WHS Education"],
-    color: "from-yellow-500/10 to-orange-500/10"
+    color: "from-[hsl(var(--chart-4))]/10 to-[hsl(var(--chart-4))]/5"
   }
 ];
 
@@ -312,7 +312,7 @@ export default function Industries() {
                               className="text-sm text-muted-foreground flex items-start gap-2"
                               data-testid={`text-solution-${industry.id}-${idx}`}
                             >
-                              <CheckCircle className="h-4 w-4 text-green-500 flex-shrink-0 mt-0.5" />
+                              <CheckCircle className="h-4 w-4 text-accent flex-shrink-0 mt-0.5" />
                               {solution}
                             </li>
                           ))}

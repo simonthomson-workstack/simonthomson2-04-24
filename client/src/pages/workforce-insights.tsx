@@ -622,7 +622,7 @@ export default function WorkforceInsights() {
                     <th className="text-right p-3 font-semibold text-primary">Presenteeism</th>
                     <th className="text-right p-3 font-semibold text-destructive">Burnout</th>
                     <th className="text-right p-3 font-semibold text-accent">Departures</th>
-                    <th className="text-right p-3 font-semibold text-green-500">Unfilled</th>
+                    <th className="text-right p-3 font-semibold text-[hsl(var(--chart-3))]">Unfilled</th>
                     <th className="text-right p-3 font-semibold">Total/FTE</th>
                     <th className="text-center p-3 font-semibold">Turnover</th>
                   </tr>
@@ -647,7 +647,7 @@ export default function WorkforceInsights() {
                       <td className="text-right p-3 tabular-nums text-primary">{formatCurrency(row.presenteeism)}</td>
                       <td className="text-right p-3 tabular-nums text-destructive">{formatCurrency(row.burnout)}</td>
                       <td className="text-right p-3 tabular-nums text-accent">{formatCurrency(row.departures)}</td>
-                      <td className="text-right p-3 tabular-nums text-green-500">{formatCurrency(row.unfilled)}</td>
+                      <td className="text-right p-3 tabular-nums text-[hsl(var(--chart-3))]">{formatCurrency(row.unfilled)}</td>
                       <td className="text-right p-3 tabular-nums font-semibold">{formatCurrency(row.total)}</td>
                       <td className="text-center p-3">
                         <Badge variant="secondary">{row.turnoverRate}</Badge>
