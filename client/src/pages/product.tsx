@@ -444,7 +444,7 @@ function StandardSection({
               loop
               muted
               playsInline
-              className="absolute inset-0 w-full h-full object-contain"
+              className="absolute inset-0 w-full h-full object-cover"
               src={section.demoVideo}
               data-testid={`video-demo-${section.id}`}
             />
