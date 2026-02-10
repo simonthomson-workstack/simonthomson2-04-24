@@ -3,6 +3,7 @@ import { Database, Brain, LineChart, Shield, Heart, TrendingUp, ArrowRight } fro
 import { Card } from "@/components/ui/card";
 import { useRef } from "react";
 import backgroundImage from "@assets/image_1770294100576.webp";
+import logoIcon from "@assets/image_1770743595788.png";
 
 const steps = [
   {
@@ -45,29 +46,7 @@ const pillars = [
 
 function EverperformIcon({ size = 48 }: { size?: number }) {
   return (
-    <svg 
-      width={size} 
-      height={size} 
-      viewBox="0 0 32 32" 
-      fill="none" 
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <defs>
-        <linearGradient id="flowLogoGradient" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#3831FA" />
-          <stop offset="50%" stopColor="#4A44FB" />
-          <stop offset="100%" stopColor="#6C63FF" />
-        </linearGradient>
-      </defs>
-      <circle 
-        cx="16" 
-        cy="16" 
-        r="12" 
-        stroke="url(#flowLogoGradient)" 
-        strokeWidth="7" 
-        fill="none"
-      />
-    </svg>
+    <img src={logoIcon} alt="Everperform" style={{ height: size, width: size }} />
   );
 }
 

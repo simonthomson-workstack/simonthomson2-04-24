@@ -1,6 +1,7 @@
 import posthog from 'posthog-js';
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
+import logoIcon from "@assets/image_1770743595788.png";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import {
@@ -157,38 +158,9 @@ export function Navigation() {
           className="flex items-center gap-3"
           data-testid="link-logo"
         >
-          <div className="flex items-center gap-3">
-            {/* Circular ring logo - Everperform brand-600 (#3831FA) */}
-            <svg
-              width="32"
-              height="32"
-              viewBox="0 0 32 32"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <defs>
-                <linearGradient
-                  id="logoGradient"
-                  x1="0%"
-                  y1="100%"
-                  x2="100%"
-                  y2="0%"
-                >
-                  <stop offset="0%" stopColor="#3831FA" />
-                  <stop offset="50%" stopColor="#4A44FB" />
-                  <stop offset="100%" stopColor="#6C63FF" />
-                </linearGradient>
-              </defs>
-              <circle
-                cx="16"
-                cy="16"
-                r="12"
-                stroke="url(#logoGradient)"
-                strokeWidth="7"
-                fill="none"
-              />
-            </svg>
-            <span className="text-xs font-normal tracking-[0.2em] text-primary dark:text-primary uppercase">
+          <div className="flex items-center gap-2">
+            <img src={logoIcon} alt="Everperform" className="h-7 w-7" />
+            <span className="text-xs font-normal tracking-[0.2em] text-foreground uppercase">
               Everperform
             </span>
           </div>

@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import logoIcon from "@assets/image_1770743595788.png";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
@@ -625,16 +626,7 @@ function ConvergenceReveal({ selectedPersona, onRestart }: { selectedPersona: Pe
                 className="h-24 w-24 md:h-28 md:w-28 rounded-2xl p-[2px] bg-gradient-to-br from-primary to-accent shadow-lg mb-4"
               >
                 <div className="h-full w-full rounded-[14px] bg-card flex flex-col items-center justify-center">
-                  <svg width="40" height="40" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className="mb-1">
-                    <defs>
-                      <linearGradient id="convergenceLogoGradient" x1="0%" y1="100%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#3831FA" />
-                        <stop offset="50%" stopColor="#4A44FB" />
-                        <stop offset="100%" stopColor="#6C63FF" />
-                      </linearGradient>
-                    </defs>
-                    <circle cx="16" cy="16" r="12" stroke="url(#convergenceLogoGradient)" strokeWidth="7" fill="none" />
-                  </svg>
+                  <img src={logoIcon} alt="Everperform" className="h-10 w-10 mb-1" />
                   <span className="text-xs font-medium">Everperform</span>
                 </div>
               </motion.div>

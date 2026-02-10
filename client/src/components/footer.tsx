@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import logoIcon from "@assets/image_1770743595788.png";
 import { Separator } from "@/components/ui/separator";
 import {
   Linkedin,
@@ -60,38 +61,12 @@ export function Footer() {
               className="flex items-center gap-3 mb-4"
               data-testid="link-footer-logo"
             >
-              <svg
-                width="32"
-                height="32"
-                viewBox="0 0 32 32"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <defs>
-                  <linearGradient
-                    id="footerLogoGradient"
-                    x1="0%"
-                    y1="100%"
-                    x2="100%"
-                    y2="0%"
-                  >
-                    <stop offset="0%" stopColor="#3831FA" />
-                    <stop offset="50%" stopColor="#4A44FB" />
-                    <stop offset="100%" stopColor="#6C63FF" />
-                  </linearGradient>
-                </defs>
-                <circle
-                  cx="16"
-                  cy="16"
-                  r="12"
-                  stroke="url(#footerLogoGradient)"
-                  strokeWidth="7"
-                  fill="none"
-                />
-              </svg>
-              <span className="text-xs font-normal tracking-[0.2em] text-primary dark:text-primary uppercase">
-                Everperform
-              </span>
+              <div className="flex items-center gap-2">
+                <img src={logoIcon} alt="Everperform" className="h-7 w-7" />
+                <span className="text-xs font-normal tracking-[0.2em] text-foreground uppercase">
+                  Everperform
+                </span>
+              </div>
             </Link>
             <p className="text-sm text-muted-foreground mb-4">
               AI-driven performance, wellbeing, and compliance intelligence for
