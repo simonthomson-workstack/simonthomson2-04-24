@@ -106,8 +106,8 @@ const features = [
     title: "Enterprise Security",
     description:
       "SOC 2, ISO 27001, GDPR compliant with role-based access and full audit trails.",
-    color: "text-slate-500",
-    bgColor: "bg-slate-500/10",
+    color: "text-muted-foreground",
+    bgColor: "bg-muted",
   },
   {
     icon: Sparkles,

@@ -153,7 +153,7 @@ const steps = [
 
 export default function AIStudio() {
   usePageMeta({
-    title: "AI Studio - Build Automation, Workflows & Agents | Everperform",
+    title: "AI Studio | Everperform",
     description: "Create custom AI automations, intelligent workflows, and autonomous agents with Everperform AI Studio. No-code tools to make your work more efficient and effective.",
   });
 

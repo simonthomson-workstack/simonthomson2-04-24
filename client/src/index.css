@@ -8,22 +8,22 @@
 
 /* LIGHT MODE - Everperform Design System */
 :root {
-  --button-outline: rgba(0, 0, 0, .08);
-  --badge-outline: rgba(0, 0, 0, .04);
+  --button-outline: rgba(0,0,0, .08);
+  --badge-outline: rgba(0,0,0, .04);
 
   /* Automatic computation of border around primary / danger buttons */
   --opaque-button-border-intensity: -8;
   /* In terms of percentages */
 
   /* Backgrounds applied on top of other backgrounds when hovered/active */
-  --elevate-1: rgba(0, 0, 0, .02);
-  --elevate-2: rgba(0, 0, 0, .05);
+  --elevate-1: rgba(0,0,0, .02);
+  --elevate-2: rgba(0,0,0, .05);
 
   /* Apple Liquid Glass effect variables */
-  --glass-bg: rgba(255, 255, 255, 0.65);
-  --glass-bg-heavy: rgba(255, 255, 255, 0.8);
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-bg-heavy: rgba(255, 255, 255, 0.85);
   --glass-bg-light: rgba(255, 255, 255, 0.4);
-  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.5);
   --glass-border-subtle: rgba(255, 255, 255, 0.3);
   --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
   --glass-shadow-elevated: 0 20px 60px rgba(0, 0, 0, 0.1), 0 8px 24px rgba(0, 0, 0, 0.06);
@@ -31,7 +31,7 @@
   --liquid-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0.7) 100%);
 
   /* Everperform backgrounds: #FFFFFF, #F8FAFC */
-  --background: 210 40% 98%;
+  --background: 0deg 0% 100%;
 
   /* Everperform text: #020617 */
   --foreground: 222 84% 5%;
@@ -40,7 +40,7 @@
   --border: 214 32% 91%;
 
   /* Everperform panel: #fbfbf9 */
-  --card: 40 20% 98%;
+  --card: 60deg 20% 98.04%;
 
   --card-foreground: 222 84% 5%;
 
@@ -70,12 +70,12 @@
   --popover-border: 40 13% 91%;
 
   /* Primary: Everperform brand-600 (#3831FA) */
-  --primary: 243 95% 59%;
+  --primary: 242.09deg 95.26% 58.63%;
 
   --primary-foreground: 0 0% 100%;
 
   /* Secondary: Soft neutral */
-  --secondary: 210 40% 96%;
+  --secondary: 210deg 40% 98.04%;
 
   --secondary-foreground: 222 84% 5%;
 
@@ -85,24 +85,24 @@
   --muted-foreground: 215 16% 47%;
 
   /* Accent: Teal/Cyan for highlights */
-  --accent: 187 92% 42%;
+  --accent: 232.82deg 100% 72.16%;
 
   --accent-foreground: 0 0% 100%;
 
   /* Destructive: #DC2626 */
-  --destructive: 0 84% 50%;
+  --destructive: 0deg 72.22% 50.59%;
 
   --destructive-foreground: 0 0% 100%;
 
   --input: 214 32% 91%;
-  --ring: 243 95% 59%;
+  --ring: 242.09deg 95.26% 58.63%;
 
   /* Chart colors - Performance, Wellbeing, Compliance triangle */
-  --chart-1: 243 95% 59%;
-  --chart-2: 187 92% 42%;
-  --chart-3: 142 71% 45%;
-  --chart-4: 38 92% 50%;
-  --chart-5: 0 84% 50%;
+  --chart-1: 242.09deg 95.26% 58.63%;
+  --chart-2: 232.82deg 100% 72.16%;
+  --chart-3: 228.12deg 100% 80.2%;
+  --chart-4: 222.86deg 100% 93.14%;
+  --chart-5: 0deg 72.22% 50.59%;
 
   /* Everperform Design System - Typography (Open Sauce One with fallbacks) */
   --font-sans: 'Open Sauce One', 'Open Sans', 'Plus Jakarta Sans', 'Inter', sans-serif;
@@ -110,23 +110,23 @@
   --font-mono: 'Courier New', Menlo, monospace;
 
   /* Everperform Brand Palette - brand-600 is #3831FA (243 95% 59%) */
-  --brand-50: 243 100% 97%;
-  --brand-100: 243 100% 93%;
-  --brand-200: 243 100% 88%;
-  --brand-300: 243 100% 81%;
-  --brand-400: 243 100% 75%;
-  --brand-500: 243 100% 66%;
-  --brand-600: 243 95% 59%;
-  --brand-700: 243 85% 51%;
-  --brand-800: 243 80% 42%;
-  --brand-900: 243 76% 35%;
-  --brand-950: 243 85% 20%;
-  --brand-secondary: 240 100% 10%;
+  --brand-50: hsl(243 100% 97%);
+  --brand-100: hsl(243 100% 93%);
+  --brand-200: hsl(243 100% 88%);
+  --brand-300: hsl(243 100% 81%);
+  --brand-400: hsl(243 100% 75%);
+  --brand-500: hsl(243 100% 66%);
+  --brand-600: hsl(243 95% 59%);
+  --brand-700: hsl(243 85% 51%);
+  --brand-800: hsl(243 80% 42%);
+  --brand-900: hsl(243 76% 35%);
+  --brand-950: hsl(243 85% 20%);
+  --brand-secondary: hsl(240 100% 10%);
 
   /* Text colors from design system: #020617, #475569 */
   --text-primary: 222 84% 5%;
-  --text-subtle: 215 16% 47%;
-  --text-placeholder: 215 16% 47%;
+  --text-subtle: hsl(215 16% 47%);
+  --text-placeholder: hsl(215 16% 47%);
   --text-reverse: 0 0% 100%;
 
   /* Background tokens: #FFFFFF, #F8FAFC, #fbfbf9 */
@@ -178,52 +178,52 @@
   /* Automatically computed borders - intensity can be controlled by the user by the --opaque-button-border-intensity setting */
 
   /* Fallback for older browsers */
-  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
 
   /* Fallback for older browsers */
-  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
 
   /* Fallback for older browsers */
-  --primary-border: hsl(var(--primary));
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
 
   /* Fallback for older browsers */
-  --secondary-border: hsl(var(--secondary));
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
 
   /* Fallback for older browsers */
-  --muted-border: hsl(var(--muted));
+  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
 
   /* Fallback for older browsers */
-  --accent-border: hsl(var(--accent));
+  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
 
   /* Fallback for older browsers */
-  --destructive-border: hsl(var(--destructive));
+  --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
 }
 
 .dark {
-  --button-outline: rgba(255, 255, 255, .08);
-  --badge-outline: rgba(255, 255, 255, .04);
+  --button-outline: rgba(255,255,255, .08);
+  --badge-outline: rgba(255,255,255, .04);
 
   --opaque-button-border-intensity: 9;
   /* In terms of percentages */
 
   /* Backgrounds applied on top of other backgrounds when hovered/active */
-  --elevate-1: rgba(255, 255, 255, .03);
-  --elevate-2: rgba(255, 255, 255, .07);
+  --elevate-1: rgba(255,255,255, .03);
+  --elevate-2: rgba(255,255,255, .07);
 
   /* Apple Liquid Glass effect variables - Dark mode */
-  --glass-bg: rgba(30, 30, 50, 0.7);
-  --glass-bg-heavy: rgba(20, 20, 40, 0.85);
+  --glass-bg: rgba(20, 20, 35, 0.75);
+  --glass-bg-heavy: rgba(20, 20, 35, 0.9);
   --glass-bg-light: rgba(40, 40, 60, 0.5);
-  --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.1);
   --glass-border-subtle: rgba(255, 255, 255, 0.08);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   --glass-shadow-elevated: 0 20px 60px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.3);
   --glass-inner-glow: inset 0 1px 1px rgba(255, 255, 255, 0.1), inset 0 -1px 1px rgba(255, 255, 255, 0.05);
   --liquid-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(255, 255, 255, 0.08) 100%);
@@ -309,23 +309,23 @@
   --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
 
   /* Everperform Brand Palette - Dark Mode (slightly lighter for visibility) */
-  --brand-50: 243 80% 20%;
-  --brand-100: 243 80% 25%;
-  --brand-200: 243 85% 35%;
-  --brand-300: 243 90% 45%;
-  --brand-400: 243 95% 60%;
-  --brand-500: 243 100% 70%;
-  --brand-600: 243 95% 65%;
-  --brand-700: 243 85% 58%;
-  --brand-800: 243 80% 52%;
-  --brand-900: 243 76% 45%;
-  --brand-950: 243 85% 30%;
-  --brand-secondary: 240 80% 20%;
+  --brand-50: hsl(243 80% 20%);
+  --brand-100: hsl(243 80% 25%);
+  --brand-200: hsl(243 85% 35%);
+  --brand-300: hsl(243 90% 45%);
+  --brand-400: hsl(243 95% 60%);
+  --brand-500: hsl(243 100% 70%);
+  --brand-600: hsl(243 95% 65%);
+  --brand-700: hsl(243 85% 58%);
+  --brand-800: hsl(243 80% 52%);
+  --brand-900: hsl(243 76% 45%);
+  --brand-950: hsl(243 85% 30%);
+  --brand-secondary: hsl(240 80% 20%);
 
   /* Text colors - Dark Mode */
   --text-primary: 210 40% 98%;
-  --text-subtle: 215 20% 65%;
-  --text-placeholder: 215 16% 55%;
+  --text-subtle: hsl(215 20% 65%);
+  --text-placeholder: hsl(215 16% 55%);
   --text-reverse: 222 84% 5%;
 
   /* Background tokens - Dark Mode */

@@ -35,7 +35,7 @@ export function HeroSection() {
       <div className="absolute inset-0">
         <img
           src={heroBg}
-          alt=""
+          alt="Everperform workforce intelligence platform hero background"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-slate-950/40" />
@@ -84,12 +84,12 @@ export function HeroSection() {
             >
               Trust builds psychological safety. Safety builds engagement and wellbeing. Engagement drives productivity.
             </motion.p>
-
-          </div>
+    </div>
 
           <motion.div
             initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
+             </div>
+{{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45 }}
             style={{ scale: videoScale }}
             className="relative w-full lg:w-[575px] xl:w-[641px] lg:mt-[68px] origin-top self-start"
@@ -133,7 +133,7 @@ export function HeroSection() {
       </div>
 
       <div className="relative z-10 pb-10">
-        <div className="container px-4 md:px-6">
+        <div className="contapx-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

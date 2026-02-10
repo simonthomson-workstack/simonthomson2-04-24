@@ -29,6 +29,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { apiRequest } from "@/lib/queryClient";
+import posthog from 'posthog-js';
 import {
   Handshake,
   TrendingUp,
@@ -152,7 +153,7 @@ export default function Partners() {
   const [submitted, setSubmitted] = useState(false);
 
   usePageMeta({
-    title: "Partner Program | Everperform - Grow Your Business with AI Workforce Intelligence",
+    title: "Partner Program | Everperform",
     description: "Join the Everperform partner program. Help organizations improve performance, wellbeing, and compliance while growing your consulting or technology business.",
     canonical: "https://everperform.com/partners",
     ogTitle: "Become an Everperform Partner",
@@ -194,6 +195,7 @@ export default function Partners() {
   });
 
   const onSubmit = (data: PartnerFormData) => {
+    posthog.capture('partner_form_submitted', { partner_type: data.partnerType, company_size: data.companySize, country: data.country });
     mutation.mutate(data);
   };
 

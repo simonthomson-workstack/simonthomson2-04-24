@@ -56,7 +56,10 @@ function Router() {
           component={ImplementationJourney}
         />
         <Route path="/workforce-insights" component={WorkforceInsights} />
-        <Route path="/performance-intelligence" component={PerformanceIntelligence} />
+        <Route
+          path="/performance-intelligence"
+          component={PerformanceIntelligence}
+        />
         <Route path="/product" component={Product} />
         <Route component={NotFound} />
       </Switch>
