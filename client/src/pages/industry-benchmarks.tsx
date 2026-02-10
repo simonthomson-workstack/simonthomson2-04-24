@@ -210,8 +210,8 @@ function StatCard({ stat, icon: Icon }: { stat: typeof performanceStats[0]; icon
         </div>
         <div className="flex items-baseline gap-2 mb-1">
           <span className="text-2xl font-bold">{stat.value}</span>
-          {stat.change === "up" && <ArrowUpRight className="w-4 h-4 text-red-500" />}
-          {stat.change === "down" && <ArrowDownRight className="w-4 h-4 text-green-500" />}
+          {stat.change === "up" && <ArrowUpRight className="w-4 h-4 text-destructive" />}
+          {stat.change === "down" && <ArrowDownRight className="w-4 h-4 text-accent" />}
           {stat.change === "neutral" && <Minus className="w-4 h-4 text-muted-foreground" />}
         </div>
         <p className="text-sm font-medium mb-1">{stat.label}</p>
@@ -376,7 +376,7 @@ export default function IndustryBenchmarks() {
                       <span className="text-xs font-bold text-white">{Math.round(category.score)}</span>
                     </div>
                     <p className="text-xs font-medium">{category.name}</p>
-                    <p className={`text-xs ${category.change >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                    <p className={`text-xs ${category.change >= 0 ? 'text-accent' : 'text-destructive'}`}>
                       {category.change >= 0 ? '+' : ''}{category.change}%
                     </p>
                   </CardContent>
@@ -565,8 +565,8 @@ export default function IndustryBenchmarks() {
                       </div>
                     ))}
                   </div>
-                  <div className="mt-4 p-3 rounded-lg bg-red-500/10 border border-red-500/20">
-                    <p className="text-sm text-red-700 dark:text-red-400">
+                  <div className="mt-4 p-3 rounded-lg bg-destructive/10 border border-destructive/20">
+                    <p className="text-sm text-destructive">
                       <strong>57.4%</strong> of mental health claims are directly linked to 
                       workplace bullying, harassment, and excessive work pressure.
                     </p>
@@ -605,17 +605,17 @@ export default function IndustryBenchmarks() {
                 transition={{ delay: index * 0.1 }}
               >
                 <Card className={`h-full border-l-4 ${
-                  insight.type === 'critical' ? 'border-l-red-500' :
-                  insight.type === 'warning' ? 'border-l-amber-500' :
-                  'border-l-green-500'
+                  insight.type === 'critical' ? 'border-l-destructive' :
+                  insight.type === 'warning' ? 'border-l-[hsl(var(--chart-4))]' :
+                  'border-l-accent'
                 }`}>
                   <CardHeader>
                     <div className="flex items-start justify-between">
                       <CardTitle className="text-lg">{insight.title}</CardTitle>
                       <Badge className={`${
-                        insight.type === 'critical' ? 'bg-red-500/10 text-red-600' :
+                        insight.type === 'critical' ? 'bg-destructive/10 text-destructive' :
                         insight.type === 'warning' ? 'bg-primary/10 text-primary' :
-                        'bg-green-500/10 text-green-600'
+                        'bg-accent/10 text-accent'
                       }`}>
                         {insight.type === 'critical' ? 'Critical' : 
                          insight.type === 'warning' ? 'Warning' : 'Positive'}
@@ -653,8 +653,8 @@ export default function IndustryBenchmarks() {
                 <div className="grid md:grid-cols-3 gap-6">
                   <div className="space-y-3">
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-full bg-red-500/10 flex items-center justify-center">
-                        <TrendingDown className="w-4 h-4 text-red-500" />
+                      <div className="w-8 h-8 rounded-full bg-destructive/10 flex items-center justify-center">
+                        <TrendingDown className="w-4 h-4 text-destructive" />
                       </div>
                       <h3 className="font-semibold">Performance Crisis</h3>
                     </div>
@@ -679,8 +679,8 @@ export default function IndustryBenchmarks() {
                   </div>
                   <div className="space-y-3">
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-full bg-green-500/10 flex items-center justify-center">
-                        <DollarSign className="w-4 h-4 text-green-500" />
+                      <div className="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center">
+                        <DollarSign className="w-4 h-4 text-accent" />
                       </div>
                       <h3 className="font-semibold">Economic Impact</h3>
                     </div>

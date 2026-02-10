@@ -65,11 +65,11 @@ const metricCombinations = [
 ];
 
 const gauges = [
-  { value: "82%", label: "Utilisation", sub: "Target: 78%", color: "text-primary", stroke: "#3b82f6", offset: 42.7 },
-  { value: "7.2", label: "EP Score", sub: "↓ 0.4 this month", color: "text-accent", stroke: "#14b8a6", offset: 64.1 },
-  { value: "3", label: "At Risk", sub: "of 24 people", color: "text-primary/70", stroke: "#f59e0b", offset: 160 },
-  { value: "85%", label: "Target Progress", sub: "YTD billable hrs", color: "text-accent", stroke: "#22c55e", offset: 32 },
-  { value: "4.2", label: "Avg Sick Days", sub: "Per person / qtr", color: "text-destructive", stroke: "#ef4444", offset: 150 },
+  { value: "82%", label: "Utilisation", sub: "Target: 78%", color: "text-primary", stroke: "hsl(var(--chart-1))", offset: 42.7 },
+  { value: "7.2", label: "EP Score", sub: "↓ 0.4 this month", color: "text-accent", stroke: "hsl(var(--chart-2))", offset: 64.1 },
+  { value: "3", label: "At Risk", sub: "of 24 people", color: "text-primary/70", stroke: "hsl(var(--chart-4))", offset: 160 },
+  { value: "85%", label: "Target Progress", sub: "YTD billable hrs", color: "text-accent", stroke: "hsl(var(--chart-3))", offset: 32 },
+  { value: "4.2", label: "Avg Sick Days", sub: "Per person / qtr", color: "text-destructive", stroke: "hsl(var(--chart-5))", offset: 150 },
 ];
 
 const quadrantDots = [
@@ -544,9 +544,9 @@ export default function PerformanceIntelligence() {
                   <span className="text-sm text-muted-foreground text-center mt-1 leading-tight">High wellbeing, low output. Underutilised or coasting.</span>
                 </div>
                 {/* Top-right: Burnout */}
-                <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-red-500/10 dark:bg-red-500/8 border-b-[3px] border-border/40 flex flex-col items-center justify-center p-6 z-[2]">
-                  <Flame className="w-10 h-10 text-red-500 mb-2" />
-                  <span className="text-base font-bold text-red-600 dark:text-red-400">Burnout Risk</span>
+                <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-[hsl(var(--chart-5))]/10 dark:bg-[hsl(var(--chart-5))]/[0.08] border-b-[3px] border-border/40 flex flex-col items-center justify-center p-6 z-[2]">
+                  <Flame className="w-10 h-10 text-[hsl(var(--chart-5))] mb-2" />
+                  <span className="text-base font-bold text-[hsl(var(--chart-5))]">Burnout Risk</span>
                   <span className="text-sm text-muted-foreground text-center mt-1 leading-tight">High wellbeing + high output — but for how long?</span>
                 </div>
                 {/* Bottom-left: Resignation */}
@@ -576,11 +576,11 @@ export default function PerformanceIntelligence() {
             {/* Legend */}
             <div className="flex flex-wrap gap-5 justify-center mt-6">
               {[
-                { color: "bg-red-500", label: "Burnout Risk" },
+                { color: "bg-[hsl(var(--chart-5))]", label: "Burnout Risk" },
                 { color: "bg-primary/60", label: "Boredom Risk" },
                 { color: "bg-destructive/70", label: "Resignation Risk" },
                 { color: "bg-primary", label: "Role Risk" },
-                { color: "bg-green-500", label: "Optimal" },
+                { color: "bg-accent", label: "Optimal" },
               ].map((item) => (
                 <div key={item.label} className="flex items-center gap-2 text-xs text-muted-foreground">
                   <span className={`w-2.5 h-2.5 rounded-full ${item.color}`} />
@@ -617,9 +617,9 @@ export default function PerformanceIntelligence() {
               <Card className="p-6 mt-8" data-testid="card-bar-chart">
                 <h3 className="text-base font-bold mb-6">What performance data alone tells you vs. what Everperform reveals</h3>
                 {[
-                  { label: "Billing data only", width: "78%", value: "78%", gradient: "from-blue-500 to-blue-400", text: "78% rated \"on track\"" },
-                  { label: "Wellbeing only", width: "65%", value: "65%", gradient: "from-teal-500 to-teal-400", text: "65% rated \"healthy\"" },
-                  { label: "Combined view", width: "38%", value: "38%", gradient: "from-green-500 to-green-400", text: "38% sustainably performing" },
+                  { label: "Billing data only", width: "78%", value: "78%", gradient: "from-primary to-primary/80", text: "78% rated \"on track\"" },
+                  { label: "Wellbeing only", width: "65%", value: "65%", gradient: "from-accent to-accent/80", text: "65% rated \"healthy\"" },
+                  { label: "Combined view", width: "38%", value: "38%", gradient: "from-[hsl(var(--chart-3))] to-[hsl(var(--chart-3))]/80", text: "38% sustainably performing" },
                 ].map((bar, i) => (
                   <div key={i} className="grid grid-cols-[100px_1fr_50px] items-center gap-3 mb-3">
                     <span className="text-xs font-medium text-muted-foreground text-right">{bar.label}</span>
@@ -670,7 +670,7 @@ export default function PerformanceIntelligence() {
               <Card className="relative h-[600px] p-0 overflow-visible">
                 {/* Quadrant backgrounds */}
                 <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-primary/[0.08] dark:bg-primary/5 rounded-tl-md z-[1]" />
-                <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-red-500/8 dark:bg-red-500/5 rounded-tr-md z-[1]" />
+                <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-[hsl(var(--chart-5))]/[0.08] dark:bg-[hsl(var(--chart-5))]/5 rounded-tr-md z-[1]" />
                 <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-destructive/[0.08] dark:bg-destructive/5 rounded-bl-md z-[1]" />
                 <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-primary/[0.08] dark:bg-primary/5 rounded-br-md z-[1]" />
 
@@ -680,7 +680,7 @@ export default function PerformanceIntelligence() {
 
                 {/* Quadrant labels */}
                 <span className="absolute top-3 left-4 text-xs font-bold text-primary uppercase tracking-wide z-[3]">Boredom Risk</span>
-                <span className="absolute top-3 right-4 text-xs font-bold text-red-600 dark:text-red-400 uppercase tracking-wide z-[3]">Burnout Risk</span>
+                <span className="absolute top-3 right-4 text-xs font-bold text-[hsl(var(--chart-5))] uppercase tracking-wide z-[3]">Burnout Risk</span>
                 <span className="absolute bottom-10 left-4 text-xs font-bold text-destructive uppercase tracking-wide z-[3]">Resignation Risk</span>
                 <span className="absolute bottom-10 right-4 text-xs font-bold text-primary uppercase tracking-wide z-[3]">Role Risk</span>
 
@@ -792,15 +792,15 @@ export default function PerformanceIntelligence() {
                   initials: "PS",
                   name: "Priya Shah",
                   role: "Senior Accountant",
-                  avatarBg: "bg-red-500",
+                  avatarBg: "bg-[hsl(var(--chart-5))]",
                   badgeText: "Burnout Risk",
                   badgeIcon: Flame,
-                  badgeBg: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300",
-                  accentColor: "text-red-500",
-                  borderColor: "border-t-red-500",
+                  badgeBg: "bg-[hsl(var(--chart-5))]/10 text-[hsl(var(--chart-5))]",
+                  accentColor: "text-[hsl(var(--chart-5))]",
+                  borderColor: "border-t-[hsl(var(--chart-5))]",
                   stats: [
-                    { label: "Target", value: "125%", color: "text-red-500" },
-                    { label: "EP Score", value: "6.1 ↓", color: "text-red-500" },
+                    { label: "Target", value: "125%", color: "text-[hsl(var(--chart-5))]" },
+                    { label: "EP Score", value: "6.1 ↓", color: "text-[hsl(var(--chart-5))]" },
                     { label: "Avg Week", value: "54 hrs", color: "" },
                     { label: "Sick Leave", value: "6 days", color: "text-primary" },
                   ],
@@ -816,12 +816,12 @@ export default function PerformanceIntelligence() {
                   badgeIcon: UserX,
                   badgeBg: "bg-primary/10 text-primary",
                   accentColor: "text-primary",
-                  borderColor: "border-t-purple-500",
+                  borderColor: "border-t-primary",
                   stats: [
                     { label: "Target", value: "106%", color: "" },
                     { label: "EP Score", value: "3.8 ↓", color: "text-primary" },
-                    { label: "Leave", value: "0 days", color: "text-red-500" },
-                    { label: "Role Clarity", value: "2.4", color: "text-red-500" },
+                    { label: "Leave", value: "0 days", color: "text-destructive" },
+                    { label: "Role Clarity", value: "2.4", color: "text-destructive" },
                   ],
                   insight: "Critically low wellbeing for 3 months. Zero leave taken, role clarity lowest in team. Resignation event likely without urgent intervention.",
                 },
@@ -835,12 +835,12 @@ export default function PerformanceIntelligence() {
                   badgeIcon: LogOut,
                   badgeBg: "bg-destructive/10 text-destructive",
                   accentColor: "text-destructive",
-                  borderColor: "border-t-orange-500",
+                  borderColor: "border-t-destructive",
                   stats: [
                     { label: "Target", value: "45%", color: "text-destructive" },
-                    { label: "EP Score", value: "3.2 ↓", color: "text-red-500" },
+                    { label: "EP Score", value: "3.2 ↓", color: "text-destructive" },
                     { label: "Engagement", value: "Low", color: "text-destructive" },
-                    { label: "Actions", value: "0", color: "text-red-500" },
+                    { label: "Actions", value: "0", color: "text-destructive" },
                   ],
                   insight: "Both performance and wellbeing critically low. No manager actions recorded in 10 weeks. High flight risk — disengagement pattern typical of pre-resignation.",
                 },
@@ -849,16 +849,16 @@ export default function PerformanceIntelligence() {
                   initials: "SR",
                   name: "Sam Reynolds",
                   role: "Senior Analyst",
-                  avatarBg: "bg-green-500",
+                  avatarBg: "bg-accent",
                   badgeText: "Optimal",
                   badgeIcon: CheckCircle2,
-                  badgeBg: "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300",
-                  accentColor: "text-green-500",
-                  borderColor: "border-t-green-500",
+                  badgeBg: "bg-accent/10 text-accent",
+                  accentColor: "text-accent",
+                  borderColor: "border-t-accent",
                   stats: [
-                    { label: "Target", value: "88%", color: "text-green-500" },
-                    { label: "EP Score", value: "7.4", color: "text-green-500" },
-                    { label: "Trend", value: "Stable", color: "text-green-500" },
+                    { label: "Target", value: "88%", color: "text-accent" },
+                    { label: "EP Score", value: "7.4", color: "text-accent" },
+                    { label: "Trend", value: "Stable", color: "text-accent" },
                     { label: "Leave", value: "Balanced", color: "" },
                   ],
                   insight: "Sustainable performance with healthy wellbeing. Engaged, balanced workload, and taking regular leave. A model for what good looks like.",
