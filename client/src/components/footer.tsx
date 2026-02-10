@@ -7,7 +7,6 @@ import {
   Instagram,
   Mail,
   MapPin,
-  Phone,
 } from "lucide-react";
 import posthog from 'posthog-js';
 
@@ -238,15 +237,6 @@ export function Footer() {
               href="mailto:hello@everperform.com"
               className="hover:text-foreground transition-colors"
             >sales@everperform.com</a>
-          </div>
-          <div className="flex items-center gap-2" data-testid="contact-phone">
-            <Phone className="h-4 w-4" />
-            <a
-              href="tel:+61290000000"
-              className="hover:text-foreground transition-colors"
-            >
-              +61 2 9000 0000
-            </a>
           </div>
         </div>
 
