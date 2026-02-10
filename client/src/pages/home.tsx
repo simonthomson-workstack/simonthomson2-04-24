@@ -141,9 +141,9 @@ export default function Home() {
       <main className="flex-1">
         <HeroSection />
         <ThreePillarsSection />
+        <ROICalculator />
         <HowItWorksSection />
         <StatsSection />
-        <ROICalculator />
         <div ref={platformRef}>
           <PlatformSection activeTab={activeTab} onTabChange={setActiveTab} />
         </div>
