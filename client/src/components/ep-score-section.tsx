@@ -68,12 +68,6 @@ export function EPScoreSection() {
               </div>
             </div>
             
-            <Link href="/demo">
-              <Button className="gap-2" data-testid="button-see-ep-score">
-                See EP Score in Action
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
           </motion.div>
           
           {/* Visual */}
