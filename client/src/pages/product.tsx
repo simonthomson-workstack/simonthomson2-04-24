@@ -388,7 +388,7 @@ function StandardSection({
     <div className="relative h-full w-full overflow-visible">
       {/* Video — alternates left/right, takes ~60% width */}
       <div
-        className={`absolute top-[8%] bottom-[8%] ${videoOnLeft ? "left-[3%] right-[38%]" : "left-[38%] right-[3%]"} rounded-2xl overflow-hidden border border-border/30 bg-black/5 dark:bg-white/5 shadow-2xl`}
+        className={`absolute top-[15%] bottom-[15%] ${videoOnLeft ? "left-[3%] right-[38%]" : "left-[38%] right-[3%]"} rounded-2xl overflow-hidden border border-border/30 bg-black/5 dark:bg-white/5 shadow-2xl`}
       >
         {section.demoVideo ? (
           <video
