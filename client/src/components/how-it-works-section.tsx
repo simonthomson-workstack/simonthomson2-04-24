@@ -170,12 +170,12 @@ export function HowItWorksSection() {
         
         <div className="max-w-5xl mx-auto">
           <div className="hidden md:block relative mb-4">
-            <div className="flex items-center px-6">
+            <div className="grid grid-cols-3 gap-3">
               {steps.map((step, index) => (
-                <div key={step.number} className="flex items-center flex-1">
+                <div key={step.number} className="relative flex justify-center">
                   <TimelineNode step={step} index={index} isInView={isInView} />
                   {index < steps.length - 1 && (
-                    <div className="flex-1 relative h-[2px] mx-2">
+                    <div className="absolute top-7 left-[calc(50%+2rem)] right-[calc(-50%+2rem)] h-[2px]">
                       <div className="absolute inset-0 bg-border/30" />
                       <motion.div
                         className="absolute inset-y-0 left-0 bg-gradient-to-r from-primary/60 to-primary/20"
@@ -206,7 +206,7 @@ export function HowItWorksSection() {
             </div>
           </div>
 
-          <div className="flex flex-col md:flex-row gap-3">
+          <div className="flex flex-col md:grid md:grid-cols-3 gap-3">
             {steps.map((step, index) => (
               <StepCard key={step.number} step={step} index={index} isInView={isInView} />
             ))}
