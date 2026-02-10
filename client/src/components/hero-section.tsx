@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import heroBg from "@assets/download_1770234080059.webp";
-import heroVideo from "@assets/hero-video.mp4";
+import heroVideo from "@assets/Website_main_video_1770731900043.mp4";
 
 export function HeroSection() {
   const containerRef = useRef<HTMLDivElement>(null);
