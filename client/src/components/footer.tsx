@@ -234,7 +234,7 @@ export function Footer() {
           <div className="flex items-center gap-2" data-testid="contact-email">
             <Mail className="h-4 w-4" />
             <a
-              href="mailto:hello@everperform.com"
+              href="mailto:sales@everperform.com"
               className="hover:text-foreground transition-colors"
             >sales@everperform.com</a>
           </div>
