@@ -434,15 +434,15 @@ function StandardSection({
         </Card>
       </motion.div>
 
-      {/* Media Side — fills available height */}
+      {/* Media Side */}
       <motion.div
         initial={{ opacity: 0, x: isTextLeft ? 30 : -30 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.6, delay: 0.15 }}
-        className={`${isTextLeft ? "lg:order-2" : "lg:order-1"} flex-1 min-w-0 h-full flex items-center`}
+        className={`${isTextLeft ? "lg:order-2" : "lg:order-1"} flex-1 min-w-0 flex items-center`}
       >
-        <div className={`relative w-full h-full max-h-[75vh] rounded-xl border ${section.accentBorder} bg-card backdrop-blur-sm overflow-hidden shadow-lg`}>
+        <div className={`relative w-full rounded-xl border ${section.accentBorder} bg-card backdrop-blur-sm overflow-hidden shadow-lg`} style={{ aspectRatio: "16 / 10" }}>
           {section.demoVideo ? (
             <video
               autoPlay
