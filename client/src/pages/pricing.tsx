@@ -1,3 +1,4 @@
+import posthog from "posthog-js";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { Button } from "@/components/ui/button";
@@ -222,7 +223,7 @@ export default function Pricing() {
                       ))}
                     </ul>
                     
-                    <Link href="/demo">
+                    <Link href="/demo" onClick={() => posthog.capture('cta_clicked', { cta_name: plan.name.toLowerCase(), location: 'pricing_card' })}>
                       <Button 
                         className="w-full gap-2" 
                         variant={plan.popular ? "default" : "outline"}
@@ -356,13 +357,13 @@ export default function Pricing() {
               Book a demo to see how Everperform can transform your workforce intelligence.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/demo">
+              <Link href="/demo" onClick={() => posthog.capture('cta_clicked', { cta_name: 'start_free_trial', location: 'pricing_bottom_cta' })}>
                 <Button size="lg" className="gap-2" data-testid="button-pricing-cta">
                   Book a Demo
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
-              <Link href="/demo">
+              <Link href="/demo" onClick={() => posthog.capture('cta_clicked', { cta_name: 'contact_sales', location: 'pricing_bottom_cta' })}>
                 <Button size="lg" variant="outline" data-testid="button-contact-sales">
                   Contact Sales
                 </Button>

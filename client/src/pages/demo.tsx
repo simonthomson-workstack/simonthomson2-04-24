@@ -31,6 +31,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { insertDemoRequestSchema, type InsertDemoRequest } from "@shared/schema";
 import { usePageMeta } from "@/hooks/use-page-meta";
+import { useSearch } from "wouter";
+import posthog from 'posthog-js';
 import {
   Form,
   FormControl,
@@ -40,7 +42,8 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 
-const DEMO_BASE_URL = "https://v2.staging.everperform.com/demo/reports/heatmap/";
+const DEMO_STAGING_BASE = "https://v2.staging.everperform.com";
+const DEMO_DEFAULT_PATH = "/demo/reports/heatmap/";
 
 const interests = [
   { id: "performance", label: "Performance Intelligence" },
@@ -127,6 +130,9 @@ function HubSpotMeetingsEmbed({
 export default function Demo() {
   const [step, setStep] = useState<1 | 2>(1);
   const [showCalendar, setShowCalendar] = useState(false);
+  const searchString = useSearch();
+  const viewParam = new URLSearchParams(searchString).get("view");
+  const demoBasePath = viewParam ? `/demo/${viewParam}/` : DEMO_DEFAULT_PATH;
 
   usePageMeta({
     title: "Try the Demo | Everperform",
@@ -154,6 +160,7 @@ export default function Demo() {
   const watchedFields = form.watch();
   
   const demoUrl = useMemo(() => {
+    const baseUrl = `${DEMO_STAGING_BASE}${demoBasePath}`;
     const params = new URLSearchParams();
     
     if (watchedFields.firstName) {
@@ -170,13 +177,17 @@ export default function Demo() {
     }
     
     const queryString = params.toString();
-    return queryString ? `${DEMO_BASE_URL}?${queryString}` : DEMO_BASE_URL;
-  }, [watchedFields.firstName, watchedFields.lastName, watchedFields.company, watchedFields.email]);
+    return queryString ? `${baseUrl}?${queryString}` : baseUrl;
+  }, [watchedFields.firstName, watchedFields.lastName, watchedFields.company, watchedFields.email, demoBasePath]);
 
   const canProceedToStep2 = watchedFields.firstName && watchedFields.lastName && watchedFields.email && watchedFields.company;
 
   const handleStep1Continue = () => {
     if (canProceedToStep2) {
+      posthog.capture('demo_form_started', {
+        has_first_name: !!watchedFields.firstName,
+        has_company: !!watchedFields.company,
+      });
       setStep(2);
     }
   };
@@ -185,11 +196,17 @@ export default function Demo() {
 
   const handleShowCalendar = () => {
     if (canProceedToCalendar) {
+      posthog.capture('demo_form_submitted', {
+        company_size: watchedFields.companySize,
+        interests: watchedFields.interests,
+        job_title: watchedFields.jobTitle,
+      });
       setShowCalendar(true);
     }
   };
 
   const handleReset = () => {
+    posthog.capture('demo_reset');
     form.reset();
     setStep(1);
     setShowCalendar(false);
@@ -208,10 +225,10 @@ export default function Demo() {
               transition={{ duration: 0.5 }}
               className="text-center max-w-3xl mx-auto"
             >
-              <Badge variant="secondary" className="mb-4 text-glimmer">
+              <Badge variant="secondary" className="mb-4">
                 Interactive Demo
               </Badge>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
+              <h1 className="text-3xl md:text-4xl font-bold mb-4">
                 Experience Everperform
               </h1>
               <p className="text-lg text-muted-foreground">

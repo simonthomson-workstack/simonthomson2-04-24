@@ -1,3 +1,4 @@
+import posthog from "posthog-js";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
@@ -115,7 +116,7 @@ export function HeroSection() {
               transition={{ duration: 0.5, delay: 0.6 }}
               className="flex justify-end mt-4"
             >
-              <Link href="/demo">
+              <Link href="/demo" onClick={() => posthog.capture('cta_clicked', { cta_name: 'create_demo', location: 'hero' })}>
                 <Button
                   variant="secondary"
                   size="lg"

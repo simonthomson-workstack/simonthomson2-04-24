@@ -1,3 +1,4 @@
+import posthog from 'posthog-js';
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -27,6 +28,7 @@ import {
   Factory,
   Compass,
   Route,
+  Monitor,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -123,6 +125,7 @@ export function Navigation() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleNavClick = (href: string) => {
+    posthog.capture('navigation_clicked', { destination: href });
     if (href.startsWith("/#")) {
       if (location !== "/") {
         setLocation("/");
@@ -260,6 +263,20 @@ export function Navigation() {
 
             <NavigationMenuItem>
               <Link
+                href="/product"
+                className={cn(
+                  "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-default hover:bg-primary/10 hover:text-primary focus:bg-primary/10 focus:text-primary focus:outline-none disabled:pointer-events-none disabled:opacity-50",
+                  location === "/product" && "bg-primary/10 text-primary",
+                )}
+                data-testid="nav-link-product"
+              >
+                <Monitor className="h-4 w-4 mr-1" />
+                Product
+              </Link>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem>
+              <Link
                 href="/ai-studio"
                 className={cn(
                   "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-default hover:bg-primary/10 hover:text-primary focus:bg-primary/10 focus:text-primary focus:outline-none disabled:pointer-events-none disabled:opacity-50",
@@ -316,7 +333,7 @@ export function Navigation() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Link href="/demo" className="hidden sm:block">
+          <Link href="/demo" className="hidden sm:block" onClick={() => posthog.capture('cta_clicked', { cta_name: 'get_demo', location: 'navigation' })}>
             <Button data-testid="button-get-demo">Get a Demo</Button>
           </Link>
 
@@ -373,6 +390,15 @@ export function Navigation() {
                   ))}
                 </div>
                 <Link
+                  href="/product"
+                  onClick={() => setMobileOpen(false)}
+                  className="py-2 text-sm font-medium flex items-center gap-2"
+                  data-testid="link-mobile-product"
+                >
+                  <Monitor className="h-4 w-4" />
+                  Product
+                </Link>
+                <Link
                   href="/ai-studio"
                   onClick={() => setMobileOpen(false)}
                   className="py-2 text-sm font-medium flex items-center gap-2"
@@ -408,7 +434,7 @@ export function Navigation() {
                 </Link>
                 <Link
                   href="/demo"
-                  onClick={() => setMobileOpen(false)}
+                  onClick={() => { posthog.capture('cta_clicked', { cta_name: 'get_demo', location: 'mobile_navigation' }); setMobileOpen(false); }}
                   className="mt-4"
                 >
                   <Button className="w-full" data-testid="button-mobile-demo">
