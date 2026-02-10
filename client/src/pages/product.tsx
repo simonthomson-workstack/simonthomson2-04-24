@@ -309,7 +309,7 @@ export default function Product() {
             <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientLight} opacity-60 dark:hidden`} />
             <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientDark} opacity-40 hidden dark:block`} />
 
-            <div className={`relative w-full max-w-7xl mx-auto px-4 md:px-8 lg:px-12 ${section.layout === "full" ? "h-full overflow-y-auto py-6" : "py-12 md:py-0"}`}>
+            <div className={`relative w-full ${section.layout === "full" ? "max-w-7xl mx-auto px-4 md:px-8 lg:px-12 h-full overflow-y-auto py-6" : "h-full"}`}>
               {section.layout === "full" ? (
                 <PerformanceSection section={section} />
               ) : (
@@ -385,9 +385,9 @@ function StandardSection({
   const isTextLeft = section.layout === "text-left";
 
   return (
-    <div className="relative h-full w-full flex items-center justify-center">
-      {/* Centred video — the hero of the section */}
-      <div className="absolute inset-6 md:inset-10 lg:inset-14 rounded-2xl overflow-hidden border border-border/30 bg-black/5 dark:bg-white/5 shadow-2xl">
+    <div className="relative h-full w-full overflow-visible">
+      {/* Near full-screen video */}
+      <div className="absolute inset-2 md:inset-4 lg:inset-6 rounded-2xl overflow-hidden border border-border/30 bg-black/5 dark:bg-white/5 shadow-2xl">
         {section.demoVideo ? (
           <video
             autoPlay
@@ -407,63 +407,61 @@ function StandardSection({
         )}
       </div>
 
-      {/* Floating cards overlaid on the video */}
-      <div className="relative z-10 w-full h-full flex items-end lg:items-center px-6 md:px-12 lg:px-20 py-10 md:py-16 pointer-events-none">
-        <div className={`flex flex-col lg:flex-row items-end lg:items-end justify-between w-full gap-4 lg:gap-8 ${isTextLeft ? "" : "lg:flex-row-reverse"}`}>
-          {/* Main info card — bottom-left or bottom-right */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6 }}
-            className="pointer-events-auto max-w-md"
-          >
-            <div className="rounded-xl bg-background/80 dark:bg-background/70 backdrop-blur-xl border border-border/50 shadow-xl p-5 md:p-6">
-              <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${section.accentBg} border ${section.accentBorder} mb-3`}>
-                <section.icon className={`h-3.5 w-3.5 ${section.accentColor}`} />
-                <span className={`text-xs font-medium ${section.accentColor}`}>{section.label}</span>
-              </div>
-
-              <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-foreground mb-2 leading-[1.15]" data-testid={`text-title-${section.id}`}>
-                {section.title}
-              </h2>
-
-              <p className="text-sm text-muted-foreground mb-4 leading-relaxed line-clamp-3">
-                {section.description}
-              </p>
-
-              <Link href={section.demoPath}>
-                <Button className="gap-2" data-testid={`button-demo-${section.id}`}>
-                  See {section.label} in action
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
+      {/* Floating cards — positioned at the edges, partially outside the video */}
+      <div className="absolute inset-0 z-10 pointer-events-none">
+        {/* Main info card — bottom corner, offset outward */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6 }}
+          className={`pointer-events-auto absolute bottom-4 md:bottom-6 ${isTextLeft ? "left-0 md:-left-2 lg:-left-4" : "right-0 md:-right-2 lg:-right-4"} max-w-sm md:max-w-md mx-2 md:mx-0`}
+        >
+          <div className="rounded-xl bg-background/85 dark:bg-background/75 backdrop-blur-2xl border border-border/50 shadow-2xl p-4 md:p-5">
+            <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${section.accentBg} border ${section.accentBorder} mb-3`}>
+              <section.icon className={`h-3.5 w-3.5 ${section.accentColor}`} />
+              <span className={`text-xs font-medium ${section.accentColor}`}>{section.label}</span>
             </div>
-          </motion.div>
 
-          {/* Floating bullet cards — opposite side */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="pointer-events-auto hidden lg:flex flex-col gap-2 max-w-xs"
-          >
-            {section.bullets.map((bullet, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: isTextLeft ? 20 : -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: 0.3 + 0.08 * i }}
-                className="flex items-center gap-2.5 px-4 py-2.5 rounded-lg bg-background/80 dark:bg-background/70 backdrop-blur-xl border border-border/50 shadow-lg"
-              >
-                <div className={`w-2 h-2 rounded-full ${section.dotColor} flex-shrink-0`} />
-                <span className="text-xs font-medium text-foreground">{bullet}</span>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
+            <h2 className="text-lg md:text-xl lg:text-2xl font-bold text-foreground mb-1.5 leading-[1.15]" data-testid={`text-title-${section.id}`}>
+              {section.title}
+            </h2>
+
+            <p className="text-xs md:text-sm text-muted-foreground mb-3 leading-relaxed line-clamp-2">
+              {section.description}
+            </p>
+
+            <Link href={section.demoPath}>
+              <Button className="gap-2" data-testid={`button-demo-${section.id}`}>
+                See {section.label} in action
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+        </motion.div>
+
+        {/* Floating bullet cards — top opposite corner, offset outward */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className={`pointer-events-auto absolute top-6 md:top-10 ${isTextLeft ? "right-0 md:-right-2 lg:-right-4" : "left-0 md:-left-2 lg:-left-4"} hidden lg:flex flex-col gap-2`}
+        >
+          {section.bullets.map((bullet, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, x: isTextLeft ? 20 : -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, delay: 0.3 + 0.08 * i }}
+              className="flex items-center gap-2.5 px-4 py-2.5 rounded-lg bg-background/85 dark:bg-background/75 backdrop-blur-2xl border border-border/50 shadow-xl max-w-xs"
+            >
+              <div className={`w-2 h-2 rounded-full ${section.dotColor} flex-shrink-0`} />
+              <span className="text-xs font-medium text-foreground">{bullet}</span>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
     </div>
   );
