@@ -17,7 +17,7 @@ import {
   PieChart
 } from "lucide-react";
 import { Link } from "wouter";
-import pillarPerformanceImg from "@assets/pillar-performance.webp";
+import pillarPerformanceImg from "@assets/image_1770694391913.png";
 import pillarWellbeingImg from "@assets/pillar-wellbeing.webp";
 import pillarComplianceImg from "@assets/pillar-compliance.webp";
 import pillarAiImg from "@assets/pillar-ai.webp";
