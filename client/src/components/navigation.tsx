@@ -152,10 +152,10 @@ export function Navigation() {
 
   return (
     <header className="fixed top-0 z-50 w-full glass-nav">
-      <div className="container flex h-16 items-center justify-between gap-4 px-4 md:px-6">
+      <div className="container flex h-16 items-center justify-between gap-6 px-4 md:px-6">
         <Link
           href="/"
-          className="flex items-center gap-3"
+          className="flex items-center gap-3 shrink-0 mr-2"
           data-testid="link-logo"
         >
           <div className="flex items-center gap-2">
