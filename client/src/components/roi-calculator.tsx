@@ -128,9 +128,7 @@ function SavingsBar({
     <div className="space-y-1.5">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className={`h-7 w-7 rounded-lg ${bgColorClass} flex items-center justify-center`}>
-            <Icon className={`h-3.5 w-3.5 ${colorClass}`} />
-          </div>
+          <Icon className={`h-4 w-4 ${colorClass} flex-shrink-0`} />
           <div>
             <p className="text-sm font-medium">{label}</p>
             <p className="text-xs text-muted-foreground">{subLabel}</p>
