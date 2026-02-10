@@ -385,14 +385,14 @@ function StandardSection({
   const isTextLeft = section.layout === "text-left";
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-6 lg:gap-10 items-center h-full">
+    <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 items-center h-full py-8 lg:py-12">
       {/* Text Side — compact */}
       <motion.div
         initial={{ opacity: 0, x: isTextLeft ? -30 : 30 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.5 }}
         transition={{ duration: 0.6 }}
-        className={isTextLeft ? "lg:order-1" : "lg:order-2"}
+        className={`lg:w-[30%] flex-shrink-0 ${isTextLeft ? "lg:order-1" : "lg:order-2"}`}
       >
         <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${section.accentBg} ${section.accentBorder} border mb-4`}>
           <section.icon className={`h-3.5 w-3.5 ${section.accentColor}`} />
@@ -431,22 +431,22 @@ function StandardSection({
         </Link>
       </motion.div>
 
-      {/* Media Side — large video (2/3 of width) */}
+      {/* Media Side — fills available height */}
       <motion.div
         initial={{ opacity: 0, x: isTextLeft ? 30 : -30 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.6, delay: 0.15 }}
-        className={`${isTextLeft ? "lg:order-2" : "lg:order-1"} flex items-center`}
+        className={`${isTextLeft ? "lg:order-2" : "lg:order-1"} flex-1 min-w-0 h-full flex items-center`}
       >
-        <div className={`relative w-full rounded-xl border ${section.accentBorder} bg-card backdrop-blur-sm overflow-hidden shadow-lg`} style={{ aspectRatio: "16 / 10" }}>
+        <div className={`relative w-full h-full max-h-[75vh] rounded-xl border ${section.accentBorder} bg-card backdrop-blur-sm overflow-hidden shadow-lg`}>
           {section.demoVideo ? (
             <video
               autoPlay
               loop
               muted
               playsInline
-              className="absolute inset-0 w-full h-full object-cover"
+              className="absolute inset-0 w-full h-full object-contain"
               src={section.demoVideo}
               data-testid={`video-demo-${section.id}`}
             />
