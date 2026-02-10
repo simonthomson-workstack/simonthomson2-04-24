@@ -211,6 +211,7 @@ export default function Product() {
     title: "Product Tour | Everperform",
     description:
       "Explore the Everperform platform: Heatmap, Pulse surveys, AI Insights, Inbox actions, and Performance intelligence that combines subjective and objective data.",
+    canonical: "https://everperform.com/product",
   });
 
   const [activeSection, setActiveSection] = useState(0);

@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import heroImage from "@assets/hulki-okan-tabak-PaoG427w_As-unsplash_1770618611764.jpg";
+import heroImage from "@assets/hulki-okan-tabak-PaoG427w_As-unsplash_1770618611764.webp";
 import { motion } from "framer-motion";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";

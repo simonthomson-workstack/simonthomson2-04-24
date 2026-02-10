@@ -226,6 +226,7 @@ export default function IndustryBenchmarks() {
   usePageMeta({
     title: "Industry Benchmarks - Australian Workforce Statistics | Everperform",
     description: "Comprehensive Australian industry benchmarks for performance, wellbeing, and compliance. Real data from ABS, Safe Work Australia, and Everperform analytics.",
+    canonical: "https://everperform.com/industry-benchmarks",
   });
 
   return (

@@ -258,6 +258,7 @@ export default function Development() {
   usePageMeta({
     title: "Development Services - Learning, Coaching & Advisory | Everperform",
     description: "Transform your workforce with Everperform's development services. Executive coaching, team training, masterclasses, keynote speaking, and strategic advisory for sustainable performance.",
+    canonical: "https://everperform.com/development",
   });
 
   return (

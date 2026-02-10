@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -222,6 +223,12 @@ function StatCard({ stat, index }: { stat: typeof heroStats[0]; index: number })
 }
 
 export default function WorkforceInsights() {
+  usePageMeta({
+    title: "Workforce Insights | Everperform",
+    description: "Explore workforce insights and industry data powered by Everperform's AI-driven performance intelligence platform.",
+    canonical: "https://everperform.com/workforce-insights",
+  });
+
   const [selectedIndustry, setSelectedIndustry] = useState<string>("all");
   const { scrollYProgress } = useScroll();
   const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);

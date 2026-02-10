@@ -6,6 +6,15 @@ import { Home, ArrowLeft } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function NotFound() {
+  const popularPages = [
+    { title: "Solutions", href: "/solutions" },
+    { title: "Pricing", href: "/pricing" },
+    { title: "AI Studio", href: "/ai-studio" },
+    { title: "Resources", href: "/resources" },
+    { title: "About", href: "/about" },
+    { title: "Request Demo", href: "/demo" },
+  ];
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navigation />
@@ -38,6 +47,22 @@ export default function NotFound() {
               <ArrowLeft className="h-4 w-4" />
               Go Back
             </Button>
+          </div>
+
+          <div className="mt-8">
+            <p className="text-sm text-muted-foreground mb-4">Or try one of these pages:</p>
+            <div className="flex flex-wrap gap-4 justify-center">
+              {popularPages.map((page) => (
+                <Link
+                  key={page.href}
+                  href={page.href}
+                  className="text-foreground hover:underline"
+                  data-testid={`link-404-${page.title.toLowerCase().replace(/\s+/g, '-')}`}
+                >
+                  {page.title}
+                </Link>
+              ))}
+            </div>
           </div>
         </motion.div>
       </main>

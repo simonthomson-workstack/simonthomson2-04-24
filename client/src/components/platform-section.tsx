@@ -17,10 +17,10 @@ import {
   PieChart
 } from "lucide-react";
 import { Link } from "wouter";
-import pillarPerformanceImg from "@assets/pillar-performance.png";
-import pillarWellbeingImg from "@assets/pillar-wellbeing.png";
-import pillarComplianceImg from "@assets/pillar-compliance.png";
-import pillarAiImg from "@assets/pillar-ai.png";
+import pillarPerformanceImg from "@assets/pillar-performance.webp";
+import pillarWellbeingImg from "@assets/pillar-wellbeing.webp";
+import pillarComplianceImg from "@assets/pillar-compliance.webp";
+import pillarAiImg from "@assets/pillar-ai.webp";
 
 const pillarImages: Record<string, string> = {
   performance: pillarPerformanceImg,

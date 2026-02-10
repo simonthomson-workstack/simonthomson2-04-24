@@ -2,7 +2,7 @@ import { motion, useInView } from "framer-motion";
 import { Database, Brain, LineChart, Shield, Heart, TrendingUp, ArrowRight } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { useRef } from "react";
-import backgroundImage from "@assets/image_1770294100576.jpg";
+import backgroundImage from "@assets/image_1770294100576.webp";
 
 const steps = [
   {

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import heroBg from "@assets/download_1770234080059.jpeg";
+import heroBg from "@assets/download_1770234080059.webp";
 import heroVideo from "@assets/hero-video.mp4";
 
 export function HeroSection() {

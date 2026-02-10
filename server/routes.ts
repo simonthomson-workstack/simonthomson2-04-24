@@ -69,5 +69,51 @@ export async function registerRoutes(
     }
   });
 
+  // Sitemap generation
+  app.get("/sitemap.xml", (req, res) => {
+    const baseUrl = "https://everperform.com";
+    
+    const routes = [
+      { path: "/", priority: "1.0", changefreq: "weekly" },
+      { path: "/pricing", priority: "0.8", changefreq: "monthly" },
+      { path: "/solutions", priority: "0.8", changefreq: "monthly" },
+      { path: "/resources", priority: "0.7", changefreq: "weekly" },
+      { path: "/industries", priority: "0.8", changefreq: "monthly" },
+      { path: "/partners", priority: "0.7", changefreq: "monthly" },
+      { path: "/about", priority: "0.6", changefreq: "monthly" },
+      { path: "/demo", priority: "0.9", changefreq: "monthly" },
+      { path: "/ai-studio", priority: "0.8", changefreq: "monthly" },
+      { path: "/industry-benchmarks", priority: "0.7", changefreq: "monthly" },
+      { path: "/development", priority: "0.7", changefreq: "monthly" },
+      { path: "/discover", priority: "0.8", changefreq: "monthly" },
+      { path: "/implementation-journey", priority: "0.7", changefreq: "monthly" },
+      { path: "/workforce-insights", priority: "0.7", changefreq: "monthly" },
+      { path: "/performance-intelligence", priority: "0.7", changefreq: "monthly" },
+      { path: "/product", priority: "0.8", changefreq: "monthly" },
+    ];
+
+    const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${routes.map(route => `  <url>
+    <loc>${baseUrl}${route.path}</loc>
+    <changefreq>${route.changefreq}</changefreq>
+    <priority>${route.priority}</priority>
+  </url>`).join("\n")}
+</urlset>`;
+
+    res.setHeader("Content-Type", "application/xml");
+    res.send(sitemapXml);
+  });
+
+  // Robots.txt generation
+  app.get("/robots.txt", (req, res) => {
+    const robotsTxt = `User-agent: *
+Allow: /
+Sitemap: https://everperform.com/sitemap.xml`;
+
+    res.setHeader("Content-Type", "text/plain");
+    res.send(robotsTxt);
+  });
+
   return httpServer;
 }

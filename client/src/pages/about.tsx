@@ -20,14 +20,14 @@ import { Link } from "wouter";
 import { CTASection } from "@/components/cta-section";
 import { usePageMeta } from "@/hooks/use-page-meta";
 
-import teamWadeImg from "@assets/team-wade.png";
-import teamMattImg from "@assets/team-matt.png";
-import teamNathanImg from "@assets/team-nathan.png";
-import teamAlokImg from "@assets/team-alok.png";
-import teamPetaImg from "@assets/team-peta.png";
-import teamSimonImg from "@assets/team-simon.png";
-import teamDanielImg from "@assets/team-daniel.png";
-import teamTomImg from "@assets/team-tom.png";
+import teamWadeImg from "@assets/team-wade.webp";
+import teamMattImg from "@assets/team-matt.webp";
+import teamNathanImg from "@assets/team-nathan.webp";
+import teamAlokImg from "@assets/team-alok.webp";
+import teamPetaImg from "@assets/team-peta.webp";
+import teamSimonImg from "@assets/team-simon.webp";
+import teamDanielImg from "@assets/team-daniel.webp";
+import teamTomImg from "@assets/team-tom.webp";
 
 const values = [
   {
