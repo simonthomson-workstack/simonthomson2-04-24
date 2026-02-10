@@ -35,13 +35,13 @@ export function AnimatedLogo({ size = 32, showText = true }: AnimatedLogoProps) 
           <defs>
             <linearGradient id="logoGradient" x1="0%" y1="100%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#3831FA" />
-              <stop offset="50%" stopColor="#5B55FB" />
-              <stop offset="100%" stopColor="#8380FC" />
+              <stop offset="50%" stopColor="#4A44FB" />
+              <stop offset="100%" stopColor="#6C63FF" />
             </linearGradient>
             <linearGradient id="logoGradientAnimated" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#5B55FB" />
-              <stop offset="50%" stopColor="#8380FC" />
-              <stop offset="100%" stopColor="#A9A7FD" />
+              <stop offset="0%" stopColor="#4A44FB" />
+              <stop offset="50%" stopColor="#6C63FF" />
+              <stop offset="100%" stopColor="#8B85FD" />
             </linearGradient>
             <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
               <feGaussianBlur stdDeviation="2" result="coloredBlur" />
@@ -81,8 +81,8 @@ export function AnimatedLogo({ size = 32, showText = true }: AnimatedLogoProps) 
               >
                 <defs>
                   <radialGradient id="flareGradient" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#8380FC" stopOpacity="0.8" />
-                    <stop offset="50%" stopColor="#5B55FB" stopOpacity="0.4" />
+                    <stop offset="0%" stopColor="#6C63FF" stopOpacity="0.8" />
+                    <stop offset="50%" stopColor="#4A44FB" stopOpacity="0.4" />
                     <stop offset="100%" stopColor="#3831FA" stopOpacity="0" />
                   </radialGradient>
                 </defs>

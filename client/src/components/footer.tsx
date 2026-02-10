@@ -76,8 +76,8 @@ export function Footer() {
                     y2="0%"
                   >
                     <stop offset="0%" stopColor="#3831FA" />
-                    <stop offset="50%" stopColor="#5B55FB" />
-                    <stop offset="100%" stopColor="#8380FC" />
+                    <stop offset="50%" stopColor="#4A44FB" />
+                    <stop offset="100%" stopColor="#6C63FF" />
                   </linearGradient>
                 </defs>
                 <circle

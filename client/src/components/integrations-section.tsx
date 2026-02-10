@@ -148,8 +148,8 @@ export function IntegrationsSection() {
                       <defs>
                         <linearGradient id="integrationLogoGradient" x1="0%" y1="100%" x2="100%" y2="0%">
                           <stop offset="0%" stopColor="#3831FA" />
-                          <stop offset="50%" stopColor="#5B55FB" />
-                          <stop offset="100%" stopColor="#8380FC" />
+                          <stop offset="50%" stopColor="#4A44FB" />
+                          <stop offset="100%" stopColor="#6C63FF" />
                         </linearGradient>
                       </defs>
                       <circle cx="16" cy="16" r="12" stroke="url(#integrationLogoGradient)" strokeWidth="7" fill="none" />
