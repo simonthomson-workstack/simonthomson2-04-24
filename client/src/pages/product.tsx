@@ -27,9 +27,9 @@ import videoTopLeft from "@assets/video_top_left_1770560098663.mp4";
 import videoTopRight from "@assets/video_top_right_1770560098663.mp4";
 import videoBottomLeft from "@assets/video_bottom_left_1770560098662.mp4";
 import videoBottomRight from "@assets/video_bottom_right_1770560098663.mp4";
-import demoHeatmap from "@assets/heatmap_1770587471324.mov";
-import demoPulses from "@assets/pulses_1770587471324.mov";
-import demoInbox from "@assets/inbox_1770587471324.mov";
+import demoHeatmap from "@assets/heatmap-video-1770650017893_1770681718527.mp4";
+import demoPulses from "@assets/pulse-video-1770657717281_1770681738997.mp4";
+import demoInbox from "@assets/inbox-video-1770681864579_1770681877136.mp4";
 
 const sections = [
   {
