@@ -385,9 +385,9 @@ function StandardSection({
   const isTextLeft = section.layout === "text-left";
 
   return (
-    <div className="relative h-full w-full overflow-visible">
-      {/* Near full-screen video */}
-      <div className="absolute inset-2 md:inset-4 lg:inset-6 rounded-2xl overflow-hidden border border-border/30 bg-black/5 dark:bg-white/5 shadow-2xl">
+    <div className="relative h-full w-full overflow-visible flex items-center justify-center">
+      {/* Centred video — half section size */}
+      <div className="absolute inset-[15%] md:inset-[18%] lg:inset-[20%] rounded-2xl overflow-hidden border border-border/30 bg-black/5 dark:bg-white/5 shadow-2xl">
         {section.demoVideo ? (
           <video
             autoPlay
@@ -415,7 +415,7 @@ function StandardSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6 }}
-          className={`pointer-events-auto absolute bottom-4 md:bottom-6 ${isTextLeft ? "left-0 md:-left-2 lg:-left-4" : "right-0 md:-right-2 lg:-right-4"} max-w-sm md:max-w-md mx-2 md:mx-0`}
+          className={`pointer-events-auto absolute bottom-6 md:bottom-10 ${isTextLeft ? "left-2 md:left-4 lg:left-6" : "right-2 md:right-4 lg:right-6"} max-w-sm md:max-w-md`}
         >
           <div className="rounded-xl bg-background/85 dark:bg-background/75 backdrop-blur-2xl border border-border/50 shadow-2xl p-4 md:p-5">
             <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${section.accentBg} border ${section.accentBorder} mb-3`}>
@@ -446,7 +446,7 @@ function StandardSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className={`pointer-events-auto absolute top-6 md:top-10 ${isTextLeft ? "right-0 md:-right-2 lg:-right-4" : "left-0 md:-left-2 lg:-left-4"} hidden lg:flex flex-col gap-2`}
+          className={`pointer-events-auto absolute top-8 md:top-12 ${isTextLeft ? "right-2 md:right-4 lg:right-6" : "left-2 md:left-4 lg:left-6"} hidden lg:flex flex-col gap-2`}
         >
           {section.bullets.map((bullet, i) => (
             <motion.div
