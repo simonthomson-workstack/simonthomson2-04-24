@@ -30,6 +30,7 @@ import videoBottomRight from "@assets/video_bottom_right_1770560098663.mp4";
 import demoHeatmap from "@assets/heatmap-video-1770650017893_1770681718527.mp4";
 import demoPulses from "@assets/pulse-video-1770657717281_1770681738997.mp4";
 import demoInbox from "@assets/inbox-video-1770681864579_1770681877136.mp4";
+import demoInsights from "@assets/inbox-video-1770693866265_1770694060098.mp4";
 
 const sections = [
   {
@@ -107,7 +108,7 @@ const sections = [
     mediaLabel: "Image: Insights Dashboard",
     mediaDescription: "Scrollable insights feed with AI-powered recommendations",
     backgroundVideo: videoBottomLeft,
-    demoVideo: undefined as string | undefined,
+    demoVideo: demoInsights,
     demoPath: "/demo?view=reports/insights",
   },
   {
