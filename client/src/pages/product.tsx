@@ -449,7 +449,7 @@ function StandardSection({
               loop
               muted
               playsInline
-              className="absolute inset-0 w-full h-full object-contain"
+              className="absolute inset-0 w-full h-full object-cover"
               src={section.demoVideo}
               data-testid={`video-demo-${section.id}`}
             />
@@ -466,8 +466,6 @@ function StandardSection({
               </p>
             </div>
           )}
-          <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientLight} opacity-15 dark:hidden pointer-events-none`} />
-          <div className={`absolute inset-0 bg-gradient-to-br ${section.gradientDark} opacity-10 hidden dark:block pointer-events-none`} />
         </div>
       </motion.div>
     </div>
