@@ -121,8 +121,6 @@ const milestones = [
 ];
 
 const certifications = [
-  { name: "SOC 2 Type II", description: "Enterprise security standard" },
-  { name: "ISO 27001", description: "Information security management" },
   { name: "GDPR Compliant", description: "EU data protection" },
   { name: "Australian Privacy Act", description: "Local compliance" },
 ];
@@ -337,7 +335,7 @@ export default function About() {
               </p>
             </motion.div>
             
-            <div className="grid md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+            <div className="grid md:grid-cols-2 gap-6 max-w-xl mx-auto">
               {certifications.map((cert, index) => (
                 <motion.div
                   key={cert.name}
