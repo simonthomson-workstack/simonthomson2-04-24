@@ -205,7 +205,7 @@ export function ROICalculator() {
   const maxSaving = Math.max(absenteeismSavings, presenteeismSavings, regrettableSavings, generalTurnoverSavings) * 1.2;
   
   return (
-    <section id="roi-calculator" className="py-4 md:py-6">
+    <section id="roi-calculator" className="py-6 md:py-10">
       <div className="container px-4 md:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

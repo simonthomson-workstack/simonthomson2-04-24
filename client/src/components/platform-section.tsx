@@ -134,7 +134,7 @@ interface PlatformSectionProps {
 }
 
 export function PlatformSection({ activeTab: externalTab, onTabChange }: PlatformSectionProps = {}) {
-  const [internalTab, setInternalTab] = useState("performance");
+  const [internalTab, setInternalTab] = useState("compliance");
   const activeTab = externalTab ?? internalTab;
   const setActiveTab = onTabChange ?? setInternalTab;
   const activeContent = platformTabs.find(t => t.id === activeTab) || platformTabs[0];
