@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://everperform.com/sitemap.xml
