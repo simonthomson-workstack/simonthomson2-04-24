@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { Navigation } from "@/components/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 import {
   Map,
   HeartPulse,
@@ -386,7 +387,7 @@ function StandardSection({
 
   return (
     <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 items-center h-full py-8 lg:py-12">
-      {/* Text Side — compact */}
+      {/* Text Side — Card */}
       <motion.div
         initial={{ opacity: 0, x: isTextLeft ? -30 : 30 }}
         whileInView={{ opacity: 1, x: 0 }}
@@ -394,41 +395,43 @@ function StandardSection({
         transition={{ duration: 0.6 }}
         className={`lg:w-[30%] flex-shrink-0 ${isTextLeft ? "lg:order-1" : "lg:order-2"}`}
       >
-        <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${section.accentBg} ${section.accentBorder} border mb-4`}>
-          <section.icon className={`h-3.5 w-3.5 ${section.accentColor}`} />
-          <span className={`text-xs font-medium ${section.accentColor}`}>{section.label}</span>
-        </div>
+        <Card className="p-6 md:p-8 backdrop-blur-sm bg-card/80">
+          <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${section.accentBg} ${section.accentBorder} border mb-4`}>
+            <section.icon className={`h-3.5 w-3.5 ${section.accentColor}`} />
+            <span className={`text-xs font-medium ${section.accentColor}`}>{section.label}</span>
+          </div>
 
-        <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-3 leading-[1.1]" data-testid={`text-title-${section.id}`}>
-          {section.title}
-        </h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3 leading-[1.1]" data-testid={`text-title-${section.id}`}>
+            {section.title}
+          </h2>
 
-        <p className="text-sm md:text-base text-muted-foreground mb-4 leading-relaxed">
-          {section.description}
-        </p>
+          <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
+            {section.description}
+          </p>
 
-        <ul className="space-y-2 mb-5">
-          {section.bullets.map((bullet, i) => (
-            <motion.li
-              key={i}
-              initial={{ opacity: 0, x: -10 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.3, delay: 0.1 * i }}
-              className="flex items-start gap-2.5"
-            >
-              <div className={`mt-1.5 w-1.5 h-1.5 rounded-full ${section.dotColor} flex-shrink-0`} />
-              <span className="text-sm text-foreground/70">{bullet}</span>
-            </motion.li>
-          ))}
-        </ul>
+          <ul className="space-y-2.5 mb-6">
+            {section.bullets.map((bullet, i) => (
+              <motion.li
+                key={i}
+                initial={{ opacity: 0, x: -10 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.3, delay: 0.1 * i }}
+                className="flex items-start gap-2.5"
+              >
+                <div className={`mt-1.5 w-1.5 h-1.5 rounded-full ${section.dotColor} flex-shrink-0`} />
+                <span className="text-sm text-foreground/70">{bullet}</span>
+              </motion.li>
+            ))}
+          </ul>
 
-        <Link href={section.demoPath}>
-          <Button variant="outline" className="gap-2" data-testid={`button-demo-${section.id}`}>
-            See {section.label} in action
-            <ArrowRight className="h-4 w-4" />
-          </Button>
-        </Link>
+          <Link href={section.demoPath}>
+            <Button variant="outline" className="gap-2 w-full" data-testid={`button-demo-${section.id}`}>
+              See {section.label} in action
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          </Link>
+        </Card>
       </motion.div>
 
       {/* Media Side — fills available height */}
