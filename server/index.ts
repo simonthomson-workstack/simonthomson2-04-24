@@ -13,6 +13,15 @@ declare module "http" {
   }
 }
 
+app.use((req, res, next) => {
+  const host = req.hostname;
+  if (process.env.NODE_ENV === "production" && host === "everperform.com") {
+    const redirectUrl = `https://www.everperform.com${req.originalUrl}`;
+    return res.redirect(301, redirectUrl);
+  }
+  next();
+});
+
 app.use(compression());
 
 app.use(
