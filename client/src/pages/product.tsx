@@ -385,10 +385,40 @@ function DemoVideo({ src, testId }: { src: string; testId: string }) {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    const onCanPlay = () => setReady(true);
-    video.addEventListener("canplay", onCanPlay);
-    if (video.readyState >= 3) setReady(true);
-    return () => video.removeEventListener("canplay", onCanPlay);
+
+    const show = () => setReady(true);
+
+    const onLoadedData = () => {
+      show();
+      video.play().catch(() => {});
+    };
+
+    const onStalled = () => {
+      if (video.readyState >= 2) show();
+    };
+
+    video.addEventListener("loadeddata", onLoadedData);
+    video.addEventListener("canplay", show);
+    video.addEventListener("error", show);
+    video.addEventListener("stalled", onStalled);
+
+    if (video.readyState >= 2) {
+      show();
+      video.play().catch(() => {});
+    }
+
+    const fallback = setTimeout(() => {
+      show();
+      if (video.paused) video.play().catch(() => {});
+    }, 5000);
+
+    return () => {
+      video.removeEventListener("loadeddata", onLoadedData);
+      video.removeEventListener("canplay", show);
+      video.removeEventListener("error", show);
+      video.removeEventListener("stalled", onStalled);
+      clearTimeout(fallback);
+    };
   }, []);
 
   return (
