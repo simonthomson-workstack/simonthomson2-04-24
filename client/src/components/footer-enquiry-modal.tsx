@@ -70,15 +70,15 @@ export function FooterEnquiryModal({ open, onOpenChange, enquiryType }: FooterEn
     const firstName = nameParts[0] || "";
     const lastName = nameParts.slice(1).join(" ") || "";
 
-    const hubspotFields = [
-      { objectTypeId: "0-1", name: "firstname", value: firstName },
-      { objectTypeId: "0-1", name: "lastname", value: lastName },
-      { objectTypeId: "0-1", name: "email", value: email },
-      { objectTypeId: "0-1", name: "message", value: `[${enquiryType.charAt(0).toUpperCase() + enquiryType.slice(1)} Enquiry]\n\n${message}` },
+    const hubspotFields: Array<{ name: string; value: string }> = [
+      { name: "firstname", value: firstName },
+      { name: "lastname", value: lastName },
+      { name: "email", value: email },
+      { name: "message", value: `[${enquiryType.charAt(0).toUpperCase() + enquiryType.slice(1)} Enquiry]\n\n${message}` },
     ];
 
     if (company) {
-      hubspotFields.push({ objectTypeId: "0-1", name: "company", value: company });
+      hubspotFields.push({ name: "company", value: company });
     }
 
     const hubspotPayload = {
@@ -90,7 +90,12 @@ export function FooterEnquiryModal({ open, onOpenChange, enquiryType }: FooterEn
     };
 
     try {
-      const hubspotUrl = `https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_GUID}`;
+      if (!HUBSPOT_PORTAL_ID || !HUBSPOT_FORM_GUID) {
+        throw new Error("Form configuration is missing. Please contact support.");
+      }
+
+      const regionPrefix = HUBSPOT_REGION && HUBSPOT_REGION !== "na1" ? `-${HUBSPOT_REGION}` : "";
+      const hubspotUrl = `https://api${regionPrefix}.hubspot.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_GUID}`;
 
       const res = await fetch(hubspotUrl, {
         method: "POST",
