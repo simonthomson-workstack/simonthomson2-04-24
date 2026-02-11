@@ -66,15 +66,19 @@ export function FooterEnquiryModal({ open, onOpenChange, enquiryType }: FooterEn
     const company = (formData.get("company") as string || "").trim();
     const message = (formData.get("message") as string).trim();
 
-    const nameParts = name.split(" ");
-    const firstName = nameParts[0] || "";
-    const lastName = nameParts.slice(1).join(" ") || "";
+    const enquiryTypeMap: Record<EnquiryType, string> = {
+      careers: "careers_enquiry",
+      press: "press_enquiry",
+      partners: "partner_enquiry",
+      contact: "contact_enquiry",
+      security: "security_enquiry",
+    };
 
     const hubspotFields: Array<{ name: string; value: string }> = [
-      { name: "firstname", value: firstName },
-      { name: "lastname", value: lastName },
+      { name: "firstname", value: name },
       { name: "email", value: email },
-      { name: "message", value: `[${enquiryType.charAt(0).toUpperCase() + enquiryType.slice(1)} Enquiry]\n\n${message}` },
+      { name: "message", value: message },
+      { name: "enquiry_type", value: enquiryTypeMap[enquiryType] },
     ];
 
     if (company) {
