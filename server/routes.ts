@@ -95,12 +95,9 @@ export async function registerRoutes(
           { name: "enquiry_type", value: enquiryTypeMap[validatedData.enquiryType] || validatedData.enquiryType },
         ];
 
-        if (validatedData.company) {
-          hubspotFields.push({ name: "company", value: validatedData.company });
-        }
+        hubspotFields.push({ name: "company", value: validatedData.company || "" });
 
-        const regionPrefix = region !== "na1" ? `-${region}` : "";
-        const hubspotUrl = `https://api${regionPrefix}.hubspot.com/submissions/v3/integration/submit/${portalId}/${formGuid}`;
+        const hubspotUrl = `https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${formGuid}`;
 
         try {
           const hsRes = await fetch(hubspotUrl, {
