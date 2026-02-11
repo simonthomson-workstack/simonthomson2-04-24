@@ -69,11 +69,61 @@ export async function registerRoutes(
     }
   });
 
-  // Footer enquiry submission
+  // Footer enquiry submission - stores locally and forwards to HubSpot
   app.post("/api/enquiry", async (req, res) => {
     try {
       const validatedData = insertEnquirySchema.parse(req.body);
       const enquiry = await storage.createEnquiry(validatedData);
+
+      const portalId = process.env.VITE_HUBSPOT_PORTAL_ID;
+      const formGuid = process.env.VITE_HUBSPOT_FORM_GUID;
+      const region = process.env.VITE_HUBSPOT_REGION || "ap1";
+
+      if (portalId && formGuid) {
+        const enquiryTypeMap: Record<string, string> = {
+          careers: "careers_enquiry",
+          press: "press_enquiry",
+          partners: "partner_enquiry",
+          contact: "contact_enquiry",
+          security: "security_enquiry",
+        };
+
+        const hubspotFields: Array<{ name: string; value: string }> = [
+          { name: "firstname", value: validatedData.name },
+          { name: "email", value: validatedData.email },
+          { name: "message", value: validatedData.message },
+          { name: "enquiry_type", value: enquiryTypeMap[validatedData.enquiryType] || validatedData.enquiryType },
+        ];
+
+        if (validatedData.company) {
+          hubspotFields.push({ name: "company", value: validatedData.company });
+        }
+
+        const regionPrefix = region !== "na1" ? `-${region}` : "";
+        const hubspotUrl = `https://api${regionPrefix}.hubspot.com/submissions/v3/integration/submit/${portalId}/${formGuid}`;
+
+        try {
+          const hsRes = await fetch(hubspotUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              fields: hubspotFields,
+              context: {
+                pageUri: req.headers.referer || "https://everperform.com",
+                pageName: "Everperform Website",
+              },
+            }),
+          });
+
+          if (!hsRes.ok) {
+            const hsBody = await hsRes.text();
+            console.error("HubSpot submission failed:", hsRes.status, hsBody);
+          }
+        } catch (hsErr) {
+          console.error("HubSpot submission error:", hsErr);
+        }
+      }
+
       res.status(201).json({ success: true, id: enquiry.id });
     } catch (error) {
       if (error instanceof z.ZodError) {

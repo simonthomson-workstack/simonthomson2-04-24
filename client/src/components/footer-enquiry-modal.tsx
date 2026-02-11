@@ -16,10 +16,6 @@ import posthog from "posthog-js";
 
 export type EnquiryType = "careers" | "press" | "partners" | "contact" | "security";
 
-const HUBSPOT_PORTAL_ID = import.meta.env.VITE_HUBSPOT_PORTAL_ID;
-const HUBSPOT_FORM_GUID = import.meta.env.VITE_HUBSPOT_FORM_GUID;
-const HUBSPOT_REGION = import.meta.env.VITE_HUBSPOT_REGION || "ap1";
-
 const enquiryConfig: Record<EnquiryType, { title: string; description: string }> = {
   careers: {
     title: "Careers Enquiries",
@@ -61,61 +57,29 @@ export function FooterEnquiryModal({ open, onOpenChange, enquiryType }: FooterEn
     setError(null);
 
     const formData = new FormData(e.currentTarget);
-    const name = (formData.get("name") as string).trim();
-    const email = (formData.get("email") as string).trim();
-    const company = (formData.get("company") as string || "").trim();
-    const message = (formData.get("message") as string).trim();
-
-    const enquiryTypeMap: Record<EnquiryType, string> = {
-      careers: "careers_enquiry",
-      press: "press_enquiry",
-      partners: "partner_enquiry",
-      contact: "contact_enquiry",
-      security: "security_enquiry",
-    };
-
-    const hubspotFields: Array<{ name: string; value: string }> = [
-      { name: "firstname", value: name },
-      { name: "email", value: email },
-      { name: "message", value: message },
-      { name: "enquiry_type", value: enquiryTypeMap[enquiryType] },
-    ];
-
-    if (company) {
-      hubspotFields.push({ name: "company", value: company });
-    }
-
-    const hubspotPayload = {
-      fields: hubspotFields,
-      context: {
-        pageUri: window.location.href,
-        pageName: document.title,
-      },
+    const data = {
+      name: (formData.get("name") as string).trim(),
+      email: (formData.get("email") as string).trim(),
+      company: (formData.get("company") as string || "").trim() || undefined,
+      message: (formData.get("message") as string).trim(),
+      enquiryType,
     };
 
     try {
-      if (!HUBSPOT_PORTAL_ID || !HUBSPOT_FORM_GUID) {
-        throw new Error("Form configuration is missing. Please contact support.");
-      }
-
-      const regionPrefix = HUBSPOT_REGION && HUBSPOT_REGION !== "na1" ? `-${HUBSPOT_REGION}` : "";
-      const hubspotUrl = `https://api${regionPrefix}.hubspot.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_GUID}`;
-
-      const res = await fetch(hubspotUrl, {
+      const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(hubspotPayload),
+        body: JSON.stringify(data),
       });
 
       if (!res.ok) {
         const body = await res.json().catch(() => null);
-        const errorMsg = body?.errors?.[0]?.message || body?.message || "Failed to send enquiry";
-        throw new Error(errorMsg);
+        throw new Error(body?.error || "Failed to send enquiry");
       }
 
       posthog.capture("footer_enquiry_submitted", {
         enquiry_type: enquiryType,
-        has_company: !!company,
+        has_company: !!data.company,
         status: "success",
       });
 
