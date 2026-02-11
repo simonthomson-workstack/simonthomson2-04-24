@@ -6,7 +6,9 @@ import {
   type NewsletterSubscription,
   type InsertNewsletter,
   type ContactSubmission,
-  type InsertContact
+  type InsertContact,
+  type EnquirySubmission,
+  type InsertEnquiry
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -23,6 +25,8 @@ export interface IStorage {
   
   createContactSubmission(contact: InsertContact): Promise<ContactSubmission>;
   getContactSubmissions(): Promise<ContactSubmission[]>;
+  
+  createEnquiry(enquiry: InsertEnquiry): Promise<EnquirySubmission>;
 }
 
 export class MemStorage implements IStorage {
@@ -30,12 +34,14 @@ export class MemStorage implements IStorage {
   private demoRequests: Map<string, DemoRequest>;
   private newsletterSubscriptions: Map<string, NewsletterSubscription>;
   private contactSubmissions: Map<string, ContactSubmission>;
+  private enquiries: Map<string, EnquirySubmission>;
 
   constructor() {
     this.users = new Map();
     this.demoRequests = new Map();
     this.newsletterSubscriptions = new Map();
     this.contactSubmissions = new Map();
+    this.enquiries = new Map();
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -110,6 +116,18 @@ export class MemStorage implements IStorage {
     return Array.from(this.contactSubmissions.values()).sort(
       (a, b) => (b.createdAt?.getTime() || 0) - (a.createdAt?.getTime() || 0)
     );
+  }
+
+  async createEnquiry(enquiry: InsertEnquiry): Promise<EnquirySubmission> {
+    const id = randomUUID();
+    const submission: EnquirySubmission = {
+      ...enquiry,
+      id,
+      company: enquiry.company ?? null,
+      createdAt: new Date(),
+    };
+    this.enquiries.set(id, submission);
+    return submission;
   }
 }
 

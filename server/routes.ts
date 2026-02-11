@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertDemoRequestSchema, insertNewsletterSchema, insertContactSchema } from "@shared/schema";
+import { insertDemoRequestSchema, insertNewsletterSchema, insertContactSchema, insertEnquirySchema } from "@shared/schema";
 import { z } from "zod";
 
 export async function registerRoutes(
@@ -64,6 +64,26 @@ export async function registerRoutes(
         });
       } else {
         console.error("Contact submission error:", error);
+        res.status(500).json({ success: false, error: "Internal server error" });
+      }
+    }
+  });
+
+  // Footer enquiry submission
+  app.post("/api/enquiry", async (req, res) => {
+    try {
+      const validatedData = insertEnquirySchema.parse(req.body);
+      const enquiry = await storage.createEnquiry(validatedData);
+      res.status(201).json({ success: true, id: enquiry.id });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ 
+          success: false, 
+          error: "Validation failed", 
+          details: error.errors 
+        });
+      } else {
+        console.error("Enquiry submission error:", error);
         res.status(500).json({ success: false, error: "Internal server error" });
       }
     }

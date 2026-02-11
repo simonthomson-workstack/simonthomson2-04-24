@@ -1,0 +1,156 @@
+Website Footer Enquiry Modal, About Copy Update & Demo iFrame Fix
+
+Title
+Enhance website enquiry experience, update About copy, and fix Insights Chat loading in demo iframe
+
+User Story
+
+As a website visitor or demo user,
+I want clear enquiry pathways from the footer, accurate platform messaging, and fully functioning Insights Chat inside the demo environment,
+so that I can confidently engage with Everperform and experience the product as intended.
+
+Description / Context
+
+This story includes three related improvements across the marketing site and demo environment:
+
+Introduce a unified enquiry modal for key footer links
+
+Update terminology in the About → Our Journey section
+
+Fix an issue where Insights Chat does not load in the demo iframe when opening tickets
+
+Together, these changes improve credibility, clarity, and demo reliability.
+
+🔹 1. Footer Enquiry Modal (Careers, Press, Partners, Contact, Security)
+
+Requirement
+
+When users click the following footer links:
+
+Careers
+
+Press
+
+Partners
+
+Contact
+
+Security
+
+A contextual pop-up modal should open instead of navigating to a separate page.
+
+Modal Content Requirements
+
+Each modal must include:
+
+Header
+
+Dynamic title based on clicked link
+(e.g., “Careers Enquiries”, “Press Enquiries”, etc.)
+
+Contextual Description
+
+Short explanation tailored to the link selected.
+
+Contact Details
+
+All enquiries must be directed to:
+
+sales@everperform.com
+
+Include:
+
+Email: sales@everperform.com
+
+Location: Melborune, Australia
+
+Optional phone number (if required)
+
+Optional Enquiry Form (Recommended)
+
+Name
+
+Company
+
+Email
+
+Message
+
+Enquiry Type (preselected based on link)
+
+Submission:
+
+Sends email to sales@everperform.com
+
+Displays confirmation message
+
+Logs analytics event (Footer_Enquiry_Submitted)
+
+Acceptance Criteria
+
+Clicking each specified footer link opens a modal.
+
+Modal content adapts dynamically based on link selected.
+
+All submissions route to sales@everperform.com.
+
+Modal is responsive and accessible.
+
+Close via button or click-outside works correctly.
+
+Basic analytics tracking implemented.
+
+🔹 2. About → Our Journey Copy Update
+
+Requirement
+
+Replace the following sentence:
+
+"Expanded platform with AI-powered analytics and real-time performance insights"
+
+With:
+
+"Expanded platform with ML-powered analytics and real-time performance insights"
+
+Acceptance Criteria
+
+Copy updated exactly as specified.
+
+No visual regression.
+
+Reflected in staging and production.
+
+🔹 3. Fix Insights Chat Not Loading in Demo iFrame
+
+Issue
+
+In the Create a Demo iframe environment:
+
+When a user:
+
+Navigates to Inbox
+
+Selects a ticket
+
+Only the Manage section loads, and the Insights Chat does not initialize.
+
+This appears specific to the iframe context and likely relates to:
+
+Component lifecycle initialization
+
+Lazy loading or route-based mounting
+
+Cross-origin or iframe script restrictions
+
+Expected Behavior
+
+When a ticket is opened inside the demo iframe:
+
+Manage section loads
+
+Insights Chat loads and initializes
+
+No refresh required
+
+No console errors
+

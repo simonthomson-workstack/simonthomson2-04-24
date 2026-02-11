@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import logoIcon from "@assets/image_1770743595788.png";
 import { Separator } from "@/components/ui/separator";
@@ -10,6 +11,7 @@ import {
   MapPin,
 } from "lucide-react";
 import posthog from 'posthog-js';
+import { FooterEnquiryModal, type EnquiryType } from "./footer-enquiry-modal";
 
 const footerLinks = {
   platform: [
@@ -39,22 +41,29 @@ const footerLinks = {
     { label: "API Documentation", href: "/resources#api" },
   ],
   company: [
-    { label: "About Us", href: "/about" },
-    { label: "Careers", href: "/about#careers" },
-    { label: "Press", href: "/about#press" },
-    { label: "Partners", href: "/partners" },
-    { label: "Contact", href: "/demo" },
-    { label: "Security", href: "/about#security" },
+    { label: "About Us", href: "/about", enquiryType: null },
+    { label: "Careers", href: null, enquiryType: "careers" as EnquiryType },
+    { label: "Press", href: null, enquiryType: "press" as EnquiryType },
+    { label: "Partners", href: null, enquiryType: "partners" as EnquiryType },
+    { label: "Contact", href: null, enquiryType: "contact" as EnquiryType },
+    { label: "Security", href: null, enquiryType: "security" as EnquiryType },
   ],
 };
 
 export function Footer() {
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
+  const [enquiryType, setEnquiryType] = useState<EnquiryType>("contact");
+
+  const handleEnquiryClick = (type: EnquiryType) => {
+    setEnquiryType(type);
+    setEnquiryOpen(true);
+    posthog.capture('footer_enquiry_opened', { enquiry_type: type });
+  };
+
   return (
     <footer className="bg-card/80 backdrop-blur-sm border-t border-border/50">
       <div className="container px-4 md:px-6 py-12 md:py-16">
-        {/* Links Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
-          {/* Brand Column */}
           <div className="col-span-2 md:col-span-4 lg:col-span-1 mb-6 lg:mb-0">
             <Link
               href="/"
@@ -124,7 +133,6 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Platform Links */}
           <div>
             <h4 className="font-semibold mb-4">Platform</h4>
             <ul className="space-y-3">
@@ -142,7 +150,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Solutions Links */}
           <div>
             <h4 className="font-semibold mb-4">Solutions</h4>
             <ul className="space-y-3">
@@ -160,7 +167,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Resources Links */}
           <div>
             <h4 className="font-semibold mb-4">Resources</h4>
             <ul className="space-y-3">
@@ -178,26 +184,34 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Company Links */}
           <div>
             <h4 className="font-semibold mb-4">Company</h4>
             <ul className="space-y-3">
               {footerLinks.company.map((link, index) => (
                 <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                    data-testid={`link-footer-company-${index}`}
-                  >
-                    {link.label}
-                  </Link>
+                  {link.href ? (
+                    <Link
+                      href={link.href}
+                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                      data-testid={`link-footer-company-${index}`}
+                    >
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <button
+                      onClick={() => handleEnquiryClick(link.enquiryType!)}
+                      className="text-sm text-muted-foreground hover:text-foreground transition-colors text-left"
+                      data-testid={`button-footer-${link.enquiryType}`}
+                    >
+                      {link.label}
+                    </button>
+                  )}
                 </li>
               ))}
             </ul>
           </div>
         </div>
 
-        {/* Contact Info */}
         <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-8 mb-8 text-sm text-muted-foreground">
           <div
             className="flex items-center gap-2"
@@ -217,7 +231,6 @@ export function Footer() {
 
         <Separator className="mb-8" />
 
-        {/* Bottom Bar */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-sm text-muted-foreground">
           <p data-testid="text-copyright">
             &copy; {new Date().getFullYear()} Everperform Pty Ltd. All rights
@@ -255,6 +268,12 @@ export function Footer() {
           </div>
         </div>
       </div>
+
+      <FooterEnquiryModal
+        open={enquiryOpen}
+        onOpenChange={setEnquiryOpen}
+        enquiryType={enquiryType}
+      />
     </footer>
   );
 }

@@ -113,7 +113,7 @@ const team = [
 
 const milestones = [
   { year: "2014", event: "Founded in Melbourne by Wade Keenan with a vision to transform performance measurement" },
-  { year: "2018", event: "Expanded platform with AI-powered analytics and real-time performance insights" },
+  { year: "2018", event: "Expanded platform with ML-powered analytics and real-time performance insights" },
   { year: "2021", event: "Launched EP Score methodology and integrated wellbeing metrics" },
   { year: "2023", event: "Released AI Intelligence Engine with 41+ billion data points" },
   { year: "2024", event: "Will Buckley appointed CEO; expanded enterprise customer base" },

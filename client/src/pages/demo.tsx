@@ -270,6 +270,7 @@ export default function Demo() {
                       className="absolute inset-0 w-full h-full border-0"
                       title="Everperform Demo"
                       data-testid="demo-iframe"
+                      sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
                     />
                   </div>
 

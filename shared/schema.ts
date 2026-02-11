@@ -75,6 +75,30 @@ export const insertContactSchema = createInsertSchema(contactSubmissions).omit({
 export type InsertContact = z.infer<typeof insertContactSchema>;
 export type ContactSubmission = typeof contactSubmissions.$inferSelect;
 
+// Footer enquiry submissions
+export const enquirySubmissions = pgTable("enquiry_submissions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  company: text("company"),
+  message: text("message").notNull(),
+  enquiryType: text("enquiry_type").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertEnquirySchema = createInsertSchema(enquirySubmissions).omit({
+  id: true,
+  createdAt: true,
+}).extend({
+  email: z.string().email("Please enter a valid email address"),
+  name: z.string().min(1, "Name is required"),
+  message: z.string().min(1, "Message is required"),
+  enquiryType: z.enum(["careers", "press", "partners", "contact", "security"]),
+});
+
+export type InsertEnquiry = z.infer<typeof insertEnquirySchema>;
+export type EnquirySubmission = typeof enquirySubmissions.$inferSelect;
+
 // Users table (kept for compatibility)
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
