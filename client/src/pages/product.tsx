@@ -370,6 +370,7 @@ function SectionVideo({ src, sectionIndex, activeSection }: { src: string; secti
         muted
         playsInline
         preload="metadata"
+        aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover blur-sm opacity-15 dark:opacity-10"
         src={src}
       />
@@ -399,6 +400,7 @@ function DemoVideo({ src, testId }: { src: string; testId: string }) {
         muted
         playsInline
         preload="auto"
+        aria-label="Product feature demonstration"
         className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${ready ? 'opacity-100' : 'opacity-0'}`}
         src={src}
         data-testid={testId}

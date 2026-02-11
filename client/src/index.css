@@ -6,6 +6,15 @@
 @tailwind components;
 @tailwind utilities;
 
+.seo-nav {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
 /* LIGHT MODE - Everperform Design System */
 :root {
   --button-outline: rgba(0,0,0, .08);

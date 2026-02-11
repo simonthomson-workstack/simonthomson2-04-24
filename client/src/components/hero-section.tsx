@@ -113,6 +113,7 @@ export function HeroSection() {
                   muted
                   playsInline
                   preload="auto"
+                  aria-label="Everperform platform demonstration"
                   className={`w-full aspect-video object-cover transition-opacity duration-500 ${videoReady ? 'opacity-100' : 'opacity-0'}`}
                   style={{ filter: 'saturate(1.1) hue-rotate(-10deg)' }}
                 />
