@@ -308,6 +308,9 @@ export function Navigation() {
           <Link href="/demo" className="hidden sm:block" onClick={() => posthog.capture('cta_clicked', { cta_name: 'get_demo', location: 'navigation' })}>
             <Button data-testid="button-get-demo">Get a Demo</Button>
           </Link>
+          <a href="https://go.everperform.com" className="hidden sm:block" target="_blank" rel="noopener noreferrer" data-testid="link-login" onClick={() => posthog.capture('cta_clicked', { cta_name: 'login', location: 'navigation' })}>
+            <Button variant="outline" data-testid="button-login">Login</Button>
+          </a>
 
           {/* Mobile Menu */}
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -323,6 +326,17 @@ export function Navigation() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] sm:w-[400px]">
               <nav className="flex flex-col gap-4 mt-8">
+                <a
+                  href="https://go.everperform.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="link-mobile-login"
+                  onClick={() => { posthog.capture('cta_clicked', { cta_name: 'login', location: 'mobile_navigation' }); setMobileOpen(false); }}
+                >
+                  <Button variant="outline" className="w-full" data-testid="button-mobile-login">
+                    Login
+                  </Button>
+                </a>
                 <div className="space-y-3">
                   <h4 className="font-medium text-sm text-muted-foreground">
                     Platform
