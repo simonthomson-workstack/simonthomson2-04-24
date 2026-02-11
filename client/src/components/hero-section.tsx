@@ -3,14 +3,14 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect } from "react";
 import heroBg from "@assets/download_1770234080059.webp";
-import heroVideo from "@assets/Website_main_video_1770731900043.mp4";
+import heroVideo from "@assets/hero-video-compressed.mp4";
+import heroPoster from "@assets/hero-video-poster.webp";
 
 export function HeroSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [videoReady, setVideoReady] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -23,39 +23,22 @@ export function HeroSection() {
     const video = videoRef.current;
     if (!video) return;
 
-    const showVideo = () => setVideoReady(true);
-
     const tryPlay = () => {
-      video.play().then(() => {}).catch(() => {
-        showVideo();
-      });
+      video.play().catch(() => {});
     };
-
-    const onPlaying = () => showVideo();
 
     const onCanPlay = () => {
       if (video.paused) tryPlay();
     };
 
-    const onError = () => showVideo();
-
-    video.addEventListener("playing", onPlaying);
     video.addEventListener("canplay", onCanPlay);
-    video.addEventListener("error", onError);
 
-    if (!video.paused) {
-      showVideo();
-    } else if (video.readyState >= 3) {
+    if (video.readyState >= 3 && video.paused) {
       tryPlay();
     }
 
-    const fallbackTimer = setTimeout(showVideo, 6000);
-
     return () => {
-      video.removeEventListener("playing", onPlaying);
       video.removeEventListener("canplay", onCanPlay);
-      video.removeEventListener("error", onError);
-      clearTimeout(fallbackTimer);
     };
   }, []);
 
@@ -129,20 +112,16 @@ export function HeroSection() {
                 <video
                   ref={videoRef}
                   src={heroVideo}
+                  poster={heroPoster}
                   autoPlay
                   loop
                   muted
                   playsInline
                   preload="auto"
                   aria-label="Everperform platform demonstration"
-                  className={`w-full aspect-video object-cover transition-opacity duration-500 ${videoReady ? 'opacity-100' : 'opacity-0'}`}
+                  className="w-full aspect-video object-cover"
                   style={{ filter: 'saturate(1.1) hue-rotate(-10deg)' }}
                 />
-                {!videoReady && (
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-8 h-8 border-2 border-white/30 border-t-white/80 rounded-full animate-spin" />
-                  </div>
-                )}
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-primary/20 pointer-events-none" />
               </div>
             </div>
