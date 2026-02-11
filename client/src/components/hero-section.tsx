@@ -20,21 +20,49 @@ export function HeroSection() {
   const videoScale = useTransform(scrollYProgress, [0, 0.5], [0.85, 1]);
 
   useEffect(() => {
-    const link = document.createElement("link");
-    link.rel = "preload";
-    link.as = "video";
-    link.href = heroVideo;
-    link.type = "video/mp4";
-    document.head.appendChild(link);
-
     const video = videoRef.current;
     if (!video) return;
-    const onCanPlay = () => setVideoReady(true);
-    video.addEventListener("canplay", onCanPlay);
-    if (video.readyState >= 3) setVideoReady(true);
+
+    const showVideo = () => setVideoReady(true);
+
+    const onLoadedData = () => {
+      showVideo();
+      video.play().catch(() => {});
+    };
+
+    const onError = () => {
+      showVideo();
+    };
+
+    const onStalled = () => {
+      if (video.readyState >= 2) {
+        showVideo();
+      }
+    };
+
+    video.addEventListener("loadeddata", onLoadedData);
+    video.addEventListener("canplay", showVideo);
+    video.addEventListener("error", onError);
+    video.addEventListener("stalled", onStalled);
+
+    if (video.readyState >= 2) {
+      showVideo();
+      video.play().catch(() => {});
+    }
+
+    const fallbackTimer = setTimeout(() => {
+      showVideo();
+      if (video.paused) {
+        video.play().catch(() => {});
+      }
+    }, 5000);
+
     return () => {
-      video.removeEventListener("canplay", onCanPlay);
-      document.head.removeChild(link);
+      video.removeEventListener("loadeddata", onLoadedData);
+      video.removeEventListener("canplay", showVideo);
+      video.removeEventListener("error", onError);
+      video.removeEventListener("stalled", onStalled);
+      clearTimeout(fallbackTimer);
     };
   }, []);
 
