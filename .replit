@@ -45,6 +45,9 @@ integrations = ["javascript_mem_db:1.0.0"]
 [userenv]
 
 [userenv.shared]
+VITE_HUBSPOT_PORTAL_ID = "4294602"
+VITE_HUBSPOT_FORM_GUID = "4c7c1b54-8c0b-4ff0-af27-3649ea14ecb7"
+VITE_HUBSPOT_REGION = "ap1"
 
 [userenv.development]
 VITE_PUBLIC_POSTHOG_KEY = "phc_7L2JhQGOy2my6E3yEsBSBXsrHsJe0jXH7DjpwvvrDS"

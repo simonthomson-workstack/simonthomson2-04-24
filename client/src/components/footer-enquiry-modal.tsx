@@ -16,6 +16,10 @@ import posthog from "posthog-js";
 
 export type EnquiryType = "careers" | "press" | "partners" | "contact" | "security";
 
+const HUBSPOT_PORTAL_ID = import.meta.env.VITE_HUBSPOT_PORTAL_ID;
+const HUBSPOT_FORM_GUID = import.meta.env.VITE_HUBSPOT_FORM_GUID;
+const HUBSPOT_REGION = import.meta.env.VITE_HUBSPOT_REGION || "ap1";
+
 const enquiryConfig: Record<EnquiryType, { title: string; description: string }> = {
   careers: {
     title: "Careers Enquiries",
@@ -57,29 +61,52 @@ export function FooterEnquiryModal({ open, onOpenChange, enquiryType }: FooterEn
     setError(null);
 
     const formData = new FormData(e.currentTarget);
-    const data = {
-      name: formData.get("name") as string,
-      company: formData.get("company") as string || undefined,
-      email: formData.get("email") as string,
-      message: formData.get("message") as string,
-      enquiryType,
+    const name = (formData.get("name") as string).trim();
+    const email = (formData.get("email") as string).trim();
+    const company = (formData.get("company") as string || "").trim();
+    const message = (formData.get("message") as string).trim();
+
+    const nameParts = name.split(" ");
+    const firstName = nameParts[0] || "";
+    const lastName = nameParts.slice(1).join(" ") || "";
+
+    const hubspotFields = [
+      { objectTypeId: "0-1", name: "firstname", value: firstName },
+      { objectTypeId: "0-1", name: "lastname", value: lastName },
+      { objectTypeId: "0-1", name: "email", value: email },
+      { objectTypeId: "0-1", name: "message", value: `[${enquiryType.charAt(0).toUpperCase() + enquiryType.slice(1)} Enquiry]\n\n${message}` },
+    ];
+
+    if (company) {
+      hubspotFields.push({ objectTypeId: "0-1", name: "company", value: company });
+    }
+
+    const hubspotPayload = {
+      fields: hubspotFields,
+      context: {
+        pageUri: window.location.href,
+        pageName: document.title,
+      },
     };
 
     try {
-      const res = await fetch("/api/enquiry", {
+      const hubspotUrl = `https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_GUID}`;
+
+      const res = await fetch(hubspotUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify(hubspotPayload),
       });
 
       if (!res.ok) {
         const body = await res.json().catch(() => null);
-        throw new Error(body?.error || "Failed to send enquiry");
+        const errorMsg = body?.errors?.[0]?.message || body?.message || "Failed to send enquiry";
+        throw new Error(errorMsg);
       }
 
       posthog.capture("footer_enquiry_submitted", {
         enquiry_type: enquiryType,
-        has_company: !!data.company,
+        has_company: !!company,
         status: "success",
       });
 
@@ -127,7 +154,7 @@ export function FooterEnquiryModal({ open, onOpenChange, enquiryType }: FooterEn
             <div>
               <h3 className="font-semibold text-lg mb-1">Enquiry Sent</h3>
               <p className="text-sm text-muted-foreground">
-                Thank you for reaching out. Our team will get back to you at sales@everperform.com shortly.
+                Thank you for reaching out. Our team will get back to you shortly.
               </p>
             </div>
             <Button variant="outline" onClick={() => handleClose(false)} data-testid="button-enquiry-close">
