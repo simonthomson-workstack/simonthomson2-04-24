@@ -388,35 +388,36 @@ function DemoVideo({ src, testId }: { src: string; testId: string }) {
 
     const show = () => setReady(true);
 
-    const onLoadedData = () => {
-      show();
-      video.play().catch(() => {});
+    const tryPlay = () => {
+      video.play().then(() => {}).catch(() => {
+        show();
+      });
     };
 
-    const onStalled = () => {
-      if (video.readyState >= 2) show();
+    const onPlaying = () => show();
+
+    const onCanPlay = () => {
+      if (video.paused) tryPlay();
     };
 
-    video.addEventListener("loadeddata", onLoadedData);
-    video.addEventListener("canplay", show);
-    video.addEventListener("error", show);
-    video.addEventListener("stalled", onStalled);
+    const onError = () => show();
 
-    if (video.readyState >= 2) {
+    video.addEventListener("playing", onPlaying);
+    video.addEventListener("canplay", onCanPlay);
+    video.addEventListener("error", onError);
+
+    if (!video.paused) {
       show();
-      video.play().catch(() => {});
+    } else if (video.readyState >= 3) {
+      tryPlay();
     }
 
-    const fallback = setTimeout(() => {
-      show();
-      if (video.paused) video.play().catch(() => {});
-    }, 5000);
+    const fallback = setTimeout(show, 6000);
 
     return () => {
-      video.removeEventListener("loadeddata", onLoadedData);
-      video.removeEventListener("canplay", show);
-      video.removeEventListener("error", show);
-      video.removeEventListener("stalled", onStalled);
+      video.removeEventListener("playing", onPlaying);
+      video.removeEventListener("canplay", onCanPlay);
+      video.removeEventListener("error", onError);
       clearTimeout(fallback);
     };
   }, []);

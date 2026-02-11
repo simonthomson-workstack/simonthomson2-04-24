@@ -25,43 +25,36 @@ export function HeroSection() {
 
     const showVideo = () => setVideoReady(true);
 
-    const onLoadedData = () => {
-      showVideo();
-      video.play().catch(() => {});
-    };
-
-    const onError = () => {
-      showVideo();
-    };
-
-    const onStalled = () => {
-      if (video.readyState >= 2) {
+    const tryPlay = () => {
+      video.play().then(() => {}).catch(() => {
         showVideo();
-      }
+      });
     };
 
-    video.addEventListener("loadeddata", onLoadedData);
-    video.addEventListener("canplay", showVideo);
-    video.addEventListener("error", onError);
-    video.addEventListener("stalled", onStalled);
+    const onPlaying = () => showVideo();
 
-    if (video.readyState >= 2) {
+    const onCanPlay = () => {
+      if (video.paused) tryPlay();
+    };
+
+    const onError = () => showVideo();
+
+    video.addEventListener("playing", onPlaying);
+    video.addEventListener("canplay", onCanPlay);
+    video.addEventListener("error", onError);
+
+    if (!video.paused) {
       showVideo();
-      video.play().catch(() => {});
+    } else if (video.readyState >= 3) {
+      tryPlay();
     }
 
-    const fallbackTimer = setTimeout(() => {
-      showVideo();
-      if (video.paused) {
-        video.play().catch(() => {});
-      }
-    }, 5000);
+    const fallbackTimer = setTimeout(showVideo, 6000);
 
     return () => {
-      video.removeEventListener("loadeddata", onLoadedData);
-      video.removeEventListener("canplay", showVideo);
+      video.removeEventListener("playing", onPlaying);
+      video.removeEventListener("canplay", onCanPlay);
       video.removeEventListener("error", onError);
-      video.removeEventListener("stalled", onStalled);
       clearTimeout(fallbackTimer);
     };
   }, []);
