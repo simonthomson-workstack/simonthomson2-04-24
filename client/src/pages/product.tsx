@@ -19,6 +19,7 @@ import {
   Brain,
   ChevronRight,
   Layers,
+  ClipboardCheck,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
@@ -32,6 +33,7 @@ import demoHeatmap from "@assets/Product_-_Heatmap_1770754917662.mp4";
 import demoPulses from "@assets/Product_-_Pulse_1770755298052.mp4";
 import demoInsights from "@assets/Product_-_Pulse_-_Insight_1770754917662.mp4";
 import demoInbox from "@assets/Product_-_Inbox_1770754917662.mp4";
+import demoReview from "@assets/Product_-_Review__1770934901584.mp4";
 
 const sections = [
   {
@@ -137,6 +139,26 @@ const sections = [
     backgroundVideo: videoBottomRight,
     demoVideo: demoInbox,
     demoPath: "/demo?view=inbox",
+  },
+  {
+    id: "review",
+    label: "Review",
+    icon: ClipboardCheck,
+    layout: "text-left" as const,
+    accentColor: "text-accent",
+    accentBg: "bg-accent/10",
+    accentBorder: "border-accent/20",
+    dotColor: "bg-accent",
+    gradientLight: "from-accent/20 via-accent/10 to-transparent",
+    gradientDark: "from-accent/15 via-accent/5 to-transparent",
+    title: "Review",
+    description: "",
+    bullets: [],
+    mediaLabel: "Video: Review Demo",
+    mediaDescription: "Review workflow and approval process",
+    backgroundVideo: videoTopLeft,
+    demoVideo: demoReview,
+    demoPath: "/demo",
   },
   {
     id: "performance",
