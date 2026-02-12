@@ -29,8 +29,8 @@ const formatCurrency = (value: number) => {
 };
 
 const heroStats = [
-  { value: "$44B", label: "Annual absenteeism cost", sublabel: "to Australian businesses", source: "AIHW, 2024", icon: Clock },
-  { value: "$35B", label: "Annual presenteeism cost", sublabel: "lost productivity", source: "AIHW, PwC, 2024", icon: Activity },
+  { value: "$17B", label: "Annual absenteeism cost", sublabel: "to Australian businesses", source: "AIHW, 2024", icon: Clock },
+  { value: "$59B", label: "Annual presenteeism cost", sublabel: "lost productivity", source: "AIHW, PwC, 2024", icon: Activity },
   { value: "81%", label: "Workers facing burnout", sublabel: "across Australia", source: "GoodHabitz, 2023", icon: Brain },
   { value: "10.8%", label: "National turnover rate", sublabel: "down from 21.4% in 2022", source: "Mercer, 2024", icon: UserMinus },
 ];
