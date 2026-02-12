@@ -22,12 +22,12 @@ const formatCurrency = (value: number) => {
 // Key statistics from attached research (benchmark_validation_report.md)
 const workforceStats = [
   {
-    value: "$44B",
+    value: "$17B",
     label: "Annual absenteeism cost (AU)",
     source: "AIHW, 2024",
   },
   {
-    value: "$35B",
+    value: "$59B",
     label: "Annual presenteeism cost (AU)",
     source: "AIHW, PwC, YourLifeChoices, 2024",
   },
