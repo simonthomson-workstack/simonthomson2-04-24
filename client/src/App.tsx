@@ -22,6 +22,9 @@ import ImplementationJourney from "@/pages/implementation-journey";
 import WorkforceInsights from "@/pages/workforce-insights";
 import PerformanceIntelligence from "@/pages/performance-intelligence";
 import Product from "@/pages/product";
+import SolutionsHR from "@/pages/solutions-hr";
+import SolutionsExecutives from "@/pages/solutions-executives";
+import SolutionsManagers from "@/pages/solutions-managers";
 import NotFound from "@/pages/not-found";
 
 function ScrollToTop() {
@@ -58,6 +61,9 @@ function Router() {
         <Route path="/workforce-insights" component={WorkforceInsights} />
         <Route path="/performance-intelligence" component={PerformanceIntelligence} />
         <Route path="/product" component={Product} />
+        <Route path="/solutions/hr" component={SolutionsHR} />
+        <Route path="/solutions/executives" component={SolutionsExecutives} />
+        <Route path="/solutions/managers" component={SolutionsManagers} />
         <Route component={NotFound} />
       </Switch>
     </>

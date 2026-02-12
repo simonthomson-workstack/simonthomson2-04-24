@@ -7,7 +7,10 @@ Everperform is an AI-powered workforce intelligence platform that unites perform
 ### Website Pages
 - **Home** (`/`) - Hero, trust logos, stats, platform features, EP Score, industries preview, ROI calculator, testimonials, integrations, CTA
 - **Industries** (`/industries`) - 8 industry profiles (Healthcare, Financial Services, Manufacturing, Technology, Government, Professional Services, Retail, Education) with challenges, solutions, and compliance info
-- **Solutions** (`/solutions`) - Role-based solutions for HR Leaders, Board Directors, and People Managers
+- **Solutions** (`/solutions`) - Role-based solutions overview for HR Leaders, Board Directors, and People Managers
+- **Solutions: HR Professionals** (`/solutions/hr`) - Dedicated landing page for HR professionals focused on employee experience, people priorities, and wellbeing
+- **Solutions: Executives & Directors** (`/solutions/executives`) - Dedicated landing page for CxOs, Partners, Directors focused on sustaining performance, building capability, optimising capacity, and strategic success
+- **Solutions: Managers** (`/solutions/managers`) - Dedicated landing page for managers focused on building best teams, ensuring safety/wellbeing, achieving targets, and ensuring quality
 - **Pricing** (`/pricing`) - Three-tier pricing structure with feature comparison
 - **Resources** (`/resources`) - 143 curated resources organized into 4 tabs:
   - Performance (33): HBR, McKinsey, Gallup, Deloitte, SHRM, MIT Sloan

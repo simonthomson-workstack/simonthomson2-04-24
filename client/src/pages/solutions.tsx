@@ -230,6 +230,7 @@ const roleCards = [
     description: "Mitigate liability and ensure psychosocial compliance. Protect the firm's reputation.",
     icon: Shield,
     anchor: "board",
+    href: "/solutions/executives",
   },
   {
     label: "Growth & ROI",
@@ -237,6 +238,7 @@ const roleCards = [
     description: "Drive sustainable growth. Optimise performance and prevent margin leaks.",
     icon: BarChart3,
     anchor: "hr",
+    href: "/solutions/executives",
   },
   {
     label: "Culture & Retention",
@@ -244,6 +246,7 @@ const roleCards = [
     description: "Proactive intervention. Turn engagement data into action before burnout strikes.",
     icon: Users,
     anchor: "hr",
+    href: "/solutions/hr",
   },
   {
     label: "Team Effectiveness",
@@ -251,6 +254,7 @@ const roleCards = [
     description: "Real-time capacity management. Lead effectively with AI-driven coaching tools.",
     icon: Target,
     anchor: "managers",
+    href: "/solutions/managers",
   },
 ];
 
@@ -341,8 +345,8 @@ export default function Solutions() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.1 * index }}
                 >
-                  <a
-                    href={`#${role.anchor}`}
+                  <Link
+                    href={role.href}
                     data-testid={`link-role-${role.title.toLowerCase().replace(/\s+/g, '-')}`}
                     className="block h-full"
                   >
@@ -358,7 +362,7 @@ export default function Solutions() {
                       </div>
                       <p className="text-sm text-muted-foreground leading-relaxed">{role.description}</p>
                     </Card>
-                  </a>
+                  </Link>
                 </motion.div>
               ))}
             </div>
