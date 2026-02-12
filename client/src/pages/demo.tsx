@@ -42,7 +42,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 
-const DEMO_STAGING_BASE = "http://192.168.1.109:3000";
+const DEMO_STAGING_BASE = "http://192.168.1.120:3000";
 const DEMO_DEFAULT_PATH = "/demo/reports/heatmap/";
 
 const interests = [
