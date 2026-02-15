@@ -281,7 +281,7 @@ export default function SolutionsExecutives() {
                 className="relative"
               >
                 <div className="absolute -inset-4 bg-gradient-to-br from-primary/20 via-accent/10 to-primary/20 rounded-3xl blur-2xl opacity-60" />
-                <Card className="relative overflow-hidden border-0 shadow-2xl">
+                <Card className="relative overflow-hidden border-0 shadow-2xl glass-card">
                   <div className="relative h-64 md:h-80 overflow-hidden">
                     <img
                       src={personaBoardDirector}
@@ -343,11 +343,11 @@ export default function SolutionsExecutives() {
                   viewport={{ once: true }}
                 >
                   <Card
-                    className="p-6 h-full border-border/50"
+                    className="p-6 h-full border-border/50 glass-card"
                     data-testid={`card-pillar-${index}`}
                   >
                     <div
-                      className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${pillar.gradient} flex items-center justify-center mb-4`}
+                      className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${pillar.gradient} flex items-center justify-center mb-4 glass-badge`}
                     >
                       <pillar.icon className="h-7 w-7 text-primary" />
                     </div>
@@ -364,7 +364,7 @@ export default function SolutionsExecutives() {
           </div>
         </section>
 
-        <section className="py-16 md:py-24">
+        <section className="py-16 md:py-24 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
           <div className="container px-4 md:px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -396,10 +396,10 @@ export default function SolutionsExecutives() {
                   viewport={{ once: true }}
                 >
                   <Card
-                    className="p-6 h-full hover-elevate border-border/50"
+                    className="p-6 h-full hover-elevate border-border/50 glass-card"
                     data-testid={`card-exec-capability-${index}`}
                   >
-                    <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center mb-4">
+                    <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center mb-4 glass-badge">
                       <cap.icon className="h-6 w-6 text-primary" />
                     </div>
                     <h3 className="text-lg font-semibold mb-2">{cap.title}</h3>
@@ -448,7 +448,7 @@ export default function SolutionsExecutives() {
                   viewport={{ once: true }}
                 >
                   <Card
-                    className="p-6 text-center border-border/50"
+                    className="p-6 text-center border-border/50 glass-card"
                     data-testid={`card-exec-outcome-${index}`}
                   >
                     <div className="text-4xl md:text-5xl font-bold text-primary mb-2">
@@ -471,7 +471,7 @@ export default function SolutionsExecutives() {
           </div>
         </section>
 
-        <section className="py-16 md:py-24">
+        <section className="py-16 md:py-24 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
           <div className="container px-4 md:px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -503,11 +503,11 @@ export default function SolutionsExecutives() {
                   viewport={{ once: true }}
                 >
                   <Card
-                    className="p-6 h-full border-border/50"
+                    className="p-6 h-full border-border/50 glass-card"
                     data-testid={`card-stakeholder-${stakeholder.role.toLowerCase()}`}
                   >
                     <div className="flex items-center gap-3 mb-3">
-                      <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                      <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 glass-badge">
                         <span className="text-sm font-bold text-primary">
                           {stakeholder.role}
                         </span>

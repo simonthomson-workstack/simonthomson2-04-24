@@ -264,7 +264,7 @@ export default function SolutionsHR() {
                 className="relative"
               >
                 <div className="absolute -inset-4 bg-gradient-to-br from-primary/20 via-primary/10 to-accent/20 rounded-3xl blur-2xl opacity-60" />
-                <Card className="relative overflow-hidden border-0 shadow-2xl">
+                <Card className="relative overflow-hidden border-0 shadow-2xl glass-card">
                   <div className="relative h-64 md:h-80 overflow-hidden">
                     <img
                       src={personaHrLeader}
@@ -326,10 +326,10 @@ export default function SolutionsHR() {
                   viewport={{ once: true }}
                 >
                   <Card
-                    className="p-6 h-full border-border/50"
+                    className="p-6 h-full border-border/50 glass-card"
                     data-testid={`card-challenge-${index}`}
                   >
-                    <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                    <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 glass-badge">
                       <challenge.icon className="h-6 w-6 text-primary" />
                     </div>
                     <h3 className="text-lg font-semibold mb-2">
@@ -345,7 +345,7 @@ export default function SolutionsHR() {
           </div>
         </section>
 
-        <section className="py-16 md:py-24">
+        <section className="py-16 md:py-24 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
           <div className="container px-4 md:px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -377,10 +377,10 @@ export default function SolutionsHR() {
                   viewport={{ once: true }}
                 >
                   <Card
-                    className="p-6 h-full hover-elevate border-border/50"
+                    className="p-6 h-full hover-elevate border-border/50 glass-card"
                     data-testid={`card-capability-${index}`}
                   >
-                    <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center mb-4">
+                    <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center mb-4 glass-badge">
                       <cap.icon className="h-6 w-6 text-primary" />
                     </div>
                     <h3 className="text-lg font-semibold mb-2">{cap.title}</h3>
@@ -429,7 +429,7 @@ export default function SolutionsHR() {
                   viewport={{ once: true }}
                 >
                   <Card
-                    className="p-6 text-center border-border/50"
+                    className="p-6 text-center border-border/50 glass-card"
                     data-testid={`card-outcome-${index}`}
                   >
                     <div className="text-4xl md:text-5xl font-bold text-primary mb-2">
@@ -452,7 +452,7 @@ export default function SolutionsHR() {
           </div>
         </section>
 
-        <section className="py-16 md:py-24">
+        <section className="py-16 md:py-24 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
           <div className="container px-4 md:px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -484,7 +484,7 @@ export default function SolutionsHR() {
                   viewport={{ once: true }}
                 >
                   <Card
-                    className="p-6 h-full border-border/50"
+                    className="p-6 h-full border-border/50 glass-card"
                     data-testid={`card-journey-${index}`}
                   >
                     <div className="text-3xl font-bold text-primary/20 mb-3">

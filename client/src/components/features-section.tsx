@@ -144,7 +144,7 @@ export function FeaturesSection() {
   const visibleCards = getVisibleIndices();
 
   return (
-    <section className="py-6 md:py-10 overflow-hidden">
+    <section className="py-6 md:py-10 overflow-hidden bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
       <div className="container px-4 md:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -212,7 +212,7 @@ export function FeaturesSection() {
                         data-testid={`feature-${feature.title.toLowerCase().replace(/\s+/g, "-")}`}
                       >
                         <div
-                          className={`h-14 w-14 md:h-16 md:w-16 rounded-xl ${feature.bgColor} flex items-center justify-center mb-5`}
+                          className={`h-14 w-14 md:h-16 md:w-16 rounded-xl ${feature.bgColor} glass-badge flex items-center justify-center mb-5`}
                         >
                           <feature.icon
                             className={`h-7 w-7 md:h-8 md:w-8 ${feature.color}`}

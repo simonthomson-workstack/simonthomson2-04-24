@@ -154,7 +154,7 @@ function PillarDetailPanel({ pillar, onMouseEnter, onMouseLeave }: {
 }) {
   return (
     <motion.div
-      className="rounded-xl border border-border bg-card/95 backdrop-blur-md p-5 md:p-6"
+      className="rounded-xl border border-border bg-card/95 backdrop-blur-md p-5 md:p-6 glass-card"
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 8 }}
@@ -166,7 +166,7 @@ function PillarDetailPanel({ pillar, onMouseEnter, onMouseLeave }: {
       data-testid={`panel-detail-${pillar.id}`}
     >
       <div className="flex items-center gap-3 mb-2">
-        <div className={`inline-flex p-2 rounded-lg ${pillar.iconBg}`}>
+        <div className={`inline-flex p-2 rounded-lg ${pillar.iconBg} glass-badge`}>
           <pillar.icon className={`w-5 h-5 ${pillar.iconColor}`} />
         </div>
         <div>
@@ -190,7 +190,7 @@ function PillarDetailPanel({ pillar, onMouseEnter, onMouseLeave }: {
         {pillar.features.map((feature, i) => (
           <motion.div
             key={i}
-            className="flex items-center gap-2 p-2 rounded-lg bg-muted/50"
+            className="flex items-center gap-2 p-2 rounded-lg bg-muted/50 glass-badge"
             initial={{ opacity: 0, x: -8 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.2, delay: 0.05 + i * 0.04 }}
@@ -246,7 +246,7 @@ export function ThreePillarsSection() {
   const activePillarData = pillarsData.find(p => p.id === activePillar) || null;
 
   return (
-    <section className="relative py-8 md:py-10 overflow-hidden">
+    <section className="relative py-8 md:py-10 overflow-hidden bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
       <div className="container px-4 md:px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -295,7 +295,7 @@ export function ThreePillarsSection() {
                 data-testid={`card-pillar-info-${pillar.id}`}
               >
                 <div className="flex items-center gap-4">
-                  <div className={`inline-flex p-2.5 rounded-lg ${pillar.iconBg} shrink-0`}>
+                  <div className={`inline-flex p-2.5 rounded-lg ${pillar.iconBg} glass-badge shrink-0`}>
                     <pillar.icon className={`w-6 h-6 ${pillar.iconColor}`} />
                   </div>
                   <div>

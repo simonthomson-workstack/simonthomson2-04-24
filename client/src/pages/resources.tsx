@@ -1635,9 +1635,9 @@ function ResourceCard({ resource }: { resource: Resource }) {
 
   return (
     <a href={resource.url} target="_blank" rel="noopener noreferrer">
-      <Card className="p-6 h-full flex flex-col hover-elevate shadow-soft transition-default" data-testid={`resource-${resource.id}`}>
+      <Card className="p-6 h-full flex flex-col hover-elevate shadow-soft transition-default glass-card" data-testid={`resource-${resource.id}`}>
         <div className="flex items-start gap-3 mb-4">
-          <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+          <div className="h-10 w-10 rounded-lg bg-primary/10 glass-badge flex items-center justify-center flex-shrink-0">
             {getIcon()}
           </div>
           <div className="flex-1 min-w-0">
@@ -2034,10 +2034,10 @@ export default function Resources() {
           </div>
         </section>
 
-        <section className="py-12 md:py-16 bg-card">
+        <section className="py-12 md:py-16 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
           <div className="container px-4 md:px-6">
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <TabsList className="grid w-full grid-cols-2 md:grid-cols-5 mb-8 h-auto gap-2 bg-transparent">
+              <TabsList className="grid w-full grid-cols-2 md:grid-cols-5 mb-8 h-auto gap-2 bg-transparent glass-panel">
                 {tabConfig.map((tab) => (
                   <TabsTrigger
                     key={tab.id}
@@ -2114,7 +2114,7 @@ export default function Resources() {
 
         <section className="py-12 md:py-16">
           <div className="container px-4 md:px-6">
-            <Card className="p-8 md:p-12 bg-gradient-to-br from-primary/5 to-accent/5 border-primary/20 text-center">
+            <Card className="p-8 md:p-12 bg-gradient-to-br from-primary/5 to-accent/5 border-primary/20 text-center glass-card">
               <h2 className="text-2xl md:text-3xl font-bold mb-4">
                 Stay updated with the latest research
               </h2>

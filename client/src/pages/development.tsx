@@ -312,7 +312,7 @@ export default function Development() {
         <section 
           key={group.id} 
           id={group.id}
-          className={`py-20 ${groupIndex % 2 === 1 ? 'bg-muted/30' : ''}`}
+          className={`py-20 ${groupIndex % 2 === 1 ? 'bg-gradient-to-br from-primary/5 via-transparent to-accent/5' : ''}`}
         >
           <div className="container px-4 md:px-6">
             <motion.div
@@ -345,7 +345,7 @@ export default function Development() {
                   transition={{ delay: index * 0.1 }}
                 >
                   <Card 
-                    className={`h-full hover-elevate ${'highlight' in service && service.highlight ? 'border-primary/50 relative overflow-hidden' : ''}`}
+                    className={`h-full hover-elevate glass-card ${'highlight' in service && service.highlight ? 'border-primary/50 relative overflow-hidden' : ''}`}
                     data-testid={`card-service-${service.name.toLowerCase().replace(/\s+/g, '-')}`}
                   >
                     {'highlight' in service && service.highlight && (
@@ -426,7 +426,7 @@ export default function Development() {
                 transition={{ delay: index * 0.1 }}
                 className="flex gap-4 p-4"
               >
-                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-accent glass-badge flex items-center justify-center shrink-0">
                   <item.icon className="w-5 h-5 text-white" />
                 </div>
                 <div>
@@ -440,7 +440,7 @@ export default function Development() {
       </section>
 
       {/* Testimonials */}
-      <section className="py-20 bg-muted/30">
+      <section className="py-20 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
         <div className="container px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -465,7 +465,7 @@ export default function Development() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
               >
-                <Card className="h-full shadow-soft transition-default">
+                <Card className="h-full shadow-soft transition-default glass-card">
                   <CardContent className="p-6">
                     <div className="flex gap-1 mb-4">
                       {[...Array(5)].map((_, i) => (
@@ -519,7 +519,7 @@ export default function Development() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <Card>
+              <Card className="glass-card">
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2">
                     <BookOpen className="w-5 h-5 text-primary" />
@@ -545,7 +545,7 @@ export default function Development() {
       </section>
 
       {/* Pricing Guide */}
-      <section className="py-20 bg-muted/30">
+      <section className="py-20 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
         <div className="container px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -562,7 +562,7 @@ export default function Development() {
           </motion.div>
 
           <div className="max-w-3xl mx-auto">
-            <Card>
+            <Card className="glass-card">
               <CardContent className="p-6">
                 <div className="space-y-4">
                   {pricingGuide.map((item, index) => (
@@ -655,7 +655,7 @@ export default function Development() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-muted/30">
+      <section className="py-20 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
         <div className="container px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -663,7 +663,7 @@ export default function Development() {
             viewport={{ once: true }}
             className="max-w-4xl mx-auto text-center"
           >
-            <Card className="relative overflow-hidden border-0 bg-gradient-to-br from-primary/10 via-accent/10 to-primary/5">
+            <Card className="relative overflow-hidden border-0 bg-gradient-to-br from-primary/10 via-accent/10 to-primary/5 glass-card">
               <CardContent className="p-8 md:p-12">
                 <Award className="w-12 h-12 text-primary mx-auto mb-4" />
                 <h2 className="text-3xl md:text-4xl font-bold mb-4">

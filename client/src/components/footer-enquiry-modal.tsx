@@ -108,7 +108,7 @@ export function FooterEnquiryModal({ open, onOpenChange, enquiryType }: FooterEn
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-lg" data-testid="modal-footer-enquiry">
+      <DialogContent className="sm:max-w-lg glass-card-elevated" data-testid="modal-footer-enquiry">
         <DialogHeader>
           <div className="flex items-center gap-2 mb-1">
             <Badge variant="secondary" data-testid="badge-enquiry-type">{enquiryType.charAt(0).toUpperCase() + enquiryType.slice(1)}</Badge>

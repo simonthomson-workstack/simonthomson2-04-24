@@ -316,8 +316,8 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.3, delay: 0.05 * index }}
                         >
-                          <div className="p-3 md:p-4 flex items-start gap-2.5 md:gap-3 rounded-lg bg-white/[0.05] border border-white/10">
-                            <div className={`flex-shrink-0 mt-0.5 w-5 h-5 rounded-full ${activeContent.accentBg} flex items-center justify-center`}>
+                          <div className="p-3 md:p-4 flex items-start gap-2.5 md:gap-3 rounded-lg bg-white/[0.05] border border-white/10 glass-card">
+                            <div className={`flex-shrink-0 mt-0.5 w-5 h-5 rounded-full ${activeContent.accentBg} flex items-center justify-center glass-badge`}>
                               <CheckCircle2 className={`h-3.5 w-3.5 ${activeContent.accentColor}`} />
                             </div>
                             <span className="text-xs md:text-sm font-medium leading-snug text-white/80">{feature}</span>
@@ -335,10 +335,10 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.5, delay: 0.2 }}
                     >
-                      <div className="p-4 md:p-8 h-full flex flex-col justify-between rounded-lg bg-white/[0.05] border border-white/10">
+                      <div className="p-4 md:p-8 h-full flex flex-col justify-between rounded-lg bg-white/[0.05] border border-white/10 glass-card">
                         <div>
                           <div className="flex items-center gap-2.5 md:gap-3 mb-4 md:mb-8">
-                            <div className={`p-1.5 md:p-2.5 rounded-lg ${activeContent.accentBg}`}>
+                            <div className={`p-1.5 md:p-2.5 rounded-lg ${activeContent.accentBg} glass-badge`}>
                               <activeContent.icon className={`h-4 w-4 md:h-5 md:w-5 ${activeContent.accentColor}`} />
                             </div>
                             <span className="text-xs md:text-sm font-medium text-white/50">{activeContent.label} Impact</span>
@@ -365,7 +365,7 @@ export function PlatformSection({ activeTab: externalTab, onTabChange }: Platfor
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.5, delay: 0.3 }}
                     >
-                      <div className="p-4 md:p-8 h-full flex flex-col rounded-lg bg-white/[0.05] border border-white/10">
+                      <div className="p-4 md:p-8 h-full flex flex-col rounded-lg bg-white/[0.05] border border-white/10 glass-card">
                         <div className="flex items-center justify-between mb-3 md:mb-6 flex-wrap gap-2">
                           <span className="text-xs md:text-sm font-medium text-white/50">Trend Over Time</span>
                           <div className="flex gap-1.5 md:gap-2">

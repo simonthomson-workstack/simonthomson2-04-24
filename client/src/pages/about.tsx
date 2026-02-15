@@ -221,7 +221,7 @@ export default function About() {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 viewport={{ once: true }}
               >
-                <Card className="p-6 md:p-8 bg-gradient-to-br from-primary/5 to-accent/5">
+                <Card className="p-6 md:p-8 bg-gradient-to-br from-primary/5 to-accent/5 glass-card">
                   <h3 className="text-xl font-semibold mb-6">Our Journey</h3>
                   <div className="space-y-4">
                     {milestones.map((milestone, index) => (
@@ -243,7 +243,7 @@ export default function About() {
         </section>
         
         {/* Values */}
-        <section className="py-12 md:py-16 bg-card">
+        <section className="py-12 md:py-16 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
           <div className="container px-4 md:px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -267,8 +267,8 @@ export default function About() {
                   transition={{ duration: 0.4, delay: index * 0.1 }}
                   viewport={{ once: true }}
                 >
-                  <Card className="p-6 h-full hover-elevate shadow-soft transition-default text-center" data-testid={`value-${value.title.toLowerCase().replace(/\s+/g, '-')}`}>
-                    <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                  <Card className="p-6 h-full hover-elevate shadow-soft transition-default text-center glass-card" data-testid={`value-${value.title.toLowerCase().replace(/\s+/g, '-')}`}>
+                    <div className="h-12 w-12 rounded-xl bg-primary/10 glass-badge flex items-center justify-center mx-auto mb-4">
                       <value.icon className="h-6 w-6 text-primary" />
                     </div>
                     <h3 className="font-semibold mb-2">{value.title}</h3>
@@ -281,7 +281,7 @@ export default function About() {
         </section>
         
         {/* Team */}
-        <section id="team" className="py-12 md:py-16">
+        <section id="team" className="py-12 md:py-16 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
           <div className="container px-4 md:px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -309,7 +309,7 @@ export default function About() {
                   transition={{ duration: 0.4, delay: index * 0.1 }}
                   viewport={{ once: true }}
                 >
-                  <Card className="p-6 text-center hover-elevate shadow-soft transition-default" data-testid={`team-${member.initials.toLowerCase()}`}>
+                  <Card className="p-6 text-center hover-elevate shadow-soft transition-default glass-card" data-testid={`team-${member.initials.toLowerCase()}`}>
                     <Avatar className="h-20 w-20 mx-auto mb-4">
                       <AvatarImage src={member.image} alt={member.name} className="object-cover" />
                       <AvatarFallback className="bg-primary/10 text-primary text-lg">
@@ -369,7 +369,7 @@ export default function About() {
                   transition={{ duration: 0.4, delay: index * 0.1 }}
                   viewport={{ once: true }}
                 >
-                  <Card className="p-6 text-center h-full shadow-soft transition-default">
+                  <Card className="p-6 text-center h-full shadow-soft transition-default glass-card">
                     <Award className="h-8 w-8 text-primary mx-auto mb-3" />
                     <h3 className="font-semibold mb-1">{cert.name}</h3>
                     <p className="text-xs text-muted-foreground">{cert.description}</p>
@@ -409,19 +409,19 @@ export default function About() {
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
-                  <Card className="p-4 text-center bg-background">
+                  <Card className="p-4 text-center bg-background glass-card">
                     <div className="text-2xl font-bold gradient-text mb-1">30+</div>
                     <p className="text-xs text-muted-foreground">Team Members</p>
                   </Card>
-                  <Card className="p-4 text-center bg-background">
+                  <Card className="p-4 text-center bg-background glass-card">
                     <div className="text-2xl font-bold gradient-text mb-1">5</div>
                     <p className="text-xs text-muted-foreground">Countries</p>
                   </Card>
-                  <Card className="p-4 text-center bg-background">
+                  <Card className="p-4 text-center bg-background glass-card">
                     <div className="text-2xl font-bold gradient-text mb-1">100%</div>
                     <p className="text-xs text-muted-foreground">Remote OK</p>
                   </Card>
-                  <Card className="p-4 text-center bg-background">
+                  <Card className="p-4 text-center bg-background glass-card">
                     <div className="text-2xl font-bold gradient-text mb-1">8</div>
                     <p className="text-xs text-muted-foreground">Open Roles</p>
                   </Card>

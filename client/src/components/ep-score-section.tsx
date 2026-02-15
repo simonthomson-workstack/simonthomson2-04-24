@@ -15,7 +15,7 @@ export function EPScoreSection() {
   const backgroundY = useTransform(scrollYProgress, [0, 1], [80, -80]);
 
   return (
-    <section ref={sectionRef} id="ep-score" className="py-20 md:py-28 relative overflow-hidden">
+    <section ref={sectionRef} id="ep-score" className="py-20 md:py-28 relative overflow-hidden bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
       <motion.div 
         className="absolute inset-0 pointer-events-none"
         style={{ y: backgroundY }}
@@ -73,7 +73,7 @@ export function EPScoreSection() {
             viewport={{ once: true }}
             className="relative"
           >
-            <Card className="p-6 md:p-8 shadow-soft" data-testid="card-ep-score-hierarchy">
+            <Card className="p-6 md:p-8 shadow-soft glass-card" data-testid="card-ep-score-hierarchy">
               <h3 className="text-lg font-semibold mb-6 text-center">Scores Roll Up Across Your Organisation</h3>
               
               <div className="flex flex-col items-center gap-0">
@@ -89,7 +89,7 @@ export function EPScoreSection() {
                   <div className="p-4 rounded-xl bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20">
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-lg bg-primary/20 flex items-center justify-center">
+                        <div className="h-10 w-10 rounded-lg bg-primary/20 flex items-center justify-center glass-badge">
                           <Building2 className="h-5 w-5 text-primary" />
                         </div>
                         <div>
@@ -150,7 +150,7 @@ export function EPScoreSection() {
                       { name: "Product", score: 88, change: "+2.1%", changeColor: "text-primary", color: "bg-chart-3", textColor: "text-chart-3", barDelay: 0.9 },
                       { name: "Operations", score: 85, change: "+1.8%", changeColor: "text-primary", color: "bg-chart-4", textColor: "text-chart-4", barDelay: 1.0 },
                     ].map((team) => (
-                      <div key={team.name} className="p-3 rounded-xl border" data-testid={`card-team-${team.name.toLowerCase()}`}>
+                      <div key={team.name} className="p-3 rounded-xl border glass-card" data-testid={`card-team-${team.name.toLowerCase()}`}>
                         <div className="flex items-center gap-2 mb-2">
                           <Users className={`h-4 w-4 ${team.textColor}`} />
                           <span className="text-sm font-medium">{team.name}</span>
@@ -194,7 +194,7 @@ export function EPScoreSection() {
                   viewport={{ once: true }}
                   className="w-full"
                 >
-                  <div className="p-4 rounded-xl bg-muted/50 border">
+                  <div className="p-4 rounded-xl bg-gradient-to-br from-primary/5 via-transparent to-accent/5 border glass-card">
                     <div className="flex items-center justify-center gap-6 mb-2">
                       {[74, 92, 88, 81, 95].map((score, i) => (
                         <motion.div

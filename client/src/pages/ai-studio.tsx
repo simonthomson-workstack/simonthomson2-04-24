@@ -208,7 +208,7 @@ export default function AIStudio() {
       <IntegrationsSection />
 
       {/* Automation Categories */}
-      <section className="py-20 bg-muted/30">
+      <section className="py-20 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
         <div className="container px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -233,7 +233,7 @@ export default function AIStudio() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
               >
-                <Card className="h-full hover-elevate shadow-soft transition-default" data-testid={`card-category-${category.title.toLowerCase().replace(/\s+/g, '-')}`}>
+                <Card className="h-full hover-elevate shadow-soft transition-default glass-card" data-testid={`card-category-${category.title.toLowerCase().replace(/\s+/g, '-')}`}>
                   <CardHeader>
                     <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${category.color} flex items-center justify-center mb-3`}>
                       <category.icon className="w-6 h-6 text-white" />
@@ -258,7 +258,7 @@ export default function AIStudio() {
       </section>
 
       {/* Use Cases */}
-      <section className="py-20">
+      <section className="py-20 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
         <div className="container px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -283,9 +283,9 @@ export default function AIStudio() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
               >
-                <Card className="h-full hover-elevate shadow-soft transition-default" data-testid={`card-usecase-${useCase.title.toLowerCase().replace(/\s+/g, '-')}`}>
+                <Card className="h-full hover-elevate shadow-soft transition-default glass-card" data-testid={`card-usecase-${useCase.title.toLowerCase().replace(/\s+/g, '-')}`}>
                   <CardHeader>
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-2">
+                    <div className="w-10 h-10 rounded-lg bg-primary/10 glass-badge flex items-center justify-center mb-2">
                       <useCase.icon className="w-5 h-5 text-primary" />
                     </div>
                     <CardTitle className="text-lg">{useCase.title}</CardTitle>
@@ -301,7 +301,7 @@ export default function AIStudio() {
       </section>
 
       {/* How It Works */}
-      <section className="py-20 bg-muted/30">
+      <section className="py-20 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
         <div className="container px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -327,7 +327,7 @@ export default function AIStudio() {
                 transition={{ delay: index * 0.1 }}
                 className="relative"
               >
-                <Card className="h-full" data-testid={`card-step-${step.number}`}>
+                <Card className="h-full glass-card" data-testid={`card-step-${step.number}`}>
                   <CardHeader>
                     <div className="text-4xl font-bold gradient-text mb-2">{step.number}</div>
                     <CardTitle className="text-lg">{step.title}</CardTitle>
@@ -348,7 +348,7 @@ export default function AIStudio() {
       </section>
 
       {/* Platform Features */}
-      <section className="py-20">
+      <section className="py-20 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
         <div className="container px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -374,7 +374,7 @@ export default function AIStudio() {
                 transition={{ delay: index * 0.1 }}
                 className="flex gap-4 p-4"
               >
-                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-accent glass-badge flex items-center justify-center shrink-0">
                   <feature.icon className="w-5 h-5 text-white" />
                 </div>
                 <div>
@@ -388,7 +388,7 @@ export default function AIStudio() {
       </section>
 
       {/* Benefits Section */}
-      <section className="py-20 bg-muted/30">
+      <section className="py-20 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
         <div className="container px-4 md:px-6">
           <div className="grid lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
             <motion.div
@@ -428,7 +428,7 @@ export default function AIStudio() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <Card className="relative overflow-hidden">
+              <Card className="relative overflow-hidden glass-card">
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10" />
                 <CardContent className="relative p-8">
                   <div className="flex items-center gap-4 mb-6">

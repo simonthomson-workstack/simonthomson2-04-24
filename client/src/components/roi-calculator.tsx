@@ -203,7 +203,7 @@ export function ROICalculator() {
   const maxSaving = Math.max(absenteeismSavings, presenteeismSavings, regrettableSavings, generalTurnoverSavings) * 1.2;
   
   return (
-    <section id="roi-calculator" className="py-6 md:py-10">
+    <section id="roi-calculator" className="py-6 md:py-10 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
       <div className="container px-4 md:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -229,7 +229,7 @@ export function ROICalculator() {
         >
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
             {workforceStats.map((stat, index) => (
-              <Card key={index} className="p-4 text-center bg-primary/[0.03]" data-testid={`stat-card-${index}`}>
+              <Card key={index} className="p-4 text-center bg-primary/[0.03] glass-card" data-testid={`stat-card-${index}`}>
                 <p className="text-2xl md:text-3xl font-bold text-primary">{stat.value}</p>
                 <p className="text-xs text-muted-foreground mt-1">{stat.label}</p>
                 <p className="text-[10px] text-muted-foreground/60 mt-0.5">{stat.source}</p>
@@ -253,9 +253,9 @@ export function ROICalculator() {
               transition={{ duration: 0.5 }}
               viewport={{ once: true }}
             >
-              <Card className="p-5 h-full bg-primary/[0.03]">
+              <Card className="p-5 h-full bg-primary/[0.03] glass-card-elevated">
                 <h3 className="text-lg font-semibold mb-5 flex items-center gap-2">
-                  <div className="h-7 w-7 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <div className="h-7 w-7 rounded-lg bg-primary/10 glass-badge flex items-center justify-center">
                     <Users className="h-3.5 w-3.5 text-primary" />
                   </div>
                   Your Organisation
@@ -389,9 +389,9 @@ export function ROICalculator() {
               transition={{ duration: 0.5, delay: 0.05 }}
               viewport={{ once: true }}
             >
-              <Card className="p-5 h-full bg-primary/[0.03]">
+              <Card className="p-5 h-full bg-primary/[0.03] glass-card-elevated">
                 <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
-                  <div className="h-7 w-7 rounded-lg bg-destructive/10 flex items-center justify-center">
+                  <div className="h-7 w-7 rounded-lg bg-destructive/10 glass-badge flex items-center justify-center">
                     <AlertTriangle className="h-3.5 w-3.5 text-destructive" />
                   </div>
                   Departure Impact Overview
@@ -402,11 +402,11 @@ export function ROICalculator() {
                 </p>
 
                 <div className="grid grid-cols-2 gap-2 mb-3">
-                  <div className="p-2.5 rounded-lg bg-muted/50 border border-border/30 text-center hover-elevate cursor-default">
+                  <div className="p-2.5 rounded-lg bg-muted/50 border border-border/30 text-center hover-elevate cursor-default glass-badge">
                     <p className="text-lg font-bold text-destructive tabular-nums" data-testid="text-regrettable-count">{Math.round(regrettableDepartures)}</p>
                     <p className="text-[10px] text-muted-foreground leading-tight">Est. regrettable departures/yr</p>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-muted/50 border border-border/30 text-center hover-elevate cursor-default">
+                  <div className="p-2.5 rounded-lg bg-muted/50 border border-border/30 text-center hover-elevate cursor-default glass-badge">
                     <p className="text-lg font-bold text-destructive tabular-nums" data-testid="text-cost-per-departure">{formatCurrency(avgSalary * 0.75)}</p>
                     <p className="text-[10px] text-muted-foreground leading-tight">Avg. cost per departure</p>
                   </div>
@@ -537,9 +537,9 @@ export function ROICalculator() {
               transition={{ duration: 0.5, delay: 0.1 }}
               viewport={{ once: true }}
             >
-              <Card className="p-5 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 border-primary/20 h-full flex flex-col">
+              <Card className="p-5 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 border-primary/20 h-full flex flex-col glass-card-elevated">
                 <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                  <div className="h-7 w-7 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <div className="h-7 w-7 rounded-lg bg-primary/10 glass-badge flex items-center justify-center">
                     <Sparkles className="h-3.5 w-3.5 text-primary" />
                   </div>
                   Your Everperform ROI

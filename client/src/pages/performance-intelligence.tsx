@@ -328,7 +328,7 @@ export default function PerformanceIntelligence() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
               >
-                <Card className="p-4 bg-primary/5 border h-full">
+                <Card className="p-4 bg-primary/5 border h-full glass-card">
                   <h3 className="text-sm font-bold mb-0.5">Objective Data</h3>
                   <p className="text-xs text-muted-foreground italic mb-2">Factual, measurable, system-generated</p>
                   <div className="space-y-0">
@@ -383,7 +383,7 @@ export default function PerformanceIntelligence() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.3 }}
               >
-                <Card className="p-4 bg-accent/5 border h-full">
+                <Card className="p-4 bg-accent/5 border h-full glass-card">
                   <h3 className="text-sm font-bold mb-0.5">Subjective Data</h3>
                   <p className="text-xs text-muted-foreground italic mb-2">Sentiment, feeling, human-reported</p>
                   <div className="space-y-0">
@@ -410,7 +410,7 @@ export default function PerformanceIntelligence() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <Card className="p-6 mt-8 bg-accent/5 border-accent/20">
+              <Card className="p-6 mt-8 bg-accent/5 border-accent/20 glass-card">
                 <div className="flex items-center gap-2 mb-3">
                   <Lightbulb className="w-5 h-5 text-primary" />
                   <h4 className="text-sm font-bold text-primary">The Convergence Insight</h4>
@@ -424,7 +424,7 @@ export default function PerformanceIntelligence() {
         </section>
 
         {/* Section 2: Organisation Metrics */}
-        <section id="org-metrics" className="scroll-mt-32 py-16 md:py-24 bg-muted/30">
+        <section id="org-metrics" className="scroll-mt-32 py-16 md:py-24 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
           <div className="container mx-auto px-4 md:px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -441,7 +441,7 @@ export default function PerformanceIntelligence() {
               </p>
             </motion.div>
 
-            <Card className="p-6 md:p-8 mt-10">
+            <Card className="p-6 md:p-8 mt-10 glass-card">
               <h3 className="text-xl font-bold mb-2">Example Metric Combinations</h3>
               <p className="text-sm text-muted-foreground mb-6">Configure any pairing of objective and subjective data to create the views your leaders need.</p>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -453,7 +453,7 @@ export default function PerformanceIntelligence() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.3, delay: i * 0.05 }}
                   >
-                    <Card className="p-4 hover-elevate h-full" data-testid={`card-metric-${i}`}>
+                    <Card className="p-4 hover-elevate h-full glass-card" data-testid={`card-metric-${i}`}>
                       <p className="text-sm font-semibold mb-2">
                         {metric.formula} <span className="text-primary font-bold">{metric.op}</span> {metric.formula2}
                       </p>
@@ -477,7 +477,7 @@ export default function PerformanceIntelligence() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: i * 0.1 }}
                   >
-                    <Card className="p-4 text-center" data-testid={`gauge-${i}`}>
+                    <Card className="p-4 text-center glass-card" data-testid={`gauge-${i}`}>
                       <div className="w-20 h-20 mx-auto mb-2 relative">
                         <svg viewBox="0 0 80 80" className="w-20 h-20" style={{ transform: "rotate(-90deg)" }}>
                           <circle cx="40" cy="40" r="34" fill="none" stroke="currentColor" strokeWidth="6" className="text-muted/30" />
@@ -596,7 +596,7 @@ export default function PerformanceIntelligence() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <Card className="p-6 mt-8 bg-accent/5 border-accent/20">
+              <Card className="p-6 mt-8 bg-accent/5 border-accent/20 glass-card">
                 <div className="flex items-center gap-2 mb-3">
                   <Lightbulb className="w-5 h-5 text-primary" />
                   <h4 className="text-sm font-bold text-primary">The Quadrant Insight</h4>
@@ -614,7 +614,7 @@ export default function PerformanceIntelligence() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <Card className="p-6 mt-8" data-testid="card-bar-chart">
+              <Card className="p-6 mt-8 glass-card" data-testid="card-bar-chart">
                 <h3 className="text-base font-bold mb-6">What performance data alone tells you vs. what Everperform reveals</h3>
                 {[
                   { label: "Billing data only", width: "78%", value: "78%", gradient: "from-primary to-primary/80", text: "78% rated \"on track\"" },
@@ -643,7 +643,7 @@ export default function PerformanceIntelligence() {
         </section>
 
         {/* Section 4: Risk Scatter */}
-        <section id="scatter" className="scroll-mt-32 py-16 md:py-24 bg-muted/30">
+        <section id="scatter" className="scroll-mt-32 py-16 md:py-24 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
           <div className="container mx-auto px-4 md:px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -667,7 +667,7 @@ export default function PerformanceIntelligence() {
               transition={{ duration: 0.5 }}
               className="max-w-[900px] mx-auto mt-8"
             >
-              <Card className="relative h-[600px] p-0 overflow-visible">
+              <Card className="relative h-[600px] p-0 overflow-visible glass-card">
                 {/* Quadrant backgrounds */}
                 <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-primary/[0.08] dark:bg-primary/5 rounded-tl-md z-[1]" />
                 <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-[hsl(var(--chart-5))]/[0.08] dark:bg-[hsl(var(--chart-5))]/5 rounded-tr-md z-[1]" />
@@ -737,7 +737,7 @@ export default function PerformanceIntelligence() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.1 }}
                 >
-                  <Card className="p-5 relative overflow-visible h-full flex flex-col" data-testid={`card-trend-${i}`}>
+                  <Card className="p-5 relative overflow-visible h-full flex flex-col glass-card" data-testid={`card-trend-${i}`}>
                     <div className={`absolute top-0 left-0 right-0 h-[3px] ${card.color} rounded-t-md`} />
                     <div className="flex items-start justify-between gap-2 mb-3 flex-wrap">
                       <div className="flex items-center gap-2">
@@ -871,7 +871,7 @@ export default function PerformanceIntelligence() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.08 }}
                 >
-                  <Card className={`p-0 overflow-visible border-t-[3px] h-full flex flex-col ${profile.borderColor}`} data-testid={`card-profile-${profile.id}`}>
+                  <Card className={`p-0 overflow-visible border-t-[3px] h-full flex flex-col glass-card ${profile.borderColor}`} data-testid={`card-profile-${profile.id}`}>
                     <div className="p-4 pb-3 flex-1">
                       <div className="flex items-center gap-3 mb-3">
                         <div className={`w-9 h-9 rounded-full ${profile.avatarBg} flex items-center justify-center text-white font-bold text-xs flex-shrink-0`}>
@@ -907,7 +907,7 @@ export default function PerformanceIntelligence() {
         </section>
 
         {/* Section 6: Decision Layers */}
-        <section id="decisions" className="scroll-mt-32 py-16 md:py-24 bg-muted/30">
+        <section id="decisions" className="scroll-mt-32 py-16 md:py-24 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
           <div className="container mx-auto px-4 md:px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -941,7 +941,7 @@ export default function PerformanceIntelligence() {
                   </Card>
                   <div className="flex gap-3 overflow-x-auto pb-1">
                     {layer.actions.map((action, j) => (
-                      <Card key={j} className="flex-shrink-0 min-w-[200px] p-4 hover-elevate" data-testid={`action-${i}-${j}`}>
+                      <Card key={j} className="flex-shrink-0 min-w-[200px] p-4 hover-elevate glass-card" data-testid={`action-${i}-${j}`}>
                         <h5 className="text-sm font-semibold mb-1">{action.title}</h5>
                         <p className="text-[11px] text-muted-foreground leading-relaxed">{action.desc}</p>
                       </Card>
