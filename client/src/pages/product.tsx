@@ -487,7 +487,7 @@ function StandardSection({
         className={`lg:w-[30%] flex-shrink-0 ${isTextLeft ? "lg:order-1" : "lg:order-2"}`}
       >
         <div className="space-y-4">
-          <Card className="p-5 md:p-6 backdrop-blur-sm bg-card/80 glass-card">
+          <Card className="p-5 md:p-6 backdrop-blur-sm bg-card/80">
             <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${section.accentBg} ${section.accentBorder} border mb-3`}>
               <section.icon className={`h-3.5 w-3.5 ${section.accentColor}`} />
               <span className={`text-xs font-medium ${section.accentColor}`}>{section.label}</span>
@@ -502,7 +502,7 @@ function StandardSection({
             </p>
           </Card>
 
-          <Card className="p-5 md:p-6 backdrop-blur-sm bg-card/80 glass-card">
+          <Card className="p-5 md:p-6 backdrop-blur-sm bg-card/80">
             <ul className="space-y-2.5 mb-5">
               {section.bullets.map((bullet, i) => (
                 <motion.li
@@ -592,7 +592,7 @@ function PerformanceSection({ section }: { section: (typeof sections)[4] }) {
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.08 * i }}
           >
-            <div className={`p-4 md:p-5 rounded-lg bg-card border ${source.border} glass-card`} data-testid={`card-data-${source.title.toLowerCase().replace(/\s+/g, "-")}`}>
+            <div className={`p-4 md:p-5 rounded-lg bg-card border ${source.border}`} data-testid={`card-data-${source.title.toLowerCase().replace(/\s+/g, "-")}`}>
               <div className="flex items-center gap-2.5 mb-3">
                 <div className={`p-2 rounded-lg ${source.bg}`}>
                   <source.icon className={`h-4 w-4 ${source.color}`} />
@@ -635,7 +635,7 @@ function PerformanceSection({ section }: { section: (typeof sections)[4] }) {
         viewport={{ once: true }}
         transition={{ duration: 0.5, delay: 0.4 }}
       >
-        <div className="rounded-xl bg-card border border-primary/20 overflow-hidden max-w-3xl mx-auto glass-card-elevated" data-testid="card-org-metrics">
+        <div className="rounded-xl bg-card border border-primary/20 overflow-hidden max-w-3xl mx-auto" data-testid="card-org-metrics">
           <div className="px-5 md:px-6 py-4 md:py-5 border-b border-border/60 flex items-center justify-between flex-wrap gap-3">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-[hsl(var(--primary)/0.1)]">

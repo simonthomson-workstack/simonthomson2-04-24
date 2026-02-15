@@ -94,7 +94,7 @@ export function IndustriesSection() {
         >
           <Badge
             variant="outline"
-            className="mb-4 border-primary/30 glass-badge"
+            className="mb-4 border-primary/30"
             data-testid="badge-industries"
           >
             Industry Solutions
@@ -134,12 +134,12 @@ export function IndustriesSection() {
             (industry, index) => (
               <Link key={`top-${industry.name}-${index}`} href="/industries">
                 <Card
-                  className="hover-elevate cursor-pointer group flex-shrink-0 w-64 shadow-soft transition-default glass-card"
+                  className="hover-elevate cursor-pointer group flex-shrink-0 w-64 shadow-soft transition-default"
                   data-testid={`industry-card-${industry.name.toLowerCase().replace(/\s+/g, "-")}-${index}`}
                 >
                   <CardContent className="p-5">
                     <div
-                      className={`w-12 h-12 rounded-xl bg-gradient-to-br ${industry.color} glass-badge flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300`}
+                      className={`w-12 h-12 rounded-xl bg-gradient-to-br ${industry.color} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300`}
                     >
                       <industry.icon
                         className={`h-6 w-6 ${industry.iconColor}`}
@@ -173,12 +173,12 @@ export function IndustriesSection() {
             (industry, index) => (
               <Link key={`bottom-${industry.name}-${index}`} href="/industries">
                 <Card
-                  className="hover-elevate cursor-pointer group flex-shrink-0 w-64 shadow-soft transition-default glass-card"
+                  className="hover-elevate cursor-pointer group flex-shrink-0 w-64 shadow-soft transition-default"
                   data-testid={`industry-card-${industry.name.toLowerCase().replace(/\s+/g, "-")}-bottom-${index}`}
                 >
                   <CardContent className="p-5">
                     <div
-                      className={`w-12 h-12 rounded-xl bg-gradient-to-br ${industry.color} glass-badge flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300`}
+                      className={`w-12 h-12 rounded-xl bg-gradient-to-br ${industry.color} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300`}
                     >
                       <industry.icon
                         className={`h-6 w-6 ${industry.iconColor}`}

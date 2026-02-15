@@ -348,7 +348,7 @@ function PersonaSelection({ onSelect }: { onSelect: (persona: Persona) => void }
             transition={{ duration: 0.5, delay: index * 0.1 }}
           >
             <Card 
-              className="group cursor-pointer hover-elevate h-full shadow-soft transition-default hover:border-primary/50 glass-card"
+              className="group cursor-pointer hover-elevate h-full shadow-soft transition-default hover:border-primary/50"
               onClick={() => onSelect(persona.id)}
               data-testid={`card-persona-${persona.id}`}
             >
@@ -419,7 +419,7 @@ function PillarJourney({
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
         >
-          <Card className="overflow-hidden shadow-soft glass-card">
+          <Card className="overflow-hidden shadow-soft">
             <div className={`h-1 bg-gradient-to-r ${pillarColors[pillarIndex]}`} />
             <CardContent className="p-6">
               <div className="flex items-start gap-4 mb-6">
@@ -440,7 +440,7 @@ function PillarJourney({
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
         >
-          <Card className="border-primary/20 bg-primary/5 shadow-soft glass-card">
+          <Card className="border-primary/20 bg-primary/5 shadow-soft">
             <CardContent className="p-6">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center flex-shrink-0">
@@ -460,7 +460,7 @@ function PillarJourney({
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
         >
-          <Card className="border-accent/20 bg-accent/5 shadow-soft glass-card">
+          <Card className="border-accent/20 bg-accent/5 shadow-soft">
             <CardContent className="p-6">
               <div className="flex items-start gap-4 mb-6">
                 <div className="w-12 h-12 rounded-lg bg-accent/20 flex items-center justify-center flex-shrink-0">
@@ -572,7 +572,7 @@ function ConvergenceReveal({ selectedPersona, onRestart }: { selectedPersona: Pe
         className="max-w-3xl mx-auto mb-12"
         data-testid="convergence-orbital"
       >
-        <Card className="p-6 md:p-8 relative overflow-hidden shadow-soft glass-card">
+        <Card className="p-6 md:p-8 relative overflow-hidden shadow-soft">
           <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-accent/5" />
           
           <div className="relative grid grid-cols-3 gap-4 md:gap-8 items-center">
@@ -703,7 +703,7 @@ function ConvergenceReveal({ selectedPersona, onRestart }: { selectedPersona: Pe
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.4 }}
       >
-        <Card className="border-primary/30 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 overflow-hidden relative shadow-soft glass-card">
+        <Card className="border-primary/30 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 overflow-hidden relative shadow-soft">
           {/* Subtle animated background */}
           <motion.div
             className="absolute inset-0 bg-gradient-to-r from-primary/5 to-accent/5"

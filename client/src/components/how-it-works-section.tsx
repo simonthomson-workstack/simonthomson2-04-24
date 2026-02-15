@@ -103,7 +103,7 @@ function StepCard({ step, index, isInView }: { step: typeof steps[0]; index: num
       transition={{ duration: 0.4, delay, ease: "easeOut" }}
     >
       <Card
-        className={`p-4 bg-card/90 backdrop-blur-sm border-border/50 h-full glass-card`}
+        className={`p-4 bg-card/90 backdrop-blur-sm border-border/50 h-full`}
         data-testid={`card-step-${step.number}`}
       >
         <div className="flex items-center gap-2 mb-2">
@@ -115,7 +115,7 @@ function StepCard({ step, index, isInView }: { step: typeof steps[0]; index: num
           {step.details.map((detail) => (
             <span
               key={detail}
-              className="text-[10px] px-2 py-0.5 rounded-full bg-muted/50 text-muted-foreground/80 border border-border/30 glass-badge"
+              className="text-[10px] px-2 py-0.5 rounded-full bg-muted/50 text-muted-foreground/80 border border-border/30"
             >
               {detail}
             </span>
@@ -200,7 +200,7 @@ export function HowItWorksSection() {
             <div className="h-px w-12 bg-gradient-to-r from-transparent to-border" />
             
             <div 
-              className="flex items-center gap-3 px-4 py-2 rounded-full bg-card/80 backdrop-blur-sm border border-border/50 glass-badge"
+              className="flex items-center gap-3 px-4 py-2 rounded-full bg-card/80 backdrop-blur-sm border border-border/50"
               data-testid="indicator-ep-score"
             >
               <div className="flex items-center gap-1.5">

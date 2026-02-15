@@ -177,7 +177,7 @@ export default function Pricing() {
                   transition={{ duration: 0.4, delay: index * 0.1 }}
                 >
                   <Card 
-                    className={`p-6 h-full flex flex-col relative shadow-soft transition-default glass-card-elevated ${
+                    className={`p-6 h-full flex flex-col relative shadow-soft transition-default ${
                       plan.popular ? "border-primary shadow-lg" : ""
                     }`}
                     data-testid={`pricing-card-${plan.name.toLowerCase()}`}
@@ -241,7 +241,7 @@ export default function Pricing() {
         </section>
         
         {/* Feature Comparison */}
-        <section className="py-12 md:py-16 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
+        <section className="py-12 md:py-16 bg-card">
           <div className="container px-4 md:px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -310,7 +310,7 @@ export default function Pricing() {
         </section>
         
         {/* FAQ */}
-        <section className="py-12 md:py-16 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
+        <section className="py-12 md:py-16">
           <div className="container px-4 md:px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}

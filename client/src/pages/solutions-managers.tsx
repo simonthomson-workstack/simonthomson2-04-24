@@ -274,7 +274,7 @@ export default function SolutionsManagers() {
                 className="relative"
               >
                 <div className="absolute -inset-4 bg-gradient-to-br from-accent/20 via-primary/10 to-accent/20 rounded-3xl blur-2xl opacity-60" />
-                <Card className="relative overflow-hidden border-0 shadow-2xl glass-card">
+                <Card className="relative overflow-hidden border-0 shadow-2xl">
                   <div className="relative h-64 md:h-80 overflow-hidden">
                     <img
                       src={personaPeopleManager}
@@ -337,11 +337,11 @@ export default function SolutionsManagers() {
                   viewport={{ once: true }}
                 >
                   <Card
-                    className="p-6 h-full border-border/50 glass-card"
+                    className="p-6 h-full border-border/50"
                     data-testid={`card-priority-${index}`}
                   >
                     <div
-                      className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${priority.gradient} flex items-center justify-center mb-4 glass-badge`}
+                      className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${priority.gradient} flex items-center justify-center mb-4`}
                     >
                       <priority.icon className="h-7 w-7 text-primary" />
                     </div>
@@ -358,7 +358,7 @@ export default function SolutionsManagers() {
           </div>
         </section>
 
-        <section className="py-16 md:py-24 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
+        <section className="py-16 md:py-24">
           <div className="container px-4 md:px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -390,10 +390,10 @@ export default function SolutionsManagers() {
                   viewport={{ once: true }}
                 >
                   <Card
-                    className="p-6 h-full hover-elevate border-border/50 glass-card"
+                    className="p-6 h-full hover-elevate border-border/50"
                     data-testid={`card-mgr-feature-${index}`}
                   >
-                    <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center mb-4 glass-badge">
+                    <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center mb-4">
                       <feature.icon className="h-6 w-6 text-primary" />
                     </div>
                     <h3 className="text-lg font-semibold mb-2">
@@ -444,7 +444,7 @@ export default function SolutionsManagers() {
                   viewport={{ once: true }}
                 >
                   <Card
-                    className="p-6 text-center border-border/50 glass-card"
+                    className="p-6 text-center border-border/50"
                     data-testid={`card-mgr-outcome-${index}`}
                   >
                     <div className="text-4xl md:text-5xl font-bold text-primary mb-2">
@@ -467,7 +467,7 @@ export default function SolutionsManagers() {
           </div>
         </section>
 
-        <section className="py-16 md:py-24 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
+        <section className="py-16 md:py-24">
           <div className="container px-4 md:px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -499,13 +499,13 @@ export default function SolutionsManagers() {
                   viewport={{ once: true }}
                 >
                   <Card
-                    className="p-6 h-full border-border/50 glass-card"
+                    className="p-6 h-full border-border/50"
                     data-testid={`card-day-${index}`}
                   >
                     <div className="text-xs font-bold text-primary uppercase tracking-wider mb-2">
                       {step.time}
                     </div>
-                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center mb-3 glass-badge">
+                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center mb-3">
                       <step.icon className="h-5 w-5 text-primary" />
                     </div>
                     <h3 className="text-lg font-semibold mb-2">{step.title}</h3>

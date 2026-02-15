@@ -244,7 +244,7 @@ export default function Partners() {
         </section>
 
         {/* Success Metrics */}
-        <section className="py-12 border-y bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
+        <section className="py-12 border-y bg-muted/30">
           <div className="container px-4 md:px-6">
             <motion.div
               variants={containerVariants}
@@ -300,9 +300,9 @@ export default function Partners() {
             >
               {partnerBenefits.map((benefit, index) => (
                 <motion.div key={index} variants={itemVariants}>
-                  <Card className="h-full hover-elevate shadow-soft transition-default glass-card" data-testid={`benefit-card-${index}`}>
+                  <Card className="h-full hover-elevate shadow-soft transition-default" data-testid={`benefit-card-${index}`}>
                     <CardContent className="p-6">
-                      <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 glass-badge flex items-center justify-center mb-4">
+                      <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center mb-4">
                         <benefit.icon className="h-6 w-6 text-primary" />
                       </div>
                       <h3 className="text-lg font-semibold mb-2">{benefit.title}</h3>
@@ -316,7 +316,7 @@ export default function Partners() {
         </section>
 
         {/* Partner Types */}
-        <section className="py-20 md:py-28 bg-gradient-to-br from-primary/5 via-transparent to-accent/5" id="partner-types">
+        <section className="py-20 md:py-28 bg-muted/30" id="partner-types">
           <div className="container px-4 md:px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -345,10 +345,10 @@ export default function Partners() {
             >
               {partnerTypes.map((type, index) => (
                 <motion.div key={index} variants={itemVariants}>
-                  <Card className="h-full hover-elevate shadow-soft transition-default glass-card" data-testid={`partner-type-${index}`}>
+                  <Card className="h-full hover-elevate shadow-soft transition-default" data-testid={`partner-type-${index}`}>
                     <CardHeader>
                       <div className="flex items-start gap-4">
-                        <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 glass-badge flex items-center justify-center shrink-0">
+                        <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center shrink-0">
                           <type.icon className="h-6 w-6 text-primary" />
                         </div>
                         <div>
@@ -403,7 +403,7 @@ export default function Partners() {
                 </p>
                 <div className="space-y-4">
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 glass-badge flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                       <BarChart3 className="h-5 w-5 text-primary" />
                     </div>
                     <div>
@@ -414,7 +414,7 @@ export default function Partners() {
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 glass-badge flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                       <Shield className="h-5 w-5 text-primary" />
                     </div>
                     <div>
@@ -425,7 +425,7 @@ export default function Partners() {
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 glass-badge flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                       <Zap className="h-5 w-5 text-primary" />
                     </div>
                     <div>
@@ -443,7 +443,7 @@ export default function Partners() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
               >
-                <Card className="bg-gradient-to-br from-primary/5 to-accent/5 border-primary/20 glass-card">
+                <Card className="bg-gradient-to-br from-primary/5 to-accent/5 border-primary/20">
                   <CardContent className="p-8">
                     <h3 className="text-2xl font-bold mb-6 text-center">Partner Success Story</h3>
                     <blockquote className="text-lg italic text-muted-foreground mb-6">
@@ -468,7 +468,7 @@ export default function Partners() {
         </section>
 
         {/* Partner Form */}
-        <section className="py-20 md:py-28 bg-gradient-to-br from-primary/5 via-transparent to-accent/5" id="partner-form">
+        <section className="py-20 md:py-28 bg-muted/30" id="partner-form">
           <div className="container px-4 md:px-6">
             <div className="max-w-2xl mx-auto">
               <motion.div
@@ -512,7 +512,7 @@ export default function Partners() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                 >
-                  <Card className="glass-card-elevated">
+                  <Card>
                     <CardContent className="p-6 md:p-8">
                       <Form {...form}>
                         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">

@@ -209,8 +209,8 @@ function StatCard({ stat, index }: { stat: typeof heroStats[0]; index: number })
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
     >
-      <Card className="p-6 text-center h-full bg-gradient-to-br from-primary/5 via-transparent to-accent/5 border-primary/20 glass-card" data-testid={`hero-stat-${index}`}>
-        <div className="h-12 w-12 rounded-xl bg-primary/10 glass-badge flex items-center justify-center mx-auto mb-4">
+      <Card className="p-6 text-center h-full bg-gradient-to-br from-primary/5 via-transparent to-accent/5 border-primary/20" data-testid={`hero-stat-${index}`}>
+        <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
           <Icon className="h-6 w-6 text-primary" />
         </div>
         <p className="text-3xl md:text-4xl font-bold text-primary mb-1">{stat.value}</p>
@@ -281,7 +281,7 @@ export default function WorkforceInsights() {
         </section>
 
         {/* Burnout Section */}
-        <section className="py-16 md:py-24 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
+        <section className="py-16 md:py-24 bg-card">
           <div className="container px-4 md:px-6">
             <div className="grid lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
               <motion.div
@@ -291,7 +291,7 @@ export default function WorkforceInsights() {
                 transition={{ duration: 0.6 }}
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="h-10 w-10 rounded-xl bg-destructive/10 glass-badge flex items-center justify-center">
+                  <div className="h-10 w-10 rounded-xl bg-destructive/10 flex items-center justify-center">
                     <Brain className="h-5 w-5 text-destructive" />
                   </div>
                   <h2 className="text-3xl md:text-4xl font-bold">Burnout Crisis</h2>
@@ -325,7 +325,7 @@ export default function WorkforceInsights() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
-                <Card className="p-6 bg-gradient-to-br from-destructive/5 via-transparent to-destructive/3 border-destructive/20 glass-card">
+                <Card className="p-6 bg-gradient-to-br from-destructive/5 via-transparent to-destructive/3 border-destructive/20">
                   <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
                     <BarChart3 className="h-5 w-5 text-destructive" />
                     Research Findings
@@ -376,9 +376,9 @@ export default function WorkforceInsights() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
               >
-                <Card className="p-6 h-full glass-card">
+                <Card className="p-6 h-full">
                   <div className="flex items-center gap-3 mb-6">
-                    <div className="h-10 w-10 rounded-xl bg-primary/10 glass-badge flex items-center justify-center">
+                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center">
                       <Clock className="h-5 w-5 text-primary" />
                     </div>
                     <div>
@@ -424,9 +424,9 @@ export default function WorkforceInsights() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.15 }}
               >
-                <Card className="p-6 h-full bg-gradient-to-br from-primary/5 via-transparent to-primary/3 border-primary/20 glass-card">
+                <Card className="p-6 h-full bg-gradient-to-br from-primary/5 via-transparent to-primary/3 border-primary/20">
                   <div className="flex items-center gap-3 mb-6">
-                    <div className="h-10 w-10 rounded-xl bg-primary/10 glass-badge flex items-center justify-center">
+                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center">
                       <Activity className="h-5 w-5 text-primary" />
                     </div>
                     <div>
@@ -520,7 +520,7 @@ export default function WorkforceInsights() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
                   >
-                    <Card className="p-5 h-full text-center glass-card">
+                    <Card className="p-5 h-full text-center">
                       <div className="h-16 w-16 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-4">
                         <span className="text-2xl font-bold text-accent">{item.avgPct}%</span>
                       </div>
@@ -537,7 +537,7 @@ export default function WorkforceInsights() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
               >
-                <Card className="p-6 md:p-8 glass-card">
+                <Card className="p-6 md:p-8">
                   <h3 className="text-xl font-semibold mb-6 flex items-center gap-2">
                     <DollarSign className="h-5 w-5 text-accent" />
                     Replacement Cost by Role Level
@@ -575,7 +575,7 @@ export default function WorkforceInsights() {
         </section>
 
         {/* Industry Comparison Section */}
-        <section className="py-16 md:py-24 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
+        <section className="py-16 md:py-24 bg-card">
           <div className="container px-4 md:px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}

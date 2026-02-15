@@ -303,7 +303,7 @@ export default function ImplementationJourney() {
                   transition={{ duration: 0.3 }}
                   data-testid={`card-phase-${phase.id}`}
                 >
-                  <Card className="shadow-soft max-w-4xl mx-auto glass-card">
+                  <Card className="shadow-soft max-w-4xl mx-auto">
                     <CardContent className="p-6 md:p-8">
                       {/* Phase Header */}
                       <div className="flex items-start gap-4 mb-6 pb-6 border-b border-border">
@@ -411,7 +411,7 @@ export default function ImplementationJourney() {
       </section>
 
       {/* Stakeholder Value Section */}
-      <section className="py-16 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
+      <section className="py-16 bg-muted/30">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -446,7 +446,7 @@ export default function ImplementationJourney() {
                   viewport={{ once: true }}
                   transition={{ delay: sIndex * 0.1 }}
                 >
-                  <Card className="h-full shadow-soft transition-default glass-card" data-testid={`card-stakeholder-${stakeholder.stakeholder.toLowerCase().replace(/\s+/g, '-')}`}>
+                  <Card className="h-full shadow-soft transition-default" data-testid={`card-stakeholder-${stakeholder.stakeholder.toLowerCase().replace(/\s+/g, '-')}`}>
                     <CardContent className="p-6">
                       <h3 className="font-semibold mb-3" data-testid={`text-stakeholder-${stakeholder.stakeholder.toLowerCase().replace(/\s+/g, '-')}`}>{stakeholder.stakeholder}</h3>
                       
@@ -518,7 +518,7 @@ export default function ImplementationJourney() {
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
                 >
-                  <Card className="h-full shadow-soft transition-default glass-card" data-testid={`card-consideration-${index}`}>
+                  <Card className="h-full shadow-soft transition-default" data-testid={`card-consideration-${index}`}>
                     <CardContent className="p-6">
                       <h3 className="font-semibold mb-2" data-testid={`text-consideration-${index}`}>{consideration.title}</h3>
                       <p className="text-sm text-muted-foreground">
@@ -534,7 +534,7 @@ export default function ImplementationJourney() {
       </section>
 
       {/* The Trust Equation */}
-      <section className="py-16 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
+      <section className="py-16 bg-muted/30">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -561,7 +561,7 @@ export default function ImplementationJourney() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <Card className="h-full shadow-soft transition-default border-l-4 border-l-primary glass-card">
+              <Card className="h-full shadow-soft transition-default border-l-4 border-l-primary">
                 <CardContent className="p-6">
                   <h3 className="font-semibold mb-2">Manager Visibility</h3>
                   <p className="text-sm text-muted-foreground">
@@ -577,7 +577,7 @@ export default function ImplementationJourney() {
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
             >
-              <Card className="h-full shadow-soft transition-default border-l-4 border-l-chart-1 glass-card">
+              <Card className="h-full shadow-soft transition-default border-l-4 border-l-chart-1">
                 <CardContent className="p-6">
                   <h3 className="font-semibold mb-2">Timely Action</h3>
                   <p className="text-sm text-muted-foreground">
@@ -593,7 +593,7 @@ export default function ImplementationJourney() {
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
             >
-              <Card className="h-full shadow-soft transition-default border-l-4 border-l-accent glass-card">
+              <Card className="h-full shadow-soft transition-default border-l-4 border-l-accent">
                 <CardContent className="p-6">
                   <h3 className="font-semibold mb-2">Direct Feedback</h3>
                   <p className="text-sm text-muted-foreground">
@@ -612,7 +612,7 @@ export default function ImplementationJourney() {
             transition={{ delay: 0.3 }}
             className="text-center"
           >
-            <Card className="shadow-soft max-w-md mx-auto bg-gradient-to-br from-primary/5 to-accent/5 glass-card-elevated" data-testid="text-trust-equation-result">
+            <Card className="shadow-soft max-w-md mx-auto bg-gradient-to-br from-primary/5 to-accent/5" data-testid="text-trust-equation-result">
               <CardContent className="p-6">
                 <h3 className="text-xl font-bold gradient-text mb-2">
                   Organisational Trust

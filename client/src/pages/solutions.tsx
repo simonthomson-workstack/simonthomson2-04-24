@@ -351,11 +351,11 @@ export default function Solutions() {
                     className="block h-full"
                   >
                     <Card 
-                      className="p-5 h-full hover-elevate cursor-pointer border-border/50 glass-card"
+                      className="p-5 h-full hover-elevate cursor-pointer border-border/50"
                     >
                       <p className="text-xs font-medium text-primary mb-2">{role.label}</p>
                       <div className="flex items-center gap-2.5 mb-3">
-                        <div className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 glass-badge">
+                        <div className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
                           <role.icon className="h-4 w-4 text-primary" />
                         </div>
                         <h3 className="text-base font-semibold">{role.title}</h3>
@@ -370,7 +370,7 @@ export default function Solutions() {
         </section>
         
         {/* Solutions by Persona */}
-        <section className="py-16 md:py-24 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
+        <section className="py-16 md:py-24">
           <div className="container px-4 md:px-6">
             <div className="space-y-32">
               {solutions.map((solution, index) => (
@@ -414,7 +414,7 @@ export default function Solutions() {
                             transition={{ duration: 0.4, delay: 0.1 * benefitIndex }}
                             viewport={{ once: true }}
                           >
-                            <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5 glass-badge">
+                            <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
                               <CheckCircle2 className="h-4 w-4 text-primary" />
                             </div>
                             <span className="text-foreground/90">{benefit}</span>
@@ -441,7 +441,7 @@ export default function Solutions() {
                     >
                       <div className={`absolute -inset-4 bg-gradient-to-br ${solution.gradient} rounded-3xl blur-2xl opacity-60`} />
                       
-                      <Card className="relative overflow-hidden border-0 shadow-2xl glass-card">
+                      <Card className="relative overflow-hidden border-0 shadow-2xl">
                         <div className="relative h-48 md:h-56 overflow-hidden">
                           <img 
                             src={solution.image} 
@@ -464,7 +464,7 @@ export default function Solutions() {
                               return (
                                 <motion.div 
                                   key={metric.label} 
-                                  className="text-center p-3 rounded-xl bg-gradient-to-br from-primary/5 via-transparent to-accent/5 border border-border/50 hover-elevate glass-card"
+                                  className="text-center p-3 rounded-xl bg-gradient-to-br from-muted/50 to-muted/30 border border-border/50 hover-elevate"
                                   initial={{ opacity: 0, y: 20 }}
                                   whileInView={{ opacity: 1, y: 0 }}
                                   transition={{ duration: 0.5, delay: 0.2 + metricIndex * 0.1 }}
@@ -552,11 +552,11 @@ export default function Solutions() {
                   viewport={{ once: true }}
                 >
                   <Card 
-                    className="p-6 h-full border-border/50 glass-card"
+                    className="p-6 h-full border-border/50"
                     data-testid={`orchestration-phase-${index + 1}`}
                   >
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 glass-badge">
+                      <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
                         <phase.icon className="h-5 w-5 text-primary" />
                       </div>
                       <div>
@@ -631,11 +631,11 @@ export default function Solutions() {
                   viewport={{ once: true }}
                 >
                   <Card 
-                    className="p-6 h-full hover-elevate shadow-soft transition-all duration-300 group border-border/50 hover:border-primary/30 glass-card" 
+                    className="p-6 h-full hover-elevate shadow-soft transition-all duration-300 group border-border/50 hover:border-primary/30" 
                     data-testid={`usecase-${useCase.title.toLowerCase().replace(/\s+/g, '-')}`}
                   >
                     <div 
-                      className="h-14 w-14 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center mb-5 glass-badge"
+                      className="h-14 w-14 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center mb-5"
                     >
                       <useCase.icon className="h-7 w-7 text-primary" />
                     </div>

@@ -34,7 +34,7 @@ const pillars = [
 
 export function CategorySection() {
   return (
-    <section className="py-20 md:py-28 relative overflow-hidden bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
+    <section className="py-20 md:py-28 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/[0.02] to-transparent" />
       
       <div className="container px-4 md:px-6 relative">
@@ -67,8 +67,8 @@ export function CategorySection() {
                   viewport={{ once: true }}
                   className="group relative"
                 >
-                  <div className="flex items-center gap-4 p-5 rounded-2xl bg-card border border-border/50 shadow-soft transition-all duration-300 hover:border-primary/20 hover:shadow-md glass-card">
-                    <div className={`h-12 w-12 rounded-xl ${pillar.bgColor}/10 flex items-center justify-center shrink-0 glass-badge`}>
+                  <div className="flex items-center gap-4 p-5 rounded-2xl bg-card border border-border/50 shadow-soft transition-all duration-300 hover:border-primary/20 hover:shadow-md">
+                    <div className={`h-12 w-12 rounded-xl ${pillar.bgColor}/10 flex items-center justify-center shrink-0`}>
                       <pillar.icon className={`h-6 w-6 ${pillar.color}`} />
                     </div>
                     <div className="flex-1 min-w-0">
@@ -145,8 +145,8 @@ export function CategorySection() {
                   const compliance = pillars[2];
                   const ComplianceIcon = compliance.icon;
                   return (
-                    <div className="flex items-center gap-4 p-5 rounded-2xl bg-card border border-border/50 shadow-soft transition-all duration-300 hover:border-primary/20 hover:shadow-md glass-card">
-                      <div className={`h-12 w-12 rounded-xl ${compliance.bgColor}/10 flex items-center justify-center shrink-0 glass-badge`}>
+                    <div className="flex items-center gap-4 p-5 rounded-2xl bg-card border border-border/50 shadow-soft transition-all duration-300 hover:border-primary/20 hover:shadow-md">
+                      <div className={`h-12 w-12 rounded-xl ${compliance.bgColor}/10 flex items-center justify-center shrink-0`}>
                         <ComplianceIcon className={`h-6 w-6 ${compliance.color}`} />
                       </div>
                       <div className="flex-1 min-w-0">

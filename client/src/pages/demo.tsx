@@ -239,7 +239,7 @@ export default function Demo() {
         </section>
 
         {/* Main Interactive Section */}
-        <section className="py-8 md:py-12 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
+        <section className="py-8 md:py-12">
           <div className="container px-4 md:px-6">
             <div className="grid lg:grid-cols-3 gap-6 lg:gap-8">
               {/* Left: Demo Preview */}
@@ -330,7 +330,7 @@ export default function Demo() {
                           exit={{ opacity: 0, x: -20 }}
                           transition={{ duration: 0.3 }}
                         >
-                          <Card className="p-5 md:p-6 shadow-soft transition-default glass-card-elevated">
+                          <Card className="p-5 md:p-6 shadow-soft transition-default">
                             <div className="flex items-center gap-2 mb-4">
                               <User className="h-4 w-4 text-primary" />
                               <h2 className="text-lg font-semibold">Personalise Your Demo</h2>
@@ -431,7 +431,7 @@ export default function Demo() {
                                 exit={{ opacity: 0, x: -20 }}
                                 transition={{ duration: 0.3 }}
                               >
-                                <Card className="p-5 md:p-6 shadow-soft transition-default glass-card-elevated">
+                                <Card className="p-5 md:p-6 shadow-soft transition-default">
                                   <div className="flex items-center gap-2 mb-4">
                                     <Briefcase className="h-4 w-4 text-primary" />
                                     <h2 className="text-lg font-semibold">Schedule Details</h2>
@@ -583,7 +583,7 @@ export default function Demo() {
                                 exit={{ opacity: 0, x: -20 }}
                                 transition={{ duration: 0.3 }}
                               >
-                                <Card className="p-5 md:p-6 shadow-soft transition-default glass-card-elevated">
+                                <Card className="p-5 md:p-6 shadow-soft transition-default">
                                   <div className="text-center mb-4" data-testid="schedule-message">
                                     <div className="flex items-center justify-center gap-2 mb-2">
                                       <Calendar className="h-5 w-5 text-primary" />

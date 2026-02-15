@@ -198,10 +198,10 @@ const trendInsights = [
 
 function StatCard({ stat, icon: Icon }: { stat: typeof performanceStats[0]; icon: React.ElementType }) {
   return (
-    <Card className="hover-elevate shadow-soft transition-default glass-card" data-testid={`stat-card-${stat.label.toLowerCase().replace(/\s+/g, '-')}`}>
+    <Card className="hover-elevate shadow-soft transition-default" data-testid={`stat-card-${stat.label.toLowerCase().replace(/\s+/g, '-')}`}>
       <CardContent className="p-4">
         <div className="flex items-start justify-between mb-2">
-          <div className="w-10 h-10 rounded-lg bg-primary/10 glass-badge flex items-center justify-center">
+          <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
             <Icon className="w-5 h-5 text-primary" />
           </div>
           <Badge variant="outline" className="text-xs">
@@ -267,7 +267,7 @@ export default function IndustryBenchmarks() {
       </section>
 
       {/* Everperform Score Overview */}
-      <section className="py-12 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
+      <section className="py-12 bg-muted/30">
         <div className="container px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -298,7 +298,7 @@ export default function IndustryBenchmarks() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
             >
-              <Card className="relative overflow-hidden border-2 border-primary/20 glass-card-elevated">
+              <Card className="relative overflow-hidden border-2 border-primary/20">
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10" />
                 <CardContent className="relative p-6 text-center">
                   <p className="text-sm text-muted-foreground mb-1">Overall EP Score</p>
@@ -317,7 +317,7 @@ export default function IndustryBenchmarks() {
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
             >
-              <Card className="h-full glass-card">
+              <Card className="h-full">
                 <CardContent className="p-6 text-center">
                   <Activity className="w-6 h-6 text-primary mx-auto mb-2" />
                   <p className="text-sm text-muted-foreground mb-1">Productivity</p>
@@ -333,7 +333,7 @@ export default function IndustryBenchmarks() {
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
             >
-              <Card className="h-full glass-card">
+              <Card className="h-full">
                 <CardContent className="p-6 text-center">
                   <Heart className="w-6 h-6 text-accent mx-auto mb-2" />
                   <p className="text-sm text-muted-foreground mb-1">Wellbeing</p>
@@ -349,7 +349,7 @@ export default function IndustryBenchmarks() {
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
             >
-              <Card className="h-full glass-card">
+              <Card className="h-full">
                 <CardContent className="p-6 text-center">
                   <Users className="w-6 h-6 text-primary mx-auto mb-2" />
                   <p className="text-sm text-muted-foreground mb-1">Relationships</p>
@@ -370,7 +370,7 @@ export default function IndustryBenchmarks() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.05 }}
               >
-                <Card className="hover-elevate glass-card">
+                <Card className="hover-elevate">
                   <CardContent className="p-3 text-center">
                     <div className={`w-8 h-8 rounded-full bg-gradient-to-br ${category.color} mx-auto mb-2 flex items-center justify-center`}>
                       <span className="text-xs font-bold text-white">{Math.round(category.score)}</span>
@@ -472,7 +472,7 @@ export default function IndustryBenchmarks() {
       </section>
 
       {/* Industry Risk Breakdown */}
-      <section className="py-16 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
+      <section className="py-16 bg-muted/30">
         <div className="container px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -492,7 +492,7 @@ export default function IndustryBenchmarks() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <Card className="glass-card">
+              <Card>
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2">
                     <AlertTriangle className="w-5 h-5 text-destructive" />
@@ -536,7 +536,7 @@ export default function IndustryBenchmarks() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <Card className="glass-card">
+              <Card>
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2">
                     <Brain className="w-5 h-5 text-primary" />
@@ -604,7 +604,7 @@ export default function IndustryBenchmarks() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
               >
-                <Card className={`h-full border-l-4 glass-card ${
+                <Card className={`h-full border-l-4 ${
                   insight.type === 'critical' ? 'border-l-destructive' :
                   insight.type === 'warning' ? 'border-l-[hsl(var(--chart-4))]' :
                   'border-l-accent'
@@ -639,14 +639,14 @@ export default function IndustryBenchmarks() {
       </section>
 
       {/* Key Takeaways */}
-      <section className="py-16 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
+      <section className="py-16 bg-muted/30">
         <div className="container px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <Card className="relative overflow-hidden glass-card-elevated">
+            <Card className="relative overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-accent/5 to-transparent" />
               <CardContent className="relative p-8">
                 <h2 className="text-2xl font-bold mb-6">Summary: The State of Australian Workplaces</h2>

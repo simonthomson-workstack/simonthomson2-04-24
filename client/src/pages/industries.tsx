@@ -264,7 +264,7 @@ export default function Industries() {
               {industries.map((industry) => (
                 <motion.div key={industry.id} variants={itemVariants}>
                   <Card 
-                    className="h-full hover-elevate transition-all duration-300 glass-card"
+                    className="h-full hover-elevate transition-all duration-300"
                     data-testid={`card-industry-${industry.id}`}
                   >
                     <CardHeader className="pb-4">
@@ -347,7 +347,7 @@ export default function Industries() {
         </section>
 
         {/* Stats Section */}
-        <section className="py-16 md:py-20 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
+        <section className="py-16 md:py-20 bg-muted/50">
           <div className="container px-4 md:px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}

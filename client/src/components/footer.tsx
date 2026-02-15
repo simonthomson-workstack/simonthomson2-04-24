@@ -61,7 +61,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-card/80 backdrop-blur-sm border-t border-border/50 glass-panel">
+    <footer className="bg-card/80 backdrop-blur-sm border-t border-border/50">
       <div className="container px-4 md:px-6 py-12 md:py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
           <div className="col-span-2 md:col-span-4 lg:col-span-1 mb-6 lg:mb-0">
