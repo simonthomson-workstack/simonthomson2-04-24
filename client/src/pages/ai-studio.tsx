@@ -490,12 +490,6 @@ export default function AIStudio() {
                       Request a Demo
                     </Button>
                   </Link>
-                  <Link href="/resources">
-                    <Button size="lg" variant="outline" className="gap-2" data-testid="button-cta-resources">
-                      <FileText className="w-4 h-4" />
-                      Browse Resources
-                    </Button>
-                  </Link>
                 </div>
               </CardContent>
             </Card>
