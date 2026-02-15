@@ -361,11 +361,11 @@ export default function PerformanceIntelligence() {
                 >
                   <ArrowRight className="w-10 h-10 text-primary" />
                 </motion.div>
-                <Card className="bg-foreground text-background rounded-md p-5 text-center w-[170px] mx-4 lg:mx-0 lg:my-4">
-                  <BrainCircuit className="w-8 h-8 text-primary mx-auto mb-2" />
-                  <p className="text-[10px] uppercase tracking-wider text-primary font-semibold">Powered by</p>
+                <Card className="bg-gradient-to-br from-primary to-primary/80 text-white rounded-md p-5 text-center w-[170px] mx-4 lg:mx-0 lg:my-4 border-primary-border shadow-lg">
+                  <BrainCircuit className="w-8 h-8 text-white/90 mx-auto mb-2" />
+                  <p className="text-[10px] uppercase tracking-wider text-white/70 font-semibold">Powered by</p>
                   <p className="text-base font-bold mt-1 leading-tight">Everperform Intelligence</p>
-                  <p className="text-[10px] opacity-50 mt-1.5">AI correlation engine</p>
+                  <p className="text-[10px] text-white/50 mt-1.5">AI correlation engine</p>
                 </Card>
                 <motion.div
                   animate={{ opacity: [0.4, 1, 0.4], scale: [0.9, 1.1, 0.9] }}
@@ -935,8 +935,8 @@ export default function PerformanceIntelligence() {
                   className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-4 items-stretch"
                   data-testid={`layer-${i}`}
                 >
-                  <Card className="bg-foreground text-background p-4 flex items-center gap-3 rounded-md">
-                    <layer.icon className="w-6 h-6 flex-shrink-0" />
+                  <Card className="bg-gradient-to-br from-primary to-primary/80 text-white p-4 flex items-center gap-3 rounded-md border-primary-border">
+                    <layer.icon className="w-6 h-6 flex-shrink-0 text-white/90" />
                     <span className="text-sm font-semibold leading-tight">{layer.persona}</span>
                   </Card>
                   <div className="flex gap-3 overflow-x-auto pb-1">
@@ -954,7 +954,7 @@ export default function PerformanceIntelligence() {
         </section>
 
         {/* CTA */}
-        <section className="py-20 md:py-28 bg-gradient-to-br from-foreground to-foreground/90 text-background">
+        <section className="py-20 md:py-28 bg-gradient-to-br from-primary to-primary/80 text-white">
           <div className="container mx-auto px-4 md:px-6 text-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -966,11 +966,11 @@ export default function PerformanceIntelligence() {
               <h2 className="text-3xl md:text-4xl font-bold mb-4">
                 See your organisation's real performance picture
               </h2>
-              <p className="text-background/70 mb-8 leading-relaxed">
+              <p className="text-white/70 mb-8 leading-relaxed">
                 Book a demo to experience how Everperform reveals what performance data alone can't.
               </p>
               <Link href="/demo">
-                <Button size="lg" data-testid="button-cta-demo">
+                <Button size="lg" variant="outline" className="bg-white/10 backdrop-blur-sm border-white/30 text-white" data-testid="button-cta-demo">
                   Book a Demo
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
