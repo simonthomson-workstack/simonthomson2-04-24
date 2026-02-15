@@ -15,6 +15,7 @@ import {
   Globe,
   Briefcase
 } from "lucide-react";
+import { SiLinkedin } from "react-icons/si";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { CTASection } from "@/components/cta-section";
@@ -58,6 +59,7 @@ const team = [
     role: "Co-CEO (Product & Tech)",
     initials: "WK",
     image: teamWadeImg,
+    linkedin: "https://www.linkedin.com/in/wadekeenan/",
     bio: "Entrepreneur and product innovator with a background in elite sport, mathematics and technology, specialising in building high-performance teams and systems.",
   },
   {
@@ -65,6 +67,7 @@ const team = [
     role: "Co-CEO (Commercial & Ops)",
     initials: "MV",
     image: teamMattImg,
+    linkedin: "https://www.linkedin.com/in/mattvondermuhll/",
     bio: "Global commercial executive leader with a proven track record in scaling, M&A and multiple exits across international technology ventures.",
   },
   {
@@ -72,6 +75,7 @@ const team = [
     role: "Chief People Officer",
     initials: "NC",
     image: teamNathanImg,
+    linkedin: "https://www.linkedin.com/in/nathan-callaghan28/",
     bio: "People & Culture executive known for driving performance through leadership, engagement and culture, designing human-centred systems that deliver measurable results.",
   },
   {
@@ -79,6 +83,7 @@ const team = [
     role: "Chief Technology Officer",
     initials: "AN",
     image: teamAlokImg,
+    linkedin: "https://www.linkedin.com/in/aloknabi/",
     bio: "Engineering and SaaS leader experienced in building secure, scalable platforms across startups and enterprise, previously with Koverd, Shadowboxer and PrecisionLender.",
   },
   {
@@ -86,6 +91,7 @@ const team = [
     role: "Head of Client Services",
     initials: "PS",
     image: teamPetaImg,
+    linkedin: "https://www.linkedin.com/in/peta-sitcheff-20b8b483/",
     bio: "Sales and partnerships executive with 25 years in health and med-tech, recognised for values-led growth and wellbeing advocacy as a Beyond Blue ambassador.",
   },
   {
@@ -93,6 +99,7 @@ const team = [
     role: "Head of Commercial",
     initials: "ST",
     image: teamSimonImg,
+    linkedin: "https://www.linkedin.com/in/simon-thomson/",
     bio: "Entrepreneur with 25 years in property and design, helping organisations align performance, culture and systems for sustainable results.",
   },
   {
@@ -100,6 +107,7 @@ const team = [
     role: "Director - Sales Enablement",
     initials: "DS",
     image: teamDanielImg,
+    linkedin: "https://www.linkedin.com/in/daniel-spitty/",
     bio: "Operations specialist and former KPMG consultant with 20 years in performance software, focused on delivery excellence and continuous improvement.",
   },
   {
@@ -107,6 +115,7 @@ const team = [
     role: "Head of Performance",
     initials: "TB",
     image: teamTomImg,
+    linkedin: "https://www.linkedin.com/in/tomboyd17/",
     bio: "Leads client performance programs and champions workplace wellbeing through partnerships with WorkSafe Victoria, Movember and community foundations.",
   },
 ];
@@ -303,7 +312,19 @@ export default function About() {
                         {member.initials}
                       </AvatarFallback>
                     </Avatar>
-                    <h3 className="font-semibold mb-1">{member.name}</h3>
+                    <div className="flex items-center justify-center gap-1.5 mb-1">
+                      <h3 className="font-semibold">{member.name}</h3>
+                      <a
+                        href={member.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${member.name} LinkedIn profile`}
+                        data-testid={`link-linkedin-${member.initials.toLowerCase()}`}
+                        className="text-[#0A66C2] hover:opacity-80 transition-opacity flex-shrink-0"
+                      >
+                        <SiLinkedin className="h-4 w-4" />
+                      </a>
+                    </div>
                     <p className="text-sm text-primary mb-3">{member.role}</p>
                     <p className="text-sm text-muted-foreground">{member.bio}</p>
                   </Card>
