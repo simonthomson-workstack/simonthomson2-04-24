@@ -19,7 +19,9 @@ import { SiLinkedin } from "react-icons/si";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { CTASection } from "@/components/cta-section";
+import { FooterEnquiryModal } from "@/components/footer-enquiry-modal";
 import { usePageMeta } from "@/hooks/use-page-meta";
+import { useState } from "react";
 
 import teamWadeImg from "@assets/team-wade.webp";
 import teamMattImg from "@assets/team-matt.webp";
@@ -135,6 +137,8 @@ const certifications = [
 ];
 
 export default function About() {
+  const [careersOpen, setCareersOpen] = useState(false);
+
   usePageMeta({
     title: "About Us | Everperform",
     description: "Learn about Everperform's mission to create the best signals for organisational trust. Meet our team and discover our values.",
@@ -394,8 +398,8 @@ export default function About() {
                     love to hear from you.
                   </p>
                   <div className="flex items-center gap-4">
-                    <Button className="gap-2" data-testid="button-view-openings">
-                      View Open Positions
+                    <Button className="gap-2" data-testid="button-careers-enquiry" onClick={() => setCareersOpen(true)}>
+                      Get in Touch
                       <ArrowRight className="h-4 w-4" />
                     </Button>
                     <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -430,6 +434,11 @@ export default function About() {
         <CTASection />
       </main>
       <Footer />
+      <FooterEnquiryModal
+        open={careersOpen}
+        onOpenChange={setCareersOpen}
+        enquiryType="careers"
+      />
     </div>
   );
 }
