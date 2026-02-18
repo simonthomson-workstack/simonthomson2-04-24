@@ -20,8 +20,10 @@ import {
   ChevronRight,
   Layers,
   ClipboardCheck,
+  Maximize2,
+  X,
 } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import posthog from 'posthog-js';
@@ -239,6 +241,7 @@ export default function Product() {
   });
 
   const [activeSection, setActiveSection] = useState(0);
+  const [expandedVideoSectionId, setExpandedVideoSectionId] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -336,7 +339,11 @@ export default function Product() {
               {section.layout === "full" ? (
                 <PerformanceSection section={section} />
               ) : (
-                <StandardSection section={section} index={index} />
+                <StandardSection
+                  section={section}
+                  index={index}
+                  onExpandVideo={() => setExpandedVideoSectionId(section.id)}
+                />
               )}
             </div>
           </div>
@@ -365,6 +372,12 @@ export default function Product() {
           </div>
         </div>
       </div>
+
+      {/* Fullscreen Video Modal */}
+      <ProductVideoModal
+        section={expandedVideoSectionId ? sections.find((s) => s.id === expandedVideoSectionId) || null : null}
+        onClose={() => setExpandedVideoSectionId(null)}
+      />
     </div>
   );
 }
@@ -470,9 +483,11 @@ function DemoVideo({ src, testId }: { src: string; testId: string }) {
 function StandardSection({
   section,
   index,
+  onExpandVideo,
 }: {
   section: (typeof sections)[0];
   index: number;
+  onExpandVideo: () => void;
 }) {
   const isTextLeft = section.layout === "text-left";
 
@@ -488,9 +503,9 @@ function StandardSection({
       >
         <div className="space-y-4">
           <Card className="p-5 md:p-6 backdrop-blur-sm bg-card/80">
-            <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${section.accentBg} ${section.accentBorder} border mb-3`}>
-              <section.icon className={`h-3.5 w-3.5 ${section.accentColor}`} />
-              <span className={`text-xs font-medium ${section.accentColor}`}>{section.label}</span>
+            <div className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-background/90 backdrop-blur-sm ${section.accentBorder} border-2 mb-4 shadow-sm`}>
+              <section.icon className={`h-4 w-4 ${section.accentColor}`} />
+              <span className={`text-sm font-semibold ${section.accentColor}`}>{section.label}</span>
             </div>
 
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2 leading-[1.1]" data-testid={`text-title-${section.id}`}>
@@ -537,9 +552,18 @@ function StandardSection({
         transition={{ duration: 0.6, delay: 0.15 }}
         className={`${isTextLeft ? "lg:order-2" : "lg:order-1"} flex-1 min-w-0 flex items-center`}
       >
-        <div className={`relative w-full rounded-xl border ${section.accentBorder} bg-card backdrop-blur-sm overflow-hidden shadow-lg`} style={{ aspectRatio: "16 / 10" }}>
+        <div className={`relative w-full rounded-xl border ${section.accentBorder} bg-card backdrop-blur-sm overflow-hidden shadow-lg group`} style={{ aspectRatio: "16 / 10" }}>
           {section.demoVideo ? (
-            <DemoVideo src={section.demoVideo} testId={`video-demo-${section.id}`} />
+            <>
+              <DemoVideo src={section.demoVideo} testId={`video-demo-${section.id}`} />
+              <button
+                onClick={onExpandVideo}
+                className="absolute top-3 right-3 p-2 rounded-lg bg-black/50 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-black/70 z-10"
+                aria-label="View fullscreen"
+              >
+                <Maximize2 className="h-4 w-4" />
+              </button>
+            </>
           ) : (
             <div className="absolute inset-0 flex flex-col items-center justify-center p-6 md:p-8 text-center">
               <div className={`p-4 rounded-xl ${section.accentBg} mb-4`}>
@@ -559,6 +583,85 @@ function StandardSection({
   );
 }
 
+function ProductVideoModal({
+  section,
+  onClose,
+}: {
+  section: (typeof sections)[0] | null;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    if (!section) return;
+
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", handleEscape);
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+      document.body.style.overflow = "";
+    };
+  }, [section, onClose]);
+
+  return (
+    <AnimatePresence>
+      {section && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
+          onClick={onClose}
+        >
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.9, opacity: 0 }}
+            transition={{ type: "spring", damping: 25, stiffness: 300 }}
+            className="relative w-full max-w-6xl mx-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="relative rounded-xl overflow-hidden shadow-2xl">
+              {/* Video */}
+              <div className="relative" style={{ aspectRatio: "16 / 10" }}>
+                {section.demoVideo && (
+                  <video
+                    src={section.demoVideo}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    controls
+                    className="w-full h-full object-contain bg-black"
+                  />
+                )}
+
+                {/* Overlay controls */}
+                <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
+                  <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${section.accentBg} border ${section.accentBorder} backdrop-blur-sm pointer-events-auto`}>
+                    <section.icon className={`h-3.5 w-3.5 ${section.accentColor}`} />
+                    <span className={`text-xs font-medium ${section.accentColor}`}>{section.label}</span>
+                  </div>
+                  <button
+                    onClick={onClose}
+                    className="p-2 rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors pointer-events-auto"
+                    aria-label="Close"
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 function PerformanceSection({ section }: { section: (typeof sections)[4] }) {
   return (
     <div>
@@ -569,9 +672,9 @@ function PerformanceSection({ section }: { section: (typeof sections)[4] }) {
         transition={{ duration: 0.6 }}
         className="text-center mb-10 md:mb-14"
       >
-        <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${section.accentBg} ${section.accentBorder} border mb-5`}>
-          <section.icon className={`h-3.5 w-3.5 ${section.accentColor}`} />
-          <span className={`text-xs font-medium ${section.accentColor}`}>{section.label}</span>
+        <div className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-background/90 backdrop-blur-sm ${section.accentBorder} border-2 mb-5 shadow-sm`}>
+          <section.icon className={`h-4 w-4 ${section.accentColor}`} />
+          <span className={`text-sm font-semibold ${section.accentColor}`}>{section.label}</span>
         </div>
 
         <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 md:mb-6 leading-[1.1]" data-testid="text-title-performance">

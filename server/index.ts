@@ -102,14 +102,19 @@ app.use((req, res, next) => {
   // this serves both the API and the client.
   // It is the only port that is not firewalled.
   const port = parseInt(process.env.PORT || "5000", 10);
-  httpServer.listen(
-    {
-      port,
-      host: "0.0.0.0",
-      reusePort: true,
-    },
-    () => {
-      log(`serving on port ${port}`);
-    },
-  );
+  // Use 0.0.0.0 on Replit (Run + Deploy) so the proxy can reach us; use 127.0.0.1
+  // in local dev to avoid ENOTSUP when binding to 0.0.0.0 on macOS.
+  const isReplit = process.env.REPL_ID != null;
+  const host =
+    process.env.NODE_ENV === "production" || isReplit ? "0.0.0.0" : "127.0.0.1";
+  const listenOptions: { port: number; host: string; reusePort?: boolean } = {
+    port,
+    host,
+  };
+  if (process.env.NODE_ENV === "production" || isReplit) {
+    listenOptions.reusePort = true;
+  }
+  httpServer.listen(listenOptions, () => {
+    log(`serving on http://${host}:${port}`);
+  });
 })();

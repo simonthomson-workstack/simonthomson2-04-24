@@ -6,14 +6,37 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { TrendingUp, DollarSign, Users, Clock, ArrowRight, Sparkles, UserMinus, AlertTriangle, TrendingDown, Brain, ExternalLink, HeartCrack, Briefcase, Flame, UserX, ChevronDown } from "lucide-react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  TrendingUp,
+  DollarSign,
+  Users,
+  Clock,
+  ArrowRight,
+  Sparkles,
+  UserMinus,
+  AlertTriangle,
+  TrendingDown,
+  Brain,
+  ExternalLink,
+  HeartCrack,
+  Briefcase,
+  Flame,
+  UserX,
+  ChevronDown,
+} from "lucide-react";
 import { Link } from "wouter";
 
 const formatCurrency = (value: number) => {
-  return new Intl.NumberFormat('en-AU', {
-    style: 'currency',
-    currency: 'AUD',
+  return new Intl.NumberFormat("en-AU", {
+    style: "currency",
+    currency: "AUD",
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
   }).format(value);
@@ -29,7 +52,7 @@ const workforceStats = [
   {
     value: "$59B",
     label: "Annual presenteeism cost (AU)",
-    source: "AIHW, PwC, YourLifeChoices, 2024",
+    source: "Unmind research 2024, Intellect research 2024",
   },
   {
     value: "$4,025",
@@ -51,12 +74,20 @@ const regrettableDepartureCostFactors = [
   { label: "Knowledge loss & team impact", pct: "10-20%" },
 ];
 
-function CircularGauge({ value, maxValue = 15, id }: { value: number; maxValue?: number; id: string }) {
+function CircularGauge({
+  value,
+  maxValue = 15,
+  id,
+}: {
+  value: number;
+  maxValue?: number;
+  id: string;
+}) {
   const percentage = Math.min((Math.max(value, 0) / maxValue) * 100, 100);
   const circumference = 2 * Math.PI * 80;
   const strokeDashoffset = circumference - (percentage / 100) * circumference;
   const gradientId = `gauge-gradient-${id}`;
-  
+
   return (
     <div className="relative w-40 h-40 mx-auto">
       <svg className="w-full h-full transform -rotate-90" viewBox="0 0 180 180">
@@ -91,8 +122,13 @@ function CircularGauge({ value, maxValue = 15, id }: { value: number; maxValue?:
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-xs text-muted-foreground uppercase tracking-wider">ROI</span>
-        <div className="text-3xl md:text-4xl font-bold gradient-text" data-testid="text-roi-multiple">
+        <span className="text-xs text-muted-foreground uppercase tracking-wider">
+          ROI
+        </span>
+        <div
+          className="text-3xl md:text-4xl font-bold gradient-text"
+          data-testid="text-roi-multiple"
+        >
           {Math.max(value, 0).toFixed(1)}×
         </div>
         <span className="text-xs text-muted-foreground">return</span>
@@ -101,29 +137,31 @@ function CircularGauge({ value, maxValue = 15, id }: { value: number; maxValue?:
   );
 }
 
-function SavingsBar({ 
-  label, 
-  subLabel, 
-  value, 
-  maxValue, 
-  colorClass, 
+function SavingsBar({
+  label,
+  subLabel,
+  value,
+  maxValue,
+  colorClass,
   icon: Icon,
   delay = 0,
-  testId
-}: { 
-  label: string; 
+  testId,
+}: {
+  label: string;
   subLabel: string;
-  value: number; 
-  maxValue: number; 
+  value: number;
+  maxValue: number;
   colorClass: string;
   icon: React.ElementType;
   delay?: number;
   testId: string;
 }) {
   const percentage = Math.min((value / maxValue) * 100, 100);
-  const bgColorClass = colorClass.replace('text-', 'bg-').replace('/500', '/10');
-  const barColorClass = colorClass.replace('text-', 'bg-');
-  
+  const bgColorClass = colorClass
+    .replace("text-", "bg-")
+    .replace("/500", "/10");
+  const barColorClass = colorClass.replace("text-", "bg-");
+
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between">
@@ -134,7 +172,10 @@ function SavingsBar({
             <p className="text-xs text-muted-foreground">{subLabel}</p>
           </div>
         </div>
-        <span className={`text-sm font-semibold ${colorClass}`} data-testid={testId}>
+        <span
+          className={`text-sm font-semibold ${colorClass}`}
+          data-testid={testId}
+        >
           +{formatCurrency(value)}
         </span>
       </div>
@@ -155,53 +196,105 @@ export function ROICalculator() {
   const [employees, setEmployees] = useState(100);
   const [avgSalary, setAvgSalary] = useState(100000);
   const [industry, setIndustry] = useState("technology");
-  
+
   const [showRippleDetails, setShowRippleDetails] = useState(false);
 
-  const industryBenchmarks: Record<string, { turnoverRate: number; absenteeismPerFTE: number; regrettablePct: number }> = {
-    technology: { turnoverRate: 0.15, absenteeismPerFTE: 2800, regrettablePct: 0.65 },
-    healthcare: { turnoverRate: 0.12, absenteeismPerFTE: 2800, regrettablePct: 0.55 },
-    financial: { turnoverRate: 0.11, absenteeismPerFTE: 3000, regrettablePct: 0.60 },
-    professional: { turnoverRate: 0.12, absenteeismPerFTE: 3000, regrettablePct: 0.70 },
-    manufacturing: { turnoverRate: 0.10, absenteeismPerFTE: 2500, regrettablePct: 0.45 },
-    retail: { turnoverRate: 0.20, absenteeismPerFTE: 2000, regrettablePct: 0.40 },
-    education: { turnoverRate: 0.13, absenteeismPerFTE: 3200, regrettablePct: 0.55 },
-    government: { turnoverRate: 0.08, absenteeismPerFTE: 3500, regrettablePct: 0.50 },
-    notforprofit: { turnoverRate: 0.14, absenteeismPerFTE: 2600, regrettablePct: 0.60 },
-    construction: { turnoverRate: 0.18, absenteeismPerFTE: 2200, regrettablePct: 0.45 },
+  const industryBenchmarks: Record<
+    string,
+    { turnoverRate: number; absenteeismPerFTE: number; regrettablePct: number }
+  > = {
+    technology: {
+      turnoverRate: 0.15,
+      absenteeismPerFTE: 2800,
+      regrettablePct: 0.65,
+    },
+    healthcare: {
+      turnoverRate: 0.12,
+      absenteeismPerFTE: 2800,
+      regrettablePct: 0.55,
+    },
+    financial: {
+      turnoverRate: 0.11,
+      absenteeismPerFTE: 3000,
+      regrettablePct: 0.6,
+    },
+    professional: {
+      turnoverRate: 0.12,
+      absenteeismPerFTE: 3000,
+      regrettablePct: 0.7,
+    },
+    manufacturing: {
+      turnoverRate: 0.1,
+      absenteeismPerFTE: 2500,
+      regrettablePct: 0.45,
+    },
+    retail: { turnoverRate: 0.2, absenteeismPerFTE: 2000, regrettablePct: 0.4 },
+    education: {
+      turnoverRate: 0.13,
+      absenteeismPerFTE: 3200,
+      regrettablePct: 0.55,
+    },
+    government: {
+      turnoverRate: 0.08,
+      absenteeismPerFTE: 3500,
+      regrettablePct: 0.5,
+    },
+    notforprofit: {
+      turnoverRate: 0.14,
+      absenteeismPerFTE: 2600,
+      regrettablePct: 0.6,
+    },
+    construction: {
+      turnoverRate: 0.18,
+      absenteeismPerFTE: 2200,
+      regrettablePct: 0.45,
+    },
   };
-  
-  const benchmark = industryBenchmarks[industry] || industryBenchmarks.technology;
-  
+
+  const benchmark =
+    industryBenchmarks[industry] || industryBenchmarks.technology;
+
   // Updated calculations based on research (AIHW 2024, DHS 2023)
   const absenteeismCost = employees * benchmark.absenteeismPerFTE;
   const presenteeismCost = absenteeismCost * 3; // 3× absenteeism (validated by multiple sources)
   const totalTurnover = employees * benchmark.turnoverRate;
   const regrettableDepartures = totalTurnover * benchmark.regrettablePct;
   const regrettableDepartureCost = regrettableDepartures * avgSalary * 0.75; // 75% of salary (conservative)
-  const generalTurnoverCost = (totalTurnover - regrettableDepartures) * avgSalary * 0.33;
+  const generalTurnoverCost =
+    (totalTurnover - regrettableDepartures) * avgSalary * 0.33;
   const totalTurnoverCost = regrettableDepartureCost + generalTurnoverCost;
-  
-  const totalCurrentCost = absenteeismCost + presenteeismCost + totalTurnoverCost;
-  
+
+  const totalCurrentCost =
+    absenteeismCost + presenteeismCost + totalTurnoverCost;
+
   // Everperform improvement rates
   const absenteeismReduction = 0.25;
-  const presenteeismReduction = 0.30;
+  const presenteeismReduction = 0.3;
   const turnoverReduction = 0.32;
-  const regrettableReduction = 0.40; // Higher reduction for regrettable departures
-  
+  const regrettableReduction = 0.4; // Higher reduction for regrettable departures
+
   const absenteeismSavings = absenteeismCost * absenteeismReduction;
   const presenteeismSavings = presenteeismCost * presenteeismReduction;
   const regrettableSavings = regrettableDepartureCost * regrettableReduction;
   const generalTurnoverSavings = generalTurnoverCost * turnoverReduction;
-  
-  const totalSavings = absenteeismSavings + presenteeismSavings + regrettableSavings + generalTurnoverSavings;
+
+  const totalSavings =
+    absenteeismSavings +
+    presenteeismSavings +
+    regrettableSavings +
+    generalTurnoverSavings;
   const platformCost = employees * 15 * 12;
   const netROI = totalSavings - platformCost;
   const roiMultiple = netROI > 0 ? totalSavings / platformCost : 0;
-  
-  const maxSaving = Math.max(absenteeismSavings, presenteeismSavings, regrettableSavings, generalTurnoverSavings) * 1.2;
-  
+
+  const maxSaving =
+    Math.max(
+      absenteeismSavings,
+      presenteeismSavings,
+      regrettableSavings,
+      generalTurnoverSavings,
+    ) * 1.2;
+
   return (
     <section id="roi-calculator" className="py-6 md:py-10">
       <div className="container px-4 md:px-6">
@@ -212,13 +305,19 @@ export function ROICalculator() {
           viewport={{ once: true }}
           className="text-center mb-10"
         >
-          <Badge variant="secondary" className="mb-4">ROI</Badge>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4"><span className="text-primary">Problem:</span> the cost of disconnection</h2>
+          <Badge variant="secondary" className="mb-4">
+            ROI
+          </Badge>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            <span className="text-primary">Problem:</span> the cost of
+            disconnection
+          </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            See how Everperform can transform people costs into measurable returns for your organisation.
+            See how Everperform can transform people costs into measurable
+            returns for your organisation.
           </p>
         </motion.div>
-        
+
         {/* Key Statistics Banner */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -229,21 +328,35 @@ export function ROICalculator() {
         >
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
             {workforceStats.map((stat, index) => (
-              <Card key={index} className="p-4 text-center bg-primary/[0.03]" data-testid={`stat-card-${index}`}>
-                <p className="text-2xl md:text-3xl font-bold text-primary">{stat.value}</p>
-                <p className="text-xs text-muted-foreground mt-1">{stat.label}</p>
-                <p className="text-[10px] text-muted-foreground/60 mt-0.5">{stat.source}</p>
+              <Card
+                key={index}
+                className="p-4 text-center bg-primary/[0.03]"
+                data-testid={`stat-card-${index}`}
+              >
+                <p className="text-2xl md:text-3xl font-bold text-primary">
+                  {stat.value}
+                </p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  {stat.label}
+                </p>
+                <p className="text-[10px] text-muted-foreground/60 mt-0.5">
+                  {stat.source}
+                </p>
               </Card>
             ))}
           </div>
           <div className="text-center mt-4">
-            <Link href="/workforce-insights" className="inline-flex items-center gap-1 text-sm text-primary hover:underline" data-testid="link-workforce-insights">
+            <Link
+              href="/workforce-insights"
+              className="inline-flex items-center gap-1 text-sm text-primary hover:underline"
+              data-testid="link-workforce-insights"
+            >
               View detailed research insights
               <ExternalLink className="h-3 w-3" />
             </Link>
           </div>
         </motion.div>
-        
+
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-3 gap-6">
             {/* Calculator Inputs */}
@@ -260,19 +373,22 @@ export function ROICalculator() {
                   </div>
                   Your Organisation
                 </h3>
-                
+
                 <div className="space-y-5">
                   <div>
-                    <Label className="text-sm mb-1.5 block">Number of Employees</Label>
+                    <Label className="text-sm mb-1.5 block">
+                      Number of Employees
+                    </Label>
                     <Input
                       type="text"
                       inputMode="numeric"
-                      value={employees.toLocaleString('en-AU')}
+                      value={employees.toLocaleString("en-AU")}
                       onChange={(e) => {
-                        const raw = e.target.value.replace(/[^0-9]/g, '');
+                        const raw = e.target.value.replace(/[^0-9]/g, "");
                         const num = parseInt(raw, 10);
-                        if (!isNaN(num) && num >= 1 && num <= 100000) setEmployees(num);
-                        else if (raw === '') setEmployees(1);
+                        if (!isNaN(num) && num >= 1 && num <= 100000)
+                          setEmployees(num);
+                        else if (raw === "") setEmployees(1);
                       }}
                       className="tabular-nums"
                       data-testid="input-employees"
@@ -291,20 +407,25 @@ export function ROICalculator() {
                       <span>5,000</span>
                     </div>
                   </div>
-                  
+
                   <div>
-                    <Label className="text-sm mb-1.5 block">Average Salary (AUD)</Label>
+                    <Label className="text-sm mb-1.5 block">
+                      Average Salary (AUD)
+                    </Label>
                     <div className="relative">
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">$</span>
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
+                        $
+                      </span>
                       <Input
                         type="text"
                         inputMode="numeric"
-                        value={avgSalary.toLocaleString('en-AU')}
+                        value={avgSalary.toLocaleString("en-AU")}
                         onChange={(e) => {
-                          const raw = e.target.value.replace(/[^0-9]/g, '');
+                          const raw = e.target.value.replace(/[^0-9]/g, "");
                           const num = parseInt(raw, 10);
-                          if (!isNaN(num) && num >= 1 && num <= 1000000) setAvgSalary(num);
-                          else if (raw === '') setAvgSalary(1);
+                          if (!isNaN(num) && num >= 1 && num <= 1000000)
+                            setAvgSalary(num);
+                          else if (raw === "") setAvgSalary(1);
                         }}
                         className="pl-7 tabular-nums"
                         data-testid="input-salary"
@@ -324,7 +445,7 @@ export function ROICalculator() {
                       <span>$300K</span>
                     </div>
                   </div>
-                  
+
                   <div>
                     <Label className="mb-1.5 block text-sm">Industry</Label>
                     <Select value={industry} onValueChange={setIndustry}>
@@ -334,19 +455,29 @@ export function ROICalculator() {
                       <SelectContent>
                         <SelectItem value="technology">Technology</SelectItem>
                         <SelectItem value="healthcare">Healthcare</SelectItem>
-                        <SelectItem value="financial">Financial Services</SelectItem>
-                        <SelectItem value="professional">Professional Services</SelectItem>
-                        <SelectItem value="manufacturing">Manufacturing</SelectItem>
+                        <SelectItem value="financial">
+                          Financial Services
+                        </SelectItem>
+                        <SelectItem value="professional">
+                          Professional Services
+                        </SelectItem>
+                        <SelectItem value="manufacturing">
+                          Manufacturing
+                        </SelectItem>
                         <SelectItem value="retail">Retail</SelectItem>
                         <SelectItem value="education">Education</SelectItem>
                         <SelectItem value="government">Government</SelectItem>
-                        <SelectItem value="notforprofit">Not-for-Profit</SelectItem>
-                        <SelectItem value="construction">Construction</SelectItem>
+                        <SelectItem value="notforprofit">
+                          Not-for-Profit
+                        </SelectItem>
+                        <SelectItem value="construction">
+                          Construction
+                        </SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
                 </div>
-                
+
                 {/* Hidden Costs Breakdown */}
                 <div className="mt-6 p-4 rounded-lg bg-destructive/5 border border-destructive/20">
                   <h4 className="text-sm font-medium mb-3 flex items-center gap-2">
@@ -356,32 +487,61 @@ export function ROICalculator() {
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Absenteeism</span>
-                      <span className="tabular-nums" data-testid="text-absenteeism-cost">{formatCurrency(absenteeismCost)}</span>
+                      <span
+                        className="tabular-nums"
+                        data-testid="text-absenteeism-cost"
+                      >
+                        {formatCurrency(absenteeismCost)}
+                      </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Presenteeism</span>
-                      <span className="tabular-nums" data-testid="text-presenteeism-cost">{formatCurrency(presenteeismCost)}</span>
+                      <span className="text-muted-foreground">
+                        Presenteeism
+                      </span>
+                      <span
+                        className="tabular-nums"
+                        data-testid="text-presenteeism-cost"
+                      >
+                        {formatCurrency(presenteeismCost)}
+                      </span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground flex items-center gap-1">
                         <UserMinus className="h-3 w-3" />
                         Regrettable Departures
                       </span>
-                      <span className="tabular-nums" data-testid="text-regrettable-cost">{formatCurrency(regrettableDepartureCost)}</span>
+                      <span
+                        className="tabular-nums"
+                        data-testid="text-regrettable-cost"
+                      >
+                        {formatCurrency(regrettableDepartureCost)}
+                      </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Other Turnover</span>
-                      <span className="tabular-nums" data-testid="text-turnover-cost">{formatCurrency(generalTurnoverCost)}</span>
+                      <span className="text-muted-foreground">
+                        Other Turnover
+                      </span>
+                      <span
+                        className="tabular-nums"
+                        data-testid="text-turnover-cost"
+                      >
+                        {formatCurrency(generalTurnoverCost)}
+                      </span>
                     </div>
                     <div className="flex justify-between pt-2 border-t border-destructive/20 font-semibold">
                       <span>Total annual cost</span>
-                      <span className="text-destructive tabular-nums" data-testid="text-total-cost">{formatCurrency(totalCurrentCost)}</span>
+                      <span
+                        className="text-destructive tabular-nums"
+                        data-testid="text-total-cost"
+                      >
+                        {formatCurrency(totalCurrentCost)}
+                      </span>
                     </div>
                   </div>
                 </div>
               </Card>
             </motion.div>
-            
+
             {/* Departure Impact Overview */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -396,19 +556,34 @@ export function ROICalculator() {
                   </div>
                   Departure Impact Overview
                 </h3>
-                
+
                 <p className="text-xs text-muted-foreground mb-3">
-                  Every regrettable departure triggers a cascade of costs and disruption across the organisation.
+                  Every regrettable departure triggers a cascade of costs and
+                  disruption across the organisation.
                 </p>
 
                 <div className="grid grid-cols-2 gap-2 mb-3">
                   <div className="p-2.5 rounded-lg bg-muted/50 border border-border/30 text-center hover-elevate cursor-default">
-                    <p className="text-lg font-bold text-destructive tabular-nums" data-testid="text-regrettable-count">{Math.round(regrettableDepartures)}</p>
-                    <p className="text-[10px] text-muted-foreground leading-tight">Est. regrettable departures/yr</p>
+                    <p
+                      className="text-lg font-bold text-destructive tabular-nums"
+                      data-testid="text-regrettable-count"
+                    >
+                      {Math.round(regrettableDepartures)}
+                    </p>
+                    <p className="text-[10px] text-muted-foreground leading-tight">
+                      Est. regrettable departures/yr
+                    </p>
                   </div>
                   <div className="p-2.5 rounded-lg bg-muted/50 border border-border/30 text-center hover-elevate cursor-default">
-                    <p className="text-lg font-bold text-destructive tabular-nums" data-testid="text-cost-per-departure">{formatCurrency(avgSalary * 0.75)}</p>
-                    <p className="text-[10px] text-muted-foreground leading-tight">Avg. cost per departure</p>
+                    <p
+                      className="text-lg font-bold text-destructive tabular-nums"
+                      data-testid="text-cost-per-departure"
+                    >
+                      {formatCurrency(avgSalary * 0.75)}
+                    </p>
+                    <p className="text-[10px] text-muted-foreground leading-tight">
+                      Avg. cost per departure
+                    </p>
                   </div>
                 </div>
 
@@ -418,9 +593,16 @@ export function ROICalculator() {
                     Direct Replacement Costs
                   </h4>
                   {regrettableDepartureCostFactors.map((item, index) => (
-                    <div key={index} className="flex items-center justify-between text-xs py-1.5 border-b border-border/20 last:border-0">
-                      <span className="text-muted-foreground">{item.label}</span>
-                      <span className="font-medium text-foreground tabular-nums">{item.pct}</span>
+                    <div
+                      key={index}
+                      className="flex items-center justify-between text-xs py-1.5 border-b border-border/20 last:border-0"
+                    >
+                      <span className="text-muted-foreground">
+                        {item.label}
+                      </span>
+                      <span className="font-medium text-foreground tabular-nums">
+                        {item.pct}
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -437,10 +619,15 @@ export function ROICalculator() {
                       <div className="h-6 w-6 rounded-md bg-destructive/10 flex items-center justify-center flex-shrink-0">
                         <HeartCrack className="h-3 w-3 text-destructive" />
                       </div>
-                      <span className="text-xs font-semibold text-foreground">Ripple Effects on Organisation</span>
+                      <span className="text-xs font-semibold text-foreground">
+                        Ripple Effects on Organisation
+                      </span>
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <Badge variant="secondary" className="text-[9px] px-1.5 py-0">
+                      <Badge
+                        variant="secondary"
+                        className="text-[9px] px-1.5 py-0"
+                      >
                         4 impacts
                       </Badge>
                       <motion.span
@@ -452,7 +639,7 @@ export function ROICalculator() {
                       </motion.span>
                     </span>
                   </button>
-                  
+
                   <AnimatePresence>
                     {showRippleDetails && (
                       <motion.div
@@ -469,28 +656,32 @@ export function ROICalculator() {
                               icon: Users,
                               iconColor: "text-muted-foreground",
                               title: "Team Pressure",
-                              description: "Remaining team members absorb 20-40% extra workload. Overtime increases by an avg. of 3.2 hrs/week per person.",
+                              description:
+                                "Remaining team members absorb 20-40% extra workload. Overtime increases by an avg. of 3.2 hrs/week per person.",
                               testId: "ripple-team-pressure",
                             },
                             {
                               icon: UserX,
                               iconColor: "text-muted-foreground",
                               title: "Contagion Risk",
-                              description: "1 departure increases flight risk of remaining peers by 25-35%. Teams lose trust, momentum, and institutional knowledge.",
+                              description:
+                                "1 departure increases flight risk of remaining peers by 25-35%. Teams lose trust, momentum, and institutional knowledge.",
                               testId: "ripple-contagion-risk",
                             },
                             {
                               icon: Briefcase,
                               iconColor: "text-muted-foreground",
                               title: "Client Impact",
-                              description: "Client-facing departures risk 15-20% of account revenue. Average relationship recovery takes 6-12 months.",
+                              description:
+                                "Client-facing departures risk 15-20% of account revenue. Average relationship recovery takes 6-12 months.",
                               testId: "ripple-client-impact",
                             },
                             {
                               icon: Flame,
                               iconColor: "text-destructive",
                               title: "Manager & Executive Burnout",
-                              description: "76% of managers report burnout (Gallup). Senior leaders spend 40% of time on backfill. Each vacancy adds 15+ hrs of extra management overhead monthly.",
+                              description:
+                                "76% of managers report burnout (Gallup). Senior leaders spend 40% of time on backfill. Each vacancy adds 15+ hrs of extra management overhead monthly.",
                               testId: "ripple-manager-burnout",
                             },
                           ].map((item, index) => (
@@ -498,14 +689,23 @@ export function ROICalculator() {
                               key={item.testId}
                               initial={{ opacity: 0, x: -8 }}
                               animate={{ opacity: 1, x: 0 }}
-                              transition={{ duration: 0.2, delay: index * 0.06 }}
+                              transition={{
+                                duration: 0.2,
+                                delay: index * 0.06,
+                              }}
                               className="flex items-start gap-2 p-2 rounded-md bg-muted/30 border border-border/20"
                               data-testid={item.testId}
                             >
-                              <item.icon className={`h-3.5 w-3.5 ${item.iconColor} mt-0.5 flex-shrink-0`} />
+                              <item.icon
+                                className={`h-3.5 w-3.5 ${item.iconColor} mt-0.5 flex-shrink-0`}
+                              />
                               <div>
-                                <p className="text-xs font-medium">{item.title}</p>
-                                <p className="text-[10px] text-muted-foreground">{item.description}</p>
+                                <p className="text-xs font-medium">
+                                  {item.title}
+                                </p>
+                                <p className="text-[10px] text-muted-foreground">
+                                  {item.description}
+                                </p>
                               </div>
                             </motion.div>
                           ))}
@@ -519,17 +719,21 @@ export function ROICalculator() {
                   <div className="flex items-start gap-2">
                     <Brain className="h-3.5 w-3.5 text-primary mt-0.5 flex-shrink-0" />
                     <p className="text-[11px] text-muted-foreground">
-                      <span className="font-medium text-foreground">Everperform identifies at-risk employees</span> using AI-powered signals before they decide to leave, reducing regrettable departures by up to 40%.
+                      <span className="font-medium text-foreground">
+                        Everperform identifies at-risk employees
+                      </span>{" "}
+                      using AI-powered signals before they decide to leave,
+                      reducing regrettable departures by up to 40%.
                     </p>
                   </div>
                 </div>
-                
+
                 <p className="text-[10px] text-muted-foreground/60 mt-2">
                   Sources: SHRM, Gallup, AHRI, Deloitte, Work Institute
                 </p>
               </Card>
             </motion.div>
-            
+
             {/* Results */}
             <motion.div
               initial={{ opacity: 0, x: 20 }}
@@ -544,12 +748,16 @@ export function ROICalculator() {
                   </div>
                   Your Everperform ROI
                 </h3>
-                
+
                 {/* Circular ROI Gauge */}
                 <div className="mb-4">
-                  <CircularGauge value={roiMultiple} maxValue={15} id={gaugeId} />
+                  <CircularGauge
+                    value={roiMultiple}
+                    maxValue={15}
+                    id={gaugeId}
+                  />
                 </div>
-                
+
                 {/* Savings Progress Bars */}
                 <div className="space-y-3 mb-4 flex-1">
                   <SavingsBar
@@ -593,32 +801,49 @@ export function ROICalculator() {
                     testId="text-turnover-savings"
                   />
                 </div>
-                
+
                 {/* Total Summary */}
                 <div className="p-3 rounded-lg bg-chart-1/10 border border-chart-1/20 mb-4">
                   <div className="flex justify-between items-center">
                     <div>
-                      <p className="text-xs text-muted-foreground uppercase tracking-wider">Net Annual Savings</p>
-                      <p className={`text-xl md:text-2xl font-bold tabular-nums ${netROI >= 0 ? 'text-chart-1' : 'text-destructive'}`} data-testid="text-net-savings">
+                      <p className="text-xs text-muted-foreground uppercase tracking-wider">
+                        Net Annual Savings
+                      </p>
+                      <p
+                        className={`text-xl md:text-2xl font-bold tabular-nums ${netROI >= 0 ? "text-chart-1" : "text-destructive"}`}
+                        data-testid="text-net-savings"
+                      >
                         {formatCurrency(netROI)}
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="text-xs text-muted-foreground uppercase tracking-wider">Platform Cost</p>
-                      <p className="text-base font-medium tabular-nums" data-testid="text-platform-cost">{formatCurrency(platformCost)}/yr</p>
+                      <p className="text-xs text-muted-foreground uppercase tracking-wider">
+                        Platform Cost
+                      </p>
+                      <p
+                        className="text-base font-medium tabular-nums"
+                        data-testid="text-platform-cost"
+                      >
+                        {formatCurrency(platformCost)}/yr
+                      </p>
                     </div>
                   </div>
                 </div>
-                
+
                 <Link href="/demo">
-                  <Button className="w-full gap-2" size="default" data-testid="button-get-custom-analysis">
+                  <Button
+                    className="w-full gap-2"
+                    size="default"
+                    data-testid="button-get-custom-analysis"
+                  >
                     Get Custom Analysis
                     <ArrowRight className="h-4 w-4" />
                   </Button>
                 </Link>
-                
+
                 <p className="text-[10px] text-center text-muted-foreground mt-3">
-                  Based on AIHW, DHS, Gallup & SHRM benchmarks. Actual results may vary.
+                  Based on AIHW, DHS, Gallup & SHRM benchmarks. Actual results
+                  may vary.
                 </p>
               </Card>
             </motion.div>

@@ -200,7 +200,7 @@ export default function About() {
                 <div className="flex items-center gap-4">
                   <div className="text-center">
                     <div className="text-3xl font-bold gradient-text">$17B</div>
-                    <p className="text-xs text-muted-foreground">Lost annually to disengagement</p>
+                    <p className="text-xs text-muted-foreground">Lost annually to absenteeism</p>
                   </div>
                   <div className="h-12 w-px bg-border" />
                   <div className="text-center">
