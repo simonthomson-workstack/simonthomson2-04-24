@@ -23,6 +23,17 @@ import { motion } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { apiRequest } from "@/lib/queryClient";
+import placeholderPerformance from "../assets/images/placeholder-performance.png";
+import placeholderWellbeing from "../assets/images/placeholder-wellbeing.png";
+import placeholderCompliance from "../assets/images/placeholder-compliance.png";
+import placeholderPolicy from "../assets/images/placeholder-policy.png";
+
+const categoryPlaceholders: Record<string, string> = {
+  performance: placeholderPerformance,
+  wellbeing: placeholderWellbeing,
+  compliance: placeholderCompliance,
+  policy: placeholderPolicy,
+};
 
 type ResourceCategory = "performance" | "wellbeing" | "compliance" | "policy";
 type ResourceType = "article" | "research" | "legislation" | "guide" | "government";
@@ -1652,43 +1663,21 @@ function useOgImages(resources: Resource[]) {
 
 function ResourceCard({ resource, ogImage }: { resource: Resource; ogImage?: string | null }) {
   const [imgError, setImgError] = useState(false);
-  const hasImage = ogImage && !imgError;
-
-  const getIcon = () => {
-    switch (resource.type) {
-      case "research":
-        return <FileText className="h-5 w-5 text-primary" />;
-      case "legislation":
-        return <Scale className="h-5 w-5 text-primary" />;
-      case "government":
-        return <Globe className="h-5 w-5 text-primary" />;
-      case "guide":
-        return <Download className="h-5 w-5 text-primary" />;
-      default:
-        return <BookOpen className="h-5 w-5 text-primary" />;
-    }
-  };
+  const hasOgImage = ogImage && !imgError;
+  const placeholderSrc = categoryPlaceholders[resource.category] || placeholderPerformance;
 
   return (
     <a href={resource.url} target="_blank" rel="noopener noreferrer">
       <Card className="h-full flex flex-col hover-elevate shadow-soft transition-default overflow-hidden" data-testid={`resource-${resource.id}`}>
-        {hasImage ? (
-          <div className="w-full h-40 bg-muted/30 overflow-hidden flex-shrink-0">
-            <img
-              src={ogImage}
-              alt=""
-              className="w-full h-full object-cover"
-              loading="lazy"
-              onError={() => setImgError(true)}
-            />
-          </div>
-        ) : (
-          <div className="w-full h-24 bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center flex-shrink-0">
-            <div className="h-12 w-12 rounded-lg bg-primary/15 flex items-center justify-center">
-              {getIcon()}
-            </div>
-          </div>
-        )}
+        <div className="w-full h-40 bg-muted/30 overflow-hidden flex-shrink-0">
+          <img
+            src={hasOgImage ? ogImage : placeholderSrc}
+            alt=""
+            className="w-full h-full object-cover"
+            loading="lazy"
+            onError={() => setImgError(true)}
+          />
+        </div>
         <div className="p-5 flex flex-col flex-grow">
           <div className="flex items-center gap-2 mb-2 flex-wrap">
             <Badge variant="outline" className="text-xs">
