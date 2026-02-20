@@ -4,16 +4,16 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { 
-  Target, 
-  Heart, 
-  Lightbulb, 
-  Users, 
-  ArrowRight, 
+import {
+  Target,
+  Heart,
+  Lightbulb,
+  Users,
+  ArrowRight,
   Shield,
   Award,
   Globe,
-  Briefcase
+  Briefcase,
 } from "lucide-react";
 import { SiLinkedin } from "react-icons/si";
 import { motion } from "framer-motion";
@@ -36,22 +36,26 @@ const values = [
   {
     icon: Target,
     title: "Human-Centered Intelligence",
-    description: "We believe technology should serve people, not the other way around. Every feature we build starts with the human experience.",
+    description:
+      "We believe technology should serve people, not the other way around. Every feature we build starts with the human experience.",
   },
   {
     icon: Heart,
     title: "Sustainable Performance",
-    description: "High performance shouldn't come at the cost of wellbeing. We help organisations achieve results while caring for their people.",
+    description:
+      "High performance shouldn't come at the cost of wellbeing. We help organisations achieve results while caring for their people.",
   },
   {
     icon: Lightbulb,
     title: "Continuous Innovation",
-    description: "The future of work is evolving. We're committed to staying at the forefront of AI and workforce intelligence.",
+    description:
+      "The future of work is evolving. We're committed to staying at the forefront of AI and workforce intelligence.",
   },
   {
     icon: Shield,
     title: "Trust & Transparency",
-    description: "We handle sensitive data with the utmost care. Privacy, security, and transparency are foundational to everything we do.",
+    description:
+      "We handle sensitive data with the utmost care. Privacy, security, and transparency are foundational to everything we do.",
   },
 ];
 
@@ -123,12 +127,29 @@ const team = [
 ];
 
 const milestones = [
-  { year: "2014", event: "Founded in Melbourne by Wade Keenan with a vision to transform performance measurement" },
-  { year: "2018", event: "Expanded platform with ML-powered analytics and real-time performance insights" },
-  { year: "2021", event: "Launched EP Score methodology and integrated wellbeing metrics" },
-  { year: "2023", event: "Released AI Intelligence Engine with 41+ billion data points" },
-  { year: "2024", event: "Will Buckley appointed CEO; expanded enterprise customer base" },
-  { year: "2025", event: "Launched psychosocial risk management and WHS compliance automation" },
+  {
+    year: "2014",
+    event:
+      "Founded in Melbourne by Wade Keenan with a vision to transform performance measurement",
+  },
+  {
+    year: "2018",
+    event:
+      "Expanded platform with ML-powered analytics and real-time performance insights",
+  },
+  {
+    year: "2021",
+    event: "Launched EP Score methodology and integrated wellbeing metrics",
+  },
+  {
+    year: "2023",
+    event: "Released AI Intelligence Engine with 41+ billion data points",
+  },
+  {
+    year: "2025",
+    event:
+      "Launched psychosocial risk management and WHS compliance automation",
+  },
 ];
 
 const certifications = [
@@ -141,10 +162,12 @@ export default function About() {
 
   usePageMeta({
     title: "About Us | Everperform",
-    description: "Learn about Everperform's mission to create the best signals for organisational trust. Meet our team and discover our values.",
+    description:
+      "Learn about Everperform's mission to create the best signals for organisational trust. Meet our team and discover our values.",
     canonical: "https://everperform.com/about",
     ogTitle: "About Everperform",
-    ogDescription: "Human sustainability through intelligent performance. Meet the team building the future of workforce intelligence.",
+    ogDescription:
+      "Human sustainability through intelligent performance. Meet the team building the future of workforce intelligence.",
   });
 
   return (
@@ -160,19 +183,21 @@ export default function About() {
               transition={{ duration: 0.6 }}
               className="text-center max-w-3xl mx-auto"
             >
-              <Badge variant="secondary" className="mb-4">About Everperform</Badge>
+              <Badge variant="secondary" className="mb-4">
+                About Everperform
+              </Badge>
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
                 Human Sustainability Through Intelligent Performance
               </h1>
               <p className="text-lg text-muted-foreground">
-                We're on a mission to transform how organisations understand and support their people. 
-                By uniting performance, wellbeing, and compliance, we help create workplaces where 
-                people can thrive.
+                We're on a mission to transform how organisations understand and
+                support their people. By uniting performance, wellbeing, and
+                compliance, we help create workplaces where people can thrive.
               </p>
             </motion.div>
           </div>
         </section>
-        
+
         {/* Mission */}
         <section className="py-12 md:py-16">
           <div className="container px-4 md:px-6">
@@ -183,38 +208,48 @@ export default function About() {
                 transition={{ duration: 0.6 }}
                 viewport={{ once: true }}
               >
-                <Badge variant="secondary" className="mb-4">Our Mission</Badge>
+                <Badge variant="secondary" className="mb-4">
+                  Our Mission
+                </Badge>
                 <h2 className="text-3xl md:text-4xl font-bold mb-6">
                   We create the best signals to improve organisational trust
                 </h2>
                 <p className="text-muted-foreground mb-6">
-                  In a world where psychosocial wellbeing is now a board-level responsibility, 
-                  organisations need more than dashboards—they need intelligence that understands people.
+                  In a world where psychosocial wellbeing is now a board-level
+                  responsibility, organisations need more than dashboards—they
+                  need intelligence that understands people.
                 </p>
                 <p className="text-muted-foreground mb-6">
-                  Everperform was founded on the belief that you can't perform well without feeling 
-                  supported. Our AI-driven platform connects the dots between performance data, 
-                  wellbeing insight, and compliance assurance—giving leaders the complete picture 
+                  Everperform was founded on the belief that you can't perform
+                  well without feeling supported. Our AI-driven platform
+                  connects the dots between performance data, wellbeing insight,
+                  and compliance assurance—giving leaders the complete picture
                   they need to make better decisions.
                 </p>
                 <div className="flex items-center gap-4">
                   <div className="text-center">
                     <div className="text-3xl font-bold gradient-text">$17B</div>
-                    <p className="text-xs text-muted-foreground">Lost annually to absenteeism</p>
+                    <p className="text-xs text-muted-foreground">
+                      Lost annually to absenteeism
+                    </p>
                   </div>
                   <div className="h-12 w-px bg-border" />
                   <div className="text-center">
                     <div className="text-3xl font-bold gradient-text">74%</div>
-                    <p className="text-xs text-muted-foreground">Manage risk reactively</p>
+                    <p className="text-xs text-muted-foreground">
+                      Manage risk reactively
+                    </p>
                   </div>
                   <div className="h-12 w-px bg-border" />
                   <div className="text-center">
                     <div className="text-3xl font-bold gradient-text">19×</div>
-                    <p className="text-xs text-muted-foreground">ROI with Everperform</p>
+                    <p className="text-xs text-muted-foreground">
+                      ROI with Everperform
+                    </p>
                   </div>
                 </div>
               </motion.div>
-              
+
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -231,7 +266,9 @@ export default function About() {
                         </div>
                         <div className="relative pl-4 border-l-2 border-primary/20 pb-4">
                           <div className="absolute -left-[5px] top-0 h-2 w-2 rounded-full bg-primary" />
-                          <p className="text-sm text-muted-foreground">{milestone.event}</p>
+                          <p className="text-sm text-muted-foreground">
+                            {milestone.event}
+                          </p>
                         </div>
                       </div>
                     ))}
@@ -241,7 +278,7 @@ export default function About() {
             </div>
           </div>
         </section>
-        
+
         {/* Values */}
         <section className="py-12 md:py-16 bg-card">
           <div className="container px-4 md:px-6">
@@ -252,12 +289,14 @@ export default function About() {
               viewport={{ once: true }}
               className="text-center mb-12"
             >
-              <Badge variant="secondary" className="mb-4">Our Values</Badge>
+              <Badge variant="secondary" className="mb-4">
+                Our Values
+              </Badge>
               <h2 className="text-2xl md:text-3xl font-bold mb-4">
                 What guides us every day
               </h2>
             </motion.div>
-            
+
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {values.map((value, index) => (
                 <motion.div
@@ -267,19 +306,24 @@ export default function About() {
                   transition={{ duration: 0.4, delay: index * 0.1 }}
                   viewport={{ once: true }}
                 >
-                  <Card className="p-6 h-full hover-elevate shadow-soft transition-default text-center" data-testid={`value-${value.title.toLowerCase().replace(/\s+/g, '-')}`}>
+                  <Card
+                    className="p-6 h-full hover-elevate shadow-soft transition-default text-center"
+                    data-testid={`value-${value.title.toLowerCase().replace(/\s+/g, "-")}`}
+                  >
                     <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
                       <value.icon className="h-6 w-6 text-primary" />
                     </div>
                     <h3 className="font-semibold mb-2">{value.title}</h3>
-                    <p className="text-sm text-muted-foreground">{value.description}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {value.description}
+                    </p>
                   </Card>
                 </motion.div>
               ))}
             </div>
           </div>
         </section>
-        
+
         {/* Team */}
         <section id="team" className="py-12 md:py-16">
           <div className="container px-4 md:px-6">
@@ -290,16 +334,19 @@ export default function About() {
               viewport={{ once: true }}
               className="text-center mb-12"
             >
-              <Badge variant="secondary" className="mb-4">Leadership Team</Badge>
+              <Badge variant="secondary" className="mb-4">
+                Leadership Team
+              </Badge>
               <h2 className="text-2xl md:text-3xl font-bold mb-4">
                 Meet the people behind Everperform
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                Our team brings together expertise in HR, psychology, AI, and enterprise software 
-                to build the future of workforce intelligence.
+                Our team brings together expertise in HR, psychology, AI, and
+                enterprise software to build the future of workforce
+                intelligence.
               </p>
             </motion.div>
-            
+
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
               {team.map((member, index) => (
                 <motion.div
@@ -309,9 +356,16 @@ export default function About() {
                   transition={{ duration: 0.4, delay: index * 0.1 }}
                   viewport={{ once: true }}
                 >
-                  <Card className="p-6 text-center hover-elevate shadow-soft transition-default" data-testid={`team-${member.initials.toLowerCase()}`}>
+                  <Card
+                    className="p-6 text-center hover-elevate shadow-soft transition-default"
+                    data-testid={`team-${member.initials.toLowerCase()}`}
+                  >
                     <Avatar className="h-20 w-20 mx-auto mb-4">
-                      <AvatarImage src={member.image} alt={member.name} className="object-cover" />
+                      <AvatarImage
+                        src={member.image}
+                        alt={member.name}
+                        className="object-cover"
+                      />
                       <AvatarFallback className="bg-primary/10 text-primary text-lg">
                         {member.initials}
                       </AvatarFallback>
@@ -330,14 +384,16 @@ export default function About() {
                       </a>
                     </div>
                     <p className="text-sm text-primary mb-3">{member.role}</p>
-                    <p className="text-sm text-muted-foreground">{member.bio}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {member.bio}
+                    </p>
                   </Card>
                 </motion.div>
               ))}
             </div>
           </div>
         </section>
-        
+
         {/* Security & Certifications */}
         <section id="security" className="py-12 md:py-16 bg-card">
           <div className="container px-4 md:px-6">
@@ -355,11 +411,11 @@ export default function About() {
                 Enterprise-grade security you can trust
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                We take data protection seriously. Everperform is built on a foundation of 
-                security, privacy, and compliance.
+                We take data protection seriously. Everperform is built on a
+                foundation of security, privacy, and compliance.
               </p>
             </motion.div>
-            
+
             <div className="grid md:grid-cols-2 gap-6 max-w-xl mx-auto">
               {certifications.map((cert, index) => (
                 <motion.div
@@ -372,14 +428,16 @@ export default function About() {
                   <Card className="p-6 text-center h-full shadow-soft transition-default">
                     <Award className="h-8 w-8 text-primary mx-auto mb-3" />
                     <h3 className="font-semibold mb-1">{cert.name}</h3>
-                    <p className="text-xs text-muted-foreground">{cert.description}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {cert.description}
+                    </p>
                   </Card>
                 </motion.div>
               ))}
             </div>
           </div>
         </section>
-        
+
         {/* Careers */}
         <section id="careers" className="py-12 md:py-16">
           <div className="container px-4 md:px-6">
@@ -393,12 +451,16 @@ export default function About() {
                     Join us in transforming workforce intelligence
                   </h2>
                   <p className="text-muted-foreground mb-6">
-                    We're looking for passionate people who want to make a real impact on how 
-                    organisations support their employees. If you believe in our mission, we'd 
-                    love to hear from you.
+                    We're looking for passionate people who want to make a real
+                    impact on how organisations support their employees. If you
+                    believe in our mission, we'd love to hear from you.
                   </p>
                   <div className="flex items-center gap-4">
-                    <Button className="gap-2" data-testid="button-careers-enquiry" onClick={() => setCareersOpen(true)}>
+                    <Button
+                      className="gap-2"
+                      data-testid="button-careers-enquiry"
+                      onClick={() => setCareersOpen(true)}
+                    >
                       Get in Touch
                       <ArrowRight className="h-4 w-4" />
                     </Button>
@@ -410,19 +472,29 @@ export default function About() {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <Card className="p-4 text-center bg-background">
-                    <div className="text-2xl font-bold gradient-text mb-1">30+</div>
-                    <p className="text-xs text-muted-foreground">Team Members</p>
+                    <div className="text-2xl font-bold gradient-text mb-1">
+                      30+
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      Team Members
+                    </p>
                   </Card>
                   <Card className="p-4 text-center bg-background">
-                    <div className="text-2xl font-bold gradient-text mb-1">5</div>
+                    <div className="text-2xl font-bold gradient-text mb-1">
+                      5
+                    </div>
                     <p className="text-xs text-muted-foreground">Countries</p>
                   </Card>
                   <Card className="p-4 text-center bg-background">
-                    <div className="text-2xl font-bold gradient-text mb-1">100%</div>
+                    <div className="text-2xl font-bold gradient-text mb-1">
+                      100%
+                    </div>
                     <p className="text-xs text-muted-foreground">Remote OK</p>
                   </Card>
                   <Card className="p-4 text-center bg-background">
-                    <div className="text-2xl font-bold gradient-text mb-1">8</div>
+                    <div className="text-2xl font-bold gradient-text mb-1">
+                      8
+                    </div>
                     <p className="text-xs text-muted-foreground">Open Roles</p>
                   </Card>
                 </div>
@@ -430,7 +502,7 @@ export default function About() {
             </Card>
           </div>
         </section>
-        
+
         <CTASection />
       </main>
       <Footer />
