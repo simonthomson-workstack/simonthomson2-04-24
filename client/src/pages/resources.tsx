@@ -23,17 +23,7 @@ import { motion } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { apiRequest } from "@/lib/queryClient";
-import placeholderPerformance from "../assets/images/placeholder-performance.png";
-import placeholderWellbeing from "../assets/images/placeholder-wellbeing.png";
-import placeholderCompliance from "../assets/images/placeholder-compliance.png";
-import placeholderPolicy from "../assets/images/placeholder-policy.png";
-
-const categoryPlaceholders: Record<string, string> = {
-  performance: placeholderPerformance,
-  wellbeing: placeholderWellbeing,
-  compliance: placeholderCompliance,
-  policy: placeholderPolicy,
-};
+import placeholderImage from "@assets/image_1771553831984.png";
 
 type ResourceCategory = "performance" | "wellbeing" | "compliance" | "policy";
 type ResourceType = "article" | "research" | "legislation" | "guide" | "government";
@@ -1664,7 +1654,7 @@ function useOgImages(resources: Resource[]) {
 function ResourceCard({ resource, ogImage }: { resource: Resource; ogImage?: string | null }) {
   const [imgError, setImgError] = useState(false);
   const hasOgImage = ogImage && !imgError;
-  const placeholderSrc = categoryPlaceholders[resource.category] || placeholderPerformance;
+  const placeholderSrc = placeholderImage;
 
   return (
     <a href={resource.url} target="_blank" rel="noopener noreferrer">
