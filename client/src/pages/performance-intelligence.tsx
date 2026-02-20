@@ -33,9 +33,9 @@ import {
 } from "lucide-react";
 
 const sectionNavItems = [
+  { id: "quadrant", label: "Performance × Wellbeing" },
   { id: "convergence", label: "Data Convergence" },
   { id: "org-metrics", label: "Organisation Metrics" },
-  { id: "quadrant", label: "Performance × Wellbeing" },
   { id: "scatter", label: "Risk Scatter" },
   { id: "profiles", label: "Individual Intelligence" },
   { id: "decisions", label: "Decision Layers" },
@@ -302,8 +302,146 @@ export default function PerformanceIntelligence() {
           </div>
         </nav>
 
-        {/* Section 1: Data Convergence */}
-        <section id="convergence" className="scroll-mt-32 py-16 md:py-24">
+        {/* Section 1: Quadrant */}
+        <section id="quadrant" className="scroll-mt-32 py-16 md:py-24">
+          <div className="container mx-auto px-4 md:px-6">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              <Badge variant="secondary" data-testid="badge-quadrant">Performance × Wellbeing Matrix</Badge>
+              <h2 className="text-3xl md:text-4xl font-bold mt-4 mb-3">
+                Four quadrants. <span className="text-primary">Four conversations.</span>
+              </h2>
+              <p className="text-muted-foreground max-w-2xl leading-relaxed">
+                By plotting individual performance data against wellbeing sentiment, Everperform reveals four distinct population groups — each requiring a fundamentally different management approach.
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="max-w-[960px] mx-auto mt-8"
+            >
+              <div className="relative w-full aspect-[16/10] bg-muted/30 rounded-md border overflow-visible">
+                {/* Center circle - background layer */}
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[160px] h-[160px] md:w-[190px] md:h-[190px] bg-primary/8 dark:bg-primary/10 border-2 border-dashed border-primary/20 rounded-full flex flex-col items-center justify-center z-[1]">
+                  <span className="text-[10px] uppercase tracking-wider text-primary/50">Optimal</span>
+                  <span className="text-xs font-semibold text-center leading-tight text-primary/40">Performance Culture Zone</span>
+                  <span className="text-xl font-bold mt-1 text-primary/50">38%</span>
+                </div>
+
+                {/* Top-left: Boredom */}
+                <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-primary/10 dark:bg-primary/[0.08] border-b-[3px] border-r-[3px] border-border/40 flex flex-col items-center justify-center p-6 z-[2]">
+                  <Zap className="w-10 h-10 text-primary mb-2" />
+                  <span className="text-base font-bold text-primary">Boredom Risk</span>
+                  <span className="text-sm text-muted-foreground text-center mt-1 leading-tight">High wellbeing, low output. Underutilised or coasting.</span>
+                </div>
+                {/* Top-right: Burnout */}
+                <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-[hsl(var(--chart-5))]/10 dark:bg-[hsl(var(--chart-5))]/[0.08] border-b-[3px] border-border/40 flex flex-col items-center justify-center p-6 z-[2]">
+                  <Flame className="w-10 h-10 text-[hsl(var(--chart-5))] mb-2" />
+                  <span className="text-base font-bold text-[hsl(var(--chart-5))]">Burnout Risk</span>
+                  <span className="text-sm text-muted-foreground text-center mt-1 leading-tight">High wellbeing + high output — but for how long?</span>
+                </div>
+                {/* Bottom-left: Resignation */}
+                <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-destructive/10 dark:bg-destructive/[0.08] border-r-[3px] border-border/40 flex flex-col items-center justify-center p-6 z-[2]">
+                  <LogOut className="w-10 h-10 text-destructive mb-2" />
+                  <span className="text-base font-bold text-destructive">Resignation Risk</span>
+                  <span className="text-sm text-muted-foreground text-center mt-1 leading-tight">Low wellbeing, low output. Disengaged.</span>
+                </div>
+                {/* Bottom-right: Role Risk */}
+                <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-primary/10 dark:bg-primary/[0.08] flex flex-col items-center justify-center p-6 z-[2]">
+                  <UserX className="w-10 h-10 text-primary mb-2" />
+                  <span className="text-base font-bold text-primary">Role Risk</span>
+                  <span className="text-sm text-muted-foreground text-center mt-1 leading-tight">Low wellbeing, high output. Unsustainable.</span>
+                </div>
+
+                {/* Axis labels */}
+                <span className="absolute bottom-2 left-1/2 -translate-x-1/2 text-xs font-semibold text-muted-foreground uppercase tracking-wide z-[3]">Performance Output →</span>
+                <span className="absolute left-2 top-1/2 -translate-y-1/2 -rotate-90 text-xs font-semibold text-muted-foreground uppercase tracking-wide z-[3] origin-center">Wellbeing Score →</span>
+
+                {/* Dots */}
+                {quadrantDots.map((dot, i) => (
+                  <ScatterDot key={`q-${i}`} {...dot} />
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Legend */}
+            <div className="flex flex-wrap gap-5 justify-center mt-6">
+              {[
+                { color: "bg-[hsl(var(--chart-5))]", label: "Burnout Risk" },
+                { color: "bg-primary/60", label: "Boredom Risk" },
+                { color: "bg-destructive/70", label: "Resignation Risk" },
+                { color: "bg-primary", label: "Role Risk" },
+                { color: "bg-accent", label: "Optimal" },
+              ].map((item) => (
+                <div key={item.label} className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <span className={`w-2.5 h-2.5 rounded-full ${item.color}`} />
+                  {item.label}
+                </div>
+              ))}
+            </div>
+
+            {/* Quadrant Insight */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              <Card className="p-6 mt-8 bg-accent/5 border-accent/20">
+                <div className="flex items-center gap-2 mb-3">
+                  <Lightbulb className="w-5 h-5 text-primary" />
+                  <h4 className="text-sm font-bold text-primary">The Quadrant Insight</h4>
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  The top-right quadrant is the most dangerous — and the most commonly missed. These are your highest performers who also report high wellbeing <em>right now</em>. But the trend data tells a different story: declining wellbeing scores week-on-week, increasing overtime, rising sick leave. Without Everperform's convergence of objective and subjective data, these individuals look like your best people. In reality, they're 8–12 weeks from burnout.
+                </p>
+              </Card>
+            </motion.div>
+
+            {/* Comparison Bar Chart */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              <Card className="p-6 mt-8" data-testid="card-bar-chart">
+                <h3 className="text-base font-bold mb-6">What performance data alone tells you vs. what Everperform reveals</h3>
+                {[
+                  { label: "Billing data only", width: "78%", value: "78%", gradient: "from-primary to-primary/80", text: "78% rated \"on track\"" },
+                  { label: "Wellbeing only", width: "65%", value: "65%", gradient: "from-accent to-accent/80", text: "65% rated \"healthy\"" },
+                  { label: "Combined view", width: "38%", value: "38%", gradient: "from-[hsl(var(--chart-3))] to-[hsl(var(--chart-3))]/80", text: "38% sustainably performing" },
+                ].map((bar, i) => (
+                  <div key={i} className="grid grid-cols-[100px_1fr_50px] items-center gap-3 mb-3">
+                    <span className="text-xs font-medium text-muted-foreground text-right">{bar.label}</span>
+                    <div className="h-7 bg-muted/50 rounded-md overflow-hidden">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: bar.width }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 1, delay: i * 0.2 }}
+                        className={`h-full bg-gradient-to-r ${bar.gradient} rounded-md flex items-center pl-2`}
+                      >
+                        <span className="text-[11px] text-white font-semibold whitespace-nowrap">{bar.text}</span>
+                      </motion.div>
+                    </div>
+                    <span className="text-sm font-bold">{bar.value}</span>
+                  </div>
+                ))}
+              </Card>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Section 2: Data Convergence */}
+        <section id="convergence" className="scroll-mt-32 py-16 md:py-24 bg-muted/30">
           <div className="container mx-auto px-4 md:px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -501,144 +639,6 @@ export default function PerformanceIntelligence() {
                 ))}
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* Section 3: Quadrant */}
-        <section id="quadrant" className="scroll-mt-32 py-16 md:py-24">
-          <div className="container mx-auto px-4 md:px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
-              <Badge variant="secondary" data-testid="badge-quadrant">Performance × Wellbeing Matrix</Badge>
-              <h2 className="text-3xl md:text-4xl font-bold mt-4 mb-3">
-                Four quadrants. <span className="text-primary">Four conversations.</span>
-              </h2>
-              <p className="text-muted-foreground max-w-2xl leading-relaxed">
-                By plotting individual performance data against wellbeing sentiment, Everperform reveals four distinct population groups — each requiring a fundamentally different management approach.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="max-w-[960px] mx-auto mt-8"
-            >
-              <div className="relative w-full aspect-[16/10] bg-muted/30 rounded-md border overflow-visible">
-                {/* Center circle - background layer */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[160px] h-[160px] md:w-[190px] md:h-[190px] bg-primary/8 dark:bg-primary/10 border-2 border-dashed border-primary/20 rounded-full flex flex-col items-center justify-center z-[1]">
-                  <span className="text-[10px] uppercase tracking-wider text-primary/50">Optimal</span>
-                  <span className="text-xs font-semibold text-center leading-tight text-primary/40">Performance Culture Zone</span>
-                  <span className="text-xl font-bold mt-1 text-primary/50">38%</span>
-                </div>
-
-                {/* Top-left: Boredom */}
-                <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-primary/10 dark:bg-primary/[0.08] border-b-[3px] border-r-[3px] border-border/40 flex flex-col items-center justify-center p-6 z-[2]">
-                  <Zap className="w-10 h-10 text-primary mb-2" />
-                  <span className="text-base font-bold text-primary">Boredom Risk</span>
-                  <span className="text-sm text-muted-foreground text-center mt-1 leading-tight">High wellbeing, low output. Underutilised or coasting.</span>
-                </div>
-                {/* Top-right: Burnout */}
-                <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-[hsl(var(--chart-5))]/10 dark:bg-[hsl(var(--chart-5))]/[0.08] border-b-[3px] border-border/40 flex flex-col items-center justify-center p-6 z-[2]">
-                  <Flame className="w-10 h-10 text-[hsl(var(--chart-5))] mb-2" />
-                  <span className="text-base font-bold text-[hsl(var(--chart-5))]">Burnout Risk</span>
-                  <span className="text-sm text-muted-foreground text-center mt-1 leading-tight">High wellbeing + high output — but for how long?</span>
-                </div>
-                {/* Bottom-left: Resignation */}
-                <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-destructive/10 dark:bg-destructive/[0.08] border-r-[3px] border-border/40 flex flex-col items-center justify-center p-6 z-[2]">
-                  <LogOut className="w-10 h-10 text-destructive mb-2" />
-                  <span className="text-base font-bold text-destructive">Resignation Risk</span>
-                  <span className="text-sm text-muted-foreground text-center mt-1 leading-tight">Low wellbeing, low output. Disengaged.</span>
-                </div>
-                {/* Bottom-right: Role Risk */}
-                <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-primary/10 dark:bg-primary/[0.08] flex flex-col items-center justify-center p-6 z-[2]">
-                  <UserX className="w-10 h-10 text-primary mb-2" />
-                  <span className="text-base font-bold text-primary">Role Risk</span>
-                  <span className="text-sm text-muted-foreground text-center mt-1 leading-tight">Low wellbeing, high output. Unsustainable.</span>
-                </div>
-
-                {/* Axis labels */}
-                <span className="absolute bottom-2 left-1/2 -translate-x-1/2 text-xs font-semibold text-muted-foreground uppercase tracking-wide z-[3]">Performance Output →</span>
-                <span className="absolute left-2 top-1/2 -translate-y-1/2 -rotate-90 text-xs font-semibold text-muted-foreground uppercase tracking-wide z-[3] origin-center">Wellbeing Score →</span>
-
-                {/* Dots */}
-                {quadrantDots.map((dot, i) => (
-                  <ScatterDot key={`q-${i}`} {...dot} />
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Legend */}
-            <div className="flex flex-wrap gap-5 justify-center mt-6">
-              {[
-                { color: "bg-[hsl(var(--chart-5))]", label: "Burnout Risk" },
-                { color: "bg-primary/60", label: "Boredom Risk" },
-                { color: "bg-destructive/70", label: "Resignation Risk" },
-                { color: "bg-primary", label: "Role Risk" },
-                { color: "bg-accent", label: "Optimal" },
-              ].map((item) => (
-                <div key={item.label} className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <span className={`w-2.5 h-2.5 rounded-full ${item.color}`} />
-                  {item.label}
-                </div>
-              ))}
-            </div>
-
-            {/* Quadrant Insight */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
-              <Card className="p-6 mt-8 bg-accent/5 border-accent/20">
-                <div className="flex items-center gap-2 mb-3">
-                  <Lightbulb className="w-5 h-5 text-primary" />
-                  <h4 className="text-sm font-bold text-primary">The Quadrant Insight</h4>
-                </div>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  The top-right quadrant is the most dangerous — and the most commonly missed. These are your highest performers who also report high wellbeing <em>right now</em>. But the trend data tells a different story: declining wellbeing scores week-on-week, increasing overtime, rising sick leave. Without Everperform's convergence of objective and subjective data, these individuals look like your best people. In reality, they're 8–12 weeks from burnout.
-                </p>
-              </Card>
-            </motion.div>
-
-            {/* Comparison Bar Chart */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
-              <Card className="p-6 mt-8" data-testid="card-bar-chart">
-                <h3 className="text-base font-bold mb-6">What performance data alone tells you vs. what Everperform reveals</h3>
-                {[
-                  { label: "Billing data only", width: "78%", value: "78%", gradient: "from-primary to-primary/80", text: "78% rated \"on track\"" },
-                  { label: "Wellbeing only", width: "65%", value: "65%", gradient: "from-accent to-accent/80", text: "65% rated \"healthy\"" },
-                  { label: "Combined view", width: "38%", value: "38%", gradient: "from-[hsl(var(--chart-3))] to-[hsl(var(--chart-3))]/80", text: "38% sustainably performing" },
-                ].map((bar, i) => (
-                  <div key={i} className="grid grid-cols-[100px_1fr_50px] items-center gap-3 mb-3">
-                    <span className="text-xs font-medium text-muted-foreground text-right">{bar.label}</span>
-                    <div className="h-7 bg-muted/50 rounded-md overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: bar.width }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1, delay: i * 0.2 }}
-                        className={`h-full bg-gradient-to-r ${bar.gradient} rounded-md flex items-center pl-2`}
-                      >
-                        <span className="text-[11px] text-white font-semibold whitespace-nowrap">{bar.text}</span>
-                      </motion.div>
-                    </div>
-                    <span className="text-sm font-bold">{bar.value}</span>
-                  </div>
-                ))}
-              </Card>
-            </motion.div>
           </div>
         </section>
 
