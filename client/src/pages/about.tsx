@@ -11,7 +11,6 @@ import {
   Users,
   ArrowRight,
   Shield,
-  Award,
   Globe,
   Briefcase,
 } from "lucide-react";
@@ -152,10 +151,6 @@ const milestones = [
   },
 ];
 
-const certifications = [
-  { name: "GDPR Compliant", description: "EU data protection" },
-  { name: "Australian Privacy Act", description: "Local compliance" },
-];
 
 export default function About() {
   const [careersOpen, setCareersOpen] = useState(false);
@@ -386,50 +381,6 @@ export default function About() {
                     <p className="text-sm text-primary mb-3">{member.role}</p>
                     <p className="text-sm text-muted-foreground">
                       {member.bio}
-                    </p>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Security & Certifications */}
-        <section id="security" className="py-12 md:py-16 bg-card">
-          <div className="container px-4 md:px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-              className="text-center mb-12"
-            >
-              <Badge variant="secondary" className="mb-4">
-                Security & Compliance
-              </Badge>
-              <h2 className="text-2xl md:text-3xl font-bold mb-4">
-                Enterprise-grade security you can trust
-              </h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                We take data protection seriously. Everperform is built on a
-                foundation of security, privacy, and compliance.
-              </p>
-            </motion.div>
-
-            <div className="grid md:grid-cols-2 gap-6 max-w-xl mx-auto">
-              {certifications.map((cert, index) => (
-                <motion.div
-                  key={cert.name}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                >
-                  <Card className="p-6 text-center h-full shadow-soft transition-default">
-                    <Award className="h-8 w-8 text-primary mx-auto mb-3" />
-                    <h3 className="font-semibold mb-1">{cert.name}</h3>
-                    <p className="text-xs text-muted-foreground">
-                      {cert.description}
                     </p>
                   </Card>
                 </motion.div>
