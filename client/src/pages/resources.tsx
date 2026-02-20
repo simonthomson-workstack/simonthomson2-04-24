@@ -20,8 +20,9 @@ import {
   LayoutGrid
 } from "lucide-react";
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { usePageMeta } from "@/hooks/use-page-meta";
+import { apiRequest } from "@/lib/queryClient";
 
 type ResourceCategory = "performance" | "wellbeing" | "compliance" | "policy";
 type ResourceType = "article" | "research" | "legislation" | "guide" | "government";
@@ -1617,7 +1618,42 @@ const policyResources: Resource[] = [
 
 const allResources = [...performanceResources, ...wellbeingResources, ...complianceResources, ...policyResources];
 
-function ResourceCard({ resource }: { resource: Resource }) {
+function useOgImages(resources: Resource[]) {
+  const [images, setImages] = useState<Record<string, string | null>>({});
+  const fetchedRef = useRef(new Set<string>());
+
+  useEffect(() => {
+    const urls = resources.map((r) => r.url).filter((u) => !fetchedRef.current.has(u));
+    if (urls.length === 0) return;
+
+    urls.forEach((u) => fetchedRef.current.add(u));
+
+    const fetchAll = async () => {
+      const batchSize = 30;
+      for (let i = 0; i < urls.length; i += batchSize) {
+        const batch = urls.slice(i, i + batchSize);
+        try {
+          const res = await apiRequest("POST", "/api/og-images", { urls: batch });
+          const data = await res.json();
+          setImages((prev) => ({ ...prev, ...data }));
+        } catch {
+          const fallback: Record<string, null> = {};
+          batch.forEach((u) => (fallback[u] = null));
+          setImages((prev) => ({ ...prev, ...fallback }));
+        }
+      }
+    };
+
+    fetchAll();
+  }, [resources]);
+
+  return images;
+}
+
+function ResourceCard({ resource, ogImage }: { resource: Resource; ogImage?: string | null }) {
+  const [imgError, setImgError] = useState(false);
+  const hasImage = ogImage && !imgError;
+
   const getIcon = () => {
     switch (resource.type) {
       case "research":
@@ -1635,40 +1671,52 @@ function ResourceCard({ resource }: { resource: Resource }) {
 
   return (
     <a href={resource.url} target="_blank" rel="noopener noreferrer">
-      <Card className="p-6 h-full flex flex-col hover-elevate shadow-soft transition-default" data-testid={`resource-${resource.id}`}>
-        <div className="flex items-start gap-3 mb-4">
-          <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-            {getIcon()}
+      <Card className="h-full flex flex-col hover-elevate shadow-soft transition-default overflow-hidden" data-testid={`resource-${resource.id}`}>
+        {hasImage ? (
+          <div className="w-full h-40 bg-muted/30 overflow-hidden flex-shrink-0">
+            <img
+              src={ogImage}
+              alt=""
+              className="w-full h-full object-cover"
+              loading="lazy"
+              onError={() => setImgError(true)}
+            />
           </div>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-1 flex-wrap">
-              <Badge variant="outline" className="text-xs">
-                {resource.source}
-              </Badge>
-              {resource.country && (
-                <Badge variant="secondary" className="text-xs">
-                  {resource.country}
-                </Badge>
-              )}
-              {resource.state && (
-                <Badge variant="secondary" className="text-xs">
-                  {resource.state}
-                </Badge>
-              )}
-              <ExternalLink className="h-3 w-3 text-muted-foreground flex-shrink-0" />
+        ) : (
+          <div className="w-full h-24 bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center flex-shrink-0">
+            <div className="h-12 w-12 rounded-lg bg-primary/15 flex items-center justify-center">
+              {getIcon()}
             </div>
           </div>
-        </div>
-        <h3 className="font-semibold mb-2 line-clamp-2">{resource.title}</h3>
-        <p className="text-sm text-muted-foreground flex-grow mb-4 line-clamp-3">
-          {resource.description}
-        </p>
-        <div className="flex flex-wrap gap-1">
-          {resource.tags.map(tag => (
-            <span key={tag} className={`text-xs px-2 py-0.5 rounded-full ${tagColors[tag] || "bg-muted"}`}>
-              {tag}
-            </span>
-          ))}
+        )}
+        <div className="p-5 flex flex-col flex-grow">
+          <div className="flex items-center gap-2 mb-2 flex-wrap">
+            <Badge variant="outline" className="text-xs">
+              {resource.source}
+            </Badge>
+            {resource.country && (
+              <Badge variant="secondary" className="text-xs">
+                {resource.country}
+              </Badge>
+            )}
+            {resource.state && (
+              <Badge variant="secondary" className="text-xs">
+                {resource.state}
+              </Badge>
+            )}
+            <ExternalLink className="h-3 w-3 text-muted-foreground flex-shrink-0" />
+          </div>
+          <h3 className="font-semibold mb-2 line-clamp-2">{resource.title}</h3>
+          <p className="text-sm text-muted-foreground flex-grow mb-3 line-clamp-3">
+            {resource.description}
+          </p>
+          <div className="flex flex-wrap gap-1">
+            {resource.tags.map(tag => (
+              <span key={tag} className={`text-xs px-2 py-0.5 rounded-full ${tagColors[tag] || "bg-muted"}`}>
+                {tag}
+              </span>
+            ))}
+          </div>
         </div>
       </Card>
     </a>
@@ -1680,13 +1728,15 @@ function CategoryTab({
   searchQuery, 
   setSearchQuery, 
   selectedTags, 
-  setSelectedTags 
+  setSelectedTags,
+  ogImages
 }: { 
   resources: Resource[];
   searchQuery: string;
   setSearchQuery: (query: string) => void;
   selectedTags: string[];
   setSelectedTags: (tags: string[]) => void;
+  ogImages: Record<string, string | null>;
 }) {
   const allTags = Array.from(new Set(resources.flatMap(r => r.tags))).sort();
 
@@ -1761,7 +1811,7 @@ function CategoryTab({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay: Math.min(index * 0.02, 0.5) }}
           >
-            <ResourceCard resource={resource} />
+            <ResourceCard resource={resource} ogImage={ogImages[resource.url]} />
           </motion.div>
         ))}
       </div>
@@ -1786,7 +1836,7 @@ function CategoryTab({
   );
 }
 
-function PolicyTab() {
+function PolicyTab({ ogImages }: { ogImages: Record<string, string | null> }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCountry, setSelectedCountry] = useState<Country | "all">("all");
   const [selectedState, setSelectedState] = useState<AustralianState | "all">("all");
@@ -1926,7 +1976,7 @@ function PolicyTab() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay: Math.min(index * 0.02, 0.5) }}
           >
-            <ResourceCard resource={resource} />
+            <ResourceCard resource={resource} ogImage={ogImages[resource.url]} />
           </motion.div>
         ))}
       </div>
@@ -1963,6 +2013,8 @@ export default function Resources() {
   const [wellbeingTags, setWellbeingTags] = useState<string[]>([]);
   const [complianceSearch, setComplianceSearch] = useState("");
   const [complianceTags, setComplianceTags] = useState<string[]>([]);
+
+  const ogImages = useOgImages(allResources);
 
   usePageMeta({
     title: "Resources | Everperform",
@@ -2072,6 +2124,7 @@ export default function Resources() {
                   setSearchQuery={setAllSearch}
                   selectedTags={allTags}
                   setSelectedTags={setAllTags}
+                  ogImages={ogImages}
                 />
               </TabsContent>
 
@@ -2082,6 +2135,7 @@ export default function Resources() {
                   setSearchQuery={setPerformanceSearch}
                   selectedTags={performanceTags}
                   setSelectedTags={setPerformanceTags}
+                  ogImages={ogImages}
                 />
               </TabsContent>
 
@@ -2092,6 +2146,7 @@ export default function Resources() {
                   setSearchQuery={setWellbeingSearch}
                   selectedTags={wellbeingTags}
                   setSelectedTags={setWellbeingTags}
+                  ogImages={ogImages}
                 />
               </TabsContent>
 
@@ -2102,11 +2157,12 @@ export default function Resources() {
                   setSearchQuery={setComplianceSearch}
                   selectedTags={complianceTags}
                   setSelectedTags={setComplianceTags}
+                  ogImages={ogImages}
                 />
               </TabsContent>
 
               <TabsContent value="policy" className="mt-0">
-                <PolicyTab />
+                <PolicyTab ogImages={ogImages} />
               </TabsContent>
             </Tabs>
           </div>
