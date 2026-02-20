@@ -139,7 +139,7 @@ const trendCards = [
     bars: [35, 42, 50, 58, 65, 72, 78, 85, 90, 95, 98, 100],
   },
   {
-    title: "Boredom Risk",
+    title: "Performance Uplift",
     icon: Zap,
     count: "4",
     desc: "Wellbeing stable but output significantly below target. Engagement flat or declining. Development gap likely.",
@@ -335,10 +335,10 @@ export default function PerformanceIntelligence() {
                   <span className="text-xl font-bold mt-1 text-primary/50">38%</span>
                 </div>
 
-                {/* Top-left: Boredom */}
+                {/* Top-left: Performance Uplift */}
                 <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-primary/10 dark:bg-primary/[0.08] border-b-[3px] border-r-[3px] border-border/40 flex flex-col items-center justify-center p-6 z-[2]">
                   <Zap className="w-10 h-10 text-primary mb-2" />
-                  <span className="text-base font-bold text-primary">Boredom Risk</span>
+                  <span className="text-base font-bold text-primary">Performance Uplift</span>
                   <span className="text-sm text-muted-foreground text-center mt-1 leading-tight">High wellbeing, low output. Underutilised or coasting.</span>
                 </div>
                 {/* Top-right: Burnout */}
@@ -375,7 +375,7 @@ export default function PerformanceIntelligence() {
             <div className="flex flex-wrap gap-5 justify-center mt-6">
               {[
                 { color: "bg-[hsl(var(--chart-5))]", label: "Burnout Risk" },
-                { color: "bg-primary/60", label: "Boredom Risk" },
+                { color: "bg-primary/60", label: "Performance Uplift" },
                 { color: "bg-destructive/70", label: "Resignation Risk" },
                 { color: "bg-primary", label: "Role Risk" },
                 { color: "bg-accent", label: "Optimal" },
@@ -679,7 +679,7 @@ export default function PerformanceIntelligence() {
                 <div className="absolute top-0 bottom-0 left-1/2 w-[2px] bg-border/60 z-[2]" />
 
                 {/* Quadrant labels */}
-                <span className="absolute top-3 left-4 text-xs font-bold text-primary uppercase tracking-wide z-[3]">Boredom Risk</span>
+                <span className="absolute top-3 left-4 text-xs font-bold text-primary uppercase tracking-wide z-[3]">Performance Uplift</span>
                 <span className="absolute top-3 right-4 text-xs font-bold text-[hsl(var(--chart-5))] uppercase tracking-wide z-[3]">Burnout Risk</span>
                 <span className="absolute bottom-10 left-4 text-xs font-bold text-destructive uppercase tracking-wide z-[3]">Resignation Risk</span>
                 <span className="absolute bottom-10 right-4 text-xs font-bold text-primary uppercase tracking-wide z-[3]">Role Risk</span>
