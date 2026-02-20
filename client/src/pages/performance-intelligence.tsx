@@ -224,11 +224,11 @@ export default function PerformanceIntelligence() {
     ogTitle: "Performance Intelligence — Where Feeling Meets Fact",
   });
 
-  const [activeSection, setActiveSection] = useState("convergence");
+  const [activeSection, setActiveSection] = useState("quadrant");
 
   const handleScroll = useCallback(() => {
     const sections = sectionNavItems.map((item) => document.getElementById(item.id));
-    let current = "convergence";
+    let current = "quadrant";
     sections.forEach((section) => {
       if (section) {
         const top = section.offsetTop - 140;
