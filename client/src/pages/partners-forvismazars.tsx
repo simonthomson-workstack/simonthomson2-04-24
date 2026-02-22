@@ -24,7 +24,7 @@ import {
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import logoIcon from "@assets/image_1770743595788.png";
-import fmLogo from "@assets/IMG_1033_1771784950198.png";
+import fmLogo from "@assets/IMG_1036_1771786544468.jpeg";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
