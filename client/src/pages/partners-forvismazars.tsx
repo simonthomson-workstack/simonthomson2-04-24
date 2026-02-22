@@ -112,14 +112,14 @@ const serviceOfferings = [
     icon: RefreshCw,
     category: "Change Management",
     title: "Business Transformation Support",
-    desc: "Data-driven change management programmes that monitor workforce sentiment throughout transformation initiatives. Identify resistance early, track adoption, and evidence cultural shifts.",
+    desc: "Data-driven change management programmes that plan, test, and embed transformation effectiveness across your organisation. Monitor workforce sentiment, track adoption, and evidence cultural shifts.",
     bullets: [
-      "Poor change management hazard tracking",
+      "Change readiness and adoption tracking across teams",
       "Department-level heatmaps during transitions",
       "Longitudinal trend data to prove programme impact",
       "Leadership coaching informed by real-time data",
     ],
-    epTag: "Poor change management hazard tracking · Department heatmaps · Longitudinal trend data",
+    epTag: "Change readiness tracking · Department heatmaps · Longitudinal trend data",
   },
   {
     color: "#0EA5E9",
