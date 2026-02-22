@@ -53,7 +53,7 @@ const journeySteps = [
     ownerColor: "bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300",
     color: "bg-violet-600",
     borderColor: "border-violet-600",
-    desc: "Everperform Wellness & Safety Pulse deployed across workforce, 17 hazard dimensions, named attribution. Surveys tailored to your organisation's needs and themes.",
+    desc: "Forvis Mazars and Everperform codesign a tailored pulse programme aligned to your organisational priorities — covering 17 hazard dimensions with named attribution.",
     icon: Layers,
   },
   {
