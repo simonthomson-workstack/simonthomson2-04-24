@@ -24,7 +24,7 @@ import {
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import logoIcon from "@assets/image_1770743595788.png";
-import fmLogo from "@assets/IMG_1036_1771786544468.jpeg";
+import fmLogo from "@assets/IMG_1037_1771786728915.jpeg";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -226,7 +226,7 @@ export default function PartnersForvisMazars() {
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
-              <img src={fmLogo} alt="Forvis Mazars" className="h-7 w-auto" data-testid="img-fm-logo" />
+              <img src={fmLogo} alt="Forvis Mazars" className="h-7 w-auto mix-blend-screen dark:mix-blend-screen" data-testid="img-fm-logo" />
             </div>
             <div className="w-px h-8 bg-border" />
             <div className="flex items-center gap-2">
@@ -729,7 +729,7 @@ export default function PartnersForvisMazars() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2">
-                <img src={fmLogo} alt="Forvis Mazars" className="h-5 w-auto opacity-60" data-testid="img-fm-logo-footer" />
+                <img src={fmLogo} alt="Forvis Mazars" className="h-5 w-auto opacity-60 mix-blend-screen" data-testid="img-fm-logo-footer" />
               </div>
               <div className="w-px h-4 bg-white/20" />
               <div className="flex items-center gap-2">
