@@ -6,6 +6,7 @@ interface PageMeta {
   canonical?: string;
   ogTitle?: string;
   ogDescription?: string;
+  noIndex?: boolean;
 }
 
 export function usePageMeta({
@@ -14,6 +15,7 @@ export function usePageMeta({
   canonical,
   ogTitle,
   ogDescription,
+  noIndex,
 }: PageMeta) {
   useEffect(() => {
     // Update document title
@@ -55,9 +57,23 @@ export function usePageMeta({
       }
     }
 
-    // Cleanup
+    if (noIndex) {
+      let robotsMeta = document.querySelector('meta[name="robots"]');
+      if (!robotsMeta) {
+        robotsMeta = document.createElement("meta");
+        robotsMeta.setAttribute("name", "robots");
+        document.head.appendChild(robotsMeta);
+      }
+      robotsMeta.setAttribute("content", "noindex, nofollow");
+    }
+
     return () => {
-      // Reset to default on unmount (optional)
+      if (noIndex) {
+        const robotsMeta = document.querySelector('meta[name="robots"]');
+        if (robotsMeta) {
+          robotsMeta.remove();
+        }
+      }
     };
-  }, [title, description, canonical, ogTitle, ogDescription]);
+  }, [title, description, canonical, ogTitle, ogDescription, noIndex]);
 }
