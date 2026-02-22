@@ -53,7 +53,7 @@ const journeySteps = [
     ownerColor: "bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300",
     color: "bg-violet-600",
     borderColor: "border-violet-600",
-    desc: "Everperform Wellness & Safety Pulse deployed across workforce, 16 hazard dimensions, named attribution.",
+    desc: "Everperform Wellness & Safety Pulse deployed across workforce, 17 hazard dimensions, named attribution. Surveys tailored to your organisation's needs and themes.",
     icon: Layers,
   },
   {
@@ -83,7 +83,7 @@ const journeySteps = [
     ownerColor: "bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300",
     color: "bg-sky-500",
     borderColor: "border-sky-500",
-    desc: "Quarterly pulse assessments, live dashboard, progress tracking, programme adjustment.",
+    desc: "Tailored pulse surveys, quarterly assessments, live dashboard, progress tracking, programme adjustment.",
     icon: RotateCcw,
   },
 ];
@@ -98,12 +98,12 @@ const serviceOfferings = [
     title: "Psychosocial Safety Programme",
     desc: "Full psychosocial hazard assessment aligned to the Managing Psychosocial Hazards at Work Code of Practice (2024). Includes risk identification, control recommendations, and compliance documentation.",
     bullets: [
-      "39-question validated assessment across 16 hazard dimensions",
+      "Validated assessment across 17 psychosocial hazard dimensions",
       "Named attribution for targeted individual outreach",
       "Risk register with documented audit trail",
       "Board-ready governance reporting",
     ],
-    epTag: "39-question validated assessment · Named attribution · Individual risk register",
+    epTag: "17 hazard dimensions · Named attribution · Tailored pulse surveys · Individual risk register",
   },
   {
     color: "#7C3AED",
@@ -164,12 +164,12 @@ const engineCapabilities = [
   {
     icon: BarChart3,
     title: "Multi-Dimensional Hazard Mapping",
-    desc: "16 psychosocial hazard dimensions scored and visualised as heatmaps by department, state, and seniority level.",
+    desc: "17 psychosocial hazard dimensions scored and visualised as heatmaps by department, state, and seniority level.",
   },
   {
     icon: RefreshCw,
     title: "Longitudinal Trend Tracking",
-    desc: "Quarterly pulse assessments create a continuous improvement record, proving programme ROI and tracking risk reduction over time.",
+    desc: "Tailored pulse surveys and quarterly assessments create a continuous improvement record, proving programme ROI and tracking risk reduction over time.",
   },
   {
     icon: FileCheck,
