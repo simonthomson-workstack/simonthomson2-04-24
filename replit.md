@@ -26,6 +26,9 @@ Everperform is an AI-powered workforce intelligence platform that unites perform
 - **Discover** (`/discover`) - Interactive persona-based journey guiding users (HR Leader, Board Director, People Manager) through the three pillars from their perspective, culminating in a convergence reveal showing how all stakeholders connect through the EP Score
 - **Product** (`/product`) - Full-screen scroll-based product showcase with sticky progress bar, alternating text/media layouts for Heatmap, Pulse, Insights, Inbox sections, and a standout Performance section combining subjective and objective data sources
 - **Implementation Journey** (`/implementation-journey`) - Landscape timeline visualization showing change management process for deploying Everperform, with animated phases, milestones above the line, stakeholder value outcomes below, and the Trust Equation
+- **Collateral** (`/collateral`) - Hidden index page listing sales collateral documents (not in navigation)
+- **Collateral: 2-Page Sales Deck** (`/collateral/sales-deck`) - Concise 2-page sales overview with hero, three pillars, EP Score, proof of impact, pricing, CTA — printable as PDF and openable in Canva
+- **Collateral: Sales Pitch Deck** (`/collateral/pitch-deck`) - Full 8-page sales pitch deck with why now, the gap, Everperform intro, AI advantage, EP Score, case studies, platform capabilities, implementation, pricing, team, CTA — printable as PDF and openable in Canva
 
 ## User Preferences
 

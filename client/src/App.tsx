@@ -25,6 +25,9 @@ import Product from "@/pages/product";
 import SolutionsHR from "@/pages/solutions-hr";
 import SolutionsExecutives from "@/pages/solutions-executives";
 import SolutionsManagers from "@/pages/solutions-managers";
+import Collateral from "@/pages/collateral";
+import CollateralSalesDeck from "@/pages/collateral-sales-deck";
+import CollateralPitchDeck from "@/pages/collateral-pitch-deck";
 import NotFound from "@/pages/not-found";
 
 function ScrollToTop() {
@@ -67,6 +70,9 @@ function Router() {
         <Route path="/solutions/hr" component={SolutionsHR} />
         <Route path="/solutions/executives" component={SolutionsExecutives} />
         <Route path="/solutions/managers" component={SolutionsManagers} />
+        <Route path="/collateral" component={Collateral} />
+        <Route path="/collateral/sales-deck" component={CollateralSalesDeck} />
+        <Route path="/collateral/pitch-deck" component={CollateralPitchDeck} />
         <Route component={NotFound} />
       </Switch>
     </>

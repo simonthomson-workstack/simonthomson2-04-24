@@ -859,3 +859,52 @@
   }
 
 }
+
+/* Collateral Print Styles */
+.collateral-page {
+  position: relative;
+}
+
+.collateral-page + .collateral-page {
+  border-top: 1px solid hsl(var(--border));
+}
+
+@media print {
+  .no-print,
+  nav,
+  footer,
+  .no-print * {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: #020617 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .collateral-print-area {
+    padding: 0 !important;
+  }
+
+  .collateral-page {
+    page-break-after: always;
+    break-after: page;
+    border-top: none !important;
+  }
+
+  .collateral-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .print-header {
+    margin-bottom: 1.5rem !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 15mm 12mm;
+  }
+}
