@@ -39,6 +39,7 @@ export default function Collateral() {
   usePageMeta({
     title: "Collateral | Everperform",
     description: "Sales and marketing collateral for Everperform — downloadable, shareable, and editable.",
+    noIndex: true,
   });
 
   return (

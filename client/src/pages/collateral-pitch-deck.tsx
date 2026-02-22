@@ -78,6 +78,7 @@ export default function CollateralPitchDeck() {
   usePageMeta({
     title: "Sales Pitch Deck | Everperform",
     description: "Everperform full sales pitch deck — AI-driven performance, wellbeing, and compliance intelligence.",
+    noIndex: true,
   });
 
   const totalPages = 8;

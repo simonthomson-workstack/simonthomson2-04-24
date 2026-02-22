@@ -32,16 +32,32 @@ export function usePageMeta({
       document.head.appendChild(metaDescription);
     }
 
-    // Update or create OG title
     let ogTitleMeta = document.querySelector('meta[property="og:title"]');
     if (ogTitleMeta) {
       ogTitleMeta.setAttribute("content", ogTitle || title);
+    } else {
+      ogTitleMeta = document.createElement("meta");
+      ogTitleMeta.setAttribute("property", "og:title");
+      ogTitleMeta.setAttribute("content", ogTitle || title);
+      document.head.appendChild(ogTitleMeta);
     }
 
-    // Update or create OG description
     let ogDescMeta = document.querySelector('meta[property="og:description"]');
     if (ogDescMeta) {
       ogDescMeta.setAttribute("content", ogDescription || description);
+    } else {
+      ogDescMeta = document.createElement("meta");
+      ogDescMeta.setAttribute("property", "og:description");
+      ogDescMeta.setAttribute("content", ogDescription || description);
+      document.head.appendChild(ogDescMeta);
+    }
+
+    let ogTypeMeta = document.querySelector('meta[property="og:type"]');
+    if (!ogTypeMeta) {
+      ogTypeMeta = document.createElement("meta");
+      ogTypeMeta.setAttribute("property", "og:type");
+      ogTypeMeta.setAttribute("content", "website");
+      document.head.appendChild(ogTypeMeta);
     }
 
     // Update canonical URL

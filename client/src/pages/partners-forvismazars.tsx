@@ -291,7 +291,7 @@ export default function PartnersForvisMazars() {
                   Explore Our Approach <ArrowRight className="h-4 w-4" />
                 </Button>
                 <Link href="/demo">
-                  <Button size="lg" variant="outline" className="gap-2" data-testid="button-see-demo">
+                  <Button size="lg" variant="outline" className="gap-2 backdrop-blur-md bg-white/10" data-testid="button-see-demo">
                     See Platform Demo
                   </Button>
                 </Link>
@@ -375,7 +375,7 @@ export default function PartnersForvisMazars() {
           <motion.div variants={fadeIn} initial="hidden" whileInView="visible" viewport={{ once: true }} className="mb-10">
             <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider" data-testid="text-journey-tag">Our Programme of Works</span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-2 mb-3" data-testid="text-journey-heading">From Scoping to Sustained Outcomes</h2>
-            <p className="text-base text-muted-foreground max-w-[700px] leading-relaxed">
+            <p className="text-base text-muted-foreground max-w-[700px] leading-relaxed" data-testid="text-journey-desc">
               A structured, five-stage engagement that combines Forvis Mazars advisory expertise with Everperform's real-time intelligence — giving your organisation clarity on where to act and confidence that the work is having impact.
             </p>
           </motion.div>
@@ -401,7 +401,7 @@ export default function PartnersForvisMazars() {
                       {step.owner}
                     </Badge>
                     <h3 className="text-sm font-bold text-foreground mb-1.5" data-testid={`text-journey-step-${step.step}`}>{step.label}</h3>
-                    <p className="text-xs text-muted-foreground leading-relaxed">{step.desc}</p>
+                    <p className="text-xs text-muted-foreground leading-relaxed" data-testid={`text-journey-desc-${step.step}`}>{step.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -438,10 +438,10 @@ export default function PartnersForvisMazars() {
                       <h3 className="text-lg font-bold text-foreground" data-testid={`text-offering-title-${i}`}>{offering.title}</h3>
                     </div>
                   </div>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">{offering.desc}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-4" data-testid={`text-offering-desc-${i}`}>{offering.desc}</p>
                   <ul className="space-y-2 mb-4">
-                    {offering.bullets.map((bullet) => (
-                      <li key={bullet} className="flex items-start gap-2 text-sm text-muted-foreground">
+                    {offering.bullets.map((bullet, bi) => (
+                      <li key={bullet} className="flex items-start gap-2 text-sm text-muted-foreground" data-testid={`text-offering-bullet-${i}-${bi}`}>
                         <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0" style={{ color: offering.color }} />
                         {bullet}
                       </li>
@@ -475,7 +475,7 @@ export default function PartnersForvisMazars() {
                 <h2 className="text-3xl md:text-4xl font-bold text-white mt-3 mb-4 leading-tight" data-testid="text-engine-heading">
                   See risk.<br />Act with certainty.<br />Prove improvement.
                 </h2>
-                <p className="text-base text-white/60 leading-relaxed mb-8 max-w-[520px]">
+                <p className="text-base text-white/60 leading-relaxed mb-8 max-w-[520px]" data-testid="text-engine-desc-main">
                   Everperform's AI-powered platform transforms workforce data into actionable intelligence — giving Forvis Mazars advisors and your leadership team a transparent, real-time view of psychosocial risk across every division, location, and seniority level.
                 </p>
               </motion.div>
@@ -488,7 +488,7 @@ export default function PartnersForvisMazars() {
                     </div>
                     <div>
                       <h4 className="text-sm font-bold text-white mb-1" data-testid={`text-engine-cap-${i}`}>{cap.title}</h4>
-                      <p className="text-xs text-white/50 leading-relaxed">{cap.desc}</p>
+                      <p className="text-xs text-white/50 leading-relaxed" data-testid={`text-engine-desc-${i}`}>{cap.desc}</p>
                     </div>
                   </motion.div>
                 ))}
@@ -616,8 +616,8 @@ export default function PartnersForvisMazars() {
                     <outcome.icon className={`h-6 w-6 ${outcome.color}`} />
                   </div>
                   <p className={`text-3xl font-bold ${outcome.color} mb-1`} data-testid={`text-outcome-value-${i}`}>{outcome.value}</p>
-                  <p className="text-sm font-semibold text-foreground mb-2">{outcome.label}</p>
-                  <p className="text-xs text-muted-foreground leading-relaxed">{outcome.desc}</p>
+                  <p className="text-sm font-semibold text-foreground mb-2" data-testid={`text-outcome-label-${i}`}>{outcome.label}</p>
+                  <p className="text-xs text-muted-foreground leading-relaxed" data-testid={`text-outcome-desc-${i}`}>{outcome.desc}</p>
                 </Card>
               </motion.div>
             ))}
@@ -698,7 +698,7 @@ export default function PartnersForvisMazars() {
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight" data-testid="text-cta-heading">
               Ready to see what's really happening in your organisation?
             </h2>
-            <p className="text-base text-white/70 leading-relaxed mb-8 max-w-[550px] mx-auto">
+            <p className="text-base text-white/70 leading-relaxed mb-8 max-w-[550px] mx-auto" data-testid="text-cta-desc">
               A Forvis Mazars scoping conversation takes 60 minutes. We'll show you how the Everperform platform would map to your organisation and what a programme of works would look like.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -713,7 +713,7 @@ export default function PartnersForvisMazars() {
               <Button
                 size="lg"
                 variant="outline"
-                className="gap-2"
+                className="gap-2 backdrop-blur-md bg-white/10"
                 data-testid="button-download-overview"
               >
                 Download Programme Overview

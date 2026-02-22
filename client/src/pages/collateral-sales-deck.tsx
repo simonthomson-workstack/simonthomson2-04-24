@@ -27,6 +27,7 @@ export default function CollateralSalesDeck() {
   usePageMeta({
     title: "Sales Overview | Everperform",
     description: "Everperform 2-page sales overview — AI-driven performance, wellbeing, and compliance intelligence.",
+    noIndex: true,
   });
 
   return (
