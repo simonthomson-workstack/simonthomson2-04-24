@@ -380,23 +380,42 @@ export default function PartnersForvisMazars() {
             </p>
           </motion.div>
 
-          <div className="relative">
-            <div className="hidden md:block absolute top-[52px] left-0 right-0 h-0.5 bg-gradient-to-r from-[#0057B8] via-violet-600 to-sky-500 z-0" />
+          <motion.div
+            className="relative"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+          >
+            <div className="hidden md:block absolute top-[52px] left-0 right-0 h-0.5 bg-border z-0" />
+            <motion.div
+              className="hidden md:block absolute top-[52px] left-0 right-0 h-0.5 bg-gradient-to-r from-[#0057B8] via-violet-600 to-sky-500 z-[1] origin-left"
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 2, ease: "easeInOut" }}
+            />
 
             <div className="grid grid-cols-1 md:grid-cols-5 gap-6 relative z-10">
               {journeySteps.map((step, i) => (
                 <motion.div
                   key={step.step}
-                  variants={fadeIn}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-100px" }}
+                  transition={{ duration: 0.5, delay: i * 0.4 }}
                 >
                   <div className="flex flex-col items-center text-center" data-testid={`card-journey-step-${step.step}`}>
-                    <div className={`w-12 h-12 rounded-full ${step.color} text-white text-lg font-bold flex items-center justify-center mb-3 shadow-lg`}>
+                    <motion.div
+                      className={`w-12 h-12 rounded-full ${step.color} text-white text-lg font-bold flex items-center justify-center mb-3`}
+                      initial={{ scale: 0.6, opacity: 0.3 }}
+                      whileInView={{ scale: 1, opacity: 1 }}
+                      viewport={{ once: true, margin: "-100px" }}
+                      transition={{ duration: 0.4, delay: i * 0.4 + 0.2, type: "spring", stiffness: 300, damping: 15 }}
+                      style={{ boxShadow: "0 0 0 0 transparent" }}
+                      whileHover={{ scale: 1.1 }}
+                    >
                       {step.step}
-                    </div>
+                    </motion.div>
                     <Badge className={`text-[10px] mb-2 no-default-active-elevate ${step.ownerColor}`}>
                       {step.owner}
                     </Badge>
@@ -406,7 +425,7 @@ export default function PartnersForvisMazars() {
                 </motion.div>
               ))}
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
