@@ -912,8 +912,14 @@ export default function PartnersHowden() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[700px] mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1000px] mx-auto">
             {[
+              {
+                name: "Shehan Peiris",
+                role: "Partner, People Risk",
+                phone: "0406 963 909",
+                email: "shehan.peiris@howdengroup.com",
+              },
               {
                 name: "Jacqui Milson",
                 role: "Partner, People Risk",
@@ -978,7 +984,7 @@ export default function PartnersHowden() {
               <Button
                 size="lg"
                 className="gap-2 bg-white text-[#1565C0] hover:bg-white/90"
-                onClick={() => window.location.href = "mailto:jacqui.milson@howdengroup.com?subject=Howden%20People%20Risk%20Programme%20Enquiry"}
+                onClick={() => window.location.href = "mailto:shehan.peiris@howdengroup.com?subject=Howden%20People%20Risk%20Programme%20Enquiry"}
                 data-testid="button-contact-howden"
               >
                 Contact Howden People Risk <ArrowRight className="h-4 w-4" />
