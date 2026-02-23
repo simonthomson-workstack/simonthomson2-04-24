@@ -54,9 +54,9 @@ const team = [
 function PageHeader({ pageNum, totalPages }: { pageNum: number; totalPages: number }) {
   return (
     <div className="flex items-center justify-between mb-8 print-header">
-      <div className="flex items-center gap-3">
-        <img src={logoIcon} alt="Everperform" className="h-8 w-auto" />
-        <span className="text-xl font-bold text-foreground tracking-tight">everperform</span>
+      <div className="flex items-center gap-2">
+        <img src={logoIcon} alt="Everperform" className="h-7 w-7" />
+        <span className="text-xs font-normal tracking-[0.2em] text-foreground uppercase">Everperform</span>
       </div>
       <div className="flex items-center gap-3">
         <Badge variant="outline" className="text-xs tracking-wide uppercase">Confidential</Badge>
