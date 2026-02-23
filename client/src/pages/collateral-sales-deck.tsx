@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { Badge } from "@/components/ui/badge";
@@ -5,6 +6,8 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { CollateralToolbar } from "@/components/collateral-toolbar";
+import { SlidePlayer } from "@/components/slide-player";
+import { salesDeckSlides } from "@/data/slides-sales-deck";
 import {
   Activity,
   Shield,
@@ -24,6 +27,8 @@ const fadeIn = {
 };
 
 export default function CollateralSalesDeck() {
+  const [presenting, setPresenting] = useState(false);
+
   usePageMeta({
     title: "Sales Overview | Everperform",
     description: "Everperform 2-page sales overview — AI-driven performance, wellbeing, and compliance intelligence.",
@@ -35,7 +40,8 @@ export default function CollateralSalesDeck() {
       <div className="no-print">
         <Navigation />
       </div>
-      <CollateralToolbar title="2-Page Sales Overview" />
+      <CollateralToolbar title="2-Page Sales Overview" onPresent={() => setPresenting(true)} />
+      <SlidePlayer slides={salesDeckSlides} deckTitle="2-Page Sales Overview" isOpen={presenting} onClose={() => setPresenting(false)} />
 
       <div id="collateral-content" className="collateral-print-area">
         {/* PAGE 1 */}

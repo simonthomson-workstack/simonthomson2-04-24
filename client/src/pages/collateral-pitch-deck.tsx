@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { Badge } from "@/components/ui/badge";
@@ -5,6 +6,8 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { CollateralToolbar } from "@/components/collateral-toolbar";
+import { SlidePlayer } from "@/components/slide-player";
+import { pitchDeckSlides } from "@/data/slides-pitch-deck";
 import {
   Activity,
   Shield,
@@ -75,6 +78,8 @@ function PageFooter() {
 }
 
 export default function CollateralPitchDeck() {
+  const [presenting, setPresenting] = useState(false);
+
   usePageMeta({
     title: "Sales Pitch Deck | Everperform",
     description: "Everperform full sales pitch deck — AI-driven performance, wellbeing, and compliance intelligence.",
@@ -88,7 +93,8 @@ export default function CollateralPitchDeck() {
       <div className="no-print">
         <Navigation />
       </div>
-      <CollateralToolbar title="Sales Pitch Deck" />
+      <CollateralToolbar title="Sales Pitch Deck" onPresent={() => setPresenting(true)} />
+      <SlidePlayer slides={pitchDeckSlides} deckTitle="Sales Pitch Deck" isOpen={presenting} onClose={() => setPresenting(false)} />
 
       <div id="collateral-content" className="collateral-print-area">
 

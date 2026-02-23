@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { Badge } from "@/components/ui/badge";
@@ -5,6 +6,8 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { CollateralToolbar } from "@/components/collateral-toolbar";
+import { SlidePlayer } from "@/components/slide-player";
+import { capabilityStatementSlides } from "@/data/slides-capability-statement";
 import {
   Activity,
   Shield,
@@ -38,6 +41,8 @@ const stagger = {
 };
 
 export default function CollateralCapabilityStatement() {
+  const [presenting, setPresenting] = useState(false);
+
   usePageMeta({
     title: "Capability Statement | Everperform",
     description: "Everperform Capability Statement — AI-driven performance, wellbeing, and compliance intelligence platform.",
@@ -49,7 +54,8 @@ export default function CollateralCapabilityStatement() {
       <div className="no-print">
         <Navigation />
       </div>
-      <CollateralToolbar title="Capability Statement" />
+      <CollateralToolbar title="Capability Statement" onPresent={() => setPresenting(true)} />
+      <SlidePlayer slides={capabilityStatementSlides} deckTitle="Capability Statement" isOpen={presenting} onClose={() => setPresenting(false)} />
 
       <div id="collateral-content" className="collateral-print-area">
 

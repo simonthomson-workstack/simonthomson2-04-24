@@ -1,12 +1,13 @@
 import { Button } from "@/components/ui/button";
-import { Download, ExternalLink, FileText } from "lucide-react";
+import { Download, ExternalLink, FileText, Play } from "lucide-react";
 import { Link } from "wouter";
 
 interface CollateralToolbarProps {
   title: string;
+  onPresent?: () => void;
 }
 
-export function CollateralToolbar({ title }: CollateralToolbarProps) {
+export function CollateralToolbar({ title, onPresent }: CollateralToolbarProps) {
   const handleDownloadPDF = () => {
     window.print();
   };
@@ -31,6 +32,17 @@ export function CollateralToolbar({ title }: CollateralToolbarProps) {
           </div>
         </div>
         <div className="flex items-center gap-2">
+          {onPresent && (
+            <Button
+              size="sm"
+              onClick={onPresent}
+              className="gap-1.5 text-xs"
+              data-testid="button-present"
+            >
+              <Play className="h-3.5 w-3.5" />
+              Present
+            </Button>
+          )}
           <Button
             variant="outline"
             size="sm"
