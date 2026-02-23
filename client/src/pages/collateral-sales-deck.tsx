@@ -66,41 +66,68 @@ export default function CollateralSalesDeck() {
               </p>
             </motion.div>
 
-            {/* Three Pillars */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
-              {[
-                {
-                  icon: Activity,
-                  title: "Performance",
-                  subtitle: "Measurable Outcomes",
-                  color: "text-emerald-600 dark:text-emerald-400",
-                  bg: "bg-emerald-50 dark:bg-emerald-950/40",
-                  desc: "Link subjective sentiment with objective data — billing, utilisation, targets — to drive clarity and accountability.",
-                },
-                {
-                  icon: Heart,
-                  title: "Wellbeing",
-                  subtitle: "Human Sustainability",
-                  color: "text-violet-600 dark:text-violet-400",
-                  bg: "bg-violet-50 dark:bg-violet-950/40",
-                  desc: "Continuous pulse surveys and AI-driven signals detect burnout, disengagement, and psychosocial risk before they escalate.",
-                },
-                {
-                  icon: Shield,
-                  title: "Compliance",
-                  subtitle: "Organisational Trust",
-                  color: "text-amber-600 dark:text-amber-400",
-                  bg: "bg-amber-50 dark:bg-amber-950/40",
-                  desc: "Automated evidence trail, risk registers, and board-ready reporting for WHS psychosocial safety obligations.",
-                },
-              ].map((pillar) => (
-                <Card key={pillar.title} className={`p-5 ${pillar.bg} border-0`}>
-                  <pillar.icon className={`h-6 w-6 ${pillar.color} mb-3`} />
-                  <h3 className="font-bold text-foreground text-base mb-0.5">{pillar.title}</h3>
-                  <p className="text-xs text-muted-foreground mb-2">{pillar.subtitle}</p>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{pillar.desc}</p>
-                </Card>
-              ))}
+            {/* Three Pillars — Venn Diagram */}
+            <div className="flex flex-col md:flex-row items-center gap-6 mb-10">
+              <div className="shrink-0 w-[260px] h-[240px] mx-auto md:mx-0" data-testid="diagram-venn-sales-deck">
+                <svg viewBox="0 0 500 470" className="w-full h-full">
+                  <defs>
+                    <filter id="sdGlow" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="2" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+                  <circle cx="250" cy="150" r="135" fill="hsl(var(--primary))" fillOpacity="0.7" data-testid="circle-sd-performance" />
+                  <text x="250" y="120" textAnchor="middle" dominantBaseline="middle" fill="white" fontWeight="bold" style={{ fontSize: "22px" }} data-testid="text-sd-circle-performance">Performance</text>
+                  <text x="250" y="148" textAnchor="middle" dominantBaseline="middle" fill="rgba(255,255,255,0.8)" style={{ fontSize: "13px" }}>Measurable Outcomes</text>
+
+                  <circle cx="150" cy="310" r="135" fill="hsl(var(--primary))" fillOpacity="0.7" data-testid="circle-sd-wellbeing" />
+                  <text x="150" y="340" textAnchor="middle" dominantBaseline="middle" fill="white" fontWeight="bold" style={{ fontSize: "22px" }} data-testid="text-sd-circle-wellbeing">Wellbeing</text>
+                  <text x="150" y="368" textAnchor="middle" dominantBaseline="middle" fill="rgba(255,255,255,0.8)" style={{ fontSize: "13px" }}>Human Sustainability</text>
+
+                  <circle cx="350" cy="310" r="135" fill="hsl(var(--primary))" fillOpacity="0.7" data-testid="circle-sd-compliance" />
+                  <text x="350" y="340" textAnchor="middle" dominantBaseline="middle" fill="white" fontWeight="bold" style={{ fontSize: "22px" }} data-testid="text-sd-circle-compliance">Compliance</text>
+                  <text x="350" y="368" textAnchor="middle" dominantBaseline="middle" fill="rgba(255,255,255,0.8)" style={{ fontSize: "13px" }}>Organisational Trust</text>
+
+                  <circle cx="250" cy="257" r="22" fill="none" stroke="white" strokeWidth="8" filter="url(#sdGlow)" data-testid="circle-sd-center-ring" />
+                </svg>
+              </div>
+
+              <div className="flex-1 grid grid-cols-1 gap-4">
+                {[
+                  {
+                    icon: Activity,
+                    title: "Performance",
+                    color: "text-emerald-600 dark:text-emerald-400",
+                    bg: "bg-emerald-50 dark:bg-emerald-950/40",
+                    desc: "Link subjective sentiment with objective data — billing, utilisation, targets — to drive clarity and accountability.",
+                  },
+                  {
+                    icon: Heart,
+                    title: "Wellbeing",
+                    color: "text-violet-600 dark:text-violet-400",
+                    bg: "bg-violet-50 dark:bg-violet-950/40",
+                    desc: "Continuous pulse surveys and AI-driven signals detect burnout, disengagement, and psychosocial risk before they escalate.",
+                  },
+                  {
+                    icon: Shield,
+                    title: "Compliance",
+                    color: "text-amber-600 dark:text-amber-400",
+                    bg: "bg-amber-50 dark:bg-amber-950/40",
+                    desc: "Automated evidence trail, risk registers, and board-ready reporting for WHS psychosocial safety obligations.",
+                  },
+                ].map((pillar) => (
+                  <div key={pillar.title} className={`flex items-start gap-3 rounded-lg p-3 ${pillar.bg}`} data-testid={`card-pillar-sales-${pillar.title.toLowerCase()}`}>
+                    <pillar.icon className={`h-5 w-5 ${pillar.color} mt-0.5 shrink-0`} />
+                    <div>
+                      <h3 className="font-bold text-foreground text-sm" data-testid={`text-pillar-sales-${pillar.title.toLowerCase()}`}>{pillar.title}</h3>
+                      <p className="text-xs text-muted-foreground leading-relaxed" data-testid={`text-pillar-desc-sales-${pillar.title.toLowerCase()}`}>{pillar.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
 
             {/* Tagline */}
