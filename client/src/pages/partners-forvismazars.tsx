@@ -270,11 +270,11 @@ export default function PartnersForvisMazars() {
               </motion.div>
 
               <motion.h1 variants={fadeIn} className="text-4xl md:text-5xl font-bold text-white leading-tight mb-6" data-testid="text-fm-hero-headline">
-                Expert-led advisory.<br />
+                Your trusted HR partners.<br />
                 <span className="bg-gradient-to-r from-violet-400 via-indigo-400 to-sky-400 bg-clip-text text-transparent">
-                  Intelligence-powered
+                  Certainty and action
                 </span><br />
-                outcomes.
+                through transparent intelligence.
               </motion.h1>
 
               <motion.p variants={fadeIn} className="text-base md:text-lg text-white/65 max-w-[520px] leading-relaxed mb-8" data-testid="text-fm-hero-sub">
