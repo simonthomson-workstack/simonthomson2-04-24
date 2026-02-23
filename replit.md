@@ -29,6 +29,7 @@ Everperform is an AI-powered workforce intelligence platform that unites perform
 - **Collateral** (`/collateral`) - Hidden index page listing sales collateral documents (not in navigation)
 - **Collateral: 2-Page Sales Deck** (`/collateral/sales-deck`) - Concise 2-page sales overview with hero, three pillars, EP Score, proof of impact, pricing, CTA — printable as PDF and openable in Canva
 - **Collateral: Sales Pitch Deck** (`/collateral/pitch-deck`) - Full 8-page sales pitch deck with why now, the gap, Everperform intro, AI advantage, EP Score, case studies, platform capabilities, implementation, pricing, team, CTA — printable as PDF and openable in Canva
+- **Collateral: Capability Statement** (`/collateral/capability-statement`) - 10-section capability overview: Hero, About, Three Pillars, AI Engine (dark section), Core Capabilities (by pillar), Assessment Toolkit (6-step), Proof of Impact, Pricing, Stakeholders, CTA — printable as PDF and openable in Canva
 - **Partner: Forvis Mazars** (`/partners/forvismazars`) - Hidden co-branded partner landing page for Forvis Mazars client engagements. 9 sections: co-branded nav, dark hero with dashboard preview, stats strip, 5-step engagement journey (scope/assess/insights/deliver/review), service offerings (2×2), intelligence engine dark section with data cards, business outcomes, named vs anonymous comparison, and CTA. FM blue (#0057B8) + EP purple brand integration.
 
 ## User Preferences

@@ -3,7 +3,7 @@ import { Footer } from "@/components/footer";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { usePageMeta } from "@/hooks/use-page-meta";
-import { FileText, Presentation, ArrowRight, Lock } from "lucide-react";
+import { FileText, Presentation, ArrowRight, Lock, ScrollText } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 
@@ -33,6 +33,16 @@ const collateralItems = [
     color: "bg-blue-50 dark:bg-blue-950/30 border-blue-200 dark:border-blue-800/40",
     iconColor: "text-blue-600 dark:text-blue-400",
   },
+  {
+    title: "Capability Statement",
+    description: "The complete Everperform capability overview — platform pillars, AI engine, core features, assessment toolkit, proof of impact, pricing, and stakeholder value. Ideal for RFPs, partner briefings, and procurement packs.",
+    href: "/collateral/capability-statement",
+    icon: ScrollText,
+    pages: "10 sections",
+    audience: "RFPs & procurement",
+    color: "bg-violet-50 dark:bg-violet-950/30 border-violet-200 dark:border-violet-800/40",
+    iconColor: "text-violet-600 dark:text-violet-400",
+  },
 ];
 
 export default function Collateral() {
@@ -58,7 +68,7 @@ export default function Collateral() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {collateralItems.map((item, i) => (
             <motion.div
               key={item.title}

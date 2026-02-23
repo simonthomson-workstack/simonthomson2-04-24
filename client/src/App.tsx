@@ -28,6 +28,7 @@ import SolutionsManagers from "@/pages/solutions-managers";
 import Collateral from "@/pages/collateral";
 import CollateralSalesDeck from "@/pages/collateral-sales-deck";
 import CollateralPitchDeck from "@/pages/collateral-pitch-deck";
+import CollateralCapabilityStatement from "@/pages/collateral-capability-statement";
 import PartnersForvisMazars from "@/pages/partners-forvismazars";
 import NotFound from "@/pages/not-found";
 
@@ -74,6 +75,7 @@ function Router() {
         <Route path="/collateral" component={Collateral} />
         <Route path="/collateral/sales-deck" component={CollateralSalesDeck} />
         <Route path="/collateral/pitch-deck" component={CollateralPitchDeck} />
+        <Route path="/collateral/capability-statement" component={CollateralCapabilityStatement} />
         <Route path="/partners/forvismazars" component={PartnersForvisMazars} />
         <Route component={NotFound} />
       </Switch>
