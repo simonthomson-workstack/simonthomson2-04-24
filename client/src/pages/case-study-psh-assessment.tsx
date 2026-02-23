@@ -191,6 +191,7 @@ export default function CaseStudyPSHAssessment() {
     description: "How a consulting partner used Everperform to deliver a complete psychosocial safety assessment for a 189-employee Australian manufacturer, producing individual-level insights in weeks.",
     ogTitle: "Case Study: From Risk Exposure to Targeted Action in Weeks | Everperform",
     ogDescription: "189 employees, 5 states, 16 hazard dimensions — see how named-response methodology transforms psychosocial safety assessments.",
+    noIndex: true,
   });
 
   const heroRef = useRef<HTMLDivElement>(null);

@@ -46,6 +46,7 @@ export default function CaseStudies() {
     description: "See how organisations use Everperform to transform workforce intelligence into measurable outcomes across performance, wellbeing, and compliance.",
     ogTitle: "Case Studies | Everperform",
     ogDescription: "Real results from real organisations using the Everperform platform.",
+    noIndex: true,
   });
 
   return (

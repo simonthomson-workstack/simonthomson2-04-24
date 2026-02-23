@@ -25,7 +25,6 @@ import {
   BarChart3,
   GraduationCap,
   BookOpen,
-  Handshake,
   Factory,
   Compass,
   Route,
@@ -106,12 +105,6 @@ const resourcesItems = [
     href: "/industry-benchmarks",
     description: "Australian workforce statistics and analytics",
     icon: BarChart3,
-  },
-  {
-    title: "Partners",
-    href: "/partners",
-    description: "Join our partner ecosystem",
-    icon: Handshake,
   },
   {
     title: "Learning",
