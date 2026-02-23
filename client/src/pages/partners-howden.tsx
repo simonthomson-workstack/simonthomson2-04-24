@@ -553,6 +553,16 @@ export default function PartnersHowden() {
                 </div>
               </div>
               <div className="lg:col-span-2 space-y-3">
+                <div className="bg-slate-900/80 border border-white/10 rounded-xl p-4" data-testid="card-contact-shehan">
+                  <p className="text-sm font-bold text-white">Shehan Peiris</p>
+                  <p className="text-xs text-white/50 mb-2">Partner, People Risk</p>
+                  <div className="flex items-center gap-2 text-xs text-white/40">
+                    <Phone className="h-3 w-3" /> 0406 963 909
+                  </div>
+                  <div className="flex items-center gap-2 text-xs text-white/40 mt-1">
+                    <Mail className="h-3 w-3" /> shehan.peiris@howdengroup.com
+                  </div>
+                </div>
                 <div className="bg-slate-900/80 border border-white/10 rounded-xl p-4" data-testid="card-contact-jacqui">
                   <p className="text-sm font-bold text-white">Jacqui Milson</p>
                   <p className="text-xs text-white/50 mb-2">Partner, People Risk</p>
