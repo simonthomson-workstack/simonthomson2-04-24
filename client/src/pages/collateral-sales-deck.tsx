@@ -80,16 +80,16 @@ export default function CollateralSalesDeck() {
                     </filter>
                   </defs>
                   <circle cx="250" cy="150" r="135" fill="hsl(var(--primary))" fillOpacity="0.7" data-testid="circle-sd-performance" />
-                  <text x="250" y="120" textAnchor="middle" dominantBaseline="middle" fill="white" fontWeight="bold" style={{ fontSize: "22px" }} data-testid="text-sd-circle-performance">Performance</text>
-                  <text x="250" y="148" textAnchor="middle" dominantBaseline="middle" fill="rgba(255,255,255,0.8)" style={{ fontSize: "13px" }}>Measurable Outcomes</text>
+                  <text x="250" y="108" textAnchor="middle" dominantBaseline="middle" fill="white" fontWeight="bold" style={{ fontSize: "22px" }} data-testid="text-sd-circle-performance">Performance</text>
+                  <text x="250" y="134" textAnchor="middle" dominantBaseline="middle" fill="rgba(255,255,255,0.8)" style={{ fontSize: "13px" }}>Measurable Outcomes</text>
 
                   <circle cx="150" cy="310" r="135" fill="hsl(var(--primary))" fillOpacity="0.7" data-testid="circle-sd-wellbeing" />
-                  <text x="150" y="340" textAnchor="middle" dominantBaseline="middle" fill="white" fontWeight="bold" style={{ fontSize: "22px" }} data-testid="text-sd-circle-wellbeing">Wellbeing</text>
-                  <text x="150" y="368" textAnchor="middle" dominantBaseline="middle" fill="rgba(255,255,255,0.8)" style={{ fontSize: "13px" }}>Human Sustainability</text>
+                  <text x="150" y="345" textAnchor="middle" dominantBaseline="middle" fill="white" fontWeight="bold" style={{ fontSize: "22px" }} data-testid="text-sd-circle-wellbeing">Wellbeing</text>
+                  <text x="150" y="371" textAnchor="middle" dominantBaseline="middle" fill="rgba(255,255,255,0.8)" style={{ fontSize: "13px" }}>Human Sustainability</text>
 
                   <circle cx="350" cy="310" r="135" fill="hsl(var(--primary))" fillOpacity="0.7" data-testid="circle-sd-compliance" />
-                  <text x="350" y="340" textAnchor="middle" dominantBaseline="middle" fill="white" fontWeight="bold" style={{ fontSize: "22px" }} data-testid="text-sd-circle-compliance">Compliance</text>
-                  <text x="350" y="368" textAnchor="middle" dominantBaseline="middle" fill="rgba(255,255,255,0.8)" style={{ fontSize: "13px" }}>Organisational Trust</text>
+                  <text x="350" y="345" textAnchor="middle" dominantBaseline="middle" fill="white" fontWeight="bold" style={{ fontSize: "22px" }} data-testid="text-sd-circle-compliance">Compliance</text>
+                  <text x="350" y="371" textAnchor="middle" dominantBaseline="middle" fill="rgba(255,255,255,0.8)" style={{ fontSize: "13px" }}>Organisational Trust</text>
 
                   <circle cx="250" cy="257" r="22" fill="none" stroke="white" strokeWidth="8" filter="url(#sdGlow)" data-testid="circle-sd-center-ring" />
                 </svg>
