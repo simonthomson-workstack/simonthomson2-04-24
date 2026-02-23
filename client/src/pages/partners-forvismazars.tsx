@@ -682,7 +682,7 @@ export default function PartnersForvisMazars() {
                 <Badge className="mb-5 text-xs bg-violet-500/20 text-violet-300 border-violet-500/30 no-default-active-elevate">Everperform Named Intelligence</Badge>
                 <div className="space-y-4">
                   {[
-                    "32 named individuals identified by name, division, location",
+                    "Individual risk signals enable direct action for optimal support and mitigation",
                     "Right person, right support, right time",
                     "Hours from survey close to individual welfare outreach",
                     "Managers know which team members need support",
