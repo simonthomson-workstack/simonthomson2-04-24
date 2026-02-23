@@ -30,6 +30,7 @@ import CollateralSalesDeck from "@/pages/collateral-sales-deck";
 import CollateralPitchDeck from "@/pages/collateral-pitch-deck";
 import CollateralCapabilityStatement from "@/pages/collateral-capability-statement";
 import PartnersForvisMazars from "@/pages/partners-forvismazars";
+import PartnersHowden from "@/pages/partners-howden";
 import NotFound from "@/pages/not-found";
 
 function ScrollToTop() {
@@ -77,6 +78,7 @@ function Router() {
         <Route path="/collateral/pitch-deck" component={CollateralPitchDeck} />
         <Route path="/collateral/capability-statement" component={CollateralCapabilityStatement} />
         <Route path="/partners/forvismazars" component={PartnersForvisMazars} />
+        <Route path="/partners/howden" component={PartnersHowden} />
         <Route component={NotFound} />
       </Switch>
     </>
