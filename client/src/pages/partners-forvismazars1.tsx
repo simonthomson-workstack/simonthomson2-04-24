@@ -3,6 +3,9 @@ import { motion } from "framer-motion";
 import logoIcon from "@assets/image_1770743595788.png";
 import fmLogo from "@assets/Forvis-mazars-logo.svg_1771968822526.png";
 import fmBanner from "@assets/Forvis_Mazars_Banner_-Business_Services_page_top-1024x320_1771969855906.jpg";
+import gregPhoto from "@assets/Greg_Halse_LinkedIn_Image_1771970147379.jpg";
+import anthonyPhoto from "@assets/Anthony_Blaney_Profile_Pic_1771970147377.jpg";
+import indigenousBanner from "@assets/Forvis-Mazars-in-Australia-webpage-banner_1771970171819.png";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -182,7 +185,7 @@ const teamMembers = [
     phone: "+61 3 9252 0800",
     email: "greg.halse@forvismazars.com",
     linkedin: "https://www.linkedin.com/in/greghalse/",
-    initials: "GH",
+    photo: gregPhoto,
   },
   {
     name: "Anthony Blaney",
@@ -191,7 +194,7 @@ const teamMembers = [
     phone: "+61 3 9252 0800",
     email: "anthony.blaney@forvismazars.com",
     linkedin: "https://www.linkedin.com/in/anthonyblaney/",
-    initials: "AB",
+    photo: anthonyPhoto,
   },
 ];
 
@@ -509,6 +512,16 @@ export default function PartnersForvisMazars1() {
         </div>
       </section>
 
+      {/* ── INDIGENOUS ARTWORK BANNER ── */}
+      <div className="w-full overflow-hidden h-32 md:h-40">
+        <img
+          src={indigenousBanner}
+          alt="Forvis Mazars acknowledges the Traditional Custodians of Country"
+          className="w-full h-full object-cover object-center"
+          data-testid="img-indigenous-banner"
+        />
+      </div>
+
       {/* ── PROOF OF IMPACT ── */}
       <section id="proof" className="bg-gray-50 border-y border-gray-200 px-8 md:px-16 py-20">
         <div className="max-w-6xl mx-auto">
@@ -681,8 +694,8 @@ export default function PartnersForvisMazars1() {
                 className="bg-white border border-gray-200 rounded-3xl p-9 flex gap-8 items-start hover:shadow-[0_8px_32px_rgba(75,63,216,0.08)] hover:border-violet-200 transition-all"
                 data-testid={`card-team-${member.name.replace(/\s+/g, "-").toLowerCase()}`}
               >
-                <div className="shrink-0 w-[110px] h-[110px] rounded-full bg-violet-100 border-2 border-gray-200 flex items-center justify-center">
-                  <span className="text-2xl font-bold text-violet-700">{member.initials}</span>
+                <div className="shrink-0 w-[110px] h-[110px] rounded-full border-2 border-gray-200 overflow-hidden bg-gray-100">
+                  <img src={member.photo} alt={member.name} className="w-full h-full object-cover object-top" />
                 </div>
                 <div className="flex-1 flex flex-col gap-1">
                   <p className="text-xl font-extrabold text-gray-950 tracking-tight leading-tight">{member.name}</p>
