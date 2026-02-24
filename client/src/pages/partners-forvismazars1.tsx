@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { usePageMeta } from "@/hooks/use-page-meta";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import logoIcon from "@assets/image_1770743595788.png";
 import fmLogo from "@assets/Forvis-mazars-logo.svg_1771968822526.png";
 import fmBanner from "@assets/Forvis_Mazars_Banner_-Business_Services_page_top-1024x320_1771969855906.jpg";
@@ -82,63 +83,6 @@ const steps = [
   },
 ];
 
-const capabilities = [
-  {
-    icon: "🔍",
-    color: "bg-emerald-500/15",
-    title: "Hazard-grade Survey Instrument",
-    desc: "Purpose-built scales aligned to all 17 Comcare-defined psychosocial hazard categories — not a generic engagement survey. Produces legally defensible evidence of hazard exposure under the Managing Psychosocial Hazards at Work Code of Practice (2024).",
-  },
-  {
-    icon: "⚡",
-    color: "bg-violet-500/20",
-    title: "Real-time AI Analysis",
-    desc: "Automated pattern detection across teams, roles, and locations. Surfaces where hazards cluster before they escalate into incidents or claims.",
-  },
-  {
-    icon: "📈",
-    color: "bg-blue-500/15",
-    title: "Continuous Monitoring Dashboards",
-    desc: "Live visibility for consultants and client leaders. Track control effectiveness over time — not just a point-in-time snapshot.",
-  },
-  {
-    icon: "📋",
-    color: "bg-amber-500/15",
-    title: "Board-ready Reporting",
-    desc: "Automated reports with risk ratings, priority matrices and recommended controls — ready for leadership, boards or regulators.",
-  },
-];
-
-const engineCards = [
-  {
-    step: "01",
-    title: "Survey Deploy & Collection",
-    desc: "Branded survey live within 48 hours. High response rates through mobile-optimised experience.",
-    pill: "48h Deploy",
-    pillColor: "bg-blue-500/15 text-blue-300",
-  },
-  {
-    step: "02",
-    title: "AI Hazard Scoring & Clustering",
-    desc: "Machine learning identifies risk concentration by team, function and demographic — going beyond averages.",
-    pill: "AI Powered",
-    pillColor: "bg-violet-500/20 text-violet-300",
-  },
-  {
-    step: "03",
-    title: "Priority Matrix Generation",
-    desc: "Automated risk prioritisation maps highest-exposure hazards against likelihood and consequence.",
-    pill: "Auto Report",
-    pillColor: "bg-amber-500/15 text-yellow-300",
-  },
-  {
-    step: "04",
-    title: "Control Monitoring & Benchmarking",
-    desc: "Ongoing pulse checks track the effectiveness of interventions over time, with industry benchmarking.",
-    pill: "Live Data",
-    pillColor: "bg-emerald-500/15 text-green-400",
-  },
-];
 
 const modules = [
   {
@@ -205,6 +149,8 @@ export default function PartnersForvisMazars1() {
     description: "Forvis Mazars delivers end-to-end psychosocial safety programs powered by real-time AI intelligence from Everperform.",
     noIndex: true,
   });
+
+  const [engineTab, setEngineTab] = useState<"assessment" | "platform">("assessment");
 
   return (
     <div className="min-h-screen bg-white font-sans antialiased">
@@ -451,50 +397,278 @@ export default function PartnersForvisMazars1() {
         </div>
       </section>
 
-      {/* ── INTELLIGENCE ENGINE (dark) ── */}
-      <section id="engine" className="relative bg-gray-950 px-8 md:px-16 py-20 overflow-hidden">
-        <div className="absolute -top-24 -right-24 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(99,88,232,0.2)_0%,rgba(75,63,216,0.05)_50%,transparent_70%)] pointer-events-none" />
-        <div className="absolute -bottom-20 left-[20%] w-[400px] h-[400px] bg-[radial-gradient(circle,rgba(20,184,122,0.08)_0%,transparent_65%)] pointer-events-none" />
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24 items-start relative z-10">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
-            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-violet-400 mb-3.5">
+      {/* ── INTELLIGENCE ENGINE ── */}
+      <section id="engine" className="relative overflow-hidden px-8 md:px-16 py-24" style={{ background: "linear-gradient(135deg, #0f0a1e 0%, #1a0f3c 30%, #0d1a2e 70%, #050d14 100%)" }}>
+        {/* Background orbs */}
+        <div className="absolute -top-32 -right-32 w-[700px] h-[700px] bg-[radial-gradient(circle,rgba(124,58,237,0.28)_0%,transparent_65%)] pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(16,185,129,0.18)_0%,transparent_65%)] pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(59,130,246,0.12)_0%,transparent_65%)] pointer-events-none" />
+        <div className="absolute top-20 left-[30%] w-[300px] h-[300px] bg-[radial-gradient(circle,rgba(245,158,11,0.08)_0%,transparent_65%)] pointer-events-none" />
+        {/* Dot grid */}
+        <div className="absolute inset-0 pointer-events-none opacity-[0.07]" style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "32px 32px" }} />
+
+        <div className="max-w-6xl mx-auto relative z-10">
+
+          {/* ── Zone 1: Header ── */}
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="mb-14">
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.15em] uppercase text-violet-400 mb-3">
               The Everperform Intelligence Engine
             </motion.p>
-            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-[1.1] mb-4">
-              Data that tells you where to act.
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-[1.1] mb-4 max-w-2xl">
+              One platform. Three outcomes that matter.
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-base text-white/55 leading-[1.8] max-w-[460px] mb-10">
-              Forvis Mazars engagements are powered by Everperform — an AI-driven workforce intelligence platform that transforms raw survey responses into precise, prioritised insight. The difference between knowing something is wrong and knowing exactly what to fix.
+            <motion.p variants={fadeUp} className="text-base text-white/70 leading-[1.8] max-w-2xl">
+              Everperform transforms raw survey responses into precise, prioritised intelligence — giving Forvis Mazars the data to drive compliance, improve wellbeing, and lift performance across every engagement.
             </motion.p>
-            <motion.div variants={stagger} className="flex flex-col gap-5">
-              {capabilities.map((cap) => (
-                <motion.div key={cap.title} variants={fadeUp} className="flex gap-4 items-start">
-                  <div className={`${cap.color} w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0`}>{cap.icon}</div>
-                  <div>
-                    <p className="text-sm font-semibold text-white mb-1">{cap.title}</p>
-                    <p className="text-[13px] text-white/40 leading-[1.65]">{cap.desc}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
           </motion.div>
 
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="flex flex-col gap-3">
-            {engineCards.map((card) => (
+          {/* ── Zone 2: Three Pillar Cards ── */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-14">
+            {[
+              {
+                icon: "🛡️",
+                pillar: "Compliance",
+                stat: "17",
+                statLabel: "Regulated hazard categories",
+                color: "emerald",
+                barPct: 100,
+                bullets: [
+                  "WHS Regulations 2023 aligned",
+                  "Comcare & Safe Work Australia framework",
+                  "Legally defensible evidence base",
+                  "Board-ready audit reports",
+                ],
+                gradient: "from-emerald-500/20 to-emerald-400/5",
+                border: "border-emerald-500/30",
+                statColor: "text-emerald-400",
+                barColor: "bg-emerald-500",
+                pillBg: "bg-emerald-500/20 text-emerald-300",
+                glowColor: "rgba(16,185,129,0.15)",
+              },
+              {
+                icon: "💛",
+                pillar: "Wellbeing",
+                stat: "↓28%",
+                statLabel: "Reduction in risk indicators",
+                color: "amber",
+                barPct: 72,
+                bullets: [
+                  "All 17 psychosocial hazard scores",
+                  "Named vs. anonymous comparison",
+                  "Employee risk-signal identification",
+                  "Ongoing pulse monitoring",
+                ],
+                gradient: "from-amber-500/20 to-amber-400/5",
+                border: "border-amber-500/30",
+                statColor: "text-amber-400",
+                barColor: "bg-amber-400",
+                pillBg: "bg-amber-500/20 text-amber-300",
+                glowColor: "rgba(245,158,11,0.15)",
+              },
+              {
+                icon: "🚀",
+                pillar: "Performance",
+                stat: "16.46×",
+                statLabel: "Average ROI across engagements",
+                color: "violet",
+                barPct: 85,
+                bullets: [
+                  "Productivity & revenue uplift tracked",
+                  "High performer identification",
+                  "Underperformance reduction",
+                  "EP Score continuous monitoring",
+                ],
+                gradient: "from-violet-500/20 to-blue-500/5",
+                border: "border-violet-500/30",
+                statColor: "text-violet-400",
+                barColor: "bg-gradient-to-r from-violet-500 to-blue-500",
+                pillBg: "bg-violet-500/20 text-violet-300",
+                glowColor: "rgba(124,58,237,0.15)",
+              },
+            ].map((p, i) => (
               <motion.div
-                key={card.step}
-                variants={fadeUp}
-                className="bg-white/[0.04] border border-white/[0.08] rounded-2xl px-6 py-5 flex items-center gap-5 hover:bg-violet-500/10 hover:border-violet-500/30 transition-colors"
-                data-testid={`card-engine-${card.step}`}
+                key={p.pillar}
+                initial={{ opacity: 0, y: 32 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -6, transition: { duration: 0.2 } }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.55, delay: i * 0.12 }}
+                className={`relative rounded-2xl border ${p.border} bg-gradient-to-b ${p.gradient} p-7 flex flex-col gap-5 cursor-default overflow-hidden`}
+                style={{ boxShadow: `0 0 40px ${p.glowColor}` }}
+                data-testid={`card-pillar-${p.pillar.toLowerCase()}`}
               >
-                <span className="text-[11px] font-bold tracking-wide uppercase text-white/20 min-w-[28px]">{card.step}</span>
-                <div className="flex-1">
-                  <p className="text-sm font-semibold text-white mb-1">{card.title}</p>
-                  <p className="text-xs text-white/35 leading-[1.55]">{card.desc}</p>
+                {/* Pill label */}
+                <div className="flex items-center justify-between">
+                  <span className={`text-[10px] font-bold tracking-[0.1em] uppercase px-2.5 py-1 rounded-full ${p.pillBg}`}>{p.pillar}</span>
+                  <span className="text-xl">{p.icon}</span>
                 </div>
-                <span className={`text-[10px] font-semibold tracking-wide px-2.5 py-1 rounded-full whitespace-nowrap shrink-0 ${card.pillColor}`}>{card.pill}</span>
+
+                {/* Big stat */}
+                <div>
+                  <div className={`text-[42px] font-extrabold leading-none tracking-[-0.04em] mb-1 ${p.statColor}`}>{p.stat}</div>
+                  <p className="text-xs text-white/50 font-medium">{p.statLabel}</p>
+                </div>
+
+                {/* Animated progress bar */}
+                <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                  <motion.div
+                    className={`h-full rounded-full ${p.barColor}`}
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1.2, ease: "easeOut", delay: 0.3 + i * 0.15 }}
+                    style={{ transformOrigin: "left", width: `${p.barPct}%` }}
+                  />
+                </div>
+
+                {/* Bullets */}
+                <ul className="flex flex-col gap-2">
+                  {p.bullets.map((b) => (
+                    <li key={b} className="flex items-start gap-2 text-[12px] text-white/65 leading-snug">
+                      <span className={`mt-0.5 w-1.5 h-1.5 rounded-full shrink-0 ${p.barColor.startsWith("bg-gradient") ? "bg-violet-400" : p.barColor}`} />
+                      {b}
+                    </li>
+                  ))}
+                </ul>
               </motion.div>
             ))}
+          </div>
+
+          {/* ── Zone 3: Interactive Tab Panel ── */}
+          <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
+            {/* Tab switcher */}
+            <div className="flex items-center gap-2 mb-8 bg-white/5 border border-white/10 rounded-full p-1 w-fit">
+              {(["assessment", "platform"] as const).map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setEngineTab(tab)}
+                  className={`relative px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 ${
+                    engineTab === tab ? "text-white" : "text-white/40 hover:text-white/70"
+                  }`}
+                  data-testid={`tab-${tab}`}
+                >
+                  {engineTab === tab && (
+                    <motion.div layoutId="tab-pill" className="absolute inset-0 bg-violet-600 rounded-full" style={{ zIndex: -1 }} transition={{ type: "spring", bounce: 0.2, duration: 0.4 }} />
+                  )}
+                  {tab === "assessment" ? "Assessment Toolkit" : "Ongoing Platform"}
+                </button>
+              ))}
+            </div>
+
+            {/* Tab content */}
+            <AnimatePresence mode="wait">
+              {engineTab === "assessment" ? (
+                <motion.div key="assessment" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.35 }}>
+                  <div className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {/* Connector line desktop */}
+                    <div className="absolute top-[28px] left-[56px] right-[56px] h-px bg-gradient-to-r from-blue-500 via-violet-500 to-emerald-500 hidden lg:block opacity-40" />
+                    {[
+                      { num: "01", color: "bg-blue-500", border: "border-blue-500/40", glow: "rgba(59,130,246,0.12)", pill: "48h Deploy", pillStyle: "bg-blue-500 text-white", title: "Survey Deploy & Collection", desc: "Branded survey live within 48 hours. Mobile-optimised for high response rates across all employee cohorts.", icon: "📤" },
+                      { num: "02", color: "bg-violet-500", border: "border-violet-500/40", glow: "rgba(124,58,237,0.12)", pill: "AI Powered", pillStyle: "bg-violet-500 text-white", title: "AI Hazard Scoring & Clustering", desc: "Machine learning identifies risk concentration by team, function and demographic — going beyond averages to reveal hidden patterns.", icon: "🤖" },
+                      { num: "03", color: "bg-amber-500", border: "border-amber-500/40", glow: "rgba(245,158,11,0.12)", pill: "Auto Report", pillStyle: "bg-amber-500 text-white", title: "Priority Matrix Generation", desc: "Automated risk prioritisation maps the highest-exposure hazards against likelihood and consequence — ready for board or regulator.", icon: "📊" },
+                      { num: "04", color: "bg-emerald-500", border: "border-emerald-500/40", glow: "rgba(16,185,129,0.12)", pill: "Live Data", pillStyle: "bg-emerald-500 text-white", title: "Control Monitoring & Benchmarking", desc: "Ongoing pulse checks track intervention effectiveness over time, with industry benchmarking to contextualise results.", icon: "📈" },
+                    ].map((card, i) => (
+                      <motion.div
+                        key={card.num}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.45, delay: i * 0.1 }}
+                        whileHover={{ y: -4, transition: { duration: 0.18 } }}
+                        className={`relative z-10 bg-white/[0.05] border ${card.border} rounded-2xl p-6 flex flex-col gap-4 cursor-default`}
+                        style={{ boxShadow: `0 4px 32px ${card.glow}` }}
+                        data-testid={`card-assessment-${card.num}`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <div className={`${card.color} w-11 h-11 rounded-full flex items-center justify-center text-white text-[15px] font-extrabold shrink-0`}>{card.num}</div>
+                          <span className="text-xl">{card.icon}</span>
+                        </div>
+                        <div className="flex-1">
+                          <p className="text-sm font-bold text-white mb-2 leading-snug">{card.title}</p>
+                          <p className="text-[12px] text-white/50 leading-[1.6]">{card.desc}</p>
+                        </div>
+                        <span className={`self-start text-[10px] font-bold tracking-wide px-3 py-1 rounded-full ${card.pillStyle}`}>{card.pill}</span>
+                      </motion.div>
+                    ))}
+                  </div>
+                </motion.div>
+              ) : (
+                <motion.div key="platform" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.35 }}>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {[
+                      {
+                        icon: "📊", color: "bg-blue-500", border: "border-blue-500/30", glow: "rgba(59,130,246,0.1)",
+                        title: "Live Dashboards",
+                        desc: "Real-time hazard visibility by team, role, and location. Consultants and client leaders see the same live data — enabling faster, more confident decisions.",
+                        visual: (
+                          <div className="flex items-end gap-1 h-8 mt-1">
+                            {[40, 65, 45, 80, 60, 90, 55].map((h, i) => (
+                              <motion.div key={i} className="flex-1 bg-blue-400/60 rounded-sm" initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: i * 0.07, duration: 0.4 }} style={{ height: `${h}%`, transformOrigin: "bottom" }} />
+                            ))}
+                          </div>
+                        ),
+                      },
+                      {
+                        icon: "💓", color: "bg-emerald-500", border: "border-emerald-500/30", glow: "rgba(16,185,129,0.1)",
+                        title: "Pulse Monitoring",
+                        desc: "Lightweight continuous check-ins between full assessments keep the picture current. Spot emerging risks before they escalate into incidents or claims.",
+                        visual: (
+                          <div className="flex items-center gap-2 mt-1">
+                            {[1,2,3,4,5,6,7,8].map((_, i) => (
+                              <motion.div key={i} className="w-2 h-2 rounded-full bg-emerald-400" animate={{ opacity: [0.3, 1, 0.3], scale: [0.8, 1.2, 0.8] }} transition={{ duration: 1.6, repeat: Infinity, delay: i * 0.2 }} />
+                            ))}
+                          </div>
+                        ),
+                      },
+                      {
+                        icon: "📋", color: "bg-amber-500", border: "border-amber-500/30", glow: "rgba(245,158,11,0.1)",
+                        title: "Benchmark Reports",
+                        desc: "Industry comparisons and trend tracking show how your organisation stacks up — and whether interventions are moving the needle versus sector peers.",
+                        visual: (
+                          <div className="flex items-end gap-3 h-8 mt-1">
+                            {[{ h: 55, c: "bg-amber-400/40" }, { h: 75, c: "bg-amber-400/70" }, { h: 65, c: "bg-amber-400/40" }, { h: 90, c: "bg-amber-400" }].map((b, i) => (
+                              <motion.div key={i} className={`flex-1 rounded-sm ${b.c}`} initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: i * 0.1, duration: 0.5 }} style={{ height: `${b.h}%`, transformOrigin: "bottom" }} />
+                            ))}
+                          </div>
+                        ),
+                      },
+                      {
+                        icon: "🔔", color: "bg-violet-500", border: "border-violet-500/30", glow: "rgba(124,58,237,0.1)",
+                        title: "Leader Alerts",
+                        desc: "Automated notifications surface when risk signals emerge in specific teams or roles. Leaders receive targeted, actionable alerts — not generic reports.",
+                        visual: (
+                          <div className="flex items-center gap-3 mt-1">
+                            <motion.div className="w-8 h-8 rounded-full bg-violet-500/30 flex items-center justify-center text-sm" animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 2, repeat: Infinity }}>🔔</motion.div>
+                            <div className="flex flex-col gap-1">
+                              {["High risk: Job demands — Team A", "Emerging: Poor support — Mgr group"].map((t) => (
+                                <div key={t} className="text-[10px] text-white/50 bg-white/5 border border-white/10 rounded px-2 py-0.5">{t}</div>
+                              ))}
+                            </div>
+                          </div>
+                        ),
+                      },
+                    ].map((card, i) => (
+                      <motion.div
+                        key={card.title}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.45, delay: i * 0.1 }}
+                        whileHover={{ y: -4, transition: { duration: 0.18 } }}
+                        className={`bg-white/[0.05] border ${card.border} rounded-2xl p-6 flex flex-col gap-3 cursor-default`}
+                        style={{ boxShadow: `0 4px 32px ${card.glow}` }}
+                        data-testid={`card-platform-${card.title.toLowerCase().replace(/\s+/g, "-")}`}
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className={`${card.color} w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0`}>{card.icon}</div>
+                          <p className="text-sm font-bold text-white">{card.title}</p>
+                        </div>
+                        <p className="text-[12px] text-white/55 leading-[1.65]">{card.desc}</p>
+                        {card.visual}
+                      </motion.div>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.div>
         </div>
       </section>
