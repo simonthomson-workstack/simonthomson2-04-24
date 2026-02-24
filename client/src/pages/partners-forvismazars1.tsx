@@ -1,5 +1,6 @@
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { motion } from "framer-motion";
+import logoIcon from "@assets/image_1770743595788.png";
 import fmLogo from "@assets/Forvis-mazars-logo.svg_1771968822526.png";
 import fmBanner from "@assets/Forvis_Mazars_Banner_-Business_Services_page_top-1024x320_1771969855906.jpg";
 import psychosocialImg from "@assets/landing-page-picture-1_crop_1771971100035.jpeg";
@@ -212,9 +213,7 @@ export default function PartnersForvisMazars1() {
       <header className="sticky top-0 z-50 bg-white border-b border-gray-200 h-[68px] flex items-center justify-between px-8 md:px-16">
         <div className="flex items-center gap-6">
           <a href="/" className="flex items-center gap-2.5 no-underline">
-            <div className="relative w-8 h-8 rounded-full flex items-center justify-center shrink-0" style={{ background: "conic-gradient(from 180deg, #7C3AED, #4B3FD8, #60A5FA, #7C3AED)" }}>
-              <div className="absolute w-[18px] h-[18px] rounded-full bg-white" />
-            </div>
+            <img src={logoIcon} alt="Everperform" className="h-7 w-7" />
             <span className="text-[13px] font-bold tracking-[0.15em] uppercase text-gray-900">Everperform</span>
           </a>
           <div className="w-px h-6 bg-gray-200" />
@@ -688,9 +687,7 @@ export default function PartnersForvisMazars1() {
             <motion.div variants={fadeUp} className="mt-6 flex items-center gap-3">
               <img src={fmLogo} alt="Forvis Mazars" className="h-5 object-contain" />
               <span className="text-gray-300">×</span>
-              <div className="relative w-5 h-5 rounded-full flex items-center justify-center shrink-0" style={{ background: "conic-gradient(from 180deg, #7C3AED, #4B3FD8, #60A5FA, #7C3AED)" }}>
-                <div className="absolute w-[10px] h-[10px] rounded-full bg-gray-50" />
-              </div>
+              <img src={logoIcon} alt="Everperform" className="h-5 w-5" />
               <span className="text-xs font-semibold tracking-[0.12em] uppercase text-gray-500">Everperform</span>
             </motion.div>
           </motion.div>
@@ -745,9 +742,7 @@ export default function PartnersForvisMazars1() {
           <div className="flex items-center gap-2">
             <img src={fmLogo} alt="Forvis Mazars" className="h-4 object-contain" />
             <span className="text-gray-300 text-xs">×</span>
-            <div className="relative w-5 h-5 rounded-full flex items-center justify-center shrink-0" style={{ background: "conic-gradient(from 180deg, #7C3AED, #4B3FD8, #60A5FA, #7C3AED)" }}>
-              <div className="absolute w-[10px] h-[10px] rounded-full bg-gray-50" />
-            </div>
+            <img src={logoIcon} alt="Everperform" className="h-5 w-5" />
             <span className="text-[13px] font-semibold text-gray-900 tracking-[0.05em]">Everperform</span>
           </div>
           <div className="w-px h-4 bg-gray-200" />
