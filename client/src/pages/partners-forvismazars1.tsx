@@ -441,7 +441,7 @@ export default function PartnersForvisMazars1() {
                 <p className={`text-xs font-bold mb-2 tracking-[0.01em] ${step.ep ? "text-violet-700" : "text-gray-900"}`}>{step.title}</p>
                 <p className="text-[11px] text-gray-500 leading-[1.6]">{step.desc}</p>
                 {step.tag && (
-                  <span className="inline-block mt-2.5 text-[9px] font-bold tracking-[0.06em] uppercase text-violet-700 bg-violet-100 px-2 py-1 rounded">
+                  <span className="inline-block mt-auto pt-2.5 text-[9px] font-bold tracking-[0.06em] uppercase text-violet-700 bg-violet-100 px-2 py-1 rounded">
                     {step.tag}
                   </span>
                 )}
