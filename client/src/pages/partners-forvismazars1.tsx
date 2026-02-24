@@ -379,29 +379,65 @@ export default function PartnersForvisMazars1() {
           </div>
 
           <div className="relative grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            <div className="absolute top-7 left-7 right-7 h-px bg-gray-200 hidden lg:block" />
-            {steps.map((step) => (
+            {/* Track line (behind everything) */}
+            <div className="absolute top-[22px] left-[36px] right-[36px] h-px bg-gray-200 hidden lg:block" />
+            {/* Animated fill line */}
+            <motion.div
+              className="absolute top-[22px] left-[36px] right-[36px] h-px hidden lg:block origin-left"
+              style={{ background: "linear-gradient(to right, #a78bfa, #7c3aed, #4b3fd8, #60a5fa)" }}
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.6, ease: [0.25, 0.46, 0.45, 0.94], delay: 0.2 }}
+            />
+            {/* Chevron arrows centred in each gap */}
+            {[0,1,2,3,4].map((i) => (
+              <div
+                key={i}
+                className="absolute hidden lg:flex items-center justify-center"
+                style={{ top: "14px", left: `calc(${(i + 1) / 6 * 100}% - 6px)` }}
+              >
+                <svg width="12" height="16" viewBox="0 0 12 16" fill="none">
+                  <path d="M3 3L9 8L3 13" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+            ))}
+            {steps.map((step, i) => (
               <motion.div
                 key={step.num}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 32 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -5, transition: { duration: 0.2 } }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: Number(step.num) * 0.06 }}
-                className={`relative z-10 flex flex-col items-center text-center px-4 py-5 rounded-2xl border transition-shadow cursor-default ${
+                transition={{ duration: 0.5, delay: 0.15 + i * 0.12 }}
+                className={`relative z-10 flex flex-col items-center text-center px-4 py-6 rounded-2xl border cursor-default overflow-hidden ${
                   step.ep
-                    ? "bg-violet-50 border-violet-300/60 hover:shadow-[0_4px_24px_rgba(75,63,216,0.1)]"
-                    : "bg-white border-gray-200 hover:shadow-[0_4px_24px_rgba(0,0,0,0.06)] hover:border-violet-200"
+                    ? "bg-violet-50 border-violet-300/60 shadow-[0_2px_16px_rgba(124,58,237,0.07)]"
+                    : "bg-white border-gray-200"
                 }`}
                 data-testid={`card-step-${step.num}`}
               >
+                {/* Top accent bar */}
+                <div className={`absolute top-0 inset-x-0 h-[3px] ${step.ep ? "bg-gradient-to-r from-violet-500 to-indigo-400" : "bg-gray-100"}`} />
+
+                {/* Step number circle */}
                 <div className={`relative w-11 h-11 rounded-full flex items-center justify-center text-[15px] font-bold mb-3.5 border ${
                   step.ep ? "bg-violet-700 text-white border-violet-700" : "bg-gray-100 border-gray-200 text-gray-900"
                 }`}>
+                  {/* Pulse ring for EP steps */}
+                  {step.ep && (
+                    <motion.div
+                      className="absolute inset-0 rounded-full bg-violet-400/40"
+                      animate={{ scale: [1, 1.7], opacity: [0.5, 0] }}
+                      transition={{ duration: 2, repeat: Infinity, ease: "easeOut", delay: i * 0.35 }}
+                    />
+                  )}
                   {step.num}
                   {step.ep && (
-                    <span className="absolute -bottom-1.5 -right-1.5 bg-violet-700 text-white text-[7px] font-bold tracking-wide px-1 py-0.5 rounded-sm">EP</span>
+                    <span className="absolute -bottom-1.5 -right-1.5 bg-violet-700 text-white text-[7px] font-bold tracking-wide px-1 py-0.5 rounded-sm leading-none">EP</span>
                   )}
                 </div>
+
                 <p className={`text-xs font-bold mb-2 tracking-[0.01em] ${step.ep ? "text-violet-700" : "text-gray-900"}`}>{step.title}</p>
                 <p className="text-[11px] text-gray-500 leading-[1.6]">{step.desc}</p>
                 {step.tag && (
