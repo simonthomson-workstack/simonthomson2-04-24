@@ -1,0 +1,724 @@
+import { usePageMeta } from "@/hooks/use-page-meta";
+import { motion } from "framer-motion";
+import logoIcon from "@assets/image_1770743595788.png";
+import fmLogo from "@assets/Forvis-mazars-logo.svg_1771968822526.png";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
+};
+
+const stagger = {
+  visible: { transition: { staggerChildren: 0.09 } },
+};
+
+const hazards = [
+  "Bullying",
+  "Harassment (incl. sexual harassment)",
+  "Job demands",
+  "Low job control",
+  "Poor support",
+  "Lack of role clarity",
+  "Poor organisational change management",
+  "Inadequate reward & recognition",
+  "Poor organisational justice",
+  "Traumatic events or material",
+  "Remote or isolated work",
+  "Violence and aggression",
+  "Conflict or poor workplace relationships",
+  "Poor physical environment",
+  "Fatigue",
+  "Intrusive surveillance",
+  "Job insecurity",
+];
+
+const steps = [
+  {
+    num: "1",
+    ep: false,
+    title: "Consult",
+    desc: "Understand your organisation, people and context. Identify current challenges and how your system of work affects employees.",
+    tag: null,
+  },
+  {
+    num: "2",
+    ep: true,
+    title: "Identify Risks",
+    desc: "Validated survey instrument covering all 17 Comcare-defined psychosocial hazard categories, calibrated to measure hazard exposure and identify protective factors.",
+    tag: "Everperform Survey",
+  },
+  {
+    num: "3",
+    ep: true,
+    title: "Prioritise",
+    desc: "AI-assisted data analysis identifies highest-risk areas, focusing effort where controls will deliver the greatest impact.",
+    tag: "AI Analysis",
+  },
+  {
+    num: "4",
+    ep: false,
+    title: "Action",
+    desc: "Targeted interventions, policy review, culture assessment and leadership development — practical and tailored to your context.",
+    tag: null,
+  },
+  {
+    num: "5",
+    ep: true,
+    title: "Monitor",
+    desc: "Continuous review of control measures via live dashboards. Track improvement in wellbeing, engagement and productivity.",
+    tag: "Live Dashboards",
+  },
+  {
+    num: "6",
+    ep: false,
+    title: "Build Capability",
+    desc: "Coaching and training for leaders and managers to confidently manage and eliminate psychosocial risk within their teams.",
+    tag: null,
+  },
+];
+
+const capabilities = [
+  {
+    icon: "🔍",
+    color: "bg-emerald-500/15",
+    title: "Hazard-grade Survey Instrument",
+    desc: "Purpose-built scales aligned to all 17 Comcare-defined psychosocial hazard categories — not a generic engagement survey. Produces legally defensible evidence of hazard exposure under the Managing Psychosocial Hazards at Work Code of Practice (2024).",
+  },
+  {
+    icon: "⚡",
+    color: "bg-violet-500/20",
+    title: "Real-time AI Analysis",
+    desc: "Automated pattern detection across teams, roles, and locations. Surfaces where hazards cluster before they escalate into incidents or claims.",
+  },
+  {
+    icon: "📈",
+    color: "bg-blue-500/15",
+    title: "Continuous Monitoring Dashboards",
+    desc: "Live visibility for consultants and client leaders. Track control effectiveness over time — not just a point-in-time snapshot.",
+  },
+  {
+    icon: "📋",
+    color: "bg-amber-500/15",
+    title: "Board-ready Reporting",
+    desc: "Automated reports with risk ratings, priority matrices and recommended controls — ready for leadership, boards or regulators.",
+  },
+];
+
+const engineCards = [
+  {
+    step: "01",
+    title: "Survey Deploy & Collection",
+    desc: "Branded survey live within 48 hours. High response rates through mobile-optimised experience.",
+    pill: "48h Deploy",
+    pillColor: "bg-blue-500/15 text-blue-300",
+  },
+  {
+    step: "02",
+    title: "AI Hazard Scoring & Clustering",
+    desc: "Machine learning identifies risk concentration by team, function and demographic — going beyond averages.",
+    pill: "AI Powered",
+    pillColor: "bg-violet-500/20 text-violet-300",
+  },
+  {
+    step: "03",
+    title: "Priority Matrix Generation",
+    desc: "Automated risk prioritisation maps highest-exposure hazards against likelihood and consequence.",
+    pill: "Auto Report",
+    pillColor: "bg-amber-500/15 text-yellow-300",
+  },
+  {
+    step: "04",
+    title: "Control Monitoring & Benchmarking",
+    desc: "Ongoing pulse checks track the effectiveness of interventions over time, with industry benchmarking.",
+    pill: "Live Data",
+    pillColor: "bg-emerald-500/15 text-green-400",
+  },
+];
+
+const modules = [
+  {
+    num: "Module 01",
+    title: "Leadership & Psychosocial Risk",
+    desc: "Understand how leadership behaviours directly shape psychosocial risk. Shift from blaming individuals to understanding system-level causes of harm.",
+    epTag: null,
+    dark: false,
+  },
+  {
+    num: "Module 02",
+    title: "Legal Obligations in Practice",
+    desc: "State-specific WHS requirements translated into what leaders and managers are actually responsible for — in plain language, not legalese.",
+    epTag: null,
+    dark: false,
+  },
+  {
+    num: "Module 03",
+    title: "Risk Identification",
+    desc: "Interactive sessions to identify hazards specific to your industry. Understand why a regulated assessment differs from an engagement survey.",
+    epTag: "Informed by Everperform diagnostic data",
+    dark: false,
+  },
+  {
+    num: "Module 04",
+    title: "Employee Consultation",
+    desc: "Practical skills for consulting with employees — using communication and performance conversations to identify risks early and build trust.",
+    epTag: null,
+    dark: false,
+  },
+];
+
+const outcomeTiles = [
+  { num: "↓", color: "text-emerald-500", label: "Workers' Comp Claims", desc: "Proactive hazard control reduces frequency and severity of psychological injury claims." },
+  { num: "↑", color: "text-violet-600", label: "Productivity & Engagement", desc: "Employees who feel psychologically safe perform at higher levels and contribute more." },
+  { num: "↓", color: "text-amber-500", label: "Absenteeism & Turnover", desc: "Addressing root causes of psychosocial harm reduces long-term absence and costly attrition." },
+  { num: "↑", color: "text-blue-500", label: "Leadership Confidence", desc: "Capable leaders who understand risk build stronger, more trusting workplace cultures." },
+];
+
+const teamMembers = [
+  {
+    name: "Greg Halse",
+    title: "Partner",
+    firm: "Forvis Mazars",
+    phone: "+61 3 9252 0800",
+    email: "greg.halse@forvismazars.com",
+    linkedin: "https://www.linkedin.com/in/greghalse/",
+    initials: "GH",
+  },
+  {
+    name: "Anthony Blaney",
+    title: "Associate Director",
+    firm: "People & Organisation Advisory",
+    phone: "+61 3 9252 0800",
+    email: "anthony.blaney@forvismazars.com",
+    linkedin: "https://www.linkedin.com/in/anthonyblaney/",
+    initials: "AB",
+  },
+];
+
+export default function PartnersForvisMazars1() {
+  usePageMeta({
+    title: "Forvis Mazars × Everperform | Psychosocial Safety Intelligence",
+    description: "Forvis Mazars delivers end-to-end psychosocial safety programs powered by real-time AI intelligence from Everperform.",
+    noIndex: true,
+  });
+
+  return (
+    <div className="min-h-screen bg-white font-sans antialiased">
+
+      {/* ── STICKY HEADER ── */}
+      <header className="sticky top-0 z-50 bg-white border-b border-gray-200 h-[68px] flex items-center justify-between px-8 md:px-16">
+        <div className="flex items-center gap-6">
+          <a href="/" className="flex items-center gap-2.5 no-underline">
+            <img src={logoIcon} alt="Everperform" className="h-7 w-7 rounded-full object-cover" />
+            <span className="text-[13px] font-bold tracking-[0.15em] uppercase text-gray-900">Everperform</span>
+          </a>
+          <div className="w-px h-6 bg-gray-200" />
+          <img src={fmLogo} alt="Forvis Mazars" className="h-5 object-contain" />
+          <div className="hidden md:block w-px h-6 bg-gray-200" />
+          <span className="hidden md:block text-xs font-semibold text-gray-500 tracking-tight">
+            Partner page for <span className="text-gray-900">Forvis Mazars</span>
+          </span>
+        </div>
+        <nav className="hidden md:flex items-center gap-8">
+          <a href="#program" className="text-[13px] font-medium text-gray-500 hover:text-gray-900 transition-colors no-underline">Our Approach</a>
+          <a href="#engine" className="text-[13px] font-medium text-gray-500 hover:text-gray-900 transition-colors no-underline">Intelligence Engine</a>
+          <a href="#leaders" className="text-[13px] font-medium text-gray-500 hover:text-gray-900 transition-colors no-underline">Leader Program</a>
+          <a href="#proof" className="text-[13px] font-medium text-gray-500 hover:text-gray-900 transition-colors no-underline">Proof of Impact</a>
+          <a href="#contact" className="bg-violet-700 text-white px-6 py-2.5 rounded-full text-[14px] font-semibold no-underline hover:bg-violet-900 transition-colors whitespace-nowrap">Get a Demo</a>
+        </nav>
+      </header>
+
+      {/* ── HERO ── */}
+      <section className="relative bg-white overflow-hidden px-8 md:px-16 py-20">
+        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(99,88,232,0.07)_0%,rgba(75,63,216,0.03)_50%,transparent_75%)] pointer-events-none" />
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center relative z-10">
+          <motion.div initial="hidden" animate="visible" variants={stagger}>
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-violet-700 mb-5">
+              AI-Driven Workforce Intelligence
+            </motion.p>
+            <motion.h1 variants={fadeUp} className="text-4xl md:text-5xl xl:text-[58px] font-extrabold text-gray-950 leading-[1.06] tracking-[-0.04em] mb-6">
+              Identify risk.<br />Enable leaders.<br />Build safer workplaces.
+            </motion.h1>
+            <motion.p variants={fadeUp} className="text-[17px] text-gray-500 leading-[1.75] max-w-xl mb-10">
+              Forvis Mazars delivers end-to-end psychosocial safety programs — from WHS compliance and hazard assessment through to leader capability and cultural transformation. Powered by real-time AI intelligence from Everperform.
+            </motion.p>
+            <motion.div variants={fadeUp} className="flex flex-wrap gap-3">
+              <a href="#contact" className="bg-violet-700 text-white px-7 py-3.5 rounded-full text-sm font-semibold no-underline hover:bg-violet-900 transition-colors">
+                Book a Discovery Consultation
+              </a>
+              <a href="#program" className="border border-gray-200 text-gray-900 px-6 py-3.5 rounded-full text-sm font-medium no-underline hover:border-violet-600 hover:text-violet-700 transition-colors">
+                See Our Approach →
+              </a>
+            </motion.div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="hidden lg:grid grid-cols-2 gap-3"
+          >
+            {[
+              { val: "17", label: "Psychosocial hazard categories assessed", bg: "bg-emerald-50 border-emerald-200/60", valColor: "text-emerald-500" },
+              { val: "WHS", label: "Safe Work Australia & Comcare aligned", bg: "bg-violet-50 border-violet-200/60", valColor: "text-violet-700" },
+              { val: "48h", label: "From survey deploy to first insights", bg: "bg-amber-50 border-amber-200/60", valColor: "text-amber-600" },
+              { val: "AI", label: "Everperform intelligence engine analysis", bg: "bg-blue-50 border-blue-200/60", valColor: "text-blue-500" },
+            ].map((card) => (
+              <div key={card.val} className={`${card.bg} border rounded-2xl p-5 flex flex-col gap-1.5`} data-testid={`card-hero-stat-${card.val}`}>
+                <div className={`text-[32px] font-extrabold leading-none tracking-[-0.04em] ${card.valColor}`}>{card.val}</div>
+                <div className="text-xs font-medium text-gray-500 leading-snug">{card.label}</div>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── COMPLIANCE BAR ── */}
+      <div className="bg-gray-50 border-y border-gray-200 px-8 md:px-16">
+        <div className="max-w-6xl mx-auto flex flex-wrap">
+          {[
+            { icon: "⚖️", bg: "bg-emerald-50", text: "17 hazard categories · WHS Regulations 2023" },
+            { icon: "🛡️", bg: "bg-violet-50", text: "Safe Work Australia & Comcare aligned" },
+            { icon: "📊", bg: "bg-amber-50", text: "Real-time AI-driven hazard analysis" },
+            { icon: "🎓", bg: "bg-blue-50", text: "Leader capability & culture programs" },
+            { icon: "🔄", bg: "bg-emerald-50", text: "Ongoing monitoring & improvement" },
+          ].map((item, i) => (
+            <div key={i} className="flex flex-1 min-w-[200px] items-center gap-3 py-5 px-6 border-r border-gray-200 last:border-r-0 text-[13px] font-medium text-gray-700">
+              <div className={`${item.bg} w-8 h-8 rounded-lg flex items-center justify-center text-base shrink-0`}>{item.icon}</div>
+              {item.text}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── PROBLEM ── */}
+      <section className="bg-white px-8 md:px-16 py-20">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24 items-start">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-violet-700 mb-3.5">
+              The Compliance Imperative
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold text-gray-950 tracking-tight leading-[1.1] mb-4">
+              This is no longer optional.
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-gray-500 leading-[1.75] max-w-lg">
+              Australia's revised Work Health & Safety laws now require employers to proactively identify and control psychosocial hazards — treating them with the same legal rigour as physical safety risks.
+            </motion.p>
+            <motion.div variants={fadeUp} className="mt-8 bg-violet-50 border border-violet-200/60 rounded-2xl p-7">
+              <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-violet-700 mb-2.5">
+                Comcare & Safe Work Australia — WHS Regulations 2023
+              </p>
+              <p className="text-sm text-gray-700 leading-[1.75]">
+                Employers must identify and control all 17 psychosocial hazard categories defined by Comcare and Safe Work Australia. A structured, regulated assessment process is required — general engagement surveys do not meet this legal threshold. Organisations need a defensible evidence base and a documented remediation plan.
+              </p>
+            </motion.div>
+          </motion.div>
+
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-violet-700 mb-3.5">
+              What We Measure
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold text-gray-950 tracking-tight leading-[1.1] mb-4">
+              All 17 regulated hazard categories.
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-[13px] text-gray-500 leading-[1.6] mb-5">
+              The official framework defined by <strong className="text-gray-900">Comcare</strong> and <strong className="text-gray-900">Safe Work Australia</strong> — Managing Psychosocial Hazards at Work Code of Practice (2024).
+            </motion.p>
+            <motion.div variants={stagger} className="grid grid-cols-2 gap-2">
+              {hazards.map((h) => (
+                <motion.div
+                  key={h}
+                  variants={fadeUp}
+                  className="flex items-center gap-2 px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-xs font-medium text-gray-700 hover:border-violet-400 hover:bg-violet-50 transition-colors cursor-default"
+                  data-testid={`pill-hazard-${h.replace(/\s+/g, "-").toLowerCase()}`}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-violet-600 shrink-0" />
+                  {h}
+                </motion.div>
+              ))}
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── 6-STEP PROGRAM ── */}
+      <section id="program" className="bg-gray-50 border-y border-gray-200 px-8 md:px-16 py-20">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 mb-14 items-end">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+              <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-violet-700 mb-3.5">
+                Forvis Mazars Program of Works
+              </motion.p>
+              <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold text-gray-950 tracking-tight leading-[1.1]">
+                A structured path from risk to resilience.
+              </motion.h2>
+            </motion.div>
+            <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55 }} className="text-sm text-gray-500 leading-[1.75]">
+              Our six-step engagement model takes your organisation from initial consultation through to ongoing capability and culture. Steps marked <strong className="text-violet-700">EP</strong> are powered by the Everperform Intelligence Engine.
+            </motion.p>
+          </div>
+
+          <div className="relative grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div className="absolute top-7 left-7 right-7 h-px bg-gray-200 hidden lg:block" />
+            {steps.map((step) => (
+              <motion.div
+                key={step.num}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: Number(step.num) * 0.06 }}
+                className={`relative z-10 flex flex-col items-center text-center px-4 py-5 rounded-2xl border transition-shadow cursor-default ${
+                  step.ep
+                    ? "bg-violet-50 border-violet-300/60 hover:shadow-[0_4px_24px_rgba(75,63,216,0.1)]"
+                    : "bg-white border-gray-200 hover:shadow-[0_4px_24px_rgba(0,0,0,0.06)] hover:border-violet-200"
+                }`}
+                data-testid={`card-step-${step.num}`}
+              >
+                <div className={`relative w-11 h-11 rounded-full flex items-center justify-center text-[15px] font-bold mb-3.5 border ${
+                  step.ep ? "bg-violet-700 text-white border-violet-700" : "bg-gray-100 border-gray-200 text-gray-900"
+                }`}>
+                  {step.num}
+                  {step.ep && (
+                    <span className="absolute -bottom-1.5 -right-1.5 bg-violet-700 text-white text-[7px] font-bold tracking-wide px-1 py-0.5 rounded-sm">EP</span>
+                  )}
+                </div>
+                <p className={`text-xs font-bold mb-2 tracking-[0.01em] ${step.ep ? "text-violet-700" : "text-gray-900"}`}>{step.title}</p>
+                <p className="text-[11px] text-gray-500 leading-[1.6]">{step.desc}</p>
+                {step.tag && (
+                  <span className="inline-block mt-2.5 text-[9px] font-bold tracking-[0.06em] uppercase text-violet-700 bg-violet-100 px-2 py-1 rounded">
+                    {step.tag}
+                  </span>
+                )}
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── INTELLIGENCE ENGINE (dark) ── */}
+      <section id="engine" className="relative bg-gray-950 px-8 md:px-16 py-20 overflow-hidden">
+        <div className="absolute -top-24 -right-24 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(99,88,232,0.2)_0%,rgba(75,63,216,0.05)_50%,transparent_70%)] pointer-events-none" />
+        <div className="absolute -bottom-20 left-[20%] w-[400px] h-[400px] bg-[radial-gradient(circle,rgba(20,184,122,0.08)_0%,transparent_65%)] pointer-events-none" />
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24 items-start relative z-10">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-violet-400 mb-3.5">
+              The Everperform Intelligence Engine
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-[1.1] mb-4">
+              Data that tells you where to act.
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-white/55 leading-[1.8] max-w-[460px] mb-10">
+              Forvis Mazars engagements are powered by Everperform — an AI-driven workforce intelligence platform that transforms raw survey responses into precise, prioritised insight. The difference between knowing something is wrong and knowing exactly what to fix.
+            </motion.p>
+            <motion.div variants={stagger} className="flex flex-col gap-5">
+              {capabilities.map((cap) => (
+                <motion.div key={cap.title} variants={fadeUp} className="flex gap-4 items-start">
+                  <div className={`${cap.color} w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0`}>{cap.icon}</div>
+                  <div>
+                    <p className="text-sm font-semibold text-white mb-1">{cap.title}</p>
+                    <p className="text-[13px] text-white/40 leading-[1.65]">{cap.desc}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </motion.div>
+
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="flex flex-col gap-3">
+            {engineCards.map((card) => (
+              <motion.div
+                key={card.step}
+                variants={fadeUp}
+                className="bg-white/[0.04] border border-white/[0.08] rounded-2xl px-6 py-5 flex items-center gap-5 hover:bg-violet-500/10 hover:border-violet-500/30 transition-colors"
+                data-testid={`card-engine-${card.step}`}
+              >
+                <span className="text-[11px] font-bold tracking-wide uppercase text-white/20 min-w-[28px]">{card.step}</span>
+                <div className="flex-1">
+                  <p className="text-sm font-semibold text-white mb-1">{card.title}</p>
+                  <p className="text-xs text-white/35 leading-[1.55]">{card.desc}</p>
+                </div>
+                <span className={`text-[10px] font-semibold tracking-wide px-2.5 py-1 rounded-full whitespace-nowrap shrink-0 ${card.pillColor}`}>{card.pill}</span>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── LEADER PROGRAM ── */}
+      <section id="leaders" className="bg-white border-b border-gray-200 px-8 md:px-16 py-20">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24 items-start">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-violet-700 mb-3.5">
+              Leader Capability Program
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold text-gray-950 tracking-tight leading-[1.1] mb-4">
+              Managing Psychosocial Safety for Leaders.
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-sm text-gray-500 leading-[1.75] max-w-lg mb-6">
+              A 3-hour program (virtual or in-person) that translates complex legal obligations into practical, confident leadership. Designed for business leaders, managers, HR professionals and HSRs.
+            </motion.p>
+            <motion.div variants={fadeUp} className="flex flex-wrap gap-2 mb-8">
+              {["⏱ 3 Hours", "💻 Virtual", "🏢 In-Person", "👥 Leaders & Managers", "🧑‍💼 HR Professionals"].map((tag) => (
+                <span key={tag} className="px-4 py-1.5 rounded-full text-xs font-medium border border-gray-200 text-gray-700 bg-gray-50">{tag}</span>
+              ))}
+            </motion.div>
+            <motion.div variants={fadeUp} className="bg-violet-50 border border-violet-200/60 rounded-2xl p-6">
+              <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-violet-700 mb-2">Everperform Integration</p>
+              <p className="text-[13px] text-gray-700 leading-[1.7]">
+                Where organisations have completed an Everperform diagnostic, the leader program is tailored to your actual hazard data — participants work with real findings from their own organisation, not hypothetical scenarios.
+              </p>
+            </motion.div>
+          </motion.div>
+
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-2 gap-3.5">
+            {modules.map((mod) => (
+              <motion.div
+                key={mod.num}
+                variants={fadeUp}
+                className="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md hover:border-violet-200 transition-all"
+                data-testid={`card-module-${mod.num}`}
+              >
+                <p className="text-[11px] font-bold tracking-wide uppercase text-gray-400 mb-2.5">{mod.num}</p>
+                <p className="text-sm font-bold text-gray-900 mb-2 leading-snug">{mod.title}</p>
+                <p className="text-[13px] text-gray-500 leading-[1.65]">{mod.desc}</p>
+                {mod.epTag && (
+                  <p className="flex items-center gap-1.5 mt-3 text-[11px] font-semibold text-violet-700 before:content-[''] before:block before:w-3.5 before:h-px before:bg-violet-700">
+                    {mod.epTag}
+                  </p>
+                )}
+              </motion.div>
+            ))}
+            <motion.div
+              variants={fadeUp}
+              className="col-span-2 bg-gray-950 border border-transparent rounded-2xl p-6"
+            >
+              <p className="text-[11px] font-bold tracking-wide uppercase text-white/25 mb-2.5">Learning Outcomes</p>
+              <p className="text-sm font-bold text-white mb-2">By the end of this program, leaders will:</p>
+              <p className="text-[13px] text-white/45 leading-[1.65]">
+                Understand their legal responsibilities · Identify organisation-specific psychosocial risks · Recognise how their own behaviour shapes workplace safety · Leave with a clear, practical action plan to mitigate risk in their team.
+              </p>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── PROOF OF IMPACT ── */}
+      <section id="proof" className="bg-gray-50 border-y border-gray-200 px-8 md:px-16 py-20">
+        <div className="max-w-6xl mx-auto">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="mb-12">
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-violet-700 mb-3.5">
+              Proof of Impact
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold text-gray-950 tracking-tight leading-[1.1]">
+              Real outcomes from real engagements.
+            </motion.h2>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55 }} className="bg-white border border-gray-200 rounded-2xl p-8" data-testid="card-proof-safety">
+              <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-600 mb-4">Safety & Wellbeing</span>
+              <p className="text-[13px] text-gray-500 mb-5">National firm, 150+ employees</p>
+              <div className="flex flex-col gap-3">
+                {["21 employees identified with risk signals", "28% reduction in risk indicators", "Estimated cost saving: $681,750+"].map((m) => (
+                  <div key={m} className="flex items-center gap-2.5 text-sm text-gray-700 font-medium">
+                    <span className="text-emerald-500 text-base">✓</span> {m}
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55, delay: 0.1 }} className="bg-white border border-gray-200 rounded-2xl p-8" data-testid="card-proof-performance">
+              <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-600 mb-4">Performance & Productivity</span>
+              <p className="text-[13px] text-gray-500 mb-5">Sydney-based firm, 275 employees</p>
+              <div className="flex flex-col gap-3">
+                {["Revenue uplift: $3.05M", "High performers up: +14.06%", "Underperformance down: −28.33%", "ROI: 16.46×"].map((m) => (
+                  <div key={m} className="flex items-center gap-2.5 text-sm text-gray-700 font-medium">
+                    <span className="text-blue-500 text-base">✓</span> {m}
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+            {outcomeTiles.map((tile, i) => (
+              <motion.div
+                key={tile.label}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.08 }}
+                className="bg-white border border-gray-200 rounded-2xl p-8 text-center"
+                data-testid={`card-outcome-${i}`}
+              >
+                <div className={`text-[42px] font-extrabold leading-none tracking-[-0.05em] mb-2.5 ${tile.color}`}>{tile.num}</div>
+                <p className="text-sm font-bold text-gray-900 mb-1.5">{tile.label}</p>
+                <p className="text-xs text-gray-500 leading-[1.6]">{tile.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── CTA / CONTACT ── */}
+      <section id="contact" className="bg-white px-8 md:px-16 py-20">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24 items-start">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-violet-700 mb-3.5">
+              Get Started
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold text-gray-950 tracking-tight leading-[1.1] mb-6">
+              Let's talk about your workplace.
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-gray-500 leading-[1.75] max-w-md mb-9">
+              Our team will scope an engagement that fits your organisation's size, industry, and risk profile — and show you what the Everperform Intelligence Engine can reveal about your workforce.
+            </motion.p>
+            <motion.div variants={stagger} className="flex flex-col gap-3">
+              {[
+                { lbl: "Program", val: "Psychosocial Safety Assessment & Leader Development" },
+                { lbl: "Delivery", val: "Australia-wide · Virtual & In-Person" },
+                { lbl: "Timeline", val: "Assessment live within 5 business days of scoping" },
+                { lbl: "Partner", val: "Data & analytics powered by Everperform AI" },
+              ].map((row) => (
+                <motion.div key={row.lbl} variants={fadeUp} className="flex items-start gap-3 text-sm text-gray-700">
+                  <span className="text-[10px] font-bold tracking-[0.12em] uppercase text-violet-700 min-w-[72px] pt-0.5">{row.lbl}</span>
+                  <span>{row.val}</span>
+                </motion.div>
+              ))}
+            </motion.div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="bg-gray-50 border border-gray-200 rounded-3xl p-9 flex flex-col gap-3.5"
+          >
+            <p className="text-lg font-bold text-gray-950 tracking-tight">Request a consultation</p>
+            <p className="text-sm text-gray-500 mb-2">No commitment. Our team will respond within one business day.</p>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="flex flex-col gap-1.5">
+                <label className="text-[11px] font-semibold text-gray-500 tracking-tight">First name</label>
+                <input type="text" placeholder="Jane" className="bg-white border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm text-gray-900 outline-none focus:border-violet-600 focus:ring-2 focus:ring-violet-600/10 transition-all" data-testid="input-firstname" />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label className="text-[11px] font-semibold text-gray-500 tracking-tight">Last name</label>
+                <input type="text" placeholder="Smith" className="bg-white border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm text-gray-900 outline-none focus:border-violet-600 focus:ring-2 focus:ring-violet-600/10 transition-all" data-testid="input-lastname" />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="flex flex-col gap-1.5">
+                <label className="text-[11px] font-semibold text-gray-500 tracking-tight">Organisation</label>
+                <input type="text" placeholder="Company name" className="bg-white border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm text-gray-900 outline-none focus:border-violet-600 focus:ring-2 focus:ring-violet-600/10 transition-all" data-testid="input-organisation" />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label className="text-[11px] font-semibold text-gray-500 tracking-tight">Your role</label>
+                <input type="text" placeholder="e.g. Head of HR" className="bg-white border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm text-gray-900 outline-none focus:border-violet-600 focus:ring-2 focus:ring-violet-600/10 transition-all" data-testid="input-role" />
+              </div>
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label className="text-[11px] font-semibold text-gray-500 tracking-tight">Work email</label>
+              <input type="email" placeholder="jane@organisation.com.au" className="bg-white border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm text-gray-900 outline-none focus:border-violet-600 focus:ring-2 focus:ring-violet-600/10 transition-all" data-testid="input-email" />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label className="text-[11px] font-semibold text-gray-500 tracking-tight">What are you looking to address?</label>
+              <select className="bg-white border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm text-gray-900 outline-none focus:border-violet-600 focus:ring-2 focus:ring-violet-600/10 transition-all appearance-none" data-testid="select-focus">
+                <option value="" disabled>Select a focus area</option>
+                <option>Psychosocial Safety Assessment — 17 Hazard Categories (WHS Compliance)</option>
+                <option>Engagement & Retention Risk</option>
+                <option>Change & Cultural Transformation</option>
+                <option>Leader Capability Program</option>
+                <option>Not sure — need a consultation first</option>
+              </select>
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label className="text-[11px] font-semibold text-gray-500 tracking-tight">Anything else? (optional)</label>
+              <textarea rows={3} placeholder="Briefly describe your situation..." className="bg-white border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm text-gray-900 outline-none focus:border-violet-600 focus:ring-2 focus:ring-violet-600/10 transition-all resize-y" data-testid="textarea-message" />
+            </div>
+            <button type="submit" className="self-start bg-violet-700 text-white px-7 py-3 rounded-full text-sm font-semibold hover:bg-violet-900 transition-colors" data-testid="button-submit">
+              Request a Consultation →
+            </button>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── TEAM ── */}
+      <section className="bg-gray-50 border-t border-gray-200 px-8 md:px-16 py-20">
+        <div className="max-w-6xl mx-auto">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="mb-14">
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-violet-700 mb-3.5">
+              Your Forvis Mazars Team
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold text-gray-950 tracking-tight leading-[1.1] mb-4">
+              Meet the people behind the program.
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-gray-500 leading-[1.75] max-w-xl">
+              Our People & Organisation Advisory team brings deep expertise in psychosocial safety, workplace culture, and HR transformation — backed by Everperform data intelligence.
+            </motion.p>
+            <motion.div variants={fadeUp} className="mt-6 flex items-center gap-3">
+              <img src={fmLogo} alt="Forvis Mazars" className="h-5 object-contain" />
+              <span className="text-gray-300">×</span>
+              <img src={logoIcon} alt="Everperform" className="h-5 w-5 rounded-full object-cover" />
+              <span className="text-xs font-semibold tracking-[0.12em] uppercase text-gray-500">Everperform</span>
+            </motion.div>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+            {teamMembers.map((member, i) => (
+              <motion.div
+                key={member.name}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.55, delay: i * 0.1 }}
+                className="bg-white border border-gray-200 rounded-3xl p-9 flex gap-8 items-start hover:shadow-[0_8px_32px_rgba(75,63,216,0.08)] hover:border-violet-200 transition-all"
+                data-testid={`card-team-${member.name.replace(/\s+/g, "-").toLowerCase()}`}
+              >
+                <div className="shrink-0 w-[110px] h-[110px] rounded-full bg-violet-100 border-2 border-gray-200 flex items-center justify-center">
+                  <span className="text-2xl font-bold text-violet-700">{member.initials}</span>
+                </div>
+                <div className="flex-1 flex flex-col gap-1">
+                  <p className="text-xl font-extrabold text-gray-950 tracking-tight leading-tight">{member.name}</p>
+                  <p className="text-sm font-semibold text-violet-700">{member.title}</p>
+                  <p className="text-xs text-gray-500 mb-4">{member.firm}</p>
+                  <div className="flex flex-col gap-2 mb-5">
+                    <a href={`tel:${member.phone.replace(/\s/g, "")}`} className="flex items-center gap-2 text-[13px] text-gray-700 no-underline hover:text-violet-700 transition-colors">
+                      <span className="w-5 text-center text-sm">📞</span>{member.phone}
+                    </a>
+                    <a href={`mailto:${member.email}`} className="flex items-center gap-2 text-[13px] text-gray-700 no-underline hover:text-violet-700 transition-colors">
+                      <span className="w-5 text-center text-sm">✉️</span>{member.email}
+                    </a>
+                  </div>
+                  <a
+                    href={member.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-[#0A66C2] text-white px-4 py-2 rounded-full text-xs font-semibold no-underline self-start hover:bg-[#004182] transition-colors"
+                    data-testid={`link-linkedin-${member.name.replace(/\s+/g, "-").toLowerCase()}`}
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
+                    View LinkedIn Profile
+                  </a>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── FOOTER ── */}
+      <footer className="bg-gray-50 border-t border-gray-200 px-8 md:px-16 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
+            <img src={fmLogo} alt="Forvis Mazars" className="h-4 object-contain" />
+            <span className="text-gray-300 text-xs">×</span>
+            <img src={logoIcon} alt="Everperform" className="h-4 w-4 rounded-full object-cover" />
+            <span className="text-[13px] font-semibold text-gray-900">Everperform</span>
+          </div>
+          <div className="w-px h-4 bg-gray-200" />
+          <span className="text-xs text-gray-400">Intelligence engine: <span className="text-violet-700 font-semibold">Everperform AI</span></span>
+        </div>
+        <span className="text-[11px] text-gray-400">© 2026 Forvis Mazars. Unlisted page — for referred clients only.</span>
+      </footer>
+
+    </div>
+  );
+}
