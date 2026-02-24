@@ -378,15 +378,15 @@ export default function PartnersHowden() {
               >
                 <div className="flex items-center divide-x divide-white/20">
                   <div className="pr-4 text-center flex-1">
-                    <p className="text-2xl md:text-3xl font-bold text-white" style={{ fontFamily: "'DM Serif Display', serif" }}>70%*</p>
+                    <p className="text-2xl md:text-3xl font-bold text-white">70%*</p>
                     <p className="text-[10px] text-white/50 mt-0.5 leading-tight">of total business costs<br />are workforce-related</p>
                   </div>
                   <div className="px-4 text-center flex-1">
-                    <p className="text-2xl md:text-3xl font-bold text-white" style={{ fontFamily: "'DM Serif Display', serif" }}>70%*</p>
+                    <p className="text-2xl md:text-3xl font-bold text-white">70%*</p>
                     <p className="text-[10px] text-white/50 mt-0.5 leading-tight">of insurance spend<br />relates to your people</p>
                   </div>
                   <div className="pl-4 text-center flex-1">
-                    <p className="text-2xl md:text-3xl font-bold text-white" style={{ fontFamily: "'DM Serif Display', serif" }}>20yrs</p>
+                    <p className="text-2xl md:text-3xl font-bold text-white">20yrs</p>
                     <p className="text-[10px] text-white/50 mt-0.5 leading-tight">avg. experience across<br />Howden People Risk team</p>
                   </div>
                 </div>
