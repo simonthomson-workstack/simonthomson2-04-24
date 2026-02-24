@@ -143,11 +143,11 @@ export default function Pricing() {
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
                 Simple, transparent pricing
               </h1>
-              <p className="text-lg text-muted-foreground mb-8">
+              <p className="text-lg text-muted-foreground mb-5">
                 Choose the plan that fits your organisation. All plans include our core 
                 performance, wellbeing, and AI intelligence features.
               </p>
-              <div className="flex items-center justify-center gap-4" data-testid="billing-toggle">
+              <div className="flex items-center justify-center gap-3" data-testid="billing-toggle">
                 <span className={`text-sm font-medium transition-colors ${!isAnnual ? "text-foreground" : "text-muted-foreground"}`}>Monthly</span>
                 <button
                   onClick={() => setIsAnnual(!isAnnual)}
