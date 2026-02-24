@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import logoIcon from "@assets/image_1770743595788.png";
 import fmLogo from "@assets/Forvis-mazars-logo.svg_1771968822526.png";
 import fmBanner from "@assets/Forvis_Mazars_Banner_-Business_Services_page_top-1024x320_1771969855906.jpg";
+import psychosocialImg from "@assets/landing-page-picture-1_crop_1771971100035.jpeg";
 import gregPhoto from "@assets/Greg_Halse_LinkedIn_Image_1771970147379.jpg";
 import anthonyPhoto from "@assets/Anthony_Blaney_Profile_Pic_1771970147377.jpg";
 import indigenousBanner from "@assets/Forvis-Mazars-in-Australia-webpage-banner_1771970171819.png";
@@ -322,6 +323,14 @@ export default function PartnersForvisMazars1() {
               <p className="text-sm text-gray-700 leading-[1.75]">
                 Employers must identify and control all 17 psychosocial hazard categories defined by Comcare and Safe Work Australia. A structured, regulated assessment process is required — general engagement surveys do not meet this legal threshold. Organisations need a defensible evidence base and a documented remediation plan.
               </p>
+            </motion.div>
+            <motion.div variants={fadeUp} className="mt-6 rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+              <img
+                src={psychosocialImg}
+                alt="Psychosocial safety — the intersection of human wellbeing and workplace health"
+                className="w-full h-52 object-cover object-[center_30%]"
+                data-testid="img-psychosocial"
+              />
             </motion.div>
           </motion.div>
 
