@@ -703,9 +703,10 @@ export default function PartnersForvisMazars1() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.55, delay: i * 0.1 }}
-                className="bg-white border border-gray-200 rounded-3xl p-9 flex gap-8 items-start hover:shadow-[0_8px_32px_rgba(75,63,216,0.08)] hover:border-violet-200 transition-all"
+                className="relative bg-white border border-gray-200 rounded-3xl p-9 flex gap-8 items-start hover:shadow-[0_8px_32px_rgba(75,63,216,0.08)] hover:border-violet-200 transition-all"
                 data-testid={`card-team-${member.name.replace(/\s+/g, "-").toLowerCase()}`}
               >
+                <img src={fmLogo} alt="Forvis Mazars" className="absolute top-7 right-8 h-4 object-contain opacity-70" />
                 <div className="shrink-0 w-[110px] h-[110px] rounded-full border-2 border-gray-200 overflow-hidden bg-gray-100">
                   <img src={member.photo} alt={member.name} className="w-full h-full object-cover object-top" />
                 </div>
