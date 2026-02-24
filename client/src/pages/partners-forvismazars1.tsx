@@ -217,7 +217,7 @@ export default function PartnersForvisMazars1() {
             <span className="text-[13px] font-bold tracking-[0.15em] uppercase text-gray-900">Everperform</span>
           </a>
           <div className="w-px h-6 bg-gray-200" />
-          <img src={fmLogo} alt="Forvis Mazars" className="h-5 object-contain" />
+          <img src={fmLogo} alt="Forvis Mazars" className="h-7 object-contain" />
           <div className="hidden md:block w-px h-6 bg-gray-200" />
           <span className="hidden md:block text-xs font-semibold text-gray-500 tracking-tight">
             Partner page for <span className="text-gray-900">Forvis Mazars</span>
