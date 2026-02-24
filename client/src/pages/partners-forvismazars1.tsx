@@ -2,6 +2,7 @@ import { usePageMeta } from "@/hooks/use-page-meta";
 import { motion } from "framer-motion";
 import logoIcon from "@assets/image_1770743595788.png";
 import fmLogo from "@assets/Forvis-mazars-logo.svg_1771968822526.png";
+import fmBanner from "@assets/Forvis_Mazars_Banner_-Business_Services_page_top-1024x320_1771969855906.jpg";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -255,19 +256,27 @@ export default function PartnersForvisMazars1() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="hidden lg:grid grid-cols-2 gap-3"
+            className="hidden lg:flex flex-col gap-4"
           >
-            {[
-              { val: "17", label: "Psychosocial hazard categories assessed", bg: "bg-emerald-50 border-emerald-200/60", valColor: "text-emerald-500" },
-              { val: "WHS", label: "Safe Work Australia & Comcare aligned", bg: "bg-violet-50 border-violet-200/60", valColor: "text-violet-700" },
-              { val: "48h", label: "From survey deploy to first insights", bg: "bg-amber-50 border-amber-200/60", valColor: "text-amber-600" },
-              { val: "AI", label: "Everperform intelligence engine analysis", bg: "bg-blue-50 border-blue-200/60", valColor: "text-blue-500" },
-            ].map((card) => (
-              <div key={card.val} className={`${card.bg} border rounded-2xl p-5 flex flex-col gap-1.5`} data-testid={`card-hero-stat-${card.val}`}>
-                <div className={`text-[32px] font-extrabold leading-none tracking-[-0.04em] ${card.valColor}`}>{card.val}</div>
-                <div className="text-xs font-medium text-gray-500 leading-snug">{card.label}</div>
-              </div>
-            ))}
+            <img
+              src={fmBanner}
+              alt="Forvis Mazars team in discussion"
+              className="w-full h-52 object-cover rounded-2xl shadow-md"
+              data-testid="img-fm-banner"
+            />
+            <div className="grid grid-cols-2 gap-3">
+              {[
+                { val: "17", label: "Psychosocial hazard categories assessed", bg: "bg-emerald-50 border-emerald-200/60", valColor: "text-emerald-500" },
+                { val: "WHS", label: "Safe Work Australia & Comcare aligned", bg: "bg-violet-50 border-violet-200/60", valColor: "text-violet-700" },
+                { val: "48h", label: "From survey deploy to first insights", bg: "bg-amber-50 border-amber-200/60", valColor: "text-amber-600" },
+                { val: "AI", label: "Everperform intelligence engine analysis", bg: "bg-blue-50 border-blue-200/60", valColor: "text-blue-500" },
+              ].map((card) => (
+                <div key={card.val} className={`${card.bg} border rounded-2xl p-5 flex flex-col gap-1.5`} data-testid={`card-hero-stat-${card.val}`}>
+                  <div className={`text-[32px] font-extrabold leading-none tracking-[-0.04em] ${card.valColor}`}>{card.val}</div>
+                  <div className="text-xs font-medium text-gray-500 leading-snug">{card.label}</div>
+                </div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </section>
