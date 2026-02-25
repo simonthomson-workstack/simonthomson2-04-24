@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Everperform – Organisation Intelligence Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ep-purple: #6C47FF;
+    --ep-purple-light: #7B5CF5;
+    --ep-teal: #00B8AD;
+    --ep-amber: #E8950A;
+    --ep-red: #E53E5A;
+    --ep-green: #0DC48A;
+    --bg-deep: #F4F5FA;
+    --bg-card: rgba(255,255,255,0.9);
+    --bg-card-hover: rgba(255,255,255,1);
+    --border: rgba(0,0,0,0.07);
+    --border-light: rgba(0,0,0,0.1);
+    --text-primary: #1A1D2E;
+    --text-secondary: #5A607A;
+    --text-muted: #9298B0;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── BACKGROUND MESH ── */
+  .bg-mesh {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 50% at 10% 15%, rgba(108,71,255,0.08) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 40% at 90% 75%, rgba(0,184,173,0.07) 0%, transparent 65%),
+      radial-gradient(ellipse 30% 30% at 65% 5%, rgba(229,62,90,0.05) 0%, transparent 55%);
+  }
+  .bg-grid {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* ── WRAPPER ── */
+  .hero {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 48px 24px;
+    gap: 40px;
+  }
+
+  /* ── EYEBROW + HEADLINE ── */
+  .headline-block { text-align: center; max-width: 640px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--ep-teal);
+    border: 1px solid rgba(0,184,173,0.3); border-radius: 100px;
+    padding: 5px 14px; margin-bottom: 20px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--ep-teal); animation: pulse 2s ease infinite; }
+  h1 {
+    font-size: clamp(28px, 4vw, 44px); font-weight: 600; line-height: 1.15;
+    letter-spacing: -0.02em; color: var(--text-primary);
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  h1 span { color: var(--ep-purple); }
+  .subtitle {
+    margin-top: 14px; font-size: 16px; color: var(--text-secondary); line-height: 1.6;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  /* ── DASHBOARD SHELL ── */
+  .dashboard {
+    width: 100%; max-width: 1100px;
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(26,29,46,0.10), 0 4px 16px rgba(108,71,255,0.08), inset 0 1px 0 rgba(255,255,255,0.9);
+    animation: dashboardReveal 0.8s 0.3s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  /* ── TOP BAR ── */
+  .dash-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 22px;
+    border-bottom: 1px solid var(--border);
+    background: #fafbff;
+  }
+  .dash-logo { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+  .dash-logo-dot { width: 22px; height: 22px; border-radius: 6px; background: var(--ep-purple); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+  .dash-nav { display: flex; gap: 4px; }
+  .dash-nav a {
+    font-size: 12px; color: var(--text-secondary); padding: 5px 12px; border-radius: 6px;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .dash-nav a.active { color: var(--ep-purple); background: rgba(108,71,255,0.08); }
+  .dash-meta { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-muted); }
+
+  /* ── SCORE ROW ── */
+  .score-row {
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    gap: 1px; background: var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .score-cell {
+    background: #ffffff; padding: 18px 16px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .score-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .score-value { font-size: 26px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+  .score-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: 'DM Mono', monospace; font-size: 10px; padding: 2px 7px; border-radius: 100px; width: fit-content;
+  }
+  .badge-up { background: rgba(13,196,138,0.1); color: var(--ep-green); }
+  .badge-down { background: rgba(229,62,90,0.1); color: var(--ep-red); }
+  .badge-warn { background: rgba(232,149,10,0.1); color: var(--ep-amber); }
+  .badge-neutral { background: rgba(0,0,0,0.05); color: var(--text-secondary); }
+
+  /* ── MAIN GRID ── */
+  .dash-body { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--border); }
+
+  .dash-panel {
+    background: #ffffff; padding: 20px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .panel-title {
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--text-muted); display: flex; align-items: center; gap: 8px;
+  }
+  .panel-title::before { content: ''; width: 3px; height: 12px; border-radius: 2px; background: currentColor; }
+
+  /* ── RING CHART ── */
+  .ring-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ring-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .ring-wrap { position: relative; width: 68px; height: 68px; }
+  .ring-wrap svg { width: 68px; height: 68px; transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: rgba(0,0,0,0.07); stroke-width: 5; }
+  .ring-fill { fill: none; stroke-width: 5; stroke-linecap: round; transition: stroke-dashoffset 1.5s cubic-bezier(0.4,0,0.2,1); }
+  .ring-val {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 600;
+  }
+  .ring-name { font-size: 10px; color: var(--text-secondary); text-align: center; }
+
+  /* ── SIGNAL BARS ── */
+  .signal-list { display: flex; flex-direction: column; gap: 8px; }
+  .signal-row { display: flex; align-items: center; gap: 10px; }
+  .signal-label { font-size: 11px; color: var(--text-secondary); width: 90px; flex-shrink: 0; }
+  .signal-bar-wrap { flex: 1; height: 5px; background: rgba(0,0,0,0.07); border-radius: 3px; overflow: hidden; }
+  .signal-bar { height: 100%; border-radius: 3px; width: 0; transition: width 1.4s cubic-bezier(0.4,0,0.2,1); }
+  .signal-score { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-primary); width: 28px; text-align: right; }
+
+  /* ── RISK ALERTS ── */
+  .alert-list { display: flex; flex-direction: column; gap: 8px; }
+  .alert-card {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 12px; border-radius: 8px; border: 1px solid transparent;
+  }
+  .alert-card.red { background: rgba(255,77,106,0.07); border-color: rgba(255,77,106,0.2); }
+  .alert-card.amber { background: rgba(245,166,35,0.07); border-color: rgba(245,166,35,0.2); }
+  .alert-card.purple { background: rgba(108,71,255,0.07); border-color: rgba(108,71,255,0.2); }
+  .alert-dot { width: 7px; height: 7px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; }
+  .alert-dot.red { background: var(--ep-red); box-shadow: 0 0 6px var(--ep-red); }
+  .alert-dot.amber { background: var(--ep-amber); box-shadow: 0 0 6px var(--ep-amber); }
+  .alert-dot.purple { background: var(--ep-purple-light); box-shadow: 0 0 6px var(--ep-purple-light); }
+  .alert-title { font-size: 12px; font-weight: 500; line-height: 1.3; }
+  .alert-sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+  /* ── ACTION TRACKER ── */
+  .action-list { display: flex; flex-direction: column; gap: 6px; }
+  .action-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px; border-radius: 6px; background: rgba(0,0,0,0.025);
+  }
+  .action-check { width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 9px; }
+  .action-check.done { border-color: var(--ep-green); background: rgba(30,216,160,0.15); color: var(--ep-green); }
+  .action-check.open { border-color: rgba(0,0,0,0.2); color: transparent; }
+  .action-check.urgent { border-color: var(--ep-red); background: rgba(255,77,106,0.1); color: var(--ep-red); }
+  .action-text { flex: 1; font-size: 11px; color: var(--text-secondary); }
+  .action-text.done { text-decoration: line-through; color: var(--text-muted); }
+  .action-owner {
+    font-size: 10px; padding: 2px 7px; border-radius: 100px;
+    background: rgba(0,0,0,0.05); color: var(--text-muted);
+  }
+
+  /* ── BOTTOM BAR ── */
+  .dash-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 22px;
+    border-top: 1px solid var(--border);
+    background: #fafbff;
+  }
+  .footer-stat { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-muted); }
+  .footer-stat strong { color: var(--text-primary); }
+  .footer-pulse {
+    display: flex; align-items: center; gap: 5px;
+    font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ep-green);
+  }
+  .footer-pulse::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--ep-green); animation: pulse 1.5s ease infinite; }
+
+  /* ── ANIMATED TICKER ── */
+  .ticker-row {
+    border-top: 1px solid var(--border); overflow: hidden;
+    display: flex; align-items: center;
+    background: #fafbff;
+  }
+  .ticker-label {
+    flex-shrink: 0; padding: 8px 16px;
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    color: var(--ep-purple); text-transform: uppercase; letter-spacing: 0.1em;
+    border-right: 1px solid var(--border); background: rgba(108,71,255,0.06);
+  }
+  .ticker-inner { overflow: hidden; flex: 1; }
+  .ticker-track {
+    display: flex; gap: 48px;
+    animation: ticker 28s linear infinite;
+    white-space: nowrap; padding: 8px 24px;
+  }
+  .ticker-item {
+    font-size: 11px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px;
+  }
+  .ticker-item em { font-style: normal; font-weight: 500; }
+  .ticker-item .up { color: var(--ep-green); }
+  .ticker-item .dn { color: var(--ep-red); }
+  .ticker-item .wn { color: var(--ep-amber); }
+  .ep-score-block { display: flex; align-items: center; gap: 16px; padding: 6px 0; }
+  .ep-ring { position: relative; flex-shrink: 0; }
+  .ep-ring svg { width: 80px; height: 80px; transform: rotate(-90deg); }
+  .ep-ring-val {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 700; line-height: 1; color: var(--text-primary);
+  }
+  .ep-ring-val span { font-size: 9px; color: var(--text-muted); font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; }
+  .ep-details { flex: 1; }
+  .ep-bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+  .ep-bar-label { font-size: 10px; color: var(--text-muted); width: 72px; }
+  .ep-bar-outer { flex: 1; height: 4px; background: rgba(0,0,0,0.07); border-radius: 2px; overflow: hidden; }
+  .ep-bar-inner { height: 100%; border-radius: 2px; width: 0; transition: width 1.6s cubic-bezier(0.4,0,0.2,1); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes dashboardReveal { from { opacity: 0; transform: translateY(32px) scale(0.97); } to { opacity: 1; transform: none; } }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes countUp { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes shimmer { 0% { background-position: -200px 0; } 100% { background-position: 200px 0; } }
+
+  /* Floating particle dots */
+  .particle {
+    position: fixed; border-radius: 50%; pointer-events: none; z-index: 0;
+    animation: floatParticle linear infinite;
+  }
+  @keyframes floatParticle {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-20vh) scale(1); opacity: 0; }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .score-row { grid-template-columns: repeat(3, 1fr); }
+    .dash-body { grid-template-columns: 1fr; }
+    .ring-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background -->
+<div class="bg-mesh"></div>
+<div class="bg-grid"></div>
+
+<!-- Floating particles generated by JS -->
+<div id="particles"></div>
+
+<section class="hero">
+
+  <div class="headline-block">
+    <div class="eyebrow">Organisation Intelligence Platform</div>
+    <h1>Every signal. Every person.<br><span>One living view.</span></h1>
+    <p class="subtitle">Everperform turns anonymous noise into transparent, accountable action — surfacing what matters before it becomes a problem.</p>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="dashboard">
+
+    <!-- Top Bar -->
+    <div class="dash-topbar">
+      <div class="dash-logo">
+        <div class="dash-logo-dot">E</div>
+        EVERPERFORM
+      </div>
+      <nav class="dash-nav">
+        <a href="#" class="active">Overview</a>
+        <a href="#">Teams</a>
+        <a href="#">Reports</a>
+        <a href="#">Actions</a>
+      </nav>
+      <div class="dash-meta" id="live-time">Live · <span id="clock"></span></div>
+    </div>
+
+    <!-- Score Row -->
+    <div class="score-row">
+      <div class="score-cell">
+        <div class="score-label">EP Score</div>
+        <div class="score-value" style="color: var(--ep-purple);" id="ep-score">0</div>
+        <div class="score-badge badge-up">↑ 3pts</div>
+      </div>
+      <div class="score-cell">
+        <div class="score-label">Safety</div>
+        <div class="score-value" id="safety-score" style="color: var(--ep-teal);">0</div>
+        <div class="score-badge badge-up">↑ 1%</div>
+      </div>
+      <div class="score-cell">
+        <div class="score-label">Wellbeing</div>
+        <div class="score-value" id="wb-score" style="color: var(--ep-green);">0</div>
+        <div class="score-badge badge-down">↓ 2%</div>
+      </div>
+      <div class="score-cell">
+        <div class="score-label">Engagement</div>
+        <div class="score-value" id="eng-score">0</div>
+        <div class="score-badge badge-neutral">→ 0%</div>
+      </div>
+      <div class="score-cell">
+        <div class="score-label">Compliance</div>
+        <div class="score-value" id="comp-score">0</div>
+        <div class="score-badge badge-up">↑ 2%</div>
+      </div>
+      <div class="score-cell">
+        <div class="score-label">People at Risk</div>
+        <div class="score-value" style="color: var(--ep-red);" id="risk-count">0</div>
+        <div class="score-badge badge-warn">⚑ 3 unmanaged</div>
+      </div>
+    </div>
+
+    <!-- Main Body -->
+    <div class="dash-body">
+
+      <!-- Panel 1: Score Rings -->
+      <div class="dash-panel">
+        <div class="panel-title" style="color: var(--ep-purple);">Dimension Scores</div>
+
+        <!-- EP Score Feature -->
+        <div class="ep-score-block">
+          <div class="ep-ring">
+            <svg viewBox="0 0 80 80">
+              <circle class="ring-bg" cx="40" cy="40" r="32" stroke="rgba(0,0,0,0.08)"/>
+              <circle id="ep-ring-fill" class="ring-fill" cx="40" cy="40" r="32"
+                stroke="url(#epGrad)" stroke-dasharray="201" stroke-dashoffset="201"/>
+              <defs>
+                <linearGradient id="epGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#6C47FF"/>
+                  <stop offset="100%" stop-color="#00B8AD"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="ep-ring-val"><strong id="ep-ring-val">0</strong><span>EP Score</span></div>
+          </div>
+          <div class="ep-details">
+            <div class="ep-bar-row">
+              <div class="ep-bar-label">Safety</div>
+              <div class="ep-bar-outer"><div class="ep-bar-inner" id="bar-safety" style="background: var(--ep-teal);"></div></div>
+              <div class="signal-score" id="bar-safety-val">0</div>
+            </div>
+            <div class="ep-bar-row">
+              <div class="ep-bar-label">Wellbeing</div>
+              <div class="ep-bar-outer"><div class="ep-bar-inner" id="bar-wb" style="background: var(--ep-green);"></div></div>
+              <div class="signal-score" id="bar-wb-val">0</div>
+            </div>
+            <div class="ep-bar-row">
+              <div class="ep-bar-label">Engagement</div>
+              <div class="ep-bar-outer"><div class="ep-bar-inner" id="bar-eng" style="background: var(--ep-purple-light);"></div></div>
+              <div class="signal-score" id="bar-eng-val">0</div>
+            </div>
+            <div class="ep-bar-row">
+              <div class="ep-bar-label">Performance</div>
+              <div class="ep-bar-outer"><div class="ep-bar-inner" id="bar-perf" style="background: var(--ep-amber);"></div></div>
+              <div class="signal-score" id="bar-perf-val">0</div>
+            </div>
+            <div class="ep-bar-row">
+              <div class="ep-bar-label">Compliance</div>
+              <div class="ep-bar-outer"><div class="ep-bar-inner" id="bar-comp" style="background: #A0C4FF;"></div></div>
+              <div class="signal-score" id="bar-comp-val">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Signal Distribution -->
+        <div>
+          <div class="panel-title" style="color: var(--ep-teal); margin-bottom: 12px;">Pulse Participation</div>
+          <div class="signal-list">
+            <div class="signal-row">
+              <div class="signal-label">Leadership</div>
+              <div class="signal-bar-wrap"><div class="signal-bar" id="sig1" style="background: var(--ep-purple-light);"></div></div>
+              <div class="signal-score">91%</div>
+            </div>
+            <div class="signal-row">
+              <div class="signal-label">Engineering</div>
+              <div class="signal-bar-wrap"><div class="signal-bar" id="sig2" style="background: var(--ep-teal);"></div></div>
+              <div class="signal-score">83%</div>
+            </div>
+            <div class="signal-row">
+              <div class="signal-label">Sales</div>
+              <div class="signal-bar-wrap"><div class="signal-bar" id="sig3" style="background: var(--ep-green);"></div></div>
+              <div class="signal-score">78%</div>
+            </div>
+            <div class="signal-row">
+              <div class="signal-label">Operations</div>
+              <div class="signal-bar-wrap"><div class="signal-bar" id="sig4" style="background: var(--ep-amber);"></div></div>
+              <div class="signal-score">65%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Risk & Psychosocial -->
+      <div class="dash-panel">
+        <div class="panel-title" style="color: var(--ep-red);">Active Risk Signals</div>
+        <div class="alert-list">
+          <div class="alert-card red" style="animation: fadeUp 0.5s 0.9s ease both; opacity: 0;">
+            <div class="alert-dot red"></div>
+            <div>
+              <div class="alert-title">Declining Wellbeing · 4 employees</div>
+              <div class="alert-sub">Scores dropped &gt;10pts over 3 check-ins — Team Ops</div>
+            </div>
+          </div>
+          <div class="alert-card red" style="animation: fadeUp 0.5s 1.0s ease both; opacity: 0;">
+            <div class="alert-dot red"></div>
+            <div>
+              <div class="alert-title">Psychosocial Hazard Flagged</div>
+              <div class="alert-sub">Workload &amp; Role Clarity · SafeWork threshold breached</div>
+            </div>
+          </div>
+          <div class="alert-card amber" style="animation: fadeUp 0.5s 1.1s ease both; opacity: 0;">
+            <div class="alert-dot amber"></div>
+            <div>
+              <div class="alert-title">Skill Gap Detected · Backend</div>
+              <div class="alert-sub">Capacity constraint · Sprint delivery at risk</div>
+            </div>
+          </div>
+          <div class="alert-card amber" style="animation: fadeUp 0.5s 1.2s ease both; opacity: 0;">
+            <div class="alert-dot amber"></div>
+            <div>
+              <div class="alert-title">3 Members on Leave Next Week</div>
+              <div class="alert-sub">No cover assigned · Engagement Ops team</div>
+            </div>
+          </div>
+          <div class="alert-card purple" style="animation: fadeUp 0.5s 1.3s ease both; opacity: 0;">
+            <div class="alert-dot purple"></div>
+            <div>
+              <div class="alert-title">Positive Trend · Code Quality ↑5%</div>
+              <div class="alert-sub">Digital Experience team · 3rd consecutive week</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unmanaged Items -->
+        <div>
+          <div class="panel-title" style="color: var(--ep-amber); margin-bottom: 10px;">Unmanaged Items</div>
+          <div style="display: flex; gap: 10px;">
+            <div style="flex: 1; text-align: center; padding: 12px 8px; border-radius: 8px; background: rgba(229,62,90,0.06); border: 1px solid rgba(229,62,90,0.15);">
+              <div style="font-size: 22px; font-weight: 700; color: var(--ep-red);" id="unmanaged-count">0</div>
+              <div style="font-size: 10px; color: var(--text-muted); margin-top: 3px;">High Risk<br>Unaddressed</div>
+            </div>
+            <div style="flex: 1; text-align: center; padding: 12px 8px; border-radius: 8px; background: rgba(232,149,10,0.06); border: 1px solid rgba(232,149,10,0.15);">
+              <div style="font-size: 22px; font-weight: 700; color: var(--ep-amber);" id="overdue-count">0</div>
+              <div style="font-size: 10px; color: var(--text-muted); margin-top: 3px;">Actions<br>Overdue</div>
+            </div>
+            <div style="flex: 1; text-align: center; padding: 12px 8px; border-radius: 8px; background: rgba(108,71,255,0.06); border: 1px solid rgba(108,71,255,0.15);">
+              <div style="font-size: 22px; font-weight: 700; color: var(--ep-purple);" id="signals-count">0</div>
+              <div style="font-size: 10px; color: var(--text-muted); margin-top: 3px;">Signals<br>Generated</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: Action Tracker -->
+      <div class="dash-panel">
+        <div class="panel-title" style="color: var(--ep-green);">Action Tracker</div>
+
+        <!-- Progress summary -->
+        <div style="display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 10px; background: rgba(13,196,138,0.05); border: 1px solid rgba(13,196,138,0.15);">
+          <div style="text-align: center;">
+            <div style="font-size: 28px; font-weight: 700; color: var(--ep-green); line-height: 1;" id="actions-done">0</div>
+            <div style="font-size: 9px; color: var(--text-muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.08em;">Completed</div>
+          </div>
+          <div style="flex: 1;">
+            <div style="display: flex; justify-content: space-between; font-size: 10px; color: var(--text-muted); margin-bottom: 6px;">
+              <span>Progress this period</span>
+              <span id="actions-pct">0%</span>
+            </div>
+            <div style="height: 8px; background: rgba(0,0,0,0.07); border-radius: 4px; overflow: hidden;">
+              <div id="actions-bar" style="height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, #1ED8A0, #6C47FF); transition: width 1.8s cubic-bezier(0.4,0,0.2,1);"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 10px; color: var(--text-muted); margin-top: 5px;">
+              <span id="actions-open">0 open</span>
+              <span id="actions-total">of 0 total</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action items -->
+        <div class="action-list">
+          <div class="action-row">
+            <div class="action-check done">✓</div>
+            <div class="action-text done">Check-in with declining wellbeing cohort</div>
+            <div class="action-owner">Sarah J</div>
+          </div>
+          <div class="action-row">
+            <div class="action-check done">✓</div>
+            <div class="action-text done">Redistribute backend workload — sprint 42</div>
+            <div class="action-owner">Dev Team</div>
+          </div>
+          <div class="action-row">
+            <div class="action-check urgent">!</div>
+            <div class="action-text" style="color: var(--ep-red);">Address psychosocial flags · Ops team</div>
+            <div class="action-owner" style="color: var(--ep-red);">Overdue</div>
+          </div>
+          <div class="action-row">
+            <div class="action-check open"></div>
+            <div class="action-text">Schedule cover for upcoming leave</div>
+            <div class="action-owner">HR</div>
+          </div>
+          <div class="action-row">
+            <div class="action-check open"></div>
+            <div class="action-text">Role clarity workshop · Ops</div>
+            <div class="action-owner">L&D</div>
+          </div>
+          <div class="action-row">
+            <div class="action-check open"></div>
+            <div class="action-text">Pulse response rate — remind Sales</div>
+            <div class="action-owner">Manager</div>
+          </div>
+        </div>
+
+        <!-- Speed indicator -->
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 8px; background: rgba(0,0,0,0.03); border: 1px solid var(--border);">
+          <div style="font-size: 11px; color: var(--text-secondary);">Avg. action resolution</div>
+          <div style="font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; color: var(--ep-amber);">4.2 days</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Ticker -->
+    <div class="ticker-row">
+      <div class="ticker-label">Live signals</div>
+      <div class="ticker-inner">
+        <div class="ticker-track" id="ticker">
+          <!-- Duplicated for seamless loop -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="dash-footer">
+      <div style="display: flex; gap: 24px;">
+        <div class="footer-stat"><strong>265</strong> Signals this period</div>
+        <div class="footer-stat"><strong>83%</strong> Pulse participation</div>
+        <div class="footer-stat"><strong>34</strong> people across 5 teams</div>
+      </div>
+      <div class="footer-pulse">All systems live</div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  // ── Clock ──
+  function updateClock() {
+    const now = new Date();
+    document.getElementById('clock').textContent =
+      now.toLocaleTimeString('en-AU', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  // ── Animated count-up ──
+  function countTo(id, target, duration = 1400, suffix = '') {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const start = performance.now();
+    function update(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(eased * target) + suffix;
+      if (p < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  // ── Ring fill ──
+  function fillRing(id, pct, circumference = 201) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    setTimeout(() => {
+      el.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(0.4,0,0.2,1)';
+      el.style.strokeDashoffset = circumference - (circumference * pct / 100);
+    }, 200);
+  }
+
+  // ── Bar fill ──
+  function fillBar(id, pct) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    setTimeout(() => { el.style.width = pct + '%'; }, 300);
+  }
+
+  // ── Init animations on load ──
+  window.addEventListener('load', () => {
+    // Score numbers
+    setTimeout(() => {
+      countTo('ep-score', 79, 1400);
+      countTo('ep-ring-val', 79, 1400);
+      countTo('safety-score', 88, 1400);
+      countTo('wb-score', 77, 1400);
+      countTo('eng-score', 82, 1400);
+      countTo('comp-score', 91, 1400);
+      countTo('risk-count', 4, 1000);
+      countTo('unmanaged-count', 3, 900);
+      countTo('overdue-count', 7, 1100);
+      countTo('signals-count', 265, 1600);
+      countTo('actions-done', 9, 1200);
+      countTo('actions-pct', 35, 1200, '%');
+
+      // Open/total
+      setTimeout(() => {
+        document.getElementById('actions-open').textContent = '17 open';
+        document.getElementById('actions-total').textContent = 'of 26 total';
+      }, 1400);
+    }, 400);
+
+    // EP ring
+    fillRing('ep-ring-fill', 79, 201);
+
+    // Dimension bars
+    fillBar('bar-safety', 88); document.getElementById('bar-safety-val').textContent = '88';
+    fillBar('bar-wb', 77);     document.getElementById('bar-wb-val').textContent = '77';
+    fillBar('bar-eng', 82);    document.getElementById('bar-eng-val').textContent = '82';
+    fillBar('bar-perf', 74);   document.getElementById('bar-perf-val').textContent = '74';
+    fillBar('bar-comp', 91);   document.getElementById('bar-comp-val').textContent = '91';
+
+    // Signal bars
+    fillBar('sig1', 91);
+    fillBar('sig2', 83);
+    fillBar('sig3', 78);
+    fillBar('sig4', 65);
+
+    // Actions progress bar
+    setTimeout(() => {
+      document.getElementById('actions-bar').style.width = '35%';
+    }, 300);
+  });
+
+  // ── Ticker ──
+  const tickerItems = [
+    { text: 'Wellbeing score', team: 'Ops Team', change: '↓ 8pts', cls: 'dn' },
+    { text: 'Pulse completed', team: 'Engineering', change: '↑ 94%', cls: 'up' },
+    { text: 'Psychosocial flag raised', team: 'Ops', change: '! Workload', cls: 'wn' },
+    { text: 'Action resolved', team: 'Digital Experience', change: '✓ Done', cls: 'up' },
+    { text: 'Code quality', team: 'Dev', change: '↑ 5%', cls: 'up' },
+    { text: 'High risk employee', team: 'Finance', change: '⚑ Alert', cls: 'dn' },
+    { text: 'EP Score updated', team: 'Company', change: '79 (+3)', cls: 'up' },
+    { text: 'Skills gap detected', team: 'Backend', change: '! Review', cls: 'wn' },
+    { text: 'Performance signals', team: 'Sales', change: '265 total', cls: 'up' },
+    { text: 'Compliance score', team: 'All Teams', change: '↑ 91', cls: 'up' },
+  ];
+
+  const track = document.getElementById('ticker');
+  // Double for seamless loop
+  [...tickerItems, ...tickerItems].forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'ticker-item';
+    div.innerHTML = `${item.team} · <em>${item.text}</em> <span class="${item.cls}">${item.change}</span>`;
+    track.appendChild(div);
+  });
+
+  // ── Floating particles ──
+  const particleContainer = document.getElementById('particles');
+  const colors = ['rgba(108,71,255,0.3)', 'rgba(0,184,173,0.25)', 'rgba(13,196,138,0.25)', 'rgba(229,62,90,0.2)', 'rgba(232,149,10,0.2)'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 2;
+    const left = Math.random() * 100;
+    const delay = Math.random() * 20;
+    const duration = Math.random() * 15 + 12;
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    p.style.cssText = `
+      width: ${size}px; height: ${size}px;
+      left: ${left}%;
+      background: ${color};
+      animation-duration: ${duration}s;
+      animation-delay: ${delay}s;
+    `;
+    particleContainer.appendChild(p);
+  }
+
+  // ── Loop scores gently to simulate live data ──
+  function randomNudge(id, base, range) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const val = base + Math.round((Math.random() - 0.5) * range);
+    let current = parseInt(el.textContent) || base;
+    const steps = 20;
+    let step = 0;
+    const diff = val - current;
+    const interval = setInterval(() => {
+      step++;
+      el.textContent = Math.round(current + diff * (step / steps));
+      if (step >= steps) clearInterval(interval);
+    }, 60);
+  }
+
+  // Gentle live nudges every 8 seconds
+  setInterval(() => {
+    randomNudge('wb-score', 77, 4);
+    randomNudge('eng-score', 82, 3);
+    randomNudge('signals-count', 265, 8);
+  }, 8000);
+
+</script>
+</body>
+</html>
