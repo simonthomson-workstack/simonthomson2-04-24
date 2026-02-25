@@ -148,10 +148,10 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="hidden md:block absolute top-[-80px] w-[1080px] origin-top-right z-0
-              right-[-200px] scale-[0.55]
-              min-[900px]:right-[-160px] min-[900px]:scale-[0.6]
-              lg:right-[-120px] lg:scale-[0.7]
-              min-[1200px]:right-[-100px] min-[1200px]:scale-[0.78]
+              right-[-380px] scale-[0.5]
+              min-[900px]:right-[-340px] min-[900px]:scale-[0.55]
+              lg:right-[-280px] lg:scale-[0.6]
+              min-[1200px]:right-[-200px] min-[1200px]:scale-[0.7]
               min-[1440px]:right-[-80px] min-[1440px]:scale-[0.88]
               2xl:right-[-120px] 2xl:scale-100"
             data-testid="demo-preview"
