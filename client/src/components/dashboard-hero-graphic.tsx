@@ -55,7 +55,7 @@ function EPRing({ value, active, resetKey = 0 }: { value: number; active: boolea
   const display = useCountUp(value, 1400, active, "", resetKey);
   return (
     <div style={{ position: "relative", flexShrink: 0 }}>
-      <svg viewBox="0 0 80 80" style={{ width: 96, height: 96, transform: "rotate(-90deg)" }}>
+      <svg viewBox="0 0 80 80" style={{ width: 120, height: 120, transform: "rotate(-90deg)" }}>
         <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(0,0,0,0.08)" strokeWidth={5} />
         <circle cx="40" cy="40" r="32" fill="none" stroke="url(#epGradHero)" strokeWidth={5} strokeLinecap="round"
           strokeDasharray={circumference} strokeDashoffset={offset}
@@ -68,8 +68,8 @@ function EPRing({ value, active, resetKey = 0 }: { value: number; active: boolea
         </defs>
       </svg>
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-        <strong style={{ fontSize: 24, fontWeight: 700, lineHeight: 1, color: TEXT_PRIMARY }}>{display}</strong>
-        <span style={{ fontSize: 9, color: TEXT_MUTED, fontWeight: 400, letterSpacing: "0.06em", textTransform: "uppercase" }}>EP Score</span>
+        <strong style={{ fontSize: 30, fontWeight: 700, lineHeight: 1, color: TEXT_PRIMARY }}>{display}</strong>
+        <span style={{ fontSize: 10, color: TEXT_MUTED, fontWeight: 400, letterSpacing: "0.06em", textTransform: "uppercase" }}>EP Score</span>
       </div>
     </div>
   );
