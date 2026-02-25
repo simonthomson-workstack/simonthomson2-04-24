@@ -54,13 +54,13 @@ export function HeroSection() {
               transition={{ duration: 0.6 }}
               className="mb-6"
             >
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-medium tracking-[0.1em] uppercase border" style={{
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-medium tracking-[0.1em] uppercase" style={{
                 fontFamily: "'DM Mono', monospace",
-                color: "#00B8AD",
-                borderColor: "rgba(0,184,173,0.3)",
+                color: "#ffffff",
+                background: "#6C47FF",
               }}>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00B8AD] animate-pulse" />
-                Organisation Intelligence Platform
+                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                The AI-powered workforce intelligence platform
               </span>
             </motion.div>
 
