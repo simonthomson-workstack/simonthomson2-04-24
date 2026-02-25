@@ -46,7 +46,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="mb-8 -mt-[50px]"
+              className="mb-8 -mt-[10px] md:-mt-[50px]"
             >
               <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-[12px] font-medium tracking-[0.1em] uppercase" style={{
                 fontFamily: "'DM Mono', monospace",
