@@ -307,110 +307,22 @@ export default function PartnersForvisMazars1() {
         </div>
       </section>
 
-      {/* ── 6-STEP PROGRAM ── */}
-      <section id="program" className="bg-gray-50 border-y border-gray-200 px-8 md:px-16 py-20">
+      {/* ── PROGRAMME OF WORKS ── */}
+      <section id="program" className="bg-white px-8 md:px-16 py-20" data-testid="section-fm1-journey">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 mb-14 items-end">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
               <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-violet-700 mb-3.5">
-                Forvis Mazars Program of Works
+                Forvis Mazars Programme of Works
               </motion.p>
               <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold text-gray-950 tracking-tight leading-[1.1]">
-                A structured path from risk to resilience.
+                From Scoping to Sustained Outcomes
               </motion.h2>
             </motion.div>
             <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55 }} className="text-sm text-gray-500 leading-[1.75]">
-              Our six-step engagement model takes your organisation from initial consultation through to ongoing capability and culture. Steps marked <strong className="text-violet-700">EP</strong> are powered by the Everperform Intelligence Engine.
+              A structured six-step engagement that combines Forvis Mazars advisory expertise with Everperform's real-time intelligence — giving your organisation clarity on where to act and confidence that the work is having impact. Steps marked <strong className="text-violet-700">EP</strong> are powered by the Everperform Intelligence Engine.
             </motion.p>
           </div>
-
-          <div className="relative grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {/* Track line (behind everything) */}
-            <div className="absolute top-[22px] left-[36px] right-[36px] h-px bg-gray-200 hidden lg:block" />
-            {/* Animated fill line */}
-            <motion.div
-              className="absolute top-[22px] left-[36px] right-[36px] h-px hidden lg:block origin-left"
-              style={{ background: "linear-gradient(to right, #a78bfa, #7c3aed, #4b3fd8, #60a5fa)" }}
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.6, ease: [0.25, 0.46, 0.45, 0.94], delay: 0.2 }}
-            />
-            {/* Chevron arrows centred in each gap */}
-            {[0,1,2,3,4].map((i) => (
-              <div
-                key={i}
-                className="absolute hidden lg:flex items-center justify-center"
-                style={{ top: "14px", left: `calc(${(i + 1) / 6 * 100}% - 6px)` }}
-              >
-                <svg width="12" height="16" viewBox="0 0 12 16" fill="none">
-                  <path d="M3 3L9 8L3 13" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </div>
-            ))}
-            {steps.map((step, i) => (
-              <motion.div
-                key={step.num}
-                initial={{ opacity: 0, y: 32 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                whileHover={{ y: -5, transition: { duration: 0.2 } }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.15 + i * 0.12 }}
-                className={`relative z-10 flex flex-col items-center text-center px-4 py-6 rounded-2xl border cursor-default overflow-hidden ${
-                  step.ep
-                    ? "bg-violet-50 border-violet-300/60 shadow-[0_2px_16px_rgba(124,58,237,0.07)]"
-                    : "bg-white border-gray-200"
-                }`}
-                data-testid={`card-step-${step.num}`}
-              >
-                {/* Top accent bar */}
-                <div className={`absolute top-0 inset-x-0 h-[3px] ${step.ep ? "bg-gradient-to-r from-violet-500 to-indigo-400" : "bg-gray-100"}`} />
-
-                {/* Step number circle */}
-                <div className={`relative w-11 h-11 rounded-full flex items-center justify-center text-[15px] font-bold mb-3.5 border ${
-                  step.ep ? "bg-violet-700 text-white border-violet-700" : "bg-gray-100 border-gray-200 text-gray-900"
-                }`}>
-                  {/* Pulse ring for EP steps */}
-                  {step.ep && (
-                    <motion.div
-                      className="absolute inset-0 rounded-full bg-violet-400/40"
-                      animate={{ scale: [1, 1.7], opacity: [0.5, 0] }}
-                      transition={{ duration: 2, repeat: Infinity, ease: "easeOut", delay: i * 0.35 }}
-                    />
-                  )}
-                  {step.num}
-                  {step.ep && (
-                    <span className="absolute -bottom-1.5 -right-1.5 bg-violet-700 text-white text-[7px] font-bold tracking-wide px-1 py-0.5 rounded-sm leading-none">EP</span>
-                  )}
-                </div>
-
-                <p className={`text-xs font-bold mb-2 tracking-[0.01em] ${step.ep ? "text-violet-700" : "text-gray-900"}`}>{step.title}</p>
-                <p className="text-[11px] text-gray-500 leading-[1.6]">{step.desc}</p>
-                {step.tag && (
-                  <span className="inline-block mt-auto pt-2.5 text-[9px] font-bold tracking-[0.06em] uppercase text-violet-700 bg-violet-100 px-2 py-1 rounded">
-                    {step.tag}
-                  </span>
-                )}
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── ENGAGEMENT JOURNEY (5-STEP) ── */}
-      <section id="journey" className="bg-white px-8 md:px-16 py-20" data-testid="section-fm1-journey">
-        <div className="max-w-6xl mx-auto">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="mb-14">
-            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-gray-400 mb-3">
-              Our Programme of Works
-            </motion.p>
-            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold text-gray-950 tracking-tight leading-[1.1] mb-3">
-              From Scoping to Sustained Outcomes
-            </motion.h2>
-            <motion.p variants={fadeUp} className="text-sm text-gray-500 max-w-[700px] leading-[1.75]">
-              A structured, five-stage engagement that combines Forvis Mazars advisory expertise with Everperform's real-time intelligence — giving your organisation clarity on where to act and confidence that the work is having impact.
-            </motion.p>
-          </motion.div>
 
           <motion.div
             className="relative"
@@ -418,50 +330,69 @@ export default function PartnersForvisMazars1() {
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
           >
-            <div className="hidden md:block absolute top-[26px] left-[10%] right-[10%] h-[2px] bg-gray-200 z-0" />
+            <div className="hidden lg:block absolute top-[26px] left-[8%] right-[8%] h-[2px] bg-gray-200 z-0" />
             <motion.div
-              className="hidden md:block absolute top-[26px] left-[10%] right-[10%] h-[2px] z-[1] origin-left"
-              style={{ background: "linear-gradient(to right, #0057B8, #7c3aed, #10b981, #f59e0b, #0ea5e9)" }}
+              className="hidden lg:block absolute top-[26px] left-[8%] right-[8%] h-[2px] z-[1] origin-left"
+              style={{ background: "linear-gradient(to right, #0057B8, #7c3aed, #10b981, #f59e0b, #0ea5e9, #7c3aed)" }}
               initial={{ scaleX: 0 }}
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 2, ease: "easeInOut" }}
             />
 
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-6 relative z-10">
-              {[
-                { step: 1, label: "Scope & Consult", owner: "Forvis Mazars Led", color: "bg-[#0057B8]", ownerBg: "bg-blue-50 text-[#0057B8]", desc: "Understanding your organisation, culture, strategic context, and current psychosocial challenges." },
-                { step: 2, label: "Assess & Measure", owner: "Everperform Deployed", color: "bg-violet-600", ownerBg: "bg-violet-50 text-violet-700", desc: "Forvis Mazars and Everperform codesign a tailored pulse programme aligned to your organisational priorities — covering 17 hazard dimensions with named attribution." },
-                { step: 3, label: "Insights & Priority", owner: "Joint Analysis", color: "bg-emerald-600", ownerBg: "bg-emerald-50 text-emerald-700", desc: "Intelligence Engine surfaces risk heatmaps and individual signals. FM translates into priority action plan." },
-                { step: 4, label: "Programme Delivery", owner: "Forvis Mazars Led", color: "bg-amber-600", ownerBg: "bg-amber-50 text-amber-700", desc: "Targeted interventions: leadership development, policy reform, change management, cultural alignment." },
-                { step: 5, label: "Review & Sustain", owner: "Everperform Monitors", color: "bg-sky-500", ownerBg: "bg-sky-50 text-sky-700", desc: "Tailored pulse surveys, quarterly assessments, live dashboard, progress tracking, programme adjustment." },
-              ].map((step, i) => (
-                <motion.div
-                  key={step.step}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-100px" }}
-                  transition={{ duration: 0.5, delay: i * 0.35 }}
-                >
-                  <div className="flex flex-col items-center text-center" data-testid={`card-journey-step-${step.step}`}>
-                    <motion.div
-                      className={`w-[52px] h-[52px] rounded-full ${step.color} text-white text-lg font-bold flex items-center justify-center mb-3 shadow-md`}
-                      initial={{ scale: 0.6, opacity: 0.3 }}
-                      whileInView={{ scale: 1, opacity: 1 }}
-                      viewport={{ once: true, margin: "-100px" }}
-                      transition={{ duration: 0.4, delay: i * 0.35 + 0.2, type: "spring", stiffness: 300, damping: 15 }}
-                      whileHover={{ scale: 1.1 }}
-                    >
-                      {step.step}
-                    </motion.div>
-                    <span className={`text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-full mb-2 ${step.ownerBg}`}>
-                      {step.owner}
-                    </span>
-                    <h3 className="text-sm font-bold text-gray-900 mb-1.5">{step.label}</h3>
-                    <p className="text-xs text-gray-500 leading-relaxed">{step.desc}</p>
-                  </div>
-                </motion.div>
-              ))}
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 relative z-10">
+              {steps.map((step, i) => {
+                const colors = [
+                  { circle: "bg-[#0057B8]", owner: "bg-blue-50 text-[#0057B8]", ownerLabel: "Forvis Mazars Led" },
+                  { circle: "bg-violet-600", owner: "bg-violet-50 text-violet-700", ownerLabel: "Everperform Deployed" },
+                  { circle: "bg-emerald-600", owner: "bg-emerald-50 text-emerald-700", ownerLabel: "Joint Analysis" },
+                  { circle: "bg-amber-600", owner: "bg-amber-50 text-amber-700", ownerLabel: "Forvis Mazars Led" },
+                  { circle: "bg-sky-500", owner: "bg-sky-50 text-sky-700", ownerLabel: "Everperform Monitors" },
+                  { circle: "bg-violet-700", owner: "bg-violet-50 text-violet-700", ownerLabel: "Capability Building" },
+                ][i];
+                return (
+                  <motion.div
+                    key={step.num}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-100px" }}
+                    transition={{ duration: 0.5, delay: i * 0.25 }}
+                  >
+                    <div className="flex flex-col items-center text-center" data-testid={`card-step-${step.num}`}>
+                      <motion.div
+                        className={`relative w-[52px] h-[52px] rounded-full ${colors.circle} text-white text-lg font-bold flex items-center justify-center mb-3 shadow-md`}
+                        initial={{ scale: 0.6, opacity: 0.3 }}
+                        whileInView={{ scale: 1, opacity: 1 }}
+                        viewport={{ once: true, margin: "-100px" }}
+                        transition={{ duration: 0.4, delay: i * 0.25 + 0.2, type: "spring", stiffness: 300, damping: 15 }}
+                        whileHover={{ scale: 1.1 }}
+                      >
+                        {step.ep && (
+                          <motion.div
+                            className="absolute inset-0 rounded-full bg-violet-400/40"
+                            animate={{ scale: [1, 1.7], opacity: [0.5, 0] }}
+                            transition={{ duration: 2, repeat: Infinity, ease: "easeOut", delay: i * 0.35 }}
+                          />
+                        )}
+                        {step.num}
+                        {step.ep && (
+                          <span className="absolute -bottom-1.5 -right-1.5 bg-violet-700 text-white text-[7px] font-bold tracking-wide px-1 py-0.5 rounded-sm leading-none">EP</span>
+                        )}
+                      </motion.div>
+                      <span className={`text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-full mb-2 ${colors.owner}`}>
+                        {colors.ownerLabel}
+                      </span>
+                      <h3 className="text-sm font-bold text-gray-900 mb-1.5">{step.title}</h3>
+                      <p className="text-[11px] text-gray-500 leading-[1.6]">{step.desc}</p>
+                      {step.tag && (
+                        <span className="inline-block mt-auto pt-2.5 text-[9px] font-bold tracking-[0.06em] uppercase text-violet-700 bg-violet-100 px-2 py-1 rounded">
+                          {step.tag}
+                        </span>
+                      )}
+                    </div>
+                  </motion.div>
+                );
+              })}
             </div>
           </motion.div>
         </div>
