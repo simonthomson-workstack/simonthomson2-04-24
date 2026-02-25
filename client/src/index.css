@@ -858,15 +858,15 @@
     overflow: hidden;
   }
 
-  .text-glimmer-purple {
+  .text-glimmer-dark {
     background: linear-gradient(
       90deg,
-      #6C47FF 0%,
-      #6C47FF 35%,
-      #a78bfa 48%,
-      #c4b5fd 52%,
-      #6C47FF 65%,
-      #6C47FF 100%
+      #0f0d1a 0%,
+      #0f0d1a 35%,
+      #6C47FF 48%,
+      #a78bfa 52%,
+      #0f0d1a 65%,
+      #0f0d1a 100%
     );
     background-size: 200% auto;
     background-clip: text;

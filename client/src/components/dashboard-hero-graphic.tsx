@@ -152,7 +152,7 @@ export function DashboardHeroGraphic() {
 
   return (
     <div ref={ref} style={{
-      width: "100%", maxWidth: 640, margin: "0 auto",
+      width: "100%", maxWidth: 600, aspectRatio: "5 / 4", margin: "0 auto",
       background: "#ffffff", border: `1px solid ${BORDER_LIGHT}`, borderRadius: 20, overflow: "hidden",
       boxShadow: "0 24px 60px rgba(26,29,46,0.10), 0 4px 16px rgba(108,71,255,0.08), inset 0 1px 0 rgba(255,255,255,0.9)",
       fontFamily: "'DM Sans', sans-serif", color: TEXT_PRIMARY, fontSize: 11,

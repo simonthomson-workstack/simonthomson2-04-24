@@ -55,28 +55,28 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="text-5xl md:text-6xl xl:text-[68px] font-black tracking-[-0.035em] leading-[1.04] mb-7"
+              className="text-[52px] md:text-[64px] xl:text-[76px] font-black tracking-[-0.04em] leading-[1.02] mb-7"
               style={{ color: "#0f0d1a" }}
               data-testid="hero-heading"
             >
               There is no clarity<br />
               without{" "}
-              <span className="text-glimmer-purple">transparency.</span>
+              <span className="text-glimmer-dark">transparency.</span>
             </motion.h1>
 
-            {/* Sequential words — bold, confident, well-spaced timing */}
+            {/* Sequential words — phased reveal, 0.5s apart */}
             <div className="flex items-baseline gap-4 md:gap-6 mb-7">
               {[
-                { word: "Signal.", delay: 1.0, color: "#00B8AD" },
-                { word: "Action.", delay: 2.0, color: "#E8950A" },
-                { word: "Trust.", delay: 3.0, color: "#6C47FF" },
+                { word: "Signal.", delay: 0.9, color: "#00B8AD" },
+                { word: "Action.", delay: 1.4, color: "#E8950A" },
+                { word: "Trust.", delay: 1.9, color: "#6C47FF" },
               ].map((item) => (
                 <motion.span
                   key={item.word}
                   initial={{ opacity: 0, y: 28, scale: 0.88 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ duration: 0.6, delay: item.delay, ease: [0.16, 1, 0.3, 1] }}
-                  className="text-4xl md:text-5xl xl:text-[54px] font-black tracking-[-0.03em] leading-none"
+                  transition={{ duration: 0.55, delay: item.delay, ease: [0.16, 1, 0.3, 1] }}
+                  className="text-[40px] md:text-[52px] xl:text-[58px] font-black tracking-[-0.03em] leading-none"
                   style={{ color: item.color }}
                 >
                   {item.word}
@@ -103,7 +103,7 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
             style={{ scale: dashScale }}
-            className="relative w-full lg:w-[560px] xl:w-[620px] lg:mt-[48px] origin-top self-start"
+            className="relative w-full lg:w-[520px] xl:w-[600px] lg:mt-[48px] origin-top self-start"
             data-testid="demo-preview"
           >
             <DashboardHeroGraphic />
