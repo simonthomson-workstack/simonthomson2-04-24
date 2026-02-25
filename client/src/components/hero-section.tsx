@@ -43,7 +43,6 @@ export function HeroSection() {
         backgroundImage: "radial-gradient(circle, rgba(0,0,0,0.25) 1px, transparent 1px)",
         backgroundSize: "24px 24px"
       }} />
-
       <div className="relative z-10 flex-1 flex flex-col justify-center pt-20 md:pt-24 pb-12">
         <div className="relative px-6 md:px-10 lg:px-16">
 
@@ -68,7 +67,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="text-[44px] md:text-[56px] lg:text-[64px] xl:text-[72px] font-black tracking-[-0.04em] leading-[1.06] mb-6"
+              className="text-[44px] md:text-[56px] lg:text-[64px] xl:text-[72px] font-black tracking-[-0.04em] leading-[1.06] mt-[28px] mb-[28px] pt-[40px] pb-[40px]"
               style={{ color: "#0f0d1a" }}
               data-testid="hero-heading"
             >
