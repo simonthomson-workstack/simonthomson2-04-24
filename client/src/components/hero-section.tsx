@@ -39,7 +39,9 @@ export function HeroSection() {
       <div className="relative z-10 flex-1 flex flex-col justify-center pt-20 md:pt-24 pb-12">
         <div className="relative px-6 md:px-10 lg:px-16">
 
-          <div className="relative z-10 max-w-[680px] xl:max-w-[760px]">
+          <div className="relative z-10 max-w-[680px] xl:max-w-[760px] rounded-2xl px-6 py-4 md:px-8 md:py-6"
+            style={{ background: "rgba(244, 245, 250, 0.3)" }}
+          >
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -155,8 +157,8 @@ export function HeroSection() {
               min-[1440px]:right-[-140px] min-[1440px]:scale-[0.85]
               2xl:right-[-120px] 2xl:scale-100"
             style={{
-              maskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 35%, rgba(0,0,0,0.3) 100%)",
-              WebkitMaskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 35%, rgba(0,0,0,0.3) 100%)",
+              maskImage: "linear-gradient(to right, transparent 0%, black 35%)",
+              WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 35%)",
             }}
             data-testid="demo-preview"
           >
