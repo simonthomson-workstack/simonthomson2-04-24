@@ -323,7 +323,7 @@ export default function PartnersHowden() {
             </div>
             <div className="w-px h-8 bg-white/20" />
             <div className="flex items-center gap-2">
-              <img src={howdenLogo} alt="Howden" className="h-6 w-auto" data-testid="img-howden-logo-nav" />
+              <img src={howdenLogo} alt="Howden" className="h-8 w-auto" data-testid="img-howden-logo-nav" />
             </div>
           </div>
           <div className="hidden md:flex items-center gap-4">
