@@ -386,8 +386,6 @@ export default function EventForvisMazarsRoundtable1() {
           </motion.div>
 
           <div className="relative">
-            <div className="absolute left-[52px] top-0 bottom-0 w-px bg-gradient-to-b from-violet-300 via-teal-300 via-amber-300 to-violet-300 hidden md:block" />
-
             <div className="flex flex-col gap-1">
               {agenda.map((item, i) => {
                 const isBreak = item.label === "Arrival" || item.label === "Break" || item.label === "Lunch";
@@ -398,23 +396,25 @@ export default function EventForvisMazarsRoundtable1() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: i * 0.04, type: "spring", stiffness: 140, damping: 20 }}
-                    className={`relative grid grid-cols-[105px_1fr] gap-5 ${isBreak ? "py-2.5" : "py-4"}`}
+                    className={`relative grid grid-cols-[auto_20px_1fr] gap-0 ${isBreak ? "py-2.5" : "py-4"}`}
                     data-testid={`agenda-${item.time.replace(":", "")}`}
                   >
-                    <div className="flex items-start gap-3 justify-end">
-                      <div className="text-right pt-0.5">
-                        <p className={`font-extrabold leading-none ${isBreak ? "text-[15px] text-gray-400" : "text-[17px] text-violet-700"}`}>{item.time}</p>
-                      </div>
-                      <div className={`relative z-10 w-3 h-3 rounded-full shrink-0 mt-1 ${isBreak ? "bg-gray-300" : "bg-violet-600 ring-4 ring-violet-100"}`} />
+                    <div className="text-right pr-4 pt-0.5 min-w-[72px]">
+                      <p className={`font-extrabold leading-none ${isBreak ? "text-[15px] text-gray-400" : "text-[17px] text-violet-700"}`}>{item.time}</p>
+                    </div>
+                    <div className="relative flex justify-center">
+                      {i > 0 && <div className="absolute top-0 bottom-1/2 w-px bg-gradient-to-b from-violet-200 to-violet-300 hidden md:block" />}
+                      {i < agenda.length - 1 && <div className="absolute top-1/2 bottom-0 w-px bg-gradient-to-b from-violet-300 to-violet-200 hidden md:block" />}
+                      <div className={`relative z-10 w-3 h-3 rounded-full shrink-0 mt-1.5 ${isBreak ? "bg-gray-300" : "bg-violet-600 ring-4 ring-violet-100"}`} />
                     </div>
 
                     {isBreak ? (
-                      <div className="flex items-center gap-3 py-1">
+                      <div className="flex items-center gap-3 py-1 pl-4">
                         <p className="text-[13px] font-medium text-gray-400 italic">{item.title}</p>
                         <span className={`text-[9px] font-bold uppercase tracking-wide px-2 py-0.5 rounded ${item.tagStyle}`}>{item.tag}</span>
                       </div>
                     ) : (
-                      <div className="bg-white border border-gray-200/80 rounded-xl px-5 py-4 hover:shadow-sm transition-shadow">
+                      <div className="bg-white border border-gray-200/80 rounded-xl px-5 py-4 ml-4 hover:shadow-sm transition-shadow">
                         <div className="flex items-start justify-between gap-3 mb-1.5">
                           <h3 className="text-[15px] font-bold text-gray-950 leading-snug">{item.title}</h3>
                           <span className={`shrink-0 text-[9px] font-bold uppercase tracking-wide px-2 py-0.5 rounded whitespace-nowrap ${item.tagStyle}`}>{item.tag}</span>
