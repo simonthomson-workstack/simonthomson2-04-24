@@ -495,7 +495,7 @@ export default function EventForvisMazarsRoundtable1() {
                   className="relative bg-white border border-gray-200 rounded-2xl p-7 text-center hover:shadow-lg transition-shadow"
                   data-testid={`card-speaker-${s.initials.toLowerCase()}`}
                 >
-                  <img src={fmLogo} alt="Forvis Mazars" className="absolute top-5 right-5 h-4 object-contain opacity-60" />
+                  <img src={fmLogo} alt="Forvis Mazars" className="absolute top-5 right-5 h-7 object-contain opacity-60" />
                   {s.photo ? (
                     <div className="w-[72px] h-[72px] rounded-full mx-auto mb-4 overflow-hidden border-2 border-gray-200">
                       <img src={s.photo} alt={s.name} className="w-full h-full object-cover object-top" />
