@@ -154,7 +154,6 @@ export default function PartnersForvisMazars1() {
 
   return (
     <div className="min-h-screen bg-white font-sans antialiased">
-
       {/* ── STICKY HEADER ── */}
       <header className="sticky top-0 z-50 bg-white border-b border-gray-200 h-[68px] flex items-center justify-between px-8 md:px-16">
         <div className="flex items-center gap-6">
@@ -177,7 +176,6 @@ export default function PartnersForvisMazars1() {
           <a href="#contact" className="bg-violet-700 text-white px-6 py-2.5 rounded-full text-[14px] font-semibold no-underline hover:bg-violet-900 transition-colors whitespace-nowrap">Get a Demo</a>
         </nav>
       </header>
-
       {/* ── HERO ── */}
       <section className="relative bg-white overflow-hidden px-8 md:px-16 py-20">
         <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(99,88,232,0.07)_0%,rgba(75,63,216,0.03)_50%,transparent_75%)] pointer-events-none" />
@@ -230,7 +228,6 @@ export default function PartnersForvisMazars1() {
           </motion.div>
         </div>
       </section>
-
       {/* ── COMPLIANCE BAR ── */}
       <div className="bg-gray-50 border-y border-gray-200 px-8 md:px-16">
         <div className="max-w-6xl mx-auto flex flex-wrap">
@@ -248,7 +245,6 @@ export default function PartnersForvisMazars1() {
           ))}
         </div>
       </div>
-
       {/* ── PROBLEM ── */}
       <section className="bg-white px-8 md:px-16 py-20">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24 items-stretch">
@@ -306,7 +302,6 @@ export default function PartnersForvisMazars1() {
           </motion.div>
         </div>
       </section>
-
       {/* ── PROGRAMME OF WORKS ── */}
       <section id="program" className="bg-white px-8 md:px-16 py-20" data-testid="section-fm1-journey">
         <div className="max-w-6xl mx-auto">
@@ -385,7 +380,7 @@ export default function PartnersForvisMazars1() {
                       <h3 className="text-sm font-bold text-gray-900 mb-1.5">{step.title}</h3>
                       <p className="text-[11px] text-gray-500 leading-[1.6]">{step.desc}</p>
                       {step.tag && (
-                        <span className="inline-block mt-auto pt-2.5 text-[9px] font-bold tracking-[0.06em] uppercase text-violet-700 bg-violet-100 px-2 py-1 rounded">
+                        <span className="inline-block mt-auto text-[9px] font-bold tracking-[0.06em] uppercase text-violet-700 bg-violet-100 px-2 py-1 rounded pt-[10px] pb-[10px]">
                           {step.tag}
                         </span>
                       )}
@@ -397,7 +392,6 @@ export default function PartnersForvisMazars1() {
           </motion.div>
         </div>
       </section>
-
       {/* ── INTELLIGENCE ENGINE ── */}
       <section id="engine" className="relative overflow-hidden px-8 md:px-16 py-24" style={{ background: "linear-gradient(135deg, #0f0a1e 0%, #1a0f3c 30%, #0d1a2e 70%, #050d14 100%)" }}>
         {/* Background orbs */}
@@ -673,7 +667,6 @@ export default function PartnersForvisMazars1() {
           </motion.div>
         </div>
       </section>
-
       {/* ── LEADER PROGRAM ── */}
       <section id="leaders" className="bg-white border-b border-gray-200 px-8 md:px-16 py-20">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24 items-start">
@@ -731,7 +724,6 @@ export default function PartnersForvisMazars1() {
           </motion.div>
         </div>
       </section>
-
       {/* ── INDIGENOUS ARTWORK BANNER ── */}
       <div className="w-full overflow-hidden h-32 md:h-40">
         <img
@@ -741,7 +733,6 @@ export default function PartnersForvisMazars1() {
           data-testid="img-indigenous-banner"
         />
       </div>
-
       {/* ── PROOF OF IMPACT ── */}
       <section id="proof" className="bg-gray-50 border-y border-gray-200 px-8 md:px-16 py-20">
         <div className="max-w-6xl mx-auto">
@@ -798,7 +789,6 @@ export default function PartnersForvisMazars1() {
           </div>
         </div>
       </section>
-
       {/* ── CTA / CONTACT ── */}
       <section id="contact" className="bg-white px-8 md:px-16 py-20">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24 items-start">
@@ -881,7 +871,6 @@ export default function PartnersForvisMazars1() {
           </motion.div>
         </div>
       </section>
-
       {/* ── TEAM ── */}
       <section className="bg-gray-50 border-t border-gray-200 px-8 md:px-16 py-20">
         <div className="max-w-6xl mx-auto">
@@ -946,7 +935,6 @@ export default function PartnersForvisMazars1() {
           </div>
         </div>
       </section>
-
       {/* ── FOOTER ── */}
       <footer className="bg-gray-50 border-t border-gray-200 px-8 md:px-16 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
         <div className="flex items-center gap-4">
@@ -961,7 +949,6 @@ export default function PartnersForvisMazars1() {
         </div>
         <span className="text-[11px] text-gray-400">© 2026 Forvis Mazars. Unlisted page — for referred clients only.</span>
       </footer>
-
     </div>
   );
 }
