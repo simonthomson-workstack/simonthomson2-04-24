@@ -13,12 +13,11 @@ const TEXT_MUTED = "#9298B0";
 const BORDER = "rgba(0,0,0,0.07)";
 const BORDER_LIGHT = "rgba(0,0,0,0.1)";
 
-function useCountUp(target: number, duration: number, active: boolean, suffix = "") {
+function useCountUp(target: number, duration: number, active: boolean, suffix = "", resetKey = 0) {
   const [val, setVal] = useState(0);
-  const started = useRef(false);
   useEffect(() => {
-    if (!active || started.current) return;
-    started.current = true;
+    if (!active) return;
+    setVal(0);
     const start = performance.now();
     const update = (now: number) => {
       const p = Math.min((now - start) / duration, 1);
@@ -27,14 +26,14 @@ function useCountUp(target: number, duration: number, active: boolean, suffix = 
       if (p < 1) requestAnimationFrame(update);
     };
     requestAnimationFrame(update);
-  }, [active, target, duration]);
+  }, [active, target, duration, resetKey]);
   return val + suffix;
 }
 
-function ScoreCell({ label, target, color, badge, badgeClass, duration = 1400, active }: {
-  label: string; target: number; color?: string; badge: string; badgeClass: string; duration?: number; active: boolean;
+function ScoreCell({ label, target, color, badge, badgeClass, duration = 1400, active, resetKey = 0 }: {
+  label: string; target: number; color?: string; badge: string; badgeClass: string; duration?: number; active: boolean; resetKey?: number;
 }) {
-  const display = useCountUp(target, duration, active);
+  const display = useCountUp(target, duration, active, "", resetKey);
   return (
     <div style={{ background: "#fff", padding: "18px 16px", display: "flex", flexDirection: "column", gap: 6 }}>
       <div style={{ fontSize: 10, color: TEXT_MUTED, textTransform: "uppercase", letterSpacing: "0.08em" }}>{label}</div>
@@ -44,10 +43,16 @@ function ScoreCell({ label, target, color, badge, badgeClass, duration = 1400, a
   );
 }
 
-function EPRing({ value, active }: { value: number; active: boolean }) {
+function EPRing({ value, active, resetKey = 0 }: { value: number; active: boolean; resetKey?: number }) {
   const circumference = 201;
-  const offset = active ? circumference - (circumference * value / 100) : circumference;
-  const display = useCountUp(value, 1400, active);
+  const [animate, setAnimate] = useState(false);
+  useEffect(() => {
+    if (!active) return;
+    setAnimate(false);
+    requestAnimationFrame(() => requestAnimationFrame(() => setAnimate(true)));
+  }, [active, resetKey]);
+  const offset = animate ? circumference - (circumference * value / 100) : circumference;
+  const display = useCountUp(value, 1400, active, "", resetKey);
   return (
     <div style={{ position: "relative", flexShrink: 0 }}>
       <svg viewBox="0 0 80 80" style={{ width: 80, height: 80, transform: "rotate(-90deg)" }}>
@@ -70,24 +75,36 @@ function EPRing({ value, active }: { value: number; active: boolean }) {
   );
 }
 
-function BarRow({ label, color, pct, active, valDisplay }: { label: string; color: string; pct: number; active: boolean; valDisplay: string }) {
+function BarRow({ label, color, pct, active, valDisplay, resetKey = 0 }: { label: string; color: string; pct: number; active: boolean; valDisplay: string; resetKey?: number }) {
+  const [animate, setAnimate] = useState(false);
+  useEffect(() => {
+    if (!active) return;
+    setAnimate(false);
+    requestAnimationFrame(() => requestAnimationFrame(() => setAnimate(true)));
+  }, [active, resetKey]);
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 5 }}>
       <div style={{ fontSize: 10, color: TEXT_MUTED, width: 72 }}>{label}</div>
       <div style={{ flex: 1, height: 4, background: "rgba(0,0,0,0.07)", borderRadius: 2, overflow: "hidden" }}>
-        <div style={{ height: "100%", borderRadius: 2, background: color, width: active ? `${pct}%` : "0%", transition: "width 1.6s cubic-bezier(0.4,0,0.2,1)" }} />
+        <div style={{ height: "100%", borderRadius: 2, background: color, width: animate ? `${pct}%` : "0%", transition: "width 1.6s cubic-bezier(0.4,0,0.2,1)" }} />
       </div>
-      <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, color: TEXT_PRIMARY, width: 28, textAlign: "right" }}>{active ? valDisplay : "0"}</div>
+      <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, color: TEXT_PRIMARY, width: 28, textAlign: "right" }}>{animate ? valDisplay : "0"}</div>
     </div>
   );
 }
 
-function SignalRow({ label, color, pct, score, active }: { label: string; color: string; pct: number; score: string; active: boolean }) {
+function SignalRow({ label, color, pct, score, active, resetKey = 0 }: { label: string; color: string; pct: number; score: string; active: boolean; resetKey?: number }) {
+  const [animate, setAnimate] = useState(false);
+  useEffect(() => {
+    if (!active) return;
+    setAnimate(false);
+    requestAnimationFrame(() => requestAnimationFrame(() => setAnimate(true)));
+  }, [active, resetKey]);
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
       <div style={{ fontSize: 11, color: TEXT_SECONDARY, width: 90, flexShrink: 0 }}>{label}</div>
       <div style={{ flex: 1, height: 5, background: "rgba(0,0,0,0.07)", borderRadius: 3, overflow: "hidden" }}>
-        <div style={{ height: "100%", borderRadius: 3, background: color, width: active ? `${pct}%` : "0%", transition: "width 1.4s cubic-bezier(0.4,0,0.2,1)" }} />
+        <div style={{ height: "100%", borderRadius: 3, background: color, width: animate ? `${pct}%` : "0%", transition: "width 1.4s cubic-bezier(0.4,0,0.2,1)" }} />
       </div>
       <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, color: TEXT_PRIMARY, width: 28, textAlign: "right" }}>{score}</div>
     </div>
@@ -137,22 +154,45 @@ function Clock() {
   return <>{time}</>;
 }
 
+function ActionProgressBar({ active, resetKey = 0 }: { active: boolean; resetKey?: number }) {
+  const [animate, setAnimate] = useState(false);
+  useEffect(() => {
+    if (!active) return;
+    setAnimate(false);
+    requestAnimationFrame(() => requestAnimationFrame(() => setAnimate(true)));
+  }, [active, resetKey]);
+  return (
+    <div style={{ height: 8, background: "rgba(0,0,0,0.07)", borderRadius: 4, overflow: "hidden" }}>
+      <div style={{ height: "100%", width: animate ? "35%" : "0%", borderRadius: 4, background: `linear-gradient(90deg, #1ED8A0, ${EP_PURPLE})`, transition: "width 1.8s cubic-bezier(0.4,0,0.2,1)" }} />
+    </div>
+  );
+}
+
 export function DashboardHeroGraphic() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-50px" });
+  const [resetKey, setResetKey] = useState(0);
 
-  const actionsDone = useCountUp(9, 1200, inView);
-  const actionsPct = useCountUp(35, 1200, inView, "%");
-  const unmanagedCount = useCountUp(3, 900, inView);
-  const overdueCount = useCountUp(7, 1100, inView);
-  const signalsCount = useCountUp(265, 1600, inView);
+  useEffect(() => {
+    if (!inView) return;
+    const id = setInterval(() => {
+      setResetKey((k) => k + 1);
+    }, 16000);
+    return () => clearInterval(id);
+  }, [inView]);
+
+  const actionsDone = useCountUp(9, 1200, inView, "", resetKey);
+  const actionsPct = useCountUp(35, 1200, inView, "%", resetKey);
+  const unmanagedCount = useCountUp(3, 900, inView, "", resetKey);
+  const overdueCount = useCountUp(7, 1100, inView, "", resetKey);
+  const signalsCount = useCountUp(265, 1600, inView, "", resetKey);
 
   const tickerCls = (cls: string) =>
     cls === "up" ? EP_GREEN : cls === "dn" ? EP_RED : EP_AMBER;
 
   return (
     <div ref={ref} style={{
-      width: "100%", maxWidth: 600, aspectRatio: "5 / 4", margin: "0 auto",
+      width: "100%", margin: "0 auto",
       background: "#ffffff", border: `1px solid ${BORDER_LIGHT}`, borderRadius: 20, overflow: "hidden",
       boxShadow: "0 24px 60px rgba(26,29,46,0.10), 0 4px 16px rgba(108,71,255,0.08), inset 0 1px 0 rgba(255,255,255,0.9)",
       fontFamily: "'DM Sans', sans-serif", color: TEXT_PRIMARY, fontSize: 11,
@@ -174,12 +214,12 @@ export function DashboardHeroGraphic() {
 
       {/* Score Row */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 1, background: BORDER, borderBottom: `1px solid ${BORDER}` }}>
-        <ScoreCell label="EP Score" target={79} color={EP_PURPLE} badge="↑ 3pts" badgeClass="badge-up-hero" active={inView} />
-        <ScoreCell label="Safety" target={88} color={EP_TEAL} badge="↑ 1%" badgeClass="badge-up-hero" active={inView} />
-        <ScoreCell label="Wellbeing" target={77} color={EP_GREEN} badge="↓ 2%" badgeClass="badge-down-hero" active={inView} />
-        <ScoreCell label="Engagement" target={82} badge="→ 0%" badgeClass="badge-neutral-hero" active={inView} />
-        <ScoreCell label="Compliance" target={91} badge="↑ 2%" badgeClass="badge-up-hero" active={inView} />
-        <ScoreCell label="People at Risk" target={4} color={EP_RED} badge="⚑ 3 unmanaged" badgeClass="badge-warn-hero" duration={1000} active={inView} />
+        <ScoreCell label="EP Score" target={79} color={EP_PURPLE} badge="↑ 3pts" badgeClass="badge-up-hero" active={inView} resetKey={resetKey} />
+        <ScoreCell label="Safety" target={88} color={EP_TEAL} badge="↑ 1%" badgeClass="badge-up-hero" active={inView} resetKey={resetKey} />
+        <ScoreCell label="Wellbeing" target={77} color={EP_GREEN} badge="↓ 2%" badgeClass="badge-down-hero" active={inView} resetKey={resetKey} />
+        <ScoreCell label="Engagement" target={82} badge="→ 0%" badgeClass="badge-neutral-hero" active={inView} resetKey={resetKey} />
+        <ScoreCell label="Compliance" target={91} badge="↑ 2%" badgeClass="badge-up-hero" active={inView} resetKey={resetKey} />
+        <ScoreCell label="People at Risk" target={4} color={EP_RED} badge="⚑ 3 unmanaged" badgeClass="badge-warn-hero" duration={1000} active={inView} resetKey={resetKey} />
       </div>
 
       {/* Main Body */}
@@ -192,13 +232,13 @@ export function DashboardHeroGraphic() {
             Dimension Scores
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 16, padding: "6px 0" }}>
-            <EPRing value={79} active={inView} />
+            <EPRing value={79} active={inView} resetKey={resetKey} />
             <div style={{ flex: 1 }}>
-              <BarRow label="Safety" color={EP_TEAL} pct={88} active={inView} valDisplay="88" />
-              <BarRow label="Wellbeing" color={EP_GREEN} pct={77} active={inView} valDisplay="77" />
-              <BarRow label="Engagement" color={EP_PURPLE_LIGHT} pct={82} active={inView} valDisplay="82" />
-              <BarRow label="Performance" color={EP_AMBER} pct={74} active={inView} valDisplay="74" />
-              <BarRow label="Compliance" color="#A0C4FF" pct={91} active={inView} valDisplay="91" />
+              <BarRow label="Safety" color={EP_TEAL} pct={88} active={inView} valDisplay="88" resetKey={resetKey} />
+              <BarRow label="Wellbeing" color={EP_GREEN} pct={77} active={inView} valDisplay="77" resetKey={resetKey} />
+              <BarRow label="Engagement" color={EP_PURPLE_LIGHT} pct={82} active={inView} valDisplay="82" resetKey={resetKey} />
+              <BarRow label="Performance" color={EP_AMBER} pct={74} active={inView} valDisplay="74" resetKey={resetKey} />
+              <BarRow label="Compliance" color="#A0C4FF" pct={91} active={inView} valDisplay="91" resetKey={resetKey} />
             </div>
           </div>
           <div>
@@ -207,10 +247,10 @@ export function DashboardHeroGraphic() {
               Pulse Participation
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              <SignalRow label="Leadership" color={EP_PURPLE_LIGHT} pct={91} score="91%" active={inView} />
-              <SignalRow label="Engineering" color={EP_TEAL} pct={83} score="83%" active={inView} />
-              <SignalRow label="Sales" color={EP_GREEN} pct={78} score="78%" active={inView} />
-              <SignalRow label="Operations" color={EP_AMBER} pct={65} score="65%" active={inView} />
+              <SignalRow label="Leadership" color={EP_PURPLE_LIGHT} pct={91} score="91%" active={inView} resetKey={resetKey} />
+              <SignalRow label="Engineering" color={EP_TEAL} pct={83} score="83%" active={inView} resetKey={resetKey} />
+              <SignalRow label="Sales" color={EP_GREEN} pct={78} score="78%" active={inView} resetKey={resetKey} />
+              <SignalRow label="Operations" color={EP_AMBER} pct={65} score="65%" active={inView} resetKey={resetKey} />
             </div>
           </div>
         </div>
@@ -273,9 +313,7 @@ export function DashboardHeroGraphic() {
                   <span>Progress this period</span>
                   <span>{actionsPct}</span>
                 </div>
-                <div style={{ height: 8, background: "rgba(0,0,0,0.07)", borderRadius: 4, overflow: "hidden" }}>
-                  <div style={{ height: "100%", width: inView ? "35%" : "0%", borderRadius: 4, background: `linear-gradient(90deg, #1ED8A0, ${EP_PURPLE})`, transition: "width 1.8s cubic-bezier(0.4,0,0.2,1)" }} />
-                </div>
+                <ActionProgressBar active={inView} resetKey={resetKey} />
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10, color: TEXT_MUTED, marginTop: 5 }}>
                   <span>{inView ? "17 open" : "0 open"}</span>
                   <span>{inView ? "of 26 total" : "of 0 total"}</span>
