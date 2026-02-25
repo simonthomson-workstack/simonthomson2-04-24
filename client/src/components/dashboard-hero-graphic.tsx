@@ -35,10 +35,10 @@ function ScoreCell({ label, target, color, badge, badgeClass, duration = 1400, a
 }) {
   const display = useCountUp(target, duration, active, "", resetKey);
   return (
-    <div style={{ background: "#fff", padding: "10px 12px", display: "flex", flexDirection: "column", gap: 3 }}>
-      <div style={{ fontSize: 8, color: TEXT_MUTED, textTransform: "uppercase", letterSpacing: "0.08em" }}>{label}</div>
-      <div style={{ fontSize: 20, fontWeight: 600, letterSpacing: "-0.03em", lineHeight: 1, color: color || TEXT_PRIMARY }}>{display}</div>
-      <span className={badgeClass} style={{ display: "inline-flex", alignItems: "center", gap: 3, fontFamily: "'DM Mono', monospace", fontSize: 8, padding: "1px 5px", borderRadius: 100, width: "fit-content" }}>{badge}</span>
+    <div style={{ background: "#fff", padding: "12px 14px", display: "flex", flexDirection: "column", gap: 4 }}>
+      <div style={{ fontSize: 10, color: TEXT_MUTED, textTransform: "uppercase", letterSpacing: "0.08em" }}>{label}</div>
+      <div style={{ fontSize: 24, fontWeight: 600, letterSpacing: "-0.03em", lineHeight: 1, color: color || TEXT_PRIMARY }}>{display}</div>
+      <span className={badgeClass} style={{ display: "inline-flex", alignItems: "center", gap: 3, fontFamily: "'DM Mono', monospace", fontSize: 10, padding: "2px 6px", borderRadius: 100, width: "fit-content" }}>{badge}</span>
     </div>
   );
 }
@@ -55,7 +55,7 @@ function EPRing({ value, active, resetKey = 0 }: { value: number; active: boolea
   const display = useCountUp(value, 1400, active, "", resetKey);
   return (
     <div style={{ position: "relative", flexShrink: 0 }}>
-      <svg viewBox="0 0 80 80" style={{ width: 60, height: 60, transform: "rotate(-90deg)" }}>
+      <svg viewBox="0 0 80 80" style={{ width: 72, height: 72, transform: "rotate(-90deg)" }}>
         <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(0,0,0,0.08)" strokeWidth={5} />
         <circle cx="40" cy="40" r="32" fill="none" stroke="url(#epGradHero)" strokeWidth={5} strokeLinecap="round"
           strokeDasharray={circumference} strokeDashoffset={offset}
@@ -68,8 +68,8 @@ function EPRing({ value, active, resetKey = 0 }: { value: number; active: boolea
         </defs>
       </svg>
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-        <strong style={{ fontSize: 16, fontWeight: 700, lineHeight: 1, color: TEXT_PRIMARY }}>{display}</strong>
-        <span style={{ fontSize: 7, color: TEXT_MUTED, fontWeight: 400, letterSpacing: "0.06em", textTransform: "uppercase" }}>EP Score</span>
+        <strong style={{ fontSize: 19, fontWeight: 700, lineHeight: 1, color: TEXT_PRIMARY }}>{display}</strong>
+        <span style={{ fontSize: 8, color: TEXT_MUTED, fontWeight: 400, letterSpacing: "0.06em", textTransform: "uppercase" }}>EP Score</span>
       </div>
     </div>
   );
@@ -83,12 +83,12 @@ function BarRow({ label, color, pct, active, valDisplay, resetKey = 0 }: { label
     requestAnimationFrame(() => requestAnimationFrame(() => setAnimate(true)));
   }, [active, resetKey]);
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 5 }}>
-      <div style={{ fontSize: 10, color: TEXT_MUTED, width: 72 }}>{label}</div>
-      <div style={{ flex: 1, height: 4, background: "rgba(0,0,0,0.07)", borderRadius: 2, overflow: "hidden" }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
+      <div style={{ fontSize: 11, color: TEXT_MUTED, width: 86 }}>{label}</div>
+      <div style={{ flex: 1, height: 5, background: "rgba(0,0,0,0.07)", borderRadius: 2, overflow: "hidden" }}>
         <div style={{ height: "100%", borderRadius: 2, background: color, width: animate ? `${pct}%` : "0%", transition: "width 1.6s cubic-bezier(0.4,0,0.2,1)" }} />
       </div>
-      <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, color: TEXT_PRIMARY, width: 28, textAlign: "right" }}>{animate ? valDisplay : "0"}</div>
+      <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 12, color: TEXT_PRIMARY, width: 32, textAlign: "right" }}>{animate ? valDisplay : "0"}</div>
     </div>
   );
 }
@@ -101,12 +101,12 @@ function SignalRow({ label, color, pct, score, active, resetKey = 0 }: { label: 
     requestAnimationFrame(() => requestAnimationFrame(() => setAnimate(true)));
   }, [active, resetKey]);
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-      <div style={{ fontSize: 11, color: TEXT_SECONDARY, width: 90, flexShrink: 0 }}>{label}</div>
-      <div style={{ flex: 1, height: 5, background: "rgba(0,0,0,0.07)", borderRadius: 3, overflow: "hidden" }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+      <div style={{ fontSize: 12, color: TEXT_SECONDARY, width: 108, flexShrink: 0 }}>{label}</div>
+      <div style={{ flex: 1, height: 6, background: "rgba(0,0,0,0.07)", borderRadius: 3, overflow: "hidden" }}>
         <div style={{ height: "100%", borderRadius: 3, background: color, width: animate ? `${pct}%` : "0%", transition: "width 1.4s cubic-bezier(0.4,0,0.2,1)" }} />
       </div>
-      <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, color: TEXT_PRIMARY, width: 28, textAlign: "right" }}>{score}</div>
+      <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 12, color: TEXT_PRIMARY, width: 32, textAlign: "right" }}>{score}</div>
     </div>
   );
 }
@@ -162,8 +162,8 @@ function ActionProgressBar({ active, resetKey = 0 }: { active: boolean; resetKey
     requestAnimationFrame(() => requestAnimationFrame(() => setAnimate(true)));
   }, [active, resetKey]);
   return (
-    <div style={{ height: 8, background: "rgba(0,0,0,0.07)", borderRadius: 4, overflow: "hidden" }}>
-      <div style={{ height: "100%", width: animate ? "35%" : "0%", borderRadius: 4, background: `linear-gradient(90deg, #1ED8A0, ${EP_PURPLE})`, transition: "width 1.8s cubic-bezier(0.4,0,0.2,1)" }} />
+    <div style={{ height: 10, background: "rgba(0,0,0,0.07)", borderRadius: 5, overflow: "hidden" }}>
+      <div style={{ height: "100%", width: animate ? "35%" : "0%", borderRadius: 5, background: `linear-gradient(90deg, #1ED8A0, ${EP_PURPLE})`, transition: "width 1.8s cubic-bezier(0.4,0,0.2,1)" }} />
     </div>
   );
 }
@@ -192,25 +192,25 @@ export function DashboardHeroGraphic() {
 
   return (
     <div ref={ref} style={{
-      width: 1000, maxWidth: "100%", height: 600,
+      width: 1200, maxWidth: "100%", height: 720,
       background: "#ffffff", border: `1px solid ${BORDER_LIGHT}`, borderRadius: 16, overflow: "hidden",
       boxShadow: "0 24px 60px rgba(26,29,46,0.10), 0 4px 16px rgba(108,71,255,0.08), inset 0 1px 0 rgba(255,255,255,0.9)",
-      fontFamily: "'DM Sans', sans-serif", color: TEXT_PRIMARY, fontSize: 10,
+      fontFamily: "'DM Sans', sans-serif", color: TEXT_PRIMARY, fontSize: 12,
       display: "flex", flexDirection: "column",
     }} data-testid="dashboard-hero-graphic">
 
       {/* Top Bar */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 16px", borderBottom: `1px solid ${BORDER}`, background: "#fafbff", flexShrink: 0 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 600, letterSpacing: "-0.01em" }}>
-          <div style={{ width: 18, height: 18, borderRadius: 5, background: EP_PURPLE, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, fontWeight: 700, color: "#fff" }}>E</div>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 20px", borderBottom: `1px solid ${BORDER}`, background: "#fafbff", flexShrink: 0 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 13, fontWeight: 600, letterSpacing: "-0.01em" }}>
+          <div style={{ width: 22, height: 22, borderRadius: 6, background: EP_PURPLE, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, color: "#fff" }}>E</div>
           EVERPERFORM
         </div>
-        <nav style={{ display: "flex", gap: 2 }}>
+        <nav style={{ display: "flex", gap: 3 }}>
           {["Overview", "Teams", "Reports", "Actions"].map((t, i) => (
-            <span key={t} style={{ fontSize: 10, color: i === 0 ? EP_PURPLE : TEXT_SECONDARY, padding: "3px 8px", borderRadius: 5, background: i === 0 ? "rgba(108,71,255,0.08)" : "transparent", cursor: "default" }}>{t}</span>
+            <span key={t} style={{ fontSize: 12, color: i === 0 ? EP_PURPLE : TEXT_SECONDARY, padding: "4px 10px", borderRadius: 6, background: i === 0 ? "rgba(108,71,255,0.08)" : "transparent", cursor: "default" }}>{t}</span>
           ))}
         </nav>
-        <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 9, color: TEXT_MUTED }}>Live · <Clock /></div>
+        <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, color: TEXT_MUTED }}>Live · <Clock /></div>
       </div>
 
       {/* Score Row */}
@@ -227,12 +227,12 @@ export function DashboardHeroGraphic() {
       <div style={{ display: "grid", gridTemplateColumns: "2fr 2fr 1.5fr", gap: 1, background: BORDER, flex: 1, minHeight: 0 }}>
 
         {/* Panel 1: Dimension Scores */}
-        <div style={{ background: "#fff", padding: "10px 12px", display: "flex", flexDirection: "column", gap: 8, overflow: "hidden" }}>
-          <div style={{ fontSize: 8, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_PURPLE, display: "flex", alignItems: "center", gap: 6 }}>
-            <span style={{ width: 2, height: 10, borderRadius: 2, background: EP_PURPLE }} />
+        <div style={{ background: "#fff", padding: "12px 14px", display: "flex", flexDirection: "column", gap: 10, overflow: "hidden" }}>
+          <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_PURPLE, display: "flex", alignItems: "center", gap: 7 }}>
+            <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_PURPLE }} />
             Dimension Scores
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <EPRing value={79} active={inView} resetKey={resetKey} />
             <div style={{ flex: 1 }}>
               <BarRow label="Safety" color={EP_TEAL} pct={88} active={inView} valDisplay="88" resetKey={resetKey} />
@@ -243,11 +243,11 @@ export function DashboardHeroGraphic() {
             </div>
           </div>
           <div>
-            <div style={{ fontSize: 8, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_TEAL, display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
-              <span style={{ width: 2, height: 10, borderRadius: 2, background: EP_TEAL }} />
+            <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_TEAL, display: "flex", alignItems: "center", gap: 7, marginBottom: 8 }}>
+              <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_TEAL }} />
               Pulse Participation
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
               <SignalRow label="Leadership" color={EP_PURPLE_LIGHT} pct={91} score="91%" active={inView} resetKey={resetKey} />
               <SignalRow label="Engineering" color={EP_TEAL} pct={83} score="83%" active={inView} resetKey={resetKey} />
               <SignalRow label="Sales" color={EP_GREEN} pct={78} score="78%" active={inView} resetKey={resetKey} />
@@ -257,40 +257,40 @@ export function DashboardHeroGraphic() {
         </div>
 
         {/* Panel 2: Risk & Psychosocial */}
-        <div style={{ background: "#fff", padding: 18, display: "flex", flexDirection: "column", gap: 12, overflow: "hidden" }}>
-          <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_RED, display: "flex", alignItems: "center", gap: 8 }}>
+        <div style={{ background: "#fff", padding: "12px 14px", display: "flex", flexDirection: "column", gap: 10, overflow: "hidden" }}>
+          <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_RED, display: "flex", alignItems: "center", gap: 7 }}>
             <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_RED }} />
             Active Risk Signals
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
             {alertCards.map((a, i) => (
               <motion.div key={i}
                 initial={{ opacity: 0, y: 8 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.9 + i * 0.1, duration: 0.4 }}
-                style={{ display: "flex", alignItems: "flex-start", gap: 8, padding: "8px 10px", borderRadius: 8, background: a.bgColor, border: `1px solid ${a.borderColor}` }}>
-                <div style={{ width: 6, height: 6, borderRadius: "50%", marginTop: 4, flexShrink: 0, background: a.color, boxShadow: `0 0 6px ${a.color}` }} />
+                style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: "10px 12px", borderRadius: 8, background: a.bgColor, border: `1px solid ${a.borderColor}` }}>
+                <div style={{ width: 7, height: 7, borderRadius: "50%", marginTop: 5, flexShrink: 0, background: a.color, boxShadow: `0 0 6px ${a.color}` }} />
                 <div>
-                  <div style={{ fontSize: 11, fontWeight: 500, lineHeight: 1.3 }}>{a.title}</div>
-                  <div style={{ fontSize: 9, color: TEXT_MUTED, marginTop: 2 }}>{a.sub}</div>
+                  <div style={{ fontSize: 12, fontWeight: 500, lineHeight: 1.3 }}>{a.title}</div>
+                  <div style={{ fontSize: 10, color: TEXT_MUTED, marginTop: 2 }}>{a.sub}</div>
                 </div>
               </motion.div>
             ))}
           </div>
           <div>
-            <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_AMBER, display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
+            <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_AMBER, display: "flex", alignItems: "center", gap: 7, marginBottom: 10 }}>
               <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_AMBER }} />
               Unmanaged Items
             </div>
-            <div style={{ display: "flex", gap: 8 }}>
+            <div style={{ display: "flex", gap: 10 }}>
               {[
                 { val: unmanagedCount, color: EP_RED, bgColor: "rgba(229,62,90,0.06)", borderColor: "rgba(229,62,90,0.15)", label: "High Risk\nUnaddressed" },
                 { val: overdueCount, color: EP_AMBER, bgColor: "rgba(232,149,10,0.06)", borderColor: "rgba(232,149,10,0.15)", label: "Actions\nOverdue" },
                 { val: signalsCount, color: EP_PURPLE, bgColor: "rgba(108,71,255,0.06)", borderColor: "rgba(108,71,255,0.15)", label: "Signals\nGenerated" },
               ].map((item, i) => (
-                <div key={i} style={{ flex: 1, textAlign: "center", padding: "10px 6px", borderRadius: 8, background: item.bgColor, border: `1px solid ${item.borderColor}` }}>
-                  <div style={{ fontSize: 18, fontWeight: 700, color: item.color }}>{item.val}</div>
-                  <div style={{ fontSize: 9, color: TEXT_MUTED, marginTop: 2, whiteSpace: "pre-line" }}>{item.label}</div>
+                <div key={i} style={{ flex: 1, textAlign: "center", padding: "12px 8px", borderRadius: 8, background: item.bgColor, border: `1px solid ${item.borderColor}` }}>
+                  <div style={{ fontSize: 22, fontWeight: 700, color: item.color }}>{item.val}</div>
+                  <div style={{ fontSize: 10, color: TEXT_MUTED, marginTop: 3, whiteSpace: "pre-line" }}>{item.label}</div>
                 </div>
               ))}
             </div>
@@ -298,42 +298,42 @@ export function DashboardHeroGraphic() {
         </div>
 
         {/* Panel 3: Action Tracker — right column */}
-        <div style={{ background: "#fff", padding: 18, display: "flex", flexDirection: "column", gap: 12, overflow: "hidden" }}>
-          <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_GREEN, display: "flex", alignItems: "center", gap: 8 }}>
+        <div style={{ background: "#fff", padding: "12px 14px", display: "flex", flexDirection: "column", gap: 10, overflow: "hidden" }}>
+          <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_GREEN, display: "flex", alignItems: "center", gap: 7 }}>
             <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_GREEN }} />
             Action Tracker
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 12, padding: 10, borderRadius: 10, background: "rgba(13,196,138,0.05)", border: "1px solid rgba(13,196,138,0.15)" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14, padding: 12, borderRadius: 10, background: "rgba(13,196,138,0.05)", border: "1px solid rgba(13,196,138,0.15)" }}>
             <div style={{ textAlign: "center" }}>
-              <div style={{ fontSize: 24, fontWeight: 700, color: EP_GREEN, lineHeight: 1 }}>{actionsDone}</div>
-              <div style={{ fontSize: 8, color: TEXT_MUTED, marginTop: 2, textTransform: "uppercase", letterSpacing: "0.08em" }}>Completed</div>
+              <div style={{ fontSize: 28, fontWeight: 700, color: EP_GREEN, lineHeight: 1 }}>{actionsDone}</div>
+              <div style={{ fontSize: 9, color: TEXT_MUTED, marginTop: 2, textTransform: "uppercase", letterSpacing: "0.08em" }}>Completed</div>
             </div>
             <div style={{ flex: 1 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9, color: TEXT_MUTED, marginBottom: 4 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10, color: TEXT_MUTED, marginBottom: 5 }}>
                 <span>Progress</span>
                 <span>{actionsPct}</span>
               </div>
               <ActionProgressBar active={inView} resetKey={resetKey} />
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9, color: TEXT_MUTED, marginTop: 4 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10, color: TEXT_MUTED, marginTop: 5 }}>
                 <span>{inView ? "17 open" : "0 open"}</span>
                 <span>{inView ? "of 26" : "of 0"}</span>
               </div>
             </div>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             {actionItems.slice(0, 5).map((a, i) => {
               const checkStyle: React.CSSProperties = {
-                width: 13, height: 13, borderRadius: 3, flexShrink: 0,
-                display: "flex", alignItems: "center", justifyContent: "center", fontSize: 8,
+                width: 15, height: 15, borderRadius: 3, flexShrink: 0,
+                display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9,
                 ...(a.status === "done" ? { borderColor: EP_GREEN, background: "rgba(30,216,160,0.15)", color: EP_GREEN, border: `1.5px solid ${EP_GREEN}` } :
                   a.status === "urgent" ? { borderColor: EP_RED, background: "rgba(255,77,106,0.1)", color: EP_RED, border: `1.5px solid ${EP_RED}` } :
                   { borderColor: "rgba(0,0,0,0.2)", color: "transparent", border: "1.5px solid rgba(0,0,0,0.2)" }),
               };
               return (
-                <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 8px", borderRadius: 6, background: "rgba(0,0,0,0.025)" }}>
+                <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, padding: "7px 10px", borderRadius: 6, background: "rgba(0,0,0,0.025)" }}>
                   <div style={checkStyle}>{a.status === "done" ? "✓" : a.status === "urgent" ? "!" : ""}</div>
-                  <div style={{ flex: 1, fontSize: 10, color: a.status === "urgent" ? EP_RED : a.status === "done" ? TEXT_MUTED : TEXT_SECONDARY, textDecoration: a.status === "done" ? "line-through" : "none" }}>{a.text}</div>
-                  <div style={{ fontSize: 9, padding: "2px 6px", borderRadius: 100, background: "rgba(0,0,0,0.05)", color: a.status === "urgent" ? EP_RED : TEXT_MUTED }}>{a.owner}</div>
+                  <div style={{ flex: 1, fontSize: 12, color: a.status === "urgent" ? EP_RED : a.status === "done" ? TEXT_MUTED : TEXT_SECONDARY, textDecoration: a.status === "done" ? "line-through" : "none" }}>{a.text}</div>
+                  <div style={{ fontSize: 10, padding: "2px 7px", borderRadius: 100, background: "rgba(0,0,0,0.05)", color: a.status === "urgent" ? EP_RED : TEXT_MUTED }}>{a.owner}</div>
                 </div>
               );
             })}
@@ -342,14 +342,14 @@ export function DashboardHeroGraphic() {
       </div>
 
       {/* Ticker */}
-      <div style={{ borderTop: `1px solid ${BORDER}`, overflow: "hidden", display: "flex", alignItems: "center", background: "#fafbff" }}>
-        <div style={{ flexShrink: 0, padding: "8px 16px", fontFamily: "'DM Mono', monospace", fontSize: 10, color: EP_PURPLE, textTransform: "uppercase", letterSpacing: "0.1em", borderRight: `1px solid ${BORDER}`, background: "rgba(108,71,255,0.06)" }}>
+      <div style={{ borderTop: `1px solid ${BORDER}`, overflow: "hidden", display: "flex", alignItems: "center", background: "#fafbff", flexShrink: 0 }}>
+        <div style={{ flexShrink: 0, padding: "10px 20px", fontFamily: "'DM Mono', monospace", fontSize: 11, color: EP_PURPLE, textTransform: "uppercase", letterSpacing: "0.1em", borderRight: `1px solid ${BORDER}`, background: "rgba(108,71,255,0.06)" }}>
           Live signals
         </div>
         <div style={{ overflow: "hidden", flex: 1 }}>
-          <div style={{ display: "flex", gap: 48, animation: "dashTickerScroll 28s linear infinite", whiteSpace: "nowrap", padding: "8px 24px" }}>
+          <div style={{ display: "flex", gap: 56, animation: "dashTickerScroll 28s linear infinite", whiteSpace: "nowrap", padding: "10px 28px" }}>
             {[...tickerItems, ...tickerItems].map((item, i) => (
-              <span key={i} style={{ fontSize: 11, color: TEXT_SECONDARY, display: "flex", alignItems: "center", gap: 6 }}>
+              <span key={i} style={{ fontSize: 12, color: TEXT_SECONDARY, display: "flex", alignItems: "center", gap: 7 }}>
                 {item.team} · <em style={{ fontStyle: "normal", fontWeight: 500 }}>{item.text}</em>{" "}
                 <span style={{ color: tickerCls(item.cls) }}>{item.change}</span>
               </span>
@@ -359,18 +359,18 @@ export function DashboardHeroGraphic() {
       </div>
 
       {/* Footer */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 22px", borderTop: `1px solid ${BORDER}`, background: "#fafbff" }}>
-        <div style={{ display: "flex", gap: 24 }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 24px", borderTop: `1px solid ${BORDER}`, background: "#fafbff", flexShrink: 0 }}>
+        <div style={{ display: "flex", gap: 28 }}>
           {[
             { bold: "265", text: " Signals this period" },
             { bold: "83%", text: " Pulse participation" },
             { bold: "34", text: " people across 5 teams" },
           ].map((s, i) => (
-            <span key={i} style={{ fontSize: 11, color: TEXT_MUTED }}><strong style={{ color: TEXT_PRIMARY }}>{s.bold}</strong>{s.text}</span>
+            <span key={i} style={{ fontSize: 12, color: TEXT_MUTED }}><strong style={{ color: TEXT_PRIMARY }}>{s.bold}</strong>{s.text}</span>
           ))}
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 5, fontFamily: "'DM Mono', monospace", fontSize: 10, color: EP_GREEN }}>
-          <span style={{ width: 6, height: 6, borderRadius: "50%", background: EP_GREEN, animation: "dashPulse 1.5s ease infinite" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: "'DM Mono', monospace", fontSize: 11, color: EP_GREEN }}>
+          <span style={{ width: 7, height: 7, borderRadius: "50%", background: EP_GREEN, animation: "dashPulse 1.5s ease infinite" }} />
           All systems live
         </div>
       </div>
