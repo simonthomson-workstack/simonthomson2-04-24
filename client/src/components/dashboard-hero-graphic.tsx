@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
+import logoIcon from "@assets/image_1770743595788.png";
 
 const EP_PURPLE = "#6C47FF";
 const EP_PURPLE_LIGHT = "#7B5CF5";
@@ -252,8 +253,8 @@ export function DashboardHeroGraphic() {
       {/* Top Bar */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 20px", borderBottom: `1px solid ${BORDER}`, background: "#fafbff", flexShrink: 0 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 13, fontWeight: 600, letterSpacing: "-0.01em" }}>
-          <div style={{ width: 22, height: 22, borderRadius: 6, background: EP_PURPLE, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, color: "#fff" }}>E</div>
-          EVERPERFORM
+          <img src={logoIcon} alt="Everperform" style={{ width: 22, height: 22 }} />
+          <span style={{ fontSize: 11, fontWeight: 400, letterSpacing: "0.2em", textTransform: "uppercase" }}>Everperform</span>
         </div>
         <nav style={{ display: "flex", gap: 3 }}>
           {["Overview", "Teams", "Reports", "Actions"].map((t, i) => (
