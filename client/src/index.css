@@ -858,6 +858,20 @@
     overflow: hidden;
   }
 
+  .badge-up-hero { background: rgba(13,196,138,0.1); color: #0DC48A; }
+  .badge-down-hero { background: rgba(229,62,90,0.1); color: #E53E5A; }
+  .badge-warn-hero { background: rgba(232,149,10,0.1); color: #E8950A; }
+  .badge-neutral-hero { background: rgba(0,0,0,0.05); color: #5A607A; }
+
+}
+
+@keyframes dashTickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes dashPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
 }
 
 /* Collateral Print Styles */

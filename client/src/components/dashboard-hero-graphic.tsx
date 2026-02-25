@@ -1,0 +1,344 @@
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
+
+const EP_PURPLE = "#6C47FF";
+const EP_PURPLE_LIGHT = "#7B5CF5";
+const EP_TEAL = "#00B8AD";
+const EP_AMBER = "#E8950A";
+const EP_RED = "#E53E5A";
+const EP_GREEN = "#0DC48A";
+const TEXT_PRIMARY = "#1A1D2E";
+const TEXT_SECONDARY = "#5A607A";
+const TEXT_MUTED = "#9298B0";
+const BORDER = "rgba(0,0,0,0.07)";
+const BORDER_LIGHT = "rgba(0,0,0,0.1)";
+
+function useCountUp(target: number, duration: number, active: boolean, suffix = "") {
+  const [val, setVal] = useState(0);
+  const started = useRef(false);
+  useEffect(() => {
+    if (!active || started.current) return;
+    started.current = true;
+    const start = performance.now();
+    const update = (now: number) => {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setVal(Math.round(eased * target));
+      if (p < 1) requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
+  }, [active, target, duration]);
+  return val + suffix;
+}
+
+function ScoreCell({ label, target, color, badge, badgeClass, duration = 1400, active }: {
+  label: string; target: number; color?: string; badge: string; badgeClass: string; duration?: number; active: boolean;
+}) {
+  const display = useCountUp(target, duration, active);
+  return (
+    <div style={{ background: "#fff", padding: "18px 16px", display: "flex", flexDirection: "column", gap: 6 }}>
+      <div style={{ fontSize: 10, color: TEXT_MUTED, textTransform: "uppercase", letterSpacing: "0.08em" }}>{label}</div>
+      <div style={{ fontSize: 26, fontWeight: 600, letterSpacing: "-0.03em", lineHeight: 1, color: color || TEXT_PRIMARY }}>{display}</div>
+      <span className={badgeClass} style={{ display: "inline-flex", alignItems: "center", gap: 4, fontFamily: "'DM Mono', monospace", fontSize: 10, padding: "2px 7px", borderRadius: 100, width: "fit-content" }}>{badge}</span>
+    </div>
+  );
+}
+
+function EPRing({ value, active }: { value: number; active: boolean }) {
+  const circumference = 201;
+  const offset = active ? circumference - (circumference * value / 100) : circumference;
+  const display = useCountUp(value, 1400, active);
+  return (
+    <div style={{ position: "relative", flexShrink: 0 }}>
+      <svg viewBox="0 0 80 80" style={{ width: 80, height: 80, transform: "rotate(-90deg)" }}>
+        <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(0,0,0,0.08)" strokeWidth={5} />
+        <circle cx="40" cy="40" r="32" fill="none" stroke="url(#epGradHero)" strokeWidth={5} strokeLinecap="round"
+          strokeDasharray={circumference} strokeDashoffset={offset}
+          style={{ transition: "stroke-dashoffset 1.6s cubic-bezier(0.4,0,0.2,1)" }} />
+        <defs>
+          <linearGradient id="epGradHero" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor={EP_PURPLE} />
+            <stop offset="100%" stopColor={EP_TEAL} />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+        <strong style={{ fontSize: 20, fontWeight: 700, lineHeight: 1, color: TEXT_PRIMARY }}>{display}</strong>
+        <span style={{ fontSize: 9, color: TEXT_MUTED, fontWeight: 400, letterSpacing: "0.06em", textTransform: "uppercase" }}>EP Score</span>
+      </div>
+    </div>
+  );
+}
+
+function BarRow({ label, color, pct, active, valDisplay }: { label: string; color: string; pct: number; active: boolean; valDisplay: string }) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 5 }}>
+      <div style={{ fontSize: 10, color: TEXT_MUTED, width: 72 }}>{label}</div>
+      <div style={{ flex: 1, height: 4, background: "rgba(0,0,0,0.07)", borderRadius: 2, overflow: "hidden" }}>
+        <div style={{ height: "100%", borderRadius: 2, background: color, width: active ? `${pct}%` : "0%", transition: "width 1.6s cubic-bezier(0.4,0,0.2,1)" }} />
+      </div>
+      <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, color: TEXT_PRIMARY, width: 28, textAlign: "right" }}>{active ? valDisplay : "0"}</div>
+    </div>
+  );
+}
+
+function SignalRow({ label, color, pct, score, active }: { label: string; color: string; pct: number; score: string; active: boolean }) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+      <div style={{ fontSize: 11, color: TEXT_SECONDARY, width: 90, flexShrink: 0 }}>{label}</div>
+      <div style={{ flex: 1, height: 5, background: "rgba(0,0,0,0.07)", borderRadius: 3, overflow: "hidden" }}>
+        <div style={{ height: "100%", borderRadius: 3, background: color, width: active ? `${pct}%` : "0%", transition: "width 1.4s cubic-bezier(0.4,0,0.2,1)" }} />
+      </div>
+      <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, color: TEXT_PRIMARY, width: 28, textAlign: "right" }}>{score}</div>
+    </div>
+  );
+}
+
+const tickerItems = [
+  { text: "Wellbeing score", team: "Ops Team", change: "↓ 8pts", cls: "dn" },
+  { text: "Pulse completed", team: "Engineering", change: "↑ 94%", cls: "up" },
+  { text: "Psychosocial flag raised", team: "Ops", change: "! Workload", cls: "wn" },
+  { text: "Action resolved", team: "Digital Experience", change: "✓ Done", cls: "up" },
+  { text: "Code quality", team: "Dev", change: "↑ 5%", cls: "up" },
+  { text: "High risk employee", team: "Finance", change: "⚑ Alert", cls: "dn" },
+  { text: "EP Score updated", team: "Company", change: "79 (+3)", cls: "up" },
+  { text: "Skills gap detected", team: "Backend", change: "! Review", cls: "wn" },
+  { text: "Performance signals", team: "Sales", change: "265 total", cls: "up" },
+  { text: "Compliance score", team: "All Teams", change: "↑ 91", cls: "up" },
+];
+
+const alertCards = [
+  { color: EP_RED, bgColor: "rgba(255,77,106,0.07)", borderColor: "rgba(255,77,106,0.2)", title: "Declining Wellbeing · 4 employees", sub: "Scores dropped >10pts over 3 check-ins — Team Ops" },
+  { color: EP_RED, bgColor: "rgba(255,77,106,0.07)", borderColor: "rgba(255,77,106,0.2)", title: "Psychosocial Hazard Flagged", sub: "Workload & Role Clarity · SafeWork threshold breached" },
+  { color: EP_AMBER, bgColor: "rgba(245,166,35,0.07)", borderColor: "rgba(245,166,35,0.2)", title: "Skill Gap Detected · Backend", sub: "Capacity constraint · Sprint delivery at risk" },
+  { color: EP_AMBER, bgColor: "rgba(245,166,35,0.07)", borderColor: "rgba(245,166,35,0.2)", title: "3 Members on Leave Next Week", sub: "No cover assigned · Engagement Ops team" },
+  { color: EP_PURPLE_LIGHT, bgColor: "rgba(108,71,255,0.07)", borderColor: "rgba(108,71,255,0.2)", title: "Positive Trend · Code Quality ↑5%", sub: "Digital Experience team · 3rd consecutive week" },
+];
+
+const actionItems = [
+  { status: "done", text: "Check-in with declining wellbeing cohort", owner: "Sarah J" },
+  { status: "done", text: "Redistribute backend workload — sprint 42", owner: "Dev Team" },
+  { status: "urgent", text: "Address psychosocial flags · Ops team", owner: "Overdue" },
+  { status: "open", text: "Schedule cover for upcoming leave", owner: "HR" },
+  { status: "open", text: "Role clarity workshop · Ops", owner: "L&D" },
+  { status: "open", text: "Pulse response rate — remind Sales", owner: "Manager" },
+];
+
+function Clock() {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const update = () => {
+      setTime(new Date().toLocaleTimeString("en-AU", { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
+    };
+    update();
+    const id = setInterval(update, 1000);
+    return () => clearInterval(id);
+  }, []);
+  return <>{time}</>;
+}
+
+export function DashboardHeroGraphic() {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-50px" });
+
+  const actionsDone = useCountUp(9, 1200, inView);
+  const actionsPct = useCountUp(35, 1200, inView, "%");
+  const unmanagedCount = useCountUp(3, 900, inView);
+  const overdueCount = useCountUp(7, 1100, inView);
+  const signalsCount = useCountUp(265, 1600, inView);
+
+  const tickerCls = (cls: string) =>
+    cls === "up" ? EP_GREEN : cls === "dn" ? EP_RED : EP_AMBER;
+
+  return (
+    <div ref={ref} style={{
+      width: "100%", maxWidth: 1100, margin: "0 auto",
+      background: "#ffffff", border: `1px solid ${BORDER_LIGHT}`, borderRadius: 20, overflow: "hidden",
+      boxShadow: "0 24px 60px rgba(26,29,46,0.10), 0 4px 16px rgba(108,71,255,0.08), inset 0 1px 0 rgba(255,255,255,0.9)",
+      fontFamily: "'DM Sans', sans-serif", color: TEXT_PRIMARY,
+    }} data-testid="dashboard-hero-graphic">
+
+      {/* Top Bar */}
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 22px", borderBottom: `1px solid ${BORDER}`, background: "#fafbff" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, fontWeight: 600, letterSpacing: "-0.01em" }}>
+          <div style={{ width: 22, height: 22, borderRadius: 6, background: EP_PURPLE, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, color: "#fff" }}>E</div>
+          EVERPERFORM
+        </div>
+        <nav style={{ display: "flex", gap: 4 }}>
+          {["Overview", "Teams", "Reports", "Actions"].map((t, i) => (
+            <span key={t} style={{ fontSize: 12, color: i === 0 ? EP_PURPLE : TEXT_SECONDARY, padding: "5px 12px", borderRadius: 6, background: i === 0 ? "rgba(108,71,255,0.08)" : "transparent", cursor: "default" }}>{t}</span>
+          ))}
+        </nav>
+        <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, color: TEXT_MUTED }}>Live · <Clock /></div>
+      </div>
+
+      {/* Score Row */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 1, background: BORDER, borderBottom: `1px solid ${BORDER}` }}>
+        <ScoreCell label="EP Score" target={79} color={EP_PURPLE} badge="↑ 3pts" badgeClass="badge-up-hero" active={inView} />
+        <ScoreCell label="Safety" target={88} color={EP_TEAL} badge="↑ 1%" badgeClass="badge-up-hero" active={inView} />
+        <ScoreCell label="Wellbeing" target={77} color={EP_GREEN} badge="↓ 2%" badgeClass="badge-down-hero" active={inView} />
+        <ScoreCell label="Engagement" target={82} badge="→ 0%" badgeClass="badge-neutral-hero" active={inView} />
+        <ScoreCell label="Compliance" target={91} badge="↑ 2%" badgeClass="badge-up-hero" active={inView} />
+        <ScoreCell label="People at Risk" target={4} color={EP_RED} badge="⚑ 3 unmanaged" badgeClass="badge-warn-hero" duration={1000} active={inView} />
+      </div>
+
+      {/* Main Body */}
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 1, background: BORDER }}>
+
+        {/* Panel 1: Dimension Scores */}
+        <div style={{ background: "#fff", padding: 20, display: "flex", flexDirection: "column", gap: 14 }}>
+          <div style={{ fontSize: 11, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_PURPLE, display: "flex", alignItems: "center", gap: 8 }}>
+            <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_PURPLE }} />
+            Dimension Scores
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 16, padding: "6px 0" }}>
+            <EPRing value={79} active={inView} />
+            <div style={{ flex: 1 }}>
+              <BarRow label="Safety" color={EP_TEAL} pct={88} active={inView} valDisplay="88" />
+              <BarRow label="Wellbeing" color={EP_GREEN} pct={77} active={inView} valDisplay="77" />
+              <BarRow label="Engagement" color={EP_PURPLE_LIGHT} pct={82} active={inView} valDisplay="82" />
+              <BarRow label="Performance" color={EP_AMBER} pct={74} active={inView} valDisplay="74" />
+              <BarRow label="Compliance" color="#A0C4FF" pct={91} active={inView} valDisplay="91" />
+            </div>
+          </div>
+          <div>
+            <div style={{ fontSize: 11, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_TEAL, display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
+              <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_TEAL }} />
+              Pulse Participation
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <SignalRow label="Leadership" color={EP_PURPLE_LIGHT} pct={91} score="91%" active={inView} />
+              <SignalRow label="Engineering" color={EP_TEAL} pct={83} score="83%" active={inView} />
+              <SignalRow label="Sales" color={EP_GREEN} pct={78} score="78%" active={inView} />
+              <SignalRow label="Operations" color={EP_AMBER} pct={65} score="65%" active={inView} />
+            </div>
+          </div>
+        </div>
+
+        {/* Panel 2: Risk & Psychosocial */}
+        <div style={{ background: "#fff", padding: 20, display: "flex", flexDirection: "column", gap: 14 }}>
+          <div style={{ fontSize: 11, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_RED, display: "flex", alignItems: "center", gap: 8 }}>
+            <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_RED }} />
+            Active Risk Signals
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            {alertCards.map((a, i) => (
+              <motion.div key={i}
+                initial={{ opacity: 0, y: 8 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ delay: 0.9 + i * 0.1, duration: 0.4 }}
+                style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: "10px 12px", borderRadius: 8, background: a.bgColor, border: `1px solid ${a.borderColor}` }}>
+                <div style={{ width: 7, height: 7, borderRadius: "50%", marginTop: 4, flexShrink: 0, background: a.color, boxShadow: `0 0 6px ${a.color}` }} />
+                <div>
+                  <div style={{ fontSize: 12, fontWeight: 500, lineHeight: 1.3 }}>{a.title}</div>
+                  <div style={{ fontSize: 10, color: TEXT_MUTED, marginTop: 2 }}>{a.sub}</div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+          <div>
+            <div style={{ fontSize: 11, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_AMBER, display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
+              <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_AMBER }} />
+              Unmanaged Items
+            </div>
+            <div style={{ display: "flex", gap: 10 }}>
+              {[
+                { val: unmanagedCount, color: EP_RED, bgColor: "rgba(229,62,90,0.06)", borderColor: "rgba(229,62,90,0.15)", label: "High Risk\nUnaddressed" },
+                { val: overdueCount, color: EP_AMBER, bgColor: "rgba(232,149,10,0.06)", borderColor: "rgba(232,149,10,0.15)", label: "Actions\nOverdue" },
+                { val: signalsCount, color: EP_PURPLE, bgColor: "rgba(108,71,255,0.06)", borderColor: "rgba(108,71,255,0.15)", label: "Signals\nGenerated" },
+              ].map((item, i) => (
+                <div key={i} style={{ flex: 1, textAlign: "center", padding: "12px 8px", borderRadius: 8, background: item.bgColor, border: `1px solid ${item.borderColor}` }}>
+                  <div style={{ fontSize: 22, fontWeight: 700, color: item.color }}>{item.val}</div>
+                  <div style={{ fontSize: 10, color: TEXT_MUTED, marginTop: 3, whiteSpace: "pre-line" }}>{item.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Panel 3: Action Tracker */}
+        <div style={{ background: "#fff", padding: 20, display: "flex", flexDirection: "column", gap: 14 }}>
+          <div style={{ fontSize: 11, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_GREEN, display: "flex", alignItems: "center", gap: 8 }}>
+            <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_GREEN }} />
+            Action Tracker
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 14, padding: 12, borderRadius: 10, background: "rgba(13,196,138,0.05)", border: "1px solid rgba(13,196,138,0.15)" }}>
+            <div style={{ textAlign: "center" }}>
+              <div style={{ fontSize: 28, fontWeight: 700, color: EP_GREEN, lineHeight: 1 }}>{actionsDone}</div>
+              <div style={{ fontSize: 9, color: TEXT_MUTED, marginTop: 2, textTransform: "uppercase", letterSpacing: "0.08em" }}>Completed</div>
+            </div>
+            <div style={{ flex: 1 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10, color: TEXT_MUTED, marginBottom: 6 }}>
+                <span>Progress this period</span>
+                <span>{actionsPct}</span>
+              </div>
+              <div style={{ height: 8, background: "rgba(0,0,0,0.07)", borderRadius: 4, overflow: "hidden" }}>
+                <div style={{ height: "100%", width: inView ? "35%" : "0%", borderRadius: 4, background: `linear-gradient(90deg, #1ED8A0, ${EP_PURPLE})`, transition: "width 1.8s cubic-bezier(0.4,0,0.2,1)" }} />
+              </div>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10, color: TEXT_MUTED, marginTop: 5 }}>
+                <span>{inView ? "17 open" : "0 open"}</span>
+                <span>{inView ? "of 26 total" : "of 0 total"}</span>
+              </div>
+            </div>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            {actionItems.map((a, i) => {
+              const checkStyle: React.CSSProperties = {
+                width: 14, height: 14, borderRadius: 3, flexShrink: 0,
+                display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9,
+                ...(a.status === "done" ? { borderColor: EP_GREEN, background: "rgba(30,216,160,0.15)", color: EP_GREEN, border: `1.5px solid ${EP_GREEN}` } :
+                  a.status === "urgent" ? { borderColor: EP_RED, background: "rgba(255,77,106,0.1)", color: EP_RED, border: `1.5px solid ${EP_RED}` } :
+                  { borderColor: "rgba(0,0,0,0.2)", color: "transparent", border: "1.5px solid rgba(0,0,0,0.2)" }),
+              };
+              return (
+                <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 10px", borderRadius: 6, background: "rgba(0,0,0,0.025)" }}>
+                  <div style={checkStyle}>{a.status === "done" ? "✓" : a.status === "urgent" ? "!" : ""}</div>
+                  <div style={{ flex: 1, fontSize: 11, color: a.status === "urgent" ? EP_RED : a.status === "done" ? TEXT_MUTED : TEXT_SECONDARY, textDecoration: a.status === "done" ? "line-through" : "none" }}>{a.text}</div>
+                  <div style={{ fontSize: 10, padding: "2px 7px", borderRadius: 100, background: "rgba(0,0,0,0.05)", color: a.status === "urgent" ? EP_RED : TEXT_MUTED }}>{a.owner}</div>
+                </div>
+              );
+            })}
+          </div>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 12px", borderRadius: 8, background: "rgba(0,0,0,0.03)", border: `1px solid ${BORDER}` }}>
+            <div style={{ fontSize: 11, color: TEXT_SECONDARY }}>Avg. action resolution</div>
+            <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 13, fontWeight: 500, color: EP_AMBER }}>4.2 days</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Ticker */}
+      <div style={{ borderTop: `1px solid ${BORDER}`, overflow: "hidden", display: "flex", alignItems: "center", background: "#fafbff" }}>
+        <div style={{ flexShrink: 0, padding: "8px 16px", fontFamily: "'DM Mono', monospace", fontSize: 10, color: EP_PURPLE, textTransform: "uppercase", letterSpacing: "0.1em", borderRight: `1px solid ${BORDER}`, background: "rgba(108,71,255,0.06)" }}>
+          Live signals
+        </div>
+        <div style={{ overflow: "hidden", flex: 1 }}>
+          <div style={{ display: "flex", gap: 48, animation: "dashTickerScroll 28s linear infinite", whiteSpace: "nowrap", padding: "8px 24px" }}>
+            {[...tickerItems, ...tickerItems].map((item, i) => (
+              <span key={i} style={{ fontSize: 11, color: TEXT_SECONDARY, display: "flex", alignItems: "center", gap: 6 }}>
+                {item.team} · <em style={{ fontStyle: "normal", fontWeight: 500 }}>{item.text}</em>{" "}
+                <span style={{ color: tickerCls(item.cls) }}>{item.change}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 22px", borderTop: `1px solid ${BORDER}`, background: "#fafbff" }}>
+        <div style={{ display: "flex", gap: 24 }}>
+          {[
+            { bold: "265", text: " Signals this period" },
+            { bold: "83%", text: " Pulse participation" },
+            { bold: "34", text: " people across 5 teams" },
+          ].map((s, i) => (
+            <span key={i} style={{ fontSize: 11, color: TEXT_MUTED }}><strong style={{ color: TEXT_PRIMARY }}>{s.bold}</strong>{s.text}</span>
+          ))}
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 5, fontFamily: "'DM Mono', monospace", fontSize: 10, color: EP_GREEN }}>
+          <span style={{ width: 6, height: 6, borderRadius: "50%", background: EP_GREEN, animation: "dashPulse 1.5s ease infinite" }} />
+          All systems live
+        </div>
+      </div>
+    </div>
+  );
+}
