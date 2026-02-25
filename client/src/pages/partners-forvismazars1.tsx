@@ -557,9 +557,7 @@ export default function PartnersForvisMazars1() {
             <AnimatePresence mode="wait">
               {engineTab === "assessment" ? (
                 <motion.div key="assessment" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.35 }}>
-                  <div className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {/* Connector line desktop */}
-                    <div className="absolute top-[28px] left-[56px] right-[56px] h-px bg-gradient-to-r from-blue-500 via-violet-500 to-emerald-500 hidden lg:block opacity-40" />
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                     {[
                       { num: "01", color: "bg-blue-500", border: "border-blue-500/40", glow: "rgba(59,130,246,0.12)", pill: "48h Deploy", pillStyle: "bg-blue-500 text-white", title: "Survey Deploy & Collection", desc: "Branded survey live within 48 hours. Mobile-optimised for high response rates across all employee cohorts.", icon: "📤" },
                       { num: "02", color: "bg-violet-500", border: "border-violet-500/40", glow: "rgba(124,58,237,0.12)", pill: "AI Powered", pillStyle: "bg-violet-500 text-white", title: "AI Hazard Scoring & Clustering", desc: "Machine learning identifies risk concentration by team, function and demographic — going beyond averages to reveal hidden patterns.", icon: "🤖" },
