@@ -68,7 +68,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="text-[48px] md:text-[60px] xl:text-[72px] font-black tracking-[-0.04em] leading-[1.06] mb-5"
+              className="text-[36px] md:text-[48px] xl:text-[56px] font-black tracking-[-0.04em] leading-[1.06] mb-5"
               style={{ color: "#0f0d1a" }}
               data-testid="hero-heading"
             >
