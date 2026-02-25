@@ -55,9 +55,9 @@ function EPRing({ value, active, resetKey = 0 }: { value: number; active: boolea
   const display = useCountUp(value, 1400, active, "", resetKey);
   return (
     <div style={{ position: "relative", flexShrink: 0 }}>
-      <svg viewBox="0 0 80 80" style={{ width: 120, height: 120, transform: "rotate(-90deg)" }}>
-        <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(0,0,0,0.08)" strokeWidth={5} />
-        <circle cx="40" cy="40" r="32" fill="none" stroke="url(#epGradHero)" strokeWidth={5} strokeLinecap="round"
+      <svg viewBox="0 0 80 80" style={{ width: 160, height: 160, transform: "rotate(-90deg)" }}>
+        <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(0,0,0,0.08)" strokeWidth={4} />
+        <circle cx="40" cy="40" r="32" fill="none" stroke="url(#epGradHero)" strokeWidth={4} strokeLinecap="round"
           strokeDasharray={circumference} strokeDashoffset={offset}
           style={{ transition: "stroke-dashoffset 1.6s cubic-bezier(0.4,0,0.2,1)" }} />
         <defs>
@@ -68,8 +68,8 @@ function EPRing({ value, active, resetKey = 0 }: { value: number; active: boolea
         </defs>
       </svg>
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-        <strong style={{ fontSize: 30, fontWeight: 700, lineHeight: 1, color: TEXT_PRIMARY }}>{display}</strong>
-        <span style={{ fontSize: 10, color: TEXT_MUTED, fontWeight: 400, letterSpacing: "0.06em", textTransform: "uppercase" }}>EP Score</span>
+        <strong style={{ fontSize: 40, fontWeight: 700, lineHeight: 1, color: TEXT_PRIMARY }}>{display}</strong>
+        <span style={{ fontSize: 11, color: TEXT_MUTED, fontWeight: 400, letterSpacing: "0.06em", textTransform: "uppercase", marginTop: 2 }}>EP Score</span>
       </div>
     </div>
   );
@@ -226,21 +226,21 @@ export function DashboardHeroGraphic() {
       {/* Main Body — 3 columns: Dimensions | Risks | Actions */}
       <div style={{ display: "grid", gridTemplateColumns: "2fr 2fr 1.5fr", gap: 1, background: BORDER, flex: 1, minHeight: 0 }}>
 
-        {/* Panel 1: Dimension Scores */}
-        <div style={{ background: "#fff", padding: "20px 14px 12px", display: "flex", flexDirection: "column", gap: 14, overflow: "hidden" }}>
-          <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_PURPLE, display: "flex", alignItems: "center", gap: 7 }}>
-            <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_PURPLE }} />
-            Dimension Scores
-          </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <EPRing value={79} active={inView} resetKey={resetKey} />
-            <div style={{ flex: 1 }}>
-              <BarRow label="Safety" color={EP_TEAL} pct={88} active={inView} valDisplay="88" resetKey={resetKey} />
-              <BarRow label="Wellbeing" color={EP_GREEN} pct={77} active={inView} valDisplay="77" resetKey={resetKey} />
-              <BarRow label="Engagement" color={EP_PURPLE_LIGHT} pct={82} active={inView} valDisplay="82" resetKey={resetKey} />
-              <BarRow label="Performance" color={EP_AMBER} pct={74} active={inView} valDisplay="74" resetKey={resetKey} />
-              <BarRow label="Compliance" color="#A0C4FF" pct={91} active={inView} valDisplay="91" resetKey={resetKey} />
+        {/* Panel 1: EP Score + Dimension Scores */}
+        <div style={{ background: "#fff", padding: "16px 14px 12px", display: "flex", flexDirection: "column", gap: 10, overflow: "hidden" }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
+            <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_PURPLE, display: "flex", alignItems: "center", gap: 7 }}>
+              <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_PURPLE }} />
+              Dimension Scores
             </div>
+            <EPRing value={79} active={inView} resetKey={resetKey} />
+          </div>
+          <div>
+            <BarRow label="Safety" color={EP_TEAL} pct={88} active={inView} valDisplay="88" resetKey={resetKey} />
+            <BarRow label="Wellbeing" color={EP_GREEN} pct={77} active={inView} valDisplay="77" resetKey={resetKey} />
+            <BarRow label="Engagement" color={EP_PURPLE_LIGHT} pct={82} active={inView} valDisplay="82" resetKey={resetKey} />
+            <BarRow label="Performance" color={EP_AMBER} pct={74} active={inView} valDisplay="74" resetKey={resetKey} />
+            <BarRow label="Compliance" color="#A0C4FF" pct={91} active={inView} valDisplay="91" resetKey={resetKey} />
           </div>
           <div>
             <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_TEAL, display: "flex", alignItems: "center", gap: 7, marginBottom: 8 }}>
