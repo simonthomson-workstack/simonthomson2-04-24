@@ -52,7 +52,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="mb-8"
+              className="mb-8 -mt-[20px]"
             >
               <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-[12px] font-medium tracking-[0.1em] uppercase" style={{
                 fontFamily: "'DM Mono', monospace",
@@ -126,6 +126,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.5 }}
+              className="mt-[20px]"
             >
               <Link href="/demo" onClick={() => posthog.capture('cta_clicked', { cta_name: 'create_demo', location: 'hero' })}>
                 <div
