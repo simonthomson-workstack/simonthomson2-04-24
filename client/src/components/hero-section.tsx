@@ -68,7 +68,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="text-[42px] md:text-[52px] xl:text-[62px] font-black tracking-[-0.04em] leading-[1.06] mb-5"
+              className="text-[48px] md:text-[60px] xl:text-[72px] font-black tracking-[-0.04em] leading-[1.06] mb-5"
               style={{ color: "#0f0d1a" }}
               data-testid="hero-heading"
             >
@@ -155,7 +155,7 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
             style={{ scale: dashScale }}
-            className="relative w-full lg:-mt-[50px] lg:ml-[400px] origin-top-left self-start"
+            className="relative w-full lg:-mt-[50px] lg:ml-[420px] origin-top-left self-start"
             data-testid="demo-preview"
           >
             <DashboardHeroGraphic />
