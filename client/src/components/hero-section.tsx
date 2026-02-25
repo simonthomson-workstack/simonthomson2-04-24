@@ -155,8 +155,8 @@ export function HeroSection() {
               min-[1440px]:right-[-140px] min-[1440px]:scale-[0.85]
               2xl:right-[-120px] 2xl:scale-100"
             style={{
-              maskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.6) 35%, rgba(0,0,0,0.75) 100%)",
-              WebkitMaskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.6) 35%, rgba(0,0,0,0.75) 100%)",
+              maskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 35%, rgba(0,0,0,0.3) 100%)",
+              WebkitMaskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 35%, rgba(0,0,0,0.3) 100%)",
             }}
             data-testid="demo-preview"
           >
