@@ -47,7 +47,7 @@ function MiniSparkline({ points, color, active, resetKey = 0 }: { points: number
     requestAnimationFrame(() => requestAnimationFrame(() => setDrawn(true)));
   }, [active, resetKey]);
 
-  const w = 64, h = 28;
+  const w = 83, h = 28;
   const min = Math.min(...points), max = Math.max(...points);
   const range = max - min || 1;
   const coords = points.map((v, i) => ({
