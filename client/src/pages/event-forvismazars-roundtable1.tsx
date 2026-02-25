@@ -200,7 +200,7 @@ export default function EventForvisMazarsRoundtable1() {
             </motion.div>
 
             <motion.h1 variants={fadeUp} className="text-4xl md:text-5xl xl:text-[56px] font-extrabold text-white leading-[1.08] tracking-[-0.03em] mb-6">
-              Psychosocial Safety:<br /><span className="text-amber-300">From Obligation to Opportunity</span>
+              Psychosocial Safety:<br /><span className="text-amber-300">From Obligation to <span className="text-shimmer">Opportunity</span></span>
             </motion.h1>
             <motion.p variants={fadeUp} className="text-[17px] text-white/70 leading-[1.75] max-w-[660px] mb-9">
               An intimate, facilitated forum for senior leaders ready to navigate the new psychosocial safety landscape — with clarity, practical tools, and a genuine peer community.
