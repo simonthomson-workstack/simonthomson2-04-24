@@ -397,6 +397,76 @@ export default function PartnersForvisMazars1() {
         </div>
       </section>
 
+      {/* ── ENGAGEMENT JOURNEY (5-STEP) ── */}
+      <section id="journey" className="bg-white px-8 md:px-16 py-20" data-testid="section-fm1-journey">
+        <div className="max-w-6xl mx-auto">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="mb-14">
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-gray-400 mb-3">
+              Our Programme of Works
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold text-gray-950 tracking-tight leading-[1.1] mb-3">
+              From Scoping to Sustained Outcomes
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-sm text-gray-500 max-w-[700px] leading-[1.75]">
+              A structured, five-stage engagement that combines Forvis Mazars advisory expertise with Everperform's real-time intelligence — giving your organisation clarity on where to act and confidence that the work is having impact.
+            </motion.p>
+          </motion.div>
+
+          <motion.div
+            className="relative"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+          >
+            <div className="hidden md:block absolute top-[26px] left-[10%] right-[10%] h-[2px] bg-gray-200 z-0" />
+            <motion.div
+              className="hidden md:block absolute top-[26px] left-[10%] right-[10%] h-[2px] z-[1] origin-left"
+              style={{ background: "linear-gradient(to right, #0057B8, #7c3aed, #10b981, #f59e0b, #0ea5e9)" }}
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 2, ease: "easeInOut" }}
+            />
+
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-6 relative z-10">
+              {[
+                { step: 1, label: "Scope & Consult", owner: "Forvis Mazars Led", color: "bg-[#0057B8]", ownerBg: "bg-blue-50 text-[#0057B8]", desc: "Understanding your organisation, culture, strategic context, and current psychosocial challenges." },
+                { step: 2, label: "Assess & Measure", owner: "Everperform Deployed", color: "bg-violet-600", ownerBg: "bg-violet-50 text-violet-700", desc: "Forvis Mazars and Everperform codesign a tailored pulse programme aligned to your organisational priorities — covering 17 hazard dimensions with named attribution." },
+                { step: 3, label: "Insights & Priority", owner: "Joint Analysis", color: "bg-emerald-600", ownerBg: "bg-emerald-50 text-emerald-700", desc: "Intelligence Engine surfaces risk heatmaps and individual signals. FM translates into priority action plan." },
+                { step: 4, label: "Programme Delivery", owner: "Forvis Mazars Led", color: "bg-amber-600", ownerBg: "bg-amber-50 text-amber-700", desc: "Targeted interventions: leadership development, policy reform, change management, cultural alignment." },
+                { step: 5, label: "Review & Sustain", owner: "Everperform Monitors", color: "bg-sky-500", ownerBg: "bg-sky-50 text-sky-700", desc: "Tailored pulse surveys, quarterly assessments, live dashboard, progress tracking, programme adjustment." },
+              ].map((step, i) => (
+                <motion.div
+                  key={step.step}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-100px" }}
+                  transition={{ duration: 0.5, delay: i * 0.35 }}
+                >
+                  <div className="flex flex-col items-center text-center" data-testid={`card-journey-step-${step.step}`}>
+                    <motion.div
+                      className={`w-[52px] h-[52px] rounded-full ${step.color} text-white text-lg font-bold flex items-center justify-center mb-3 shadow-md`}
+                      initial={{ scale: 0.6, opacity: 0.3 }}
+                      whileInView={{ scale: 1, opacity: 1 }}
+                      viewport={{ once: true, margin: "-100px" }}
+                      transition={{ duration: 0.4, delay: i * 0.35 + 0.2, type: "spring", stiffness: 300, damping: 15 }}
+                      whileHover={{ scale: 1.1 }}
+                    >
+                      {step.step}
+                    </motion.div>
+                    <span className={`text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-full mb-2 ${step.ownerBg}`}>
+                      {step.owner}
+                    </span>
+                    <h3 className="text-sm font-bold text-gray-900 mb-1.5">{step.label}</h3>
+                    <p className="text-xs text-gray-500 leading-relaxed">{step.desc}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* ── INTELLIGENCE ENGINE ── */}
       <section id="engine" className="relative overflow-hidden px-8 md:px-16 py-24" style={{ background: "linear-gradient(135deg, #0f0a1e 0%, #1a0f3c 30%, #0d1a2e 70%, #050d14 100%)" }}>
         {/* Background orbs */}
