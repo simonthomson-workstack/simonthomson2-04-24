@@ -155,7 +155,7 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
             style={{ scale: dashScale }}
-            className="hidden lg:block absolute top-[-20px] right-[-80px] xl:right-[-120px] w-[1080px] origin-top-right"
+            className="hidden lg:block absolute top-[-50px] right-[-80px] xl:right-[-120px] w-[1080px] origin-top-right"
             data-testid="demo-preview"
           >
             <DashboardHeroGraphic />
