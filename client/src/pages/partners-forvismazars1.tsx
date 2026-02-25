@@ -356,9 +356,9 @@ export default function PartnersForvisMazars1() {
                     viewport={{ once: true, margin: "-100px" }}
                     transition={{ duration: 0.5, delay: i * 0.25 }}
                   >
-                    <div className="flex flex-col items-center text-center" data-testid={`card-step-${step.num}`}>
+                    <div className="flex flex-col items-center text-center h-full" data-testid={`card-step-${step.num}`}>
                       <motion.div
-                        className={`relative w-[52px] h-[52px] rounded-full ${colors.circle} text-white text-lg font-bold flex items-center justify-center mb-3 shadow-md`}
+                        className={`relative w-[52px] h-[52px] rounded-full ${colors.circle} text-white text-lg font-bold flex items-center justify-center mb-3 shadow-md shrink-0`}
                         initial={{ scale: 0.6, opacity: 0.3 }}
                         whileInView={{ scale: 1, opacity: 1 }}
                         viewport={{ once: true, margin: "-100px" }}
@@ -377,15 +377,17 @@ export default function PartnersForvisMazars1() {
                           <span className="absolute -bottom-1.5 -right-1.5 bg-violet-700 text-white text-[7px] font-bold tracking-wide px-1 py-0.5 rounded-sm leading-none">EP</span>
                         )}
                       </motion.div>
-                      <span className={`text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-full mb-2 ${colors.owner}`}>
+                      <span className={`text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-full mb-2 shrink-0 ${colors.owner}`}>
                         {colors.ownerLabel}
                       </span>
-                      <h3 className="text-sm font-bold text-gray-900 mb-1.5">{step.title}</h3>
-                      <p className="text-[11px] text-gray-500 leading-[1.6]">{step.desc}</p>
-                      {step.tag && (
-                        <span className="inline-block mt-auto text-[9px] font-bold tracking-[0.06em] uppercase text-violet-700 bg-violet-100 px-2 py-1 rounded pt-[7px] pb-[7px]">
+                      <h3 className="text-sm font-bold text-gray-900 mb-1.5 shrink-0 min-h-[2.5em] flex items-center">{step.title}</h3>
+                      <p className="text-[11px] text-gray-500 leading-[1.6] flex-1">{step.desc}</p>
+                      {step.tag ? (
+                        <span className="inline-block mt-3 text-[9px] font-bold tracking-[0.06em] uppercase text-violet-700 bg-violet-100 px-2 py-1 rounded shrink-0">
                           {step.tag}
                         </span>
+                      ) : (
+                        <span className="inline-block mt-3 h-[26px] shrink-0" />
                       )}
                     </div>
                   </motion.div>
