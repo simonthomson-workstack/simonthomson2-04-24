@@ -39,7 +39,12 @@ export function HeroSection() {
       <div className="relative z-10 flex-1 flex flex-col justify-center pt-20 md:pt-24 pb-12">
         <div className="relative px-6 md:px-10 lg:px-16">
 
-          <div className="relative z-10 max-w-[680px] xl:max-w-[760px]">
+          <div className="relative z-10 max-w-[680px] xl:max-w-[760px]"
+            style={{
+              background: "linear-gradient(to right, #F4F5FA 60%, rgba(244,245,250,0.95) 75%, rgba(244,245,250,0.7) 90%, transparent 100%)",
+              paddingRight: "80px",
+            }}
+          >
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
