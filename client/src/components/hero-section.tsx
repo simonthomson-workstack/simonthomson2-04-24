@@ -43,7 +43,7 @@ export function HeroSection() {
         backgroundImage: "radial-gradient(circle, rgba(0,0,0,0.25) 1px, transparent 1px)",
         backgroundSize: "24px 24px"
       }} />
-      <div className="container relative px-4 md:px-6 z-10 flex-1 flex flex-col justify-center pt-28 md:pt-36 pb-12">
+      <div className="relative px-4 md:px-8 lg:px-12 z-10 flex-1 flex flex-col justify-center pt-28 md:pt-36 pb-12 max-w-[1920px] mx-auto">
         <div className="grid lg:grid-cols-[minmax(280px,2000px)_1fr] gap-8 lg:gap-0 items-start">
 
           <div className="flex flex-col overflow-visible" style={{ maxWidth: "none" }}>
