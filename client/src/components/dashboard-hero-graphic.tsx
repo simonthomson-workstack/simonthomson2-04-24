@@ -133,8 +133,8 @@ function BarRow({ label, color, pct, active, valDisplay, resetKey = 0 }: { label
     requestAnimationFrame(() => requestAnimationFrame(() => setAnimate(true)));
   }, [active, resetKey]);
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
-      <div style={{ fontSize: 11, color: TEXT_MUTED, width: 86 }}>{label}</div>
+    <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 6 }}>
+      <div style={{ fontSize: 11, color: TEXT_MUTED, width: 108, flexShrink: 0 }}>{label}</div>
       <div style={{ flex: 1, height: 5, background: "rgba(0,0,0,0.07)", borderRadius: 2, overflow: "hidden" }}>
         <div style={{ height: "100%", borderRadius: 2, background: color, width: animate ? `${pct}%` : "0%", transition: "width 1.6s cubic-bezier(0.4,0,0.2,1)" }} />
       </div>
