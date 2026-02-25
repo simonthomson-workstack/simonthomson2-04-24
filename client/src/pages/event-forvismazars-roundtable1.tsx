@@ -377,46 +377,65 @@ export default function EventForvisMazarsRoundtable1() {
       </section>
 
       {/* ── AGENDA ── */}
-      <section id="agenda" className="bg-gray-50 px-8 md:px-16 py-20">
-        <div className="max-w-4xl mx-auto">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="mb-14">
-            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-violet-700 mb-3.5">Program Overview</motion.p>
-            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold text-gray-950 tracking-tight leading-[1.1] mb-4">The Day at a Glance</motion.h2>
-            <motion.p variants={fadeUp} className="text-base text-gray-500 leading-[1.75] max-w-2xl">An immersive half-day designed to move from context to clarity — finishing with a practical, personalised action framework you can take back to your organisation.</motion.p>
+      <section id="agenda" className="bg-gray-50 px-8 md:px-16 py-16">
+        <div className="max-w-5xl mx-auto">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="mb-10">
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-violet-700 mb-3">Program Overview</motion.p>
+            <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-gray-950 tracking-tight leading-[1.1] mb-3">The Day at a Glance</motion.h2>
+            <motion.p variants={fadeUp} className="text-sm text-gray-500 leading-[1.7] max-w-xl">An immersive half-day designed to move from context to clarity — finishing with a practical action framework you can take back to your organisation.</motion.p>
           </motion.div>
 
-          <div className="flex flex-col">
-            {agenda.map((item, i) => (
-              <motion.div
-                key={item.time}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: i * 0.05 }}
-                className="grid grid-cols-[100px_1fr] gap-8 py-7 border-b border-gray-200 last:border-b-0"
-                data-testid={`agenda-${item.time.replace(":", "")}`}
-              >
-                <div className="text-right">
-                  <p className="text-[22px] font-extrabold text-violet-700 leading-none">{item.time}</p>
-                  <p className="text-[11px] text-gray-500 uppercase tracking-wide mt-1">{item.label}</p>
-                </div>
-                <div>
-                  <h3 className="text-[17px] font-bold text-gray-950 mb-2">{item.title}</h3>
-                  <p className="text-sm text-gray-500 leading-[1.65] mb-3">{item.desc}</p>
-                  {item.facilitators.length > 0 && (
-                    <div className="flex flex-wrap gap-2 mb-3">
-                      {item.facilitators.map((f) => (
-                        <span key={f.name} className="flex items-center gap-1.5 bg-gray-100 rounded-full px-3 py-1 text-xs font-semibold text-gray-800">
-                          <span className={`w-2 h-2 rounded-full shrink-0 ${f.org === "fm" ? "bg-[#C0272D]" : f.org === "ep" ? "bg-violet-600" : "bg-gray-800"}`} />
-                          {f.name}
-                        </span>
-                      ))}
+          <div className="relative">
+            <div className="absolute left-[52px] top-0 bottom-0 w-px bg-gradient-to-b from-violet-300 via-teal-300 via-amber-300 to-violet-300 hidden md:block" />
+
+            <div className="flex flex-col gap-1">
+              {agenda.map((item, i) => {
+                const isBreak = item.label === "Arrival" || item.label === "Break" || item.label === "Lunch";
+                return (
+                  <motion.div
+                    key={item.time}
+                    initial={{ opacity: 0, x: -16 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: i * 0.04, type: "spring", stiffness: 140, damping: 20 }}
+                    className={`relative grid grid-cols-[105px_1fr] gap-5 ${isBreak ? "py-2.5" : "py-4"}`}
+                    data-testid={`agenda-${item.time.replace(":", "")}`}
+                  >
+                    <div className="flex items-start gap-3 justify-end">
+                      <div className="text-right pt-0.5">
+                        <p className={`font-extrabold leading-none ${isBreak ? "text-[15px] text-gray-400" : "text-[17px] text-violet-700"}`}>{item.time}</p>
+                      </div>
+                      <div className={`relative z-10 w-3 h-3 rounded-full shrink-0 mt-1 ${isBreak ? "bg-gray-300" : "bg-violet-600 ring-4 ring-violet-100"}`} />
                     </div>
-                  )}
-                  <span className={`inline-block text-[10px] font-bold uppercase tracking-wide px-2.5 py-1 rounded ${item.tagStyle}`}>{item.tag}</span>
-                </div>
-              </motion.div>
-            ))}
+
+                    {isBreak ? (
+                      <div className="flex items-center gap-3 py-1">
+                        <p className="text-[13px] font-medium text-gray-400 italic">{item.title}</p>
+                        <span className={`text-[9px] font-bold uppercase tracking-wide px-2 py-0.5 rounded ${item.tagStyle}`}>{item.tag}</span>
+                      </div>
+                    ) : (
+                      <div className="bg-white border border-gray-200/80 rounded-xl px-5 py-4 hover:shadow-sm transition-shadow">
+                        <div className="flex items-start justify-between gap-3 mb-1.5">
+                          <h3 className="text-[15px] font-bold text-gray-950 leading-snug">{item.title}</h3>
+                          <span className={`shrink-0 text-[9px] font-bold uppercase tracking-wide px-2 py-0.5 rounded whitespace-nowrap ${item.tagStyle}`}>{item.tag}</span>
+                        </div>
+                        <p className="text-[12px] text-gray-500 leading-[1.6] mb-2.5">{item.desc}</p>
+                        {item.facilitators.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5">
+                            {item.facilitators.map((f) => (
+                              <span key={f.name} className="flex items-center gap-1.5 bg-gray-50 border border-gray-100 rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-gray-700">
+                                <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${f.org === "fm" ? "bg-[#C0272D]" : f.org === "ep" ? "bg-violet-600" : "bg-gray-700"}`} />
+                                {f.name}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </motion.div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
