@@ -34,10 +34,87 @@ const agenda = [
 ];
 
 const roundtableThemes = [
-  { letter: "A", title: "Compliance Without Fear", desc: "Unpacking the new obligations in plain language. What's actually required, what's best practice, and what will get you into trouble.", prompts: ["Where are you currently exposed?", "What does 'audit-ready' actually look like?", "How are peers managing board reporting?"] },
-  { letter: "B", title: "Leadership & Culture", desc: "Leadership behaviour is the number one driver of psychosocial risk. How do you build capability without blame?", prompts: ["How do you develop leaders on this, not just inform them?", "What does psychological safety look like in practice?", "How do you handle leaders who are the problem?"] },
-  { letter: "C", title: "Data, Technology & Evidence", desc: "From anonymous surveys to named intelligence. What does good data look like — and how do you act on it without causing more problems?", prompts: ["What are peers measuring, and how?", "How do you handle named data sensitively?", "How do you turn a report into real action?"] },
-  { letter: "D", title: "Managing Change Well", desc: "Poor change management is consistently the highest-risk psychosocial hazard. How do you lead change in a way that reduces, not creates, risk?", prompts: ["What does 'good change communication' require?", "How do you consult without losing pace?", "How do you rebuild trust after poor change?"] },
+  {
+    letter: "A", title: "Compliance Without Fear",
+    desc: "Unpacking the new obligations in plain language. What's actually required, what's best practice, and what will get you into trouble.",
+    prompts: ["Where are you currently exposed?", "What does 'audit-ready' actually look like?", "How are peers managing board reporting?"],
+    color: "emerald",
+    bg: "from-emerald-50 to-emerald-100/40",
+    border: "border-emerald-300/60",
+    iconBg: "bg-emerald-100",
+    iconColor: "text-emerald-600",
+    letterColor: "text-emerald-400",
+    promptColor: "text-emerald-700",
+    tagBg: "bg-emerald-600",
+    icon: (
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+    ),
+  },
+  {
+    letter: "B", title: "Leadership & Culture",
+    desc: "Leadership behaviour is the number one driver of psychosocial risk. How do you build capability without blame?",
+    prompts: ["How do you develop leaders on this, not just inform them?", "What does psychological safety look like in practice?", "How do you handle leaders who are the problem?"],
+    color: "violet",
+    bg: "from-violet-50 to-violet-100/40",
+    border: "border-violet-300/60",
+    iconBg: "bg-violet-100",
+    iconColor: "text-violet-600",
+    letterColor: "text-violet-400",
+    promptColor: "text-violet-700",
+    tagBg: "bg-violet-600",
+    icon: (
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      </svg>
+    ),
+  },
+  {
+    letter: "C", title: "Data, Technology & Evidence",
+    desc: "From anonymous surveys to named intelligence. What does good data look like — and how do you act on it without causing more problems?",
+    prompts: ["What are peers measuring, and how?", "How do you handle named data sensitively?", "How do you turn a report into real action?"],
+    color: "blue",
+    bg: "from-blue-50 to-blue-100/40",
+    border: "border-blue-300/60",
+    iconBg: "bg-blue-100",
+    iconColor: "text-blue-600",
+    letterColor: "text-blue-400",
+    promptColor: "text-blue-700",
+    tagBg: "bg-blue-600",
+    icon: (
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
+        <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
+        <path d="M18 12a2 2 0 0 0 0 4h4v-4Z" />
+      </svg>
+    ),
+  },
+  {
+    letter: "D", title: "Managing Change Well",
+    desc: "Poor change management is consistently the highest-risk psychosocial hazard. How do you lead change in a way that reduces, not creates, risk?",
+    prompts: ["What does 'good change communication' require?", "How do you consult without losing pace?", "How do you rebuild trust after poor change?"],
+    color: "amber",
+    bg: "from-amber-50 to-amber-100/40",
+    border: "border-amber-300/60",
+    iconBg: "bg-amber-100",
+    iconColor: "text-amber-600",
+    letterColor: "text-amber-400",
+    promptColor: "text-amber-700",
+    tagBg: "bg-amber-600",
+    icon: (
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M2 12h5" />
+        <path d="M17 12h5" />
+        <path d="m7 12 5-5 5 5" />
+        <path d="m7 12 5 5 5-5" />
+      </svg>
+    ),
+  },
 ];
 
 const fmSpeakers = [
@@ -273,31 +350,50 @@ export default function EventForvisMazarsRoundtable1() {
       </section>
 
       {/* ── ROUNDTABLE THEMES ── */}
-      <section className="bg-teal-50/50 px-8 md:px-16 py-20">
-        <div className="max-w-6xl mx-auto">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="mb-14">
-            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-teal-600 mb-3.5">Roundtable Focus Areas</motion.p>
+      <section className="relative overflow-hidden px-8 md:px-16 py-24" style={{ background: "linear-gradient(160deg, #f8fafc 0%, #f0fdf4 25%, #f5f3ff 50%, #eff6ff 75%, #fffbeb 100%)" }}>
+        <div className="absolute inset-0 pointer-events-none opacity-[0.04]" style={{ backgroundImage: "radial-gradient(circle, #6b21a8 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
+        <div className="max-w-6xl mx-auto relative z-10">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.15em] uppercase text-gray-400 mb-3.5">Roundtable Focus Areas</motion.p>
             <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold text-gray-950 tracking-tight leading-[1.1] mb-4">The Conversations That Matter</motion.h2>
-            <motion.p variants={fadeUp} className="text-base text-gray-500 leading-[1.75] max-w-2xl">Tables are shaped by your pre-event survey responses. These are the four themes most likely to be explored — each one grounded in what organisations like yours are actually grappling with.</motion.p>
+            <motion.p variants={fadeUp} className="text-base text-gray-500 leading-[1.75] max-w-2xl mx-auto">Tables are shaped by your pre-event survey responses. These are the four themes most likely to be explored — each one grounded in what organisations like yours are actually grappling with.</motion.p>
           </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {roundtableThemes.map((rt, i) => (
               <motion.div
                 key={rt.letter}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -4, transition: { duration: 0.2 } }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="bg-white border-2 border-teal-200/60 rounded-2xl p-7 bg-gradient-to-br from-white to-teal-50/30"
+                transition={{ duration: 0.55, delay: i * 0.1 }}
+                className={`relative bg-gradient-to-br ${rt.bg} border ${rt.border} rounded-3xl p-8 overflow-hidden cursor-default`}
                 data-testid={`card-rt-${rt.letter}`}
               >
-                <p className="text-[48px] font-extrabold text-teal-500 leading-none opacity-40 mb-2.5">{rt.letter}</p>
-                <h3 className="text-base font-bold text-gray-950 mb-2.5">{rt.title}</h3>
-                <p className="text-[13px] text-gray-500 leading-[1.6] mb-4">{rt.desc}</p>
-                <div className="flex flex-col gap-1.5">
-                  {rt.prompts.map((p) => (
-                    <p key={p} className="text-xs font-semibold text-teal-600">↳ {p}</p>
-                  ))}
+                <p className={`absolute top-5 right-7 text-[72px] font-black leading-none ${rt.letterColor} opacity-[0.12] select-none`}>{rt.letter}</p>
+
+                <div className="flex items-start gap-5 mb-5 relative z-10">
+                  <div className={`${rt.iconBg} w-14 h-14 rounded-2xl flex items-center justify-center ${rt.iconColor} shrink-0`}>
+                    {rt.icon}
+                  </div>
+                  <div className="flex-1 pt-1">
+                    <span className={`${rt.tagBg} text-white text-[9px] font-bold tracking-[0.12em] uppercase px-2 py-0.5 rounded inline-block mb-2`}>Table {rt.letter}</span>
+                    <h3 className="text-lg font-extrabold text-gray-950 leading-snug">{rt.title}</h3>
+                  </div>
+                </div>
+
+                <p className="text-[13px] text-gray-600 leading-[1.7] mb-5 relative z-10">{rt.desc}</p>
+
+                <div className="relative z-10 bg-white/70 border border-white rounded-xl p-4">
+                  <p className="text-[10px] font-bold tracking-[0.1em] uppercase text-gray-400 mb-2.5">Discussion Prompts</p>
+                  <div className="flex flex-col gap-2">
+                    {rt.prompts.map((p) => (
+                      <div key={p} className="flex items-start gap-2">
+                        <span className={`${rt.promptColor} text-sm font-bold mt-px shrink-0`}>&#x2192;</span>
+                        <p className={`text-xs font-semibold ${rt.promptColor} leading-snug`}>{p}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </motion.div>
             ))}
