@@ -4,6 +4,7 @@ import logoIcon from "@assets/image_1770743595788.png";
 import fmLogo from "@assets/Forvis-mazars-logo.svg_1771968822526.png";
 import gregPhoto from "@assets/Greg_Halse_LinkedIn_Image_1771970147379.jpg";
 import anthonyPhoto from "@assets/Anthony_Blaney_Profile_Pic_1771970147377.jpg";
+import surveyPhoto from "@assets/Survey_Photo_Vertical_1771993190056.jpg";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -130,10 +131,10 @@ const epSpeakers = [
 ];
 
 const surveySteps = [
-  { num: "1", title: "Pre-Event Survey", desc: "Sent 10 days before the event. 5 minutes maximum. Covers your current psychosocial challenges, compliance concerns, and what you most want to get from the day." },
-  { num: "2", title: "Theme Synthesis", desc: "Forvis Mazars and Everperform analyse aggregate responses and identify the dominant themes across the cohort — shaping the roundtable topics and facilitator briefings." },
-  { num: "3", title: "Personalised Seating", desc: "Tables are curated by industry and challenge type — so your roundtable group is the most relevant and generative conversation you can have on the day." },
-  { num: "4", title: "Live Results Revealed", desc: "Aggregate pre-event survey data is revealed at the start of the day — giving the room an immediate shared view of where the cohort is." },
+  { num: "1", title: "Pre-Event Survey", desc: "Sent 10 days before the event. 5 minutes maximum. Covers your current psychosocial challenges, compliance concerns, and what you most want to get from the day.", tag: "10 Days Before", color: "bg-violet-600", tagBg: "bg-violet-100 text-violet-700", icon: (<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>) },
+  { num: "2", title: "Theme Synthesis", desc: "Forvis Mazars and Everperform analyse aggregate responses and identify the dominant themes across the cohort — shaping the roundtable topics and facilitator briefings.", tag: "Analysis Phase", color: "bg-teal-600", tagBg: "bg-teal-100 text-teal-700", icon: (<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>) },
+  { num: "3", title: "Personalised Seating", desc: "Tables are curated by industry and challenge type — so your roundtable group is the most relevant and generative conversation you can have on the day.", tag: "Curated Groups", color: "bg-amber-500", tagBg: "bg-amber-100 text-amber-700", icon: (<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>) },
+  { num: "4", title: "Live Results Revealed", desc: "Aggregate pre-event survey data is revealed at the start of the day — giving the room an immediate shared view of where the cohort is.", tag: "Event Day", color: "bg-blue-600", tagBg: "bg-blue-100 text-blue-700", icon: (<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>) },
 ];
 
 const inclusions = [
@@ -276,31 +277,98 @@ export default function EventForvisMazarsRoundtable1() {
       </section>
 
       {/* ── PRE-EVENT SURVEY ── */}
-      <section className="bg-white px-8 md:px-16 py-20">
-        <div className="max-w-4xl mx-auto">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-14">
-            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-teal-600 mb-3.5">Before You Arrive</motion.p>
-            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold text-gray-950 tracking-tight leading-[1.1] mb-4">We Start Before the Day Does</motion.h2>
-            <motion.p variants={fadeUp} className="text-base text-gray-500 leading-[1.75] max-w-2xl mx-auto">Every attendee receives a short pre-event survey that shapes the entire day. This ensures the roundtable reflects your challenges — not a generic agenda.</motion.p>
-          </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 border border-gray-200 rounded-2xl overflow-hidden">
-            {surveySteps.map((step, i) => (
-              <motion.div
-                key={step.num}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: i * 0.1 }}
-                className={`p-7 ${i < 3 ? "lg:border-r border-b lg:border-b-0 border-gray-200" : ""}`}
-                data-testid={`card-survey-${step.num}`}
-              >
-                <div className="w-8 h-8 rounded-full bg-violet-700 text-white text-[13px] font-extrabold flex items-center justify-center mb-3.5">{step.num}</div>
-                <h3 className="text-[15px] font-bold text-gray-950 mb-2">{step.title}</h3>
-                <p className="text-[13px] text-gray-500 leading-[1.6]">{step.desc}</p>
+      <section className="bg-white px-8 md:px-16 py-24">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-16 items-start">
+            <div>
+              <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="mb-10">
+                <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-teal-600 mb-3.5">Before You Arrive</motion.p>
+                <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold text-gray-950 tracking-tight leading-[1.1] mb-4">We Start Before the Day Does</motion.h2>
+                <motion.p variants={fadeUp} className="text-base text-gray-500 leading-[1.75] max-w-xl">Every attendee receives a short pre-event survey that shapes the entire day. This ensures the roundtable reflects your challenges — not a generic agenda.</motion.p>
               </motion.div>
-            ))}
+
+              <div className="relative flex flex-col gap-0">
+                <div className="absolute left-[23px] top-[48px] bottom-[48px] w-px bg-gradient-to-b from-violet-300 via-teal-300 via-amber-300 to-blue-300 hidden md:block" />
+
+                {surveySteps.map((step, i) => (
+                  <motion.div
+                    key={step.num}
+                    initial={{ opacity: 0, x: -32 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: i * 0.15, type: "spring", stiffness: 120, damping: 18 }}
+                    className="relative flex gap-5 py-5 group"
+                    data-testid={`card-survey-${step.num}`}
+                  >
+                    <div className="relative z-10 shrink-0 flex flex-col items-center">
+                      <motion.div
+                        className={`w-[46px] h-[46px] rounded-xl ${step.color} text-white flex items-center justify-center shadow-md`}
+                        whileHover={{ scale: 1.08, rotate: 3 }}
+                        transition={{ type: "spring", stiffness: 300, damping: 15 }}
+                      >
+                        {step.icon}
+                      </motion.div>
+                      {i < surveySteps.length - 1 && (
+                        <motion.div
+                          className="w-5 h-5 text-gray-300 mt-1"
+                          initial={{ opacity: 0, y: -4 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true }}
+                          transition={{ delay: i * 0.15 + 0.3, duration: 0.3 }}
+                        >
+                          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M10 4v12" />
+                            <path d="m6 12 4 4 4-4" />
+                          </svg>
+                        </motion.div>
+                      )}
+                    </div>
+
+                    <div className="flex-1 pt-1">
+                      <div className="flex items-center gap-3 mb-2">
+                        <span className="text-[10px] font-bold tracking-[0.1em] uppercase text-gray-400">Step {step.num}</span>
+                        <span className={`text-[10px] font-bold tracking-wide px-2 py-0.5 rounded ${step.tagBg}`}>{step.tag}</span>
+                      </div>
+                      <h3 className="text-base font-bold text-gray-950 mb-1.5 leading-snug">{step.title}</h3>
+                      <p className="text-[13px] text-gray-500 leading-[1.65]">{step.desc}</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+
+              <motion.p
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.6 }}
+                className="flex items-center gap-2 mt-4 text-[13px] text-gray-400 italic"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                Individual responses are completely confidential. Only aggregated, anonymous themes are shared with the room.
+              </motion.p>
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="hidden lg:block sticky top-28"
+            >
+              <div className="rounded-3xl overflow-hidden shadow-xl border border-gray-100">
+                <img
+                  src={surveyPhoto}
+                  alt="Employee completing pre-event survey on mobile"
+                  className="w-full h-[540px] object-cover object-center"
+                  data-testid="img-survey-photo"
+                />
+              </div>
+              <div className="mt-4 bg-teal-50 border border-teal-200/60 rounded-xl p-4 text-center">
+                <p className="text-[11px] font-bold tracking-[0.1em] uppercase text-teal-600 mb-1">5-Minute Mobile Survey</p>
+                <p className="text-xs text-gray-500 leading-snug">Completed before the event to shape your roundtable experience</p>
+              </div>
+            </motion.div>
           </div>
-          <p className="text-center text-[13px] text-gray-500 italic mt-5">Individual responses are completely confidential. Only aggregated, anonymous themes are shared with the room.</p>
         </div>
       </section>
 
