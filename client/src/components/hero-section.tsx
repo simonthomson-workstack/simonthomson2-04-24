@@ -45,7 +45,7 @@ export function HeroSection() {
       }} />
 
       <div className="container relative px-4 md:px-6 z-10 flex-1 flex flex-col justify-center pt-28 md:pt-36 pb-12">
-        <div className="grid lg:grid-cols-[minmax(280px,1100px)_1fr] gap-8 lg:gap-4 items-start">
+        <div className="grid lg:grid-cols-[minmax(280px,800px)_1fr] gap-8 lg:gap-0 items-start">
 
           <div className="flex flex-col">
             <motion.div
@@ -155,7 +155,7 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
             style={{ scale: dashScale }}
-            className="relative w-full lg:-mt-[50px] lg:ml-[520px] origin-top-left self-start"
+            className="relative w-full lg:-mt-[50px] lg:ml-[100px] origin-top-left self-start"
             data-testid="demo-preview"
           >
             <DashboardHeroGraphic />
