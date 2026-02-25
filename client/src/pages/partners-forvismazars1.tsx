@@ -380,7 +380,7 @@ export default function PartnersForvisMazars1() {
                       <h3 className="text-sm font-bold text-gray-900 mb-1.5">{step.title}</h3>
                       <p className="text-[11px] text-gray-500 leading-[1.6]">{step.desc}</p>
                       {step.tag && (
-                        <span className="inline-block mt-auto text-[9px] font-bold tracking-[0.06em] uppercase text-violet-700 bg-violet-100 px-2 py-1 rounded pt-[10px] pb-[10px]">
+                        <span className="inline-block mt-auto text-[9px] font-bold tracking-[0.06em] uppercase text-violet-700 bg-violet-100 px-2 py-1 rounded pt-[7px] pb-[7px]">
                           {step.tag}
                         </span>
                       )}
