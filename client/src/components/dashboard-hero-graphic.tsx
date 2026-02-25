@@ -192,10 +192,11 @@ export function DashboardHeroGraphic() {
 
   return (
     <div ref={ref} style={{
-      width: "100%", margin: "0 auto",
+      width: "100%", aspectRatio: "16 / 9",
       background: "#ffffff", border: `1px solid ${BORDER_LIGHT}`, borderRadius: 20, overflow: "hidden",
       boxShadow: "0 24px 60px rgba(26,29,46,0.10), 0 4px 16px rgba(108,71,255,0.08), inset 0 1px 0 rgba(255,255,255,0.9)",
       fontFamily: "'DM Sans', sans-serif", color: TEXT_PRIMARY, fontSize: 11,
+      display: "flex", flexDirection: "column",
     }} data-testid="dashboard-hero-graphic">
 
       {/* Top Bar */}
@@ -213,7 +214,7 @@ export function DashboardHeroGraphic() {
       </div>
 
       {/* Score Row */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 1, background: BORDER, borderBottom: `1px solid ${BORDER}` }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 1, background: BORDER, borderBottom: `1px solid ${BORDER}` }}>
         <ScoreCell label="EP Score" target={79} color={EP_PURPLE} badge="↑ 3pts" badgeClass="badge-up-hero" active={inView} resetKey={resetKey} />
         <ScoreCell label="Safety" target={88} color={EP_TEAL} badge="↑ 1%" badgeClass="badge-up-hero" active={inView} resetKey={resetKey} />
         <ScoreCell label="Wellbeing" target={77} color={EP_GREEN} badge="↓ 2%" badgeClass="badge-down-hero" active={inView} resetKey={resetKey} />
@@ -223,10 +224,10 @@ export function DashboardHeroGraphic() {
       </div>
 
       {/* Main Body — 3 columns: Dimensions | Risks | Actions */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 1, background: BORDER }}>
+      <div style={{ display: "grid", gridTemplateColumns: "2fr 2fr 1.5fr", gap: 1, background: BORDER, flex: 1, minHeight: 0 }}>
 
         {/* Panel 1: Dimension Scores */}
-        <div style={{ background: "#fff", padding: 18, display: "flex", flexDirection: "column", gap: 12 }}>
+        <div style={{ background: "#fff", padding: 18, display: "flex", flexDirection: "column", gap: 12, overflow: "hidden" }}>
           <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_PURPLE, display: "flex", alignItems: "center", gap: 8 }}>
             <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_PURPLE }} />
             Dimension Scores
@@ -256,7 +257,7 @@ export function DashboardHeroGraphic() {
         </div>
 
         {/* Panel 2: Risk & Psychosocial */}
-        <div style={{ background: "#fff", padding: 18, display: "flex", flexDirection: "column", gap: 12 }}>
+        <div style={{ background: "#fff", padding: 18, display: "flex", flexDirection: "column", gap: 12, overflow: "hidden" }}>
           <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_RED, display: "flex", alignItems: "center", gap: 8 }}>
             <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_RED }} />
             Active Risk Signals
@@ -297,7 +298,7 @@ export function DashboardHeroGraphic() {
         </div>
 
         {/* Panel 3: Action Tracker — right column */}
-        <div style={{ background: "#fff", padding: 18, display: "flex", flexDirection: "column", gap: 12 }}>
+        <div style={{ background: "#fff", padding: 18, display: "flex", flexDirection: "column", gap: 12, overflow: "hidden" }}>
           <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_GREEN, display: "flex", alignItems: "center", gap: 8 }}>
             <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_GREEN }} />
             Action Tracker
