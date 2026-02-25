@@ -46,7 +46,7 @@ export function HeroSection() {
       <div className="container relative px-4 md:px-6 z-10 flex-1 flex flex-col justify-center pt-28 md:pt-36 pb-12">
         <div className="grid lg:grid-cols-[minmax(280px,2000px)_1fr] gap-8 lg:gap-0 items-start">
 
-          <div className="flex flex-col">
+          <div className="flex flex-col overflow-visible" style={{ maxWidth: "none" }}>
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -67,7 +67,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="text-[36px] md:text-[48px] xl:text-[56px] font-black tracking-[-0.04em] leading-[1.06] mb-5 pt-[20px] pb-[20px]"
+              className="text-[36px] md:text-[48px] xl:text-[56px] font-black tracking-[-0.04em] leading-[1.06] mb-5 pt-[20px] pb-[20px] whitespace-nowrap"
               style={{ color: "#0f0d1a" }}
               data-testid="hero-heading"
             >
