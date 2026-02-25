@@ -55,7 +55,7 @@ function EPRing({ value, active, resetKey = 0 }: { value: number; active: boolea
   const display = useCountUp(value, 1400, active, "", resetKey);
   return (
     <div style={{ position: "relative", flexShrink: 0 }}>
-      <svg viewBox="0 0 80 80" style={{ width: 72, height: 72, transform: "rotate(-90deg)" }}>
+      <svg viewBox="0 0 80 80" style={{ width: 96, height: 96, transform: "rotate(-90deg)" }}>
         <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(0,0,0,0.08)" strokeWidth={5} />
         <circle cx="40" cy="40" r="32" fill="none" stroke="url(#epGradHero)" strokeWidth={5} strokeLinecap="round"
           strokeDasharray={circumference} strokeDashoffset={offset}
@@ -68,8 +68,8 @@ function EPRing({ value, active, resetKey = 0 }: { value: number; active: boolea
         </defs>
       </svg>
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-        <strong style={{ fontSize: 19, fontWeight: 700, lineHeight: 1, color: TEXT_PRIMARY }}>{display}</strong>
-        <span style={{ fontSize: 8, color: TEXT_MUTED, fontWeight: 400, letterSpacing: "0.06em", textTransform: "uppercase" }}>EP Score</span>
+        <strong style={{ fontSize: 24, fontWeight: 700, lineHeight: 1, color: TEXT_PRIMARY }}>{display}</strong>
+        <span style={{ fontSize: 9, color: TEXT_MUTED, fontWeight: 400, letterSpacing: "0.06em", textTransform: "uppercase" }}>EP Score</span>
       </div>
     </div>
   );
@@ -227,7 +227,7 @@ export function DashboardHeroGraphic() {
       <div style={{ display: "grid", gridTemplateColumns: "2fr 2fr 1.5fr", gap: 1, background: BORDER, flex: 1, minHeight: 0 }}>
 
         {/* Panel 1: Dimension Scores */}
-        <div style={{ background: "#fff", padding: "12px 14px", display: "flex", flexDirection: "column", gap: 10, overflow: "hidden" }}>
+        <div style={{ background: "#fff", padding: "20px 14px 12px", display: "flex", flexDirection: "column", gap: 14, overflow: "hidden" }}>
           <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_PURPLE, display: "flex", alignItems: "center", gap: 7 }}>
             <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_PURPLE }} />
             Dimension Scores
