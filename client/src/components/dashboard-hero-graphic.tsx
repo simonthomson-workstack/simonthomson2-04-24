@@ -35,10 +35,10 @@ function ScoreCell({ label, target, color, badge, badgeClass, duration = 1400, a
 }) {
   const display = useCountUp(target, duration, active, "", resetKey);
   return (
-    <div style={{ background: "#fff", padding: "18px 16px", display: "flex", flexDirection: "column", gap: 6 }}>
-      <div style={{ fontSize: 10, color: TEXT_MUTED, textTransform: "uppercase", letterSpacing: "0.08em" }}>{label}</div>
-      <div style={{ fontSize: 26, fontWeight: 600, letterSpacing: "-0.03em", lineHeight: 1, color: color || TEXT_PRIMARY }}>{display}</div>
-      <span className={badgeClass} style={{ display: "inline-flex", alignItems: "center", gap: 4, fontFamily: "'DM Mono', monospace", fontSize: 10, padding: "2px 7px", borderRadius: 100, width: "fit-content" }}>{badge}</span>
+    <div style={{ background: "#fff", padding: "10px 12px", display: "flex", flexDirection: "column", gap: 3 }}>
+      <div style={{ fontSize: 8, color: TEXT_MUTED, textTransform: "uppercase", letterSpacing: "0.08em" }}>{label}</div>
+      <div style={{ fontSize: 20, fontWeight: 600, letterSpacing: "-0.03em", lineHeight: 1, color: color || TEXT_PRIMARY }}>{display}</div>
+      <span className={badgeClass} style={{ display: "inline-flex", alignItems: "center", gap: 3, fontFamily: "'DM Mono', monospace", fontSize: 8, padding: "1px 5px", borderRadius: 100, width: "fit-content" }}>{badge}</span>
     </div>
   );
 }
@@ -55,7 +55,7 @@ function EPRing({ value, active, resetKey = 0 }: { value: number; active: boolea
   const display = useCountUp(value, 1400, active, "", resetKey);
   return (
     <div style={{ position: "relative", flexShrink: 0 }}>
-      <svg viewBox="0 0 80 80" style={{ width: 80, height: 80, transform: "rotate(-90deg)" }}>
+      <svg viewBox="0 0 80 80" style={{ width: 60, height: 60, transform: "rotate(-90deg)" }}>
         <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(0,0,0,0.08)" strokeWidth={5} />
         <circle cx="40" cy="40" r="32" fill="none" stroke="url(#epGradHero)" strokeWidth={5} strokeLinecap="round"
           strokeDasharray={circumference} strokeDashoffset={offset}
@@ -68,8 +68,8 @@ function EPRing({ value, active, resetKey = 0 }: { value: number; active: boolea
         </defs>
       </svg>
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-        <strong style={{ fontSize: 20, fontWeight: 700, lineHeight: 1, color: TEXT_PRIMARY }}>{display}</strong>
-        <span style={{ fontSize: 9, color: TEXT_MUTED, fontWeight: 400, letterSpacing: "0.06em", textTransform: "uppercase" }}>EP Score</span>
+        <strong style={{ fontSize: 16, fontWeight: 700, lineHeight: 1, color: TEXT_PRIMARY }}>{display}</strong>
+        <span style={{ fontSize: 7, color: TEXT_MUTED, fontWeight: 400, letterSpacing: "0.06em", textTransform: "uppercase" }}>EP Score</span>
       </div>
     </div>
   );
@@ -192,25 +192,25 @@ export function DashboardHeroGraphic() {
 
   return (
     <div ref={ref} style={{
-      width: "100%", aspectRatio: "16 / 9",
-      background: "#ffffff", border: `1px solid ${BORDER_LIGHT}`, borderRadius: 20, overflow: "hidden",
+      width: "100%", aspectRatio: "16 / 9", maxHeight: 460,
+      background: "#ffffff", border: `1px solid ${BORDER_LIGHT}`, borderRadius: 16, overflow: "hidden",
       boxShadow: "0 24px 60px rgba(26,29,46,0.10), 0 4px 16px rgba(108,71,255,0.08), inset 0 1px 0 rgba(255,255,255,0.9)",
-      fontFamily: "'DM Sans', sans-serif", color: TEXT_PRIMARY, fontSize: 11,
+      fontFamily: "'DM Sans', sans-serif", color: TEXT_PRIMARY, fontSize: 10,
       display: "flex", flexDirection: "column",
     }} data-testid="dashboard-hero-graphic">
 
       {/* Top Bar */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 22px", borderBottom: `1px solid ${BORDER}`, background: "#fafbff" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, fontWeight: 600, letterSpacing: "-0.01em" }}>
-          <div style={{ width: 22, height: 22, borderRadius: 6, background: EP_PURPLE, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, color: "#fff" }}>E</div>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 16px", borderBottom: `1px solid ${BORDER}`, background: "#fafbff", flexShrink: 0 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 600, letterSpacing: "-0.01em" }}>
+          <div style={{ width: 18, height: 18, borderRadius: 5, background: EP_PURPLE, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, fontWeight: 700, color: "#fff" }}>E</div>
           EVERPERFORM
         </div>
-        <nav style={{ display: "flex", gap: 4 }}>
+        <nav style={{ display: "flex", gap: 2 }}>
           {["Overview", "Teams", "Reports", "Actions"].map((t, i) => (
-            <span key={t} style={{ fontSize: 12, color: i === 0 ? EP_PURPLE : TEXT_SECONDARY, padding: "5px 12px", borderRadius: 6, background: i === 0 ? "rgba(108,71,255,0.08)" : "transparent", cursor: "default" }}>{t}</span>
+            <span key={t} style={{ fontSize: 10, color: i === 0 ? EP_PURPLE : TEXT_SECONDARY, padding: "3px 8px", borderRadius: 5, background: i === 0 ? "rgba(108,71,255,0.08)" : "transparent", cursor: "default" }}>{t}</span>
           ))}
         </nav>
-        <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, color: TEXT_MUTED }}>Live · <Clock /></div>
+        <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 9, color: TEXT_MUTED }}>Live · <Clock /></div>
       </div>
 
       {/* Score Row */}
@@ -227,12 +227,12 @@ export function DashboardHeroGraphic() {
       <div style={{ display: "grid", gridTemplateColumns: "2fr 2fr 1.5fr", gap: 1, background: BORDER, flex: 1, minHeight: 0 }}>
 
         {/* Panel 1: Dimension Scores */}
-        <div style={{ background: "#fff", padding: 18, display: "flex", flexDirection: "column", gap: 12, overflow: "hidden" }}>
-          <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_PURPLE, display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_PURPLE }} />
+        <div style={{ background: "#fff", padding: "10px 12px", display: "flex", flexDirection: "column", gap: 8, overflow: "hidden" }}>
+          <div style={{ fontSize: 8, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_PURPLE, display: "flex", alignItems: "center", gap: 6 }}>
+            <span style={{ width: 2, height: 10, borderRadius: 2, background: EP_PURPLE }} />
             Dimension Scores
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "4px 0" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <EPRing value={79} active={inView} resetKey={resetKey} />
             <div style={{ flex: 1 }}>
               <BarRow label="Safety" color={EP_TEAL} pct={88} active={inView} valDisplay="88" resetKey={resetKey} />
@@ -243,11 +243,11 @@ export function DashboardHeroGraphic() {
             </div>
           </div>
           <div>
-            <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_TEAL, display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
-              <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_TEAL }} />
+            <div style={{ fontSize: 8, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_TEAL, display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
+              <span style={{ width: 2, height: 10, borderRadius: 2, background: EP_TEAL }} />
               Pulse Participation
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
               <SignalRow label="Leadership" color={EP_PURPLE_LIGHT} pct={91} score="91%" active={inView} resetKey={resetKey} />
               <SignalRow label="Engineering" color={EP_TEAL} pct={83} score="83%" active={inView} resetKey={resetKey} />
               <SignalRow label="Sales" color={EP_GREEN} pct={78} score="78%" active={inView} resetKey={resetKey} />
