@@ -80,11 +80,13 @@ function ScoreCell({ label, target, color, badge, badgeClass, duration = 1400, a
   const cellColor = color || TEXT_PRIMARY;
   const spark = sparklineData[label];
   return (
-    <div style={{ background: "#fff", padding: "14px 18px", display: "flex", alignItems: "center", gap: 8 }}>
-      <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 4 }}>
-        <div style={{ fontSize: 10, color: TEXT_MUTED, textTransform: "uppercase", letterSpacing: "0.08em" }}>{label}</div>
-        <div style={{ fontSize: 24, fontWeight: 600, letterSpacing: "-0.03em", lineHeight: 1, color: cellColor }}>{display}</div>
-        <span className={badgeClass} style={{ display: "inline-flex", alignItems: "center", gap: 3, fontFamily: "'DM Mono', monospace", fontSize: 10, padding: "2px 6px", borderRadius: 100, width: "fit-content" }}>{badge}</span>
+    <div style={{ background: "#fff", padding: "16px 24px", display: "flex", alignItems: "center", gap: 10 }}>
+      <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 5 }}>
+        <div style={{ fontSize: 12, color: TEXT_MUTED, textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 500 }}>{label}</div>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
+          <div style={{ fontSize: 30, fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1, color: cellColor }}>{display}</div>
+          <span className={badgeClass} style={{ display: "inline-flex", alignItems: "center", gap: 3, fontFamily: "'DM Mono', monospace", fontSize: 10, padding: "2px 7px", borderRadius: 100, whiteSpace: "nowrap" }}>{badge}</span>
+        </div>
       </div>
       {spark && <MiniSparkline points={spark.points} color={cellColor} active={active} resetKey={resetKey} />}
     </div>
