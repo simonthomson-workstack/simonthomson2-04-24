@@ -492,7 +492,7 @@ export default function EventForvisMazarsRoundtable1() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.08 }}
-                  className="relative bg-white border border-gray-200 rounded-2xl p-7 text-center hover:shadow-lg transition-shadow"
+                  className="relative bg-white border border-gray-200 rounded-2xl p-7 text-center hover:shadow-lg transition-shadow flex flex-col items-center"
                   data-testid={`card-speaker-${s.initials.toLowerCase()}`}
                 >
                   <img src={fmLogo} alt="Forvis Mazars" className="absolute top-5 right-5 h-7 object-contain opacity-60" />
@@ -506,7 +506,7 @@ export default function EventForvisMazarsRoundtable1() {
                   <p className="text-base font-bold text-gray-950 mb-1">{s.name}</p>
                   <p className="text-xs text-gray-500 mb-2">{s.title}</p>
                   <span className="inline-block text-[10px] font-bold tracking-wide uppercase bg-red-50 text-[#C0272D] px-2.5 py-1 rounded mb-3.5">Forvis Mazars</span>
-                  <p className="text-[13px] text-gray-500 leading-[1.6]">{s.desc}</p>
+                  <p className="text-[13px] text-gray-500 leading-[1.6] flex-1">{s.desc}</p>
                   {s.linkedin && (
                     <a
                       href={s.linkedin}
@@ -534,7 +534,7 @@ export default function EventForvisMazarsRoundtable1() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.08 }}
-                  className="bg-white border border-gray-200 rounded-2xl p-7 text-center hover:shadow-lg transition-shadow"
+                  className="bg-white border border-gray-200 rounded-2xl p-7 text-center hover:shadow-lg transition-shadow flex flex-col items-center"
                   data-testid={`card-speaker-${s.initials.toLowerCase()}`}
                 >
                   {s.photo ? (
@@ -547,7 +547,7 @@ export default function EventForvisMazarsRoundtable1() {
                   <p className="text-base font-bold text-gray-950 mb-1">{s.name}</p>
                   <p className="text-xs text-gray-500 mb-2">{s.title}</p>
                   <span className="inline-block text-[10px] font-bold tracking-wide uppercase bg-violet-50 text-violet-700 px-2.5 py-1 rounded mb-3.5">Everperform</span>
-                  <p className="text-[13px] text-gray-500 leading-[1.6]">{s.desc}</p>
+                  <p className="text-[13px] text-gray-500 leading-[1.6] flex-1">{s.desc}</p>
                   {s.linkedin && (
                     <a
                       href={s.linkedin}
