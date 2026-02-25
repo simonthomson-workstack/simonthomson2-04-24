@@ -670,8 +670,8 @@ export default function PartnersForvisMazars1() {
       </section>
       {/* ── LEADER PROGRAM ── */}
       <section id="leaders" className="bg-white border-b border-gray-200 px-8 md:px-16 py-20">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24 items-start">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-stretch">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="flex flex-col">
             <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-violet-700 mb-3.5">
               Leader Capability Program
             </motion.p>
@@ -681,48 +681,50 @@ export default function PartnersForvisMazars1() {
             <motion.p variants={fadeUp} className="text-sm text-gray-500 leading-[1.75] max-w-lg mb-6">
               A 3-hour program (virtual or in-person) that translates complex legal obligations into practical, confident leadership. Designed for business leaders, managers, HR professionals and HSRs.
             </motion.p>
-            <motion.div variants={fadeUp} className="flex flex-wrap gap-2 mb-8">
+            <motion.div variants={fadeUp} className="flex flex-wrap gap-2 mb-6">
               {["⏱ 3 Hours", "💻 Virtual", "🏢 In-Person", "👥 Leaders & Managers", "🧑‍💼 HR Professionals"].map((tag) => (
-                <span key={tag} className="px-4 py-1.5 rounded-full text-xs font-medium border border-gray-200 text-gray-700 bg-gray-50">{tag}</span>
+                <span key={tag} className="px-3.5 py-1.5 rounded-full text-xs font-medium border border-gray-200 text-gray-700 bg-gray-50">{tag}</span>
               ))}
             </motion.div>
-            <motion.div variants={fadeUp} className="bg-violet-50 border border-violet-200/60 rounded-2xl p-6">
+            <motion.div variants={fadeUp} className="bg-violet-50 border border-violet-200/60 rounded-2xl p-6 mb-6">
               <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-violet-700 mb-2">Everperform Integration</p>
               <p className="text-[13px] text-gray-700 leading-[1.7]">
                 Where organisations have completed an Everperform diagnostic, the leader program is tailored to your actual hazard data — participants work with real findings from their own organisation, not hypothetical scenarios.
               </p>
             </motion.div>
-            <motion.div variants={fadeUp} className="mt-6 rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+            <motion.div variants={fadeUp} className="rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex-1 min-h-[180px]">
               <img
                 src={consultingImg}
                 alt="Forvis Mazars consulting team in action"
-                className="w-full h-48 object-cover object-center"
+                className="w-full h-full object-cover object-center"
                 data-testid="img-consulting-leaders"
               />
             </motion.div>
           </motion.div>
 
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-2 gap-3.5">
-            {modules.map((mod) => (
-              <motion.div
-                key={mod.num}
-                variants={fadeUp}
-                className="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md hover:border-violet-200 transition-all"
-                data-testid={`card-module-${mod.num}`}
-              >
-                <p className="text-[11px] font-bold tracking-wide uppercase text-gray-400 mb-2.5">{mod.num}</p>
-                <p className="text-sm font-bold text-gray-900 mb-2 leading-snug">{mod.title}</p>
-                <p className="text-[13px] text-gray-500 leading-[1.65]">{mod.desc}</p>
-                {mod.epTag && (
-                  <p className="flex items-center gap-1.5 mt-3 text-[11px] font-semibold text-violet-700 before:content-[''] before:block before:w-3.5 before:h-px before:bg-violet-700">
-                    {mod.epTag}
-                  </p>
-                )}
-              </motion.div>
-            ))}
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="flex flex-col gap-3.5">
+            <div className="grid grid-cols-2 gap-3.5 flex-1">
+              {modules.map((mod) => (
+                <motion.div
+                  key={mod.num}
+                  variants={fadeUp}
+                  className="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md hover:border-violet-200 transition-all flex flex-col"
+                  data-testid={`card-module-${mod.num}`}
+                >
+                  <p className="text-[11px] font-bold tracking-wide uppercase text-gray-400 mb-2.5">{mod.num}</p>
+                  <p className="text-sm font-bold text-gray-900 mb-2 leading-snug">{mod.title}</p>
+                  <p className="text-[13px] text-gray-500 leading-[1.65] flex-1">{mod.desc}</p>
+                  {mod.epTag && (
+                    <p className="flex items-center gap-1.5 mt-3 text-[11px] font-semibold text-violet-700 before:content-[''] before:block before:w-3.5 before:h-px before:bg-violet-700">
+                      {mod.epTag}
+                    </p>
+                  )}
+                </motion.div>
+              ))}
+            </div>
             <motion.div
               variants={fadeUp}
-              className="col-span-2 bg-gray-950 border border-transparent rounded-2xl p-6"
+              className="bg-gray-950 border border-transparent rounded-2xl p-6"
             >
               <p className="text-[11px] font-bold tracking-wide uppercase text-white/25 mb-2.5">Learning Outcomes</p>
               <p className="text-sm font-bold text-white mb-2">By the end of this program, leaders will:</p>
