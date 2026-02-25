@@ -147,7 +147,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="hidden lg:block absolute top-[-80px] right-[-80px] xl:right-[-120px] w-[1080px] origin-top-right"
+            className="hidden min-[1440px]:block absolute top-[-80px] right-[-80px] 2xl:right-[-120px] w-[1080px] origin-top-right z-0"
             data-testid="demo-preview"
           >
             <DashboardHeroGraphic />
@@ -158,7 +158,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:hidden mt-10 w-full"
+            className="min-[1440px]:hidden mt-10 w-full"
             data-testid="demo-preview-mobile"
           >
             <DashboardHeroGraphic mobile />
