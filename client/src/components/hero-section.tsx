@@ -43,17 +43,18 @@ export function HeroSection() {
         backgroundImage: "radial-gradient(circle, rgba(0,0,0,0.25) 1px, transparent 1px)",
         backgroundSize: "24px 24px"
       }} />
-      <div className="relative px-4 md:px-8 lg:px-12 z-10 flex-1 flex flex-col justify-center pt-28 md:pt-36 pb-12 max-w-[1920px] mx-auto">
-        <div className="grid lg:grid-cols-[minmax(280px,2000px)_1fr] gap-8 lg:gap-0 items-start">
 
-          <div className="flex flex-col overflow-visible" style={{ maxWidth: "none" }}>
+      <div className="relative z-10 flex-1 flex flex-col justify-center pt-28 md:pt-36 pb-12">
+        <div className="relative px-6 md:px-10 lg:px-16">
+
+          <div className="relative z-10 max-w-[680px] xl:max-w-[760px]">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="mb-6"
+              className="mb-8"
             >
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-medium tracking-[0.1em] uppercase" style={{
+              <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-[12px] font-medium tracking-[0.1em] uppercase" style={{
                 fontFamily: "'DM Mono', monospace",
                 color: "#ffffff",
                 background: "#6C47FF",
@@ -67,7 +68,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="md:text-[48px] xl:text-[56px] font-black tracking-[-0.04em] mb-5 pt-[20px] pb-[20px] whitespace-nowrap text-[72px]"
+              className="text-[44px] md:text-[56px] lg:text-[64px] xl:text-[72px] font-black tracking-[-0.04em] leading-[1.06] mb-6"
               style={{ color: "#0f0d1a" }}
               data-testid="hero-heading"
             >
@@ -75,12 +76,12 @@ export function HeroSection() {
               without <span className="text-glimmer-dark">transparency.</span>
             </motion.h1>
 
-            <div className="flex items-baseline gap-3 md:gap-5 mb-6 min-h-[48px] md:min-h-[60px]">
+            <div className="flex items-baseline gap-4 md:gap-6 mb-8 min-h-[48px] md:min-h-[64px]">
               <AnimatePresence mode="wait">
                 {visible && (
                   <motion.div
                     key={`words-${cycle}`}
-                    className="flex items-baseline gap-3 md:gap-5"
+                    className="flex items-baseline gap-4 md:gap-6"
                     initial="hidden"
                     animate="visible"
                     exit="exit"
@@ -99,7 +100,7 @@ export function HeroSection() {
                           exit: { opacity: 0, y: -12, scale: 0.95 },
                         }}
                         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                        className="text-[34px] md:text-[44px] xl:text-[50px] font-extrabold tracking-[-0.03em] leading-none"
+                        className="text-[36px] md:text-[46px] xl:text-[54px] font-extrabold tracking-[-0.03em] leading-none"
                         style={{ color: "#6C47FF" }}
                       >
                         {word}
@@ -114,7 +115,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="text-base md:text-lg max-w-lg mb-7 leading-relaxed"
+              className="text-[17px] md:text-[19px] max-w-[540px] mb-9 leading-relaxed"
               style={{ color: "#5A607A" }}
               data-testid="hero-tagline"
             >
@@ -128,7 +129,7 @@ export function HeroSection() {
             >
               <Link href="/demo" onClick={() => posthog.capture('cta_clicked', { cta_name: 'create_demo', location: 'hero' })}>
                 <div
-                  className="inline-flex items-center gap-3 px-5 py-3.5 rounded-xl shadow-xl cursor-pointer transition-transform hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-3 px-6 py-4 rounded-xl shadow-xl cursor-pointer transition-transform hover:-translate-y-0.5"
                   style={{
                     background: "rgba(255,255,255,0.92)",
                     backdropFilter: "blur(16px)",
@@ -137,12 +138,12 @@ export function HeroSection() {
                   }}
                   data-testid="button-hero-create-demo"
                 >
-                  <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: "#6C47FF" }}>
-                    <ArrowRight className="h-4 w-4 text-white" />
+                  <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: "#6C47FF" }}>
+                    <ArrowRight className="h-5 w-5 text-white" />
                   </div>
                   <div>
-                    <p className="text-[13px] font-bold text-gray-900 leading-tight">See your own data</p>
-                    <p className="text-[11px] text-gray-500">Create a personalised demo</p>
+                    <p className="text-[14px] font-bold text-gray-900 leading-tight">See your own data</p>
+                    <p className="text-[12px] text-gray-500">Create a personalised demo</p>
                   </div>
                 </div>
               </Link>
@@ -154,8 +155,19 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
             style={{ scale: dashScale }}
-            className="relative w-full lg:-mt-[50px] lg:ml-auto lg:-mr-[150px] origin-top-right self-start"
+            className="hidden lg:block absolute top-0 right-[-80px] xl:right-[-120px] w-[1080px] origin-top-right"
             data-testid="demo-preview"
+          >
+            <DashboardHeroGraphic />
+            <div className="absolute -bottom-16 left-1/2 -translate-x-1/2 w-3/4 h-32 bg-violet-500/15 rounded-full blur-[60px]" />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:hidden mt-10 w-full"
+            data-testid="demo-preview-mobile"
           >
             <DashboardHeroGraphic />
             <div className="absolute -bottom-16 left-1/2 -translate-x-1/2 w-3/4 h-32 bg-violet-500/15 rounded-full blur-[60px]" />
