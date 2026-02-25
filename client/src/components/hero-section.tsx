@@ -45,7 +45,7 @@ export function HeroSection() {
       }} />
 
       <div className="container relative px-4 md:px-6 z-10 flex-1 flex flex-col justify-center pt-28 md:pt-36 pb-12">
-        <div className="grid lg:grid-cols-[minmax(280px,1100px)_1fr] gap-8 lg:gap-4 items-start">
+        <div className="grid lg:grid-cols-[minmax(280px,2000px)_1fr] gap-8 lg:gap-4 items-start">
 
           <div className="flex flex-col">
             <motion.div
