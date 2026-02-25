@@ -149,13 +149,13 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="hidden md:block absolute top-[-80px] w-[1080px] origin-top-right z-0
-              right-[-540px] scale-[0.45]
-              min-[900px]:right-[-480px] min-[900px]:scale-[0.5]
-              lg:right-[-400px] lg:scale-[0.58]
-              min-[1200px]:right-[-300px] min-[1200px]:scale-[0.68]
-              min-[1440px]:right-[-140px] min-[1440px]:scale-[0.85]
-              2xl:right-[-120px] 2xl:scale-100"
+            className="hidden md:block absolute w-[1080px] origin-top-right z-0
+              top-[-20px] right-[-540px] scale-[0.45]
+              min-[900px]:top-[-30px] min-[900px]:right-[-480px] min-[900px]:scale-[0.5]
+              lg:top-[-40px] lg:right-[-400px] lg:scale-[0.58]
+              min-[1200px]:top-[-50px] min-[1200px]:right-[-300px] min-[1200px]:scale-[0.68]
+              min-[1440px]:top-[-60px] min-[1440px]:right-[-140px] min-[1440px]:scale-[0.85]
+              2xl:top-[-80px] 2xl:right-[-120px] 2xl:scale-100"
             style={{
               maskImage: "linear-gradient(to right, transparent 0%, black 35%)",
               WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 35%)",
