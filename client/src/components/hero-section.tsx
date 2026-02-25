@@ -40,7 +40,7 @@ export function HeroSection() {
         <div className="relative px-6 md:px-10 lg:px-16">
 
           <div className="relative z-10 max-w-[680px] xl:max-w-[760px] rounded-2xl px-6 py-4 md:px-8 md:py-6"
-            style={{ background: "rgba(244, 245, 250, 0.3)" }}
+            style={{ background: "rgba(244, 245, 250, 0.2)" }}
           >
             <motion.div
               initial={{ opacity: 0, y: 16 }}
