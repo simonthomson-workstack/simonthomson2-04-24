@@ -213,7 +213,7 @@ export function DashboardHeroGraphic() {
       </div>
 
       {/* Score Row */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 1, background: BORDER, borderBottom: `1px solid ${BORDER}` }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 1, background: BORDER, borderBottom: `1px solid ${BORDER}` }}>
         <ScoreCell label="EP Score" target={79} color={EP_PURPLE} badge="↑ 3pts" badgeClass="badge-up-hero" active={inView} resetKey={resetKey} />
         <ScoreCell label="Safety" target={88} color={EP_TEAL} badge="↑ 1%" badgeClass="badge-up-hero" active={inView} resetKey={resetKey} />
         <ScoreCell label="Wellbeing" target={77} color={EP_GREEN} badge="↓ 2%" badgeClass="badge-down-hero" active={inView} resetKey={resetKey} />
@@ -222,16 +222,16 @@ export function DashboardHeroGraphic() {
         <ScoreCell label="People at Risk" target={4} color={EP_RED} badge="⚑ 3 unmanaged" badgeClass="badge-warn-hero" duration={1000} active={inView} resetKey={resetKey} />
       </div>
 
-      {/* Main Body */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1, background: BORDER }}>
+      {/* Main Body — 3 columns: Dimensions | Risks | Actions */}
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 1, background: BORDER }}>
 
         {/* Panel 1: Dimension Scores */}
-        <div style={{ background: "#fff", padding: 20, display: "flex", flexDirection: "column", gap: 14 }}>
-          <div style={{ fontSize: 11, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_PURPLE, display: "flex", alignItems: "center", gap: 8 }}>
+        <div style={{ background: "#fff", padding: 18, display: "flex", flexDirection: "column", gap: 12 }}>
+          <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_PURPLE, display: "flex", alignItems: "center", gap: 8 }}>
             <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_PURPLE }} />
             Dimension Scores
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 16, padding: "6px 0" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "4px 0" }}>
             <EPRing value={79} active={inView} resetKey={resetKey} />
             <div style={{ flex: 1 }}>
               <BarRow label="Safety" color={EP_TEAL} pct={88} active={inView} valDisplay="88" resetKey={resetKey} />
@@ -242,11 +242,11 @@ export function DashboardHeroGraphic() {
             </div>
           </div>
           <div>
-            <div style={{ fontSize: 11, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_TEAL, display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
+            <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_TEAL, display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
               <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_TEAL }} />
               Pulse Participation
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
               <SignalRow label="Leadership" color={EP_PURPLE_LIGHT} pct={91} score="91%" active={inView} resetKey={resetKey} />
               <SignalRow label="Engineering" color={EP_TEAL} pct={83} score="83%" active={inView} resetKey={resetKey} />
               <SignalRow label="Sales" color={EP_GREEN} pct={78} score="78%" active={inView} resetKey={resetKey} />
@@ -256,88 +256,86 @@ export function DashboardHeroGraphic() {
         </div>
 
         {/* Panel 2: Risk & Psychosocial */}
-        <div style={{ background: "#fff", padding: 20, display: "flex", flexDirection: "column", gap: 14 }}>
-          <div style={{ fontSize: 11, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_RED, display: "flex", alignItems: "center", gap: 8 }}>
+        <div style={{ background: "#fff", padding: 18, display: "flex", flexDirection: "column", gap: 12 }}>
+          <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_RED, display: "flex", alignItems: "center", gap: 8 }}>
             <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_RED }} />
             Active Risk Signals
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             {alertCards.map((a, i) => (
               <motion.div key={i}
                 initial={{ opacity: 0, y: 8 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.9 + i * 0.1, duration: 0.4 }}
-                style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: "10px 12px", borderRadius: 8, background: a.bgColor, border: `1px solid ${a.borderColor}` }}>
-                <div style={{ width: 7, height: 7, borderRadius: "50%", marginTop: 4, flexShrink: 0, background: a.color, boxShadow: `0 0 6px ${a.color}` }} />
+                style={{ display: "flex", alignItems: "flex-start", gap: 8, padding: "8px 10px", borderRadius: 8, background: a.bgColor, border: `1px solid ${a.borderColor}` }}>
+                <div style={{ width: 6, height: 6, borderRadius: "50%", marginTop: 4, flexShrink: 0, background: a.color, boxShadow: `0 0 6px ${a.color}` }} />
                 <div>
-                  <div style={{ fontSize: 12, fontWeight: 500, lineHeight: 1.3 }}>{a.title}</div>
-                  <div style={{ fontSize: 10, color: TEXT_MUTED, marginTop: 2 }}>{a.sub}</div>
+                  <div style={{ fontSize: 11, fontWeight: 500, lineHeight: 1.3 }}>{a.title}</div>
+                  <div style={{ fontSize: 9, color: TEXT_MUTED, marginTop: 2 }}>{a.sub}</div>
                 </div>
               </motion.div>
             ))}
           </div>
           <div>
-            <div style={{ fontSize: 11, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_AMBER, display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
+            <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_AMBER, display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
               <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_AMBER }} />
               Unmanaged Items
             </div>
-            <div style={{ display: "flex", gap: 10 }}>
+            <div style={{ display: "flex", gap: 8 }}>
               {[
                 { val: unmanagedCount, color: EP_RED, bgColor: "rgba(229,62,90,0.06)", borderColor: "rgba(229,62,90,0.15)", label: "High Risk\nUnaddressed" },
                 { val: overdueCount, color: EP_AMBER, bgColor: "rgba(232,149,10,0.06)", borderColor: "rgba(232,149,10,0.15)", label: "Actions\nOverdue" },
                 { val: signalsCount, color: EP_PURPLE, bgColor: "rgba(108,71,255,0.06)", borderColor: "rgba(108,71,255,0.15)", label: "Signals\nGenerated" },
               ].map((item, i) => (
-                <div key={i} style={{ flex: 1, textAlign: "center", padding: "12px 8px", borderRadius: 8, background: item.bgColor, border: `1px solid ${item.borderColor}` }}>
-                  <div style={{ fontSize: 22, fontWeight: 700, color: item.color }}>{item.val}</div>
-                  <div style={{ fontSize: 10, color: TEXT_MUTED, marginTop: 3, whiteSpace: "pre-line" }}>{item.label}</div>
+                <div key={i} style={{ flex: 1, textAlign: "center", padding: "10px 6px", borderRadius: 8, background: item.bgColor, border: `1px solid ${item.borderColor}` }}>
+                  <div style={{ fontSize: 18, fontWeight: 700, color: item.color }}>{item.val}</div>
+                  <div style={{ fontSize: 9, color: TEXT_MUTED, marginTop: 2, whiteSpace: "pre-line" }}>{item.label}</div>
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Panel 3: Action Tracker — spans full width */}
-        <div style={{ gridColumn: "1 / -1", background: "#fff", padding: 20, display: "flex", flexDirection: "column", gap: 14 }}>
-          <div style={{ fontSize: 11, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_GREEN, display: "flex", alignItems: "center", gap: 8 }}>
+        {/* Panel 3: Action Tracker — right column */}
+        <div style={{ background: "#fff", padding: 18, display: "flex", flexDirection: "column", gap: 12 }}>
+          <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_GREEN, display: "flex", alignItems: "center", gap: 8 }}>
             <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_GREEN }} />
             Action Tracker
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 14, padding: 12, borderRadius: 10, background: "rgba(13,196,138,0.05)", border: "1px solid rgba(13,196,138,0.15)" }}>
-              <div style={{ textAlign: "center" }}>
-                <div style={{ fontSize: 28, fontWeight: 700, color: EP_GREEN, lineHeight: 1 }}>{actionsDone}</div>
-                <div style={{ fontSize: 9, color: TEXT_MUTED, marginTop: 2, textTransform: "uppercase", letterSpacing: "0.08em" }}>Completed</div>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, padding: 10, borderRadius: 10, background: "rgba(13,196,138,0.05)", border: "1px solid rgba(13,196,138,0.15)" }}>
+            <div style={{ textAlign: "center" }}>
+              <div style={{ fontSize: 24, fontWeight: 700, color: EP_GREEN, lineHeight: 1 }}>{actionsDone}</div>
+              <div style={{ fontSize: 8, color: TEXT_MUTED, marginTop: 2, textTransform: "uppercase", letterSpacing: "0.08em" }}>Completed</div>
+            </div>
+            <div style={{ flex: 1 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9, color: TEXT_MUTED, marginBottom: 4 }}>
+                <span>Progress</span>
+                <span>{actionsPct}</span>
               </div>
-              <div style={{ flex: 1 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10, color: TEXT_MUTED, marginBottom: 6 }}>
-                  <span>Progress this period</span>
-                  <span>{actionsPct}</span>
-                </div>
-                <ActionProgressBar active={inView} resetKey={resetKey} />
-                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10, color: TEXT_MUTED, marginTop: 5 }}>
-                  <span>{inView ? "17 open" : "0 open"}</span>
-                  <span>{inView ? "of 26 total" : "of 0 total"}</span>
-                </div>
+              <ActionProgressBar active={inView} resetKey={resetKey} />
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9, color: TEXT_MUTED, marginTop: 4 }}>
+                <span>{inView ? "17 open" : "0 open"}</span>
+                <span>{inView ? "of 26" : "of 0"}</span>
               </div>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-              {actionItems.slice(0, 3).map((a, i) => {
-                const checkStyle: React.CSSProperties = {
-                  width: 14, height: 14, borderRadius: 3, flexShrink: 0,
-                  display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9,
-                  ...(a.status === "done" ? { borderColor: EP_GREEN, background: "rgba(30,216,160,0.15)", color: EP_GREEN, border: `1.5px solid ${EP_GREEN}` } :
-                    a.status === "urgent" ? { borderColor: EP_RED, background: "rgba(255,77,106,0.1)", color: EP_RED, border: `1.5px solid ${EP_RED}` } :
-                    { borderColor: "rgba(0,0,0,0.2)", color: "transparent", border: "1.5px solid rgba(0,0,0,0.2)" }),
-                };
-                return (
-                  <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 10px", borderRadius: 6, background: "rgba(0,0,0,0.025)" }}>
-                    <div style={checkStyle}>{a.status === "done" ? "✓" : a.status === "urgent" ? "!" : ""}</div>
-                    <div style={{ flex: 1, fontSize: 11, color: a.status === "urgent" ? EP_RED : a.status === "done" ? TEXT_MUTED : TEXT_SECONDARY, textDecoration: a.status === "done" ? "line-through" : "none" }}>{a.text}</div>
-                    <div style={{ fontSize: 10, padding: "2px 7px", borderRadius: 100, background: "rgba(0,0,0,0.05)", color: a.status === "urgent" ? EP_RED : TEXT_MUTED }}>{a.owner}</div>
-                  </div>
-                );
-              })}
-            </div>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
+            {actionItems.slice(0, 5).map((a, i) => {
+              const checkStyle: React.CSSProperties = {
+                width: 13, height: 13, borderRadius: 3, flexShrink: 0,
+                display: "flex", alignItems: "center", justifyContent: "center", fontSize: 8,
+                ...(a.status === "done" ? { borderColor: EP_GREEN, background: "rgba(30,216,160,0.15)", color: EP_GREEN, border: `1.5px solid ${EP_GREEN}` } :
+                  a.status === "urgent" ? { borderColor: EP_RED, background: "rgba(255,77,106,0.1)", color: EP_RED, border: `1.5px solid ${EP_RED}` } :
+                  { borderColor: "rgba(0,0,0,0.2)", color: "transparent", border: "1.5px solid rgba(0,0,0,0.2)" }),
+              };
+              return (
+                <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 8px", borderRadius: 6, background: "rgba(0,0,0,0.025)" }}>
+                  <div style={checkStyle}>{a.status === "done" ? "✓" : a.status === "urgent" ? "!" : ""}</div>
+                  <div style={{ flex: 1, fontSize: 10, color: a.status === "urgent" ? EP_RED : a.status === "done" ? TEXT_MUTED : TEXT_SECONDARY, textDecoration: a.status === "done" ? "line-through" : "none" }}>{a.text}</div>
+                  <div style={{ fontSize: 9, padding: "2px 6px", borderRadius: 100, background: "rgba(0,0,0,0.05)", color: a.status === "urgent" ? EP_RED : TEXT_MUTED }}>{a.owner}</div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

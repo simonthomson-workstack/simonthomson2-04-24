@@ -35,7 +35,7 @@ export function HeroSection() {
   const dashScale = useTransform(scrollYProgress, [0, 0.5], [0.92, 1]);
 
   return (
-    <section ref={containerRef} className="relative min-h-[100vh] flex flex-col overflow-hidden" style={{ background: "#F4F5FA" }}>
+    <section ref={containerRef} className="relative min-h-[100vh] flex flex-col overflow-x-clip overflow-y-visible" style={{ background: "#F4F5FA" }}>
       <div className="absolute inset-0 pointer-events-none" style={{
         background: "radial-gradient(ellipse 70% 60% at 5% 10%, rgba(108,71,255,0.14) 0%, transparent 60%), radial-gradient(ellipse 50% 50% at 95% 80%, rgba(0,184,173,0.12) 0%, transparent 60%), radial-gradient(ellipse 40% 40% at 60% 0%, rgba(229,62,90,0.08) 0%, transparent 50%), radial-gradient(ellipse 50% 50% at 50% 50%, rgba(108,71,255,0.05) 0%, transparent 70%)"
       }} />
@@ -45,7 +45,7 @@ export function HeroSection() {
       }} />
 
       <div className="container relative px-4 md:px-6 z-10 flex-1 flex flex-col justify-center pt-28 md:pt-36 pb-12">
-        <div className="grid lg:grid-cols-[1fr,auto] gap-8 lg:gap-12 items-start">
+        <div className="grid lg:grid-cols-[minmax(280px,380px)_1fr] gap-8 lg:gap-10 items-start">
 
           <div className="flex flex-col">
             <motion.div
@@ -156,7 +156,7 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
             style={{ scale: dashScale }}
-            className="relative w-full lg:w-[580px] xl:w-[680px] lg:mt-[32px] origin-top self-start"
+            className="relative w-full lg:w-[110%] xl:w-[115%] lg:mt-[32px] origin-top-left self-start"
             data-testid="demo-preview"
           >
             <DashboardHeroGraphic />
