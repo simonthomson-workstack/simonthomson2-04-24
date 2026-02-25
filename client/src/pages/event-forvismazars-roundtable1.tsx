@@ -6,6 +6,9 @@ import gregPhoto from "@assets/Greg_Halse_LinkedIn_Image_1771970147379.jpg";
 import anthonyPhoto from "@assets/Anthony_Blaney_Profile_Pic_1771970147377.jpg";
 import sarahJanePhoto from "@assets/Sarah-Jane_Hedderman_LinkedIn_Profile_Pic_1772000279020.jpg";
 import surveyPhoto from "@assets/Survey_Photo_Vertical_1771993190056.jpg";
+import teamDanielImg from "@assets/team-daniel.webp";
+import teamPetaImg from "@assets/team-peta.webp";
+import teamTomImg from "@assets/team-tom.webp";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -126,9 +129,9 @@ const fmSpeakers = [
 ];
 
 const epSpeakers = [
-  { initials: "DS", name: "Daniel Spitty", title: "CEO & Co-Founder", photo: null, desc: "Daniel built Everperform to solve the problem of anonymous surveys that tell organisations nothing useful. He speaks to the vision, the technology, and what the data shows.", linkedin: null },
-  { initials: "PS", name: "Peta Sitcheff", title: "Head of Partnerships", photo: null, desc: "Peta leads Everperform's strategic partnerships and client success programs. She facilitates the data and technology roundtable, and co-presents the action framework.", linkedin: null },
-  { initials: "TB", name: "Tom Boyd", title: "Head of Customer Success", photo: null, desc: "Tom works with organisations through the assessment and intervention process — from survey design to report interpretation and action planning.", linkedin: null },
+  { initials: "DS", name: "Daniel Spitty", title: "Director — Sales Enablement", photo: teamDanielImg, desc: "Operations specialist and former KPMG consultant with 20 years in performance software, focused on delivery excellence and continuous improvement. He speaks to the vision, the technology, and what the data shows.", linkedin: "https://www.linkedin.com/in/daniel-spitty/" },
+  { initials: "PS", name: "Peta Sitcheff", title: "Head of Client Services", photo: teamPetaImg, desc: "Sales and partnerships executive with 25 years in health and med-tech, recognised for values-led growth and wellbeing advocacy as a Beyond Blue ambassador. She facilitates the data and technology roundtable, and co-presents the action framework.", linkedin: "https://www.linkedin.com/in/peta-sitcheff-20b8b483/" },
+  { initials: "TB", name: "Tom Boyd", title: "Head of Performance", photo: teamTomImg, desc: "Leads client performance programs and champions workplace wellbeing through partnerships with WorkSafe Victoria, Movember and community foundations. He works with organisations through the assessment and intervention process.", linkedin: "https://www.linkedin.com/in/tomboyd17/" },
 ];
 
 const surveySteps = [
@@ -534,11 +537,29 @@ export default function EventForvisMazarsRoundtable1() {
                   className="bg-white border border-gray-200 rounded-2xl p-7 text-center hover:shadow-lg transition-shadow"
                   data-testid={`card-speaker-${s.initials.toLowerCase()}`}
                 >
-                  <div className="w-[72px] h-[72px] rounded-full mx-auto mb-4 bg-gradient-to-br from-violet-700 to-violet-500 flex items-center justify-center text-white text-xl font-extrabold">{s.initials}</div>
+                  {s.photo ? (
+                    <div className="w-[72px] h-[72px] rounded-full mx-auto mb-4 overflow-hidden border-2 border-gray-200">
+                      <img src={s.photo} alt={s.name} className="w-full h-full object-cover object-top" />
+                    </div>
+                  ) : (
+                    <div className="w-[72px] h-[72px] rounded-full mx-auto mb-4 bg-gradient-to-br from-violet-700 to-violet-500 flex items-center justify-center text-white text-xl font-extrabold">{s.initials}</div>
+                  )}
                   <p className="text-base font-bold text-gray-950 mb-1">{s.name}</p>
                   <p className="text-xs text-gray-500 mb-2">{s.title}</p>
                   <span className="inline-block text-[10px] font-bold tracking-wide uppercase bg-violet-50 text-violet-700 px-2.5 py-1 rounded mb-3.5">Everperform</span>
                   <p className="text-[13px] text-gray-500 leading-[1.6]">{s.desc}</p>
+                  {s.linkedin && (
+                    <a
+                      href={s.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 bg-[#0A66C2] text-white px-4 py-2 rounded-full text-xs font-semibold no-underline mt-4 hover:bg-[#004182] transition-colors"
+                      data-testid={`link-linkedin-${s.initials.toLowerCase()}`}
+                    >
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
+                      LinkedIn
+                    </a>
+                  )}
                 </motion.div>
               ))}
             </div>
