@@ -249,15 +249,15 @@ export default function PartnersForvisMazars1() {
       {/* ── PROBLEM ── */}
       <section className="bg-white px-8 md:px-16 py-20">
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="flex flex-col">
-              <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-violet-700 mb-3">
+              <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-violet-700 mb-3 h-5 flex items-center">
                 The Compliance Imperative
               </motion.p>
-              <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold text-gray-950 tracking-tight leading-[1.1] mb-4 lg:min-h-[2.4em] flex items-end">
+              <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold text-gray-950 tracking-tight leading-[1.1] mb-4">
                 This is no longer optional.
               </motion.h2>
-              <motion.p variants={fadeUp} className="text-sm text-gray-500 leading-[1.75] mb-8">
+              <motion.p variants={fadeUp} className="text-sm text-gray-500 leading-[1.75] lg:min-h-[4em] mb-6">
                 Australia's revised Work Health & Safety laws now require employers to proactively identify and control psychosocial hazards — treating them with the same legal rigour as physical safety risks.
               </motion.p>
               <motion.div variants={fadeUp} className="bg-violet-50 border border-violet-200/60 rounded-2xl p-7 mb-6">
@@ -279,13 +279,13 @@ export default function PartnersForvisMazars1() {
             </motion.div>
 
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="flex flex-col">
-              <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-violet-700 mb-3">
+              <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-violet-700 mb-3 h-5 flex items-center">
                 What We Measure
               </motion.p>
-              <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold text-gray-950 tracking-tight leading-[1.1] mb-4 lg:min-h-[2.4em] flex items-end">
-                All 17 regulated hazard categories.
+              <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold text-gray-950 tracking-tight leading-[1.1] mb-4">
+                All 17 hazard categories.
               </motion.h2>
-              <motion.p variants={fadeUp} className="text-sm text-gray-500 leading-[1.75] mb-8">
+              <motion.p variants={fadeUp} className="text-sm text-gray-500 leading-[1.75] lg:min-h-[4em] mb-6">
                 The official framework defined by <strong className="text-gray-900">Comcare</strong> and <strong className="text-gray-900">Safe Work Australia</strong> — Managing Psychosocial Hazards at Work Code of Practice (2024).
               </motion.p>
               <motion.div variants={stagger} className="grid grid-cols-2 gap-2.5 content-start">
