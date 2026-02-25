@@ -219,7 +219,7 @@ function ActionProgressBar({ active, resetKey = 0 }: { active: boolean; resetKey
   );
 }
 
-export function DashboardHeroGraphic() {
+export function DashboardHeroGraphic({ mobile = false }: { mobile?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-50px" });
   const [resetKey, setResetKey] = useState(0);
@@ -237,6 +237,79 @@ export function DashboardHeroGraphic() {
   const unmanagedCount = useCountUp(3, 900, inView, "", resetKey);
   const overdueCount = useCountUp(7, 1100, inView, "", resetKey);
   const signalsCount = useCountUp(265, 1600, inView, "", resetKey);
+
+  if (mobile) {
+    return (
+      <div ref={ref} style={{
+        width: "100%", maxWidth: 500, margin: "0 auto",
+        background: "#ffffff", border: `1px solid ${BORDER_LIGHT}`, borderRadius: 16, overflow: "hidden",
+        boxShadow: "0 16px 40px rgba(26,29,46,0.08), 0 2px 12px rgba(108,71,255,0.06), inset 0 1px 0 rgba(255,255,255,0.9)",
+        fontFamily: "'DM Sans', sans-serif", color: TEXT_PRIMARY, fontSize: 12,
+        display: "flex", flexDirection: "column",
+      }} data-testid="dashboard-hero-graphic-mobile">
+
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 16px", borderBottom: `1px solid ${BORDER}`, background: "#fafbff", flexShrink: 0 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+            <img src={logoIcon} alt="Everperform" style={{ width: 18, height: 18 }} />
+            <span style={{ fontSize: 10, fontWeight: 400, letterSpacing: "0.2em", textTransform: "uppercase" }}>Everperform</span>
+          </div>
+          <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, color: TEXT_MUTED }}>Live · <Clock /></div>
+        </div>
+
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 1, background: BORDER, borderBottom: `1px solid ${BORDER}` }}>
+          <ScoreCell label="EP Score" target={79} color={EP_PURPLE} badge="↑ 3" badgeClass="badge-up-hero" active={inView} resetKey={resetKey} />
+          <ScoreCell label="Safety" target={88} color={EP_TEAL} badge="↑ 1%" badgeClass="badge-up-hero" active={inView} resetKey={resetKey} />
+          <ScoreCell label="Wellbeing" target={77} color={EP_GREEN} badge="↓ 2%" badgeClass="badge-down-hero" active={inView} resetKey={resetKey} />
+        </div>
+
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1, background: BORDER, borderBottom: `1px solid ${BORDER}` }}>
+          <div style={{ background: "#fff", padding: "14px 16px", display: "flex", flexDirection: "column", gap: 8 }}>
+            <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_PURPLE, display: "flex", alignItems: "center", gap: 6 }}>
+              <span style={{ width: 3, height: 10, borderRadius: 2, background: EP_PURPLE }} />
+              Dimensions
+            </div>
+            <BarRow label="Safety" color={EP_TEAL} pct={88} active={inView} valDisplay="88" resetKey={resetKey} />
+            <BarRow label="Wellbeing" color={EP_GREEN} pct={77} active={inView} valDisplay="77" resetKey={resetKey} />
+            <BarRow label="Engagement" color={EP_PURPLE_LIGHT} pct={82} active={inView} valDisplay="82" resetKey={resetKey} />
+            <BarRow label="Compliance" color="#A0C4FF" pct={91} active={inView} valDisplay="91" resetKey={resetKey} />
+          </div>
+
+          <div style={{ background: "#fff", padding: "14px 16px", display: "flex", flexDirection: "column", gap: 8 }}>
+            <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_RED, display: "flex", alignItems: "center", gap: 6 }}>
+              <span style={{ width: 3, height: 10, borderRadius: 2, background: EP_RED }} />
+              Risk Signals
+            </div>
+            {alertCards.slice(0, 3).map((a, i) => (
+              <motion.div key={i}
+                initial={{ opacity: 0, y: 6 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ delay: 0.9 + i * 0.1, duration: 0.4 }}
+                style={{ display: "flex", alignItems: "flex-start", gap: 8, padding: "8px 10px", borderRadius: 6, background: a.bgColor, border: `1px solid ${a.borderColor}` }}>
+                <div style={{ width: 6, height: 6, borderRadius: "50%", marginTop: 4, flexShrink: 0, background: a.color }} />
+                <div style={{ fontSize: 11, fontWeight: 500, lineHeight: 1.3 }}>{a.title}</div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 16px", background: "#fafbff", flexShrink: 0 }}>
+          <div style={{ display: "flex", gap: 16 }}>
+            {[
+              { bold: "265", text: " signals" },
+              { bold: "83%", text: " pulse" },
+              { bold: "34", text: " people" },
+            ].map((s, i) => (
+              <span key={i} style={{ fontSize: 11, color: TEXT_MUTED }}><strong style={{ color: TEXT_PRIMARY }}>{s.bold}</strong>{s.text}</span>
+            ))}
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 5, fontFamily: "'DM Mono', monospace", fontSize: 10, color: EP_GREEN }}>
+            <span style={{ width: 6, height: 6, borderRadius: "50%", background: EP_GREEN, animation: "dashPulse 1.5s ease infinite" }} />
+            Live
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const tickerCls = (cls: string) =>
     cls === "up" ? EP_GREEN : cls === "dn" ? EP_RED : EP_AMBER;

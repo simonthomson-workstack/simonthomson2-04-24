@@ -1,8 +1,8 @@
 import posthog from "posthog-js";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect } from "react";
 import { DashboardHeroGraphic } from "@/components/dashboard-hero-graphic";
 
 function useRepeatingWords() {
@@ -24,18 +24,10 @@ function useRepeatingWords() {
 }
 
 export function HeroSection() {
-  const containerRef = useRef<HTMLDivElement>(null);
   const { visible, cycle } = useRepeatingWords();
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end start"]
-  });
-
-  const dashScale = useTransform(scrollYProgress, [0, 0.5], [0.92, 1]);
-
   return (
-    <section ref={containerRef} className="relative min-h-[100vh] flex flex-col overflow-x-clip overflow-y-visible" style={{ background: "#F4F5FA" }}>
+    <section className="relative min-h-[100vh] flex flex-col overflow-x-clip overflow-y-visible" style={{ background: "#F4F5FA" }}>
       <div className="absolute inset-0 pointer-events-none" style={{
         background: "radial-gradient(ellipse 70% 60% at 5% 10%, rgba(108,71,255,0.14) 0%, transparent 60%), radial-gradient(ellipse 50% 50% at 95% 80%, rgba(0,184,173,0.12) 0%, transparent 60%), radial-gradient(ellipse 40% 40% at 60% 0%, rgba(229,62,90,0.08) 0%, transparent 50%), radial-gradient(ellipse 50% 50% at 50% 50%, rgba(108,71,255,0.05) 0%, transparent 70%)"
       }} />
@@ -43,6 +35,7 @@ export function HeroSection() {
         backgroundImage: "radial-gradient(circle, rgba(0,0,0,0.25) 1px, transparent 1px)",
         backgroundSize: "24px 24px"
       }} />
+
       <div className="relative z-10 flex-1 flex flex-col justify-center pt-20 md:pt-24 pb-12">
         <div className="relative px-6 md:px-10 lg:px-16">
 
@@ -154,7 +147,6 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            style={{ scale: dashScale }}
             className="hidden lg:block absolute top-[-80px] right-[-80px] xl:right-[-120px] w-[1080px] origin-top-right"
             data-testid="demo-preview"
           >
@@ -163,14 +155,14 @@ export function HeroSection() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="lg:hidden mt-10 w-full"
             data-testid="demo-preview-mobile"
           >
-            <DashboardHeroGraphic />
-            <div className="absolute -bottom-16 left-1/2 -translate-x-1/2 w-3/4 h-32 bg-violet-500/15 rounded-full blur-[60px]" />
+            <DashboardHeroGraphic mobile />
+            <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-3/4 h-20 bg-violet-500/15 rounded-full blur-[40px]" />
           </motion.div>
 
         </div>
