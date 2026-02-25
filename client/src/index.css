@@ -858,6 +858,23 @@
     overflow: hidden;
   }
 
+  .text-glimmer-purple {
+    background: linear-gradient(
+      90deg,
+      #6C47FF 0%,
+      #6C47FF 35%,
+      #a78bfa 48%,
+      #c4b5fd 52%,
+      #6C47FF 65%,
+      #6C47FF 100%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: glimmer 3.5s ease-in-out 1s infinite;
+  }
+
   .badge-up-hero { background: rgba(13,196,138,0.1); color: #0DC48A; }
   .badge-down-hero { background: rgba(229,62,90,0.1); color: #E53E5A; }
   .badge-warn-hero { background: rgba(232,149,10,0.1); color: #E8950A; }
