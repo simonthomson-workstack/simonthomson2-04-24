@@ -8,6 +8,7 @@ import psychosocialImg from "@assets/landing-page-picture-1_crop_1771971100035.j
 import gregPhoto from "@assets/Greg_Halse_LinkedIn_Image_1771970147379.jpg";
 import anthonyPhoto from "@assets/Anthony_Blaney_Profile_Pic_1771970147377.jpg";
 import indigenousBanner from "@assets/Forvis-Mazars-in-Australia-webpage-banner_1771970171819.png";
+import consultingImg from "@assets/Forvis_Mazars_-consulting-landscape-large_cropped_1771990543728.jpg";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -690,6 +691,14 @@ export default function PartnersForvisMazars1() {
               <p className="text-[13px] text-gray-700 leading-[1.7]">
                 Where organisations have completed an Everperform diagnostic, the leader program is tailored to your actual hazard data — participants work with real findings from their own organisation, not hypothetical scenarios.
               </p>
+            </motion.div>
+            <motion.div variants={fadeUp} className="mt-6 rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+              <img
+                src={consultingImg}
+                alt="Forvis Mazars consulting team in action"
+                className="w-full h-48 object-cover object-center"
+                data-testid="img-consulting-leaders"
+              />
             </motion.div>
           </motion.div>
 
