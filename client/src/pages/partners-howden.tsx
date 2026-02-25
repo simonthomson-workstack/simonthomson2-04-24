@@ -31,6 +31,7 @@ import {
 import { motion } from "framer-motion";
 import logoIcon from "@assets/image_1770743595788.png";
 import howdenLogo from "@assets/IMG_1040_1771864715843.png";
+import howdenBanner from "@assets/Howden-People-Risk-Banner-cropped_1771984086033.jpg";
 
 const HOWDEN_BLUE = "#1565C0";
 
@@ -413,7 +414,7 @@ export default function PartnersHowden() {
               </motion.div>
             </motion.div>
 
-            {/* Hero Dashboard Preview */}
+            {/* Hero Banner + Dashboard Preview */}
             <motion.div
               variants={fadeIn}
               initial="hidden"
@@ -421,7 +422,15 @@ export default function PartnersHowden() {
               transition={{ delay: 0.3 }}
               className="hidden lg:block"
             >
-              <div className="bg-white/[0.06] backdrop-blur-xl border border-white/[0.12] rounded-2xl rounded-b-none p-6" data-testid="card-dashboard-preview">
+              <div className="rounded-2xl rounded-b-none overflow-hidden">
+                <img
+                  src={howdenBanner}
+                  alt="Howden People Risk team collaboration"
+                  className="w-full h-48 object-cover"
+                  data-testid="img-howden-hero-banner"
+                />
+              </div>
+              <div className="bg-white/[0.06] backdrop-blur-xl border border-white/[0.12] border-t-0 rounded-b-none p-6" data-testid="card-dashboard-preview">
                 <div className="flex items-center justify-between mb-5">
                   <p className="text-sm font-semibold text-white/80">Organisation Risk Dashboard — Live View</p>
                   <Badge className="text-[10px] bg-violet-500/20 text-violet-300 border-violet-500/30 no-default-active-elevate">
