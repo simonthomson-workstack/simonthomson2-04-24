@@ -30,15 +30,63 @@ function useCountUp(target: number, duration: number, active: boolean, suffix = 
   return val + suffix;
 }
 
+const sparklineData: Record<string, { points: number[]; trend: "up" | "down" | "flat" }> = {
+  "EP Score": { points: [62, 65, 64, 68, 71, 70, 74, 76, 79], trend: "up" },
+  "Safety": { points: [80, 82, 81, 84, 85, 84, 86, 87, 88], trend: "up" },
+  "Wellbeing": { points: [82, 81, 83, 80, 79, 80, 78, 78, 77], trend: "down" },
+  "Engagement": { points: [78, 79, 80, 81, 82, 81, 82, 82, 82], trend: "flat" },
+  "Compliance": { points: [85, 86, 87, 88, 89, 88, 90, 90, 91], trend: "up" },
+  "People at Risk": { points: [8, 7, 6, 7, 5, 5, 4, 4, 4], trend: "down" },
+};
+
+function MiniSparkline({ points, color, active, resetKey = 0 }: { points: number[]; color: string; active: boolean; resetKey?: number }) {
+  const [drawn, setDrawn] = useState(false);
+  useEffect(() => {
+    if (!active) return;
+    setDrawn(false);
+    requestAnimationFrame(() => requestAnimationFrame(() => setDrawn(true)));
+  }, [active, resetKey]);
+
+  const w = 64, h = 28;
+  const min = Math.min(...points), max = Math.max(...points);
+  const range = max - min || 1;
+  const coords = points.map((v, i) => ({
+    x: (i / (points.length - 1)) * w,
+    y: h - ((v - min) / range) * (h - 4) - 2,
+  }));
+  const d = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+  const areaD = d + ` L${w},${h} L0,${h} Z`;
+  const pathLen = 200;
+
+  return (
+    <svg width={w} height={h} style={{ flexShrink: 0 }}>
+      <path d={areaD} fill={`${color}10`} />
+      <path d={d} fill="none" stroke={color} strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"
+        strokeDasharray={pathLen} strokeDashoffset={drawn ? 0 : pathLen}
+        style={{ transition: "stroke-dashoffset 1.4s cubic-bezier(0.4,0,0.2,1)" }} />
+      {drawn && (
+        <circle cx={coords[coords.length - 1].x} cy={coords[coords.length - 1].y} r={2.5} fill={color}>
+          <animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.2s" fill="freeze" />
+        </circle>
+      )}
+    </svg>
+  );
+}
+
 function ScoreCell({ label, target, color, badge, badgeClass, duration = 1400, active, resetKey = 0 }: {
   label: string; target: number; color?: string; badge: string; badgeClass: string; duration?: number; active: boolean; resetKey?: number;
 }) {
   const display = useCountUp(target, duration, active, "", resetKey);
+  const cellColor = color || TEXT_PRIMARY;
+  const spark = sparklineData[label];
   return (
-    <div style={{ background: "#fff", padding: "12px 14px", display: "flex", flexDirection: "column", gap: 4 }}>
-      <div style={{ fontSize: 10, color: TEXT_MUTED, textTransform: "uppercase", letterSpacing: "0.08em" }}>{label}</div>
-      <div style={{ fontSize: 24, fontWeight: 600, letterSpacing: "-0.03em", lineHeight: 1, color: color || TEXT_PRIMARY }}>{display}</div>
-      <span className={badgeClass} style={{ display: "inline-flex", alignItems: "center", gap: 3, fontFamily: "'DM Mono', monospace", fontSize: 10, padding: "2px 6px", borderRadius: 100, width: "fit-content" }}>{badge}</span>
+    <div style={{ background: "#fff", padding: "14px 18px", display: "flex", alignItems: "center", gap: 8 }}>
+      <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 4 }}>
+        <div style={{ fontSize: 10, color: TEXT_MUTED, textTransform: "uppercase", letterSpacing: "0.08em" }}>{label}</div>
+        <div style={{ fontSize: 24, fontWeight: 600, letterSpacing: "-0.03em", lineHeight: 1, color: cellColor }}>{display}</div>
+        <span className={badgeClass} style={{ display: "inline-flex", alignItems: "center", gap: 3, fontFamily: "'DM Mono', monospace", fontSize: 10, padding: "2px 6px", borderRadius: 100, width: "fit-content" }}>{badge}</span>
+      </div>
+      {spark && <MiniSparkline points={spark.points} color={cellColor} active={active} resetKey={resetKey} />}
     </div>
   );
 }
@@ -192,7 +240,7 @@ export function DashboardHeroGraphic() {
 
   return (
     <div ref={ref} style={{
-      width: 1200, maxWidth: "100%", height: 720,
+      width: 1200, maxWidth: "100%", height: 840,
       background: "#ffffff", border: `1px solid ${BORDER_LIGHT}`, borderRadius: 16, overflow: "hidden",
       boxShadow: "0 24px 60px rgba(26,29,46,0.10), 0 4px 16px rgba(108,71,255,0.08), inset 0 1px 0 rgba(255,255,255,0.9)",
       fontFamily: "'DM Sans', sans-serif", color: TEXT_PRIMARY, fontSize: 12,
@@ -227,7 +275,7 @@ export function DashboardHeroGraphic() {
       <div style={{ display: "grid", gridTemplateColumns: "2fr 2fr 1.5fr", gap: 1, background: BORDER, flex: 1, minHeight: 0 }}>
 
         {/* Panel 1: EP Score + Dimension Scores */}
-        <div style={{ background: "#fff", padding: "16px 14px 12px", display: "flex", flexDirection: "column", gap: 10, overflow: "hidden" }}>
+        <div style={{ background: "#fff", padding: "20px 18px 14px", display: "flex", flexDirection: "column", gap: 14, overflow: "hidden" }}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
             <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_PURPLE, display: "flex", alignItems: "center", gap: 7 }}>
               <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_PURPLE }} />
@@ -257,7 +305,7 @@ export function DashboardHeroGraphic() {
         </div>
 
         {/* Panel 2: Risk & Psychosocial */}
-        <div style={{ background: "#fff", padding: "12px 14px", display: "flex", flexDirection: "column", gap: 10, overflow: "hidden" }}>
+        <div style={{ background: "#fff", padding: "20px 18px 14px", display: "flex", flexDirection: "column", gap: 12, overflow: "hidden" }}>
           <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_RED, display: "flex", alignItems: "center", gap: 7 }}>
             <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_RED }} />
             Active Risk Signals
@@ -298,7 +346,7 @@ export function DashboardHeroGraphic() {
         </div>
 
         {/* Panel 3: Action Tracker — right column */}
-        <div style={{ background: "#fff", padding: "12px 14px", display: "flex", flexDirection: "column", gap: 10, overflow: "hidden" }}>
+        <div style={{ background: "#fff", padding: "20px 18px 14px", display: "flex", flexDirection: "column", gap: 12, overflow: "hidden" }}>
           <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_GREEN, display: "flex", alignItems: "center", gap: 7 }}>
             <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_GREEN }} />
             Action Tracker
