@@ -270,19 +270,6 @@ export function Navigation() {
 
             <NavigationMenuItem>
               <Link
-                href="/pricing"
-                className={cn(
-                  "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-default hover:bg-primary/10 hover:text-primary focus:bg-primary/10 focus:text-primary focus:outline-none disabled:pointer-events-none disabled:opacity-50",
-                  location === "/pricing" && "bg-primary/10 text-primary",
-                )}
-                data-testid="nav-link-pricing"
-              >
-                Pricing
-              </Link>
-            </NavigationMenuItem>
-
-            <NavigationMenuItem>
-              <Link
                 href="/about"
                 className={cn(
                   "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-default hover:bg-primary/10 hover:text-primary focus:bg-primary/10 focus:text-primary focus:outline-none disabled:pointer-events-none disabled:opacity-50",
@@ -394,14 +381,6 @@ export function Navigation() {
                 >
                   <Compass className="h-4 w-4" />
                   Discover
-                </Link>
-                <Link
-                  href="/pricing"
-                  onClick={() => setMobileOpen(false)}
-                  className="py-2 text-sm font-medium"
-                  data-testid="link-mobile-pricing"
-                >
-                  Pricing
                 </Link>
                 <Link
                   href="/about"
