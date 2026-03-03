@@ -1343,7 +1343,7 @@ export default function Eli() {
             <p className="text-white/60 text-sm sm:text-base text-center mb-4">ok Oscar, let's move....</p>
             <div className="flex items-center gap-3">
               <div className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3">
-                <span className="text-white/30 text-sm sm:text-base text-center w-full inline-block">ask Eli anything...</span>
+                <span className="text-white/30 text-sm sm:text-base">ask Eli anything...</span>
               </div>
               <div className="w-10 h-10 rounded-lg bg-[#3EA8AE] flex items-center justify-center flex-shrink-0">
                 <Send className="h-4 w-4 text-white" />
