@@ -36,7 +36,7 @@ import eliBrainImg from "@assets/Screenshot_2026-03-03_at_4.04.10_pm_17725142550
 import eliAgentsImg from "@assets/Screenshot_2026-03-03_at_4.16.38_pm_1772515007403.png";
 import eliBrainCircuitImg from "@assets/Screenshot_2026-03-03_at_4.23.56_pm_1772515455284.png";
 import digitalTwinImg from "@assets/Screenshot_2026-03-03_at_3.53.54_pm_1772513639634.png";
-import coachEliPhoneImg from "@assets/Screenshot_2026-03-03_at_6.31.24_pm_1772523191163.png";
+import coachEliPhoneImg from "@assets/IMG_1781_1772523947393.PNG";
 
 import phoneImg1 from "@assets/IMG_1773_1772504316419.PNG";
 import phoneImg2 from "@assets/IMG_1774_1772504316426.PNG";
@@ -1343,7 +1343,6 @@ export default function Eli() {
                 src={coachEliPhoneImg}
                 alt="Coach Eli — Ask anything"
                 className="w-full h-auto rounded-[2rem]"
-                style={{ clipPath: "inset(2% 15% 4% 15% round 1.5rem)" }}
                 data-testid="img-coach-eli-phone"
               />
             </div>
