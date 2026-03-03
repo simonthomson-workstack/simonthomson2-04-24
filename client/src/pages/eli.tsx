@@ -595,7 +595,7 @@ function ManifestoContent() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        className="text-base md:text-lg text-white/70 leading-relaxed mb-10"
+        className="text-base md:text-lg text-white/70 leading-relaxed mb-10 text-center"
         data-testid="text-manifesto-summary"
       >
         We do not wait for the results.<br />
