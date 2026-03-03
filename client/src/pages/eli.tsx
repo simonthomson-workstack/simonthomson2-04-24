@@ -253,200 +253,224 @@ function PhoneCarousel() {
   );
 }
 
-const graphCategories = [
-  {
-    id: "health",
-    label: "Health",
-    color: "#3EA8AE",
-    x: 15, y: 20,
-    items: ["Apple Health", "Google Fit", "Fitbit", "Garmin", "WHOOP", "Oura Ring", "Polar"],
-  },
-  {
-    id: "medical",
-    label: "Medical",
-    color: "#6B8DD6",
-    x: 85, y: 20,
-    items: ["Full Blood Count", "Iron Studies", "Vitamin D", "Hormones", "Thyroid Panel", "Lipid Panel", "HbA1c"],
-  },
-  {
-    id: "performance",
-    label: "Performance",
-    color: "#635BFF",
-    x: 15, y: 80,
-    items: ["Motor Racing", "Strength & Conditioning", "Recovery & Mobility", "Sport-Specific KPIs", "Telemetry"],
-  },
-  {
-    id: "wellbeing",
-    label: "Wellbeing",
-    color: "#E879A8",
-    x: 85, y: 80,
-    items: ["Pulse Surveys", "Sentiment Analysis", "Mindset Score", "Energy & Vitality", "Social Connectedness"],
-  },
-  {
-    id: "recovery",
-    label: "Recovery",
-    color: "#F59E0B",
-    x: 5, y: 50,
-    items: ["Ice Bath / Cold Plunge", "Massage Therapy", "Compression Therapy", "Infrared Sauna", "Float Tank", "Stretching & Yoga"],
-  },
-  {
-    id: "targets",
-    label: "Targets",
-    color: "#10B981",
-    x: 95, y: 50,
-    items: ["Career Goals", "Sport Targets", "Training Load", "Competition Prep", "Benchmarks"],
-  },
-];
+const graphData = {
+  center: { id: "eli", label: "Eli", x: 500, y: 400, r: 38, color: "#635BFF" },
+  categories: [
+    {
+      id: "health", label: "Health", color: "#3EA8AE", x: 160, y: 160, r: 28,
+      subs: [
+        { id: "apple-health", label: "Apple Health", x: 80, y: 90 },
+        { id: "google-fit", label: "Google Fit", x: 55, y: 170 },
+        { id: "fitbit", label: "Fitbit", x: 100, y: 245 },
+        { id: "garmin", label: "Garmin", x: 220, y: 80 },
+        { id: "whoop", label: "WHOOP", x: 260, y: 160 },
+        { id: "oura", label: "Oura Ring", x: 240, y: 240 },
+        { id: "polar", label: "Polar", x: 140, y: 60 },
+        { id: "hrv", label: "HRV", x: 50, y: 120 },
+        { id: "sleep", label: "Sleep Data", x: 190, y: 270 },
+        { id: "steps", label: "Steps", x: 70, y: 210 },
+        { id: "calories", label: "Calories", x: 280, y: 110 },
+      ],
+    },
+    {
+      id: "medical", label: "Medical", color: "#6B8DD6", x: 830, y: 150, r: 28,
+      subs: [
+        { id: "fbc", label: "FBC", x: 770, y: 80 },
+        { id: "iron", label: "Iron Studies", x: 900, y: 80 },
+        { id: "vitd", label: "Vitamin D", x: 930, y: 170 },
+        { id: "hormones", label: "Hormones", x: 910, y: 250 },
+        { id: "thyroid", label: "Thyroid", x: 750, y: 230 },
+        { id: "lipid", label: "Lipid Panel", x: 730, y: 140 },
+        { id: "hba1c", label: "HbA1c", x: 820, y: 60 },
+        { id: "cortisol", label: "Cortisol", x: 950, y: 120 },
+        { id: "testosterone", label: "Testosterone", x: 780, y: 260 },
+        { id: "crp", label: "CRP", x: 860, y: 270 },
+        { id: "ferritin", label: "Ferritin", x: 700, y: 180 },
+      ],
+    },
+    {
+      id: "performance", label: "Performance", color: "#635BFF", x: 180, y: 620, r: 28,
+      subs: [
+        { id: "motor-racing", label: "Motor Racing", x: 100, y: 560 },
+        { id: "strength", label: "S&C", x: 70, y: 640 },
+        { id: "recovery-mob", label: "Recovery & Mobility", x: 120, y: 720 },
+        { id: "sport-kpi", label: "Sport KPIs", x: 260, y: 540 },
+        { id: "telemetry", label: "Telemetry", x: 280, y: 620 },
+        { id: "race-pace", label: "Race Pace", x: 50, y: 570 },
+        { id: "qualifying", label: "Qualifying", x: 250, y: 700 },
+        { id: "tyre-mgmt", label: "Tyre Mgmt", x: 80, y: 700 },
+        { id: "reaction", label: "Reaction Time", x: 300, y: 560 },
+        { id: "consistency", label: "Consistency", x: 200, y: 740 },
+        { id: "training-load", label: "Training Load", x: 40, y: 680 },
+      ],
+    },
+    {
+      id: "wellbeing", label: "Wellbeing", color: "#E879A8", x: 810, y: 630, r: 28,
+      subs: [
+        { id: "pulse", label: "Pulse Surveys", x: 740, y: 560 },
+        { id: "sentiment", label: "Sentiment", x: 900, y: 570 },
+        { id: "mindset", label: "Mindset", x: 920, y: 650 },
+        { id: "energy", label: "Energy", x: 890, y: 730 },
+        { id: "social", label: "Social", x: 740, y: 720 },
+        { id: "vitality", label: "Vitality", x: 700, y: 640 },
+        { id: "stress", label: "Stress", x: 950, y: 610 },
+        { id: "burnout", label: "Burnout Risk", x: 780, y: 740 },
+        { id: "engagement", label: "Engagement", x: 860, y: 540 },
+        { id: "psych-safety", label: "Psych Safety", x: 700, y: 570 },
+      ],
+    },
+    {
+      id: "recovery", label: "Recovery", color: "#F59E0B", x: 100, y: 400, r: 24,
+      subs: [
+        { id: "ice-bath", label: "Cold Plunge", x: 40, y: 340 },
+        { id: "massage", label: "Massage", x: 30, y: 420 },
+        { id: "compression", label: "Compression", x: 50, y: 490 },
+        { id: "infrared", label: "Infrared Sauna", x: 170, y: 340 },
+        { id: "float", label: "Float Tank", x: 180, y: 470 },
+        { id: "yoga", label: "Yoga", x: 40, y: 370 },
+        { id: "foam", label: "Foam Rolling", x: 160, y: 500 },
+        { id: "rhr", label: "Resting HR", x: 60, y: 460 },
+      ],
+    },
+    {
+      id: "targets", label: "Targets", color: "#10B981", x: 900, y: 400, r: 24,
+      subs: [
+        { id: "career", label: "Career Goals", x: 950, y: 340 },
+        { id: "sport-targets", label: "Sport Targets", x: 960, y: 420 },
+        { id: "comp-prep", label: "Competition", x: 940, y: 490 },
+        { id: "benchmarks", label: "Benchmarks", x: 830, y: 340 },
+        { id: "kpis", label: "KPIs", x: 820, y: 470 },
+        { id: "milestones", label: "Milestones", x: 960, y: 370 },
+        { id: "projections", label: "Projections", x: 850, y: 500 },
+      ],
+    },
+    {
+      id: "feedback", label: "Feedback", color: "#8B5CF6", x: 380, y: 130, r: 22,
+      subs: [
+        { id: "self-report", label: "Self-Report", x: 340, y: 70 },
+        { id: "manager", label: "Manager", x: 430, y: 60 },
+        { id: "peer", label: "Peer Review", x: 310, y: 140 },
+        { id: "360", label: "360°", x: 450, y: 140 },
+        { id: "nps", label: "NPS", x: 380, y: 50 },
+      ],
+    },
+    {
+      id: "activity", label: "Activity", color: "#06B6D4", x: 620, y: 130, r: 22,
+      subs: [
+        { id: "vo2", label: "VO2 Max", x: 570, y: 60 },
+        { id: "zones", label: "HR Zones", x: 670, y: 60 },
+        { id: "distance", label: "Distance", x: 560, y: 140 },
+        { id: "intensity", label: "Intensity", x: 680, y: 140 },
+        { id: "frequency", label: "Frequency", x: 620, y: 50 },
+      ],
+    },
+    {
+      id: "compliance", label: "Compliance", color: "#EF4444", x: 380, y: 680, r: 22,
+      subs: [
+        { id: "whs", label: "WHS", x: 320, y: 620 },
+        { id: "psh", label: "PSH Regs", x: 440, y: 620 },
+        { id: "iso", label: "ISO 45003", x: 310, y: 700 },
+        { id: "risk-reg", label: "Risk Register", x: 430, y: 740 },
+        { id: "duty-care", label: "Duty of Care", x: 350, y: 750 },
+      ],
+    },
+    {
+      id: "predict", label: "Predictions", color: "#A855F7", x: 620, y: 680, r: 22,
+      subs: [
+        { id: "trend-proj", label: "Trend Lines", x: 570, y: 620 },
+        { id: "injury-risk", label: "Injury Risk", x: 680, y: 620 },
+        { id: "burnout-pred", label: "Burnout", x: 560, y: 720 },
+        { id: "readiness-proj", label: "Readiness", x: 690, y: 720 },
+        { id: "performance-proj", label: "Perf Forecast", x: 630, y: 750 },
+      ],
+    },
+  ],
+};
 
 function KnowledgeGraph() {
+  const allNodes: { id: string; x: number; y: number; r: number; color: string; label: string; isCat: boolean }[] = [];
+  const allEdges: { x1: number; y1: number; x2: number; y2: number; color: string }[] = [];
+
+  allNodes.push({ ...graphData.center, isCat: false });
+
+  graphData.categories.forEach((cat) => {
+    allNodes.push({ id: cat.id, x: cat.x, y: cat.y, r: cat.r, color: cat.color, label: cat.label, isCat: true });
+    allEdges.push({ x1: cat.x, y1: cat.y, x2: graphData.center.x, y2: graphData.center.y, color: cat.color });
+
+    cat.subs.forEach((sub) => {
+      allNodes.push({ id: sub.id, x: sub.x, y: sub.y, r: 6, color: cat.color, label: sub.label, isCat: false });
+      allEdges.push({ x1: sub.x, y1: sub.y, x2: cat.x, y2: cat.y, color: cat.color });
+    });
+
+    cat.subs.forEach((sub, i) => {
+      if (i < cat.subs.length - 1) {
+        const next = cat.subs[i + 1];
+        allEdges.push({ x1: sub.x, y1: sub.y, x2: next.x, y2: next.y, color: cat.color });
+      }
+    });
+  });
+
+  graphData.categories.forEach((cat, i) => {
+    const neighbors = [
+      graphData.categories[(i + 1) % graphData.categories.length],
+      graphData.categories[(i + 2) % graphData.categories.length],
+    ];
+    neighbors.forEach((n) => {
+      allEdges.push({ x1: cat.x, y1: cat.y, x2: n.x, y2: n.y, color: "white" });
+    });
+
+    cat.subs.slice(0, 2).forEach((sub) => {
+      neighbors.forEach((n) => {
+        if (n.subs.length > 0) {
+          const target = n.subs[Math.floor(Math.random() * Math.min(2, n.subs.length))];
+          allEdges.push({ x1: sub.x, y1: sub.y, x2: target.x, y2: target.y, color: "white" });
+        }
+      });
+    });
+  });
+
   return (
-    <div className="relative">
-      <div className="relative min-h-[600px] md:min-h-[700px]">
-        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-          {graphCategories.map((cat) => (
-            <line
-              key={cat.id}
-              x1={`${cat.x}%`} y1={`${cat.y}%`}
-              x2="50%" y2="50%"
-              stroke={cat.color}
-              strokeWidth="0.15"
-              strokeOpacity="0.3"
-            />
-          ))}
-          {graphCategories.map((cat, i) => {
-            const next = graphCategories[(i + 1) % graphCategories.length];
-            return (
-              <line
-                key={`${cat.id}-${next.id}`}
-                x1={`${cat.x}%`} y1={`${cat.y}%`}
-                x2={`${next.x}%`} y2={`${next.y}%`}
-                stroke="white"
-                strokeWidth="0.08"
-                strokeOpacity="0.1"
-              />
-            );
-          })}
-        </svg>
-
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
-          <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
-            whileInView={{ scale: 1, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="w-24 h-24 md:w-32 md:h-32 rounded-full bg-gradient-to-br from-[#635BFF]/20 to-[#3EA8AE]/20 border border-white/20 flex items-center justify-center backdrop-blur-sm"
-          >
-            <div className="text-center">
-              <span className="text-2xl md:text-3xl font-bold text-white block">Eli</span>
-              <span className="text-[10px] text-white/40 uppercase tracking-wider">Knowledge Graph</span>
-            </div>
-          </motion.div>
-        </div>
-
-        {graphCategories.map((cat, i) => (
-          <motion.div
-            key={cat.id}
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 * i }}
-            className="absolute z-10"
-            style={{
-              left: `${cat.x}%`,
-              top: `${cat.y}%`,
-              transform: "translate(-50%, -50%)",
-            }}
-            data-testid={`graph-node-${cat.id}`}
-          >
-            <div className="group relative">
-              <div
-                className="w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center border backdrop-blur-sm cursor-default"
-                style={{
-                  backgroundColor: `${cat.color}15`,
-                  borderColor: `${cat.color}40`,
-                }}
-              >
-                <span className="text-[10px] md:text-xs font-semibold text-white text-center leading-tight px-1">{cat.label}</span>
-              </div>
-
-              <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-30">
-                <div className="bg-black/90 border border-white/10 rounded-xl p-3 backdrop-blur-sm min-w-[160px]">
-                  <p className="text-[10px] uppercase tracking-wider mb-2 font-medium" style={{ color: cat.color }}>{cat.label}</p>
-                  <div className="space-y-1">
-                    {cat.items.map((item) => (
-                      <div key={item} className="flex items-center gap-1.5">
-                        <div className="w-1 h-1 rounded-full flex-shrink-0" style={{ backgroundColor: cat.color }} />
-                        <span className="text-[11px] text-white/60">{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+    <motion.div
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 1 }}
+      className="relative w-full aspect-[5/4]"
+      data-testid="knowledge-graph"
+    >
+      <svg viewBox="0 0 1000 800" className="w-full h-full">
+        {allEdges.map((e, i) => (
+          <line
+            key={i}
+            x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2}
+            stroke={e.color}
+            strokeWidth={e.color === "white" ? 0.3 : 0.5}
+            strokeOpacity={e.color === "white" ? 0.06 : 0.15}
+          />
         ))}
 
-        <div className="absolute inset-0 pointer-events-none">
-          {graphCategories.flatMap((cat) =>
-            cat.items.slice(0, 3).map((item, j) => {
-              const angle = (Math.PI * 2 * j) / 3 + (graphCategories.indexOf(cat) * 1.1);
-              const dist = 8 + j * 3;
-              const ix = cat.x + Math.cos(angle) * dist;
-              const iy = cat.y + Math.sin(angle) * dist;
-              const clampedX = Math.max(2, Math.min(98, ix));
-              const clampedY = Math.max(2, Math.min(98, iy));
-              return (
-                <motion.div
-                  key={`${cat.id}-${item}`}
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: 0.3 + j * 0.1 }}
-                  className="absolute"
-                  style={{
-                    left: `${clampedX}%`,
-                    top: `${clampedY}%`,
-                    transform: "translate(-50%, -50%)",
-                  }}
-                >
-                  <div
-                    className="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full"
-                    style={{ backgroundColor: cat.color, opacity: 0.25 }}
-                  />
-                </motion.div>
-              );
-            })
-          )}
-        </div>
-      </div>
+        <circle cx={graphData.center.x} cy={graphData.center.y} r={graphData.center.r + 8} fill={graphData.center.color} fillOpacity={0.06} />
+        <circle cx={graphData.center.x} cy={graphData.center.y} r={graphData.center.r} fill={graphData.center.color} fillOpacity={0.15} stroke={graphData.center.color} strokeWidth={1} strokeOpacity={0.4} />
+        <text x={graphData.center.x} y={graphData.center.y + 1} textAnchor="middle" dominantBaseline="middle" fill="white" fontSize={16} fontWeight={700}>Eli</text>
+        <text x={graphData.center.x} y={graphData.center.y + 14} textAnchor="middle" dominantBaseline="middle" fill="white" fillOpacity={0.3} fontSize={5} letterSpacing={2}>KNOWLEDGE GRAPH</text>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mt-12">
-        {graphCategories.map((cat, i) => (
-          <motion.div
-            key={cat.id}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.05 * i }}
-            className="rounded-xl border border-white/10 bg-white/[0.03] p-4"
-            data-testid={`graph-card-${cat.id}`}
-          >
-            <div className="flex items-center gap-2 mb-3">
-              <div className="w-2 h-2 rounded-full" style={{ backgroundColor: cat.color }} />
-              <span className="text-xs font-semibold text-white">{cat.label}</span>
-            </div>
-            <div className="space-y-1">
-              {cat.items.slice(0, 4).map((item) => (
-                <p key={item} className="text-[11px] text-white/40 leading-relaxed">{item}</p>
-              ))}
-              {cat.items.length > 4 && (
-                <p className="text-[10px] text-white/25">+{cat.items.length - 4} more</p>
-              )}
-            </div>
-          </motion.div>
+        {graphData.categories.map((cat) => (
+          <g key={cat.id}>
+            <circle cx={cat.x} cy={cat.y} r={cat.r + 5} fill={cat.color} fillOpacity={0.05} />
+            <circle cx={cat.x} cy={cat.y} r={cat.r} fill={cat.color} fillOpacity={0.12} stroke={cat.color} strokeWidth={0.8} strokeOpacity={0.35} />
+            <text x={cat.x} y={cat.y + 1} textAnchor="middle" dominantBaseline="middle" fill="white" fontSize={8} fontWeight={600}>{cat.label}</text>
+
+            {cat.subs.map((sub) => (
+              <g key={sub.id}>
+                <circle cx={sub.x} cy={sub.y} r={6} fill={cat.color} fillOpacity={0.1} stroke={cat.color} strokeWidth={0.4} strokeOpacity={0.25} />
+                <circle cx={sub.x} cy={sub.y} r={3} fill={cat.color} fillOpacity={0.3} />
+                <text x={sub.x} y={sub.y + 11} textAnchor="middle" dominantBaseline="middle" fill="white" fillOpacity={0.35} fontSize={4.5}>{sub.label}</text>
+              </g>
+            ))}
+          </g>
         ))}
-      </div>
-    </div>
+      </svg>
+    </motion.div>
   );
 }
 
