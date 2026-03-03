@@ -1300,14 +1300,26 @@ export default function Eli() {
             ))}
           </div>
 
+        </div>
+      </section>
+
+      <section className="relative py-32 md:py-40 overflow-hidden" data-testid="section-eli-solution">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        </div>
+
+        <div className="max-w-4xl mx-auto px-6 text-center">
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.5 }}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={stagger}
             className="flex flex-col items-center"
           >
-            <div className="flex items-center gap-4 mb-6">
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
+              The Solution
+            </motion.p>
+            <motion.div variants={fadeUp} transition={{ duration: 0.6 }} className="flex items-center gap-4 mb-8">
               <div className="h-px w-16 md:w-32 bg-gradient-to-r from-transparent to-white/20" />
               <div className="flex items-center gap-3">
                 <div className="w-2 h-2 rounded-full bg-[#6B8DD6]" />
@@ -1321,10 +1333,10 @@ export default function Eli() {
                 <div className="w-2 h-2 rounded-full bg-[#3EA8AE]" />
               </div>
               <div className="h-px w-16 md:w-32 bg-gradient-to-l from-transparent to-white/20" />
-            </div>
-            <p className="text-sm text-white/30 uppercase tracking-[0.15em]">Converging into</p>
-            <p className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mt-4">Eli</p>
-            <p className="text-lg md:text-xl text-[#6B8DD6] font-medium mt-4">Suggesting micro interventions to win</p>
+            </motion.div>
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm text-white/30 uppercase tracking-[0.15em]">Converging into</motion.p>
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mt-4">Eli</motion.p>
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg md:text-xl text-[#6B8DD6] font-medium mt-4">Suggesting micro interventions to win</motion.p>
           </motion.div>
         </div>
       </section>
