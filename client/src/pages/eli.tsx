@@ -1182,16 +1182,6 @@ export default function Eli() {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="mb-6 text-[0.5rem] md:text-[0.6rem] tracking-[0.35em] uppercase"
-          >
-            <span className="bg-gradient-to-r from-white via-white to-white/60 bg-clip-text text-transparent">
-              Learning Intelligence</span><sup className="text-[0.55em] relative -top-2 bg-gradient-to-r from-white via-white to-white/60 bg-clip-text text-transparent">2</sup>
-          </motion.p>
-
-          <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
