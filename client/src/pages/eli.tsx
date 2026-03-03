@@ -23,6 +23,7 @@ import {
 
 import evedaHubImg from "@assets/Screenshot_2026-03-03_at_12.20.58_pm_1772500897023.png";
 import eliDashboardImg from "@assets/screenshot-1772501270173.png";
+import eliPerformImg from "@assets/Screenshot_2026-03-03_at_1.09.19_pm_1772503763272.png";
 import everperformImg from "@assets/screenshot-1772501265458.png";
 import rplImg from "@assets/screenshot-1772501306007.png";
 
@@ -381,26 +382,55 @@ export default function Eli() {
             </motion.p>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="relative mb-16"
-          >
-            <div className="relative rounded-2xl border border-white/10 overflow-hidden bg-black shadow-2xl">
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20 pointer-events-none z-10" />
-              <img
-                src={eliDashboardImg}
-                alt="Eli Dashboard — personalised performance intelligence"
-                className="w-full"
-                data-testid="img-eli-dashboard"
-              />
-            </div>
-            <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 px-6 py-2 rounded-full border border-white/10 bg-black/80 backdrop-blur-sm">
-              <span className="text-xs text-white/40">Eli Perform — Personalised Dashboard</span>
-            </div>
-          </motion.div>
+          <div className="flex justify-center gap-6 md:gap-10 mb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 40, rotate: -2 }}
+              whileInView={{ opacity: 1, y: 0, rotate: -2 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="relative w-[240px] md:w-[280px] flex-shrink-0"
+            >
+              <div className="relative rounded-[2.5rem] border-[6px] border-white/15 bg-black overflow-hidden shadow-2xl shadow-black/50">
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-5 bg-black rounded-b-2xl z-20" />
+                <div className="aspect-[9/19.5] overflow-hidden">
+                  <img
+                    src={eliDashboardImg}
+                    alt="Eli Dashboard"
+                    className="w-full h-full object-cover object-top"
+                    data-testid="img-eli-phone-1"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
+                </div>
+              </div>
+              <div className="mt-4 text-center">
+                <span className="text-xs text-white/30">Eli Dashboard</span>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 40, rotate: 2 }}
+              whileInView={{ opacity: 1, y: 0, rotate: 2 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.15 }}
+              className="relative w-[240px] md:w-[280px] flex-shrink-0"
+            >
+              <div className="relative rounded-[2.5rem] border-[6px] border-white/15 bg-black overflow-hidden shadow-2xl shadow-black/50">
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-5 bg-black rounded-b-2xl z-20" />
+                <div className="aspect-[9/19.5] overflow-hidden">
+                  <img
+                    src={eliPerformImg}
+                    alt="Eli Perform — Oscar Piastri"
+                    className="w-full h-full object-cover object-top"
+                    data-testid="img-eli-phone-2"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
+                </div>
+              </div>
+              <div className="mt-4 text-center">
+                <span className="text-xs text-white/30">Eli Perform</span>
+              </div>
+            </motion.div>
+          </div>
 
           <motion.div
             initial={{ opacity: 0 }}
