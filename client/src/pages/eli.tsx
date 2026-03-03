@@ -1615,7 +1615,7 @@ export default function Eli() {
             className="text-center mb-20"
           >
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
-              Three Products
+              The Product
             </motion.p>
             <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
               Scale from self to system.
