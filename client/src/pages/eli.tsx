@@ -937,9 +937,12 @@ export default function Eli() {
             <p className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
               The Manifesto
             </p>
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white">
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-5">
               What happened<br />to performance?
             </h2>
+            <p className="text-lg md:text-xl text-white/40 leading-relaxed">
+              11 years in the making. Over $65m combined dollars spent. 100+ years of experience converging to solve one problem.
+            </p>
           </motion.div>
 
           <div className="space-y-8">
