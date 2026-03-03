@@ -1372,7 +1372,7 @@ export default function Eli() {
             className="text-center mb-20"
           >
             <p className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
-              The Problem
+              The Landscape
             </p>
             <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
               The core gap: technology<br />vs. utilisation.
