@@ -1099,8 +1099,8 @@ export default function Eli() {
                   transition={{ duration: 0.4, delay: 0.1 * i }}
                   className="text-center"
                 >
-                  <col.icon className="w-4 h-4 text-[#3EA8AE] mx-auto mb-2" />
-                  <div className="text-xs font-semibold text-[#3EA8AE] uppercase tracking-wider mb-3">{col.stage}</div>
+                  <col.icon className="w-4 h-4 text-[#6B8DD6] mx-auto mb-2" />
+                  <div className="text-xs font-semibold text-[#6B8DD6] uppercase tracking-wider mb-3">{col.stage}</div>
                   <div className="space-y-2">
                     {col.items.map((item, j) => (
                       <div key={j} className="text-[11px] text-white/40 leading-relaxed rounded-lg border border-white/5 bg-white/[0.02] py-2 px-3">
