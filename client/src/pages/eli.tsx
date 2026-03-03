@@ -888,37 +888,6 @@ export default function Eli() {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="flex flex-col items-center mb-10"
-            data-testid="convergence-ai-engine"
-          >
-            <div className="flex items-center justify-center mb-6">
-              <div className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#635BFF]/30 bg-[#635BFF]/10">
-                <Brain className="w-4 h-4 text-[#635BFF]" />
-                <span className="text-sm font-semibold text-white">AI Engine</span>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-center gap-2 max-w-2xl" data-testid="convergence-agent-pills">
-              {agentData.map((agent) => {
-                const Icon = agent.icon;
-                return (
-                  <div
-                    key={agent.id}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.03]"
-                  >
-                    <Icon className="w-3 h-3 text-white/40" />
-                    <span className="text-xs text-white/50">{agent.label.replace(" Agent", "")}</span>
-                  </div>
-                );
-              })}
-            </div>
-          </motion.div>
-
-          <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
