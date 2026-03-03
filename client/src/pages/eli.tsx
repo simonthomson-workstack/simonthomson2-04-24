@@ -1031,7 +1031,7 @@ export default function Eli() {
               className="rounded-2xl border border-white/10 bg-white/[0.03] p-8"
             >
               <h3 className="text-xl font-bold text-white mb-2">Current State</h3>
-              <p className="text-sm text-white/30 mb-6">Where most organisations are stuck</p>
+              <p className="text-sm text-[#6B8DD6] mb-6">Where most organisations are stuck</p>
               <div className="space-y-4">
                 {["Raw information with no context", "Siloed data sets that never connect", "Manual interpretation prone to bias", "Standardised output that ignores the individual"].map((item, i) => (
                   <motion.div
@@ -1057,7 +1057,7 @@ export default function Eli() {
               className="rounded-2xl border border-[#635BFF]/20 bg-[#635BFF]/[0.04] p-8"
             >
               <h3 className="text-xl font-bold text-white mb-2">The Eli Roadmap</h3>
-              <p className="text-sm text-[#635BFF]/50 mb-6">Where connected intelligence takes you</p>
+              <p className="text-sm text-[#6B8DD6] mb-6">Where connected intelligence takes you</p>
               <div className="space-y-4">
                 {["Connected and accurate data across every source", "Personalised data with relevance and meaning", "Intelligent, personalised connected insights", "Faster diagnosis, early warning systems, and sustainable competitive edge"].map((item, i) => (
                   <motion.div
