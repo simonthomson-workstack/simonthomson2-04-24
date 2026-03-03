@@ -1,12 +1,20 @@
 import { useCallback } from 'react';
 import { useIntercom } from 'react-use-intercom';
+import { useLocation } from 'wouter';
+
+const HIDDEN_ROUTES = ['/eli/perform'];
 
 export default function IntercomFloatingButton() {
   const { show } = useIntercom();
+  const [location] = useLocation();
 
   const handleClick = useCallback(() => {
     show();
   }, [show]);
+
+  if (HIDDEN_ROUTES.includes(location)) {
+    return null;
+  }
 
   return (
     <button
