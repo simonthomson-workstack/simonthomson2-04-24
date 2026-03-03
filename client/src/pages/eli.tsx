@@ -82,7 +82,7 @@ const sources = [
   {
     name: "Rolls Performance Lab",
     tagline: "Data & AI Performance Lab",
-    description: "World-leading knowledge graph formula connecting data to reveal meaningful patterns that drive actionable change.",
+    description: "World-leading knowledge graph formula connecting data to reveal meaningful patterns that drive actionable change. Every tool has its use — the trick is knowing what the primary use is to ensure accuracy and personalisation.",
     image: rplImg,
     url: "https://www.rollsperformancelab.com/",
   },
