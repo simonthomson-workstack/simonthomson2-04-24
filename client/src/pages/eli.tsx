@@ -104,7 +104,7 @@ const sources = [
 
 const products = [
   {
-    tier: "Personalised",
+    tier: "Performer",
     icon: User,
     headline: "Your complete performance picture",
     description: "Individual-level intelligence that integrates biometrics, sentiment, activity, sleep, and goal tracking into one personalised view.",
@@ -117,7 +117,7 @@ const products = [
     ],
   },
   {
-    tier: "Team",
+    tier: "Team Enabler",
     icon: Users,
     headline: "Unlock collective performance",
     description: "Aggregate individual signals into a team-level view that reveals patterns, risks, and opportunities invisible to the naked eye.",
@@ -130,7 +130,7 @@ const products = [
     ],
   },
   {
-    tier: "Organisation",
+    tier: "System Enabler",
     icon: Building2,
     headline: "Enterprise-wide intelligence",
     description: "Scale insights across your entire organisation with compliance automation, board-ready reporting, and predictive analytics.",
