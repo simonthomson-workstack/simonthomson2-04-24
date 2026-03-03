@@ -1113,7 +1113,7 @@ export default function Eli() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.5 }}
-            className="flex flex-col items-center mt-10"
+            className="flex flex-col items-center mt-16"
           >
             <div className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#635BFF]/30 bg-[#635BFF]/10 mb-6">
               <Brain className="w-4 h-4 text-[#635BFF]" />
