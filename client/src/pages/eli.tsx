@@ -1338,11 +1338,12 @@ export default function Eli() {
             transition={{ duration: 0.8 }}
             className="mt-16 sm:mt-20 flex justify-center"
           >
-            <div className="w-[260px] sm:w-[320px] md:w-[380px] overflow-hidden rounded-[2rem] mx-auto flex justify-center">
+            <div className="w-[220px] sm:w-[280px] md:w-[340px] mx-auto">
               <img
                 src={coachEliPhoneImg}
                 alt="Coach Eli — Ask anything"
-                className="w-[115%] h-auto -mt-[2%]"
+                className="w-full h-auto rounded-[2rem]"
+                style={{ clipPath: "inset(2% 15% 4% 15% round 1.5rem)" }}
                 data-testid="img-coach-eli-phone"
               />
             </div>
