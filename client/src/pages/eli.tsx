@@ -1258,7 +1258,7 @@ export default function Eli() {
               Three worlds.<br />One intelligence.
             </motion.h2>
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-white/50 max-w-xl mx-auto" data-testid="text-convergence-description">
-              Eli is born from the convergence of medical diagnostics, workforce intelligence, and performance science.
+              Eli is born from the convergence of medical diagnostics, performance intelligence, and data architecture.
             </motion.p>
           </motion.div>
 
