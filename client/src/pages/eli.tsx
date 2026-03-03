@@ -1340,7 +1340,7 @@ export default function Eli() {
             className="mt-16 sm:mt-20 w-full max-w-md mx-auto"
             data-testid="coach-eli-chat-prompt"
           >
-            <p className="text-white/60 text-sm sm:text-base text-center mb-4">Ok Oscar, let's move....</p>
+            <p className="text-white/60 text-sm sm:text-base text-center mb-4">ok Oscar, let's move....</p>
             <div className="flex items-center gap-3">
               <div className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3">
                 <span className="text-white/30 text-sm sm:text-base">Ask Coach Eli anything...</span>
