@@ -137,13 +137,12 @@ function PhoneFrame({ src, alt }: { src: string; alt: string }) {
     <div className="relative rounded-[2.5rem] border-[6px] border-white/15 bg-black overflow-hidden shadow-2xl shadow-black/50">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-5 bg-black rounded-b-2xl z-20" />
       <div className="aspect-[9/19.5] overflow-hidden relative">
-        <div className="absolute inset-0 -top-[5%] -bottom-[7%]">
-          <img
-            src={src}
-            alt={alt}
-            className="w-full h-[112%] object-cover object-center"
-          />
-        </div>
+        <img
+          src={src}
+          alt={alt}
+          className="w-full object-cover"
+          style={{ marginTop: "-4%", marginBottom: "-6%", height: "110%" }}
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
       </div>
     </div>
