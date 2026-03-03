@@ -34,6 +34,9 @@ import phoneImg5 from "@assets/IMG_1777_1772504316427.PNG";
 import phoneImg6 from "@assets/IMG_1778_1772504316427.PNG";
 import phoneImg7 from "@assets/IMG_1779_1772504316428.PNG";
 import phoneImg8 from "@assets/IMG_1780_1772504316428.PNG";
+import phoneImg9 from "@assets/IMG_1781_1772507937519.PNG";
+import phoneImg10 from "@assets/IMG_1782_1772507937538.PNG";
+import phoneImg11 from "@assets/IMG_1783_1772507937538.PNG";
 
 import agentEli from "@/assets/agents/agent-eli.png";
 import agentPrediction from "@/assets/agents/agent-prediction.png";
@@ -53,6 +56,9 @@ const phoneScreens = [
   { src: phoneImg6, label: "Learn" },
   { src: phoneImg7, label: "Predictions" },
   { src: phoneImg8, label: "Recovery" },
+  { src: phoneImg9, label: "Coach Eli" },
+  { src: phoneImg10, label: "Insight" },
+  { src: phoneImg11, label: "Training Plan" },
 ];
 
 const fadeUp = {
