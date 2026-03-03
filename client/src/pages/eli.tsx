@@ -253,6 +253,203 @@ function PhoneCarousel() {
   );
 }
 
+const graphCategories = [
+  {
+    id: "health",
+    label: "Health",
+    color: "#3EA8AE",
+    x: 15, y: 20,
+    items: ["Apple Health", "Google Fit", "Fitbit", "Garmin", "WHOOP", "Oura Ring", "Polar"],
+  },
+  {
+    id: "medical",
+    label: "Medical",
+    color: "#6B8DD6",
+    x: 85, y: 20,
+    items: ["Full Blood Count", "Iron Studies", "Vitamin D", "Hormones", "Thyroid Panel", "Lipid Panel", "HbA1c"],
+  },
+  {
+    id: "performance",
+    label: "Performance",
+    color: "#635BFF",
+    x: 15, y: 80,
+    items: ["Motor Racing", "Strength & Conditioning", "Recovery & Mobility", "Sport-Specific KPIs", "Telemetry"],
+  },
+  {
+    id: "wellbeing",
+    label: "Wellbeing",
+    color: "#E879A8",
+    x: 85, y: 80,
+    items: ["Pulse Surveys", "Sentiment Analysis", "Mindset Score", "Energy & Vitality", "Social Connectedness"],
+  },
+  {
+    id: "recovery",
+    label: "Recovery",
+    color: "#F59E0B",
+    x: 5, y: 50,
+    items: ["Ice Bath / Cold Plunge", "Massage Therapy", "Compression Therapy", "Infrared Sauna", "Float Tank", "Stretching & Yoga"],
+  },
+  {
+    id: "targets",
+    label: "Targets",
+    color: "#10B981",
+    x: 95, y: 50,
+    items: ["Career Goals", "Sport Targets", "Training Load", "Competition Prep", "Benchmarks"],
+  },
+];
+
+function KnowledgeGraph() {
+  return (
+    <div className="relative">
+      <div className="relative min-h-[600px] md:min-h-[700px]">
+        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+          {graphCategories.map((cat) => (
+            <line
+              key={cat.id}
+              x1={`${cat.x}%`} y1={`${cat.y}%`}
+              x2="50%" y2="50%"
+              stroke={cat.color}
+              strokeWidth="0.15"
+              strokeOpacity="0.3"
+            />
+          ))}
+          {graphCategories.map((cat, i) => {
+            const next = graphCategories[(i + 1) % graphCategories.length];
+            return (
+              <line
+                key={`${cat.id}-${next.id}`}
+                x1={`${cat.x}%`} y1={`${cat.y}%`}
+                x2={`${next.x}%`} y2={`${next.y}%`}
+                stroke="white"
+                strokeWidth="0.08"
+                strokeOpacity="0.1"
+              />
+            );
+          })}
+        </svg>
+
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+          <motion.div
+            initial={{ scale: 0.8, opacity: 0 }}
+            whileInView={{ scale: 1, opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="w-24 h-24 md:w-32 md:h-32 rounded-full bg-gradient-to-br from-[#635BFF]/20 to-[#3EA8AE]/20 border border-white/20 flex items-center justify-center backdrop-blur-sm"
+          >
+            <div className="text-center">
+              <span className="text-2xl md:text-3xl font-bold text-white block">Eli</span>
+              <span className="text-[10px] text-white/40 uppercase tracking-wider">Knowledge Graph</span>
+            </div>
+          </motion.div>
+        </div>
+
+        {graphCategories.map((cat, i) => (
+          <motion.div
+            key={cat.id}
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 * i }}
+            className="absolute z-10"
+            style={{
+              left: `${cat.x}%`,
+              top: `${cat.y}%`,
+              transform: "translate(-50%, -50%)",
+            }}
+            data-testid={`graph-node-${cat.id}`}
+          >
+            <div className="group relative">
+              <div
+                className="w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center border backdrop-blur-sm cursor-default"
+                style={{
+                  backgroundColor: `${cat.color}15`,
+                  borderColor: `${cat.color}40`,
+                }}
+              >
+                <span className="text-[10px] md:text-xs font-semibold text-white text-center leading-tight px-1">{cat.label}</span>
+              </div>
+
+              <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-30">
+                <div className="bg-black/90 border border-white/10 rounded-xl p-3 backdrop-blur-sm min-w-[160px]">
+                  <p className="text-[10px] uppercase tracking-wider mb-2 font-medium" style={{ color: cat.color }}>{cat.label}</p>
+                  <div className="space-y-1">
+                    {cat.items.map((item) => (
+                      <div key={item} className="flex items-center gap-1.5">
+                        <div className="w-1 h-1 rounded-full flex-shrink-0" style={{ backgroundColor: cat.color }} />
+                        <span className="text-[11px] text-white/60">{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        ))}
+
+        <div className="absolute inset-0 pointer-events-none">
+          {graphCategories.flatMap((cat) =>
+            cat.items.slice(0, 3).map((item, j) => {
+              const angle = (Math.PI * 2 * j) / 3 + (graphCategories.indexOf(cat) * 1.1);
+              const dist = 8 + j * 3;
+              const ix = cat.x + Math.cos(angle) * dist;
+              const iy = cat.y + Math.sin(angle) * dist;
+              const clampedX = Math.max(2, Math.min(98, ix));
+              const clampedY = Math.max(2, Math.min(98, iy));
+              return (
+                <motion.div
+                  key={`${cat.id}-${item}`}
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.3 + j * 0.1 }}
+                  className="absolute"
+                  style={{
+                    left: `${clampedX}%`,
+                    top: `${clampedY}%`,
+                    transform: "translate(-50%, -50%)",
+                  }}
+                >
+                  <div
+                    className="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full"
+                    style={{ backgroundColor: cat.color, opacity: 0.25 }}
+                  />
+                </motion.div>
+              );
+            })
+          )}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mt-12">
+        {graphCategories.map((cat, i) => (
+          <motion.div
+            key={cat.id}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.05 * i }}
+            className="rounded-xl border border-white/10 bg-white/[0.03] p-4"
+            data-testid={`graph-card-${cat.id}`}
+          >
+            <div className="flex items-center gap-2 mb-3">
+              <div className="w-2 h-2 rounded-full" style={{ backgroundColor: cat.color }} />
+              <span className="text-xs font-semibold text-white">{cat.label}</span>
+            </div>
+            <div className="space-y-1">
+              {cat.items.slice(0, 4).map((item) => (
+                <p key={item} className="text-[11px] text-white/40 leading-relaxed">{item}</p>
+              ))}
+              {cat.items.length > 4 && (
+                <p className="text-[10px] text-white/25">+{cat.items.length - 4} more</p>
+              )}
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Eli() {
   usePageMeta({
     title: "Eli — Connected Intelligence | Everperform",
@@ -494,6 +691,43 @@ export default function Eli() {
               We do not wait for the scoreboard. We read the signals before they become the score. That is the work. We are only just beginning.
             </motion.p>
           </div>
+        </div>
+      </section>
+
+      <section className="relative py-32 md:py-40 overflow-hidden" data-testid="section-eli-graph">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#3EA8AE]/5 rounded-full blur-[150px]" />
+        </div>
+
+        <div className="max-w-6xl mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-20"
+          >
+            <p className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
+              The Graph
+            </p>
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
+              Data is critical.<br />Interpretation is essential.
+            </h2>
+            <p className="text-lg text-white/50 max-w-2xl mx-auto leading-relaxed" data-testid="text-graph-description">
+              Having the data is critical. Having the right interpretation of the right data, at the right time, for the right person — that is what changes outcomes.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="relative"
+          >
+            <KnowledgeGraph />
+          </motion.div>
         </div>
       </section>
 
