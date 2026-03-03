@@ -1285,6 +1285,9 @@ export default function Eli() {
                     className="w-full h-full object-cover object-center brightness-125"
                     data-testid={`img-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
                   />
+                  {source.name === "Everperform" && (
+                    <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 60% 55% at 50% 45%, transparent 0%, rgba(0,0,0,0.7) 70%, rgba(0,0,0,0.95) 100%)" }} />
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 </div>
 
