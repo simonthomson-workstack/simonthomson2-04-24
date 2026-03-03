@@ -2,6 +2,7 @@ import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { motion } from "framer-motion";
 import { usePageMeta } from "@/hooks/use-page-meta";
+import { useEffect } from "react";
 
 export default function Eli() {
   usePageMeta({
@@ -9,6 +10,15 @@ export default function Eli() {
     description: "Something new is on the way. Stay tuned.",
     noIndex: true,
   });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const hadDark = root.classList.contains("dark");
+    root.classList.add("dark");
+    return () => {
+      if (!hadDark) root.classList.remove("dark");
+    };
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
