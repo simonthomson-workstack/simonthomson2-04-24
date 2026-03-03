@@ -1566,7 +1566,7 @@ export default function Eli() {
             <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
               Every signal. Every source. One view.
             </motion.h2>
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-white/50 max-w-2xl mx-auto leading-relaxed" data-testid="text-platform-description">
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-white/50 max-w-none w-full leading-relaxed" data-testid="text-platform-description">
               Eli connects wearables, diagnostics, sentiment, performance targets, and compliance data into a single intelligence layer — so you see the complete picture, instantly.
             </motion.p>
           </motion.div>
