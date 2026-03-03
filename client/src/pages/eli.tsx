@@ -916,14 +916,14 @@ function EliCTASection() {
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.5 }}
+          viewport={{ once: true, amount: 0.2 }}
           variants={stagger}
         >
-          <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-6 leading-tight" data-testid="text-stealth-statement">
+          <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-8 leading-[1.2]" data-testid="text-stealth-statement">
             Working in stealth with the best athletes, teams and brands whose sole focus is on elite performance.
           </motion.h2>
 
-          <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg md:text-xl text-white/50 mb-4">
+          <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-xl md:text-2xl text-white/60 mb-4 font-medium">
             Get on the waiting list to be next.
           </motion.p>
 
