@@ -1040,10 +1040,6 @@ function EliCTASection() {
             We only care about first place.
           </p>
 
-          <p className="text-xl md:text-2xl text-white/60 mb-4 font-medium">
-            Get on the waiting list to be next.
-          </p>
-
           <AnimatePresence mode="wait">
             {submitted ? (
               <motion.div
