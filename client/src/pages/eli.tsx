@@ -3,8 +3,8 @@ import { usePageMeta } from "@/hooks/use-page-meta";
 import { useEffect } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
+import logoIcon from "@assets/image_1770743595788.png";
 import {
   ArrowRight,
   User,
@@ -137,7 +137,14 @@ export default function Eli() {
 
   return (
     <div className="min-h-screen bg-black text-white">
-      <Navigation />
+      <header className="fixed top-0 z-50 w-full bg-black border-b border-white/5">
+        <div className="container flex h-16 items-center justify-between px-4 md:px-6">
+          <Link href="/" className="flex items-center gap-2 shrink-0" data-testid="link-eli-logo">
+            <img src={logoIcon} alt="Everperform" className="h-7 w-7 opacity-60" />
+            <span className="text-xs font-normal tracking-[0.2em] text-white/40 uppercase">Everperform</span>
+          </Link>
+        </div>
+      </header>
 
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden" data-testid="section-eli-hero">
         <div className="absolute inset-0 pointer-events-none">
