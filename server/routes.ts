@@ -1,7 +1,8 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertDemoRequestSchema, insertNewsletterSchema, insertContactSchema, insertEnquirySchema } from "@shared/schema";
+import { insertDemoRequestSchema, insertNewsletterSchema, insertContactSchema, insertEnquirySchema, insertEliWaitlistSchema } from "@shared/schema";
+import nodemailer from "nodemailer";
 import { z } from "zod";
 
 const ogImageCache = new Map<string, { imageUrl: string | null; fetchedAt: number }>();
@@ -194,6 +195,52 @@ export async function registerRoutes(
         });
       } else {
         console.error("Enquiry submission error:", error);
+        res.status(500).json({ success: false, error: "Internal server error" });
+      }
+    }
+  });
+
+  // Eli waitlist registration
+  app.post("/api/eli-waitlist", async (req, res) => {
+    try {
+      const validatedData = insertEliWaitlistSchema.parse(req.body);
+      const entry = await storage.createEliWaitlistEntry(validatedData);
+
+      const notifyEmail = "wade.keenan@everperform.com";
+      try {
+        const transporter = nodemailer.createTransport({
+          host: process.env.SMTP_HOST || "smtp.gmail.com",
+          port: parseInt(process.env.SMTP_PORT || "587"),
+          secure: false,
+          auth: {
+            user: process.env.SMTP_USER,
+            pass: process.env.SMTP_PASS,
+          },
+        });
+
+        if (process.env.SMTP_USER && process.env.SMTP_PASS) {
+          await transporter.sendMail({
+            from: process.env.SMTP_USER,
+            to: notifyEmail,
+            subject: `Eli Waitlist: ${validatedData.name} registered`,
+            text: `New Eli waitlist registration:\n\nName: ${validatedData.name}\nEmail: ${validatedData.email}\nCompany: ${validatedData.company || "Not provided"}\nDate: ${new Date().toISOString()}`,
+            html: `<h2>New Eli Waitlist Registration</h2><p><strong>Name:</strong> ${validatedData.name}</p><p><strong>Email:</strong> ${validatedData.email}</p><p><strong>Company:</strong> ${validatedData.company || "Not provided"}</p><p><strong>Date:</strong> ${new Date().toISOString()}</p>`,
+          });
+        }
+      } catch (emailErr) {
+        console.error("Email notification error:", emailErr);
+      }
+
+      res.status(201).json({ success: true, id: entry.id });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ 
+          success: false, 
+          error: "Validation failed", 
+          details: error.errors 
+        });
+      } else {
+        console.error("Eli waitlist error:", error);
         res.status(500).json({ success: false, error: "Internal server error" });
       }
     }

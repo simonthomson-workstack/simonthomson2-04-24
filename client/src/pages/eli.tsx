@@ -3,7 +3,11 @@ import { usePageMeta } from "@/hooks/use-page-meta";
 import { useEffect, useState, useCallback } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Footer } from "@/components/footer";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 import logoIcon from "@assets/image_1770743595788.png";
 import {
   ArrowRight,
@@ -875,6 +879,128 @@ function AgentOrchestration() {
   );
 }
 
+function EliCTASection() {
+  const { toast } = useToast();
+  const [formData, setFormData] = useState({ name: "", email: "", company: "" });
+  const [submitted, setSubmitted] = useState(false);
+
+  const mutation = useMutation({
+    mutationFn: async (data: { name: string; email: string; company?: string }) => {
+      const res = await apiRequest("POST", "/api/eli-waitlist", data);
+      return res.json();
+    },
+    onSuccess: () => {
+      setSubmitted(true);
+      toast({ title: "You're on the list", description: "We'll be in touch soon." });
+    },
+    onError: () => {
+      toast({ title: "Something went wrong", description: "Please try again.", variant: "destructive" });
+    },
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.name || !formData.email) return;
+    mutation.mutate({ name: formData.name, email: formData.email, company: formData.company || undefined });
+  };
+
+  return (
+    <section className="relative py-32 md:py-40" data-testid="section-eli-cta">
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#635BFF]/5 rounded-full blur-[120px]" />
+      </div>
+
+      <div className="relative z-10 max-w-2xl mx-auto px-6 text-center">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.5 }}
+          variants={stagger}
+        >
+          <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg md:text-xl text-white/70 leading-relaxed mb-8 max-w-xl mx-auto" data-testid="text-stealth-statement">
+            Working in stealth with the best athletes, teams and brands whose sole focus is on elite performance.
+          </motion.p>
+
+          <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-4">
+            Get on the waiting list<br />to be next.
+          </motion.h2>
+
+          <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-base text-white/40 mb-12" data-testid="text-cta-description">
+            Register your interest for early access to Eli.
+          </motion.p>
+
+          <AnimatePresence mode="wait">
+            {submitted ? (
+              <motion.div
+                key="success"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className="py-8"
+                data-testid="text-waitlist-success"
+              >
+                <div className="w-12 h-12 rounded-full bg-green-500/10 border border-green-500/20 flex items-center justify-center mx-auto mb-4">
+                  <svg className="w-6 h-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
+                </div>
+                <p className="text-lg text-white/80 font-medium">You're on the list.</p>
+                <p className="text-sm text-white/40 mt-2">We'll be in touch soon.</p>
+              </motion.div>
+            ) : (
+              <motion.form
+                key="form"
+                variants={fadeUp}
+                transition={{ duration: 0.6 }}
+                onSubmit={handleSubmit}
+                className="space-y-4 max-w-sm mx-auto"
+                data-testid="form-eli-waitlist"
+              >
+                <Input
+                  type="text"
+                  placeholder="Your name"
+                  value={formData.name}
+                  onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                  required
+                  className="bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-12 rounded-xl focus:border-[#635BFF]/50 focus:ring-[#635BFF]/20"
+                  data-testid="input-waitlist-name"
+                />
+                <Input
+                  type="email"
+                  placeholder="Your email"
+                  value={formData.email}
+                  onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                  required
+                  className="bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-12 rounded-xl focus:border-[#635BFF]/50 focus:ring-[#635BFF]/20"
+                  data-testid="input-waitlist-email"
+                />
+                <Input
+                  type="text"
+                  placeholder="Company (optional)"
+                  value={formData.company}
+                  onChange={(e) => setFormData(prev => ({ ...prev, company: e.target.value }))}
+                  className="bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-12 rounded-xl focus:border-[#635BFF]/50 focus:ring-[#635BFF]/20"
+                  data-testid="input-waitlist-company"
+                />
+                <Button
+                  type="submit"
+                  size="lg"
+                  disabled={mutation.isPending}
+                  className="w-full gap-2 bg-white text-black border-0 h-12 rounded-xl font-medium hover:bg-white/90 transition-colors"
+                  data-testid="button-eli-cta"
+                >
+                  {mutation.isPending ? "Submitting..." : "Register Interest"}
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </motion.form>
+            )}
+          </AnimatePresence>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
 export default function Eli() {
   usePageMeta({
     title: "Eli — Connected Intelligence | Everperform",
@@ -1419,45 +1545,7 @@ export default function Eli() {
         </div>
       </section>
 
-      <section className="relative py-32 md:py-40" data-testid="section-eli-cta">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-          <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#635BFF]/5 rounded-full blur-[120px]" />
-        </div>
-
-        <div className="relative z-10 max-w-2xl mx-auto px-6 text-center">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.5 }}
-            variants={stagger}
-          >
-            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-6">
-              Ready to connect<br />your data?
-            </motion.h2>
-
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm tracking-widest uppercase text-white/30 mb-6" data-testid="text-stealth-statement">
-              Working in stealth with the best athletes, teams and brands whose sole focus is on elite performance.
-            </motion.p>
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-white/50 mb-10" data-testid="text-cta-description">
-              Be among the first to experience Eli. Register your interest for early access.
-            </motion.p>
-            <motion.div variants={fadeUp} transition={{ duration: 0.6 }}>
-              <Link href="/demo">
-                <Button
-                  size="lg"
-                  className="gap-2 bg-white text-black border-0"
-                  data-testid="button-eli-cta"
-                >
-                  Register Interest
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
+      <EliCTASection />
 
       <Footer />
     </div>

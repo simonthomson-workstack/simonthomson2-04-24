@@ -8,7 +8,9 @@ import {
   type ContactSubmission,
   type InsertContact,
   type EnquirySubmission,
-  type InsertEnquiry
+  type InsertEnquiry,
+  type EliWaitlistEntry,
+  type InsertEliWaitlist
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -27,6 +29,8 @@ export interface IStorage {
   getContactSubmissions(): Promise<ContactSubmission[]>;
   
   createEnquiry(enquiry: InsertEnquiry): Promise<EnquirySubmission>;
+  
+  createEliWaitlistEntry(entry: InsertEliWaitlist): Promise<EliWaitlistEntry>;
 }
 
 export class MemStorage implements IStorage {
@@ -35,6 +39,7 @@ export class MemStorage implements IStorage {
   private newsletterSubscriptions: Map<string, NewsletterSubscription>;
   private contactSubmissions: Map<string, ContactSubmission>;
   private enquiries: Map<string, EnquirySubmission>;
+  private eliWaitlist: Map<string, EliWaitlistEntry>;
 
   constructor() {
     this.users = new Map();
@@ -42,6 +47,7 @@ export class MemStorage implements IStorage {
     this.newsletterSubscriptions = new Map();
     this.contactSubmissions = new Map();
     this.enquiries = new Map();
+    this.eliWaitlist = new Map();
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -128,6 +134,17 @@ export class MemStorage implements IStorage {
     };
     this.enquiries.set(id, submission);
     return submission;
+  }
+  async createEliWaitlistEntry(entry: InsertEliWaitlist): Promise<EliWaitlistEntry> {
+    const id = randomUUID();
+    const waitlistEntry: EliWaitlistEntry = {
+      ...entry,
+      id,
+      company: entry.company ?? null,
+      createdAt: new Date(),
+    };
+    this.eliWaitlist.set(id, waitlistEntry);
+    return waitlistEntry;
   }
 }
 

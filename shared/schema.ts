@@ -99,6 +99,26 @@ export const insertEnquirySchema = createInsertSchema(enquirySubmissions).omit({
 export type InsertEnquiry = z.infer<typeof insertEnquirySchema>;
 export type EnquirySubmission = typeof enquirySubmissions.$inferSelect;
 
+// Eli waitlist registrations
+export const eliWaitlist = pgTable("eli_waitlist", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  company: text("company"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertEliWaitlistSchema = createInsertSchema(eliWaitlist).omit({
+  id: true,
+  createdAt: true,
+}).extend({
+  email: z.string().email("Please enter a valid email address"),
+  name: z.string().min(1, "Name is required"),
+});
+
+export type InsertEliWaitlist = z.infer<typeof insertEliWaitlistSchema>;
+export type EliWaitlistEntry = typeof eliWaitlist.$inferSelect;
+
 // Users table (kept for compatibility)
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
