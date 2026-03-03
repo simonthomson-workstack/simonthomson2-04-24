@@ -1436,20 +1436,6 @@ export default function Eli() {
             </motion.div>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center"
-          >
-            <p className="text-base text-white/50 max-w-2xl mx-auto leading-relaxed mb-4">
-              The gap is not in the technology — it is in utilisation. Data exists everywhere, but no one is connecting it, personalising it, or making it intelligent. That is why Eli exists.
-            </p>
-            <p className="text-lg font-semibold text-white/80">
-              Eli closes the gap between raw data and real insight — turning siloed information into connected, personalised, actionable intelligence.
-            </p>
-          </motion.div>
         </div>
       </section>
 
