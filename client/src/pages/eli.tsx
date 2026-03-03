@@ -1323,7 +1323,8 @@ export default function Eli() {
               <div className="h-px w-16 md:w-32 bg-gradient-to-l from-transparent to-white/20" />
             </div>
             <p className="text-sm text-white/30 uppercase tracking-[0.15em]">Converging into</p>
-            <p className="text-2xl font-bold text-white mt-2">Eli</p>
+            <p className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mt-4">Eli</p>
+            <p className="text-lg md:text-xl text-[#6B8DD6] font-medium mt-4">Suggesting micro interventions to win</p>
           </motion.div>
         </div>
       </section>
