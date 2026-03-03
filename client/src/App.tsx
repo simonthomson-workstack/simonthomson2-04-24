@@ -35,6 +35,7 @@ import PartnersHowden from "@/pages/partners-howden";
 import CaseStudies from "@/pages/case-studies";
 import CaseStudyPSHAssessment from "@/pages/case-study-psh-assessment";
 import EventForvisMazarsRoundtable1 from "@/pages/event-forvismazars-roundtable1";
+import Eli from "@/pages/eli";
 import NotFound from "@/pages/not-found";
 
 function ScrollToTop() {
@@ -87,6 +88,7 @@ function Router() {
         <Route path="/case-studies" component={CaseStudies} />
         <Route path="/case-studies/pshassessment1" component={CaseStudyPSHAssessment} />
         <Route path="/events/forvismazars-roundtable1" component={EventForvisMazarsRoundtable1} />
+        <Route path="/eli" component={Eli} />
         <Route component={NotFound} />
       </Switch>
     </>
