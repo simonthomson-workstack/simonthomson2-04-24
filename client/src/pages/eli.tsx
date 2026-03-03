@@ -1450,8 +1450,11 @@ export default function Eli() {
               The Graph
             </p>
             <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-6">
-              Data accuracy is essential.<br />Configuration is absolutely critical.<br />Interpretation is the difference<br />between first and second.
+              Data accuracy is essential.<br />Configuration is absolutely critical.
             </h2>
+            <p className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-6 max-w-none">
+              Interpretation is the difference between first and second.
+            </p>
           </motion.div>
 
           <motion.div
