@@ -992,6 +992,27 @@ function EliCTASection() {
           </AnimatePresence>
         </div>
       </div>
+
+      <div className="absolute bottom-10 left-0 right-0 overflow-hidden pointer-events-none">
+        <div className="flex animate-marquee whitespace-nowrap" data-testid="marquee-logos">
+          {[...Array(2)].map((_, setIdx) => (
+            <div key={setIdx} className="flex items-center flex-shrink-0">
+              {[
+                "AFL", "Olympics", "F1", "Microsoft", "ANZ", "Google",
+                "Airbus", "UCI", "Victorian Institute of Sport", "Carlton FC",
+                "Tour de France", "Commonwealth Bank", "Google AI"
+              ].map((name, i) => (
+                <div key={`${setIdx}-${i}`} className="flex items-center flex-shrink-0">
+                  <span className="text-white/15 text-xs md:text-sm font-semibold tracking-[0.2em] uppercase px-6 md:px-10">
+                    {name}
+                  </span>
+                  <span className="text-white/10 text-[6px]">●</span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
