@@ -1185,7 +1185,7 @@ export default function Eli() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.5 }}
-            className="mb-6 text-xs md:text-sm tracking-[0.25em] uppercase"
+            className="mb-6 text-[0.5rem] md:text-[0.6rem] tracking-[0.35em] uppercase"
           >
             <span className="bg-gradient-to-r from-white via-white to-white/60 bg-clip-text text-transparent">
               Learning Intelligence</span><sup className="text-[0.55em] relative -top-2 bg-gradient-to-r from-white via-white to-white/60 bg-clip-text text-transparent">2</sup>
@@ -1199,16 +1199,6 @@ export default function Eli() {
             data-testid="text-eli-tagline"
           >
             Connected data. Instant insight. Peak performance.
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="text-sm md:text-base text-white/40 max-w-2xl mx-auto leading-relaxed"
-            data-testid="text-eli-description"
-          >
-            A personalised high-performance platform that integrates disparate data into connected insights and actions — for performers and those who enable them.
           </motion.p>
 
           <motion.div
