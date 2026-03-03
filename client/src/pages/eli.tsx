@@ -225,8 +225,8 @@ function PhoneCarousel() {
                 transition={{ duration: 0.5, ease: "easeInOut" }}
                 className={`relative flex-shrink-0 cursor-pointer ${
                   isCenter
-                    ? "w-[200px] md:w-[260px] z-10"
-                    : "w-[160px] md:w-[220px] z-0 hidden md:block"
+                    ? "w-[180px] sm:w-[200px] md:w-[260px] z-10"
+                    : "w-[120px] sm:w-[160px] md:w-[220px] z-0 hidden sm:block"
                 }`}
                 onClick={() => setActiveIndex(idx)}
                 data-testid={`phone-screen-${idx}`}
@@ -653,8 +653,8 @@ function ManifestoContent() {
                 Medicine followed. Diagnostics moved from reactive treatment to predictive monitoring — real-time biomarkers, continuous data capture, clinical-grade accuracy that could see a condition forming before the patient felt the first symptom. The breakthrough was not in the treatment. It was in the signal.
               </motion.p>
 
-              <motion.blockquote initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }} className="border-l-2 border-[#6B8DD6]/40 pl-6 py-2 my-12">
-                <p className="text-xl md:text-2xl font-medium text-white/80 leading-relaxed italic" data-testid="text-manifesto-quote">
+              <motion.blockquote initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }} className="border-l-2 border-[#6B8DD6]/40 pl-4 sm:pl-6 py-2 my-8 sm:my-12">
+                <p className="text-lg sm:text-xl md:text-2xl font-medium text-white/80 leading-relaxed italic" data-testid="text-manifesto-quote">
                   "For every person who resigns, burns out, or breaks down, there were a hundred signals that went unseen. We exist to see them."
                 </p>
               </motion.blockquote>
@@ -671,8 +671,8 @@ function ManifestoContent() {
                 The problem has never been the data. It has been the disconnection. Medical diagnostics live in one system. Workforce intelligence lives in another. Wearable biometrics sit in an app nobody reads. Performance reviews reflect a period, not a person. An annual engagement survey captures a mood, not a trend. None of them were designed to see the whole picture — and none of them, alone, ever will.
               </motion.p>
 
-              <motion.blockquote initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.7 }} className="border-l-2 border-[#6B8DD6]/40 pl-6 py-2 my-12">
-                <p className="text-xl md:text-2xl font-medium text-white/80 leading-relaxed italic" data-testid="text-manifesto-quote-2">
+              <motion.blockquote initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.7 }} className="border-l-2 border-[#6B8DD6]/40 pl-4 sm:pl-6 py-2 my-8 sm:my-12">
+                <p className="text-lg sm:text-xl md:text-2xl font-medium text-white/80 leading-relaxed italic" data-testid="text-manifesto-quote-2">
                   "The future of performance is not more management. It is better measurement — the right signal, in the right hands, at the right time."
                 </p>
               </motion.blockquote>
@@ -722,7 +722,7 @@ function AgentOrchestration() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="relative w-full max-w-[600px] aspect-square flex-shrink-0"
+          className="relative w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[600px] aspect-square flex-shrink-0 mx-auto"
         >
           <svg viewBox="0 0 600 600" className="w-full h-full">
             {agentData.map((agent) => {
@@ -1022,17 +1022,17 @@ function EliCTASection() {
   };
 
   return (
-    <section className="relative py-32 md:py-40" data-testid="section-eli-cta">
+    <section className="relative py-20 sm:py-32 md:py-40" data-testid="section-eli-cta">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#635BFF]/5 rounded-full blur-[120px]" />
       </div>
 
-      <div className="relative z-10 max-w-none mx-auto px-6 text-center">
+      <div className="relative z-10 max-w-none mx-auto px-4 sm:px-6 text-center">
         <div>
           <p className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">The Start</p>
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-8 leading-[1.2]" data-testid="text-stealth-statement">
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight text-white mb-8 leading-[1.2]" data-testid="text-stealth-statement">
             Working in stealth, building together.<span className="block mt-3">For the best athletes, teams and brands whose sole focus is on elite performance.</span>
           </h2>
 
@@ -1113,7 +1113,7 @@ function EliCTASection() {
         </div>
       </div>
 
-      <div className="mt-32 md:mt-40 mb-32 md:mb-40 overflow-hidden pointer-events-none">
+      <div className="mt-16 sm:mt-32 md:mt-40 mb-16 sm:mb-32 md:mb-40 overflow-hidden pointer-events-none">
         <div className="flex animate-marquee" data-testid="marquee-logos">
           {[...Array(2)].map((_, setIdx) => (
             <div key={setIdx} className="flex items-end gap-0 flex-shrink-0">
@@ -1152,7 +1152,7 @@ export default function Eli() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-black text-white overflow-x-hidden">
       <header className="fixed top-0 z-50 w-full bg-black border-b border-white/5">
         <div className="container flex h-16 items-center justify-between px-4 md:px-6">
           <Link href="/" className="flex items-center gap-2 shrink-0" data-testid="link-eli-logo">
@@ -1169,12 +1169,12 @@ export default function Eli() {
           <div className="absolute bottom-1/3 right-1/4 w-[300px] h-[300px] bg-[#6B8DD6]/6 rounded-full blur-[100px]" />
         </div>
 
-        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
+        <div className="relative z-10 text-center px-4 sm:px-6 max-w-4xl mx-auto">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-7xl md:text-9xl font-bold tracking-tight mb-6"
+            className="text-5xl sm:text-7xl md:text-9xl font-bold tracking-tight mb-6"
             data-testid="text-eli-heading"
           >
             <span className="bg-gradient-to-r from-white via-white to-white/60 bg-clip-text text-transparent">
@@ -1186,7 +1186,7 @@ export default function Eli() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="text-xl md:text-2xl font-medium text-white/80 mb-4 tracking-tight"
+            className="text-lg sm:text-xl md:text-2xl font-medium text-white/80 mb-4 tracking-tight"
             data-testid="text-eli-tagline"
           >
             Connected data. Instant insight. Peak performance.
@@ -1209,12 +1209,12 @@ export default function Eli() {
         </div>
       </section>
 
-      <section className="relative py-32 md:py-40 overflow-hidden" data-testid="section-eli-problem">
+      <section className="relative py-20 sm:py-32 md:py-40 overflow-hidden" data-testid="section-eli-problem">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
         </div>
 
-        <div className="max-w-4xl mx-auto px-6 text-center">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -1224,7 +1224,7 @@ export default function Eli() {
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
               The Problem
             </motion.p>
-            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-8 leading-tight">
+            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-8 leading-tight">
               It's hard to keep elite performers on track and progressing if the data and insight is not timely, accurate and available.
             </motion.h2>
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg md:text-xl text-[#6B8DD6] font-medium max-w-2xl mx-auto">
@@ -1234,12 +1234,12 @@ export default function Eli() {
         </div>
       </section>
 
-      <section className="relative py-32 md:py-40 overflow-hidden" data-testid="section-eli-convergence">
+      <section className="relative py-20 sm:py-32 md:py-40 overflow-hidden" data-testid="section-eli-convergence">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
         </div>
 
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -1250,7 +1250,7 @@ export default function Eli() {
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
               The Foundation
             </motion.p>
-            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
+            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
               Three worlds.<br />One intelligence.
             </motion.h2>
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-white/50 max-w-xl mx-auto" data-testid="text-convergence-description">
@@ -1286,8 +1286,8 @@ export default function Eli() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 </div>
 
-                <div className="p-6">
-                  <h3 className="text-xl font-semibold text-white mb-1" data-testid={`text-source-name-${source.name.toLowerCase().replace(/\s+/g, "-")}`}>{source.name}</h3>
+                <div className="p-4 sm:p-6">
+                  <h3 className="text-lg sm:text-xl font-semibold text-white mb-1" data-testid={`text-source-name-${source.name.toLowerCase().replace(/\s+/g, "-")}`}>{source.name}</h3>
                   <p className="text-sm font-medium mb-3 text-[#6B8DD6]">{source.tagline}</p>
                   <p className="text-sm text-white/50 leading-relaxed">{source.description}</p>
                 </div>
@@ -1298,12 +1298,12 @@ export default function Eli() {
         </div>
       </section>
 
-      <section className="relative py-32 md:py-40 overflow-hidden" data-testid="section-eli-solution">
+      <section className="relative py-20 sm:py-32 md:py-40 overflow-hidden" data-testid="section-eli-solution">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
         </div>
 
-        <div className="max-w-4xl mx-auto px-6 text-center">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -1330,19 +1330,19 @@ export default function Eli() {
               <div className="h-px w-16 md:w-32 bg-gradient-to-l from-transparent to-white/20" />
             </motion.div>
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm text-white/30 uppercase tracking-[0.15em]">Converging into</motion.p>
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mt-4">Eli</motion.p>
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-white mt-4">Eli</motion.p>
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg md:text-xl text-white/50 font-medium mt-4">Suggesting micro interventions to <span className="text-[#6B8DD6]">win</span></motion.p>
           </motion.div>
         </div>
       </section>
 
-      <section className="relative py-32 md:py-40" data-testid="section-eli-manifesto">
+      <section className="relative py-20 sm:py-32 md:py-40" data-testid="section-eli-manifesto">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#6B8DD6]/5 rounded-full blur-[150px]" />
         </div>
 
-        <div className="max-w-3xl mx-auto px-6">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1353,7 +1353,7 @@ export default function Eli() {
             <p className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
               The Manifesto
             </p>
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-5">
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-white mb-5">
               What is performance?
             </h2>
             <p className="text-lg md:text-xl text-white/40 leading-relaxed">
@@ -1365,13 +1365,13 @@ export default function Eli() {
         </div>
       </section>
 
-      <section className="relative py-32 md:py-40 overflow-hidden" data-testid="section-eli-problem">
+      <section className="relative py-20 sm:py-32 md:py-40 overflow-hidden" data-testid="section-eli-problem">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#EF4444]/5 rounded-full blur-[150px]" />
         </div>
 
-        <div className="max-w-5xl mx-auto px-6">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1382,8 +1382,8 @@ export default function Eli() {
             <p className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
               The Landscape
             </p>
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
-              The core gap: technology<br />vs. utilisation.
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
+              The core gap: technology vs. utilisation.
             </h2>
             <p className="text-lg text-white/50 max-w-2xl mx-auto leading-relaxed">
               The world is drowning in data but starving for insight. Raw information sits in siloed systems, manually interpreted, producing standardised outputs that miss what matters most — the individual.
@@ -1396,7 +1396,7 @@ export default function Eli() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] p-8"
+              className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-8"
             >
               <h3 className="text-xl font-bold text-white mb-2">Current State</h3>
               <p className="text-sm text-[#6B8DD6] mb-6">Where most organisations are stuck</p>
@@ -1422,7 +1422,7 @@ export default function Eli() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="rounded-2xl border border-[#635BFF]/20 bg-[#635BFF]/[0.04] p-8"
+              className="rounded-2xl border border-[#635BFF]/20 bg-[#635BFF]/[0.04] p-5 sm:p-8"
             >
               <h3 className="text-xl font-bold text-white mb-2">The Eli Roadmap</h3>
               <p className="text-sm text-[#6B8DD6] mb-6">Where connected intelligence takes you</p>
@@ -1447,13 +1447,13 @@ export default function Eli() {
         </div>
       </section>
 
-      <section className="relative py-32 md:py-40 overflow-hidden" data-testid="section-eli-graph">
+      <section className="relative py-20 sm:py-32 md:py-40 overflow-hidden" data-testid="section-eli-graph">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#3EA8AE]/5 rounded-full blur-[150px]" />
         </div>
 
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1464,11 +1464,11 @@ export default function Eli() {
             <p className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
               The Graph
             </p>
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-4">
-              Data accuracy is essential.<br />Configuration is absolutely critical.
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight text-white mb-4">
+              Data accuracy is essential. Configuration is absolutely critical.
             </h2>
-            <p className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-0 max-w-none">
-              Interpretation is the difference between<br /><span className="text-[#6B8DD6]">first</span> and second.
+            <p className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight text-white mb-0 max-w-none">
+              Interpretation is the difference between <span className="text-[#6B8DD6]">first</span> and second.
             </p>
           </motion.div>
 
@@ -1484,13 +1484,13 @@ export default function Eli() {
         </div>
       </section>
 
-      <section className="relative py-32 md:py-40 overflow-hidden" data-testid="section-eli-learning">
+      <section className="relative py-20 sm:py-32 md:py-40 overflow-hidden" data-testid="section-eli-learning">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#635BFF]/5 rounded-full blur-[180px]" />
         </div>
 
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1501,8 +1501,8 @@ export default function Eli() {
             <p className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
               The Learning
             </p>
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
-              The perfect signal<br />is learnt, not built.
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
+              The perfect signal is learnt, not built.
             </h2>
             <p className="text-lg text-white/50 max-w-none mx-auto leading-relaxed mb-6" data-testid="text-learning-description">
               Eli is an orchestration intelligent agent — continuously learning from each domain expert, to deliver the most precise, personalised signal possible.
@@ -1524,13 +1524,13 @@ export default function Eli() {
         </div>
       </section>
 
-      <section className="relative py-32 md:py-40" data-testid="section-eli-product">
+      <section className="relative py-20 sm:py-32 md:py-40" data-testid="section-eli-product">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#635BFF]/5 rounded-full blur-[150px]" />
         </div>
 
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -1541,8 +1541,8 @@ export default function Eli() {
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
               The Platform
             </motion.p>
-            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
-              Every signal. Every source.<br />One view.
+            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
+              Every signal. Every source. One view.
             </motion.h2>
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-white/50 max-w-2xl mx-auto leading-relaxed" data-testid="text-platform-description">
               Eli connects wearables, diagnostics, sentiment, performance targets, and compliance data into a single intelligence layer — so you see the complete picture, instantly.
@@ -1605,12 +1605,12 @@ export default function Eli() {
         </div>
       </section>
 
-      <section className="relative py-32 md:py-40" data-testid="section-eli-products">
+      <section className="relative py-20 sm:py-32 md:py-40" data-testid="section-eli-products">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
         </div>
 
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -1621,7 +1621,7 @@ export default function Eli() {
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
               Three Products
             </motion.p>
-            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
+            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
               Scale from self to system.
             </motion.h2>
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-white/50 max-w-xl mx-auto" data-testid="text-products-description">
@@ -1637,7 +1637,7 @@ export default function Eli() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.15 * i }}
-                className="relative rounded-2xl border border-white/10 bg-white/[0.03] p-8 transition-colors duration-300"
+                className="relative rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-8 transition-colors duration-300"
                 data-testid={`card-product-${product.tier.toLowerCase()}`}
               >
                 <div className="flex items-center gap-3 mb-6">
@@ -1650,7 +1650,7 @@ export default function Eli() {
                   </div>
                 </div>
 
-                <div className="min-h-[140px]">
+                <div className="md:min-h-[140px]">
                   <p className="text-base font-medium text-white/80 mb-3" data-testid={`text-product-headline-${product.tier.toLowerCase()}`}>{product.headline}</p>
                   <p className="text-sm text-white/50 leading-relaxed">{product.description}</p>
                 </div>
