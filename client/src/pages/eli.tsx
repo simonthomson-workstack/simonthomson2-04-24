@@ -1450,11 +1450,8 @@ export default function Eli() {
               The Graph
             </p>
             <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
-              Data is critical.<br />Interpretation is essential.
+              Data accuracy is essential.<br />Configuration is absolutely critical.<br />Interpretation is the difference<br />between first and second.
             </h2>
-            <p className="text-lg text-white/50 max-w-2xl mx-auto leading-relaxed" data-testid="text-graph-description">
-              Having the data is critical. Having the right interpretation of the right data, at the right time, for the right person — that is what changes outcomes.
-            </p>
           </motion.div>
 
           <motion.div
