@@ -1036,6 +1036,10 @@ function EliCTASection() {
             Working in stealth, building together.<span className="block mt-3">For the best athletes, teams and brands whose sole focus is on elite performance.</span>
           </h2>
 
+          <p className="text-lg md:text-xl text-[#6B8DD6] mb-6 font-medium">
+            We only care about first place.
+          </p>
+
           <p className="text-xl md:text-2xl text-white/60 mb-4 font-medium">
             Get on the waiting list to be next.
           </p>
