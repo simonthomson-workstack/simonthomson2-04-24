@@ -1489,7 +1489,7 @@ export default function Eli() {
             <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
               The perfect signal<br />is learned, not built.
             </h2>
-            <p className="text-lg text-white/50 max-w-2xl mx-auto leading-relaxed mb-6" data-testid="text-learning-description">
+            <p className="text-lg text-white/50 max-w-none mx-auto leading-relaxed mb-6" data-testid="text-learning-description">
               Eli is an orchestration intelligence — continuously learning from specialised agents, each an expert in its domain, to deliver the most precise, personalised signal possible.
             </p>
             <p className="text-sm text-white/25 max-w-none mx-auto leading-relaxed italic" data-testid="text-eli-meaning">
