@@ -1346,7 +1346,7 @@ export default function Eli() {
               The Manifesto
             </p>
             <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-5">
-              What happened<br />to performance?
+              What is performance?
             </h2>
             <p className="text-lg md:text-xl text-white/40 leading-relaxed">
               11 years in the making. Over $65m combined dollars spent. 100+ years of experience converging to solve one problem.
