@@ -1029,7 +1029,7 @@ function EliCTASection() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#635BFF]/5 rounded-full blur-[120px]" />
       </div>
 
-      <div className="relative z-10 max-w-2xl mx-auto px-6 text-center">
+      <div className="relative z-10 max-w-none mx-auto px-6 text-center">
         <div>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-8 leading-[1.2]" data-testid="text-stealth-statement">
             Working in stealth, building together.<span className="block mt-3">For the best athletes, teams and brands whose sole focus is on elite performance.</span>
