@@ -601,22 +601,6 @@ function ManifestoContent() {
         We do not wait for the scoreboard. We read the signals before they become the score. The future of performance is not more management — it is better measurement: the right signal, in the right hands, at the right time.
       </motion.p>
 
-      <div className="space-y-3 mb-10">
-        {summaryPoints.map((point, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, x: -10 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.05 * i }}
-            className="flex items-start gap-3"
-          >
-            <div className="w-1.5 h-1.5 rounded-full bg-[#6B8DD6]/60 mt-2.5 flex-shrink-0" />
-            <p className="text-sm text-white/50 leading-relaxed">{point}</p>
-          </motion.div>
-        ))}
-      </div>
-
       <motion.button
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
