@@ -8,6 +8,7 @@ import { Footer } from "@/components/footer";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { SiF1, SiGoogle, SiAirbus } from "react-icons/si";
 import logoIcon from "@assets/image_1770743595788.png";
 import {
   ArrowRight,
@@ -879,6 +880,124 @@ function AgentOrchestration() {
   );
 }
 
+const partnerLogos = [
+  {
+    name: "AFL",
+    icon: (
+      <svg viewBox="0 0 100 60" className="h-7 md:h-9 w-auto fill-white/25">
+        <ellipse cx="50" cy="30" rx="28" ry="22" fill="none" stroke="currentColor" strokeWidth="4" className="stroke-white/25" />
+        <text x="50" y="36" textAnchor="middle" fontSize="20" fontWeight="bold" className="fill-white/25">AFL</text>
+      </svg>
+    ),
+  },
+  {
+    name: "Olympics",
+    icon: (
+      <svg viewBox="0 0 120 50" className="h-7 md:h-9 w-auto">
+        <circle cx="20" cy="20" r="12" fill="none" strokeWidth="3" className="stroke-white/25" />
+        <circle cx="45" cy="20" r="12" fill="none" strokeWidth="3" className="stroke-white/25" />
+        <circle cx="70" cy="20" r="12" fill="none" strokeWidth="3" className="stroke-white/25" />
+        <circle cx="32" cy="32" r="12" fill="none" strokeWidth="3" className="stroke-white/25" />
+        <circle cx="57" cy="32" r="12" fill="none" strokeWidth="3" className="stroke-white/25" />
+      </svg>
+    ),
+  },
+  {
+    name: "Formula 1",
+    icon: (
+      <SiF1 className="h-7 md:h-9 w-auto text-white/25" />
+    ),
+  },
+  {
+    name: "Microsoft",
+    icon: (
+      <svg viewBox="0 0 23 23" className="h-6 md:h-8 w-auto fill-white/25">
+        <rect x="0" y="0" width="11" height="11" />
+        <rect x="12" y="0" width="11" height="11" />
+        <rect x="0" y="12" width="11" height="11" />
+        <rect x="12" y="12" width="11" height="11" />
+      </svg>
+    ),
+  },
+  {
+    name: "ANZ",
+    icon: (
+      <svg viewBox="0 0 80 30" className="h-6 md:h-8 w-auto">
+        <text x="0" y="24" fontSize="24" fontWeight="bold" letterSpacing="2" className="fill-white/25" fontFamily="sans-serif">ANZ</text>
+      </svg>
+    ),
+  },
+  {
+    name: "Google",
+    icon: (
+      <SiGoogle className="h-6 md:h-8 w-auto text-white/25" />
+    ),
+  },
+  {
+    name: "Airbus",
+    icon: (
+      <SiAirbus className="h-7 md:h-9 w-auto text-white/25" />
+    ),
+  },
+  {
+    name: "UCI",
+    icon: (
+      <svg viewBox="0 0 60 30" className="h-6 md:h-8 w-auto">
+        <text x="0" y="24" fontSize="26" fontWeight="900" letterSpacing="3" className="fill-white/25" fontFamily="sans-serif">UCI</text>
+      </svg>
+    ),
+  },
+  {
+    name: "VIS",
+    icon: (
+      <svg viewBox="0 0 40 40" className="h-7 md:h-9 w-auto fill-white/25">
+        <path d="M20 2 L24 18 L38 18 L27 27 L31 38 L20 31 L9 38 L13 27 L2 18 L16 18 Z" />
+      </svg>
+    ),
+  },
+  {
+    name: "Carlton FC",
+    icon: (
+      <svg viewBox="0 0 40 40" className="h-7 md:h-9 w-auto">
+        <text x="8" y="32" fontSize="34" fontWeight="900" fontFamily="serif" className="fill-white/25">C</text>
+      </svg>
+    ),
+  },
+  {
+    name: "Tour de France",
+    icon: (
+      <svg viewBox="0 0 50 40" className="h-7 md:h-9 w-auto fill-white/25">
+        <text x="0" y="24" fontSize="22" fontWeight="bold" fontStyle="italic" className="fill-white/25" fontFamily="serif">TdF</text>
+        <circle cx="38" cy="32" r="7" fill="none" strokeWidth="2" className="stroke-white/25" />
+      </svg>
+    ),
+  },
+  {
+    name: "CommBank",
+    icon: (
+      <svg viewBox="0 0 40 40" className="h-7 md:h-9 w-auto fill-white/25">
+        <polygon points="20,2 38,20 20,38 2,20" />
+      </svg>
+    ),
+  },
+  {
+    name: "Google AI",
+    icon: (
+      <svg viewBox="0 0 60 30" className="h-6 md:h-8 w-auto">
+        <circle cx="8" cy="15" r="4" className="fill-white/25" />
+        <circle cx="20" cy="8" r="3" className="fill-white/25" />
+        <circle cx="20" cy="22" r="3" className="fill-white/25" />
+        <circle cx="32" cy="15" r="5" className="fill-white/25" />
+        <line x1="12" y1="13" x2="17" y2="10" strokeWidth="1.5" className="stroke-white/25" />
+        <line x1="12" y1="17" x2="17" y2="20" strokeWidth="1.5" className="stroke-white/25" />
+        <line x1="23" y1="10" x2="28" y2="13" strokeWidth="1.5" className="stroke-white/25" />
+        <line x1="23" y1="20" x2="28" y2="17" strokeWidth="1.5" className="stroke-white/25" />
+        <text x="40" y="20" fontSize="12" fontWeight="bold" className="fill-white/25" fontFamily="sans-serif">AI</text>
+      </svg>
+    ),
+  },
+];
+
 function EliCTASection() {
   const { toast } = useToast();
   const [formData, setFormData] = useState({ name: "", email: "", company: "" });
@@ -993,20 +1112,18 @@ function EliCTASection() {
         </div>
       </div>
 
-      <div className="absolute bottom-10 left-0 right-0 overflow-hidden pointer-events-none">
-        <div className="flex animate-marquee whitespace-nowrap" data-testid="marquee-logos">
+      <div className="absolute bottom-6 left-0 right-0 overflow-hidden pointer-events-none">
+        <div className="flex animate-marquee" data-testid="marquee-logos">
           {[...Array(2)].map((_, setIdx) => (
-            <div key={setIdx} className="flex items-center flex-shrink-0">
-              {[
-                "AFL", "Olympics", "F1", "Microsoft", "ANZ", "Google",
-                "Airbus", "UCI", "Victorian Institute of Sport", "Carlton FC",
-                "Tour de France", "Commonwealth Bank", "Google AI"
-              ].map((name, i) => (
-                <div key={`${setIdx}-${i}`} className="flex items-center flex-shrink-0">
-                  <span className="text-white/15 text-xs md:text-sm font-semibold tracking-[0.2em] uppercase px-6 md:px-10">
-                    {name}
+            <div key={setIdx} className="flex items-end gap-0 flex-shrink-0">
+              {partnerLogos.map((partner, i) => (
+                <div key={`${setIdx}-${i}`} className="flex flex-col items-center justify-end flex-shrink-0 w-28 md:w-36 mx-2 md:mx-4">
+                  <div className="h-8 md:h-10 flex items-center justify-center mb-2">
+                    {partner.icon}
+                  </div>
+                  <span className="text-white/20 text-[9px] md:text-[10px] font-medium tracking-[0.15em] uppercase whitespace-nowrap">
+                    {partner.name}
                   </span>
-                  <span className="text-white/10 text-[6px]">●</span>
                 </div>
               ))}
             </div>
