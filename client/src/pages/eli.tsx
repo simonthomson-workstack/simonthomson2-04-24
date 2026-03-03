@@ -474,6 +474,207 @@ function KnowledgeGraph() {
   );
 }
 
+const agentData = [
+  {
+    id: "prediction",
+    label: "Prediction Agent",
+    desc: "Forecasts performance trends, injury risk, and readiness trajectories using time-series analysis",
+    color: "#A855F7",
+    icon: TrendingUp,
+    angle: 0,
+  },
+  {
+    id: "wellbeing",
+    label: "Wellbeing Agent",
+    desc: "Monitors sentiment, stress markers, energy levels, and psychosocial safety signals in real time",
+    color: "#E879A8",
+    icon: Heart,
+    angle: 51,
+  },
+  {
+    id: "recovery",
+    label: "Recovery Agent",
+    desc: "Tracks sleep quality, HRV, resting heart rate, and recovery protocols to optimise readiness",
+    color: "#F59E0B",
+    icon: Activity,
+    angle: 103,
+  },
+  {
+    id: "feedback",
+    label: "Feedback Agent",
+    desc: "Collects and interprets self-report, peer, and manager feedback to build relationship signals",
+    color: "#8B5CF6",
+    icon: Users,
+    angle: 154,
+  },
+  {
+    id: "compliance",
+    label: "Compliance Agent",
+    desc: "Monitors WHS obligations, psychosocial risk registers, and duty of care requirements",
+    color: "#EF4444",
+    icon: Shield,
+    angle: 206,
+  },
+  {
+    id: "performance",
+    label: "Performance Agent",
+    desc: "Analyses sport-specific KPIs, training load, targets, and competitive benchmarks",
+    color: "#635BFF",
+    icon: Target,
+    angle: 257,
+  },
+  {
+    id: "medical",
+    label: "Medical Agent",
+    desc: "Integrates blood biomarkers, diagnostics, hormonal data, and clinical-grade health metrics",
+    color: "#6B8DD6",
+    icon: BarChart3,
+    angle: 309,
+  },
+];
+
+function AgentOrchestration() {
+  const [activeAgent, setActiveAgent] = useState<string | null>(null);
+  const radius = 240;
+  const centerX = 300;
+  const centerY = 300;
+
+  return (
+    <div className="relative">
+      <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="relative w-full max-w-[600px] aspect-square flex-shrink-0"
+        >
+          <svg viewBox="0 0 600 600" className="w-full h-full">
+            {agentData.map((agent) => {
+              const rad = (agent.angle * Math.PI) / 180;
+              const ax = centerX + Math.cos(rad) * radius;
+              const ay = centerY + Math.sin(rad) * radius;
+              return (
+                <g key={agent.id}>
+                  <line
+                    x1={centerX} y1={centerY} x2={ax} y2={ay}
+                    stroke={agent.color}
+                    strokeWidth={activeAgent === agent.id ? 1.5 : 0.6}
+                    strokeOpacity={activeAgent === agent.id ? 0.5 : 0.15}
+                    strokeDasharray={activeAgent === agent.id ? "none" : "4 4"}
+                  />
+                  {agentData.filter((a) => a.id !== agent.id).slice(0, 2).map((other) => {
+                    const oRad = (other.angle * Math.PI) / 180;
+                    const ox = centerX + Math.cos(oRad) * radius;
+                    const oy = centerY + Math.sin(oRad) * radius;
+                    return (
+                      <line
+                        key={`${agent.id}-${other.id}`}
+                        x1={ax} y1={ay} x2={ox} y2={oy}
+                        stroke="white"
+                        strokeWidth={0.3}
+                        strokeOpacity={0.04}
+                      />
+                    );
+                  })}
+                </g>
+              );
+            })}
+
+            {agentData.map((agent) => {
+              const rad = (agent.angle * Math.PI) / 180;
+              const ax = centerX + Math.cos(rad) * radius;
+              const ay = centerY + Math.sin(rad) * radius;
+              const pulseRad = (agent.angle * Math.PI) / 180;
+              const px = centerX + Math.cos(pulseRad) * (radius * 0.55);
+              const py = centerY + Math.sin(pulseRad) * (radius * 0.55);
+              return (
+                <g key={`pulse-${agent.id}`}>
+                  <circle cx={px} cy={py} r={2} fill={agent.color} fillOpacity={0.4}>
+                    <animate attributeName="cx" values={`${ax};${centerX}`} dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="cy" values={`${ay};${centerY}`} dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="opacity" values="0.6;0" dur="3s" repeatCount="indefinite" />
+                  </circle>
+                </g>
+              );
+            })}
+
+            <circle cx={centerX} cy={centerY} r={52} fill="#635BFF" fillOpacity={0.06} />
+            <circle cx={centerX} cy={centerY} r={42} fill="#635BFF" fillOpacity={0.1} stroke="#635BFF" strokeWidth={1} strokeOpacity={0.3} />
+            <text x={centerX} y={centerY - 4} textAnchor="middle" dominantBaseline="middle" fill="white" fontSize={22} fontWeight={700}>Eli</text>
+            <text x={centerX} y={centerY + 12} textAnchor="middle" dominantBaseline="middle" fill="white" fillOpacity={0.3} fontSize={5.5} letterSpacing={1.5}>ORCHESTRATION</text>
+
+            {agentData.map((agent) => {
+              const rad = (agent.angle * Math.PI) / 180;
+              const ax = centerX + Math.cos(rad) * radius;
+              const ay = centerY + Math.sin(rad) * radius;
+              const isActive = activeAgent === agent.id;
+              return (
+                <g
+                  key={`node-${agent.id}`}
+                  onMouseEnter={() => setActiveAgent(agent.id)}
+                  onMouseLeave={() => setActiveAgent(null)}
+                  className="cursor-pointer"
+                >
+                  <circle cx={ax} cy={ay} r={isActive ? 38 : 32} fill={agent.color} fillOpacity={isActive ? 0.12 : 0.08} stroke={agent.color} strokeWidth={isActive ? 1.2 : 0.6} strokeOpacity={isActive ? 0.5 : 0.25} style={{ transition: "all 0.3s ease" }} />
+                  <text x={ax} y={ay + 1} textAnchor="middle" dominantBaseline="middle" fill="white" fontSize={6.5} fontWeight={600}>{agent.label.replace(" Agent", "")}</text>
+                  <text x={ax} y={ay + 11} textAnchor="middle" dominantBaseline="middle" fill="white" fillOpacity={0.25} fontSize={4} letterSpacing={1}>AGENT</text>
+                </g>
+              );
+            })}
+          </svg>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="flex-1 max-w-lg"
+        >
+          <p className="text-base text-white/50 leading-relaxed mb-8" data-testid="text-learning-detail">
+            Every interaction teaches Eli. Each specialised agent — an expert in prediction, wellbeing, recovery, feedback, compliance, performance, or medical data — continuously feeds its domain intelligence into the orchestration layer. Eli learns the relationships between these signals, discovers patterns invisible to any single agent, and refines the signal over time.
+          </p>
+          <p className="text-base text-white/50 leading-relaxed mb-10">
+            The result is not a static dashboard. It is a living intelligence that improves with every data point — learning what matters most, for each person, at each moment.
+          </p>
+
+          <div className="space-y-3">
+            {agentData.map((agent) => {
+              const Icon = agent.icon;
+              const isActive = activeAgent === agent.id;
+              return (
+                <motion.div
+                  key={agent.id}
+                  onMouseEnter={() => setActiveAgent(agent.id)}
+                  onMouseLeave={() => setActiveAgent(null)}
+                  className={`flex items-start gap-3 rounded-xl border p-3 transition-all duration-300 cursor-default ${
+                    isActive
+                      ? "border-white/15 bg-white/[0.05]"
+                      : "border-white/5 bg-transparent"
+                  }`}
+                  data-testid={`agent-card-${agent.id}`}
+                >
+                  <div
+                    className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
+                    style={{ backgroundColor: `${agent.color}15` }}
+                  >
+                    <Icon className="w-4 h-4" style={{ color: agent.color }} />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold text-white mb-0.5">{agent.label}</p>
+                    <p className="text-[11px] text-white/35 leading-relaxed">{agent.desc}</p>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
 export default function Eli() {
   usePageMeta({
     title: "Eli — Connected Intelligence | Everperform",
@@ -752,6 +953,35 @@ export default function Eli() {
           >
             <KnowledgeGraph />
           </motion.div>
+        </div>
+      </section>
+
+      <section className="relative py-32 md:py-40 overflow-hidden" data-testid="section-eli-learning">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#635BFF]/5 rounded-full blur-[180px]" />
+        </div>
+
+        <div className="max-w-6xl mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-20"
+          >
+            <p className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
+              The Learning
+            </p>
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
+              The perfect signal<br />is learned, not built.
+            </h2>
+            <p className="text-lg text-white/50 max-w-2xl mx-auto leading-relaxed" data-testid="text-learning-description">
+              Eli is an orchestration intelligence — continuously learning from specialised agents, each an expert in its domain, to deliver the most precise, personalised signal possible.
+            </p>
+          </motion.div>
+
+          <AgentOrchestration />
         </div>
       </section>
 
