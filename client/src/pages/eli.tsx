@@ -1338,16 +1338,12 @@ export default function Eli() {
             transition={{ duration: 0.8 }}
             className="mt-16 sm:mt-20 flex justify-center"
           >
-            <div className="w-full max-w-2xl relative px-4 sm:px-6">
-              <div className="absolute -inset-4 bg-[#635BFF]/10 rounded-[2rem] blur-2xl" />
-              <img
-                src={coachEliPhoneImg}
-                alt="Coach Eli — Ask anything"
-                className="relative w-full h-auto rounded-xl border-2 border-white/15"
-                style={{ boxShadow: "0 0 60px rgba(99, 91, 255, 0.15), 0 0 120px rgba(99, 91, 255, 0.05)" }}
-                data-testid="img-coach-eli-phone"
-              />
-            </div>
+            <img
+              src={coachEliPhoneImg}
+              alt="Coach Eli — Ask anything"
+              className="w-[280px] sm:w-[340px] md:w-[400px] h-auto"
+              data-testid="img-coach-eli-phone"
+            />
           </motion.div>
         </div>
       </section>
