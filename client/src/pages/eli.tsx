@@ -1188,8 +1188,7 @@ export default function Eli() {
             className="mb-6 text-xs md:text-sm tracking-[0.25em] uppercase"
           >
             <span className="bg-gradient-to-r from-white via-white to-white/60 bg-clip-text text-transparent">
-              Learning Intelligence<sup className="text-[0.6em] relative -top-1">2</sup>
-            </span>
+              Learning Intelligence</span><sup className="text-[0.55em] relative -top-2 bg-gradient-to-r from-white via-white to-white/60 bg-clip-text text-transparent">2</sup>
           </motion.p>
 
           <motion.p
