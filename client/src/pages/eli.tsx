@@ -1117,7 +1117,7 @@ export default function Eli() {
             <div className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#635BFF]/30 bg-[#635BFF]/10 mb-6">
               <img src={agentEli} alt="Eli" className="w-5 h-5 rounded-full object-cover" />
               <span className="text-sm font-semibold text-white">AI Engine</span>
-              <span className="text-xs text-white/40 ml-1">: Let Eli do that work for you</span>
+              <span className="text-xs text-white/40 ml-1">: Let Eli do the work for you</span>
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-2 max-w-2xl" data-testid="platform-agent-pills">
