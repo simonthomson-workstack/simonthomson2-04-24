@@ -1436,6 +1436,10 @@ export default function Eli() {
             <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-6">
               Ready to connect<br />your data?
             </motion.h2>
+
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm tracking-widest uppercase text-white/30 mb-6" data-testid="text-stealth-statement">
+              Working in stealth with the best athletes, teams and brands whose sole focus is on elite performance.
+            </motion.p>
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-white/50 mb-10" data-testid="text-cta-description">
               Be among the first to experience Eli. Register your interest for early access.
             </motion.p>
