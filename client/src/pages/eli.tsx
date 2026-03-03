@@ -1038,7 +1038,7 @@ export default function Eli() {
               Eli is an orchestration intelligence — continuously learning from specialised agents, each an expert in its domain, to deliver the most precise, personalised signal possible.
             </p>
             <p className="text-sm text-white/25 max-w-xl mx-auto leading-relaxed italic" data-testid="text-eli-meaning">
-              The name Eli comes from Hebrew, meaning "height," "ascended," and "my God" — a name rooted in spiritual elevation and lofty aspiration. It represents the act of climbing higher, an exalted spirit reaching its peak. That is what Eli does: it lifts every signal, every insight, to its highest possible form.
+              The name Eli (feminine) meaning "height," "ascended" — a name rooted in spiritual elevation and lofty aspiration. It represents the act of climbing higher, an exalted spirit reaching its peak. That is what Eli does: it lifts every signal, every insight, to its highest possible form.
             </p>
           </motion.div>
 
