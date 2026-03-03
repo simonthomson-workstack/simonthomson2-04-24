@@ -830,13 +830,6 @@ function AgentOrchestration() {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="flex-1 max-w-lg"
         >
-          <p className="text-base text-white/50 leading-relaxed mb-8" data-testid="text-learning-detail">
-            Every interaction teaches Eli. Each specialised agent — an expert in prediction, wellbeing, recovery, feedback, compliance, performance, or medical data — continuously feeds its domain intelligence into the orchestration layer. Eli learns the relationships between these signals, discovers patterns invisible to any single agent, and refines the signal over time.
-          </p>
-          <p className="text-base text-white/50 leading-relaxed mb-10">
-            The result is not a static dashboard. It is a living intelligence that improves with every data point — learning what matters most, for each person, at each moment.
-          </p>
-
           <div className="space-y-3">
             {agentData.map((agent) => {
               const Icon = agent.icon;
