@@ -22,11 +22,9 @@ import {
 } from "lucide-react";
 
 import evedaHubImg from "@assets/Screenshot_2026-03-03_at_12.20.58_pm_1772500897023.png";
-import evedaLogoImg from "@assets/Screenshot_2026-03-03_at_12.21.03_pm_1772500897028.png";
 import eliDashboardImg from "@assets/screenshot-1772501270173.png";
 import everperformImg from "@assets/screenshot-1772501265458.png";
 import rplImg from "@assets/screenshot-1772501306007.png";
-import rplLogo from "@assets/logo.webp";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -42,10 +40,8 @@ const sources = [
     name: "EVEDA",
     tagline: "Breakthrough Medical Diagnostics",
     description: "Next-generation diagnostic hardware capturing real-time biometric and medical data with clinical-grade accuracy.",
-    logo: evedaLogoImg,
     image: evedaHubImg,
     url: "https://www.eveda.com.au/",
-    color: "#6B8DD6",
   },
   {
     name: "Everperform",
@@ -53,16 +49,13 @@ const sources = [
     description: "Unified performance, wellbeing, and compliance intelligence platform trusted by organisations across Australia.",
     image: everperformImg,
     url: "https://www.everperform.com",
-    color: "#635BFF",
   },
   {
     name: "Rolls Performance Lab",
     tagline: "Data & AI Performance Lab",
     description: "World-leading knowledge graph formula connecting data to reveal meaningful patterns that drive actionable change.",
-    logo: rplLogo,
     image: rplImg,
     url: "https://www.rollsperformancelab.com/",
-    color: "#3EA8AE",
   },
 ];
 
@@ -253,11 +246,8 @@ export default function Eli() {
                 </div>
 
                 <div className="p-6">
-                  {source.logo && (
-                    <img src={source.logo} alt={`${source.name} logo`} className="h-8 mb-4 opacity-80" data-testid={`img-logo-${source.name.toLowerCase().replace(/\s+/g, "-")}`} />
-                  )}
                   <h3 className="text-xl font-semibold text-white mb-1" data-testid={`text-source-name-${source.name.toLowerCase().replace(/\s+/g, "-")}`}>{source.name}</h3>
-                  <p className="text-sm font-medium mb-3" style={{ color: source.color }}>{source.tagline}</p>
+                  <p className="text-sm font-medium mb-3 text-[#6B8DD6]">{source.tagline}</p>
                   <p className="text-sm text-white/50 leading-relaxed">{source.description}</p>
                 </div>
               </motion.a>
