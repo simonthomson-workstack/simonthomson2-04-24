@@ -31,8 +31,7 @@ import {
 
 import evedaHubImg from "@assets/Screenshot_2026-03-03_at_12.20.58_pm_1772500897023.png";
 import eliDashboardImg from "@assets/screenshot-1772501270173.png";
-import everperformImg from "@assets/screenshot-1772501265458.png";
-import rplImg from "@assets/screenshot-1772501306007.png";
+import eliOrchestrationImg from "@assets/Screenshot_2026-03-03_at_3.49.19_pm_1772513361789.png";
 
 import phoneImg1 from "@assets/IMG_1773_1772504316419.PNG";
 import phoneImg2 from "@assets/IMG_1774_1772504316426.PNG";
@@ -85,20 +84,23 @@ const sources = [
     description: "Next-generation diagnostic hardware capturing real-time biometric and medical data with clinical-grade accuracy. Medical diagnostic in 15 minutes, anywhere in the world.",
     image: evedaHubImg,
     url: "https://www.eveda.com.au/",
+    customImage: null,
   },
   {
-    name: "Everperform",
-    tagline: "AI-Powered Workforce Intelligence",
+    name: "Eli",
+    tagline: "Orchestration Intelligence",
     description: "Unified performance, wellbeing, and compliance intelligence platform. Creating the most trusted early warning signals to improve workplace performance.",
-    image: everperformImg,
+    image: eliOrchestrationImg,
     url: "https://www.everperform.com",
+    customImage: null,
   },
   {
     name: "Rolls Performance Lab",
     tagline: "Data & AI Performance Lab",
     description: "World-leading knowledge graph formula connecting data to reveal meaningful patterns that drive actionable change. Every tool has its use — the trick is knowing what the primary use is to ensure accuracy and personalisation.",
-    image: rplImg,
+    image: null,
     url: "https://www.rollsperformancelab.com/",
+    customImage: "davinci",
   },
 ];
 
@@ -1247,14 +1249,67 @@ export default function Eli() {
                 aria-label={`${source.name} — ${source.tagline}`}
                 data-testid={`card-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
               >
-                <div className="aspect-[16/10] overflow-hidden relative">
-                  <img
-                    src={source.image}
-                    alt={source.name}
-                    className="w-full h-full object-cover object-top brightness-150"
-                    data-testid={`img-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <div className="aspect-[16/10] overflow-hidden relative" style={{ background: source.customImage === "davinci" ? "linear-gradient(135deg, #0a1628 0%, #132847 40%, #1a3a5c 70%, #6B8DD6/20 100%)" : undefined }}>
+                  {source.customImage === "davinci" ? (
+                    <div className="w-full h-full flex items-center justify-center relative" style={{ background: "linear-gradient(135deg, #0a1628 0%, #132847 40%, #1a3a5c 70%, rgba(107,141,214,0.15) 100%)" }}>
+                      <svg viewBox="0 0 400 200" className="w-full h-full">
+                        <defs>
+                          <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stopColor="#6B8DD6" stopOpacity="0.15" />
+                            <stop offset="100%" stopColor="#6B8DD6" stopOpacity="0" />
+                          </radialGradient>
+                        </defs>
+                        <circle cx="200" cy="100" r="90" fill="url(#glow1)" />
+
+                        <g transform="translate(120, 30)" opacity="0.9">
+                          <circle cx="20" cy="12" r="10" fill="none" stroke="white" strokeWidth="1.5" opacity="0.7" />
+                          <line x1="20" y1="22" x2="20" y2="70" stroke="white" strokeWidth="1.5" opacity="0.7" />
+                          <line x1="20" y1="35" x2="0" y2="55" stroke="white" strokeWidth="1.5" opacity="0.7" />
+                          <line x1="20" y1="35" x2="40" y2="55" stroke="white" strokeWidth="1.5" opacity="0.7" />
+                          <line x1="20" y1="70" x2="5" y2="100" stroke="white" strokeWidth="1.5" opacity="0.7" />
+                          <line x1="20" y1="70" x2="35" y2="100" stroke="white" strokeWidth="1.5" opacity="0.7" />
+                          <line x1="20" y1="35" x2="-5" y2="20" stroke="white" strokeWidth="1" opacity="0.4" />
+                          <line x1="20" y1="35" x2="45" y2="20" stroke="white" strokeWidth="1" opacity="0.4" />
+                          <line x1="20" y1="70" x2="-5" y2="95" stroke="white" strokeWidth="1" opacity="0.3" />
+                          <line x1="20" y1="70" x2="45" y2="95" stroke="white" strokeWidth="1" opacity="0.3" />
+                          <circle cx="20" cy="50" r="35" fill="none" stroke="white" strokeWidth="0.5" opacity="0.2" />
+                        </g>
+
+                        <g transform="translate(230, 30)" opacity="0.9">
+                          <circle cx="20" cy="12" r="10" fill="none" stroke="#6B8DD6" strokeWidth="1.5" opacity="0.8" />
+                          <line x1="20" y1="22" x2="20" y2="70" stroke="#6B8DD6" strokeWidth="1.5" opacity="0.8" strokeDasharray="3,2" />
+                          <line x1="20" y1="35" x2="0" y2="55" stroke="#6B8DD6" strokeWidth="1.5" opacity="0.8" strokeDasharray="3,2" />
+                          <line x1="20" y1="35" x2="40" y2="55" stroke="#6B8DD6" strokeWidth="1.5" opacity="0.8" strokeDasharray="3,2" />
+                          <line x1="20" y1="70" x2="5" y2="100" stroke="#6B8DD6" strokeWidth="1.5" opacity="0.8" strokeDasharray="3,2" />
+                          <line x1="20" y1="70" x2="35" y2="100" stroke="#6B8DD6" strokeWidth="1.5" opacity="0.8" strokeDasharray="3,2" />
+                          <line x1="20" y1="35" x2="-5" y2="20" stroke="#6B8DD6" strokeWidth="1" opacity="0.5" strokeDasharray="2,2" />
+                          <line x1="20" y1="35" x2="45" y2="20" stroke="#6B8DD6" strokeWidth="1" opacity="0.5" strokeDasharray="2,2" />
+                          <line x1="20" y1="70" x2="-5" y2="95" stroke="#6B8DD6" strokeWidth="1" opacity="0.4" strokeDasharray="2,2" />
+                          <line x1="20" y1="70" x2="45" y2="95" stroke="#6B8DD6" strokeWidth="1" opacity="0.4" strokeDasharray="2,2" />
+                          <circle cx="20" cy="50" r="35" fill="none" stroke="#6B8DD6" strokeWidth="0.5" opacity="0.3" strokeDasharray="4,3" />
+                          {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
+                            <circle key={angle} cx={20 + Math.cos(angle * Math.PI / 180) * 28} cy={50 + Math.sin(angle * Math.PI / 180) * 28} r="1.5" fill="#6B8DD6" opacity="0.5" />
+                          ))}
+                        </g>
+
+                        <text x="140" y="155" fontSize="7" fill="white" opacity="0.35" textAnchor="middle" fontFamily="sans-serif" letterSpacing="1">HUMAN</text>
+                        <text x="250" y="155" fontSize="7" fill="#6B8DD6" opacity="0.5" textAnchor="middle" fontFamily="sans-serif" letterSpacing="1">DIGITAL TWIN</text>
+
+                        <line x1="170" y1="100" x2="220" y2="100" stroke="#6B8DD6" strokeWidth="0.5" opacity="0.3" strokeDasharray="3,3" />
+                        <polygon points="218,97 224,100 218,103" fill="#6B8DD6" opacity="0.3" />
+                      </svg>
+                    </div>
+                  ) : (
+                    <>
+                      <img
+                        src={source.image!}
+                        alt={source.name}
+                        className={`w-full h-full object-cover object-top ${source.name === "Eli" ? "brightness-100" : "brightness-150"}`}
+                        data-testid={`img-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
+                      />
+                      <div className={`absolute inset-0 ${source.name === "Eli" ? "bg-gradient-to-t from-black/60 via-transparent to-transparent" : "bg-gradient-to-t from-black/80 via-transparent to-transparent"}`} />
+                    </>
+                  )}
                 </div>
 
                 <div className="p-6">
