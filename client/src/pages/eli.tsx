@@ -919,13 +919,13 @@ function EliCTASection() {
           viewport={{ once: true, amount: 0.5 }}
           variants={stagger}
         >
-          <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg md:text-xl text-white/70 leading-relaxed mb-8 max-w-xl mx-auto" data-testid="text-stealth-statement">
+          <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-6 leading-tight" data-testid="text-stealth-statement">
             Working in stealth with the best athletes, teams and brands whose sole focus is on elite performance.
-          </motion.p>
-
-          <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-4">
-            Get on the waiting list<br />to be next.
           </motion.h2>
+
+          <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg md:text-xl text-white/50 mb-4">
+            Get on the waiting list to be next.
+          </motion.p>
 
           <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-base text-white/40 mb-12" data-testid="text-cta-description">
             Register your interest for early access to Eli.
