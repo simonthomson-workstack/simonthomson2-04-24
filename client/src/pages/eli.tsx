@@ -1338,12 +1338,14 @@ export default function Eli() {
             transition={{ duration: 0.8 }}
             className="mt-16 sm:mt-20 flex justify-center"
           >
-            <img
-              src={coachEliPhoneImg}
-              alt="Coach Eli — Ask anything"
-              className="w-[280px] sm:w-[340px] md:w-[400px] h-auto"
-              data-testid="img-coach-eli-phone"
-            />
+            <div className="w-[260px] sm:w-[320px] md:w-[380px] overflow-hidden rounded-[2rem]">
+              <img
+                src={coachEliPhoneImg}
+                alt="Coach Eli — Ask anything"
+                className="w-[120%] h-auto -ml-[10%] -mt-[2%]"
+                data-testid="img-coach-eli-phone"
+              />
+            </div>
           </motion.div>
         </div>
       </section>
