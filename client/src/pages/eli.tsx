@@ -68,7 +68,7 @@ const sources = [
   {
     name: "EVEDA",
     tagline: "Breakthrough Medical Diagnostics",
-    description: "Next-generation diagnostic hardware capturing real-time biometric and medical data with clinical-grade accuracy.",
+    description: "Next-generation diagnostic hardware capturing real-time biometric and medical data with clinical-grade accuracy. Medical diagnostic in 15 minutes, anywhere in the world.",
     image: evedaHubImg,
     url: "https://www.eveda.com.au/",
   },
