@@ -557,10 +557,22 @@ const agentData = [
 ];
 
 function AgentOrchestration() {
-  const [activeAgent, setActiveAgent] = useState<string | null>(null);
+  const [activeAgent, setActiveAgent] = useState<string | null>(agentData[0].id);
+  const [isHovering, setIsHovering] = useState(false);
   const radius = 240;
   const centerX = 300;
   const centerY = 300;
+
+  useEffect(() => {
+    if (isHovering) return;
+    const interval = setInterval(() => {
+      setActiveAgent((prev) => {
+        const idx = agentData.findIndex((a) => a.id === prev);
+        return agentData[(idx + 1) % agentData.length].id;
+      });
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [isHovering]);
 
   return (
     <div className="relative">
@@ -660,8 +672,8 @@ function AgentOrchestration() {
               return (
                 <g
                   key={`node-${agent.id}`}
-                  onMouseEnter={() => setActiveAgent(agent.id)}
-                  onMouseLeave={() => setActiveAgent(null)}
+                  onMouseEnter={() => { setIsHovering(true); setActiveAgent(agent.id); }}
+                  onMouseLeave={() => { setIsHovering(false); }}
                   className="cursor-pointer"
                 >
                   <circle cx={ax} cy={ay} r={isActive ? 38 : 34} fill={agent.color} fillOpacity={isActive ? 0.15 : 0.08} stroke={agent.color} strokeWidth={isActive ? 1.5 : 0.8} strokeOpacity={isActive ? 0.6 : 0.3} style={{ transition: "all 0.3s ease" }} />
@@ -704,8 +716,8 @@ function AgentOrchestration() {
               return (
                 <motion.div
                   key={agent.id}
-                  onMouseEnter={() => setActiveAgent(agent.id)}
-                  onMouseLeave={() => setActiveAgent(null)}
+                  onMouseEnter={() => { setIsHovering(true); setActiveAgent(agent.id); }}
+                  onMouseLeave={() => { setIsHovering(false); }}
                   className={`flex items-start gap-3 rounded-xl border p-3 transition-all duration-300 cursor-default ${
                     isActive
                       ? "border-white/15 bg-white/[0.05]"
