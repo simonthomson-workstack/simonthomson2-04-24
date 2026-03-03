@@ -1113,7 +1113,7 @@ function EliCTASection() {
         </div>
       </div>
 
-      <div className="absolute bottom-6 left-0 right-0 overflow-hidden pointer-events-none">
+      <div className="mt-32 md:mt-40 mb-32 md:mb-40 overflow-hidden pointer-events-none">
         <div className="flex animate-marquee" data-testid="marquee-logos">
           {[...Array(2)].map((_, setIdx) => (
             <div key={setIdx} className="flex items-end gap-0 flex-shrink-0">
