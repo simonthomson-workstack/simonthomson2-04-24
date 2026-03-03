@@ -598,7 +598,10 @@ function ManifestoContent() {
         className="text-base md:text-lg text-white/70 leading-relaxed mb-10"
         data-testid="text-manifesto-summary"
       >
-        We do not wait for the scoreboard. We read the signals before they become the score. The future of performance is not more management — it is better measurement: the right signal, in the right hands, at the right time.
+        We do not wait for the results.<br />
+        We read the signals before they become a problem.<br />
+        We suggest micro interventions to improve performance.<br />
+        We only care about first place.
       </motion.p>
 
       <motion.button
