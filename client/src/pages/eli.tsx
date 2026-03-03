@@ -1329,23 +1329,25 @@ export default function Eli() {
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm text-white/30 uppercase tracking-[0.15em]">Converging into</motion.p>
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-white mt-4">Eli</motion.p>
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg md:text-xl text-white/50 font-medium mt-4">Suggesting micro interventions to <span className="text-[#6B8DD6]">win</span></motion.p>
+          </motion.div>
 
-            <motion.div
-              variants={fadeUp}
-              transition={{ duration: 0.8 }}
-              className="mt-16 sm:mt-20 flex justify-center"
-            >
-              <div className="w-[220px] sm:w-[260px] md:w-[300px] relative">
-                <div className="absolute -inset-4 bg-[#635BFF]/10 rounded-[3rem] blur-2xl" />
-                <img
-                  src={coachEliPhoneImg}
-                  alt="Coach Eli — Ask anything"
-                  className="relative w-full h-auto rounded-[2rem] border-2 border-white/15"
-                  style={{ boxShadow: "0 0 60px rgba(99, 91, 255, 0.15), 0 0 120px rgba(99, 91, 255, 0.05)" }}
-                  data-testid="img-coach-eli-phone"
-                />
-              </div>
-            </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="mt-16 sm:mt-20 flex justify-center"
+          >
+            <div className="w-[220px] sm:w-[260px] md:w-[300px] relative">
+              <div className="absolute -inset-4 bg-[#635BFF]/10 rounded-[3rem] blur-2xl" />
+              <img
+                src={coachEliPhoneImg}
+                alt="Coach Eli — Ask anything"
+                className="relative w-full h-auto rounded-[2rem] border-2 border-white/15"
+                style={{ boxShadow: "0 0 60px rgba(99, 91, 255, 0.15), 0 0 120px rgba(99, 91, 255, 0.05)" }}
+                data-testid="img-coach-eli-phone"
+              />
+            </div>
           </motion.div>
         </div>
       </section>
