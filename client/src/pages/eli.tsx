@@ -1338,7 +1338,7 @@ export default function Eli() {
             transition={{ duration: 0.8 }}
             className="mt-16 sm:mt-20 flex justify-center"
           >
-            <div className="w-[260px] sm:w-[320px] md:w-[380px] overflow-hidden rounded-[2rem]">
+            <div className="w-[260px] sm:w-[320px] md:w-[380px] overflow-hidden rounded-[2rem] mx-auto">
               <img
                 src={coachEliPhoneImg}
                 alt="Coach Eli — Ask anything"
