@@ -1673,7 +1673,7 @@ export default function Eli() {
 
       <EliCTASection />
 
-      <Footer />
+      <Footer dark />
     </div>
   );
 }
