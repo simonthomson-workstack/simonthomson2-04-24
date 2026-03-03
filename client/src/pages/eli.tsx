@@ -35,6 +35,14 @@ import phoneImg6 from "@assets/IMG_1778_1772504316427.PNG";
 import phoneImg7 from "@assets/IMG_1779_1772504316428.PNG";
 import phoneImg8 from "@assets/IMG_1780_1772504316428.PNG";
 
+import agentPrediction from "@/assets/agents/agent-prediction.png";
+import agentWellbeing from "@/assets/agents/agent-wellbeing.png";
+import agentRecovery from "@/assets/agents/agent-recovery.png";
+import agentFeedback from "@/assets/agents/agent-feedback.png";
+import agentCompliance from "@/assets/agents/agent-compliance.png";
+import agentPerformance from "@/assets/agents/agent-performance.png";
+import agentMedical from "@/assets/agents/agent-medical.png";
+
 const phoneScreens = [
   { src: phoneImg1, label: "Settings" },
   { src: phoneImg2, label: "Dashboard" },
@@ -477,58 +485,72 @@ function KnowledgeGraph() {
 const agentData = [
   {
     id: "prediction",
+    name: "Scout",
     label: "Prediction Agent",
     desc: "Forecasts performance trends, injury risk, and readiness trajectories using time-series analysis",
     color: "#A855F7",
     icon: TrendingUp,
+    avatar: agentPrediction,
     angle: 0,
   },
   {
     id: "wellbeing",
+    name: "Harmony",
     label: "Wellbeing Agent",
     desc: "Monitors sentiment, stress markers, energy levels, and psychosocial safety signals in real time",
     color: "#E879A8",
     icon: Heart,
+    avatar: agentWellbeing,
     angle: 51,
   },
   {
     id: "recovery",
+    name: "Frost",
     label: "Recovery Agent",
     desc: "Tracks sleep quality, HRV, resting heart rate, and recovery protocols to optimise readiness",
     color: "#F59E0B",
     icon: Activity,
+    avatar: agentRecovery,
     angle: 103,
   },
   {
     id: "feedback",
+    name: "Coach",
     label: "Feedback Agent",
     desc: "Collects and interprets self-report, peer, and manager feedback to build relationship signals",
     color: "#8B5CF6",
     icon: Users,
+    avatar: agentFeedback,
     angle: 154,
   },
   {
     id: "compliance",
+    name: "Ref",
     label: "Compliance Agent",
     desc: "Monitors WHS obligations, psychosocial risk registers, and duty of care requirements",
     color: "#EF4444",
     icon: Shield,
+    avatar: agentCompliance,
     angle: 206,
   },
   {
     id: "performance",
+    name: "Blaze",
     label: "Performance Agent",
     desc: "Analyses sport-specific KPIs, training load, targets, and competitive benchmarks",
     color: "#635BFF",
     icon: Target,
+    avatar: agentPerformance,
     angle: 257,
   },
   {
     id: "medical",
+    name: "Medic",
     label: "Medical Agent",
     desc: "Integrates blood biomarkers, diagnostics, hormonal data, and clinical-grade health metrics",
     color: "#6B8DD6",
     icon: BarChart3,
+    avatar: agentMedical,
     angle: 309,
   },
 ];
@@ -604,6 +626,19 @@ function AgentOrchestration() {
             <text x={centerX} y={centerY - 4} textAnchor="middle" dominantBaseline="middle" fill="white" fontSize={22} fontWeight={700}>Eli</text>
             <text x={centerX} y={centerY + 12} textAnchor="middle" dominantBaseline="middle" fill="white" fillOpacity={0.3} fontSize={5.5} letterSpacing={1.5}>ORCHESTRATION</text>
 
+            <defs>
+              {agentData.map((agent) => {
+                const rad = (agent.angle * Math.PI) / 180;
+                const ax = centerX + Math.cos(rad) * radius;
+                const ay = centerY + Math.sin(rad) * radius;
+                return (
+                  <clipPath key={`clip-${agent.id}`} id={`clip-${agent.id}`}>
+                    <circle cx={ax} cy={ay} r={30} />
+                  </clipPath>
+                );
+              })}
+            </defs>
+
             {agentData.map((agent) => {
               const rad = (agent.angle * Math.PI) / 180;
               const ax = centerX + Math.cos(rad) * radius;
@@ -616,9 +651,19 @@ function AgentOrchestration() {
                   onMouseLeave={() => setActiveAgent(null)}
                   className="cursor-pointer"
                 >
-                  <circle cx={ax} cy={ay} r={isActive ? 38 : 32} fill={agent.color} fillOpacity={isActive ? 0.12 : 0.08} stroke={agent.color} strokeWidth={isActive ? 1.2 : 0.6} strokeOpacity={isActive ? 0.5 : 0.25} style={{ transition: "all 0.3s ease" }} />
-                  <text x={ax} y={ay + 1} textAnchor="middle" dominantBaseline="middle" fill="white" fontSize={6.5} fontWeight={600}>{agent.label.replace(" Agent", "")}</text>
-                  <text x={ax} y={ay + 11} textAnchor="middle" dominantBaseline="middle" fill="white" fillOpacity={0.25} fontSize={4} letterSpacing={1}>AGENT</text>
+                  <circle cx={ax} cy={ay} r={isActive ? 38 : 34} fill={agent.color} fillOpacity={isActive ? 0.15 : 0.08} stroke={agent.color} strokeWidth={isActive ? 1.5 : 0.8} strokeOpacity={isActive ? 0.6 : 0.3} style={{ transition: "all 0.3s ease" }} />
+                  <image
+                    href={agent.avatar}
+                    x={ax - 30}
+                    y={ay - 30}
+                    width={60}
+                    height={60}
+                    clipPath={`url(#clip-${agent.id})`}
+                    style={{ transition: "all 0.3s ease" }}
+                  />
+                  <circle cx={ax} cy={ay} r={30} fill="transparent" stroke={agent.color} strokeWidth={isActive ? 1.5 : 0.5} strokeOpacity={isActive ? 0.6 : 0.2} style={{ transition: "all 0.3s ease" }} />
+                  <text x={ax} y={ay + 38} textAnchor="middle" dominantBaseline="middle" fill="white" fontSize={7} fontWeight={700}>{agent.name}</text>
+                  <text x={ax} y={ay + 47} textAnchor="middle" dominantBaseline="middle" fill="white" fillOpacity={0.3} fontSize={4} letterSpacing={1}>{agent.label.replace(" Agent", "").toUpperCase()}</text>
                 </g>
               );
             })}
@@ -655,14 +700,14 @@ function AgentOrchestration() {
                   }`}
                   data-testid={`agent-card-${agent.id}`}
                 >
-                  <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
-                    style={{ backgroundColor: `${agent.color}15` }}
-                  >
-                    <Icon className="w-4 h-4" style={{ color: agent.color }} />
+                  <div className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 mt-0.5 border border-white/10" style={{ boxShadow: `0 0 12px ${agent.color}20` }}>
+                    <img src={agent.avatar} alt={agent.name} className="w-full h-full object-cover" />
                   </div>
-                  <div>
-                    <p className="text-xs font-semibold text-white mb-0.5">{agent.label}</p>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 mb-0.5">
+                      <p className="text-xs font-bold text-white">{agent.name}</p>
+                      <span className="text-[10px] text-white/25 uppercase tracking-wider">{agent.label}</span>
+                    </div>
                     <p className="text-[11px] text-white/35 leading-relaxed">{agent.desc}</p>
                   </div>
                 </motion.div>
