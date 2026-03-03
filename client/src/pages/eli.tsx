@@ -416,18 +416,87 @@ export default function Eli() {
             >
               <div className="relative rounded-[2.5rem] border-[6px] border-white/15 bg-black overflow-hidden shadow-2xl shadow-black/50">
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-5 bg-black rounded-b-2xl z-20" />
-                <div className="aspect-[9/19.5] overflow-hidden">
-                  <img
-                    src={eliPerformImg}
-                    alt="Eli Perform — Oscar Piastri"
-                    className="w-full h-full object-cover object-top"
-                    data-testid="img-eli-phone-2"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
+                <div className="aspect-[9/19.5] overflow-hidden bg-[#0a0f14] p-3 pt-8 text-left" data-testid="img-eli-phone-2">
+                  <div className="flex items-center gap-1.5 mb-3">
+                    <div className="w-4 h-4 rounded-full bg-[#635BFF] flex items-center justify-center">
+                      <span className="text-[5px] font-bold text-white">EP</span>
+                    </div>
+                    <span className="text-[7px] font-medium text-white/80">Eli Perform</span>
+                    <span className="text-[6px] text-white/30 ml-auto">Oscar Piastri</span>
+                  </div>
+
+                  <div className="rounded-lg bg-white/5 border border-white/10 p-2 mb-2">
+                    <div className="flex items-center justify-between mb-1.5">
+                      <span className="text-[6px] uppercase tracking-wider text-white/40">Motor Racing Targets</span>
+                      <span className="text-[5px] px-1 py-0.5 rounded bg-emerald-500/20 text-emerald-400">On Track</span>
+                    </div>
+                    <div className="space-y-1.5">
+                      {[
+                        { label: "Race Pace", value: "1:18.4", target: "1:18.0", pct: 92, color: "bg-emerald-400" },
+                        { label: "Qualifying", value: "P3", target: "Top 5", pct: 100, color: "bg-emerald-400" },
+                        { label: "Tyre Mgmt", value: "87%", target: "85%", pct: 95, color: "bg-emerald-400" },
+                        { label: "Reaction Time", value: "0.28s", target: "0.25s", pct: 78, color: "bg-amber-400" },
+                        { label: "Consistency", value: "79%", target: "90%", pct: 68, color: "bg-amber-400" },
+                      ].map((t) => (
+                        <div key={t.label}>
+                          <div className="flex justify-between mb-0.5">
+                            <span className="text-[6px] text-white/60">{t.label}</span>
+                            <span className="text-[6px] text-white/80 font-medium">{t.value} <span className="text-white/30">/ {t.target}</span></span>
+                          </div>
+                          <div className="h-1 rounded-full bg-white/10 overflow-hidden">
+                            <div className={`h-full rounded-full ${t.color}`} style={{ width: `${t.pct}%` }} />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="rounded-lg bg-white/5 border border-white/10 p-2 mb-2">
+                    <span className="text-[6px] uppercase tracking-wider text-white/40 block mb-1.5">Session Readiness</span>
+                    <div className="grid grid-cols-3 gap-1.5">
+                      {[
+                        { label: "Physical", score: "85", color: "text-emerald-400", ring: "border-emerald-400/60" },
+                        { label: "Mental", score: "78", color: "text-amber-400", ring: "border-amber-400/60" },
+                        { label: "Recovery", score: "91", color: "text-emerald-400", ring: "border-emerald-400/60" },
+                      ].map((s) => (
+                        <div key={s.label} className="flex flex-col items-center">
+                          <div className={`w-7 h-7 rounded-full border-2 ${s.ring} flex items-center justify-center mb-0.5`}>
+                            <span className={`text-[7px] font-bold ${s.color}`}>{s.score}</span>
+                          </div>
+                          <span className="text-[5px] text-white/40">{s.label}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="rounded-lg bg-white/5 border border-white/10 p-2 mb-2">
+                    <span className="text-[6px] uppercase tracking-wider text-white/40 block mb-1">Recent Sessions</span>
+                    {[
+                      { session: "FP2 — Bahrain", time: "1:18.42", delta: "-0.3s", pos: "P2" },
+                      { session: "FP1 — Bahrain", time: "1:19.01", delta: "-0.1s", pos: "P4" },
+                      { session: "Qualifying — Jeddah", time: "1:27.88", delta: "+0.2s", pos: "P5" },
+                    ].map((s) => (
+                      <div key={s.session} className="flex items-center justify-between py-1 border-t border-white/5 first:border-0">
+                        <div>
+                          <span className="text-[6px] text-white/70 block">{s.session}</span>
+                          <span className="text-[5px] text-white/30">{s.time}</span>
+                        </div>
+                        <div className="text-right">
+                          <span className={`text-[6px] font-medium ${s.delta.startsWith("-") ? "text-emerald-400" : "text-rose-400"}`}>{s.delta}</span>
+                          <span className="text-[6px] text-white/50 block">{s.pos}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="rounded-lg bg-[#635BFF]/10 border border-[#635BFF]/20 p-2">
+                    <span className="text-[6px] text-[#635BFF] font-medium block mb-0.5">AI Insight</span>
+                    <span className="text-[5px] text-white/50 leading-relaxed block">Reaction time trending 12% slower post-break. Recommend simulator sessions to rebuild reflex baseline before next GP.</span>
+                  </div>
                 </div>
               </div>
               <div className="mt-4 text-center">
-                <span className="text-xs text-white/30">Eli Perform</span>
+                <span className="text-xs text-white/30">Eli Perform — Targets</span>
               </div>
             </motion.div>
           </div>
