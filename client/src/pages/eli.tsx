@@ -1086,10 +1086,10 @@ export default function Eli() {
             <h3 className="text-lg font-bold text-white mb-6 text-center">From Raw Data to Competitive Edge</h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
-                { stage: "Data Types", items: ["Sleep — quality, efficiency, types", "Heart rate — HRV, RHR, zones", "Bloods — biomarkers, lactic"] },
-                { stage: "Data Relationships", items: ["Sleep efficiency patterns", "Recovery — HRV, RHR, body temp", "Bloods — pre and post baselines"] },
-                { stage: "Trends & Predictions", items: ["Sleep patterns and disturbances", "Injury prevention and illness", "Sustainable performance over season"] },
-                { stage: "Data Value", items: ["Optimal sleep protocols", "Recovery maximised", "Sustainable competitive edge"] },
+                { stage: "Data Types", icon: Layers, items: ["Sleep — quality, efficiency, types", "Heart rate — HRV, RHR, zones", "Bloods — biomarkers, lactic"] },
+                { stage: "Data Relationships", icon: Activity, items: ["Sleep efficiency patterns", "Recovery — HRV, RHR, body temp", "Bloods — pre and post baselines"] },
+                { stage: "Trends & Predictions", icon: TrendingUp, items: ["Sleep patterns and disturbances", "Injury prevention and illness", "Sustainable performance over season"] },
+                { stage: "Data Value", icon: Target, items: ["Optimal sleep protocols", "Recovery maximised", "Sustainable competitive edge"] },
               ].map((col, i) => (
                 <motion.div
                   key={col.stage}
@@ -1099,6 +1099,7 @@ export default function Eli() {
                   transition={{ duration: 0.4, delay: 0.1 * i }}
                   className="text-center"
                 >
+                  <col.icon className="w-4 h-4 text-[#3EA8AE] mx-auto mb-2" />
                   <div className="text-xs font-semibold text-[#3EA8AE] uppercase tracking-wider mb-3">{col.stage}</div>
                   <div className="space-y-2">
                     {col.items.map((item, j) => (
