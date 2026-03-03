@@ -154,18 +154,6 @@ export default function Eli() {
         </div>
 
         <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="mb-8"
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm">
-              <div className="w-2 h-2 rounded-full bg-[#635BFF] animate-pulse" />
-              <span className="text-sm font-medium text-white/60" data-testid="text-eli-badge">Coming 2026</span>
-            </div>
-          </motion.div>
-
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -195,7 +183,7 @@ export default function Eli() {
             className="text-base md:text-lg text-white/50 max-w-2xl mx-auto leading-relaxed"
             data-testid="text-eli-description"
           >
-            A personalised high-performance platform that integrates disparate data into connected insights and actions — for individuals, teams, and organisations.
+            A personalised high-performance platform that integrates disparate data into connected insights and actions — for performers and those who enable them.
           </motion.p>
 
           <motion.div
