@@ -27,6 +27,7 @@ import {
   ChevronDown,
   ChevronUp,
   BookOpen,
+  Send,
 } from "lucide-react";
 
 import evedaHubImg from "@assets/Screenshot_2026-03-03_at_12.20.58_pm_1772500897023.png";
@@ -1336,16 +1337,19 @@ export default function Eli() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="mt-16 sm:mt-20 flex justify-center"
+            className="mt-16 sm:mt-20 w-full max-w-md mx-auto"
+            data-testid="coach-eli-chat-prompt"
           >
-            <div className="w-[220px] sm:w-[280px] md:w-[340px] mx-auto">
-              <img
-                src={coachEliPhoneImg}
-                alt="Coach Eli — Ask anything"
-                className="w-full h-auto rounded-[2rem]"
-                data-testid="img-coach-eli-phone"
-              />
+            <p className="text-white/60 text-sm sm:text-base text-center mb-4">Hi Oscar, let's move, let's go...</p>
+            <div className="flex items-center gap-3">
+              <div className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3">
+                <span className="text-white/30 text-sm sm:text-base">Ask Coach Eli anything...</span>
+              </div>
+              <div className="w-10 h-10 rounded-lg bg-[#3EA8AE] flex items-center justify-center flex-shrink-0">
+                <Send className="h-4 w-4 text-white" />
+              </div>
             </div>
+            <p className="text-white/20 text-xs text-center mt-3">e.g. "Should I train today and what should I train?"</p>
           </motion.div>
         </div>
       </section>
