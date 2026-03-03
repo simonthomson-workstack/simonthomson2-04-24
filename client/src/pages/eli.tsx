@@ -1352,7 +1352,7 @@ export default function Eli() {
             <div className="flex flex-wrap justify-center gap-2 mt-3">
               <span className="text-white/50 text-xs border border-white/15 rounded-full px-3 py-1">Can I train today</span>
               <span className="text-white/50 text-xs border border-white/15 rounded-full px-3 py-1">Race preparation</span>
-              <span className="text-white/50 text-xs border border-white/15 rounded-full px-3 py-1">Travel Readiness</span>
+              <span className="text-white/50 text-xs border border-white/15 rounded-full px-3 py-1">Travel readiness</span>
             </div>
           </motion.div>
         </div>
