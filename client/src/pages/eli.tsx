@@ -36,6 +36,7 @@ import eliBrainImg from "@assets/Screenshot_2026-03-03_at_4.04.10_pm_17725142550
 import eliAgentsImg from "@assets/Screenshot_2026-03-03_at_4.16.38_pm_1772515007403.png";
 import eliBrainCircuitImg from "@assets/Screenshot_2026-03-03_at_4.23.56_pm_1772515455284.png";
 import digitalTwinImg from "@assets/Screenshot_2026-03-03_at_3.53.54_pm_1772513639634.png";
+import coachEliPhoneImg from "@assets/Screenshot_2026-03-03_at_6.31.24_pm_1772523191163.png";
 
 import phoneImg1 from "@assets/IMG_1773_1772504316419.PNG";
 import phoneImg2 from "@assets/IMG_1774_1772504316426.PNG";
@@ -1328,6 +1329,21 @@ export default function Eli() {
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm text-white/30 uppercase tracking-[0.15em]">Converging into</motion.p>
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-white mt-4">Eli</motion.p>
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg md:text-xl text-white/50 font-medium mt-4">Suggesting micro interventions to <span className="text-[#6B8DD6]">win</span></motion.p>
+
+            <motion.div
+              variants={fadeUp}
+              transition={{ duration: 0.8 }}
+              className="mt-16 sm:mt-20 flex justify-center"
+            >
+              <div className="w-[220px] sm:w-[260px] md:w-[300px]">
+                <img
+                  src={coachEliPhoneImg}
+                  alt="Coach Eli — Ask anything"
+                  className="w-full h-auto rounded-[2rem] border border-white/10 shadow-2xl shadow-black/60"
+                  data-testid="img-coach-eli-phone"
+                />
+              </div>
+            </motion.div>
           </motion.div>
         </div>
       </section>
