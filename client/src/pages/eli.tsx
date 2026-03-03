@@ -34,6 +34,7 @@ import eliDashboardImg from "@assets/screenshot-1772501270173.png";
 import eliOrchestrationImg from "@assets/Screenshot_2026-03-03_at_3.49.19_pm_1772513361789.png";
 import eliBrainImg from "@assets/Screenshot_2026-03-03_at_4.04.10_pm_1772514255081.png";
 import eliAgentsImg from "@assets/Screenshot_2026-03-03_at_4.16.38_pm_1772515007403.png";
+import eliBrainCircuitImg from "@assets/Screenshot_2026-03-03_at_4.23.56_pm_1772515455284.png";
 import digitalTwinImg from "@assets/Screenshot_2026-03-03_at_3.53.54_pm_1772513639634.png";
 
 import phoneImg1 from "@assets/IMG_1773_1772504316419.PNG";
@@ -93,7 +94,7 @@ const sources = [
     name: "Everperform",
     tagline: "AI Powered Performance Intelligence",
     description: "Unified performance, wellbeing, and compliance intelligence platform. Creating the most trusted early warning signals to improve workplace performance.",
-    image: eliAgentsImg,
+    image: eliBrainCircuitImg,
     url: "https://www.everperform.com",
     customImage: null,
   },
@@ -1277,11 +1278,11 @@ export default function Eli() {
                 aria-label={`${source.name} — ${source.tagline}`}
                 data-testid={`card-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
               >
-                <div className={`aspect-[16/10] overflow-hidden relative ${source.name === "Everperform" ? "flex items-center justify-center bg-black" : ""}`}>
+                <div className="aspect-[16/10] overflow-hidden relative">
                   <img
                     src={source.image!}
                     alt={source.name}
-                    className={`object-cover object-center ${source.name === "Everperform" ? "w-[75%] h-[75%] object-contain" : "w-full h-full brightness-125"}`}
+                    className="w-full h-full object-cover object-center brightness-125"
                     data-testid={`img-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
