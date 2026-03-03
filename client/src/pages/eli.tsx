@@ -1449,7 +1449,7 @@ export default function Eli() {
             <p className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
               The Graph
             </p>
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-6">
               Data accuracy is essential.<br />Configuration is absolutely critical.<br />Interpretation is the difference<br />between first and second.
             </h2>
           </motion.div>
