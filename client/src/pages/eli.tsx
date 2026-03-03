@@ -1661,8 +1661,10 @@ export default function Eli() {
                   </div>
                 </div>
 
-                <p className="text-base font-medium text-white/80 mb-3" data-testid={`text-product-headline-${product.tier.toLowerCase()}`}>{product.headline}</p>
-                <p className="text-sm text-white/50 leading-relaxed mb-6">{product.description}</p>
+                <div className="min-h-[140px]">
+                  <p className="text-base font-medium text-white/80 mb-3" data-testid={`text-product-headline-${product.tier.toLowerCase()}`}>{product.headline}</p>
+                  <p className="text-sm text-white/50 leading-relaxed">{product.description}</p>
+                </div>
 
                 <ul className="space-y-3">
                   {product.features.map((feature, j) => (
