@@ -35,6 +35,7 @@ import phoneImg6 from "@assets/IMG_1778_1772504316427.PNG";
 import phoneImg7 from "@assets/IMG_1779_1772504316428.PNG";
 import phoneImg8 from "@assets/IMG_1780_1772504316428.PNG";
 
+import agentEli from "@/assets/agents/agent-eli.png";
 import agentPrediction from "@/assets/agents/agent-prediction.png";
 import agentWellbeing from "@/assets/agents/agent-wellbeing.png";
 import agentRecovery from "@/assets/agents/agent-recovery.png";
@@ -621,10 +622,22 @@ function AgentOrchestration() {
               );
             })}
 
-            <circle cx={centerX} cy={centerY} r={52} fill="#635BFF" fillOpacity={0.06} />
-            <circle cx={centerX} cy={centerY} r={42} fill="#635BFF" fillOpacity={0.1} stroke="#635BFF" strokeWidth={1} strokeOpacity={0.3} />
-            <text x={centerX} y={centerY - 4} textAnchor="middle" dominantBaseline="middle" fill="white" fontSize={22} fontWeight={700}>Eli</text>
-            <text x={centerX} y={centerY + 12} textAnchor="middle" dominantBaseline="middle" fill="white" fillOpacity={0.3} fontSize={5.5} letterSpacing={1.5}>ORCHESTRATION</text>
+            <circle cx={centerX} cy={centerY} r={58} fill="#635BFF" fillOpacity={0.04} />
+            <circle cx={centerX} cy={centerY} r={48} fill="#635BFF" fillOpacity={0.08} stroke="#635BFF" strokeWidth={1} strokeOpacity={0.2} />
+            <clipPath id="clip-eli-center">
+              <circle cx={centerX} cy={centerY} r={42} />
+            </clipPath>
+            <image
+              href={agentEli}
+              x={centerX - 42}
+              y={centerY - 42}
+              width={84}
+              height={84}
+              clipPath="url(#clip-eli-center)"
+            />
+            <circle cx={centerX} cy={centerY} r={42} fill="transparent" stroke="#635BFF" strokeWidth={1.5} strokeOpacity={0.4} />
+            <text x={centerX} y={centerY + 52} textAnchor="middle" dominantBaseline="middle" fill="white" fontSize={14} fontWeight={700}>Eli</text>
+            <text x={centerX} y={centerY + 63} textAnchor="middle" dominantBaseline="middle" fill="white" fillOpacity={0.3} fontSize={5} letterSpacing={1.5}>ORCHESTRATION</text>
 
             <defs>
               {agentData.map((agent) => {
@@ -1021,8 +1034,11 @@ export default function Eli() {
             <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
               The perfect signal<br />is learned, not built.
             </h2>
-            <p className="text-lg text-white/50 max-w-2xl mx-auto leading-relaxed" data-testid="text-learning-description">
+            <p className="text-lg text-white/50 max-w-2xl mx-auto leading-relaxed mb-6" data-testid="text-learning-description">
               Eli is an orchestration intelligence — continuously learning from specialised agents, each an expert in its domain, to deliver the most precise, personalised signal possible.
+            </p>
+            <p className="text-sm text-white/25 max-w-xl mx-auto leading-relaxed italic" data-testid="text-eli-meaning">
+              The name Eli comes from Hebrew, meaning "height," "ascended," and "my God" — a name rooted in spiritual elevation and lofty aspiration. It represents the act of climbing higher, an exalted spirit reaching its peak. That is what Eli does: it lifts every signal, every insight, to its highest possible form.
             </p>
           </motion.div>
 
