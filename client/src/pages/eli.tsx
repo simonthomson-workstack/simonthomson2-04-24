@@ -132,7 +132,6 @@ const products = [
 
 const capabilities = [
   { icon: Activity, label: "Biometrics" },
-  { icon: Brain, label: "AI Engine" },
   { icon: Heart, label: "Wellbeing" },
   { icon: Target, label: "Targets" },
   { icon: Shield, label: "Compliance" },
@@ -1118,6 +1117,7 @@ export default function Eli() {
             <div className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#635BFF]/30 bg-[#635BFF]/10 mb-6">
               <Brain className="w-4 h-4 text-[#635BFF]" />
               <span className="text-sm font-semibold text-white">AI Engine</span>
+              <span className="text-xs text-white/40 ml-1">: Let Eli do that work for you</span>
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-2 max-w-2xl" data-testid="platform-agent-pills">
