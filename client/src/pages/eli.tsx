@@ -1212,6 +1212,31 @@ export default function Eli() {
         </div>
       </section>
 
+      <section className="relative py-32 md:py-40 overflow-hidden" data-testid="section-eli-problem">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        </div>
+
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={stagger}
+          >
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
+              The Problem
+            </motion.p>
+            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-8 leading-tight">
+              It's hard to keep elite performers on track and progressing if the data and insight is not timely, accurate and available.
+            </motion.h2>
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg md:text-xl text-[#6B8DD6] font-medium max-w-2xl mx-auto">
+              Micro interventions is the difference between first and second.
+            </motion.p>
+          </motion.div>
+        </div>
+      </section>
+
       <section className="relative py-32 md:py-40 overflow-hidden" data-testid="section-eli-convergence">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
