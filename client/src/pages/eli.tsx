@@ -1254,7 +1254,8 @@ export default function Eli() {
                   <img
                     src={source.image!}
                     alt={source.name}
-                    className="w-full h-full object-cover object-center brightness-125"
+                    className={`w-full h-full object-cover object-center ${source.name === "Eli" ? "" : "brightness-125"}`}
+                    style={source.name === "Eli" ? { filter: "grayscale(1) sepia(1) hue-rotate(190deg) saturate(2.5) brightness(0.7)" } : undefined}
                     data-testid={`img-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
