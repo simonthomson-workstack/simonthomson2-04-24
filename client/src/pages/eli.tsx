@@ -1349,7 +1349,11 @@ export default function Eli() {
                 <Send className="h-4 w-4 text-white" />
               </div>
             </div>
-            <p className="text-white/20 text-xs text-center mt-3">e.g. "Should I train today and what should I train?"</p>
+            <div className="flex flex-wrap justify-center gap-2 mt-3">
+              <span className="text-white/50 text-xs border border-white/15 rounded-full px-3 py-1">Can I train today</span>
+              <span className="text-white/50 text-xs border border-white/15 rounded-full px-3 py-1">Race preparation</span>
+              <span className="text-white/50 text-xs border border-white/15 rounded-full px-3 py-1">Travel Readiness</span>
+            </div>
           </motion.div>
         </div>
       </section>
