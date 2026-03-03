@@ -415,15 +415,17 @@ const graphData = {
   ],
 };
 
+const pulsingIds = new Set(["health", "recovery", "performance", "targets", "medical"]);
+
 function KnowledgeGraph() {
   const allNodes: { id: string; x: number; y: number; r: number; color: string; label: string; isCat: boolean }[] = [];
-  const allEdges: { x1: number; y1: number; x2: number; y2: number; color: string }[] = [];
+  const allEdges: { x1: number; y1: number; x2: number; y2: number; color: string; pulse?: boolean }[] = [];
 
   allNodes.push({ ...graphData.center, isCat: false });
 
   graphData.categories.forEach((cat) => {
     allNodes.push({ id: cat.id, x: cat.x, y: cat.y, r: cat.r, color: cat.color, label: cat.label, isCat: true });
-    allEdges.push({ x1: cat.x, y1: cat.y, x2: graphData.center.x, y2: graphData.center.y, color: cat.color });
+    allEdges.push({ x1: cat.x, y1: cat.y, x2: graphData.center.x, y2: graphData.center.y, color: cat.color, pulse: pulsingIds.has(cat.id) });
 
     cat.subs.forEach((sub) => {
       allNodes.push({ id: sub.id, x: sub.x, y: sub.y, r: 6, color: cat.color, label: sub.label, isCat: false });
@@ -467,13 +469,23 @@ function KnowledgeGraph() {
       data-testid="knowledge-graph"
     >
       <svg viewBox="0 0 1000 800" className="w-full h-full">
+        <style>{`
+          @keyframes heartbeat-line {
+            0%, 100% { stroke-opacity: 0.15; stroke-width: 0.5; }
+            15% { stroke-opacity: 0.7; stroke-width: 1.8; }
+            30% { stroke-opacity: 0.3; stroke-width: 0.8; }
+            45% { stroke-opacity: 0.6; stroke-width: 1.4; }
+            60% { stroke-opacity: 0.15; stroke-width: 0.5; }
+          }
+        `}</style>
         {allEdges.map((e, i) => (
           <line
             key={i}
             x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2}
             stroke={e.color}
-            strokeWidth={e.color === "white" ? 0.3 : 0.5}
-            strokeOpacity={e.color === "white" ? 0.06 : 0.15}
+            strokeWidth={e.pulse ? 1.2 : (e.color === "white" ? 0.3 : 0.5)}
+            strokeOpacity={e.pulse ? 0.5 : (e.color === "white" ? 0.06 : 0.15)}
+            style={e.pulse ? { animation: `heartbeat-line 2.5s ease-in-out infinite`, animationDelay: `${i * 0.3}s` } : undefined}
           />
         ))}
 
