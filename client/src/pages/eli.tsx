@@ -1044,10 +1044,6 @@ function EliCTASection() {
             Get on the waiting list to be next.
           </p>
 
-          <p className="text-base text-white/40 mb-12" data-testid="text-cta-description">
-            Register your interest for early access to Eli.
-          </p>
-
           <AnimatePresence mode="wait">
             {submitted ? (
               <motion.div
@@ -1070,45 +1066,47 @@ function EliCTASection() {
                 variants={fadeUp}
                 transition={{ duration: 0.6 }}
                 onSubmit={handleSubmit}
-                className="space-y-4 max-w-sm mx-auto"
+                className="w-full max-w-5xl mx-auto"
                 data-testid="form-eli-waitlist"
               >
-                <Input
-                  type="text"
-                  placeholder="Your name"
-                  value={formData.name}
-                  onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                  required
-                  className="bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-12 rounded-xl focus:border-[#635BFF]/50 focus:ring-[#635BFF]/20"
-                  data-testid="input-waitlist-name"
-                />
-                <Input
-                  type="email"
-                  placeholder="Your email"
-                  value={formData.email}
-                  onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
-                  required
-                  className="bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-12 rounded-xl focus:border-[#635BFF]/50 focus:ring-[#635BFF]/20"
-                  data-testid="input-waitlist-email"
-                />
-                <Input
-                  type="text"
-                  placeholder="Company (optional)"
-                  value={formData.company}
-                  onChange={(e) => setFormData(prev => ({ ...prev, company: e.target.value }))}
-                  className="bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-12 rounded-xl focus:border-[#635BFF]/50 focus:ring-[#635BFF]/20"
-                  data-testid="input-waitlist-company"
-                />
-                <Button
-                  type="submit"
-                  size="lg"
-                  disabled={mutation.isPending}
-                  className="w-full gap-2 bg-white text-black border-0 h-12 rounded-xl font-medium hover:bg-white/90 transition-colors"
+                <div className="flex flex-col md:flex-row gap-3 w-full">
+                  <Input
+                    type="text"
+                    placeholder="Your name"
+                    value={formData.name}
+                    onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                    required
+                    className="bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-12 rounded-xl focus:border-[#635BFF]/50 focus:ring-[#635BFF]/20 flex-1"
+                    data-testid="input-waitlist-name"
+                  />
+                  <Input
+                    type="email"
+                    placeholder="Your email"
+                    value={formData.email}
+                    onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                    required
+                    className="bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-12 rounded-xl focus:border-[#635BFF]/50 focus:ring-[#635BFF]/20 flex-1"
+                    data-testid="input-waitlist-email"
+                  />
+                  <Input
+                    type="text"
+                    placeholder="Company (optional)"
+                    value={formData.company}
+                    onChange={(e) => setFormData(prev => ({ ...prev, company: e.target.value }))}
+                    className="bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-12 rounded-xl focus:border-[#635BFF]/50 focus:ring-[#635BFF]/20 flex-1"
+                    data-testid="input-waitlist-company"
+                  />
+                  <Button
+                    type="submit"
+                    size="lg"
+                    disabled={mutation.isPending}
+                    className="gap-2 bg-white text-black border-0 h-12 rounded-xl font-medium hover:bg-white/90 transition-colors px-8 whitespace-nowrap"
                   data-testid="button-eli-cta"
                 >
                   {mutation.isPending ? "Submitting..." : "Register Interest"}
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </div>
               </motion.form>
             )}
           </AnimatePresence>
