@@ -1,13 +1,128 @@
-import { Navigation } from "@/components/navigation";
-import { Footer } from "@/components/footer";
 import { motion } from "framer-motion";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { useEffect } from "react";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Navigation } from "@/components/navigation";
+import { Footer } from "@/components/footer";
+import {
+  ArrowRight,
+  User,
+  Users,
+  Building2,
+  Activity,
+  Brain,
+  Target,
+  Shield,
+  Heart,
+  BarChart3,
+  LineChart,
+  TrendingUp,
+  Layers,
+} from "lucide-react";
+
+import evedaHubImg from "@assets/Screenshot_2026-03-03_at_12.20.58_pm_1772500897023.png";
+import evedaLogoImg from "@assets/Screenshot_2026-03-03_at_12.21.03_pm_1772500897028.png";
+import eliDashboardImg from "@assets/screenshot-1772501270173.png";
+import everperformImg from "@assets/screenshot-1772501265458.png";
+import rplImg from "@assets/screenshot-1772501306007.png";
+import rplLogo from "@assets/logo.webp";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0 },
+};
+
+const stagger = {
+  visible: { transition: { staggerChildren: 0.15 } },
+};
+
+const sources = [
+  {
+    name: "EVEDA",
+    tagline: "Breakthrough Medical Diagnostics",
+    description: "Next-generation diagnostic hardware capturing real-time biometric and medical data with clinical-grade accuracy.",
+    logo: evedaLogoImg,
+    image: evedaHubImg,
+    url: "https://www.eveda.com.au/",
+    color: "#6B8DD6",
+  },
+  {
+    name: "Everperform",
+    tagline: "AI-Powered Workforce Intelligence",
+    description: "Unified performance, wellbeing, and compliance intelligence platform trusted by organisations across Australia.",
+    image: everperformImg,
+    url: "https://www.everperform.com",
+    color: "#635BFF",
+  },
+  {
+    name: "Rolls Performance Lab",
+    tagline: "Data & AI Performance Lab",
+    description: "World-leading knowledge graph formula connecting data to reveal meaningful patterns that drive actionable change.",
+    logo: rplLogo,
+    image: rplImg,
+    url: "https://www.rollsperformancelab.com/",
+    color: "#3EA8AE",
+  },
+];
+
+const products = [
+  {
+    tier: "Personalised",
+    icon: User,
+    headline: "Your complete performance picture",
+    description: "Individual-level intelligence that integrates biometrics, sentiment, activity, sleep, and goal tracking into one personalised view.",
+    features: [
+      "AI coaching tailored to your data",
+      "Readiness, recovery, and strain scoring",
+      "Personalised recommendations and cues",
+      "Wearable and self-report integration",
+      "Benchmark against your personal best",
+    ],
+  },
+  {
+    tier: "Team",
+    icon: Users,
+    headline: "Unlock collective performance",
+    description: "Aggregate individual signals into a team-level view that reveals patterns, risks, and opportunities invisible to the naked eye.",
+    features: [
+      "Team readiness and load monitoring",
+      "Cross-member pattern detection",
+      "Manager cues and conversation prompts",
+      "Wellbeing and engagement trends",
+      "Identify and protect high performers",
+    ],
+  },
+  {
+    tier: "Organisation",
+    icon: Building2,
+    headline: "Enterprise-wide intelligence",
+    description: "Scale insights across your entire organisation with compliance automation, board-ready reporting, and predictive analytics.",
+    features: [
+      "Organisational EP Score dashboard",
+      "Psychosocial risk and WHS compliance",
+      "Board and governance reporting",
+      "Predictive workforce analytics",
+      "Multi-team benchmarking and trends",
+    ],
+  },
+];
+
+const capabilities = [
+  { icon: Activity, label: "Biometrics" },
+  { icon: Brain, label: "AI Engine" },
+  { icon: Heart, label: "Wellbeing" },
+  { icon: Target, label: "Goals" },
+  { icon: Shield, label: "Compliance" },
+  { icon: BarChart3, label: "Performance" },
+  { icon: LineChart, label: "Trends" },
+  { icon: TrendingUp, label: "Predictions" },
+];
 
 export default function Eli() {
   usePageMeta({
-    title: "Coming Soon | Everperform",
-    description: "Something new is on the way. Stay tuned.",
+    title: "Eli — Connected Intelligence | Everperform",
+    description: "Eli integrates disparate data into a connected, personalised high-performance insights and actions platform. From individual to organisation.",
     noIndex: true,
   });
 
@@ -21,51 +136,336 @@ export default function Eli() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="min-h-screen bg-black text-white">
       <Navigation />
-      <main className="flex-1 flex items-center justify-center relative overflow-hidden">
+
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden" data-testid="section-eli-hero">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-accent/10 rounded-full blur-3xl" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#635BFF]/8 rounded-full blur-[120px]" />
+          <div className="absolute top-1/3 left-1/4 w-[400px] h-[400px] bg-[#3EA8AE]/6 rounded-full blur-[100px]" />
+          <div className="absolute bottom-1/3 right-1/4 w-[300px] h-[300px] bg-[#6B8DD6]/6 rounded-full blur-[100px]" />
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="relative z-10 text-center px-6"
-        >
+        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
           <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-8"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="mb-8"
           >
-            <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <span className="text-sm font-medium text-primary" data-testid="text-eli-status">In Development</span>
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm">
+              <div className="w-2 h-2 rounded-full bg-[#635BFF] animate-pulse" />
+              <span className="text-sm font-medium text-white/60" data-testid="text-eli-badge">Coming 2026</span>
+            </div>
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-5xl md:text-7xl font-bold text-foreground mb-6 tracking-tight"
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="text-7xl md:text-9xl font-bold tracking-tight mb-6"
             data-testid="text-eli-heading"
           >
-            Coming Soon
+            <span className="bg-gradient-to-r from-white via-white to-white/60 bg-clip-text text-transparent">
+              Eli
+            </span>
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="text-lg text-muted-foreground max-w-md mx-auto"
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="text-xl md:text-2xl font-medium text-white/80 mb-4 tracking-tight"
+            data-testid="text-eli-tagline"
+          >
+            Connected data. Instant insight. Peak performance.
+          </motion.p>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+            className="text-base md:text-lg text-white/50 max-w-2xl mx-auto leading-relaxed"
             data-testid="text-eli-description"
           >
-            Something new is on the way. Stay tuned.
+            A personalised high-performance platform that integrates disparate data into connected insights and actions — for individuals, teams, and organisations.
           </motion.p>
-        </motion.div>
-      </main>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 1.2 }}
+            className="mt-16 flex justify-center"
+          >
+            <motion.div
+              animate={{ y: [0, 8, 0] }}
+              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+              className="w-6 h-10 rounded-full border-2 border-white/20 flex items-start justify-center pt-2"
+            >
+              <div className="w-1 h-2 rounded-full bg-white/40" />
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="relative py-32 md:py-40 overflow-hidden" data-testid="section-eli-convergence">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        </div>
+
+        <div className="max-w-6xl mx-auto px-6">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={stagger}
+            className="text-center mb-20"
+          >
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
+              The Foundation
+            </motion.p>
+            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
+              Three worlds.<br />One intelligence.
+            </motion.h2>
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-white/50 max-w-xl mx-auto" data-testid="text-convergence-description">
+              Eli is born from the convergence of medical diagnostics, workforce intelligence, and performance science.
+            </motion.p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-20">
+            {sources.map((source, i) => (
+              <motion.a
+                key={source.name}
+                href={source.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.15 * i }}
+                className="relative rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm overflow-hidden transition-colors duration-300"
+                aria-label={`${source.name} — ${source.tagline}`}
+                data-testid={`card-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
+              >
+                <div className="aspect-[16/10] overflow-hidden">
+                  <img
+                    src={source.image}
+                    alt={source.name}
+                    className="w-full h-full object-cover object-top opacity-70"
+                    data-testid={`img-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
+                </div>
+
+                <div className="relative p-6 -mt-16 z-10">
+                  {source.logo && (
+                    <img src={source.logo} alt={`${source.name} logo`} className="h-8 mb-4 opacity-80" data-testid={`img-logo-${source.name.toLowerCase().replace(/\s+/g, "-")}`} />
+                  )}
+                  <h3 className="text-xl font-semibold text-white mb-1" data-testid={`text-source-name-${source.name.toLowerCase().replace(/\s+/g, "-")}`}>{source.name}</h3>
+                  <p className="text-sm font-medium mb-3" style={{ color: source.color }}>{source.tagline}</p>
+                  <p className="text-sm text-white/50 leading-relaxed">{source.description}</p>
+                </div>
+              </motion.a>
+            ))}
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="flex flex-col items-center"
+          >
+            <div className="flex items-center gap-4 mb-6">
+              <div className="h-px w-16 md:w-32 bg-gradient-to-r from-transparent to-white/20" />
+              <div className="flex items-center gap-3">
+                <div className="w-2 h-2 rounded-full bg-[#6B8DD6]" />
+                <div className="w-2 h-2 rounded-full bg-[#635BFF]" />
+                <div className="w-2 h-2 rounded-full bg-[#3EA8AE]" />
+              </div>
+              <Layers className="h-5 w-5 text-white/30" />
+              <div className="flex items-center gap-3">
+                <div className="w-2 h-2 rounded-full bg-[#6B8DD6]" />
+                <div className="w-2 h-2 rounded-full bg-[#635BFF]" />
+                <div className="w-2 h-2 rounded-full bg-[#3EA8AE]" />
+              </div>
+              <div className="h-px w-16 md:w-32 bg-gradient-to-l from-transparent to-white/20" />
+            </div>
+            <p className="text-sm text-white/30 uppercase tracking-[0.15em]">Converging into</p>
+            <p className="text-2xl font-bold text-white mt-2">Eli</p>
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="relative py-32 md:py-40" data-testid="section-eli-product">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#635BFF]/5 rounded-full blur-[150px]" />
+        </div>
+
+        <div className="max-w-6xl mx-auto px-6">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={stagger}
+            className="text-center mb-16"
+          >
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
+              The Platform
+            </motion.p>
+            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
+              Every signal. Every source.<br />One view.
+            </motion.h2>
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-white/50 max-w-2xl mx-auto leading-relaxed" data-testid="text-platform-description">
+              Eli connects wearables, diagnostics, sentiment, performance targets, and compliance data into a single intelligence layer — so you see the complete picture, instantly.
+            </motion.p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="relative mb-16"
+          >
+            <div className="relative rounded-2xl border border-white/10 overflow-hidden bg-black shadow-2xl">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20 pointer-events-none z-10" />
+              <img
+                src={eliDashboardImg}
+                alt="Eli Dashboard — personalised performance intelligence"
+                className="w-full"
+                data-testid="img-eli-dashboard"
+              />
+            </div>
+            <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 px-6 py-2 rounded-full border border-white/10 bg-black/80 backdrop-blur-sm">
+              <span className="text-xs text-white/40">Eli Perform — Personalised Dashboard</span>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="flex flex-wrap justify-center gap-3 md:gap-4"
+          >
+            {capabilities.map((cap, i) => (
+              <motion.div
+                key={cap.label}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.05 * i }}
+                className="flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03]"
+                data-testid={`pill-capability-${cap.label.toLowerCase()}`}
+              >
+                <cap.icon className="h-3.5 w-3.5 text-white/50" />
+                <span className="text-xs text-white/60 font-medium">{cap.label}</span>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="relative py-32 md:py-40" data-testid="section-eli-products">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        </div>
+
+        <div className="max-w-6xl mx-auto px-6">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={stagger}
+            className="text-center mb-20"
+          >
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
+              Three Products
+            </motion.p>
+            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
+              Scale from self to system.
+            </motion.h2>
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-white/50 max-w-xl mx-auto" data-testid="text-products-description">
+              One platform, three levels of intelligence. Start with you, extend to your team, transform your organisation.
+            </motion.p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {products.map((product, i) => (
+              <motion.div
+                key={product.tier}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.15 * i }}
+                className="relative rounded-2xl border border-white/10 bg-white/[0.03] p-8 transition-colors duration-300"
+                data-testid={`card-product-${product.tier.toLowerCase()}`}
+              >
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="p-2.5 rounded-xl bg-white/5 border border-white/8">
+                    <product.icon className="h-5 w-5 text-white/60" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-white/30 uppercase tracking-wider">Eli</p>
+                    <h3 className="text-lg font-semibold text-white">{product.tier}</h3>
+                  </div>
+                </div>
+
+                <p className="text-base font-medium text-white/80 mb-3" data-testid={`text-product-headline-${product.tier.toLowerCase()}`}>{product.headline}</p>
+                <p className="text-sm text-white/50 leading-relaxed mb-6">{product.description}</p>
+
+                <ul className="space-y-3">
+                  {product.features.map((feature, j) => (
+                    <li key={j} className="flex items-start gap-2.5" data-testid={`text-feature-${product.tier.toLowerCase()}-${j}`}>
+                      <div className="mt-1.5 w-1 h-1 rounded-full bg-[#635BFF] flex-shrink-0" />
+                      <span className="text-sm text-white/60">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="relative py-32 md:py-40" data-testid="section-eli-cta">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#635BFF]/5 rounded-full blur-[120px]" />
+        </div>
+
+        <div className="relative z-10 max-w-2xl mx-auto px-6 text-center">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.5 }}
+            variants={stagger}
+          >
+            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-6">
+              Ready to connect<br />your data?
+            </motion.h2>
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-white/50 mb-10" data-testid="text-cta-description">
+              Be among the first to experience Eli. Register your interest for early access.
+            </motion.p>
+            <motion.div variants={fadeUp} transition={{ duration: 0.6 }}>
+              <Link href="/demo">
+                <Button
+                  size="lg"
+                  className="gap-2 bg-white text-black border-0"
+                  data-testid="button-eli-cta"
+                >
+                  Register Interest
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
       <Footer />
     </div>
   );
