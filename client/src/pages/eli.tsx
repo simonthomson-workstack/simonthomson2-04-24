@@ -1335,11 +1335,13 @@ export default function Eli() {
               transition={{ duration: 0.8 }}
               className="mt-16 sm:mt-20 flex justify-center"
             >
-              <div className="w-[220px] sm:w-[260px] md:w-[300px]">
+              <div className="w-[220px] sm:w-[260px] md:w-[300px] relative">
+                <div className="absolute -inset-4 bg-[#635BFF]/10 rounded-[3rem] blur-2xl" />
                 <img
                   src={coachEliPhoneImg}
                   alt="Coach Eli — Ask anything"
-                  className="w-full h-auto rounded-[2rem] border border-white/10 shadow-2xl shadow-black/60"
+                  className="relative w-full h-auto rounded-[2rem] border-2 border-white/15"
+                  style={{ boxShadow: "0 0 60px rgba(99, 91, 255, 0.15), 0 0 120px rgba(99, 91, 255, 0.05)" }}
                   data-testid="img-coach-eli-phone"
                 />
               </div>
