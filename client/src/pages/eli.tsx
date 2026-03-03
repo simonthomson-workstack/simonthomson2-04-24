@@ -1002,10 +1002,10 @@ export default function Eli() {
                   <img
                     src={source.image}
                     alt={source.name}
-                    className="w-full h-full object-cover object-top opacity-95"
+                    className="w-full h-full object-cover object-top brightness-150"
                     data-testid={`img-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/15 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                 </div>
 
                 <div className="p-6">
