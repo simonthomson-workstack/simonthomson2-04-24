@@ -32,6 +32,7 @@ import {
 import evedaHubImg from "@assets/Screenshot_2026-03-03_at_12.20.58_pm_1772500897023.png";
 import eliDashboardImg from "@assets/screenshot-1772501270173.png";
 import eliOrchestrationImg from "@assets/Screenshot_2026-03-03_at_3.49.19_pm_1772513361789.png";
+import digitalTwinImg from "@assets/Screenshot_2026-03-03_at_3.53.54_pm_1772513639634.png";
 
 import phoneImg1 from "@assets/IMG_1773_1772504316419.PNG";
 import phoneImg2 from "@assets/IMG_1774_1772504316426.PNG";
@@ -98,9 +99,9 @@ const sources = [
     name: "Rolls Performance Lab",
     tagline: "Data & AI Performance Lab",
     description: "World-leading knowledge graph formula connecting data to reveal meaningful patterns that drive actionable change. Every tool has its use — the trick is knowing what the primary use is to ensure accuracy and personalisation.",
-    image: null,
+    image: digitalTwinImg,
     url: "https://www.rollsperformancelab.com/",
-    customImage: "davinci",
+    customImage: null,
   },
 ];
 
@@ -1249,96 +1250,14 @@ export default function Eli() {
                 aria-label={`${source.name} — ${source.tagline}`}
                 data-testid={`card-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
               >
-                <div className="aspect-[16/10] overflow-hidden relative" style={{ background: source.customImage === "davinci" ? "linear-gradient(135deg, #0a1628 0%, #132847 40%, #1a3a5c 70%, #6B8DD6/20 100%)" : undefined }}>
-                  {source.customImage === "davinci" ? (
-                    <div className="w-full h-full flex items-center justify-center relative" style={{ background: "radial-gradient(ellipse at 55% 50%, rgba(107,141,214,0.12) 0%, rgba(10,22,40,1) 70%)" }}>
-                      <svg viewBox="0 0 400 220" className="w-full h-full" preserveAspectRatio="xMidYMid meet">
-                        <defs>
-                          <radialGradient id="twinGlow" cx="60%" cy="50%" r="40%">
-                            <stop offset="0%" stopColor="#6B8DD6" stopOpacity="0.2" />
-                            <stop offset="60%" stopColor="#6B8DD6" stopOpacity="0.05" />
-                            <stop offset="100%" stopColor="#6B8DD6" stopOpacity="0" />
-                          </radialGradient>
-                          <radialGradient id="touchGlow" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stopColor="#6B8DD6" stopOpacity="0.6" />
-                            <stop offset="100%" stopColor="#6B8DD6" stopOpacity="0" />
-                          </radialGradient>
-                        </defs>
-                        <rect x="0" y="0" width="400" height="220" fill="#0a1628" />
-                        <circle cx="240" cy="110" r="100" fill="url(#twinGlow)" />
-
-                        <g transform="translate(115, 25)">
-                          <ellipse cx="25" cy="18" rx="12" ry="15" fill="none" stroke="white" strokeWidth="1.8" opacity="0.6" />
-                          <ellipse cx="25" cy="12" rx="8" ry="5" fill="white" opacity="0.08" />
-                          <line x1="25" y1="33" x2="25" y2="95" stroke="white" strokeWidth="2" opacity="0.5" />
-                          <line x1="25" y1="45" x2="-2" y2="75" stroke="white" strokeWidth="1.8" opacity="0.5" />
-                          <line x1="-2" y1="75" x2="5" y2="80" stroke="white" strokeWidth="1.2" opacity="0.35" />
-                          <line x1="25" y1="45" x2="52" y2="75" stroke="white" strokeWidth="1.8" opacity="0.5" />
-                          <line x1="52" y1="75" x2="55" y2="82" stroke="white" strokeWidth="1.2" opacity="0.35" />
-                          <line x1="25" y1="95" x2="8" y2="140" stroke="white" strokeWidth="1.8" opacity="0.5" />
-                          <line x1="8" y1="140" x2="5" y2="148" stroke="white" strokeWidth="1.2" opacity="0.35" />
-                          <line x1="25" y1="95" x2="42" y2="140" stroke="white" strokeWidth="1.8" opacity="0.5" />
-                          <line x1="42" y1="140" x2="45" y2="148" stroke="white" strokeWidth="1.2" opacity="0.35" />
-                          <ellipse cx="25" cy="65" rx="14" ry="20" fill="white" opacity="0.03" />
-                          <text x="25" y="178" fontSize="8" fill="white" opacity="0.3" textAnchor="middle" fontFamily="sans-serif" letterSpacing="2">HUMAN</text>
-                        </g>
-
-                        <circle cx="200" cy="80" r="6" fill="url(#touchGlow)" />
-                        <circle cx="200" cy="80" r="2" fill="#6B8DD6" opacity="0.8" />
-                        {[0, 1, 2, 3, 4].map((j) => (
-                          <circle key={`p-${j}`} cx={175 + j * 12} cy={78 + Math.sin(j * 1.2) * 3} r="0.8" fill="#6B8DD6" opacity={0.15 + j * 0.1} />
-                        ))}
-
-                        <g transform="translate(225, 25)">
-                          <ellipse cx="25" cy="18" rx="12" ry="15" fill="none" stroke="#6B8DD6" strokeWidth="1" opacity="0.7" />
-                          {[-8, -4, 0, 4, 8].map((y) => (
-                            <line key={`hf-${y}`} x1="13" y1={18 + y} x2="37" y2={18 + y} stroke="#6B8DD6" strokeWidth="0.3" opacity="0.3" />
-                          ))}
-                          {[-6, -2, 2, 6].map((x) => (
-                            <line key={`vf-${x}`} x1={25 + x} y1="5" x2={25 + x} y2="31" stroke="#6B8DD6" strokeWidth="0.3" opacity="0.25" />
-                          ))}
-                          <line x1="25" y1="33" x2="25" y2="95" stroke="#6B8DD6" strokeWidth="1.2" opacity="0.6" strokeDasharray="4,2" />
-                          {[40, 50, 60, 70, 80, 90].map((y) => (
-                            <line key={`tb-${y}`} x1="20" y1={y} x2="30" y2={y} stroke="#6B8DD6" strokeWidth="0.3" opacity="0.25" />
-                          ))}
-                          <line x1="25" y1="45" x2="-2" y2="75" stroke="#6B8DD6" strokeWidth="1.2" opacity="0.6" strokeDasharray="4,2" />
-                          <line x1="-2" y1="75" x2="5" y2="80" stroke="#6B8DD6" strokeWidth="0.8" opacity="0.4" strokeDasharray="2,2" />
-                          <line x1="25" y1="45" x2="52" y2="75" stroke="#6B8DD6" strokeWidth="1.2" opacity="0.6" strokeDasharray="4,2" />
-                          <line x1="52" y1="75" x2="55" y2="82" stroke="#6B8DD6" strokeWidth="0.8" opacity="0.4" strokeDasharray="2,2" />
-                          <line x1="25" y1="95" x2="8" y2="140" stroke="#6B8DD6" strokeWidth="1.2" opacity="0.6" strokeDasharray="4,2" />
-                          <line x1="8" y1="140" x2="5" y2="148" stroke="#6B8DD6" strokeWidth="0.8" opacity="0.4" strokeDasharray="2,2" />
-                          <line x1="25" y1="95" x2="42" y2="140" stroke="#6B8DD6" strokeWidth="1.2" opacity="0.6" strokeDasharray="4,2" />
-                          <line x1="42" y1="140" x2="45" y2="148" stroke="#6B8DD6" strokeWidth="0.8" opacity="0.4" strokeDasharray="2,2" />
-                          {[
-                            [25, 33], [25, 55], [25, 75], [25, 95],
-                            [-2, 75], [52, 75], [8, 140], [42, 140],
-                            [5, 80], [55, 82], [5, 148], [45, 148],
-                          ].map(([x, y], idx) => (
-                            <circle key={`node-${idx}`} cx={x} cy={y} r="1.5" fill="#6B8DD6" opacity="0.5" />
-                          ))}
-                          <ellipse cx="25" cy="65" rx="14" ry="20" fill="none" stroke="#6B8DD6" strokeWidth="0.4" opacity="0.2" strokeDasharray="3,3" />
-                          <text x="25" y="178" fontSize="8" fill="#6B8DD6" opacity="0.5" textAnchor="middle" fontFamily="sans-serif" letterSpacing="2">DIGITAL TWIN</text>
-                        </g>
-
-                        {[
-                          [168, 50, 230, 50], [168, 70, 225, 70], [168, 100, 225, 100],
-                          [158, 120, 235, 120], [148, 138, 245, 138],
-                        ].map(([x1, y1, x2, y2], idx) => (
-                          <line key={`conn-${idx}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#6B8DD6" strokeWidth="0.3" opacity={0.08 + idx * 0.02} strokeDasharray="2,4" />
-                        ))}
-                      </svg>
-                    </div>
-                  ) : (
-                    <>
-                      <img
-                        src={source.image!}
-                        alt={source.name}
-                        className="w-full h-full object-cover object-top brightness-150"
-                        data-testid={`img-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                    </>
-                  )}
+                <div className="aspect-[16/10] overflow-hidden relative">
+                  <img
+                    src={source.image!}
+                    alt={source.name}
+                    className="w-full h-full object-cover object-center brightness-125"
+                    data-testid={`img-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 </div>
 
                 <div className="p-6">
