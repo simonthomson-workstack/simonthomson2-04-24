@@ -615,7 +615,7 @@ function ManifestoContent() {
         We do not wait for the results.<br />
         We read the signals before they become a problem.<br />
         We suggest micro interventions to improve performance.<br />
-        We only care about first place.
+        <span className="text-[#6B8DD6]">We only care about first place.</span>
       </motion.p>
 
       <motion.button
