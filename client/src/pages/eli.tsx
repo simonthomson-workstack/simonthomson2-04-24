@@ -242,17 +242,17 @@ export default function Eli() {
                 aria-label={`${source.name} — ${source.tagline}`}
                 data-testid={`card-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
               >
-                <div className="aspect-[16/10] overflow-hidden">
+                <div className="aspect-[16/10] overflow-hidden relative">
                   <img
                     src={source.image}
                     alt={source.name}
-                    className="w-full h-full object-cover object-top opacity-70"
+                    className="w-full h-full object-cover object-top opacity-40"
                     data-testid={`img-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/30" />
                 </div>
 
-                <div className="relative p-6 -mt-16 z-10">
+                <div className="p-6">
                   {source.logo && (
                     <img src={source.logo} alt={`${source.name} logo`} className="h-8 mb-4 opacity-80" data-testid={`img-logo-${source.name.toLowerCase().replace(/\s+/g, "-")}`} />
                   )}
