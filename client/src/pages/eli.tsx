@@ -1327,7 +1327,7 @@ export default function Eli() {
               </div>
               <div className="h-px w-16 md:w-32 bg-gradient-to-l from-transparent to-white/20" />
             </motion.div>
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm text-white/30 uppercase tracking-[0.15em]">Converging into</motion.p>
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm text-white/30 uppercase tracking-[0.15em]">Converging the physical, mental and emotional elements of human performance</motion.p>
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-white mt-4">Eli</motion.p>
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg md:text-xl text-white/50 font-medium mt-4">Suggesting micro interventions to <span className="text-[#6B8DD6]">win</span></motion.p>
           </motion.div>
