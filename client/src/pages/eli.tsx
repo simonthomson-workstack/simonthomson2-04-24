@@ -89,7 +89,7 @@ const sources = [
     customImage: null,
   },
   {
-    name: "Eli",
+    name: "Everperform Performance Intelligence",
     tagline: "Orchestration Intelligence",
     description: "Unified performance, wellbeing, and compliance intelligence platform. Creating the most trusted early warning signals to improve workplace performance.",
     image: eliBrainImg,
