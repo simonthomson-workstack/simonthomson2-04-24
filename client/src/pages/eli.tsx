@@ -134,7 +134,7 @@ const capabilities = [
   { icon: Activity, label: "Biometrics" },
   { icon: Brain, label: "AI Engine" },
   { icon: Heart, label: "Wellbeing" },
-  { icon: Target, label: "Goals" },
+  { icon: Target, label: "Targets" },
   { icon: Shield, label: "Compliance" },
   { icon: BarChart3, label: "Performance" },
   { icon: LineChart, label: "Trends" },
