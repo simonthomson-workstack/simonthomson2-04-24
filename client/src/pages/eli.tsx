@@ -1465,7 +1465,7 @@ export default function Eli() {
               Data accuracy is essential.<br />Configuration is absolutely critical.
             </h2>
             <p className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-0 max-w-none">
-              Interpretation is the difference between <span className="text-[#6B8DD6]">first</span> and second.
+              Interpretation is the difference between<br /><span className="text-[#6B8DD6]">first</span> and second.
             </p>
           </motion.div>
 
