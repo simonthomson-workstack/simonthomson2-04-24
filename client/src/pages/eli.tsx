@@ -46,7 +46,7 @@ const sources = [
   {
     name: "Everperform",
     tagline: "AI-Powered Workforce Intelligence",
-    description: "Unified performance, wellbeing, and compliance intelligence platform trusted by organisations across Australia.",
+    description: "Unified performance, wellbeing, and compliance intelligence platform. Creating the most trusted early warning signals to improve workplace performance.",
     image: everperformImg,
     url: "https://www.everperform.com",
   },
