@@ -997,6 +997,138 @@ export default function Eli() {
         </div>
       </section>
 
+      <section className="relative py-32 md:py-40 overflow-hidden" data-testid="section-eli-problem">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#EF4444]/5 rounded-full blur-[150px]" />
+        </div>
+
+        <div className="max-w-5xl mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-20"
+          >
+            <p className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
+              The Problem
+            </p>
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
+              The core gap: technology<br />vs. utilisation.
+            </h2>
+            <p className="text-lg text-white/50 max-w-2xl mx-auto leading-relaxed">
+              The world is drowning in data but starving for insight. Raw information sits in siloed systems, manually interpreted, producing standardised outputs that miss what matters most — the individual.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="rounded-2xl border border-white/10 bg-white/[0.03] p-8"
+            >
+              <h3 className="text-xl font-bold text-white mb-2">Current State</h3>
+              <p className="text-sm text-white/30 mb-6">Where most organisations are stuck</p>
+              <div className="space-y-4">
+                {["Raw information with no context", "Siloed data sets that never connect", "Manual interpretation prone to bias", "Standardised output that ignores the individual"].map((item, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, x: -10 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: 0.1 * i }}
+                    className="flex items-start gap-3"
+                  >
+                    <div className="w-2 h-2 rounded-full bg-red-500/60 mt-2 flex-shrink-0" />
+                    <p className="text-sm text-white/50">{item}</p>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="rounded-2xl border border-[#635BFF]/20 bg-[#635BFF]/[0.04] p-8"
+            >
+              <h3 className="text-xl font-bold text-white mb-2">The Eli Roadmap</h3>
+              <p className="text-sm text-[#635BFF]/50 mb-6">Where connected intelligence takes you</p>
+              <div className="space-y-4">
+                {["Connected and accurate data across every source", "Personalised data with relevance and meaning", "Intelligent, personalised connected insights", "Faster diagnosis, early warning systems, and sustainable competitive edge"].map((item, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, x: 10 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: 0.1 * i }}
+                    className="flex items-start gap-3"
+                  >
+                    <div className="w-2 h-2 rounded-full bg-[#635BFF]/60 mt-2 flex-shrink-0" />
+                    <p className="text-sm text-white/50">{item}</p>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="rounded-2xl border border-white/10 bg-white/[0.03] p-8 mb-16"
+          >
+            <h3 className="text-lg font-bold text-white mb-6 text-center">From Raw Data to Competitive Edge</h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {[
+                { stage: "Data Types", items: ["Sleep — quality, efficiency, types", "Heart rate — HRV, RHR, zones", "Bloods — biomarkers, lactic"] },
+                { stage: "Data Relationships", items: ["Sleep efficiency patterns", "Recovery — HRV, RHR, body temp", "Bloods — pre and post baselines"] },
+                { stage: "Trends & Predictions", items: ["Sleep patterns and disturbances", "Injury prevention and illness", "Sustainable performance over season"] },
+                { stage: "Data Value", items: ["Optimal sleep protocols", "Recovery maximised", "Sustainable competitive edge"] },
+              ].map((col, i) => (
+                <motion.div
+                  key={col.stage}
+                  initial={{ opacity: 0, y: 15 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.1 * i }}
+                  className="text-center"
+                >
+                  <div className="text-xs font-semibold text-[#3EA8AE] uppercase tracking-wider mb-3">{col.stage}</div>
+                  <div className="space-y-2">
+                    {col.items.map((item, j) => (
+                      <div key={j} className="text-[11px] text-white/40 leading-relaxed rounded-lg border border-white/5 bg-white/[0.02] py-2 px-3">
+                        {item}
+                      </div>
+                    ))}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center"
+          >
+            <p className="text-base text-white/50 max-w-2xl mx-auto leading-relaxed mb-4">
+              The gap is not in the technology — it is in utilisation. Data exists everywhere, but no one is connecting it, personalising it, or making it intelligent. That is why Eli exists.
+            </p>
+            <p className="text-lg font-semibold text-white/80">
+              Eli closes the gap between raw data and real insight — turning siloed information into connected, personalised, actionable intelligence.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
       <section className="relative py-32 md:py-40 overflow-hidden" data-testid="section-eli-graph">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
