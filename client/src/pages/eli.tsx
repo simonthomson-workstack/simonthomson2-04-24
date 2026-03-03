@@ -1328,7 +1328,7 @@ export default function Eli() {
             </motion.div>
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm text-white/30 uppercase tracking-[0.15em]">Converging into</motion.p>
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mt-4">Eli</motion.p>
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg md:text-xl text-[#6B8DD6] font-medium mt-4">Suggesting micro interventions to win</motion.p>
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg md:text-xl text-white/50 font-medium mt-4">Suggesting micro interventions to <span className="text-[#6B8DD6]">win</span></motion.p>
           </motion.div>
         </div>
       </section>
@@ -1465,7 +1465,7 @@ export default function Eli() {
               Data accuracy is essential.<br />Configuration is absolutely critical.
             </h2>
             <p className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-0 max-w-none">
-              Interpretation is the difference between first and second.
+              Interpretation is the difference between <span className="text-[#6B8DD6]">first</span> and second.
             </p>
           </motion.div>
 
