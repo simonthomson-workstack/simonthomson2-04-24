@@ -32,6 +32,7 @@ import {
 import evedaHubImg from "@assets/Screenshot_2026-03-03_at_12.20.58_pm_1772500897023.png";
 import eliDashboardImg from "@assets/screenshot-1772501270173.png";
 import eliOrchestrationImg from "@assets/Screenshot_2026-03-03_at_3.49.19_pm_1772513361789.png";
+import eliBrainImg from "@assets/Screenshot_2026-03-03_at_4.04.10_pm_1772514255081.png";
 import digitalTwinImg from "@assets/Screenshot_2026-03-03_at_3.53.54_pm_1772513639634.png";
 
 import phoneImg1 from "@assets/IMG_1773_1772504316419.PNG";
@@ -91,7 +92,7 @@ const sources = [
     name: "Eli",
     tagline: "Orchestration Intelligence",
     description: "Unified performance, wellbeing, and compliance intelligence platform. Creating the most trusted early warning signals to improve workplace performance.",
-    image: eliOrchestrationImg,
+    image: eliBrainImg,
     url: "https://www.everperform.com",
     customImage: null,
   },
@@ -1254,13 +1255,9 @@ export default function Eli() {
                   <img
                     src={source.image!}
                     alt={source.name}
-                    className={`w-full h-full object-cover ${source.name === "Eli" ? "object-[center_35%]" : "object-center brightness-125"}`}
-                    style={source.name === "Eli" ? { filter: "grayscale(1) sepia(1) hue-rotate(190deg) saturate(2.5) brightness(0.7)" } : undefined}
+                    className="w-full h-full object-cover object-center brightness-125"
                     data-testid={`img-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
                   />
-                  {source.name === "Eli" && (
-                    <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 55% 50% at 50% 45%, transparent 0%, rgba(0,0,0,0.85) 100%)" }} />
-                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 </div>
 
