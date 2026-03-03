@@ -1492,7 +1492,7 @@ export default function Eli() {
             <p className="text-lg text-white/50 max-w-2xl mx-auto leading-relaxed mb-6" data-testid="text-learning-description">
               Eli is an orchestration intelligence — continuously learning from specialised agents, each an expert in its domain, to deliver the most precise, personalised signal possible.
             </p>
-            <p className="text-sm text-white/25 max-w-xl mx-auto leading-relaxed italic" data-testid="text-eli-meaning">
+            <p className="text-sm text-white/25 max-w-none mx-auto leading-relaxed italic" data-testid="text-eli-meaning">
               The name Eli (feminine) meaning "height," "ascended" — a name rooted in spiritual elevation and lofty aspiration. It represents the act of climbing higher, an exalted spirit reaching its peak. That is what Eli does: it lifts every signal, every insight, to its highest possible form.
             </p>
           </motion.div>
