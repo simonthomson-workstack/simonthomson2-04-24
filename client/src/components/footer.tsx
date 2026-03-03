@@ -9,6 +9,7 @@ import {
   Instagram,
   Mail,
   MapPin,
+  ChevronDown,
 } from "lucide-react";
 import posthog from 'posthog-js';
 import { FooterEnquiryModal, type EnquiryType } from "./footer-enquiry-modal";
@@ -53,6 +54,11 @@ const footerLinks = {
 export function Footer({ dark = false }: { dark?: boolean }) {
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [enquiryType, setEnquiryType] = useState<EnquiryType>("contact");
+  const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({});
+
+  const toggleSection = (section: string) => {
+    setExpandedSections(prev => ({ ...prev, [section]: !prev[section] }));
+  };
 
   const handleEnquiryClick = (type: EnquiryType) => {
     setEnquiryType(type);
@@ -138,83 +144,50 @@ export function Footer({ dark = false }: { dark?: boolean }) {
             </div>
           </div>
 
-          <div>
-            <h4 className={`font-semibold mb-4 ${dark ? "text-white/70" : ""}`}>Platform</h4>
-            <ul className="space-y-3">
-              {footerLinks.platform.map((link, index) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className={`text-sm ${textMuted} ${textHover} transition-colors`}
-                    data-testid={`link-footer-platform-${index}`}
+          {(["platform", "solutions", "resources", "company"] as const).map((section) => {
+            const isOpen = !dark || expandedSections[section];
+            return (
+              <div key={section}>
+                {dark ? (
+                  <button
+                    onClick={() => toggleSection(section)}
+                    className="flex items-center justify-between w-full mb-4 group"
+                    data-testid={`button-footer-toggle-${section}`}
                   >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className={`font-semibold mb-4 ${dark ? "text-white/70" : ""}`}>Solutions</h4>
-            <ul className="space-y-3">
-              {footerLinks.solutions.map((link, index) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className={`text-sm ${textMuted} ${textHover} transition-colors`}
-                    data-testid={`link-footer-solutions-${index}`}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className={`font-semibold mb-4 ${dark ? "text-white/70" : ""}`}>Resources</h4>
-            <ul className="space-y-3">
-              {footerLinks.resources.map((link, index) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className={`text-sm ${textMuted} ${textHover} transition-colors`}
-                    data-testid={`link-footer-resources-${index}`}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className={`font-semibold mb-4 ${dark ? "text-white/70" : ""}`}>Company</h4>
-            <ul className="space-y-3">
-              {footerLinks.company.map((link, index) => (
-                <li key={link.label}>
-                  {link.href ? (
-                    <Link
-                      href={link.href}
-                      className={`text-sm ${textMuted} ${textHover} transition-colors`}
-                      data-testid={`link-footer-company-${index}`}
-                    >
-                      {link.label}
-                    </Link>
-                  ) : (
-                    <button
-                      onClick={() => handleEnquiryClick(link.enquiryType!)}
-                      className={`text-sm ${textMuted} ${textHover} transition-colors text-left`}
-                      data-testid={`button-footer-${link.enquiryType}`}
-                    >
-                      {link.label}
-                    </button>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
+                    <h4 className="font-semibold text-white/70 capitalize">{section}</h4>
+                    <ChevronDown className={`h-4 w-4 text-white/40 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
+                  </button>
+                ) : (
+                  <h4 className="font-semibold mb-4 capitalize">{section}</h4>
+                )}
+                <div className={`overflow-hidden transition-all duration-300 ease-in-out ${dark ? (isOpen ? "max-h-96 opacity-100 mb-2" : "max-h-0 opacity-0") : ""}`}>
+                  <ul className="space-y-3">
+                    {footerLinks[section].map((link, index) => (
+                      <li key={link.label}>
+                        {link.href ? (
+                          <Link
+                            href={link.href}
+                            className={`text-sm ${textMuted} ${textHover} transition-colors`}
+                            data-testid={`link-footer-${section}-${index}`}
+                          >
+                            {link.label}
+                          </Link>
+                        ) : (
+                          <button
+                            onClick={() => handleEnquiryClick(link.enquiryType!)}
+                            className={`text-sm ${textMuted} ${textHover} transition-colors text-left`}
+                            data-testid={`button-footer-${link.enquiryType}`}
+                          >
+                            {link.label}
+                          </button>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         <div className={`flex flex-col md:flex-row md:items-center gap-4 md:gap-8 mb-8 text-sm ${textMuted}`}>
