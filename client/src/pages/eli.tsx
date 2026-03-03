@@ -1,6 +1,6 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { usePageMeta } from "@/hooks/use-page-meta";
-import { useEffect } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Footer } from "@/components/footer";
@@ -23,9 +23,28 @@ import {
 
 import evedaHubImg from "@assets/Screenshot_2026-03-03_at_12.20.58_pm_1772500897023.png";
 import eliDashboardImg from "@assets/screenshot-1772501270173.png";
-import eliPerformImg from "@assets/Screenshot_2026-03-03_at_1.09.19_pm_1772503763272.png";
 import everperformImg from "@assets/screenshot-1772501265458.png";
 import rplImg from "@assets/screenshot-1772501306007.png";
+
+import phoneImg1 from "@assets/IMG_1773_1772504316419.PNG";
+import phoneImg2 from "@assets/IMG_1774_1772504316426.PNG";
+import phoneImg3 from "@assets/IMG_1775_1772504316427.PNG";
+import phoneImg4 from "@assets/IMG_1776_1772504316427.PNG";
+import phoneImg5 from "@assets/IMG_1777_1772504316427.PNG";
+import phoneImg6 from "@assets/IMG_1778_1772504316427.PNG";
+import phoneImg7 from "@assets/IMG_1779_1772504316428.PNG";
+import phoneImg8 from "@assets/IMG_1780_1772504316428.PNG";
+
+const phoneScreens = [
+  { src: phoneImg1, label: "Settings" },
+  { src: phoneImg2, label: "Dashboard" },
+  { src: phoneImg3, label: "Sentiment" },
+  { src: phoneImg4, label: "Targets" },
+  { src: phoneImg5, label: "Performance" },
+  { src: phoneImg6, label: "Learn" },
+  { src: phoneImg7, label: "Predictions" },
+  { src: phoneImg8, label: "Recovery" },
+];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -112,6 +131,126 @@ const capabilities = [
   { icon: LineChart, label: "Trends" },
   { icon: TrendingUp, label: "Predictions" },
 ];
+
+function PhoneFrame({ src, alt }: { src: string; alt: string }) {
+  return (
+    <div className="relative rounded-[2.5rem] border-[6px] border-white/15 bg-black overflow-hidden shadow-2xl shadow-black/50">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-5 bg-black rounded-b-2xl z-20" />
+      <div className="aspect-[9/19.5] overflow-hidden relative">
+        <div className="absolute inset-0 -top-[5%] -bottom-[7%]">
+          <img
+            src={src}
+            alt={alt}
+            className="w-full h-[112%] object-cover object-center"
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
+      </div>
+    </div>
+  );
+}
+
+function PhoneCarousel() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const total = phoneScreens.length;
+
+  const getVisibleIndices = useCallback(() => {
+    const left = (activeIndex - 1 + total) % total;
+    const right = (activeIndex + 1) % total;
+    return [left, activeIndex, right];
+  }, [activeIndex, total]);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % total);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [total]);
+
+  const visible = getVisibleIndices();
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8 }}
+      className="mb-16"
+    >
+      <div className="flex justify-center items-end gap-4 md:gap-8">
+        <AnimatePresence mode="popLayout">
+          {visible.map((idx, pos) => {
+            const screen = phoneScreens[idx];
+            const isCenter = pos === 1;
+            return (
+              <motion.div
+                key={idx}
+                layout
+                initial={{ opacity: 0, scale: 0.85 }}
+                animate={{
+                  opacity: isCenter ? 1 : 0.5,
+                  scale: isCenter ? 1 : 0.85,
+                  y: isCenter ? 0 : 20,
+                }}
+                exit={{ opacity: 0, scale: 0.85 }}
+                transition={{ duration: 0.5, ease: "easeInOut" }}
+                className={`relative flex-shrink-0 cursor-pointer ${
+                  isCenter
+                    ? "w-[200px] md:w-[260px] z-10"
+                    : "w-[160px] md:w-[220px] z-0 hidden md:block"
+                }`}
+                onClick={() => setActiveIndex(idx)}
+                data-testid={`phone-screen-${idx}`}
+              >
+                <PhoneFrame src={screen.src} alt={screen.label} />
+              </motion.div>
+            );
+          })}
+        </AnimatePresence>
+      </div>
+
+      <div className="flex justify-center items-center gap-4 mt-8">
+        <button
+          onClick={() => setActiveIndex((prev) => (prev - 1 + total) % total)}
+          className="w-8 h-8 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-white/40 hover:text-white/70 transition-colors"
+          data-testid="button-phone-prev"
+          aria-label="Previous screen"
+        >
+          <ArrowRight className="h-3.5 w-3.5 rotate-180" />
+        </button>
+
+        <div className="flex items-center gap-1.5">
+          {phoneScreens.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setActiveIndex(i)}
+              className={`rounded-full transition-all duration-300 ${
+                i === activeIndex
+                  ? "w-6 h-1.5 bg-white/60"
+                  : "w-1.5 h-1.5 bg-white/20 hover:bg-white/30"
+              }`}
+              data-testid={`dot-phone-${i}`}
+              aria-label={`Go to ${phoneScreens[i].label}`}
+            />
+          ))}
+        </div>
+
+        <button
+          onClick={() => setActiveIndex((prev) => (prev + 1) % total)}
+          className="w-8 h-8 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-white/40 hover:text-white/70 transition-colors"
+          data-testid="button-phone-next"
+          aria-label="Next screen"
+        >
+          <ArrowRight className="h-3.5 w-3.5" />
+        </button>
+      </div>
+
+      <p className="text-center text-xs text-white/30 mt-4">
+        {phoneScreens[activeIndex].label}
+      </p>
+    </motion.div>
+  );
+}
 
 export default function Eli() {
   usePageMeta({
@@ -382,124 +521,7 @@ export default function Eli() {
             </motion.p>
           </motion.div>
 
-          <div className="flex justify-center gap-6 md:gap-10 mb-16">
-            <motion.div
-              initial={{ opacity: 0, y: 40, rotate: -2 }}
-              whileInView={{ opacity: 1, y: 0, rotate: -2 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="relative w-[240px] md:w-[280px] flex-shrink-0"
-            >
-              <div className="relative rounded-[2.5rem] border-[6px] border-white/15 bg-black overflow-hidden shadow-2xl shadow-black/50">
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-5 bg-black rounded-b-2xl z-20" />
-                <div className="aspect-[9/19.5] overflow-hidden">
-                  <img
-                    src={eliDashboardImg}
-                    alt="Eli Dashboard"
-                    className="w-full h-full object-cover object-top"
-                    data-testid="img-eli-phone-1"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
-                </div>
-              </div>
-              <div className="mt-4 text-center">
-                <span className="text-xs text-white/30">Eli Dashboard</span>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 40, rotate: 2 }}
-              whileInView={{ opacity: 1, y: 0, rotate: 2 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.15 }}
-              className="relative w-[240px] md:w-[280px] flex-shrink-0"
-            >
-              <div className="relative rounded-[2.5rem] border-[6px] border-white/15 bg-black overflow-hidden shadow-2xl shadow-black/50">
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-5 bg-black rounded-b-2xl z-20" />
-                <div className="aspect-[9/19.5] overflow-hidden bg-[#0a0f14] p-3 pt-8 text-left" data-testid="img-eli-phone-2">
-                  <div className="flex items-center gap-1.5 mb-3">
-                    <div className="w-4 h-4 rounded-full bg-[#635BFF] flex items-center justify-center">
-                      <span className="text-[5px] font-bold text-white">EP</span>
-                    </div>
-                    <span className="text-[7px] font-medium text-white/80">Eli Perform</span>
-                    <span className="text-[6px] text-white/30 ml-auto">Oscar Piastri</span>
-                  </div>
-
-                  <div className="rounded-lg bg-white/5 border border-white/10 p-2 mb-2">
-                    <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-[6px] uppercase tracking-wider text-white/40">Motor Racing Targets</span>
-                      <span className="text-[5px] px-1 py-0.5 rounded bg-emerald-500/20 text-emerald-400">On Track</span>
-                    </div>
-                    <div className="space-y-1.5">
-                      {[
-                        { label: "Race Pace", value: "1:18.4", target: "1:18.0", pct: 92, color: "bg-emerald-400" },
-                        { label: "Qualifying", value: "P3", target: "Top 5", pct: 100, color: "bg-emerald-400" },
-                        { label: "Tyre Mgmt", value: "87%", target: "85%", pct: 95, color: "bg-emerald-400" },
-                        { label: "Reaction Time", value: "0.28s", target: "0.25s", pct: 78, color: "bg-amber-400" },
-                        { label: "Consistency", value: "79%", target: "90%", pct: 68, color: "bg-amber-400" },
-                      ].map((t) => (
-                        <div key={t.label}>
-                          <div className="flex justify-between mb-0.5">
-                            <span className="text-[6px] text-white/60">{t.label}</span>
-                            <span className="text-[6px] text-white/80 font-medium">{t.value} <span className="text-white/30">/ {t.target}</span></span>
-                          </div>
-                          <div className="h-1 rounded-full bg-white/10 overflow-hidden">
-                            <div className={`h-full rounded-full ${t.color}`} style={{ width: `${t.pct}%` }} />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="rounded-lg bg-white/5 border border-white/10 p-2 mb-2">
-                    <span className="text-[6px] uppercase tracking-wider text-white/40 block mb-1.5">Session Readiness</span>
-                    <div className="grid grid-cols-3 gap-1.5">
-                      {[
-                        { label: "Physical", score: "85", color: "text-emerald-400", ring: "border-emerald-400/60" },
-                        { label: "Mental", score: "78", color: "text-amber-400", ring: "border-amber-400/60" },
-                        { label: "Recovery", score: "91", color: "text-emerald-400", ring: "border-emerald-400/60" },
-                      ].map((s) => (
-                        <div key={s.label} className="flex flex-col items-center">
-                          <div className={`w-7 h-7 rounded-full border-2 ${s.ring} flex items-center justify-center mb-0.5`}>
-                            <span className={`text-[7px] font-bold ${s.color}`}>{s.score}</span>
-                          </div>
-                          <span className="text-[5px] text-white/40">{s.label}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="rounded-lg bg-white/5 border border-white/10 p-2 mb-2">
-                    <span className="text-[6px] uppercase tracking-wider text-white/40 block mb-1">Recent Sessions</span>
-                    {[
-                      { session: "FP2 — Bahrain", time: "1:18.42", delta: "-0.3s", pos: "P2" },
-                      { session: "FP1 — Bahrain", time: "1:19.01", delta: "-0.1s", pos: "P4" },
-                      { session: "Qualifying — Jeddah", time: "1:27.88", delta: "+0.2s", pos: "P5" },
-                    ].map((s) => (
-                      <div key={s.session} className="flex items-center justify-between py-1 border-t border-white/5 first:border-0">
-                        <div>
-                          <span className="text-[6px] text-white/70 block">{s.session}</span>
-                          <span className="text-[5px] text-white/30">{s.time}</span>
-                        </div>
-                        <div className="text-right">
-                          <span className={`text-[6px] font-medium ${s.delta.startsWith("-") ? "text-emerald-400" : "text-rose-400"}`}>{s.delta}</span>
-                          <span className="text-[6px] text-white/50 block">{s.pos}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="rounded-lg bg-[#635BFF]/10 border border-[#635BFF]/20 p-2">
-                    <span className="text-[6px] text-[#635BFF] font-medium block mb-0.5">AI Insight</span>
-                    <span className="text-[5px] text-white/50 leading-relaxed block">Reaction time trending 12% slower post-break. Recommend simulator sessions to rebuild reflex baseline before next GP.</span>
-                  </div>
-                </div>
-              </div>
-              <div className="mt-4 text-center">
-                <span className="text-xs text-white/30">Eli Perform — Targets</span>
-              </div>
-            </motion.div>
-          </div>
+          <PhoneCarousel />
 
           <motion.div
             initial={{ opacity: 0 }}
