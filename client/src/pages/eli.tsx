@@ -2495,7 +2495,7 @@ export default function Eli() {
               Scale from self to system.
             </motion.h2>
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-white/50 max-w-xl mx-auto" data-testid="text-products-description">
-              One platform, three levels of intelligence. Start with you, extend to your team, transform your organisation.
+              One platform, three levels of intelligence. Start with you, extend to your team, transform your enterprise.
             </motion.p>
           </motion.div>
 
