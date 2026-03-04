@@ -578,6 +578,120 @@ function KnowledgeGraph() {
   );
 }
 
+const redAlertIds = new Set(["performance", "medical", "recovery"]);
+
+function ProductKnowledgeGraph() {
+  const allNodes: { id: string; x: number; y: number; r: number; color: string; label: string; isCat: boolean }[] = [];
+  const allEdges: { x1: number; y1: number; x2: number; y2: number; color: string; pulse?: boolean; alert?: boolean }[] = [];
+
+  allNodes.push({ ...graphData.center, isCat: false });
+
+  graphData.categories.forEach((cat) => {
+    allNodes.push({ id: cat.id, x: cat.x, y: cat.y, r: cat.r, color: cat.color, label: cat.label, isCat: true });
+    allEdges.push({ x1: cat.x, y1: cat.y, x2: graphData.center.x, y2: graphData.center.y, color: cat.color, pulse: pulsingIds.has(cat.id), alert: redAlertIds.has(cat.id) });
+
+    cat.subs.forEach((sub) => {
+      allNodes.push({ id: sub.id, x: sub.x, y: sub.y, r: 6, color: cat.color, label: sub.label, isCat: false });
+      allEdges.push({ x1: sub.x, y1: sub.y, x2: cat.x, y2: cat.y, color: cat.color, alert: redAlertIds.has(cat.id) });
+    });
+
+    cat.subs.forEach((sub, i) => {
+      if (i < cat.subs.length - 1) {
+        const next = cat.subs[i + 1];
+        allEdges.push({ x1: sub.x, y1: sub.y, x2: next.x, y2: next.y, color: cat.color, alert: redAlertIds.has(cat.id) });
+      }
+    });
+  });
+
+  graphData.categories.forEach((cat, i) => {
+    const neighbors = [
+      graphData.categories[(i + 1) % graphData.categories.length],
+      graphData.categories[(i + 2) % graphData.categories.length],
+    ];
+    neighbors.forEach((n) => {
+      allEdges.push({ x1: cat.x, y1: cat.y, x2: n.x, y2: n.y, color: "white" });
+    });
+    cat.subs.slice(0, 2).forEach((sub) => {
+      neighbors.forEach((n) => {
+        if (n.subs.length > 0) {
+          const target = n.subs[Math.floor(Math.random() * Math.min(2, n.subs.length))];
+          allEdges.push({ x1: sub.x, y1: sub.y, x2: target.x, y2: target.y, color: "white" });
+        }
+      });
+    });
+  });
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: 40 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8, delay: 0.2 }}
+      className="relative w-full aspect-[5/4]"
+    >
+      <svg viewBox="0 0 1000 800" className="w-full h-full">
+        <style>{`
+          @keyframes heartbeat-line {
+            0%, 100% { stroke-opacity: 0.15; stroke-width: 0.5; }
+            15% { stroke-opacity: 0.7; stroke-width: 1.8; }
+            30% { stroke-opacity: 0.3; stroke-width: 0.8; }
+            45% { stroke-opacity: 0.6; stroke-width: 1.4; }
+            60% { stroke-opacity: 0.15; stroke-width: 0.5; }
+          }
+          @keyframes red-flash {
+            0%, 100% { stroke: currentColor; fill-opacity: 0.12; }
+            50% { stroke: #EF4444; fill-opacity: 0.25; }
+          }
+          @keyframes red-pulse-ring {
+            0% { r: 0; opacity: 0.6; }
+            100% { r: 50; opacity: 0; }
+          }
+        `}</style>
+        {allEdges.map((e, i) => (
+          <line
+            key={i}
+            x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2}
+            stroke={e.alert ? "#EF4444" : e.color}
+            strokeWidth={e.pulse ? 1.2 : (e.color === "white" ? 0.3 : 0.5)}
+            strokeOpacity={e.alert ? 0.35 : (e.pulse ? 0.5 : (e.color === "white" ? 0.06 : 0.15))}
+            style={e.pulse ? { animation: `heartbeat-line 2.5s ease-in-out infinite`, animationDelay: `${i * 0.3}s` } : undefined}
+          />
+        ))}
+
+        <circle cx={graphData.center.x} cy={graphData.center.y} r={graphData.center.r + 8} fill={graphData.center.color} fillOpacity={0.06} />
+        <circle cx={graphData.center.x} cy={graphData.center.y} r={graphData.center.r} fill={graphData.center.color} fillOpacity={0.15} stroke={graphData.center.color} strokeWidth={1} strokeOpacity={0.4} />
+        <text x={graphData.center.x} y={graphData.center.y + 1} textAnchor="middle" dominantBaseline="middle" fill="white" fontSize={16} fontWeight={700}>Eli</text>
+        <text x={graphData.center.x} y={graphData.center.y + 14} textAnchor="middle" dominantBaseline="middle" fill="white" fillOpacity={0.3} fontSize={5} letterSpacing={2}>KNOWLEDGE GRAPH</text>
+
+        {graphData.categories.map((cat) => {
+          const isAlert = redAlertIds.has(cat.id);
+          return (
+            <g key={cat.id}>
+              {isAlert && (
+                <>
+                  <circle cx={cat.x} cy={cat.y} r={cat.r + 5} fill="none" stroke="#EF4444" strokeWidth={1.5} strokeOpacity={0.6} style={{ animation: "red-flash 1.5s ease-in-out infinite" }} />
+                  <circle cx={cat.x} cy={cat.y} fill="none" stroke="#EF4444" strokeWidth={1} style={{ animation: "red-pulse-ring 2s ease-out infinite" } as any} />
+                </>
+              )}
+              <circle cx={cat.x} cy={cat.y} r={cat.r + 5} fill={isAlert ? "#EF4444" : cat.color} fillOpacity={isAlert ? 0.08 : 0.05} />
+              <circle cx={cat.x} cy={cat.y} r={cat.r} fill={isAlert ? "#EF4444" : cat.color} fillOpacity={isAlert ? 0.2 : 0.12} stroke={isAlert ? "#EF4444" : cat.color} strokeWidth={isAlert ? 1.2 : 0.8} strokeOpacity={isAlert ? 0.7 : 0.35} />
+              <text x={cat.x} y={cat.y + 1} textAnchor="middle" dominantBaseline="middle" fill={isAlert ? "#FCA5A5" : "white"} fontSize={8} fontWeight={600}>{cat.label}</text>
+
+              {cat.subs.map((sub) => (
+                <g key={sub.id}>
+                  <circle cx={sub.x} cy={sub.y} r={6} fill={isAlert ? "#EF4444" : cat.color} fillOpacity={isAlert ? 0.15 : 0.1} stroke={isAlert ? "#EF4444" : cat.color} strokeWidth={0.4} strokeOpacity={isAlert ? 0.4 : 0.25} />
+                  <circle cx={sub.x} cy={sub.y} r={3} fill={isAlert ? "#EF4444" : cat.color} fillOpacity={isAlert ? 0.5 : 0.3} />
+                  <text x={sub.x} y={sub.y + 11} textAnchor="middle" dominantBaseline="middle" fill="white" fillOpacity={0.35} fontSize={4.5}>{sub.label}</text>
+                </g>
+              ))}
+            </g>
+          );
+        })}
+      </svg>
+    </motion.div>
+  );
+}
+
 const agentData = [
   {
     id: "prediction",
@@ -2387,49 +2501,7 @@ export default function Eli() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <StackedPhones />
-
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="relative"
-            >
-              <div className="relative rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden">
-                <img
-                  src={predictionGraphImg}
-                  alt="Performance Prediction Graph"
-                  className="w-full h-auto opacity-80"
-                />
-
-                <div className="absolute top-[22%] left-[18%] w-4 h-4 rounded-full bg-red-500/80 animate-pulse shadow-[0_0_12px_4px_rgba(239,68,68,0.5)]" />
-                <div className="absolute top-[22%] left-[18%] w-8 h-8 -translate-x-2 -translate-y-2 rounded-full bg-red-500/20 animate-ping" style={{ animationDuration: "2s" }} />
-
-                <div className="absolute top-[48%] left-[52%] w-4 h-4 rounded-full bg-red-500/80 animate-pulse shadow-[0_0_12px_4px_rgba(239,68,68,0.5)]" style={{ animationDelay: "0.7s" }} />
-                <div className="absolute top-[48%] left-[52%] w-8 h-8 -translate-x-2 -translate-y-2 rounded-full bg-red-500/20 animate-ping" style={{ animationDuration: "2s", animationDelay: "0.7s" }} />
-
-                <div className="absolute top-[65%] left-[78%] w-4 h-4 rounded-full bg-red-500/80 animate-pulse shadow-[0_0_12px_4px_rgba(239,68,68,0.5)]" style={{ animationDelay: "1.4s" }} />
-                <div className="absolute top-[65%] left-[78%] w-8 h-8 -translate-x-2 -translate-y-2 rounded-full bg-red-500/20 animate-ping" style={{ animationDuration: "2s", animationDelay: "1.4s" }} />
-              </div>
-
-              <svg className="absolute -right-4 sm:-right-8 top-0 bottom-0 w-24 sm:w-32 h-full" viewBox="0 0 120 400" fill="none" preserveAspectRatio="xMidYMid meet">
-                <line x1="0" y1="88" x2="60" y2="60" stroke="rgba(239,68,68,0.3)" strokeWidth="1" strokeDasharray="4 4" />
-                <line x1="0" y1="192" x2="60" y2="200" stroke="rgba(239,68,68,0.3)" strokeWidth="1" strokeDasharray="4 4" />
-                <line x1="0" y1="260" x2="60" y2="340" stroke="rgba(239,68,68,0.3)" strokeWidth="1" strokeDasharray="4 4" />
-
-                <circle cx="80" cy="56" r="16" fill="rgba(255,255,255,0.05)" stroke="rgba(239,68,68,0.4)" strokeWidth="1" />
-                <text x="80" y="52" textAnchor="middle" fill="rgba(255,255,255,0.7)" fontSize="14">👤</text>
-                <text x="80" y="78" textAnchor="middle" fill="rgba(255,255,255,0.4)" fontSize="8" fontFamily="system-ui">At Risk</text>
-
-                <circle cx="80" cy="196" r="16" fill="rgba(255,255,255,0.05)" stroke="rgba(239,68,68,0.4)" strokeWidth="1" />
-                <text x="80" y="192" textAnchor="middle" fill="rgba(255,255,255,0.7)" fontSize="14">👤</text>
-                <text x="80" y="218" textAnchor="middle" fill="rgba(255,255,255,0.4)" fontSize="8" fontFamily="system-ui">Declining</text>
-
-                <circle cx="80" cy="336" r="16" fill="rgba(255,255,255,0.05)" stroke="rgba(239,68,68,0.4)" strokeWidth="1" />
-                <text x="80" y="332" textAnchor="middle" fill="rgba(255,255,255,0.7)" fontSize="14">👤</text>
-                <text x="80" y="358" textAnchor="middle" fill="rgba(255,255,255,0.4)" fontSize="8" fontFamily="system-ui">Burnout</text>
-              </svg>
-            </motion.div>
+            <ProductKnowledgeGraph />
           </div>
         </div>
       </section>
