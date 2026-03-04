@@ -1703,6 +1703,87 @@ export default function Eli() {
         </div>
       </section>
 
+      <section className="relative py-20 sm:py-32 md:py-40" data-testid="section-eli-product">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#635BFF]/5 rounded-full blur-[150px]" />
+        </div>
+
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={stagger}
+            className="text-center mb-16"
+          >
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
+              The Platform
+            </motion.p>
+            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
+              Every signal. Every source. One view.
+            </motion.h2>
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-white/50 max-w-none w-full leading-relaxed" data-testid="text-platform-description">
+              Eli connects wearables, diagnostics, sentiment, performance targets, and compliance data into a single intelligence layer — so you see the complete picture, instantly.
+            </motion.p>
+          </motion.div>
+
+          <PhoneCarousel />
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="flex flex-wrap justify-center gap-3 md:gap-4"
+          >
+            {capabilities.map((cap, i) => (
+              <motion.div
+                key={cap.label}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.05 * i }}
+                className="flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03]"
+                data-testid={`pill-capability-${cap.label.toLowerCase()}`}
+              >
+                <cap.icon className="h-3.5 w-3.5 text-white/50" />
+                <span className="text-xs text-white/60 font-medium">{cap.label}</span>
+              </motion.div>
+            ))}
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            className="flex flex-col items-center mt-16"
+          >
+            <div className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#635BFF]/30 bg-[#635BFF]/10 mb-6">
+              <img src={agentEli} alt="Eli" className="w-5 h-5 rounded-full object-cover" />
+              <span className="text-sm font-semibold text-white">AI Engine</span>
+              <span className="text-xs text-white/40 ml-1">: Let Eli do the work for you</span>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-2 max-w-2xl" data-testid="platform-agent-pills">
+              {agentData.map((agent) => {
+                const Icon = agent.icon;
+                return (
+                  <div
+                    key={agent.id}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.03]"
+                  >
+                    <img src={agent.avatar} alt={agent.name} className="w-4 h-4 rounded-full object-cover" />
+                    <span className="text-xs text-white/50">{agent.name}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       <section className="relative py-20 sm:py-32 md:py-40 overflow-hidden" data-testid="section-eli-solution">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
@@ -1950,87 +2031,6 @@ export default function Eli() {
           >
             The name Eli (feminine) meaning "height," "ascended" — a name rooted in spiritual elevation and lofty aspiration. It represents the act of climbing higher, an exalted spirit reaching its peak. That is what Eli does: it lifts every signal, every insight, to its highest possible form.
           </motion.p>
-        </div>
-      </section>
-
-      <section className="relative py-20 sm:py-32 md:py-40" data-testid="section-eli-product">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#635BFF]/5 rounded-full blur-[150px]" />
-        </div>
-
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={stagger}
-            className="text-center mb-16"
-          >
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
-              The Platform
-            </motion.p>
-            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
-              Every signal. Every source. One view.
-            </motion.h2>
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-white/50 max-w-none w-full leading-relaxed" data-testid="text-platform-description">
-              Eli connects wearables, diagnostics, sentiment, performance targets, and compliance data into a single intelligence layer — so you see the complete picture, instantly.
-            </motion.p>
-          </motion.div>
-
-          <PhoneCarousel />
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="flex flex-wrap justify-center gap-3 md:gap-4"
-          >
-            {capabilities.map((cap, i) => (
-              <motion.div
-                key={cap.label}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 0.05 * i }}
-                className="flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03]"
-                data-testid={`pill-capability-${cap.label.toLowerCase()}`}
-              >
-                <cap.icon className="h-3.5 w-3.5 text-white/50" />
-                <span className="text-xs text-white/60 font-medium">{cap.label}</span>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="flex flex-col items-center mt-16"
-          >
-            <div className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#635BFF]/30 bg-[#635BFF]/10 mb-6">
-              <img src={agentEli} alt="Eli" className="w-5 h-5 rounded-full object-cover" />
-              <span className="text-sm font-semibold text-white">AI Engine</span>
-              <span className="text-xs text-white/40 ml-1">: Let Eli do the work for you</span>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-center gap-2 max-w-2xl" data-testid="platform-agent-pills">
-              {agentData.map((agent) => {
-                const Icon = agent.icon;
-                return (
-                  <div
-                    key={agent.id}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.03]"
-                  >
-                    <img src={agent.avatar} alt={agent.name} className="w-4 h-4 rounded-full object-cover" />
-                    <span className="text-xs text-white/50">{agent.name}</span>
-                  </div>
-                );
-              })}
-            </div>
-          </motion.div>
         </div>
       </section>
 
