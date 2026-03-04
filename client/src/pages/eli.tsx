@@ -1375,7 +1375,7 @@ function EliCTASection() {
         </div>
       </div>
 
-      <div className="mt-16 sm:mt-32 md:mt-40 mb-16 sm:mb-32 md:mb-40 overflow-hidden pointer-events-none">
+      <div className="mt-16 sm:mt-32 md:mt-40 mb-8 sm:mb-12 overflow-hidden pointer-events-none">
         <div className="flex animate-marquee" data-testid="marquee-logos">
           {[...Array(2)].map((_, setIdx) => (
             <div key={setIdx} className="flex items-end gap-0 flex-shrink-0">
@@ -1386,6 +1386,31 @@ function EliCTASection() {
                   </div>
                   <span className="text-white/20 text-[9px] md:text-[10px] font-medium tracking-[0.15em] uppercase whitespace-nowrap">
                     {partner.name}
+                  </span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mb-16 sm:mb-32 md:mb-40 overflow-hidden pointer-events-none">
+        <div className="flex animate-marquee-reverse" data-testid="marquee-accreditations">
+          {[...Array(2)].map((_, setIdx) => (
+            <div key={setIdx} className="flex items-center gap-0 flex-shrink-0">
+              {[
+                "ISO 13485 — Medical device quality management",
+                "ISO 9001 — Quality and operational standards",
+                "ISO 27001 — Information security and data protection",
+                "ARTG (Australia) — TGA listed Class IIb medical device",
+                "MEDSAFE (New Zealand) — Approved for clinical use",
+                "CE Mark (Europe) — EU health and safety compliance",
+                "FDA (United States) — currently processing approval",
+              ].map((cert, i) => (
+                <div key={`${setIdx}-${i}`} className="flex items-center gap-2 flex-shrink-0 mx-2 md:mx-4 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03]">
+                  <CheckCircle className="w-3.5 h-3.5 text-[#6B8DD6] flex-shrink-0" />
+                  <span className="text-white/20 text-[9px] md:text-[10px] font-medium tracking-[0.15em] uppercase whitespace-nowrap">
+                    {cert}
                   </span>
                 </div>
               ))}
