@@ -627,9 +627,9 @@ function ProductKnowledgeGraph() {
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.8, delay: 0.2 }}
-      className="relative w-full h-[420px] sm:h-[500px] md:h-[580px]"
+      className="relative w-full h-[580px] sm:h-[640px] md:h-[720px] overflow-visible"
     >
-      <svg viewBox="-50 -20 1100 840" className="w-full h-full" preserveAspectRatio="xMidYMid meet">
+      <svg viewBox="100 50 800 700" className="w-full h-full" preserveAspectRatio="xMidYMid meet">
         <style>{`
           @keyframes heartbeat-line {
             0%, 100% { stroke-opacity: 0.15; stroke-width: 0.5; }
