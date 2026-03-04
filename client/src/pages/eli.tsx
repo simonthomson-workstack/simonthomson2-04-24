@@ -2385,7 +2385,52 @@ export default function Eli() {
             </motion.p>
           </motion.div>
 
-          <StackedPhones />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <StackedPhones />
+
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="relative"
+            >
+              <div className="relative rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden">
+                <img
+                  src={predictionGraphImg}
+                  alt="Performance Prediction Graph"
+                  className="w-full h-auto opacity-80"
+                />
+
+                <div className="absolute top-[22%] left-[18%] w-4 h-4 rounded-full bg-red-500/80 animate-pulse shadow-[0_0_12px_4px_rgba(239,68,68,0.5)]" />
+                <div className="absolute top-[22%] left-[18%] w-8 h-8 -translate-x-2 -translate-y-2 rounded-full bg-red-500/20 animate-ping" style={{ animationDuration: "2s" }} />
+
+                <div className="absolute top-[48%] left-[52%] w-4 h-4 rounded-full bg-red-500/80 animate-pulse shadow-[0_0_12px_4px_rgba(239,68,68,0.5)]" style={{ animationDelay: "0.7s" }} />
+                <div className="absolute top-[48%] left-[52%] w-8 h-8 -translate-x-2 -translate-y-2 rounded-full bg-red-500/20 animate-ping" style={{ animationDuration: "2s", animationDelay: "0.7s" }} />
+
+                <div className="absolute top-[65%] left-[78%] w-4 h-4 rounded-full bg-red-500/80 animate-pulse shadow-[0_0_12px_4px_rgba(239,68,68,0.5)]" style={{ animationDelay: "1.4s" }} />
+                <div className="absolute top-[65%] left-[78%] w-8 h-8 -translate-x-2 -translate-y-2 rounded-full bg-red-500/20 animate-ping" style={{ animationDuration: "2s", animationDelay: "1.4s" }} />
+              </div>
+
+              <svg className="absolute -right-4 sm:-right-8 top-0 bottom-0 w-24 sm:w-32 h-full" viewBox="0 0 120 400" fill="none" preserveAspectRatio="xMidYMid meet">
+                <line x1="0" y1="88" x2="60" y2="60" stroke="rgba(239,68,68,0.3)" strokeWidth="1" strokeDasharray="4 4" />
+                <line x1="0" y1="192" x2="60" y2="200" stroke="rgba(239,68,68,0.3)" strokeWidth="1" strokeDasharray="4 4" />
+                <line x1="0" y1="260" x2="60" y2="340" stroke="rgba(239,68,68,0.3)" strokeWidth="1" strokeDasharray="4 4" />
+
+                <circle cx="80" cy="56" r="16" fill="rgba(255,255,255,0.05)" stroke="rgba(239,68,68,0.4)" strokeWidth="1" />
+                <text x="80" y="52" textAnchor="middle" fill="rgba(255,255,255,0.7)" fontSize="14">👤</text>
+                <text x="80" y="78" textAnchor="middle" fill="rgba(255,255,255,0.4)" fontSize="8" fontFamily="system-ui">At Risk</text>
+
+                <circle cx="80" cy="196" r="16" fill="rgba(255,255,255,0.05)" stroke="rgba(239,68,68,0.4)" strokeWidth="1" />
+                <text x="80" y="192" textAnchor="middle" fill="rgba(255,255,255,0.7)" fontSize="14">👤</text>
+                <text x="80" y="218" textAnchor="middle" fill="rgba(255,255,255,0.4)" fontSize="8" fontFamily="system-ui">Declining</text>
+
+                <circle cx="80" cy="336" r="16" fill="rgba(255,255,255,0.05)" stroke="rgba(239,68,68,0.4)" strokeWidth="1" />
+                <text x="80" y="332" textAnchor="middle" fill="rgba(255,255,255,0.7)" fontSize="14">👤</text>
+                <text x="80" y="358" textAnchor="middle" fill="rgba(255,255,255,0.4)" fontSize="8" fontFamily="system-ui">Burnout</text>
+              </svg>
+            </motion.div>
+          </div>
         </div>
       </section>
 
