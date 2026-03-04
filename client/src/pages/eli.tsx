@@ -225,8 +225,8 @@ function StackedPhones() {
               className="absolute"
               style={{
                 zIndex: i + 1,
-                top: `${reverseIdx * 25}px`,
-                left: `${reverseIdx * 35}px`,
+                top: `${reverseIdx * 15}px`,
+                left: `${reverseIdx * 20}px`,
                 filter: i < total - 1 ? `brightness(${0.55 + (i / total) * 0.45})` : "none",
                 transform: `scale(${0.85 + (i / total) * 0.15})`,
               }}
@@ -2507,7 +2507,7 @@ export default function Eli() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="flex flex-col justify-center h-[420px] sm:h-[500px] md:h-[580px] pl-4 lg:pl-8"
+              className="flex flex-col justify-center h-auto lg:h-[580px] pl-0 lg:pl-8"
             >
               <ol className="space-y-10">
                 <li className="flex items-start gap-5">
