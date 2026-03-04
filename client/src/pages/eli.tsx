@@ -1191,14 +1191,22 @@ function EliAccessGate({ onUnlock }: { onUnlock: () => void }) {
   };
 
   return (
-    <div className="min-h-screen bg-black flex items-center justify-center px-4">
+    <div className="min-h-screen bg-black flex items-center justify-center px-4 relative overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#635BFF]/8 rounded-full blur-[120px]" />
+        <div className="absolute top-1/3 left-1/4 w-[400px] h-[400px] bg-[#3EA8AE]/6 rounded-full blur-[100px]" />
+        <div className="absolute bottom-1/3 right-1/4 w-[300px] h-[300px] bg-[#6B8DD6]/6 rounded-full blur-[100px]" />
+      </div>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="w-full max-w-2xl text-center"
+        className="relative z-10 w-full max-w-2xl text-center"
       >
-        <h1 className="text-5xl sm:text-6xl font-bold text-white mb-2" data-testid="text-gate-title">Eli</h1>
+        <h1 className="text-5xl sm:text-7xl md:text-9xl font-bold tracking-tight mb-6" data-testid="text-gate-title">
+          <span className="bg-gradient-to-r from-white via-white to-white/60 bg-clip-text text-transparent">Eli</span>
+        </h1>
+        <p className="text-lg sm:text-xl md:text-2xl font-medium text-white/80 mb-4 tracking-tight">Connected data. Instant insight. Peak performance.</p>
         <p className="text-white/30 text-sm mb-10">Enter your access code to continue</p>
 
         <form onSubmit={handleSubmit} className="flex items-center gap-3">
