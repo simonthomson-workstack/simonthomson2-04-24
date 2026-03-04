@@ -627,9 +627,9 @@ function ProductKnowledgeGraph() {
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.8, delay: 0.2 }}
-      className="relative w-full aspect-[5/4]"
+      className="relative w-full h-full flex items-center"
     >
-      <svg viewBox="0 0 1000 800" className="w-full h-full">
+      <svg viewBox="0 0 1000 800" className="w-full h-full" preserveAspectRatio="xMidYMid meet">
         <style>{`
           @keyframes heartbeat-line {
             0%, 100% { stroke-opacity: 0.15; stroke-width: 0.5; }
@@ -2499,7 +2499,7 @@ export default function Eli() {
             </motion.p>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
             <StackedPhones />
             <ProductKnowledgeGraph />
           </div>
