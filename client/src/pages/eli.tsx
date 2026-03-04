@@ -1156,7 +1156,7 @@ type AccessLogEntry = {
   accessedAt: Date | null;
 };
 
-function EliAccessGate({ onUnlock }: { onUnlock: () => void }) {
+function EliAccessGate({ onUnlock }: { onUnlock: (isAdmin?: boolean) => void }) {
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
@@ -1179,7 +1179,7 @@ function EliAccessGate({ onUnlock }: { onUnlock: () => void }) {
       const data = await res.json();
       if (data.success && data.token) {
         localStorage.setItem("eli_access_token", data.token);
-        onUnlock();
+        onUnlock(data.isAdmin);
       } else {
         setError(data.error || "Invalid access code");
       }
@@ -1533,7 +1533,7 @@ export default function Eli() {
   if (!isUnlocked) {
     return (
       <>
-        <EliAccessGate onUnlock={() => setIsUnlocked(true)} />
+        <EliAccessGate onUnlock={(isAdmin) => { setIsUnlocked(true); if (isAdmin) setAdminOpen(true); }} />
         <button
           onClick={() => setAdminOpen(true)}
           className="fixed top-4 right-4 z-50 text-white/10 hover:text-white/30 transition-colors"

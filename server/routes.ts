@@ -294,7 +294,7 @@ export async function registerRoutes(
       });
 
       const token = generateEliToken(email);
-      res.json({ success: true, token });
+      res.json({ success: true, token, isAdmin: accessCode.label === "Admin" });
     } catch (error) {
       console.error("Eli access error:", error);
       res.status(500).json({ success: false, error: "Internal server error" });
