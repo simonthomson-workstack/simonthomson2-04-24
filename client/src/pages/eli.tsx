@@ -2537,68 +2537,40 @@ export default function Eli() {
             </motion.p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-            {products.map((product, idx) => {
-              const ProductIcon = product.icon;
-              return (
-                <motion.div
-                  key={product.tier}
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, delay: idx * 0.15 }}
-                  className="rounded-md border border-white/10 bg-white/[0.02] flex flex-col"
-                  data-testid={`card-product-${product.tier.toLowerCase().replace(/\s+/g, '-')}`}
-                >
-                  <div className="relative overflow-hidden rounded-t-md bg-[#0a0f18] flex items-center justify-center" style={{ minHeight: '280px' }}>
-                    {idx === 0 && (
-                      <>
-                        <div className="absolute right-0 top-1/2 -translate-y-1/2 w-32 h-48 rounded-full bg-[#635BFF]/20 blur-3xl animate-pulse-right" />
-                        <div className="relative w-[140px] sm:w-[160px]">
-                          <PhoneFrame src={phoneImg5} alt="Performance screen" />
-                        </div>
-                      </>
-                    )}
-                    {idx === 1 && (
-                      <>
-                        <div className="absolute top-[20%] left-[25%] w-3 h-3 rounded-full bg-[#3EA8AE] animate-pulse-node" style={{ animationDelay: '0s' }} />
-                        <div className="absolute top-[35%] right-[20%] w-2.5 h-2.5 rounded-full bg-[#3EA8AE] animate-pulse-node" style={{ animationDelay: '0.8s' }} />
-                        <div className="absolute bottom-[25%] left-[35%] w-2 h-2 rounded-full bg-[#3EA8AE] animate-pulse-node" style={{ animationDelay: '1.6s' }} />
-                        <div className="absolute top-[55%] right-[35%] w-2.5 h-2.5 rounded-full bg-[#635BFF] animate-pulse-node" style={{ animationDelay: '0.4s' }} />
-                        <div className="absolute bottom-[35%] right-[25%] w-2 h-2 rounded-full bg-[#E879A8] animate-pulse-node" style={{ animationDelay: '1.2s' }} />
-                        <img src={teamNetworkImg} alt="Team network map" className="w-full h-full object-cover" />
-                      </>
-                    )}
-                    {idx === 2 && (
-                      <>
-                        <div className="absolute top-4 right-4 w-24 h-24 rounded-full bg-[#A855F7]/25 blur-2xl animate-pulse-top-right" />
-                        <div className="absolute top-8 right-8 w-12 h-12 rounded-full bg-[#635BFF]/20 blur-xl animate-pulse-top-right" style={{ animationDelay: '1s' }} />
-                        <img src={predictionGraphImg} alt="Prediction graph" className="w-full h-full object-cover" />
-                      </>
-                    )}
-                  </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+            <StackedPhones />
 
-                  <div className="p-6 flex flex-col flex-1">
-                    <div className="flex items-center gap-3 mb-3">
-                      <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
-                        <ProductIcon className="w-4 h-4 text-white/60" />
-                      </div>
-                      <span className="text-xs uppercase tracking-[0.15em] text-white/40 font-medium">{product.tier}</span>
-                    </div>
-                    <h3 className="text-lg sm:text-xl font-semibold text-white mb-2" data-testid={`text-product-headline-${idx}`}>{product.headline}</h3>
-                    <p className="text-sm text-white/40 leading-relaxed mb-5">{product.description}</p>
-                    <ul className="space-y-2 mt-auto">
-                      {product.features.map((feature, fi) => (
-                        <li key={fi} className="flex items-start gap-2 text-sm text-white/50">
-                          <CheckCircle className="w-3.5 h-3.5 text-[#635BFF]/60 mt-0.5 flex-shrink-0" />
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="flex flex-col justify-center h-auto lg:h-[580px] pl-0 lg:pl-8"
+            >
+              <ol className="space-y-10">
+                <li className="flex items-start gap-5">
+                  <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#635BFF]/15 border border-[#635BFF]/30 flex items-center justify-center text-sm font-bold text-white">1</span>
+                  <div>
+                    <h3 className="text-xl sm:text-2xl font-semibold text-white mb-2">Get Connected</h3>
+                    <p className="text-sm text-white/40 leading-relaxed">Link your data sources, wearables, and diagnostic tools into one unified platform.</p>
                   </div>
-                </motion.div>
-              );
-            })}
+                </li>
+                <li className="flex items-start gap-5">
+                  <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#3EA8AE]/15 border border-[#3EA8AE]/30 flex items-center justify-center text-sm font-bold text-white">2</span>
+                  <div>
+                    <h3 className="text-xl sm:text-2xl font-semibold text-white mb-2">Partner with us to configure the right signals</h3>
+                    <p className="text-sm text-white/40 leading-relaxed">We work with you to identify which data points matter most for your performance goals.</p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-5">
+                  <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#6B8DD6]/15 border border-[#6B8DD6]/30 flex items-center justify-center text-sm font-bold text-white">3</span>
+                  <div>
+                    <h3 className="text-xl sm:text-2xl font-semibold text-white mb-2">Allow us to train your agent to interpret the right recommendation</h3>
+                    <p className="text-sm text-white/40 leading-relaxed">Your personalised AI learns from your unique data to deliver actionable, tailored insights.</p>
+                  </div>
+                </li>
+              </ol>
+            </motion.div>
           </div>
         </div>
       </section>

@@ -122,18 +122,6 @@ export default {
           "0%, 100%": { opacity: "0.4", transform: "scale(1)" },
           "50%": { opacity: "0.8", transform: "scale(1.05)" },
         },
-        "pulse-right": {
-          "0%, 100%": { opacity: "0.2", transform: "translateX(0) scale(1)" },
-          "50%": { opacity: "0.6", transform: "translateX(8px) scale(1.1)" },
-        },
-        "pulse-node": {
-          "0%, 100%": { opacity: "0.3", transform: "scale(1)" },
-          "50%": { opacity: "0.9", transform: "scale(1.6)" },
-        },
-        "pulse-top-right": {
-          "0%, 100%": { opacity: "0.2", transform: "translate(0, 0) scale(1)" },
-          "50%": { opacity: "0.7", transform: "translate(4px, -4px) scale(1.15)" },
-        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -142,9 +130,6 @@ export default {
         "marquee-reverse": "marquee-reverse 35s linear infinite",
         "pulse-glow": "pulse-glow 3s ease-in-out infinite",
         "pulse-soft": "pulse-soft 4s ease-in-out infinite",
-        "pulse-right": "pulse-right 3s ease-in-out infinite",
-        "pulse-node": "pulse-node 2.5s ease-in-out infinite",
-        "pulse-top-right": "pulse-top-right 3.5s ease-in-out infinite",
       },
     },
   },
