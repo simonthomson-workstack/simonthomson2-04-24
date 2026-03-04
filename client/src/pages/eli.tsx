@@ -2055,7 +2055,7 @@ export default function Eli() {
           </Link>
           <button
             onClick={() => setAdminOpen(true)}
-            className="text-white/10 hover:text-white/30 transition-colors"
+            className="text-white/20 hover:text-white/50 transition-colors"
             data-testid="button-admin-key-main"
             aria-label="Admin"
           >
