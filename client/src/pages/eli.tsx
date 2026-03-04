@@ -627,7 +627,7 @@ function ProductKnowledgeGraph() {
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.8, delay: 0.2 }}
-      className="relative w-full h-full flex items-center"
+      className="relative w-full h-[420px] sm:h-[500px] md:h-[580px] flex items-center"
     >
       <svg viewBox="0 0 1000 800" className="w-full h-full" preserveAspectRatio="xMidYMid meet">
         <style>{`
