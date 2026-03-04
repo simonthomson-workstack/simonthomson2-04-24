@@ -4,6 +4,29 @@ import { storage } from "./storage";
 import { insertDemoRequestSchema, insertNewsletterSchema, insertContactSchema, insertEnquirySchema, insertEliWaitlistSchema } from "@shared/schema";
 import nodemailer from "nodemailer";
 import { z } from "zod";
+import { createHmac } from "crypto";
+
+function generateEliToken(email: string): string {
+  const secret = process.env.SESSION_SECRET || process.env.ELI_MASTER_PASSWORD || "eli-fallback-secret";
+  const payload = `${email}:${Date.now()}`;
+  const sig = createHmac("sha256", secret).update(payload).digest("hex").slice(0, 16);
+  return Buffer.from(`${payload}:${sig}`).toString("base64");
+}
+
+function verifyEliToken(token: string): boolean {
+  try {
+    const decoded = Buffer.from(token, "base64").toString();
+    const parts = decoded.split(":");
+    if (parts.length < 3) return false;
+    const sig = parts.pop()!;
+    const payload = parts.join(":");
+    const secret = process.env.SESSION_SECRET || process.env.ELI_MASTER_PASSWORD || "eli-fallback-secret";
+    const expected = createHmac("sha256", secret).update(payload).digest("hex").slice(0, 16);
+    return sig === expected;
+  } catch {
+    return false;
+  }
+}
 
 const ogImageCache = new Map<string, { imageUrl: string | null; fetchedAt: number }>();
 const OG_CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
@@ -243,6 +266,135 @@ export async function registerRoutes(
         console.error("Eli waitlist error:", error);
         res.status(500).json({ success: false, error: "Internal server error" });
       }
+    }
+  });
+
+  // Eli access code verification
+  app.post("/api/eli-access", async (req, res) => {
+    try {
+      const schema = z.object({
+        code: z.string().min(1),
+        email: z.string().email("Invalid email format"),
+      });
+      const parsed = schema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ success: false, error: "Valid email and code are required" });
+      }
+      const { code, email } = parsed.data;
+
+      const accessCode = await storage.getEliAccessCodeByCode(code);
+      if (!accessCode) {
+        return res.json({ success: false, error: "Invalid access code" });
+      }
+
+      await storage.createEliAccessLog({
+        codeId: accessCode.id,
+        codeValue: accessCode.code,
+        email,
+      });
+
+      const token = generateEliToken(email);
+      res.json({ success: true, token });
+    } catch (error) {
+      console.error("Eli access error:", error);
+      res.status(500).json({ success: false, error: "Internal server error" });
+    }
+  });
+
+  // Eli token verification
+  app.post("/api/eli-verify-token", async (req, res) => {
+    const { token } = req.body as { token: string };
+    if (!token || !verifyEliToken(token)) {
+      return res.json({ valid: false });
+    }
+    res.json({ valid: true });
+  });
+
+  // Eli admin - verify master password
+  app.post("/api/eli-admin/verify", async (req, res) => {
+    const { masterPassword } = req.body as { masterPassword: string };
+    const expected = process.env.ELI_MASTER_PASSWORD;
+    if (!expected || masterPassword !== expected) {
+      return res.status(401).json({ success: false, error: "Invalid master password" });
+    }
+    res.json({ success: true });
+  });
+
+  // Middleware to check master password header
+  const requireMasterPassword = (req: any, res: any, next: any) => {
+    const masterPassword = req.headers["x-master-password"] as string;
+    const expected = process.env.ELI_MASTER_PASSWORD;
+    if (!expected || masterPassword !== expected) {
+      return res.status(401).json({ success: false, error: "Unauthorized" });
+    }
+    next();
+  };
+
+  // Eli admin - get all access codes
+  app.get("/api/eli-admin/codes", requireMasterPassword, async (_req, res) => {
+    try {
+      const codes = await storage.getEliAccessCodes();
+      res.json(codes);
+    } catch (error) {
+      console.error("Eli admin codes error:", error);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  });
+
+  // Eli admin - create access code
+  app.post("/api/eli-admin/codes", requireMasterPassword, async (req, res) => {
+    try {
+      const { code, label } = req.body as { code: string; label?: string };
+      if (!code) {
+        return res.status(400).json({ error: "Code is required" });
+      }
+      const accessCode = await storage.createEliAccessCode({ code, label: label || null, isActive: true });
+      res.json(accessCode);
+    } catch (error: any) {
+      console.error("Eli admin create code error:", error);
+      res.status(400).json({ error: error.message || "Failed to create code" });
+    }
+  });
+
+  // Eli admin - update access code
+  app.put("/api/eli-admin/codes/:id", requireMasterPassword, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const updates = req.body as Partial<{ code: string; label: string; isActive: boolean }>;
+      const updated = await storage.updateEliAccessCode(id, updates);
+      if (!updated) {
+        return res.status(404).json({ error: "Code not found" });
+      }
+      res.json(updated);
+    } catch (error) {
+      console.error("Eli admin update code error:", error);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  });
+
+  // Eli admin - delete access code
+  app.delete("/api/eli-admin/codes/:id", requireMasterPassword, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const deleted = await storage.deleteEliAccessCode(id);
+      if (!deleted) {
+        return res.status(404).json({ error: "Code not found" });
+      }
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Eli admin delete code error:", error);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  });
+
+  // Eli admin - get access logs
+  app.get("/api/eli-admin/logs", requireMasterPassword, async (_req, res) => {
+    try {
+      const logs = await storage.getEliAccessLogs();
+      res.json(logs);
+    } catch (error) {
+      console.error("Eli admin logs error:", error);
+      res.status(500).json({ error: "Internal server error" });
     }
   });
 

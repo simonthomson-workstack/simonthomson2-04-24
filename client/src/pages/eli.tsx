@@ -28,6 +28,12 @@ import {
   ChevronUp,
   BookOpen,
   Send,
+  KeyRound,
+  X,
+  Plus,
+  Trash2,
+  Eye,
+  EyeOff,
 } from "lucide-react";
 
 import evedaHubImg from "@assets/Screenshot_2026-03-03_at_12.20.58_pm_1772500897023.png";
@@ -1134,6 +1140,339 @@ function EliCTASection() {
   );
 }
 
+type AccessCode = {
+  id: string;
+  code: string;
+  label: string | null;
+  isActive: boolean | null;
+  createdAt: Date | null;
+};
+
+type AccessLogEntry = {
+  id: string;
+  codeId: string;
+  codeValue: string;
+  email: string;
+  accessedAt: Date | null;
+};
+
+function EliAccessGate({ onUnlock }: { onUnlock: () => void }) {
+  const [email, setEmail] = useState("");
+  const [code, setCode] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    if (!email || !code) {
+      setError("Please enter both email and access code");
+      return;
+    }
+    setLoading(true);
+    try {
+      const res = await fetch("/api/eli-access", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code, email }),
+      });
+      const data = await res.json();
+      if (data.success && data.token) {
+        localStorage.setItem("eli_access_token", data.token);
+        onUnlock();
+      } else {
+        setError(data.error || "Invalid access code");
+      }
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-black flex items-center justify-center px-4">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="w-full max-w-sm text-center"
+      >
+        <h1 className="text-5xl sm:text-6xl font-bold text-white mb-2" data-testid="text-gate-title">Eli</h1>
+        <p className="text-white/30 text-sm mb-10">Enter your access code to continue</p>
+
+        <form onSubmit={handleSubmit} className="space-y-3">
+          <input
+            type="email"
+            placeholder="Email address"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-white/20"
+            data-testid="input-gate-email"
+          />
+          <input
+            type="text"
+            placeholder="Access code"
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+            className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-white/20"
+            data-testid="input-gate-code"
+          />
+          {error && <p className="text-red-400 text-xs" data-testid="text-gate-error">{error}</p>}
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-white/10 hover:bg-white/15 border border-white/10 rounded-lg px-4 py-3 text-white text-sm font-medium transition-colors disabled:opacity-50"
+            data-testid="button-gate-submit"
+          >
+            {loading ? "Verifying..." : "Enter"}
+          </button>
+        </form>
+      </motion.div>
+    </div>
+  );
+}
+
+function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+  const [masterPassword, setMasterPassword] = useState("");
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [authError, setAuthError] = useState("");
+  const [codes, setCodes] = useState<AccessCode[]>([]);
+  const [logs, setLogs] = useState<AccessLogEntry[]>([]);
+  const [newCode, setNewCode] = useState("");
+  const [newLabel, setNewLabel] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [activeTab, setActiveTab] = useState<"codes" | "logs">("codes");
+
+  const headers = { "Content-Type": "application/json", "x-master-password": masterPassword };
+
+  const handleAuth = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthError("");
+    try {
+      const res = await fetch("/api/eli-admin/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ masterPassword }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setIsAuthenticated(true);
+        fetchCodes();
+        fetchLogs();
+      } else {
+        setAuthError("Invalid master password");
+      }
+    } catch {
+      setAuthError("Something went wrong");
+    }
+  };
+
+  const fetchCodes = async () => {
+    try {
+      const res = await fetch("/api/eli-admin/codes", { headers });
+      const data = await res.json();
+      setCodes(data);
+    } catch {}
+  };
+
+  const fetchLogs = async () => {
+    try {
+      const res = await fetch("/api/eli-admin/logs", { headers });
+      const data = await res.json();
+      setLogs(data);
+    } catch {}
+  };
+
+  const handleAddCode = async () => {
+    if (!newCode) return;
+    try {
+      await fetch("/api/eli-admin/codes", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ code: newCode, label: newLabel || null }),
+      });
+      setNewCode("");
+      setNewLabel("");
+      fetchCodes();
+    } catch {}
+  };
+
+  const handleToggleCode = async (id: string, isActive: boolean | null) => {
+    try {
+      await fetch(`/api/eli-admin/codes/${id}`, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify({ isActive: !isActive }),
+      });
+      fetchCodes();
+    } catch {}
+  };
+
+  const handleDeleteCode = async (id: string) => {
+    try {
+      await fetch(`/api/eli-admin/codes/${id}`, { method: "DELETE", headers });
+      fetchCodes();
+    } catch {}
+  };
+
+  const handleClose = () => {
+    setIsAuthenticated(false);
+    setMasterPassword("");
+    setAuthError("");
+    onClose();
+  };
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm px-4">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.95 }}
+        className="bg-[#0a0a0a] border border-white/10 rounded-xl w-full max-w-lg max-h-[85vh] overflow-hidden flex flex-col"
+      >
+        <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
+          <h2 className="text-white text-sm font-medium">Admin Panel</h2>
+          <button onClick={handleClose} className="text-white/40 hover:text-white/70 transition-colors" data-testid="button-admin-close">
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="flex-1 overflow-y-auto p-5">
+          {!isAuthenticated ? (
+            <form onSubmit={handleAuth} className="space-y-3">
+              <p className="text-white/40 text-xs mb-4">Enter master password to manage access codes</p>
+              <div className="relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Master password"
+                  value={masterPassword}
+                  onChange={(e) => setMasterPassword(e.target.value)}
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 pr-10 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-white/20"
+                  data-testid="input-admin-password"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/50"
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
+              {authError && <p className="text-red-400 text-xs">{authError}</p>}
+              <button
+                type="submit"
+                className="w-full bg-white/10 hover:bg-white/15 border border-white/10 rounded-lg px-4 py-2.5 text-white text-sm font-medium transition-colors"
+                data-testid="button-admin-auth"
+              >
+                Authenticate
+              </button>
+            </form>
+          ) : (
+            <>
+              <div className="flex gap-2 mb-5">
+                <button
+                  onClick={() => setActiveTab("codes")}
+                  className={`text-xs px-3 py-1.5 rounded-lg transition-colors ${activeTab === "codes" ? "bg-white/10 text-white" : "text-white/40 hover:text-white/60"}`}
+                  data-testid="button-tab-codes"
+                >
+                  Access Codes ({codes.length}/5)
+                </button>
+                <button
+                  onClick={() => { setActiveTab("logs"); fetchLogs(); }}
+                  className={`text-xs px-3 py-1.5 rounded-lg transition-colors ${activeTab === "logs" ? "bg-white/10 text-white" : "text-white/40 hover:text-white/60"}`}
+                  data-testid="button-tab-logs"
+                >
+                  Access Log
+                </button>
+              </div>
+
+              {activeTab === "codes" && (
+                <div className="space-y-3">
+                  {codes.map((c) => (
+                    <div key={c.id} className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-lg px-3 py-2.5" data-testid={`code-item-${c.id}`}>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-white text-sm font-mono truncate">{c.code}</p>
+                        {c.label && <p className="text-white/30 text-xs truncate">{c.label}</p>}
+                      </div>
+                      <button
+                        onClick={() => handleToggleCode(c.id, c.isActive)}
+                        className={`text-xs px-2 py-1 rounded transition-colors ${c.isActive ? "bg-green-500/20 text-green-400" : "bg-red-500/20 text-red-400"}`}
+                        data-testid={`button-toggle-${c.id}`}
+                      >
+                        {c.isActive ? "Active" : "Inactive"}
+                      </button>
+                      <button
+                        onClick={() => handleDeleteCode(c.id)}
+                        className="text-white/20 hover:text-red-400 transition-colors"
+                        data-testid={`button-delete-${c.id}`}
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  ))}
+
+                  {codes.length < 5 && (
+                    <div className="border border-dashed border-white/10 rounded-lg p-3 space-y-2">
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          placeholder="New code"
+                          value={newCode}
+                          onChange={(e) => setNewCode(e.target.value)}
+                          className="flex-1 bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-xs placeholder:text-white/30 focus:outline-none focus:border-white/20"
+                          data-testid="input-new-code"
+                        />
+                        <input
+                          type="text"
+                          placeholder="Label (optional)"
+                          value={newLabel}
+                          onChange={(e) => setNewLabel(e.target.value)}
+                          className="flex-1 bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-xs placeholder:text-white/30 focus:outline-none focus:border-white/20"
+                          data-testid="input-new-label"
+                        />
+                      </div>
+                      <button
+                        onClick={handleAddCode}
+                        className="w-full flex items-center justify-center gap-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg px-3 py-2 text-white/50 text-xs transition-colors"
+                        data-testid="button-add-code"
+                      >
+                        <Plus className="h-3 w-3" /> Add Code
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {activeTab === "logs" && (
+                <div className="space-y-1">
+                  {logs.length === 0 ? (
+                    <p className="text-white/30 text-xs text-center py-8">No access logs yet</p>
+                  ) : (
+                    logs.map((log) => (
+                      <div key={log.id} className="flex items-center justify-between bg-white/5 border border-white/10 rounded-lg px-3 py-2" data-testid={`log-item-${log.id}`}>
+                        <div className="min-w-0">
+                          <p className="text-white text-xs truncate">{log.email}</p>
+                          <p className="text-white/30 text-[10px] font-mono">{log.codeValue}</p>
+                        </div>
+                        <p className="text-white/20 text-[10px] whitespace-nowrap ml-2">
+                          {log.accessedAt ? new Date(log.accessedAt).toLocaleString() : "—"}
+                        </p>
+                      </div>
+                    ))
+                  )}
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
 export default function Eli() {
   usePageMeta({
     title: "Eli — Connected Intelligence | Everperform",
@@ -1150,6 +1489,56 @@ export default function Eli() {
     };
   }, []);
 
+  const [isUnlocked, setIsUnlocked] = useState(false);
+  const [isChecking, setIsChecking] = useState(true);
+  const [adminOpen, setAdminOpen] = useState(false);
+
+  useEffect(() => {
+    const token = localStorage.getItem("eli_access_token");
+    if (!token) {
+      setIsChecking(false);
+      return;
+    }
+    fetch("/api/eli-verify-token", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token }),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.valid) {
+          setIsUnlocked(true);
+        } else {
+          localStorage.removeItem("eli_access_token");
+        }
+      })
+      .catch(() => {
+        localStorage.removeItem("eli_access_token");
+      })
+      .finally(() => setIsChecking(false));
+  }, []);
+
+  if (isChecking) {
+    return <div className="min-h-screen bg-black" />;
+  }
+
+  if (!isUnlocked) {
+    return (
+      <>
+        <EliAccessGate onUnlock={() => setIsUnlocked(true)} />
+        <button
+          onClick={() => setAdminOpen(true)}
+          className="fixed top-4 right-4 z-50 text-white/10 hover:text-white/30 transition-colors"
+          data-testid="button-admin-key"
+          aria-label="Admin"
+        >
+          <KeyRound className="h-4 w-4" />
+        </button>
+        <EliAdminPanel isOpen={adminOpen} onClose={() => setAdminOpen(false)} />
+      </>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-black text-white overflow-x-hidden">
       <header className="fixed top-0 z-50 w-full bg-black border-b border-white/5">
@@ -1158,8 +1547,17 @@ export default function Eli() {
             <img src={logoIcon} alt="Everperform" className="h-7 w-7 opacity-60" />
             <span className="text-xs font-normal tracking-[0.2em] text-white/40 uppercase">Everperform</span>
           </Link>
+          <button
+            onClick={() => setAdminOpen(true)}
+            className="text-white/10 hover:text-white/30 transition-colors"
+            data-testid="button-admin-key-main"
+            aria-label="Admin"
+          >
+            <KeyRound className="h-4 w-4" />
+          </button>
         </div>
       </header>
+      <EliAdminPanel isOpen={adminOpen} onClose={() => setAdminOpen(false)} />
 
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden" data-testid="section-eli-hero">
         <div className="absolute inset-0 pointer-events-none">

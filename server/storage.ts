@@ -10,7 +10,11 @@ import {
   type EnquirySubmission,
   type InsertEnquiry,
   type EliWaitlistEntry,
-  type InsertEliWaitlist
+  type InsertEliWaitlist,
+  type EliAccessCode,
+  type InsertEliAccessCode,
+  type EliAccessLogEntry,
+  type InsertEliAccessLog
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -31,6 +35,14 @@ export interface IStorage {
   createEnquiry(enquiry: InsertEnquiry): Promise<EnquirySubmission>;
   
   createEliWaitlistEntry(entry: InsertEliWaitlist): Promise<EliWaitlistEntry>;
+
+  getEliAccessCodes(): Promise<EliAccessCode[]>;
+  getEliAccessCodeByCode(code: string): Promise<EliAccessCode | undefined>;
+  createEliAccessCode(data: InsertEliAccessCode): Promise<EliAccessCode>;
+  updateEliAccessCode(id: string, updates: Partial<InsertEliAccessCode>): Promise<EliAccessCode | undefined>;
+  deleteEliAccessCode(id: string): Promise<boolean>;
+  createEliAccessLog(log: InsertEliAccessLog): Promise<EliAccessLogEntry>;
+  getEliAccessLogs(): Promise<EliAccessLogEntry[]>;
 }
 
 export class MemStorage implements IStorage {
@@ -40,6 +52,8 @@ export class MemStorage implements IStorage {
   private contactSubmissions: Map<string, ContactSubmission>;
   private enquiries: Map<string, EnquirySubmission>;
   private eliWaitlist: Map<string, EliWaitlistEntry>;
+  private eliAccessCodes: Map<string, EliAccessCode>;
+  private eliAccessLogs: Map<string, EliAccessLogEntry>;
 
   constructor() {
     this.users = new Map();
@@ -48,6 +62,17 @@ export class MemStorage implements IStorage {
     this.contactSubmissions = new Map();
     this.enquiries = new Map();
     this.eliWaitlist = new Map();
+    this.eliAccessCodes = new Map();
+    this.eliAccessLogs = new Map();
+
+    const defaultId = randomUUID();
+    this.eliAccessCodes.set(defaultId, {
+      id: defaultId,
+      code: "eli2026",
+      label: "Default",
+      isActive: true,
+      createdAt: new Date(),
+    });
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -145,6 +170,75 @@ export class MemStorage implements IStorage {
     };
     this.eliWaitlist.set(id, waitlistEntry);
     return waitlistEntry;
+  }
+
+  async getEliAccessCodes(): Promise<EliAccessCode[]> {
+    return Array.from(this.eliAccessCodes.values()).sort(
+      (a, b) => (a.createdAt?.getTime() || 0) - (b.createdAt?.getTime() || 0)
+    );
+  }
+
+  async getEliAccessCodeByCode(code: string): Promise<EliAccessCode | undefined> {
+    return Array.from(this.eliAccessCodes.values()).find(
+      (c) => c.code === code && c.isActive
+    );
+  }
+
+  async createEliAccessCode(data: InsertEliAccessCode): Promise<EliAccessCode> {
+    const current = await this.getEliAccessCodes();
+    if (current.length >= 5) {
+      throw new Error("Maximum of 5 access codes allowed");
+    }
+    const existing = Array.from(this.eliAccessCodes.values()).find(c => c.code === data.code);
+    if (existing) {
+      throw new Error("Code already exists");
+    }
+    const id = randomUUID();
+    const accessCode: EliAccessCode = {
+      id,
+      code: data.code,
+      label: data.label ?? null,
+      isActive: data.isActive ?? true,
+      createdAt: new Date(),
+    };
+    this.eliAccessCodes.set(id, accessCode);
+    return accessCode;
+  }
+
+  async updateEliAccessCode(id: string, updates: Partial<InsertEliAccessCode>): Promise<EliAccessCode | undefined> {
+    const existing = this.eliAccessCodes.get(id);
+    if (!existing) return undefined;
+    const updated: EliAccessCode = {
+      ...existing,
+      ...(updates.code !== undefined && { code: updates.code }),
+      ...(updates.label !== undefined && { label: updates.label }),
+      ...(updates.isActive !== undefined && { isActive: updates.isActive }),
+    };
+    this.eliAccessCodes.set(id, updated);
+    return updated;
+  }
+
+  async deleteEliAccessCode(id: string): Promise<boolean> {
+    return this.eliAccessCodes.delete(id);
+  }
+
+  async createEliAccessLog(log: InsertEliAccessLog): Promise<EliAccessLogEntry> {
+    const id = randomUUID();
+    const entry: EliAccessLogEntry = {
+      id,
+      codeId: log.codeId,
+      codeValue: log.codeValue,
+      email: log.email,
+      accessedAt: new Date(),
+    };
+    this.eliAccessLogs.set(id, entry);
+    return entry;
+  }
+
+  async getEliAccessLogs(): Promise<EliAccessLogEntry[]> {
+    return Array.from(this.eliAccessLogs.values()).sort(
+      (a, b) => (b.accessedAt?.getTime() || 0) - (a.accessedAt?.getTime() || 0)
+    );
   }
 }
 

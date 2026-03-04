@@ -119,6 +119,42 @@ export const insertEliWaitlistSchema = createInsertSchema(eliWaitlist).omit({
 export type InsertEliWaitlist = z.infer<typeof insertEliWaitlistSchema>;
 export type EliWaitlistEntry = typeof eliWaitlist.$inferSelect;
 
+// Eli access codes (up to 5)
+export const eliAccessCodes = pgTable("eli_access_codes", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  code: text("code").notNull().unique(),
+  label: text("label"),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertEliAccessCodeSchema = createInsertSchema(eliAccessCodes).omit({
+  id: true,
+  createdAt: true,
+}).extend({
+  code: z.string().min(1, "Code is required"),
+});
+
+export type InsertEliAccessCode = z.infer<typeof insertEliAccessCodeSchema>;
+export type EliAccessCode = typeof eliAccessCodes.$inferSelect;
+
+// Eli access log (tracks code usage with email)
+export const eliAccessLog = pgTable("eli_access_log", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  codeId: varchar("code_id").notNull(),
+  codeValue: text("code_value").notNull(),
+  email: text("email").notNull(),
+  accessedAt: timestamp("accessed_at").defaultNow(),
+});
+
+export const insertEliAccessLogSchema = createInsertSchema(eliAccessLog).omit({
+  id: true,
+  accessedAt: true,
+});
+
+export type InsertEliAccessLog = z.infer<typeof insertEliAccessLogSchema>;
+export type EliAccessLogEntry = typeof eliAccessLog.$inferSelect;
+
 // Users table (kept for compatibility)
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
