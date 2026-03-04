@@ -1,7 +1,19 @@
+import { useEffect, useState } from "react";
+
 export default function EliPerform() {
+  const [iframeSrc, setIframeSrc] = useState("https://athlete-insight-hub-wkk.replit.app/dashboard");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const question = params.get("q");
+    if (question) {
+      setIframeSrc(`https://athlete-insight-hub-wkk.replit.app/dashboard?q=${encodeURIComponent(question)}`);
+    }
+  }, []);
+
   return (
     <iframe
-      src="https://athlete-insight-hub-wkk.replit.app/dashboard"
+      src={iframeSrc}
       data-testid="iframe-eli-perform"
       style={{
         width: "100vw",

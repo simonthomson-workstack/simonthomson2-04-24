@@ -714,6 +714,64 @@ function ManifestoContent() {
   );
 }
 
+function SolutionChatPrompt() {
+  const [question, setQuestion] = useState("");
+
+  const navigate = useCallback((q: string) => {
+    if (q.trim()) {
+      window.location.href = `/eli/perform?q=${encodeURIComponent(q.trim())}`;
+    }
+  }, []);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    navigate(question);
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8 }}
+      className="mt-16 sm:mt-20 w-full max-w-md mx-auto"
+      data-testid="coach-eli-chat-prompt"
+    >
+      <p className="text-white/60 text-sm sm:text-base text-center mb-4">ok Oscar, let's move....</p>
+      <form onSubmit={handleSubmit} className="flex items-center gap-3">
+        <input
+          type="text"
+          value={question}
+          onChange={(e) => setQuestion(e.target.value)}
+          placeholder="ask Eli anything..."
+          className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-left text-white text-sm sm:text-base placeholder:text-white/30 focus:outline-none focus:border-white/20"
+          data-testid="input-eli-question"
+        />
+        <button
+          type="submit"
+          className="w-10 h-10 rounded-lg bg-[#3EA8AE] flex items-center justify-center flex-shrink-0 hover:bg-[#3EA8AE]/80 transition-colors"
+          data-testid="button-eli-question-send"
+        >
+          <Send className="h-4 w-4 text-white" />
+        </button>
+      </form>
+      <div className="flex flex-wrap justify-center gap-2 mt-3">
+        {["Can I train today", "Race preparation", "Travel readiness"].map((pill) => (
+          <button
+            key={pill}
+            type="button"
+            onClick={() => navigate(pill)}
+            className="text-white/50 text-xs border border-white/15 rounded-full px-3 py-1 hover:bg-white/5 transition-colors cursor-pointer"
+            data-testid={`pill-${pill.toLowerCase().replace(/\s+/g, "-")}`}
+          >
+            {pill}
+          </button>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
 function ConvergenceCards() {
   const [evedaExpanded, setEvedaExpanded] = useState(false);
 
@@ -2176,29 +2234,7 @@ export default function Eli() {
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg md:text-xl text-white/50 font-medium mt-4">Suggesting micro interventions to <span className="text-[#6B8DD6]">win</span></motion.p>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="mt-16 sm:mt-20 w-full max-w-md mx-auto"
-            data-testid="coach-eli-chat-prompt"
-          >
-            <p className="text-white/60 text-sm sm:text-base text-center mb-4">ok Oscar, let's move....</p>
-            <div className="flex items-center gap-3">
-              <div className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-left">
-                <span className="text-white/30 text-sm sm:text-base">ask Eli anything...</span>
-              </div>
-              <div className="w-10 h-10 rounded-lg bg-[#3EA8AE] flex items-center justify-center flex-shrink-0">
-                <Send className="h-4 w-4 text-white" />
-              </div>
-            </div>
-            <div className="flex flex-wrap justify-center gap-2 mt-3">
-              <span className="text-white/50 text-xs border border-white/15 rounded-full px-3 py-1">Can I train today</span>
-              <span className="text-white/50 text-xs border border-white/15 rounded-full px-3 py-1">Race preparation</span>
-              <span className="text-white/50 text-xs border border-white/15 rounded-full px-3 py-1">Travel readiness</span>
-            </div>
-          </motion.div>
+          <SolutionChatPrompt />
         </div>
       </section>
 
