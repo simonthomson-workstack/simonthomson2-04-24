@@ -34,6 +34,15 @@ import {
   Trash2,
   Eye,
   EyeOff,
+  Droplets,
+  Clock,
+  Lightbulb,
+  Settings,
+  FlaskConical,
+  ShieldCheck,
+  Smartphone,
+  CheckCircle,
+  Beaker,
 } from "lucide-react";
 
 import evedaHubImg from "@assets/Screenshot_2026-03-03_at_12.20.58_pm_1772500897023.png";
@@ -697,6 +706,254 @@ function ManifestoContent() {
               <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.0 }} className="text-lg md:text-xl text-white/80 font-medium leading-relaxed" data-testid="text-manifesto-closing">
                 We do not wait for the scoreboard. We read the signals before they become the score. That is the work. We are only just beginning.
               </motion.p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function ConvergenceCards() {
+  const [evedaExpanded, setEvedaExpanded] = useState(false);
+
+  return (
+    <>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-20">
+        {sources.map((source, i) => {
+          const isEveda = source.name === "EVEDA";
+          const CardTag = isEveda ? motion.button : motion.a;
+          const cardProps = isEveda
+            ? { onClick: () => setEvedaExpanded(!evedaExpanded), type: "button" as const }
+            : { href: source.url, target: "_blank", rel: "noopener noreferrer" };
+
+          return (
+            <CardTag
+              key={source.name}
+              {...(cardProps as any)}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.15 * i }}
+              className={`relative rounded-2xl border bg-white/[0.03] backdrop-blur-sm overflow-hidden transition-colors duration-300 text-left ${isEveda && evedaExpanded ? "border-[#6B8DD6]/30" : "border-white/10"}`}
+              aria-label={`${source.name} — ${source.tagline}`}
+              data-testid={`card-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
+            >
+              <div className="aspect-[16/10] overflow-hidden relative">
+                <img
+                  src={source.image!}
+                  alt={source.name}
+                  className="w-full h-full object-cover object-center brightness-125"
+                  data-testid={`img-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
+                />
+                {source.name === "Everperform" && (
+                  <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 60% 55% at 50% 45%, transparent 0%, rgba(0,0,0,0.7) 70%, rgba(0,0,0,0.95) 100%)" }} />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              </div>
+
+              <div className="p-4 sm:p-6">
+                <h3 className="text-lg sm:text-xl font-semibold text-white mb-1" data-testid={`text-source-name-${source.name.toLowerCase().replace(/\s+/g, "-")}`}>{source.name}</h3>
+                <p className="text-sm font-medium mb-3 text-[#6B8DD6]">{source.tagline}</p>
+                <p className="text-sm text-white/50 leading-relaxed">{source.description}</p>
+              </div>
+            </CardTag>
+          );
+        })}
+      </div>
+
+      <EvedaBrochureContent expanded={evedaExpanded} onToggle={() => setEvedaExpanded(!evedaExpanded)} />
+    </>
+  );
+}
+
+function EvedaBrochureContent({ expanded, onToggle }: { expanded: boolean; onToggle: () => void }) {
+  const features = [
+    { icon: Activity, title: "Portable", desc: "5.6kg clinical diagnostics unit deployable anywhere" },
+    { icon: Clock, title: "Rapid", desc: "Results delivered in under 15 minutes. Finger-prick + urine sample" },
+    { icon: Lightbulb, title: "Insightful", desc: "Measure the signals behind recovery, endurance and race readiness" },
+    { icon: Settings, title: "Customisable", desc: "Tailored biomarker panels for elite performance" },
+  ];
+
+  const healthScreening = [
+    "Cardiovascular & respiratory health",
+    "Metabolic, liver & kidney function",
+    "Diabetes & blood health",
+    "Urine & nutritional indicators",
+    "+ Tailored specialised suites for specific desired parameter monitoring",
+  ];
+
+  const biomarkers = [
+    "Recovery and inflammation",
+    "Hydration and electrolyte balance",
+    "Hormonal health",
+    "Nutritional and micronutrient status",
+    "Stress and fatigue indicators",
+  ];
+
+  const steps = [
+    { num: "1", title: "Sample Collection", desc: "Finger-prick blood and urine sample collected on site" },
+    { num: "2", title: "Immediate Analysis", desc: "HubX processes multiple diagnostic inputs simultaneously" },
+    { num: "3", title: "Instant Results", desc: "Measure the signals behind recovery, endurance and race readiness" },
+    { num: "4", title: "Dashboard", desc: "Results delivered through the EVEDA platform" },
+  ];
+
+  const certifications = [
+    "ISO 13485 — Medical device quality management",
+    "ISO 9001 — Quality and operational standards",
+    "ISO 27001 — Information security and data protection",
+    "ARTG (Australia) — TGA listed Class IIb medical device",
+    "MEDSAFE (New Zealand) — Approved for clinical use",
+    "CE Mark (Europe) — EU health and safety compliance",
+    "FDA (United States) — currently processing approval",
+  ];
+
+  return (
+    <div className="mt-12">
+      <motion.button
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.4 }}
+        onClick={onToggle}
+        className="flex items-center gap-3 mx-auto mb-8 px-5 py-2.5 rounded-full border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] transition-colors duration-300"
+        data-testid="button-eveda-expand"
+      >
+        <Activity className="w-4 h-4 text-[#6B8DD6]" />
+        <span className="text-sm text-white/60">{expanded ? "Close EVEDA overview" : "Learn more about EVEDA"}</span>
+        {expanded ? <ChevronUp className="w-3.5 h-3.5 text-white/40" /> : <ChevronDown className="w-3.5 h-3.5 text-white/40" />}
+      </motion.button>
+
+      <AnimatePresence>
+        {expanded && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.5, ease: "easeInOut" }}
+            className="overflow-hidden"
+          >
+            <div className="space-y-12 pt-8 border-t border-white/5 max-w-4xl mx-auto">
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-center">
+                <p className="text-sm uppercase tracking-[0.2em] text-[#6B8DD6] mb-4">The EVEDA Solution for High-Performance Sport</p>
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4">Real-time health diagnostics for elite performance environments</h3>
+                <p className="text-sm text-white/40 mb-8">Clinical-grade testing delivered trackside in under 15 minutes</p>
+                <p className="text-base text-white/60 leading-relaxed max-w-3xl mx-auto">
+                  EVEDA is an Australian medical diagnostics platform delivering rapid, on-site health insights through a 5.6kg portable diagnostic device. In elite sport, small physiological changes can impact cognitive performance, reaction time, recovery and endurance. EVEDA enables race teams to measure those signals instantly, providing real-time data that can support performance optimisation, recovery management and early risk detection.
+                </p>
+              </motion.div>
+
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {features.map((f, i) => (
+                  <div key={i} className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-center">
+                    <f.icon className="w-6 h-6 text-[#6B8DD6] mx-auto mb-3" />
+                    <h4 className="text-sm font-semibold text-white mb-2">{f.title}</h4>
+                    <p className="text-xs text-white/50 leading-relaxed">{f.desc}</p>
+                  </div>
+                ))}
+              </motion.div>
+
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
+                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
+                  <div className="flex flex-col md:flex-row md:items-start gap-8">
+                    <div className="flex-1">
+                      <p className="text-sm uppercase tracking-[0.15em] text-[#6B8DD6] mb-2">What EVEDA tests</p>
+                      <h4 className="text-xl font-bold text-white mb-1">300+ Clinical parameters</h4>
+                      <p className="text-sm text-white/50 mb-4">Screening across six vital organ systems</p>
+                      <p className="text-sm text-white/40 mb-6">A comprehensive picture of physiological health</p>
+                      <div className="flex items-center gap-6 text-xs text-white/40">
+                        <span className="flex items-center gap-2"><Droplets className="w-3.5 h-3.5 text-[#6B8DD6]" /> Only 5 drops of blood</span>
+                        <span className="flex items-center gap-2"><FlaskConical className="w-3.5 h-3.5 text-[#6B8DD6]" /> 1 urine sample</span>
+                      </div>
+                    </div>
+                    <div className="flex-1">
+                      <p className="text-sm font-medium text-white/70 mb-3">Holistic Health Screening</p>
+                      <div className="space-y-2.5">
+                        {healthScreening.map((item, i) => (
+                          <div key={i} className="flex items-start gap-2">
+                            <CheckCircle className="w-3.5 h-3.5 text-[#6B8DD6] mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-white/50">{item}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}>
+                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
+                  <p className="text-sm uppercase tracking-[0.15em] text-[#6B8DD6] mb-2">Tailored biomarker panels for elite sport</p>
+                  <p className="text-sm text-white/60 mb-6 leading-relaxed">
+                    EVEDA supports customisable diagnostic panels, allowing sports performance teams to monitor biomarkers relevant to elite athlete performance. These may include markers linked to:
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {biomarkers.map((item, i) => (
+                      <div key={i} className="flex items-start gap-2">
+                        <CheckCircle className="w-3.5 h-3.5 text-[#6B8DD6] mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-white/50">{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }}>
+                <p className="text-center text-sm uppercase tracking-[0.15em] text-[#6B8DD6] mb-6">Simple, rapid testing — anywhere</p>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  {steps.map((step) => (
+                    <div key={step.num} className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-center">
+                      <div className="w-8 h-8 rounded-full border border-[#6B8DD6]/30 bg-[#6B8DD6]/10 flex items-center justify-center mx-auto mb-3">
+                        <span className="text-sm font-bold text-[#6B8DD6]">{step.num}</span>
+                      </div>
+                      <h4 className="text-sm font-semibold text-white mb-2">{step.title}</h4>
+                      <p className="text-xs text-white/50 leading-relaxed">{step.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.5 }}>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6">
+                    <div className="flex items-center gap-2 mb-4">
+                      <ShieldCheck className="w-5 h-5 text-[#6B8DD6]" />
+                      <h4 className="text-base font-semibold text-white">Sovereign Data Security</h4>
+                    </div>
+                    <p className="text-sm text-white/50 leading-relaxed mb-4">
+                      Employee data is securely hosted on an Australian-based platform. EVEDA employs automated security controls and is HIPAA-compliant, ensuring the protection of sensitive health information.
+                    </p>
+                    <h5 className="text-sm font-medium text-white/70 mb-2">EVEDA's accuracy</h5>
+                    <p className="text-sm text-white/50 leading-relaxed">
+                      EVEDA's technology exceeds industry benchmarks and is externally validated and regularly recalibrated for accuracy, including RANDOX ACUSERA and RIQAS quality assurance testing.
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6">
+                    <div className="flex items-center gap-2 mb-4">
+                      <Shield className="w-5 h-5 text-[#6B8DD6]" />
+                      <h4 className="text-base font-semibold text-white">Global Certification & Compliance</h4>
+                    </div>
+                    <p className="text-sm text-white/50 leading-relaxed mb-4">
+                      EVEDA meets international standards for medical device quality, safety and data security, enabling global deployment.
+                    </p>
+                    <div className="space-y-2">
+                      {certifications.map((cert, i) => (
+                        <div key={i} className="flex items-start gap-2">
+                          <CheckCircle className="w-3 h-3 text-[#6B8DD6] mt-1 flex-shrink-0" />
+                          <span className="text-xs text-white/50">{cert}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.6 }} className="text-center pb-4">
+                <a href="https://www.eveda.com.au/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-[#6B8DD6] hover:text-[#6B8DD6]/80 transition-colors">
+                  www.eveda.com.au <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              </motion.div>
             </div>
           </motion.div>
         )}
@@ -1663,42 +1920,7 @@ export default function Eli() {
             </motion.p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-20">
-            {sources.map((source, i) => (
-              <motion.a
-                key={source.name}
-                href={source.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.15 * i }}
-                className="relative rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm overflow-hidden transition-colors duration-300"
-                aria-label={`${source.name} — ${source.tagline}`}
-                data-testid={`card-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
-              >
-                <div className="aspect-[16/10] overflow-hidden relative">
-                  <img
-                    src={source.image!}
-                    alt={source.name}
-                    className="w-full h-full object-cover object-center brightness-125"
-                    data-testid={`img-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
-                  />
-                  {source.name === "Everperform" && (
-                    <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 60% 55% at 50% 45%, transparent 0%, rgba(0,0,0,0.7) 70%, rgba(0,0,0,0.95) 100%)" }} />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                </div>
-
-                <div className="p-4 sm:p-6">
-                  <h3 className="text-lg sm:text-xl font-semibold text-white mb-1" data-testid={`text-source-name-${source.name.toLowerCase().replace(/\s+/g, "-")}`}>{source.name}</h3>
-                  <p className="text-sm font-medium mb-3 text-[#6B8DD6]">{source.tagline}</p>
-                  <p className="text-sm text-white/50 leading-relaxed">{source.description}</p>
-                </div>
-              </motion.a>
-            ))}
-          </div>
+          <ConvergenceCards />
 
         </div>
       </section>
