@@ -2501,7 +2501,38 @@ export default function Eli() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
             <StackedPhones />
-            <ProductKnowledgeGraph />
+
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="flex flex-col justify-center h-[420px] sm:h-[500px] md:h-[580px] pl-4 lg:pl-8"
+            >
+              <ol className="space-y-10">
+                <li className="flex items-start gap-5">
+                  <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#635BFF]/15 border border-[#635BFF]/30 flex items-center justify-center text-sm font-bold text-white">1</span>
+                  <div>
+                    <h3 className="text-xl sm:text-2xl font-semibold text-white mb-2">Get Connected</h3>
+                    <p className="text-sm text-white/40 leading-relaxed">Link your data sources, wearables, and diagnostic tools into one unified platform.</p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-5">
+                  <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#3EA8AE]/15 border border-[#3EA8AE]/30 flex items-center justify-center text-sm font-bold text-white">2</span>
+                  <div>
+                    <h3 className="text-xl sm:text-2xl font-semibold text-white mb-2">Partner with us to configure the right signals</h3>
+                    <p className="text-sm text-white/40 leading-relaxed">We work with you to identify which data points matter most for your performance goals.</p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-5">
+                  <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#6B8DD6]/15 border border-[#6B8DD6]/30 flex items-center justify-center text-sm font-bold text-white">3</span>
+                  <div>
+                    <h3 className="text-xl sm:text-2xl font-semibold text-white mb-2">Allow us to train your agent to interpret the right recommendation</h3>
+                    <p className="text-sm text-white/40 leading-relaxed">Your personalised AI learns from your unique data to deliver actionable, tailored insights.</p>
+                  </div>
+                </li>
+              </ol>
+            </motion.div>
           </div>
         </div>
       </section>
