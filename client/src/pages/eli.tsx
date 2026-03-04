@@ -1784,68 +1784,6 @@ export default function Eli() {
         </div>
       </section>
 
-      <section className="relative py-20 sm:py-32 md:py-40 overflow-hidden" data-testid="section-eli-solution">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-        </div>
-
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={stagger}
-            className="flex flex-col items-center"
-          >
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
-              The Solution
-            </motion.p>
-            <motion.div variants={fadeUp} transition={{ duration: 0.6 }} className="flex items-center gap-4 mb-8">
-              <div className="h-px w-16 md:w-32 bg-gradient-to-r from-transparent to-white/20" />
-              <div className="flex items-center gap-3">
-                <div className="w-2 h-2 rounded-full bg-[#6B8DD6]" />
-                <div className="w-2 h-2 rounded-full bg-[#635BFF]" />
-                <div className="w-2 h-2 rounded-full bg-[#3EA8AE]" />
-              </div>
-              <Layers className="h-5 w-5 text-white/30" />
-              <div className="flex items-center gap-3">
-                <div className="w-2 h-2 rounded-full bg-[#6B8DD6]" />
-                <div className="w-2 h-2 rounded-full bg-[#635BFF]" />
-                <div className="w-2 h-2 rounded-full bg-[#3EA8AE]" />
-              </div>
-              <div className="h-px w-16 md:w-32 bg-gradient-to-l from-transparent to-white/20" />
-            </motion.div>
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm text-white/30 uppercase tracking-[0.15em]">Converging the physical, mental and emotional elements of human performance</motion.p>
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-white mt-4">Eli</motion.p>
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg md:text-xl text-white/50 font-medium mt-4">Suggesting micro interventions to <span className="text-[#6B8DD6]">win</span></motion.p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="mt-16 sm:mt-20 w-full max-w-md mx-auto"
-            data-testid="coach-eli-chat-prompt"
-          >
-            <p className="text-white/60 text-sm sm:text-base text-center mb-4">ok Oscar, let's move....</p>
-            <div className="flex items-center gap-3">
-              <div className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-left">
-                <span className="text-white/30 text-sm sm:text-base">ask Eli anything...</span>
-              </div>
-              <div className="w-10 h-10 rounded-lg bg-[#3EA8AE] flex items-center justify-center flex-shrink-0">
-                <Send className="h-4 w-4 text-white" />
-              </div>
-            </div>
-            <div className="flex flex-wrap justify-center gap-2 mt-3">
-              <span className="text-white/50 text-xs border border-white/15 rounded-full px-3 py-1">Can I train today</span>
-              <span className="text-white/50 text-xs border border-white/15 rounded-full px-3 py-1">Race preparation</span>
-              <span className="text-white/50 text-xs border border-white/15 rounded-full px-3 py-1">Travel readiness</span>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
       <section className="relative py-20 sm:py-32 md:py-40" data-testid="section-eli-manifesto">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
@@ -1954,6 +1892,68 @@ export default function Eli() {
             </motion.div>
           </div>
 
+        </div>
+      </section>
+
+      <section className="relative py-20 sm:py-32 md:py-40 overflow-hidden" data-testid="section-eli-solution">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        </div>
+
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={stagger}
+            className="flex flex-col items-center"
+          >
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
+              The Solution
+            </motion.p>
+            <motion.div variants={fadeUp} transition={{ duration: 0.6 }} className="flex items-center gap-4 mb-8">
+              <div className="h-px w-16 md:w-32 bg-gradient-to-r from-transparent to-white/20" />
+              <div className="flex items-center gap-3">
+                <div className="w-2 h-2 rounded-full bg-[#6B8DD6]" />
+                <div className="w-2 h-2 rounded-full bg-[#635BFF]" />
+                <div className="w-2 h-2 rounded-full bg-[#3EA8AE]" />
+              </div>
+              <Layers className="h-5 w-5 text-white/30" />
+              <div className="flex items-center gap-3">
+                <div className="w-2 h-2 rounded-full bg-[#6B8DD6]" />
+                <div className="w-2 h-2 rounded-full bg-[#635BFF]" />
+                <div className="w-2 h-2 rounded-full bg-[#3EA8AE]" />
+              </div>
+              <div className="h-px w-16 md:w-32 bg-gradient-to-l from-transparent to-white/20" />
+            </motion.div>
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm text-white/30 uppercase tracking-[0.15em]">Converging the physical, mental and emotional elements of human performance</motion.p>
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-white mt-4">Eli</motion.p>
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg md:text-xl text-white/50 font-medium mt-4">Suggesting micro interventions to <span className="text-[#6B8DD6]">win</span></motion.p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="mt-16 sm:mt-20 w-full max-w-md mx-auto"
+            data-testid="coach-eli-chat-prompt"
+          >
+            <p className="text-white/60 text-sm sm:text-base text-center mb-4">ok Oscar, let's move....</p>
+            <div className="flex items-center gap-3">
+              <div className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-left">
+                <span className="text-white/30 text-sm sm:text-base">ask Eli anything...</span>
+              </div>
+              <div className="w-10 h-10 rounded-lg bg-[#3EA8AE] flex items-center justify-center flex-shrink-0">
+                <Send className="h-4 w-4 text-white" />
+              </div>
+            </div>
+            <div className="flex flex-wrap justify-center gap-2 mt-3">
+              <span className="text-white/50 text-xs border border-white/15 rounded-full px-3 py-1">Can I train today</span>
+              <span className="text-white/50 text-xs border border-white/15 rounded-full px-3 py-1">Race preparation</span>
+              <span className="text-white/50 text-xs border border-white/15 rounded-full px-3 py-1">Travel readiness</span>
+            </div>
+          </motion.div>
         </div>
       </section>
 
