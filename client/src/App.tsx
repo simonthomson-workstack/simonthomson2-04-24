@@ -37,6 +37,7 @@ import CaseStudyPSHAssessment from "@/pages/case-study-psh-assessment";
 import EventForvisMazarsRoundtable1 from "@/pages/event-forvismazars-roundtable1";
 import Eli from "@/pages/eli";
 import EliPerform from "@/pages/eli-perform";
+import OfferNewPlatform from "@/pages/offer-new-platform";
 import NotFound from "@/pages/not-found";
 
 function ScrollToTop() {
@@ -91,6 +92,7 @@ function Router() {
         <Route path="/events/forvismazars-roundtable1" component={EventForvisMazarsRoundtable1} />
         <Route path="/eli/perform" component={EliPerform} />
         <Route path="/eli" component={Eli} />
+        <Route path="/offer/newplatform" component={OfferNewPlatform} />
         <Route component={NotFound} />
       </Switch>
     </>
