@@ -7,7 +7,7 @@ export default function EliPerform() {
     const params = new URLSearchParams(window.location.search);
     const question = params.get("q");
     if (question) {
-      setIframeSrc(`https://athlete-insight-hub-wkk.replit.app/coach?q=${encodeURIComponent(question)}`);
+      setIframeSrc(`https://athlete-insight-hub-wkk.replit.app/dashboard?q=${encodeURIComponent(question)}`);
     } else {
       setIframeSrc("https://athlete-insight-hub-wkk.replit.app/dashboard");
     }
