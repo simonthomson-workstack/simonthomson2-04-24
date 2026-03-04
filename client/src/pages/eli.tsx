@@ -225,10 +225,10 @@ function StackedPhones() {
               className="absolute"
               style={{
                 zIndex: i + 1,
-                top: `${reverseIdx * 20}px`,
-                left: `${reverseIdx * 24}px`,
-                filter: i < total - 1 ? `brightness(${0.5 + (i / total) * 0.5})` : "none",
-                transform: `scale(${0.88 + (i / total) * 0.12})`,
+                top: `${reverseIdx * 25}px`,
+                left: `${reverseIdx * 35}px`,
+                filter: i < total - 1 ? `brightness(${0.55 + (i / total) * 0.45})` : "none",
+                transform: `scale(${0.85 + (i / total) * 0.15})`,
               }}
             >
               <div className="w-[180px] sm:w-[210px] md:w-[240px]">
