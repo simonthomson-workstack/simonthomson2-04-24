@@ -198,6 +198,50 @@ function PhoneFrame({ src, alt }: { src: string; alt: string }) {
   );
 }
 
+function StackedPhones() {
+  const stackScreens = [
+    phoneScreens[4],
+    phoneScreens[3],
+    phoneScreens[2],
+    phoneScreens[8],
+    phoneScreens[0],
+  ];
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8 }}
+      className="flex justify-center"
+    >
+      <div className="relative w-[220px] sm:w-[260px] md:w-[300px] h-[420px] sm:h-[500px] md:h-[580px]">
+        {stackScreens.map((screen, i) => {
+          const total = stackScreens.length;
+          const reverseIdx = total - 1 - i;
+          return (
+            <div
+              key={i}
+              className="absolute"
+              style={{
+                zIndex: i + 1,
+                top: `${reverseIdx * 12}px`,
+                left: `${reverseIdx * 14}px`,
+                filter: i < total - 1 ? `brightness(${0.4 + (i / total) * 0.6})` : "none",
+                transform: `scale(${0.92 + (i / total) * 0.08})`,
+              }}
+            >
+              <div className="w-[180px] sm:w-[210px] md:w-[240px]">
+                <PhoneFrame src={screen.src} alt={screen.label} />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </motion.div>
+  );
+}
+
 function PhoneCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
   const total = phoneScreens.length;
@@ -2341,7 +2385,7 @@ export default function Eli() {
             </motion.p>
           </motion.div>
 
-          <PhoneCarousel />
+          <StackedPhones />
         </div>
       </section>
 
