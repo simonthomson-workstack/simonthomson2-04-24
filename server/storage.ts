@@ -73,6 +73,15 @@ export class MemStorage implements IStorage {
       isActive: true,
       createdAt: new Date(),
     });
+
+    const rollsId = randomUUID();
+    this.eliAccessCodes.set(rollsId, {
+      id: rollsId,
+      code: "Rolls2026",
+      label: "Rolls Performance Lab",
+      isActive: true,
+      createdAt: new Date(),
+    });
   }
 
   async getUser(id: string): Promise<User | undefined> {
