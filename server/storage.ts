@@ -65,15 +65,6 @@ export class MemStorage implements IStorage {
     this.eliAccessCodes = new Map();
     this.eliAccessLogs = new Map();
 
-    const defaultId = randomUUID();
-    this.eliAccessCodes.set(defaultId, {
-      id: defaultId,
-      code: "eli2026",
-      label: "Default",
-      isActive: true,
-      createdAt: new Date(),
-    });
-
     const rollsId = randomUUID();
     this.eliAccessCodes.set(rollsId, {
       id: rollsId,
