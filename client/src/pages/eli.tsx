@@ -1196,18 +1196,18 @@ function EliAccessGate({ onUnlock }: { onUnlock: () => void }) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="w-full max-w-sm text-center"
+        className="w-full max-w-2xl text-center"
       >
         <h1 className="text-5xl sm:text-6xl font-bold text-white mb-2" data-testid="text-gate-title">Eli</h1>
         <p className="text-white/30 text-sm mb-10">Enter your access code to continue</p>
 
-        <form onSubmit={handleSubmit} className="space-y-3">
+        <form onSubmit={handleSubmit} className="flex items-center gap-3">
           <input
             type="email"
             placeholder="Email address"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-white/20"
+            className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-white/20"
             data-testid="input-gate-email"
           />
           <input
@@ -1215,19 +1215,19 @@ function EliAccessGate({ onUnlock }: { onUnlock: () => void }) {
             placeholder="Access code"
             value={code}
             onChange={(e) => setCode(e.target.value)}
-            className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-white/20"
+            className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-white/20"
             data-testid="input-gate-code"
           />
-          {error && <p className="text-red-400 text-xs" data-testid="text-gate-error">{error}</p>}
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-white/10 hover:bg-white/15 border border-white/10 rounded-lg px-4 py-3 text-white text-sm font-medium transition-colors disabled:opacity-50"
+            className="w-10 h-10 rounded-lg bg-[#3EA8AE] flex items-center justify-center flex-shrink-0 hover:bg-[#3EA8AE]/80 transition-colors disabled:opacity-50"
             data-testid="button-gate-submit"
           >
-            {loading ? "Verifying..." : "Enter"}
+            <Send className="h-4 w-4 text-white" />
           </button>
         </form>
+        {error && <p className="text-red-400 text-xs mt-3 text-center" data-testid="text-gate-error">{error}</p>}
       </motion.div>
     </div>
   );
