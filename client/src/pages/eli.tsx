@@ -2193,7 +2193,7 @@ export default function Eli() {
             transition={{ duration: 0.6 }}
             className="text-center mb-8"
           >
-            <p className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
+            <p className="text-sm uppercase tracking-[0.2em] text-[#6B8DD6] mb-4">
               The Performance Graph
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight text-white mb-4">
