@@ -13,18 +13,20 @@ function generateEliToken(email: string): string {
   return Buffer.from(`${payload}:${sig}`).toString("base64");
 }
 
-function verifyEliToken(token: string): boolean {
+function verifyEliToken(token: string): { valid: boolean; email?: string } {
   try {
     const decoded = Buffer.from(token, "base64").toString();
     const parts = decoded.split(":");
-    if (parts.length < 3) return false;
+    if (parts.length < 3) return { valid: false };
     const sig = parts.pop()!;
     const payload = parts.join(":");
     const secret = process.env.SESSION_SECRET || process.env.ELI_MASTER_PASSWORD || "eli-fallback-secret";
     const expected = createHmac("sha256", secret).update(payload).digest("hex").slice(0, 16);
-    return sig === expected;
+    if (sig !== expected) return { valid: false };
+    const email = parts[0];
+    return { valid: true, email };
   } catch {
-    return false;
+    return { valid: false };
   }
 }
 
@@ -304,9 +306,20 @@ export async function registerRoutes(
   // Eli token verification
   app.post("/api/eli-verify-token", async (req, res) => {
     const { token } = req.body as { token: string };
-    if (!token || !verifyEliToken(token)) {
-      return res.json({ valid: false });
+    if (!token) return res.json({ valid: false });
+    const result = verifyEliToken(token);
+    if (!result.valid) return res.json({ valid: false });
+
+    if (result.email) {
+      try {
+        await storage.createEliAccessLog({
+          codeId: "token-return",
+          codeValue: "Returning visit",
+          email: result.email,
+        });
+      } catch {}
     }
+
     res.json({ valid: true });
   });
 
