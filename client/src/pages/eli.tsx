@@ -1407,9 +1407,9 @@ function EliCTASection() {
                 "CE Mark (Europe) — EU health and safety compliance",
                 "FDA (United States) — currently processing approval",
               ].map((cert, i) => (
-                <div key={`${setIdx}-${i}`} className="flex items-center gap-2 flex-shrink-0 mx-2 md:mx-4 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03]">
+                <div key={`${setIdx}-${i}`} className="flex items-center gap-2 flex-shrink-0 mx-2 md:mx-4">
                   <CheckCircle className="w-3.5 h-3.5 text-[#6B8DD6] flex-shrink-0" />
-                  <span className="text-white/20 text-[9px] md:text-[10px] font-medium tracking-[0.15em] uppercase whitespace-nowrap">
+                  <span className="text-white/50 text-sm md:text-base font-medium whitespace-nowrap">
                     {cert}
                   </span>
                 </div>
