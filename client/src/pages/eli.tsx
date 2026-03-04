@@ -208,6 +208,10 @@ function PhoneCarousel() {
       transition={{ duration: 0.8 }}
       className="mb-16"
     >
+      <p className="text-center text-xs text-white/30 mb-4">
+        {phoneScreens[activeIndex].label}
+      </p>
+
       <div className="flex justify-center items-end gap-4 md:gap-8">
         <AnimatePresence mode="popLayout">
           {visible.map((idx, pos) => {
@@ -276,9 +280,6 @@ function PhoneCarousel() {
         </button>
       </div>
 
-      <p className="text-center text-xs text-white/30 mt-4">
-        {phoneScreens[activeIndex].label}
-      </p>
     </motion.div>
   );
 }
