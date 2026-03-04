@@ -1630,7 +1630,7 @@ export default function Eli() {
               The Problem
             </motion.p>
             <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-8 leading-tight">
-              It's hard to keep elite performers on track and progressing if the data and insight is not timely, accurate and available.
+              Physical, emotional and mental marginal errors get missed without the right signals at the right time.<br />It's the difference between first and second.
             </motion.h2>
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg md:text-xl text-[#6B8DD6] font-medium max-w-2xl mx-auto">
               Micro interventions is the difference between first and second.
