@@ -1972,9 +1972,9 @@ export default function Eli() {
             <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4 leading-tight">
               Physical, emotional and mental marginal errors get missed without the right signals at the right time.
             </motion.h2>
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg md:text-xl text-[#6B8DD6] font-medium mb-8">
+            <p className="text-lg md:text-xl text-[#6B8DD6] font-medium mb-8">
               It's the difference between first and second.
-            </motion.p>
+            </p>
           </motion.div>
         </div>
       </section>
