@@ -2499,7 +2499,7 @@ export default function Eli() {
             </motion.p>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
             <StackedPhones />
             <ProductKnowledgeGraph />
           </div>
