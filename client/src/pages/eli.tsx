@@ -2393,9 +2393,28 @@ export default function Eli() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                 </div>
 
-                <div className="p-4 sm:p-5 text-center">
-                  <p className="text-xs text-white/30 uppercase tracking-wider">Eli</p>
-                  <h3 className="text-lg font-semibold text-white">{product.tier}</h3>
+                <div className="p-5 sm:p-8">
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="p-2.5 rounded-xl bg-white/5 border border-white/8">
+                      <product.icon className="h-5 w-5 text-white/60" />
+                    </div>
+                    <div>
+                      <p className="text-xs text-white/30 uppercase tracking-wider">Eli</p>
+                      <h3 className="text-lg font-semibold text-white">{product.tier}</h3>
+                    </div>
+                  </div>
+
+                  <p className="text-base font-medium text-white/80 mb-3" data-testid={`text-product-headline-${product.tier.toLowerCase()}`}>{product.headline}</p>
+                  <p className="text-sm text-white/50 leading-relaxed mb-6">{product.description}</p>
+
+                  <ul className="space-y-3">
+                    {product.features.map((feature, j) => (
+                      <li key={j} className="flex items-start gap-2.5" data-testid={`text-feature-${product.tier.toLowerCase()}-${j}`}>
+                        <div className="mt-1.5 w-1 h-1 rounded-full bg-[#635BFF] flex-shrink-0" />
+                        <span className="text-sm text-white/60">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </motion.div>
             ))}
