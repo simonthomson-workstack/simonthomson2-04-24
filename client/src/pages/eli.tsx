@@ -1485,7 +1485,7 @@ export default function Eli() {
             className="text-center mb-8"
           >
             <p className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
-              The Graph
+              The Performance Graph
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight text-white mb-4">
               Data accuracy is essential.<br />Configuration is absolutely critical.
