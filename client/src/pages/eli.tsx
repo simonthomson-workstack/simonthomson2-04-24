@@ -1358,16 +1358,14 @@ function EliCTASection() {
                     className="bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-12 rounded-xl focus:border-[#635BFF]/50 focus:ring-[#635BFF]/20 flex-1"
                     data-testid="input-waitlist-company"
                   />
-                  <Button
+                  <button
                     type="submit"
-                    size="lg"
                     disabled={mutation.isPending}
-                    className="gap-2 bg-white text-black border-0 h-12 rounded-xl font-medium hover:bg-white/90 transition-colors px-8 whitespace-nowrap"
-                  data-testid="button-eli-cta"
-                >
-                  {mutation.isPending ? "Submitting..." : "Register Interest"}
-                    <ArrowRight className="h-4 w-4" />
-                  </Button>
+                    className="w-12 h-12 rounded-lg bg-[#3EA8AE] flex items-center justify-center flex-shrink-0 hover:bg-[#3EA8AE]/80 transition-colors disabled:opacity-50"
+                    data-testid="button-eli-cta"
+                  >
+                    <Send className="h-4 w-4 text-white" />
+                  </button>
                 </div>
               </motion.form>
             )}
