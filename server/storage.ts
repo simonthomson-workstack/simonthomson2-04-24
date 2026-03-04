@@ -35,6 +35,7 @@ export interface IStorage {
   createEnquiry(enquiry: InsertEnquiry): Promise<EnquirySubmission>;
   
   createEliWaitlistEntry(entry: InsertEliWaitlist): Promise<EliWaitlistEntry>;
+  getEliWaitlistEntries(): Promise<EliWaitlistEntry[]>;
 
   getEliAccessCodes(): Promise<EliAccessCode[]>;
   getEliAccessCodeByCode(code: string): Promise<EliAccessCode | undefined>;
@@ -179,6 +180,12 @@ export class MemStorage implements IStorage {
     };
     this.eliWaitlist.set(id, waitlistEntry);
     return waitlistEntry;
+  }
+
+  async getEliWaitlistEntries(): Promise<EliWaitlistEntry[]> {
+    return Array.from(this.eliWaitlist.values()).sort(
+      (a, b) => (b.createdAt?.getTime() || 0) - (a.createdAt?.getTime() || 0)
+    );
   }
 
   async getEliAccessCodes(): Promise<EliAccessCode[]> {

@@ -1748,7 +1748,8 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
   const [newCode, setNewCode] = useState("");
   const [newLabel, setNewLabel] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [activeTab, setActiveTab] = useState<"codes" | "logs">("codes");
+  const [waitlist, setWaitlist] = useState<{ id: string; name: string; email: string; company: string | null; createdAt: string | null }[]>([]);
+  const [activeTab, setActiveTab] = useState<"codes" | "logs" | "registrations">("codes");
 
   const headers = { "Content-Type": "application/json", "x-master-password": masterPassword };
 
@@ -1766,6 +1767,7 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
         setIsAuthenticated(true);
         fetchCodes();
         fetchLogs();
+        fetchWaitlist();
       } else {
         setAuthError("Invalid master password");
       }
@@ -1787,6 +1789,14 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
       const res = await fetch("/api/eli-admin/logs", { headers });
       const data = await res.json();
       setLogs(data);
+    } catch {}
+  };
+
+  const fetchWaitlist = async () => {
+    try {
+      const res = await fetch("/api/eli-admin/waitlist", { headers });
+      const data = await res.json();
+      setWaitlist(data);
     } catch {}
   };
 
@@ -1893,6 +1903,13 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
                 >
                   Access Log
                 </button>
+                <button
+                  onClick={() => { setActiveTab("registrations"); fetchWaitlist(); }}
+                  className={`text-xs px-3 py-1.5 rounded-lg transition-colors ${activeTab === "registrations" ? "bg-white/10 text-white" : "text-white/40 hover:text-white/60"}`}
+                  data-testid="button-tab-registrations"
+                >
+                  Registrations ({waitlist.length})
+                </button>
               </div>
 
               {activeTab === "codes" && (
@@ -1966,6 +1983,27 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
                         <p className="text-white/20 text-[10px] whitespace-nowrap ml-2">
                           {log.accessedAt ? new Date(log.accessedAt).toLocaleString() : "—"}
                         </p>
+                      </div>
+                    ))
+                  )}
+                </div>
+              )}
+
+              {activeTab === "registrations" && (
+                <div className="space-y-1">
+                  {waitlist.length === 0 ? (
+                    <p className="text-white/30 text-xs text-center py-8">No registrations yet</p>
+                  ) : (
+                    waitlist.map((entry) => (
+                      <div key={entry.id} className="bg-white/5 border border-white/10 rounded-lg px-3 py-2.5" data-testid={`waitlist-item-${entry.id}`}>
+                        <div className="flex items-center justify-between mb-1">
+                          <p className="text-white text-xs font-medium truncate">{entry.name}</p>
+                          <p className="text-white/20 text-[10px] whitespace-nowrap ml-2">
+                            {entry.createdAt ? new Date(entry.createdAt).toLocaleString() : "—"}
+                          </p>
+                        </div>
+                        <p className="text-[#3EA8AE] text-xs truncate">{entry.email}</p>
+                        {entry.company && <p className="text-white/30 text-[10px] mt-0.5">{entry.company}</p>}
                       </div>
                     ))
                   )}

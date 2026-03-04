@@ -398,6 +398,16 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/api/eli-admin/waitlist", requireMasterPassword, async (_req, res) => {
+    try {
+      const entries = await storage.getEliWaitlistEntries();
+      res.json(entries);
+    } catch (error) {
+      console.error("Eli admin waitlist error:", error);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  });
+
   // Sitemap generation
   app.get("/sitemap.xml", (req, res) => {
     const baseUrl = "https://everperform.com";
