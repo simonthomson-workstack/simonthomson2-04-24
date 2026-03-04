@@ -213,7 +213,7 @@ function StackedPhones() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.8 }}
-      className="flex justify-center lg:justify-end"
+      className="flex justify-center lg:justify-center lg:pl-16"
     >
       <div className="relative w-[220px] sm:w-[260px] md:w-[300px] h-[420px] sm:h-[500px] md:h-[580px]">
         {stackScreens.map((screen, i) => {
