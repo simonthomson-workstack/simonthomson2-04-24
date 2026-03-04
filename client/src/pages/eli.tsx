@@ -65,6 +65,8 @@ import phoneImg8 from "@assets/IMG_1780_1772504316428.PNG";
 import phoneImg9 from "@assets/IMG_1781_1772507937519.PNG";
 import phoneImg10 from "@assets/IMG_1782_1772507937538.PNG";
 import phoneImg11 from "@assets/IMG_1783_1772507937538.PNG";
+import teamNetworkImg from "@assets/Screenshot_2026-03-04_at_3.01.21_pm_1772596886409.png";
+import predictionGraphImg from "@assets/Screenshot_2026-03-04_at_3.02.54_pm_1772596980377.png";
 
 import agentEli from "@/assets/agents/agent-eli.png";
 import agentPrediction from "@/assets/agents/agent-prediction.png";
@@ -2344,32 +2346,76 @@ export default function Eli() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.15 * i }}
-                className="relative rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-8 transition-colors duration-300"
+                className="relative rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden transition-colors duration-300"
                 data-testid={`card-product-${product.tier.toLowerCase()}`}
               >
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="p-2.5 rounded-xl bg-white/5 border border-white/8">
-                    <product.icon className="h-5 w-5 text-white/60" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-white/30 uppercase tracking-wider">Eli</p>
-                    <h3 className="text-lg font-semibold text-white">{product.tier}</h3>
-                  </div>
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  {product.tier === "Performer" && (
+                    <>
+                      <div className="absolute inset-0 bg-black flex items-center justify-center">
+                        <div className="relative">
+                          <img
+                            src={phoneImg5}
+                            alt="Eli Performance"
+                            className="h-48 w-auto object-contain rounded-xl relative z-10"
+                          />
+                          <div className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/2 w-32 h-32 rounded-full bg-[#635BFF]/20 animate-pulse-glow" />
+                          <div className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-3/4 w-48 h-48 rounded-full bg-[#635BFF]/10 animate-pulse-glow" style={{ animationDelay: "0.5s" }} />
+                        </div>
+                      </div>
+                    </>
+                  )}
+                  {product.tier === "Team Enabler" && (
+                    <div className="absolute inset-0 bg-black">
+                      <img
+                        src={teamNetworkImg}
+                        alt="Team Network"
+                        className="w-full h-full object-cover opacity-70"
+                      />
+                      <div className="absolute top-[20%] left-[30%] w-4 h-4 rounded-full bg-[#3EA8AE]/60 animate-pulse-glow" />
+                      <div className="absolute top-[40%] right-[25%] w-5 h-5 rounded-full bg-[#F59E0B]/50 animate-pulse-glow" style={{ animationDelay: "0.8s" }} />
+                      <div className="absolute bottom-[30%] left-[50%] w-4 h-4 rounded-full bg-[#6B8DD6]/50 animate-pulse-glow" style={{ animationDelay: "1.5s" }} />
+                      <div className="absolute top-[60%] left-[20%] w-3 h-3 rounded-full bg-[#22C55E]/50 animate-pulse-glow" style={{ animationDelay: "2s" }} />
+                      <div className="absolute top-[25%] right-[40%] w-3 h-3 rounded-full bg-[#3EA8AE]/40 animate-pulse-glow" style={{ animationDelay: "1s" }} />
+                    </div>
+                  )}
+                  {product.tier === "System Enabler" && (
+                    <div className="absolute inset-0 bg-black">
+                      <img
+                        src={predictionGraphImg}
+                        alt="Prediction Graph"
+                        className="w-full h-full object-cover opacity-70"
+                      />
+                      <div className="absolute top-[15%] right-[10%] w-20 h-20 rounded-full bg-[#22C55E]/30 animate-pulse-glow" />
+                      <div className="absolute top-[10%] right-[5%] w-32 h-32 rounded-full bg-[#22C55E]/15 animate-pulse-glow" style={{ animationDelay: "0.5s" }} />
+                    </div>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                 </div>
 
-                <div className="md:min-h-[140px]">
+                <div className="p-5 sm:p-8">
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="p-2.5 rounded-xl bg-white/5 border border-white/8">
+                      <product.icon className="h-5 w-5 text-white/60" />
+                    </div>
+                    <div>
+                      <p className="text-xs text-white/30 uppercase tracking-wider">Eli</p>
+                      <h3 className="text-lg font-semibold text-white">{product.tier}</h3>
+                    </div>
+                  </div>
+
                   <p className="text-base font-medium text-white/80 mb-3" data-testid={`text-product-headline-${product.tier.toLowerCase()}`}>{product.headline}</p>
-                  <p className="text-sm text-white/50 leading-relaxed">{product.description}</p>
-                </div>
+                  <p className="text-sm text-white/50 leading-relaxed mb-6">{product.description}</p>
 
-                <ul className="space-y-3">
-                  {product.features.map((feature, j) => (
-                    <li key={j} className="flex items-start gap-2.5" data-testid={`text-feature-${product.tier.toLowerCase()}-${j}`}>
-                      <div className="mt-1.5 w-1 h-1 rounded-full bg-[#635BFF] flex-shrink-0" />
-                      <span className="text-sm text-white/60">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
+                  <ul className="space-y-3">
+                    {product.features.map((feature, j) => (
+                      <li key={j} className="flex items-start gap-2.5" data-testid={`text-feature-${product.tier.toLowerCase()}-${j}`}>
+                        <div className="mt-1.5 w-1 h-1 rounded-full bg-[#635BFF] flex-shrink-0" />
+                        <span className="text-sm text-white/60">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </motion.div>
             ))}
           </div>
