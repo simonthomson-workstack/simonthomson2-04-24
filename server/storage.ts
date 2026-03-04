@@ -82,6 +82,15 @@ export class MemStorage implements IStorage {
       isActive: true,
       createdAt: new Date(),
     });
+
+    const adminId = randomUUID();
+    this.eliAccessCodes.set(adminId, {
+      id: adminId,
+      code: "7Farmclose",
+      label: "Admin",
+      isActive: true,
+      createdAt: new Date(),
+    });
   }
 
   async getUser(id: string): Promise<User | undefined> {
