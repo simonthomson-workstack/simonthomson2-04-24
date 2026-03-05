@@ -1434,18 +1434,13 @@ const partnerLogos = [
   {
     name: "ANZ",
     icon: (
-      <svg viewBox="0 0 70 28" className="h-8 md:h-11 w-auto">
-        <text x="0" y="24" fontSize="28" fontWeight="800" letterSpacing="3" className="fill-white/50" fontFamily="'Arial Black', 'Helvetica', sans-serif">ANZ</text>
-      </svg>
+      <img src="/anz-logo.png" alt="ANZ" className="h-8 md:h-11 w-auto object-contain brightness-0 invert opacity-50" />
     ),
   },
   {
     name: "Google AI",
     icon: (
-      <svg viewBox="0 0 120 28" className="h-8 md:h-11 w-auto">
-        <text x="0" y="22" fontSize="24" fontWeight="400" letterSpacing="0" className="fill-white/50" fontFamily="'Product Sans', 'Helvetica Neue', 'Arial', sans-serif">Google</text>
-        <text x="85" y="22" fontSize="24" fontWeight="400" letterSpacing="0" className="fill-white/40" fontFamily="'Product Sans', 'Helvetica Neue', 'Arial', sans-serif">AI</text>
-      </svg>
+      <img src="/google-ai-logo.png" alt="Google AI" className="h-8 md:h-11 w-auto object-contain brightness-0 invert opacity-50" />
     ),
   },
   {
@@ -1473,19 +1468,13 @@ const partnerLogos = [
   {
     name: "Carlton FC",
     icon: (
-      <svg viewBox="0 0 40 40" className="h-9 md:h-12 w-auto">
-        <text x="3" y="35" fontSize="40" fontWeight="900" fontFamily="'Georgia', 'Times New Roman', serif" className="fill-white/50">C</text>
-      </svg>
+      <img src="/carlton-fc-logo.png" alt="Carlton FC" className="h-9 md:h-12 w-auto object-contain brightness-0 invert opacity-50" />
     ),
   },
   {
     name: "Tour de France",
     icon: (
-      <svg viewBox="0 0 100 50" className="h-9 md:h-12 w-auto">
-        <text x="0" y="16" fontSize="14" fontWeight="900" fontFamily="'Futura', 'Arial Black', sans-serif" letterSpacing="2" className="fill-white/50">TOUR</text>
-        <text x="55" y="16" fontSize="10" fontStyle="italic" fontFamily="'Georgia', serif" className="fill-white/40">de</text>
-        <text x="0" y="40" fontSize="20" fontWeight="900" fontFamily="'Futura', 'Arial Black', sans-serif" letterSpacing="2" className="fill-white/50">FRANCE</text>
-      </svg>
+      <img src="/tour-de-france-logo.png" alt="Tour de France" className="h-9 md:h-12 w-auto object-contain brightness-0 invert opacity-50" />
     ),
   },
   {
@@ -1499,10 +1488,7 @@ const partnerLogos = [
   {
     name: "Google AI",
     icon: (
-      <svg viewBox="0 0 120 28" className="h-8 md:h-11 w-auto">
-        <text x="0" y="22" fontSize="24" fontWeight="400" letterSpacing="0" className="fill-white/50" fontFamily="'Product Sans', 'Helvetica Neue', 'Arial', sans-serif">Google</text>
-        <text x="85" y="22" fontSize="24" fontWeight="400" letterSpacing="0" className="fill-white/40" fontFamily="'Product Sans', 'Helvetica Neue', 'Arial', sans-serif">AI</text>
-      </svg>
+      <img src="/google-ai-logo.png" alt="Google AI" className="h-8 md:h-11 w-auto object-contain brightness-0 invert opacity-50" />
     ),
   },
 ];
