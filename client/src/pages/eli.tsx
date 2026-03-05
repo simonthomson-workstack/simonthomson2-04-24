@@ -824,47 +824,77 @@ function ManifestoContent() {
               </motion.p>
 
               <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-2">
-                Sport figured this out first. Coaches stopped watching the scoreboard and started watching the data upstream — heart rate variability, training load, recovery, fatigue under pressure. The game didn't change. The measurement of it did. And with better measurement came better coaching, better decisions, and dramatically better performance.
+                Sport figured this out first. Coaches stopped watching the scoreboard and started watching the data upstream — heart rate variability, training load, recovery, sleep patterns, fatigue under pressure. The game didn't change. The measurement of it did. And with better measurement came better coaching, better decisions, and dramatically better performance.
               </motion.p>
 
               <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-3">
-                Medicine followed. Diagnostics moved from reactive treatment to predictive monitoring — real-time biomarkers, continuous data capture, clinical-grade accuracy that could see a condition forming before the patient felt the first symptom. The breakthrough was not in the treatment. It was in the signal.
+                Medicine followed. Diagnostics moved from reactive treatment to accurate predictive monitoring — real-time biomarkers, continuous data capture, clinical-grade accuracy that could see a condition forming before the patient felt the first symptom. The breakthrough was not in the treatment. It was in the signal.
               </motion.p>
 
-              <motion.blockquote initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }} className="border-l-2 border-[#6B8DD6]/40 pl-4 sm:pl-6 py-2 my-8 sm:my-12">
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-4">
+                Business, however, is still operating with fragments. Medical teams analyse biology. Performance teams analyse output. Data teams analyse systems and siloed data. Each world holds a piece of the truth. But none see the whole signal.
+              </motion.p>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-5">
+                The result? Critical insights arrive too late. Patterns remain invisible. And marginal gains — the difference between first and second — are missed.
+              </motion.p>
+
+              <motion.blockquote initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.5 }} className="border-l-2 border-[#6B8DD6]/40 pl-4 sm:pl-6 py-2 my-8 sm:my-12">
                 <p className="text-lg sm:text-xl md:text-2xl font-medium text-white/80 leading-relaxed italic" data-testid="text-manifesto-quote">
                   "For every person who resigns, burns out, or breaks down, there were a hundred signals that went unseen. We exist to see them."
                 </p>
               </motion.blockquote>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-4">
-                Business is thirty years behind. We have dashboards for pipeline, for product, for profit. We have optimised nearly every system in the organisation except the one that drives all the others — the people. Not because anyone decided they didn't matter, but because we have never had a reliable, real-time instrument to measure what is actually happening in the relationship between a person and their performance.
-              </motion.p>
-
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.5 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-5">
-                The signals that precede a psychological injury, a resignation, a performance collapse — they are real, measurable, and present long before the event itself. Readiness. Recovery. Engagement. Workload relative to capacity. Sentiment. Biometric load. These are not soft observations. They are data. And like every other class of data in a well-run system, they can be collected, connected, and acted upon before the cost becomes irreversible.
-              </motion.p>
-
               <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.6 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-6">
-                The problem has never been the data. It has been the disconnection. Medical diagnostics live in one system. Workforce intelligence lives in another. Wearable biometrics sit in an app nobody reads. Performance reviews reflect a period, not a person. An annual engagement survey captures a mood, not a trend. None of them were designed to see the whole picture — and none of them, alone, ever will.
+                The signals that precede a psychological injury, a resignation, or a collapse in performance are not mysterious. They are measurable. Readiness. Recovery. Engagement. Workload relative to capacity. Biometric stress. Sleep. Training load. Behavioural change.
               </motion.p>
 
-              <motion.blockquote initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.7 }} className="border-l-2 border-[#6B8DD6]/40 pl-4 sm:pl-6 py-2 my-8 sm:my-12">
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.7 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-7">
+                These signals exist everywhere — in biology, in behaviour, in environment. But they only become valuable when they are connected.
+              </motion.p>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.8 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-8">
+                The problem has never been the data. It has been the disconnection. Medical diagnostics live in one system. Workforce intelligence lives in another. Wearable biometrics sit in an app nobody reads. Performance reviews capture a period, not a person. An engagement survey captures a mood, not a trend. None of them were designed to see the whole system. And none of them, alone, ever will.
+              </motion.p>
+
+              <motion.blockquote initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.9 }} className="border-l-2 border-[#6B8DD6]/40 pl-4 sm:pl-6 py-2 my-8 sm:my-12">
                 <p className="text-lg sm:text-xl md:text-2xl font-medium text-white/80 leading-relaxed italic" data-testid="text-manifesto-quote-2">
-                  "The future of performance is not more management. It is better measurement — the right signal, in the right hands, at the right time."
+                  "The future of performance is not more management. It is better measurement — the right signal, in the right hands, with the right context, at the right time."
                 </p>
               </motion.blockquote>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.8 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-7">
-                Eli exists because the convergence is now possible. Medical-grade diagnostics that see what the body is telling us. Workforce intelligence that sees what the organisation is telling us. Performance science that connects the two into a single, living signal — from the individual to the team to the enterprise.
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.0 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-9">
+                This is why Eli exists. Not as another platform. But as an integrated intelligence layer. A system designed to unify three worlds that have never truly worked as one:
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.9 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-8">
-                We believe every person has performance worth understanding. Every team has a dynamic worth measuring. Every organisation has a relationship with its people that is either working or it isn't — and the data to know which is already there, waiting to be connected.
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.1 }} className="space-y-2 pl-4 border-l border-white/10" data-testid="text-manifesto-pillars">
+                <p className="text-base md:text-lg text-white/70 leading-relaxed"><span className="text-[#6B8DD6] font-medium">Medical diagnostics</span> — real biological signals captured in minutes.</p>
+                <p className="text-base md:text-lg text-white/70 leading-relaxed"><span className="text-[#635BFF] font-medium">Performance intelligence</span> — understanding how humans perform under pressure, fatigue, stress and recovery.</p>
+                <p className="text-base md:text-lg text-white/70 leading-relaxed"><span className="text-[#3EA8AE] font-medium">Data architecture</span> — the ability to connect thousands of signals into a single interpretable system, aligning context with meaning.</p>
+              </motion.div>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.2 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-10">
+                Individually, these worlds are powerful. Together, they become something else entirely. A living performance model. One that continuously learns. One that sees patterns humans cannot. One that identifies the small signals before they become problems.
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.0 }} className="text-lg md:text-xl text-white/80 font-medium leading-relaxed" data-testid="text-manifesto-closing">
-                We do not wait for the scoreboard. We read the signals before they become the score. That is the work. We are only just beginning.
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.3 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-11">
+                Not months later. Not after the injury. Not after performance drops. But in the critical moments it matters.
+              </motion.p>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.4 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-12">
+                Because performance is rarely lost through dramatic failure. It is lost through marginal errors. A missed recovery signal. An unnoticed fatigue pattern. A stress marker that appears days before the crash.
+              </motion.p>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.5 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-13">
+                Eli connects every signal. Across biology. Across behaviour. Across environment. Across teams. Across organisations. One integrated intelligence. Reading every signal.
+              </motion.p>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.6 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-14">
+                So individuals can perform at their absolute edge — safely, sustainably, and repeatedly.
+              </motion.p>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.7 }} className="text-lg md:text-xl text-white/80 font-medium leading-relaxed" data-testid="text-manifesto-closing">
+                Because the future of performance is not more data. It is interpreted intelligence that leverages the latest in artificial intelligence but simplifies it for optimal human intelligence. And in elite environments, integrated intelligence is the difference between competing… and winning.
               </motion.p>
             </div>
           </motion.div>
