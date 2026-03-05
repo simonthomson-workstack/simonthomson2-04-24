@@ -67,10 +67,6 @@ import phoneImg10 from "@assets/IMG_1782_1772507937538.PNG";
 import phoneImg11 from "@assets/IMG_1783_1772507937538.PNG";
 import teamNetworkImg from "@assets/Screenshot_2026-03-04_at_3.01.21_pm_1772596886409.png";
 import predictionGraphImg from "@assets/Screenshot_2026-03-04_at_3.02.54_pm_1772596980377.png";
-import anzLogoImg from "@assets/ANZ_1772703082309.png";
-import carltonFCLogoImg from "@assets/Carlton_FC__1772703082310.jpeg";
-import googleAILogoImg from "@assets/Google_AI_1772703082310.png";
-import tourDeFranceLogoImg from "@assets/Tour_de_France__1772703082310.jpeg";
 
 import agentEli from "@/assets/agents/agent-eli.png";
 import agentPrediction from "@/assets/agents/agent-prediction.png";
@@ -1438,13 +1434,24 @@ const partnerLogos = [
   {
     name: "ANZ",
     icon: (
-      <img src={anzLogoImg} alt="ANZ" className="h-8 md:h-11 w-auto object-contain brightness-0 invert opacity-50" />
+      <svg viewBox="0 0 200 80" className="h-8 md:h-11 w-auto fill-white/50">
+        <path d="M40.5 2L2 78h22l7-15h21l7 15h22L40.5 2zm0 28l7 18H33l7.5-18zM120 2L95 78h20l3-10h22l3 10h20L138 2h-18zm9 48l6-24 6 24h-12zM175 2v58L195 2h5v76h-16V22L164 78h-5V2h16z" />
+        <path d="M183 45c4-2 8-6 12-4 5 2 3 10-1 13-3 3-7 3-11 2v-11z" />
+      </svg>
     ),
   },
   {
     name: "Google AI",
     icon: (
-      <img src={googleAILogoImg} alt="Google AI" className="h-8 md:h-11 w-auto object-contain brightness-0 invert opacity-50" />
+      <svg viewBox="0 0 280 60" className="h-8 md:h-11 w-auto fill-white/50">
+        <path d="M30 12c-10 0-18 8-18 18s8 18 18 18c5 0 9-2 12-5l-5-5c-2 2-4 3-7 3-6 0-11-5-11-11s5-11 11-11c3 0 6 1 8 4l5-5c-3-4-8-6-13-6z"/>
+        <circle cx="62" cy="30" r="12"/>
+        <circle cx="94" cy="30" r="12"/>
+        <path d="M126 18c-7 0-12 5-12 12v18c0 7 5 12 12 12s12-5 12-12V30c0-7-5-12-12-12zm5 30c0 3-2 5-5 5s-5-2-5-5V30c0-3 2-5 5-5s5 2 5 5v18z"/>
+        <path d="M153 18c-6 0-11 5-11 11v19c0 1 1 2 2 2h5c1 0 2-1 2-2V29c0-3 2-5 5-5h3V18h-6z"/>
+        <path d="M182 18c-7 0-12 5-12 12s5 12 12 12c3 0 5-1 7-3v1c0 5-3 8-8 8-2 0-4-1-6-2l-3 6c3 2 6 3 9 3 9 0 15-6 15-15V30c0-7-5-12-14-12zm0 17c-3 0-5-2-5-5s2-5 5-5 5 2 5 5-2 5-5 5z"/>
+        <text x="205" y="42" fontSize="28" fontWeight="500" fontFamily="sans-serif" className="fill-white/50">AI</text>
+      </svg>
     ),
   },
   {
@@ -1472,13 +1479,21 @@ const partnerLogos = [
   {
     name: "Carlton FC",
     icon: (
-      <img src={carltonFCLogoImg} alt="Carlton FC" className="h-9 md:h-12 w-auto object-contain brightness-0 invert opacity-50" />
+      <svg viewBox="0 0 60 70" className="h-9 md:h-12 w-auto fill-white/50">
+        <path d="M30 0C15 0 5 12 5 28v14c0 16 10 28 25 28s25-12 25-28V28C55 12 45 0 30 0zm0 7c11 0 18 9 18 21v14c0 12-7 21-18 21S12 54 12 42V28c0-12 7-21 18-21z"/>
+        <path d="M30 14c-7 0-12 6-12 14v14c0 8 5 14 12 14s12-6 12-14V28c0-8-5-14-12-14zm0 6c4 0 6 3 6 8v14c0 5-2 8-6 8s-6-3-6-8V28c0-5 2-8 6-8z"/>
+      </svg>
     ),
   },
   {
     name: "Tour de France",
     icon: (
-      <img src={tourDeFranceLogoImg} alt="Tour de France" className="h-9 md:h-12 w-auto object-contain brightness-0 invert opacity-50" />
+      <svg viewBox="0 0 140 60" className="h-9 md:h-12 w-auto fill-white/50">
+        <text x="0" y="22" fontSize="16" fontWeight="900" fontFamily="sans-serif" letterSpacing="1" textTransform="uppercase" className="fill-white/50">TOUR</text>
+        <text x="20" y="38" fontSize="12" fontStyle="italic" fontFamily="serif" className="fill-white/50">de</text>
+        <text x="0" y="55" fontSize="18" fontWeight="900" fontFamily="sans-serif" letterSpacing="1" className="fill-white/50">FRANCE</text>
+        <circle cx="100" cy="22" r="14" className="fill-white/30" />
+      </svg>
     ),
   },
   {
@@ -1492,7 +1507,15 @@ const partnerLogos = [
   {
     name: "Google AI",
     icon: (
-      <img src={googleAILogoImg} alt="Google AI" className="h-8 md:h-11 w-auto object-contain brightness-0 invert opacity-50" />
+      <svg viewBox="0 0 280 60" className="h-8 md:h-11 w-auto fill-white/50">
+        <path d="M30 12c-10 0-18 8-18 18s8 18 18 18c5 0 9-2 12-5l-5-5c-2 2-4 3-7 3-6 0-11-5-11-11s5-11 11-11c3 0 6 1 8 4l5-5c-3-4-8-6-13-6z"/>
+        <circle cx="62" cy="30" r="12"/>
+        <circle cx="94" cy="30" r="12"/>
+        <path d="M126 18c-7 0-12 5-12 12v18c0 7 5 12 12 12s12-5 12-12V30c0-7-5-12-12-12zm5 30c0 3-2 5-5 5s-5-2-5-5V30c0-3 2-5 5-5s5 2 5 5v18z"/>
+        <path d="M153 18c-6 0-11 5-11 11v19c0 1 1 2 2 2h5c1 0 2-1 2-2V29c0-3 2-5 5-5h3V18h-6z"/>
+        <path d="M182 18c-7 0-12 5-12 12s5 12 12 12c3 0 5-1 7-3v1c0 5-3 8-8 8-2 0-4-1-6-2l-3 6c3 2 6 3 9 3 9 0 15-6 15-15V30c0-7-5-12-14-12zm0 17c-3 0-5-2-5-5s2-5 5-5 5 2 5 5-2 5-5 5z"/>
+        <text x="205" y="42" fontSize="28" fontWeight="500" fontFamily="sans-serif" className="fill-white/50">AI</text>
+      </svg>
     ),
   },
 ];
