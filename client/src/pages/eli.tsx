@@ -1434,23 +1434,17 @@ const partnerLogos = [
   {
     name: "ANZ",
     icon: (
-      <svg viewBox="0 0 200 80" className="h-8 md:h-11 w-auto fill-white/50">
-        <path d="M40.5 2L2 78h22l7-15h21l7 15h22L40.5 2zm0 28l7 18H33l7.5-18zM120 2L95 78h20l3-10h22l3 10h20L138 2h-18zm9 48l6-24 6 24h-12zM175 2v58L195 2h5v76h-16V22L164 78h-5V2h16z" />
-        <path d="M183 45c4-2 8-6 12-4 5 2 3 10-1 13-3 3-7 3-11 2v-11z" />
+      <svg viewBox="0 0 70 28" className="h-8 md:h-11 w-auto">
+        <text x="0" y="24" fontSize="28" fontWeight="800" letterSpacing="3" className="fill-white/50" fontFamily="'Arial Black', 'Helvetica', sans-serif">ANZ</text>
       </svg>
     ),
   },
   {
     name: "Google AI",
     icon: (
-      <svg viewBox="0 0 280 60" className="h-8 md:h-11 w-auto fill-white/50">
-        <path d="M30 12c-10 0-18 8-18 18s8 18 18 18c5 0 9-2 12-5l-5-5c-2 2-4 3-7 3-6 0-11-5-11-11s5-11 11-11c3 0 6 1 8 4l5-5c-3-4-8-6-13-6z"/>
-        <circle cx="62" cy="30" r="12"/>
-        <circle cx="94" cy="30" r="12"/>
-        <path d="M126 18c-7 0-12 5-12 12v18c0 7 5 12 12 12s12-5 12-12V30c0-7-5-12-12-12zm5 30c0 3-2 5-5 5s-5-2-5-5V30c0-3 2-5 5-5s5 2 5 5v18z"/>
-        <path d="M153 18c-6 0-11 5-11 11v19c0 1 1 2 2 2h5c1 0 2-1 2-2V29c0-3 2-5 5-5h3V18h-6z"/>
-        <path d="M182 18c-7 0-12 5-12 12s5 12 12 12c3 0 5-1 7-3v1c0 5-3 8-8 8-2 0-4-1-6-2l-3 6c3 2 6 3 9 3 9 0 15-6 15-15V30c0-7-5-12-14-12zm0 17c-3 0-5-2-5-5s2-5 5-5 5 2 5 5-2 5-5 5z"/>
-        <text x="205" y="42" fontSize="28" fontWeight="500" fontFamily="sans-serif" className="fill-white/50">AI</text>
+      <svg viewBox="0 0 120 28" className="h-8 md:h-11 w-auto">
+        <text x="0" y="22" fontSize="24" fontWeight="400" letterSpacing="0" className="fill-white/50" fontFamily="'Product Sans', 'Helvetica Neue', 'Arial', sans-serif">Google</text>
+        <text x="85" y="22" fontSize="24" fontWeight="400" letterSpacing="0" className="fill-white/40" fontFamily="'Product Sans', 'Helvetica Neue', 'Arial', sans-serif">AI</text>
       </svg>
     ),
   },
@@ -1479,20 +1473,18 @@ const partnerLogos = [
   {
     name: "Carlton FC",
     icon: (
-      <svg viewBox="0 0 60 70" className="h-9 md:h-12 w-auto fill-white/50">
-        <path d="M30 0C15 0 5 12 5 28v14c0 16 10 28 25 28s25-12 25-28V28C55 12 45 0 30 0zm0 7c11 0 18 9 18 21v14c0 12-7 21-18 21S12 54 12 42V28c0-12 7-21 18-21z"/>
-        <path d="M30 14c-7 0-12 6-12 14v14c0 8 5 14 12 14s12-6 12-14V28c0-8-5-14-12-14zm0 6c4 0 6 3 6 8v14c0 5-2 8-6 8s-6-3-6-8V28c0-5 2-8 6-8z"/>
+      <svg viewBox="0 0 40 40" className="h-9 md:h-12 w-auto">
+        <text x="3" y="35" fontSize="40" fontWeight="900" fontFamily="'Georgia', 'Times New Roman', serif" className="fill-white/50">C</text>
       </svg>
     ),
   },
   {
     name: "Tour de France",
     icon: (
-      <svg viewBox="0 0 140 60" className="h-9 md:h-12 w-auto fill-white/50">
-        <text x="0" y="22" fontSize="16" fontWeight="900" fontFamily="sans-serif" letterSpacing="1" textTransform="uppercase" className="fill-white/50">TOUR</text>
-        <text x="20" y="38" fontSize="12" fontStyle="italic" fontFamily="serif" className="fill-white/50">de</text>
-        <text x="0" y="55" fontSize="18" fontWeight="900" fontFamily="sans-serif" letterSpacing="1" className="fill-white/50">FRANCE</text>
-        <circle cx="100" cy="22" r="14" className="fill-white/30" />
+      <svg viewBox="0 0 100 50" className="h-9 md:h-12 w-auto">
+        <text x="0" y="16" fontSize="14" fontWeight="900" fontFamily="'Futura', 'Arial Black', sans-serif" letterSpacing="2" className="fill-white/50">TOUR</text>
+        <text x="55" y="16" fontSize="10" fontStyle="italic" fontFamily="'Georgia', serif" className="fill-white/40">de</text>
+        <text x="0" y="40" fontSize="20" fontWeight="900" fontFamily="'Futura', 'Arial Black', sans-serif" letterSpacing="2" className="fill-white/50">FRANCE</text>
       </svg>
     ),
   },
@@ -1507,14 +1499,9 @@ const partnerLogos = [
   {
     name: "Google AI",
     icon: (
-      <svg viewBox="0 0 280 60" className="h-8 md:h-11 w-auto fill-white/50">
-        <path d="M30 12c-10 0-18 8-18 18s8 18 18 18c5 0 9-2 12-5l-5-5c-2 2-4 3-7 3-6 0-11-5-11-11s5-11 11-11c3 0 6 1 8 4l5-5c-3-4-8-6-13-6z"/>
-        <circle cx="62" cy="30" r="12"/>
-        <circle cx="94" cy="30" r="12"/>
-        <path d="M126 18c-7 0-12 5-12 12v18c0 7 5 12 12 12s12-5 12-12V30c0-7-5-12-12-12zm5 30c0 3-2 5-5 5s-5-2-5-5V30c0-3 2-5 5-5s5 2 5 5v18z"/>
-        <path d="M153 18c-6 0-11 5-11 11v19c0 1 1 2 2 2h5c1 0 2-1 2-2V29c0-3 2-5 5-5h3V18h-6z"/>
-        <path d="M182 18c-7 0-12 5-12 12s5 12 12 12c3 0 5-1 7-3v1c0 5-3 8-8 8-2 0-4-1-6-2l-3 6c3 2 6 3 9 3 9 0 15-6 15-15V30c0-7-5-12-14-12zm0 17c-3 0-5-2-5-5s2-5 5-5 5 2 5 5-2 5-5 5z"/>
-        <text x="205" y="42" fontSize="28" fontWeight="500" fontFamily="sans-serif" className="fill-white/50">AI</text>
+      <svg viewBox="0 0 120 28" className="h-8 md:h-11 w-auto">
+        <text x="0" y="22" fontSize="24" fontWeight="400" letterSpacing="0" className="fill-white/50" fontFamily="'Product Sans', 'Helvetica Neue', 'Arial', sans-serif">Google</text>
+        <text x="85" y="22" fontSize="24" fontWeight="400" letterSpacing="0" className="fill-white/40" fontFamily="'Product Sans', 'Helvetica Neue', 'Arial', sans-serif">AI</text>
       </svg>
     ),
   },
