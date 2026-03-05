@@ -8,7 +8,7 @@ import { Footer } from "@/components/footer";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { SiF1, SiGoogle, SiAirbus } from "react-icons/si";
+import { SiF1, SiAirbus } from "react-icons/si";
 import logoIcon from "@assets/image_1770743595788.png";
 import {
   ArrowRight,
@@ -67,6 +67,10 @@ import phoneImg10 from "@assets/IMG_1782_1772507937538.PNG";
 import phoneImg11 from "@assets/IMG_1783_1772507937538.PNG";
 import teamNetworkImg from "@assets/Screenshot_2026-03-04_at_3.01.21_pm_1772596886409.png";
 import predictionGraphImg from "@assets/Screenshot_2026-03-04_at_3.02.54_pm_1772596980377.png";
+import anzLogoImg from "@assets/ANZ_1772703082309.png";
+import carltonFCLogoImg from "@assets/Carlton_FC__1772703082310.jpeg";
+import googleAILogoImg from "@assets/Google_AI_1772703082310.png";
+import tourDeFranceLogoImg from "@assets/Tour_de_France__1772703082310.jpeg";
 
 import agentEli from "@/assets/agents/agent-eli.png";
 import agentPrediction from "@/assets/agents/agent-prediction.png";
@@ -1434,15 +1438,13 @@ const partnerLogos = [
   {
     name: "ANZ",
     icon: (
-      <svg viewBox="0 0 80 30" className="h-8 md:h-11 w-auto">
-        <text x="0" y="24" fontSize="24" fontWeight="bold" letterSpacing="2" className="fill-white/50" fontFamily="sans-serif">ANZ</text>
-      </svg>
+      <img src={anzLogoImg} alt="ANZ" className="h-8 md:h-11 w-auto object-contain brightness-0 invert opacity-50" />
     ),
   },
   {
-    name: "Google",
+    name: "Google AI",
     icon: (
-      <SiGoogle className="h-8 md:h-11 w-auto text-white/50" />
+      <img src={googleAILogoImg} alt="Google AI" className="h-8 md:h-11 w-auto object-contain brightness-0 invert opacity-50" />
     ),
   },
   {
@@ -1470,18 +1472,13 @@ const partnerLogos = [
   {
     name: "Carlton FC",
     icon: (
-      <svg viewBox="0 0 40 40" className="h-9 md:h-12 w-auto">
-        <text x="8" y="32" fontSize="34" fontWeight="900" fontFamily="serif" className="fill-white/50">C</text>
-      </svg>
+      <img src={carltonFCLogoImg} alt="Carlton FC" className="h-9 md:h-12 w-auto object-contain brightness-0 invert opacity-50" />
     ),
   },
   {
     name: "Tour de France",
     icon: (
-      <svg viewBox="0 0 50 40" className="h-9 md:h-12 w-auto fill-white/50">
-        <text x="0" y="24" fontSize="22" fontWeight="bold" fontStyle="italic" className="fill-white/50" fontFamily="serif">TdF</text>
-        <circle cx="38" cy="32" r="7" fill="none" strokeWidth="2" className="stroke-white/50" />
-      </svg>
+      <img src={tourDeFranceLogoImg} alt="Tour de France" className="h-9 md:h-12 w-auto object-contain brightness-0 invert opacity-50" />
     ),
   },
   {
@@ -1495,17 +1492,7 @@ const partnerLogos = [
   {
     name: "Google AI",
     icon: (
-      <svg viewBox="0 0 60 30" className="h-8 md:h-11 w-auto">
-        <circle cx="8" cy="15" r="4" className="fill-white/50" />
-        <circle cx="20" cy="8" r="3" className="fill-white/50" />
-        <circle cx="20" cy="22" r="3" className="fill-white/50" />
-        <circle cx="32" cy="15" r="5" className="fill-white/50" />
-        <line x1="12" y1="13" x2="17" y2="10" strokeWidth="1.5" className="stroke-white/50" />
-        <line x1="12" y1="17" x2="17" y2="20" strokeWidth="1.5" className="stroke-white/50" />
-        <line x1="23" y1="10" x2="28" y2="13" strokeWidth="1.5" className="stroke-white/50" />
-        <line x1="23" y1="20" x2="28" y2="17" strokeWidth="1.5" className="stroke-white/50" />
-        <text x="40" y="20" fontSize="12" fontWeight="bold" className="fill-white/50" fontFamily="sans-serif">AI</text>
-      </svg>
+      <img src={googleAILogoImg} alt="Google AI" className="h-8 md:h-11 w-auto object-contain brightness-0 invert opacity-50" />
     ),
   },
 ];
