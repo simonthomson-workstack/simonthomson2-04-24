@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { usePageMeta } from "@/hooks/use-page-meta";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -767,6 +767,7 @@ const agentData = [
 
 function ManifestoContent() {
   const [expanded, setExpanded] = useState(false);
+  const manifestoTopRef = useRef<HTMLDivElement>(null);
 
   const summaryPoints = [
     "We measured performance by outputs — but by the time a target is missed or a person burns out, the signals were already there.",
@@ -799,7 +800,15 @@ function ManifestoContent() {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.4 }}
-        onClick={() => setExpanded(!expanded)}
+        onClick={() => {
+          const willExpand = !expanded;
+          setExpanded(willExpand);
+          if (willExpand) {
+            setTimeout(() => {
+              manifestoTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }, 100);
+          }
+        }}
         className="flex items-center gap-3 mx-auto mb-8 px-5 py-2.5 rounded-full border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] transition-colors duration-300"
         data-testid="button-manifesto-expand"
       >
@@ -818,7 +827,7 @@ function ManifestoContent() {
             transition={{ duration: 0.5, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <div className="space-y-8 pt-4 border-t border-white/5">
+            <div ref={manifestoTopRef} className="space-y-8 pt-4 border-t border-white/5">
               <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-1">
                 For decades, we measured performance by its outputs. Goals hit. Revenue earned. Time elapsed. In sport, in medicine, in business — the scoreboard was the only instrument that mattered. But outputs arrive too late. By the time a target is missed, a person burns out, or a team fractures, the signals were already there. We just weren't reading them.
               </motion.p>
