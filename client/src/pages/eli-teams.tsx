@@ -2512,7 +2512,7 @@ export default function EliTeams() {
               The Landscape
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#020617] mb-4 leading-tight">
-              Wellbeing-Led. Performance-Driven.<br />Manager Accountability.
+              Wellbeing-Led. Performance-Driven.
             </h2>
             <p className="text-lg text-[#020617]/40 max-w-2xl mx-auto leading-relaxed">
               A structured framework for building high-performance cultures that are measurable, scalable, and built to survive AI-era disruption.
