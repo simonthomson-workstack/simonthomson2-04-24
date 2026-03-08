@@ -52,7 +52,7 @@ import eliOrchestrationImg from "@assets/Screenshot_2026-03-03_at_3.49.19_pm_177
 import eliBrainImg from "@assets/Screenshot_2026-03-03_at_4.04.10_pm_1772514255081.png";
 import eliAgentsImg from "@assets/Screenshot_2026-03-03_at_4.16.38_pm_1772515007403.png";
 import eliBrainCircuitImg from "@assets/Screenshot_2026-03-03_at_4.23.56_pm_1772515455284.png";
-import howdenPeopleRiskImg from "@assets/Screenshot_2026-03-08_at_8.53.52_pm_1772963642444.png";
+import howdenPeopleRiskImg from "@assets/howden_infinity_dark.png";
 import digitalTwinImg from "@assets/Screenshot_2026-03-03_at_3.53.54_pm_1772513639634.png";
 import coachEliPhoneImg from "@assets/IMG_1781_1772523947393.PNG";
 
@@ -1118,10 +1118,10 @@ function ConvergenceCards() {
                 <img
                   src={source.image!}
                   alt={source.name}
-                  className={`w-full h-full object-center ${source.name === "Howden People Risk" ? "object-contain bg-[#0a0a1a] p-6 brightness-100" : "object-cover brightness-125"}`}
+                  className="w-full h-full object-cover object-center brightness-125"
                   data-testid={`img-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
                 />
-                <div className={`absolute inset-0 ${source.name === "Howden People Risk" ? "bg-gradient-to-t from-[#0a0a1a]/90 via-transparent to-transparent" : "bg-gradient-to-t from-black/80 via-black/20 to-transparent"}`} />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               </div>
 
               <div className="p-4 sm:p-6 flex-1 flex flex-col">
