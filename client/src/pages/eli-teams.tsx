@@ -1112,7 +1112,7 @@ function ConvergenceCards() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.15 * i }}
-                className={`relative rounded-2xl border bg-[#020617]/[0.03] backdrop-blur-sm overflow-hidden transition-colors duration-300 text-left flex flex-col w-full ${isActive ? "border-[#6B8DD6]/30" : "border-[#020617]/10"}`}
+                className={`relative rounded-2xl border bg-[#020617]/[0.03] backdrop-blur-sm overflow-hidden transition-colors duration-300 text-left flex flex-col w-full flex-1 ${isActive ? "border-[#6B8DD6]/30" : "border-[#020617]/10"}`}
                 aria-label={`${source.name} — ${source.tagline}`}
                 data-testid={`card-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
               >
