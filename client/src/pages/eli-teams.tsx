@@ -2641,7 +2641,7 @@ export default function EliTeams() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="rounded-2xl border border-[#020617]/10 bg-[#020617]/[0.03] p-5 sm:p-8"
             >
-              <h3 className="text-lg font-bold text-[#020617] mb-4">The 8 Employee Promises</h3>
+              <h3 className="text-lg font-bold text-[#020617] mb-4">The Employee Experience</h3>
               <p className="text-xs text-[#020617]/40 mb-4">When culture is working, every person in your organisation should be able to say:</p>
               <div className="space-y-3">
                 {[
