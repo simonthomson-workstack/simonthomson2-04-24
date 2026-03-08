@@ -2695,17 +2695,11 @@ export default function EliTeams() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="rounded-2xl border border-red-500/20 bg-red-500/[0.04] p-5 sm:p-8 mb-16"
+            className="text-center mb-16"
           >
-            <div className="flex items-start gap-3">
-              <AlertTriangle className="w-5 h-5 text-red-500/70 flex-shrink-0 mt-0.5" />
-              <div>
-                <h4 className="text-sm font-bold text-red-500/80 uppercase tracking-wider mb-2">The Risk Without This</h4>
-                <p className="text-sm text-[#020617]/50 leading-relaxed">
-                  Without this foundation, trust is broken. People are for themselves — or for whoever holds the power. Annual anonymous surveys let frustrations fester. Boards and partners carry significant, largely invisible risk.
-                </p>
-              </div>
-            </div>
+            <p className="text-lg md:text-xl text-[#6B8DD6] font-medium leading-relaxed max-w-3xl mx-auto">
+              Without this foundation, trust is broken. People are for themselves — or for whoever holds the power. Annual anonymous surveys let frustrations fester. Boards and partners carry significant, largely invisible risk.
+            </p>
           </motion.div>
 
           <motion.div
