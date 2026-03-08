@@ -2486,7 +2486,7 @@ export default function EliTeams() {
               What is performance?
             </h2>
             <p className="text-lg md:text-xl text-[#020617]/35 leading-relaxed">
-              11 years in the making. Over $65m combined dollars spent. 100+ years of experience converging to solve one problem.
+              24 years in the making. Over $12m dollars spent. 100+ years of experience converging to solve one problem.
             </p>
           </motion.div>
 
