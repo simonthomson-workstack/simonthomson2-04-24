@@ -1094,7 +1094,7 @@ function ConvergenceCards() {
 
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-20">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-20 items-stretch">
         {sources.map((source, i) => {
           const isEveda = source.name === "EVEDA";
           const CardTag = isEveda ? motion.button : motion.a;
@@ -1110,11 +1110,11 @@ function ConvergenceCards() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.15 * i }}
-              className={`relative rounded-2xl border bg-[#020617]/[0.03] backdrop-blur-sm overflow-hidden transition-colors duration-300 text-left ${isEveda && evedaExpanded ? "border-[#6B8DD6]/30" : "border-[#020617]/10"}`}
+              className={`relative rounded-2xl border bg-[#020617]/[0.03] backdrop-blur-sm overflow-hidden transition-colors duration-300 text-left flex flex-col ${isEveda && evedaExpanded ? "border-[#6B8DD6]/30" : "border-[#020617]/10"}`}
               aria-label={`${source.name} — ${source.tagline}`}
               data-testid={`card-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
             >
-              <div className="aspect-[16/10] overflow-hidden relative">
+              <div className="aspect-[16/10] overflow-hidden relative flex-shrink-0">
                 <img
                   src={source.image!}
                   alt={source.name}
@@ -1124,10 +1124,10 @@ function ConvergenceCards() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               </div>
 
-              <div className="p-4 sm:p-6">
+              <div className="p-4 sm:p-6 flex-1 flex flex-col">
                 <h3 className="text-lg sm:text-xl font-semibold text-[#020617] mb-1" data-testid={`text-source-name-${source.name.toLowerCase().replace(/\s+/g, "-")}`}>{source.name}</h3>
                 <p className="text-sm font-medium mb-3 text-[#6B8DD6]">{source.tagline}</p>
-                <p className="text-sm text-[#020617]/40 leading-relaxed">{source.description}</p>
+                <p className="text-sm text-[#020617]/40 leading-relaxed flex-1">{source.description}</p>
               </div>
             </CardTag>
           );
