@@ -1098,59 +1098,55 @@ function ConvergenceCards() {
 
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-8 items-stretch">
-        {sources.map((source, i) => (
-          <motion.button
-            key={source.name}
-            onClick={() => toggleCard(source.name)}
-            type="button"
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.15 * i }}
-            className={`relative rounded-2xl border bg-[#020617]/[0.03] backdrop-blur-sm overflow-hidden transition-colors duration-300 text-left flex flex-col ${expandedCard === source.name ? "border-[#6B8DD6]/30" : "border-[#020617]/10"}`}
-            aria-label={`${source.name} — ${source.tagline}`}
-            data-testid={`card-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
-          >
-            <div className="aspect-[16/10] overflow-hidden relative flex-shrink-0">
-              <img
-                src={source.image!}
-                alt={source.name}
-                className="w-full h-full object-cover object-center brightness-125"
-                data-testid={`img-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-            </div>
-
-            <div className="p-4 sm:p-6 flex-1 flex flex-col">
-              <h3 className="text-lg sm:text-xl font-semibold text-[#020617] mb-1" data-testid={`text-source-name-${source.name.toLowerCase().replace(/\s+/g, "-")}`}>{source.name}</h3>
-              <p className="text-sm font-medium mb-3 text-[#6B8DD6]">{source.tagline}</p>
-              <p className="text-sm text-[#020617]/40 leading-relaxed flex-1">{source.description}</p>
-            </div>
-          </motion.button>
-        ))}
-      </div>
-
-      <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
-        {sources.map((source) => {
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-12 items-stretch">
+        {sources.map((source, i) => {
           const isActive = expandedCard === source.name;
           const iconMap: Record<string, any> = { "EVEDA": Activity, "Howden People Risk": Shield, "Rolls Performance Lab": Layers };
           const Icon = iconMap[source.name] || Layers;
           return (
-            <motion.button
-              key={source.name}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4 }}
-              onClick={() => toggleCard(source.name)}
-              className="flex items-center gap-3 px-5 py-2.5 rounded-full border border-[#020617]/10 bg-[#020617]/[0.03] hover:bg-[#020617]/[0.06] transition-colors duration-300"
-              data-testid={`button-expand-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
-            >
-              <Icon className="w-4 h-4 text-[#6B8DD6]" />
-              <span className="text-sm text-[#020617]/50">{isActive ? `Close ${source.name} overview` : `Learn more about ${source.name}`}</span>
-              {isActive ? <ChevronUp className="w-3.5 h-3.5 text-[#020617]/35" /> : <ChevronDown className="w-3.5 h-3.5 text-[#020617]/35" />}
-            </motion.button>
+            <div key={source.name} className="flex flex-col items-center">
+              <motion.button
+                onClick={() => toggleCard(source.name)}
+                type="button"
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.15 * i }}
+                className={`relative rounded-2xl border bg-[#020617]/[0.03] backdrop-blur-sm overflow-hidden transition-colors duration-300 text-left flex flex-col w-full ${isActive ? "border-[#6B8DD6]/30" : "border-[#020617]/10"}`}
+                aria-label={`${source.name} — ${source.tagline}`}
+                data-testid={`card-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
+              >
+                <div className="aspect-[16/10] overflow-hidden relative flex-shrink-0">
+                  <img
+                    src={source.image!}
+                    alt={source.name}
+                    className="w-full h-full object-cover object-center brightness-125"
+                    data-testid={`img-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                </div>
+
+                <div className="p-4 sm:p-6 flex-1 flex flex-col">
+                  <h3 className="text-lg sm:text-xl font-semibold text-[#020617] mb-1" data-testid={`text-source-name-${source.name.toLowerCase().replace(/\s+/g, "-")}`}>{source.name}</h3>
+                  <p className="text-sm font-medium mb-3 text-[#6B8DD6]">{source.tagline}</p>
+                  <p className="text-sm text-[#020617]/40 leading-relaxed flex-1">{source.description}</p>
+                </div>
+              </motion.button>
+
+              <motion.button
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4 }}
+                onClick={() => toggleCard(source.name)}
+                className="flex items-center gap-2 mt-4 px-5 py-2.5 rounded-full border border-[#020617]/10 bg-[#020617]/[0.03] hover:bg-[#020617]/[0.06] transition-colors duration-300"
+                data-testid={`button-expand-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
+              >
+                <Icon className="w-4 h-4 text-[#6B8DD6]" />
+                <span className="text-sm text-[#020617]/50">{source.name}</span>
+                {isActive ? <ChevronUp className="w-3.5 h-3.5 text-[#020617]/35" /> : <ChevronDown className="w-3.5 h-3.5 text-[#020617]/35" />}
+              </motion.button>
+            </div>
           );
         })}
       </div>
