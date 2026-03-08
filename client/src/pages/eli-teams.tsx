@@ -2400,7 +2400,7 @@ export default function EliTeams() {
               The Partners
             </motion.p>
             <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-[#020617] mb-6">
-              Three worlds.<br />One intelligence.
+              Three worlds.<br />Expert services.<br />One intelligence.
             </motion.h2>
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-[#020617]/40 max-w-xl mx-auto" data-testid="text-partners-description">
               Eli's partners create the convergence of medical diagnostics, performance intelligence, and data architecture.
