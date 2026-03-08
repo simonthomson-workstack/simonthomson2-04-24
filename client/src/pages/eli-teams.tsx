@@ -2233,7 +2233,7 @@ export default function EliTeams() {
               Compounding pressures cause stress and by the time the signals are obvious, the damage is done.
             </motion.h2>
             <p className="text-lg md:text-xl text-[#6B8DD6] font-medium mb-8">
-              Keeping up with change and asking for more with less from your people create risk.
+              Keeping up with change and asking for more from your people create risks.
             </p>
           </motion.div>
         </div>
