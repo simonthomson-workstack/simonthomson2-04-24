@@ -2524,7 +2524,7 @@ export default function EliTeams() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 mb-20"
+            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 mb-10"
           >
             {[
               { value: "+8–10%", label: "Profit from same headcount" },
