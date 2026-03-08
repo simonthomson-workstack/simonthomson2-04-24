@@ -1090,51 +1090,74 @@ function SolutionChatPrompt() {
 }
 
 function ConvergenceCards() {
-  const [evedaExpanded, setEvedaExpanded] = useState(false);
+  const [expandedCard, setExpandedCard] = useState<string | null>(null);
+
+  const toggleCard = (name: string) => {
+    setExpandedCard(expandedCard === name ? null : name);
+  };
 
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-20 items-stretch">
-        {sources.map((source, i) => {
-          const isEveda = source.name === "EVEDA";
-          const CardTag = isEveda ? motion.button : motion.a;
-          const cardProps = isEveda
-            ? { onClick: () => setEvedaExpanded(!evedaExpanded), type: "button" as const }
-            : { href: source.url, target: "_blank", rel: "noopener noreferrer" };
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-8 items-stretch">
+        {sources.map((source, i) => (
+          <motion.button
+            key={source.name}
+            onClick={() => toggleCard(source.name)}
+            type="button"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.15 * i }}
+            className={`relative rounded-2xl border bg-[#020617]/[0.03] backdrop-blur-sm overflow-hidden transition-colors duration-300 text-left flex flex-col ${expandedCard === source.name ? "border-[#6B8DD6]/30" : "border-[#020617]/10"}`}
+            aria-label={`${source.name} — ${source.tagline}`}
+            data-testid={`card-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
+          >
+            <div className="aspect-[16/10] overflow-hidden relative flex-shrink-0">
+              <img
+                src={source.image!}
+                alt={source.name}
+                className="w-full h-full object-cover object-center brightness-125"
+                data-testid={`img-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+            </div>
 
+            <div className="p-4 sm:p-6 flex-1 flex flex-col">
+              <h3 className="text-lg sm:text-xl font-semibold text-[#020617] mb-1" data-testid={`text-source-name-${source.name.toLowerCase().replace(/\s+/g, "-")}`}>{source.name}</h3>
+              <p className="text-sm font-medium mb-3 text-[#6B8DD6]">{source.tagline}</p>
+              <p className="text-sm text-[#020617]/40 leading-relaxed flex-1">{source.description}</p>
+            </div>
+          </motion.button>
+        ))}
+      </div>
+
+      <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
+        {sources.map((source) => {
+          const isActive = expandedCard === source.name;
+          const iconMap: Record<string, any> = { "EVEDA": Activity, "Howden People Risk": Shield, "Rolls Performance Lab": Layers };
+          const Icon = iconMap[source.name] || Layers;
           return (
-            <CardTag
+            <motion.button
               key={source.name}
-              {...(cardProps as any)}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.15 * i }}
-              className={`relative rounded-2xl border bg-[#020617]/[0.03] backdrop-blur-sm overflow-hidden transition-colors duration-300 text-left flex flex-col ${isEveda && evedaExpanded ? "border-[#6B8DD6]/30" : "border-[#020617]/10"}`}
-              aria-label={`${source.name} — ${source.tagline}`}
-              data-testid={`card-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
+              transition={{ duration: 0.4 }}
+              onClick={() => toggleCard(source.name)}
+              className="flex items-center gap-3 px-5 py-2.5 rounded-full border border-[#020617]/10 bg-[#020617]/[0.03] hover:bg-[#020617]/[0.06] transition-colors duration-300"
+              data-testid={`button-expand-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
             >
-              <div className="aspect-[16/10] overflow-hidden relative flex-shrink-0">
-                <img
-                  src={source.image!}
-                  alt={source.name}
-                  className="w-full h-full object-cover object-center brightness-125"
-                  data-testid={`img-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-              </div>
-
-              <div className="p-4 sm:p-6 flex-1 flex flex-col">
-                <h3 className="text-lg sm:text-xl font-semibold text-[#020617] mb-1" data-testid={`text-source-name-${source.name.toLowerCase().replace(/\s+/g, "-")}`}>{source.name}</h3>
-                <p className="text-sm font-medium mb-3 text-[#6B8DD6]">{source.tagline}</p>
-                <p className="text-sm text-[#020617]/40 leading-relaxed flex-1">{source.description}</p>
-              </div>
-            </CardTag>
+              <Icon className="w-4 h-4 text-[#6B8DD6]" />
+              <span className="text-sm text-[#020617]/50">{isActive ? `Close ${source.name} overview` : `Learn more about ${source.name}`}</span>
+              {isActive ? <ChevronUp className="w-3.5 h-3.5 text-[#020617]/35" /> : <ChevronDown className="w-3.5 h-3.5 text-[#020617]/35" />}
+            </motion.button>
           );
         })}
       </div>
 
-      <EvedaBrochureContent expanded={evedaExpanded} onToggle={() => setEvedaExpanded(!evedaExpanded)} />
+      <EvedaBrochureContent expanded={expandedCard === "EVEDA"} onToggle={() => toggleCard("EVEDA")} />
+      <HowdenBrochureContent expanded={expandedCard === "Howden People Risk"} onToggle={() => toggleCard("Howden People Risk")} />
+      <RollsBrochureContent expanded={expandedCard === "Rolls Performance Lab"} onToggle={() => toggleCard("Rolls Performance Lab")} />
     </>
   );
 }
@@ -1181,21 +1204,7 @@ function EvedaBrochureContent({ expanded, onToggle }: { expanded: boolean; onTog
   ];
 
   return (
-    <div className="mt-12">
-      <motion.button
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.4 }}
-        onClick={onToggle}
-        className="flex items-center gap-3 mx-auto mb-8 px-5 py-2.5 rounded-full border border-[#020617]/10 bg-[#020617]/[0.03] hover:bg-[#020617]/[0.06] transition-colors duration-300"
-        data-testid="button-eveda-expand"
-      >
-        <Activity className="w-4 h-4 text-[#6B8DD6]" />
-        <span className="text-sm text-[#020617]/50">{expanded ? "Close EVEDA overview" : "Learn more about EVEDA"}</span>
-        {expanded ? <ChevronUp className="w-3.5 h-3.5 text-[#020617]/35" /> : <ChevronDown className="w-3.5 h-3.5 text-[#020617]/35" />}
-      </motion.button>
-
+    <div>
       <AnimatePresence>
         {expanded && (
           <motion.div
@@ -1324,6 +1333,178 @@ function EvedaBrochureContent({ expanded, onToggle }: { expanded: boolean; onTog
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.6 }} className="text-center pb-4">
                 <a href="https://www.eveda.com.au/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-[#6B8DD6] hover:text-[#6B8DD6]/80 transition-colors">
                   www.eveda.com.au <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              </motion.div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function HowdenBrochureContent({ expanded, onToggle }: { expanded: boolean; onToggle: () => void }) {
+  const services = [
+    { icon: ShieldCheck, title: "Workers' Compensation", desc: "Review of insurance arrangements, premium forecasting, financial modelling, and insurer partnership management across all Australian jurisdictions" },
+    { icon: Heart, title: "Wellbeing & Prevention", desc: "Wellbeing audits, programme development, risk assessments, health safety training, ergonomic solutions and manual handling training" },
+    { icon: Activity, title: "Injury Management", desc: "Policy and procedure development, strategic claims advice, return to work planning, complex claims reviews, and operational reviews" },
+    { icon: Users, title: "Employee Benefits", desc: "Needs analysis, benchmarking, insurer placement, programme management, education services, and cost mitigation strategies" },
+  ];
+
+  const capabilities = [
+    "Insight — understanding risk drivers through data and analytics",
+    "Prevention — proactive wellbeing and safety programmes",
+    "Placement — optimised insurance and benefits arrangements",
+    "Intervention — strategic injury and claims management",
+  ];
+
+  const stats = [
+    { value: "70%", label: "of total business costs can relate to your workforce" },
+    { value: "70%", label: "of total insurance spend typically relates to workforce" },
+    { value: "20+", label: "years average experience across the specialist team" },
+  ];
+
+  return (
+    <div>
+      <AnimatePresence>
+        {expanded && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.5, ease: "easeInOut" }}
+            className="overflow-hidden"
+          >
+            <div className="space-y-12 pt-8 border-t border-[#020617]/5 max-w-4xl mx-auto">
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-center">
+                <p className="text-sm uppercase tracking-[0.2em] text-[#6B8DD6] mb-4">Howden People Risk</p>
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#020617] mb-4">Integrated people risk and wellbeing consultancy</h3>
+                <p className="text-sm text-[#020617]/35 mb-8">Specialist partner for Australian businesses</p>
+                <p className="text-base text-[#020617]/50 leading-relaxed max-w-3xl mx-auto">
+                  Howden People Risk is a specialist division of Howden Australia, delivering an integrated and holistic model for managing workforce-related risk. They partner with clients to deeply understand people risk challenges, combining workers' compensation, employee benefits, wellness and safety under one offering. Their data-driven approach, powered by their Risk X analytics platform, provides real-time access to injury and risk trends for insightful decision making.
+                </p>
+              </motion.div>
+
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="grid grid-cols-3 gap-4">
+                {stats.map((stat, i) => (
+                  <div key={i} className="rounded-xl border border-[#020617]/10 bg-[#020617]/[0.03] p-4 text-center">
+                    <p className="text-2xl sm:text-3xl font-bold text-[#6B8DD6] mb-2">{stat.value}</p>
+                    <p className="text-xs text-[#020617]/40 leading-relaxed">{stat.label}</p>
+                  </div>
+                ))}
+              </motion.div>
+
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {services.map((s, i) => (
+                  <div key={i} className="rounded-xl border border-[#020617]/10 bg-[#020617]/[0.03] p-5">
+                    <div className="flex items-center gap-2 mb-3">
+                      <s.icon className="w-5 h-5 text-[#6B8DD6]" />
+                      <h4 className="text-sm font-semibold text-[#020617]">{s.title}</h4>
+                    </div>
+                    <p className="text-sm text-[#020617]/40 leading-relaxed">{s.desc}</p>
+                  </div>
+                ))}
+              </motion.div>
+
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}>
+                <div className="rounded-xl border border-[#020617]/10 bg-[#020617]/[0.03] p-6 sm:p-8">
+                  <p className="text-sm uppercase tracking-[0.15em] text-[#6B8DD6] mb-2">The Infinity Model</p>
+                  <p className="text-sm text-[#020617]/50 mb-6 leading-relaxed">
+                    Howden's unique service model targets activities across the entire insurance and risk cycle, capturing data at each stage so that each stage informs the next.
+                  </p>
+                  <div className="space-y-2.5">
+                    {capabilities.map((item, i) => (
+                      <div key={i} className="flex items-start gap-2">
+                        <CheckCircle className="w-3.5 h-3.5 text-[#6B8DD6] mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-[#020617]/40">{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }} className="text-center pb-4">
+                <a href="https://www.howdengroup.com/au-en/people-risk" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-[#6B8DD6] hover:text-[#6B8DD6]/80 transition-colors">
+                  howdengroup.com/au-en/people-risk <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              </motion.div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function RollsBrochureContent({ expanded, onToggle }: { expanded: boolean; onToggle: () => void }) {
+  const capabilities = [
+    { icon: Layers, title: "Knowledge Graph", desc: "World-leading formula connecting disparate data sources to reveal meaningful patterns and drive actionable change" },
+    { icon: Brain, title: "AI & Machine Learning", desc: "Advanced algorithms that learn from performance data to identify trends, predict outcomes, and suggest interventions" },
+    { icon: Settings, title: "Data Architecture", desc: "Purpose-built infrastructure for ingesting, processing and interpreting complex multi-source performance data" },
+    { icon: BarChart3, title: "Analytics Engine", desc: "Real-time dashboards and reporting that translate raw data into clear, actionable performance insights" },
+  ];
+
+  const principles = [
+    "Every tool has its use — the trick is knowing the primary use to ensure accuracy",
+    "Configuration is absolutely critical to data interpretation",
+    "Personalisation at scale requires understanding context, not just numbers",
+    "The difference between first and second is in the quality of interpretation",
+    "Data without architecture is noise — architecture without data is theory",
+  ];
+
+  return (
+    <div>
+      <AnimatePresence>
+        {expanded && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.5, ease: "easeInOut" }}
+            className="overflow-hidden"
+          >
+            <div className="space-y-12 pt-8 border-t border-[#020617]/5 max-w-4xl mx-auto">
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-center">
+                <p className="text-sm uppercase tracking-[0.2em] text-[#6B8DD6] mb-4">Rolls Performance Lab</p>
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#020617] mb-4">Data architecture and AI for human performance</h3>
+                <p className="text-sm text-[#020617]/35 mb-8">The engine behind Eli's intelligence</p>
+                <p className="text-base text-[#020617]/50 leading-relaxed max-w-3xl mx-auto">
+                  Rolls Performance Lab is a specialised data and AI performance lab that builds the knowledge graph architecture powering Eli. Their world-leading formula connects disparate data sources — from medical diagnostics to behavioural signals — to reveal meaningful patterns that drive actionable change. With deep expertise in data architecture, machine learning, and performance science, they ensure that every data point is accurately configured, interpreted and personalised.
+                </p>
+              </motion.div>
+
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {capabilities.map((c, i) => (
+                  <div key={i} className="rounded-xl border border-[#020617]/10 bg-[#020617]/[0.03] p-5">
+                    <div className="flex items-center gap-2 mb-3">
+                      <c.icon className="w-5 h-5 text-[#6B8DD6]" />
+                      <h4 className="text-sm font-semibold text-[#020617]">{c.title}</h4>
+                    </div>
+                    <p className="text-sm text-[#020617]/40 leading-relaxed">{c.desc}</p>
+                  </div>
+                ))}
+              </motion.div>
+
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
+                <div className="rounded-xl border border-[#020617]/10 bg-[#020617]/[0.03] p-6 sm:p-8">
+                  <p className="text-sm uppercase tracking-[0.15em] text-[#6B8DD6] mb-2">Core Principles</p>
+                  <p className="text-sm text-[#020617]/50 mb-6 leading-relaxed">
+                    The lab operates on a set of principles that ensure data accuracy, meaningful interpretation, and personalised outcomes at scale.
+                  </p>
+                  <div className="space-y-2.5">
+                    {principles.map((item, i) => (
+                      <div key={i} className="flex items-start gap-2">
+                        <CheckCircle className="w-3.5 h-3.5 text-[#6B8DD6] mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-[#020617]/40">{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }} className="text-center pb-4">
+                <a href="https://www.rollsperformancelab.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-[#6B8DD6] hover:text-[#6B8DD6]/80 transition-colors">
+                  rollsperformancelab.com <ArrowRight className="w-3.5 h-3.5" />
                 </a>
               </motion.div>
             </div>
