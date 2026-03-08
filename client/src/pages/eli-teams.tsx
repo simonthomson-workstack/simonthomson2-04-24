@@ -2230,7 +2230,7 @@ export default function EliTeams() {
               The Problem
             </motion.p>
             <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[#020617] mb-4 leading-tight">
-              Compounding pressures erode trust and by the time the signals are obvious, the damage is done.
+              Compounding pressures cause stress and by the time the signals are obvious, the damage is done.
             </motion.h2>
             <p className="text-lg md:text-xl text-[#6B8DD6] font-medium mb-8">
               High performing teams are no longer an aspiration, it is a requirement to compete.
