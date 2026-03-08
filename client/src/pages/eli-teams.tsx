@@ -828,82 +828,198 @@ function ManifestoContent() {
             className="overflow-hidden"
           >
             <div ref={manifestoTopRef} className="space-y-8 pt-4 border-t border-[#020617]/5">
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-1">
-                For decades, we measured performance by its outputs. Goals hit. Revenue earned. Time elapsed. In sport, in medicine, in business — the scoreboard was the only instrument that mattered. But outputs arrive too late. By the time a target is missed, a person burns out, or a team fractures, the signals were already there. We just weren't reading them.
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-xs uppercase tracking-[0.2em] text-[#020617]/30 mb-2" data-testid="text-manifesto-author">
+                Written by Wade Keenan, Founder
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-2">
-                Sport figured this out first. Coaches stopped watching the scoreboard and started watching the data upstream — heart rate variability, training load, recovery, sleep patterns, fatigue under pressure. The game didn't change. The measurement of it did. And with better measurement came better coaching, better decisions, and dramatically better performance.
+              <motion.h3 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-2xl md:text-3xl font-bold text-[#020617]/80 leading-tight" data-testid="text-manifesto-title">
+                What Happened to People?
+              </motion.h3>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-1">
+                Thirty years ago, if a worker died on the job, it was a tragedy. If ten workers died, it was a crisis. But what we eventually learned — what cost industry billions before anyone admitted it — was that for every death, there were a thousand near-misses that went unrecorded, unmeasured, and unseen. Physical safety did not fail all at once. It failed in silence, signal by signal, until the cost became impossible to ignore.
+              </motion.p>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-2">
+                We are living through the same story again. This time, the hazard is not falling objects or faulty machinery. It is the invisible weight of an unseen, unmeasured, unmanaged psychological risk — playing out in every team meeting, performance review, and one-on-one conversation happening in business right now. And just like physical safety a generation ago, we are managing it almost entirely in the reactive.
               </motion.p>
 
               <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-3">
-                Medicine followed. Diagnostics moved from reactive treatment to accurate predictive monitoring — real-time biomarkers, continuous data capture, clinical-grade accuracy that could see a condition forming before the patient felt the first symptom. The breakthrough was not in the treatment. It was in the signal.
+                The consequences are not subtle. Seventy percent of employees are disengaged. Seventy percent of people who quit say they quit their manager, not their job. Psychological injury claims are rising faster than any other category of workplace harm. And yet, the dominant response to this crisis remains a once-a-year anonymous engagement survey, a disconnected performance review, and a risk register that nobody reads until something has already gone wrong.
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-4">
-                Business, however, is still operating with fragments. Medical teams analyse biology. Performance teams analyse output. Data teams analyse systems and siloed data. Each world holds a piece of the truth. But none see the whole signal.
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.25 }} className="text-lg md:text-xl text-[#020617]/70 font-medium leading-relaxed" data-testid="text-manifesto-4">
+                This is not a people problem. It is a measurement problem.
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-5">
-                The result? Critical insights arrive too late. Patterns remain invisible. And marginal gains — the difference between first and second — are missed.
+              <motion.h4 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }} className="text-xl md:text-2xl font-bold text-[#020617]/70 pt-4" data-testid="text-manifesto-section-1">
+                The Broken Instrument
+              </motion.h4>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.35 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-5">
+                For the past half century, business has operated without a universal benchmark for human performance. We can measure revenue to the cent and track a customer through seventeen touchpoints before a purchase decision. We have dashboards for pipeline, dashboards for product, dashboards for profit. We have optimised nearly every system in the organisation except the one that drives all the others.
               </motion.p>
 
-              <motion.blockquote initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.5 }} className="border-l-2 border-[#6B8DD6]/40 pl-4 sm:pl-6 py-2 my-8 sm:my-12">
-                <p className="text-lg sm:text-xl md:text-2xl font-medium text-[#020617]/80 leading-relaxed italic" data-testid="text-manifesto-quote">
-                  "For every person who resigns, burns out, or breaks down, there were a hundred signals that went unseen. We exist to see them."
-                </p>
-              </motion.blockquote>
-
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.6 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-6">
-                The signals that precede a psychological injury, a resignation, or a collapse in performance are not mysterious. They are measurable. Readiness. Recovery. Engagement. Workload relative to capacity. Biometric stress. Sleep. Training load. Behavioural change.
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }} className="text-lg md:text-xl text-[#020617]/70 font-medium leading-relaxed" data-testid="text-manifesto-6">
+                The people.
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.7 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-7">
-                These signals exist everywhere — in biology, in behaviour, in environment. But they only become valuable when they are connected.
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.45 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-7">
+                Not because anyone decided people didn't matter — most executives will tell you, sincerely, that people are their most important asset. But because we have never had a reliable, real-time instrument to measure what is actually happening in the relationship between a business and the human beings who do its work. Without a measurement framework, there is no benchmark. Without a benchmark, there is no signal. Without a signal, you are managing by instinct and anecdote, reacting to consequences instead of reading causes.
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.8 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-8">
-                The problem has never been the data. It has been the disconnection. Medical diagnostics live in one system. Workforce intelligence lives in another. Wearable biometrics sit in an app nobody reads. Performance reviews capture a period, not a person. An engagement survey captures a mood, not a trend. None of them were designed to see the whole system. And none of them, alone, ever will.
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.5 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-8">
+                This is the position that business finds itself in today. Management, as it has been practised, was designed for a different era. The 1:8 ratio of manager to employee was never a scientific calculation. It was a practical inheritance — a structure built on hierarchy, information scarcity, and the assumption that the primary job of a leader was supervision. That assumption is now dead. What replaced it is a world in which the most valuable thing a leader can do is not supervise, but see. See what is actually happening. See where the pressure is building. See who is carrying too much and who has capacity to spare.
               </motion.p>
 
-              <motion.blockquote initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.9 }} className="border-l-2 border-[#6B8DD6]/40 pl-4 sm:pl-6 py-2 my-8 sm:my-12">
-                <p className="text-lg sm:text-xl md:text-2xl font-medium text-[#020617]/80 leading-relaxed italic" data-testid="text-manifesto-quote-2">
-                  "The future of performance is not more management. It is better measurement — the right signal, in the right hands, with the right context, at the right time."
-                </p>
-              </motion.blockquote>
-
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.0 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-9">
-                This is why Eli exists. Not as another platform. But as an integrated intelligence layer. A system designed to unify three worlds that have never truly worked as one:
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.55 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-9">
+                We have tried to address this with more management. More check-ins, more HR programs, more compliance processes. But more management has not solved the problem, because more management is not what the problem requires. What the problem requires is a better signal.
               </motion.p>
 
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.1 }} className="space-y-2 pl-4 border-l border-[#020617]/10" data-testid="text-manifesto-pillars">
-                <p className="text-base md:text-lg text-[#020617]/60 leading-relaxed"><span className="text-[#6B8DD6] font-medium">Medical diagnostics</span> — real biological signals captured in minutes.</p>
-                <p className="text-base md:text-lg text-[#020617]/60 leading-relaxed"><span className="text-[#635BFF] font-medium">Performance intelligence</span> — understanding how humans perform under pressure, fatigue, stress and recovery.</p>
-                <p className="text-base md:text-lg text-[#020617]/60 leading-relaxed"><span className="text-[#3EA8AE] font-medium">Data architecture</span> — the ability to connect thousands of signals into a single interpretable system, aligning context with meaning.</p>
+              <motion.h4 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.6 }} className="text-xl md:text-2xl font-bold text-[#020617]/70 pt-4" data-testid="text-manifesto-section-2">
+                The Signal
+              </motion.h4>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.65 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-10">
+                Sports figured this out first, as it usually does. For decades, athletic performance was measured by outputs — goals, points, time elapsed. Then came the data revolution, and coaches began to realise that the outputs were too late. By the time a goal was scored or missed, the decision had already been made. What they needed was the signal upstream — pressure applied, metres gained, positioning, capacity under fatigue. The game did not change. The measurement of it did. And with better measurement came better coaching, better decisions, and dramatically better results.
+              </motion.p>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.7 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-11">
+                Business is thirty years behind sport in this regard. The signals that precede a psychological injury, a resignation, a team failure, or a performance collapse are real, measurable, and present long before the event itself. A person's engagement with their work, their relationship with their manager, their sense of meaning and contribution, their workload relative to their capacity — these are not soft observations. They are data. And like every other class of data in a well-run organisation, they can be collected, analysed, and acted upon.
+              </motion.p>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.75 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-12">
+                The problem is that today's tools are not built to do this. An annual engagement survey captures a mood, not a trend. A performance review reflects a period, not a person. A risk register documents the past. None of them were designed to see what is happening right now, in real time, in the relationship between a team and the organisation it belongs to.
+              </motion.p>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.8 }} className="text-lg md:text-xl text-[#020617]/70 font-medium leading-relaxed" data-testid="text-manifesto-13">
+                Everperform was built to change that.
+              </motion.p>
+
+              <motion.h4 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.85 }} className="text-xl md:text-2xl font-bold text-[#020617]/70 pt-4" data-testid="text-manifesto-section-3">
+                The Formula
+              </motion.h4>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.9 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-14">
+                Every person has performance worth understanding. Every team has a dynamic worth measuring. Every organisation has a relationship with its people that is either working or it isn't — and the data to know which is already there, waiting to be read.
+              </motion.p>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.95 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-15">
+                We believe there is a formula for great leadership. Not a theory or a framework — a formula. One that can be measured, benchmarked, improved, and acted upon in real time. It is built on three pillars:
+              </motion.p>
+
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.0 }} className="space-y-2 pl-4 border-l border-[#020617]/10" data-testid="text-manifesto-pillars">
+                <p className="text-base md:text-lg text-[#020617]/60 leading-relaxed"><span className="text-[#6B8DD6] font-medium">Adaptability</span> — the capacity of a person and team to respond to change.</p>
+                <p className="text-base md:text-lg text-[#020617]/60 leading-relaxed"><span className="text-[#635BFF] font-medium">Utilisation</span> — the alignment between their capability and the demands placed on it.</p>
+                <p className="text-base md:text-lg text-[#020617]/60 leading-relaxed"><span className="text-[#3EA8AE] font-medium">Productivity</span> — the relationship between their focus and their results.</p>
               </motion.div>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.2 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-10">
-                Individually, these worlds are powerful. Together, they become something else entirely. A living performance model. One that continuously learns. One that sees patterns humans cannot. One that identifies the small signals before they become problems.
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.05 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-16">
+                These are not HR metrics. They are performance metrics. And like every performance metric worth its name, they exist not to evaluate people but to improve them.
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.3 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-11">
-                Not months later. Not after the injury. Not after performance drops. But in the critical moments it matters.
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.1 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-17">
+                The output of this formula is what we call the signal — a data point and an insight that tells a people manager something is happening before it becomes an issue. It is the psychological equivalent of the near-miss log. It is the information that, had someone been paying attention thirty years ago on a worksite, might have prevented the injury entirely.
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.4 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-12">
-                Because performance is rarely lost through dramatic failure. It is lost through marginal errors. A missed recovery signal. An unnoticed fatigue pattern. A stress marker that appears days before the crash.
+              <motion.blockquote initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.15 }} className="border-l-2 border-[#6B8DD6]/40 pl-4 sm:pl-6 py-2 my-8 sm:my-12">
+                <p className="text-lg sm:text-xl md:text-2xl font-medium text-[#020617]/80 leading-relaxed italic" data-testid="text-manifesto-quote">
+                  "We do not manage people issues after they happen. We surface the signals before they do."
+                </p>
+              </motion.blockquote>
+
+              <motion.h4 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.2 }} className="text-xl md:text-2xl font-bold text-[#020617]/70 pt-4" data-testid="text-manifesto-section-4">
+                The Relationship Problem
+              </motion.h4>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.25 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-18">
+                At the heart of this is something deceptively simple. The fundamental problem with management — the reason seventy percent of people say they quit their boss rather than their job — is not that managers are bad people. It is that the relationship between a business and its employees has never had a reliable instrument for trust.
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.5 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-13">
-                Eli connects every signal. Across biology. Across behaviour. Across environment. Across teams. Across organisations. One integrated intelligence. Reading every signal.
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.3 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-19">
+                Trust is not a value statement. It is a measurable state. It is the output of a relationship in which two parties believe the other is acting in their genuine interest. When a manager sits across from an employee and asks how they are doing, the employee's honest answer depends almost entirely on whether they believe the manager is asking on behalf of themselves or on behalf of the business. In most organisations, most of the time, employees reasonably conclude it is the latter. And so the truth stays hidden.
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.6 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-14">
-                So individuals can perform at their absolute edge — safely, sustainably, and repeatedly.
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.35 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-20">
+                This is the core issue that annual surveys, disconnected performance reviews, and compliance-driven risk registers all fail to address. They are instruments of the business, not of the relationship. They measure intent, not experience. They record what the organisation hopes is happening, not what is actually happening in the space between a person and their work.
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.7 }} className="text-lg md:text-xl text-[#020617]/80 font-medium leading-relaxed" data-testid="text-manifesto-closing">
-                Because the future of performance is not more data. It is interpreted intelligence that leverages the latest in artificial intelligence but simplifies it for optimal human intelligence. And in elite environments, integrated intelligence is the difference between competing… and winning.
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.4 }} className="text-lg md:text-xl text-[#020617]/70 font-medium leading-relaxed" data-testid="text-manifesto-21">
+                We measure the relationship. Not the outcomes of the relationship — the relationship itself.
+              </motion.p>
+
+              <motion.h4 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.45 }} className="text-xl md:text-2xl font-bold text-[#020617]/70 pt-4" data-testid="text-manifesto-section-5">
+                The Obligation
+              </motion.h4>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.5 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-22">
+                Psychological safety is no longer a leadership ideal. In Australia and increasingly across the world, it is a legal obligation. The regulatory framework has moved, as it always does, in the direction that the data was pointing. Psychosocial risk is now an employer duty of care, and the cost of failing it — in WorkCover claims, in turnover, in lost productivity, in litigation — is measurable and growing.
+              </motion.p>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.55 }} className="text-lg md:text-xl text-[#020617]/70 font-medium leading-relaxed" data-testid="text-manifesto-23">
+                But compliance is the floor, not the ceiling.
+              </motion.p>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.6 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-24">
+                The organisations that will win the next decade are not the ones that build the minimum viable safety program. They are the ones that understand that safety, engagement, and productivity are not three separate problems with three separate solutions. They are expressions of the same underlying dynamic — the health of the relationship between people and their work — and they are best addressed with a single, integrated, real-time view.
+              </motion.p>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.65 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-25">
+                Every day without this view is a day of managed ignorance. Every annual survey is a photograph taken in the dark, developed a year after the moment passed. Every reactive intervention is evidence that the signal was there and nobody was reading it.
+              </motion.p>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.7 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-26">
+                The future of people management is not more management. It is better measurement. It is the right signal, in the right hands, at the right time — given not to a compliance officer writing a report, but to a people manager who can actually do something with it.
+              </motion.p>
+
+              <motion.h4 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.75 }} className="text-xl md:text-2xl font-bold text-[#020617]/70 pt-4" data-testid="text-manifesto-section-6">
+                High Performing Culture
+              </motion.h4>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.8 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-27">
+                We consider it "Wellbeing led, Performance driven, by Manager Accountability." We have supported teams getting 8–10% more profit from the same number of people. Productivity increases of over 20%, engagement up 9%, and safety signals with an overall 7% decline and 31% reduction in criticality. That is high performance culture.
+              </motion.p>
+
+              <motion.h4 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.85 }} className="text-xl md:text-2xl font-bold text-[#020617]/70 pt-4" data-testid="text-manifesto-section-7">
+                What We Believe
+              </motion.h4>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.9 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-28">
+                We believe every person has value that is discoverable, measurable, and improvable. We believe the relationship between a business and its people is the single most consequential driver of performance, and the most consistently underinvested. We believe that technology alone cannot solve this problem — that it requires measurement, methodology, and the kind of trust that can only be built through consistency and transparency over time.
+              </motion.p>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.95 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-29">
+                We believe that being reactive with people doesn't work. That it just makes the issues harder to deal with when they arrive. And they always arrive.
+              </motion.p>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 2.0 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-30">
+                We believe that for every person who resigns, burns out, or lodges a claim, there were a hundred signals that went unseen. We exist to see them.
+              </motion.p>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 2.05 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-31">
+                We believe the goal is not to manage people better. It is to make management itself unnecessary — to give individuals and teams the signal clarity to self-direct, self-correct, and self-improve, with guidance rather than supervision, and with data rather than guesswork.
+              </motion.p>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 2.1 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-32">
+                We believe great teams are trusted, open, data-driven, and aligned to something bigger than themselves. They do not happen by accident. They are built, signal by signal, insight by insight, improvement by improvement.
+              </motion.p>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 2.15 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-33">
+                And we believe the instrument to build them, at scale, in real time, for every team in every organisation on the planet, is now possible.
+              </motion.p>
+
+              <motion.blockquote initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 2.2 }} className="border-l-2 border-[#6B8DD6]/40 pl-4 sm:pl-6 py-2 my-8 sm:my-12">
+                <p className="text-lg sm:text-xl md:text-2xl font-medium text-[#020617]/80 leading-relaxed italic" data-testid="text-manifesto-quote-2">
+                  "We make it easy for people managers to manage people issues before they happen."
+                </p>
+              </motion.blockquote>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 2.25 }} className="text-lg md:text-xl text-[#020617]/80 font-medium leading-relaxed" data-testid="text-manifesto-closing">
+                That is the work. We are only just beginning.
+              </motion.p>
+
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 2.3 }} className="text-sm text-[#6B8DD6] font-medium" data-testid="text-manifesto-sign-off">
+                Everperform — The most trusted technology to improve insights at work.
               </motion.p>
             </div>
           </motion.div>
