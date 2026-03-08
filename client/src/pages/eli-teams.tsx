@@ -2403,7 +2403,7 @@ export default function EliTeams() {
               Three worlds.<br />Expert services. One intelligence.
             </motion.h2>
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-[#020617]/40 max-w-xl mx-auto" data-testid="text-partners-description">
-              Eli's partners create the convergence of medical diagnostics, performance intelligence, and data architecture.
+              Eli's partners create the convergence of medical diagnostics, risk intelligence, and data architecture.
             </motion.p>
           </motion.div>
 
