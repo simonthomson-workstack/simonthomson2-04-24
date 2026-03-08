@@ -2098,14 +2098,22 @@ export default function Eli() {
     return (
       <>
         <EliAccessGate onUnlock={(isAdmin) => { setIsUnlocked(true); if (isAdmin) setAdminOpen(true); }} />
-        <button
-          onClick={() => setAdminOpen(true)}
-          className="fixed top-4 right-4 z-50 text-white/10 hover:text-white/30 transition-colors"
-          data-testid="button-admin-key"
-          aria-label="Admin"
-        >
-          <KeyRound className="h-4 w-4" />
-        </button>
+        <div className="fixed top-4 right-4 z-50 flex items-center gap-3">
+          <Link href="/eli/perform" className="text-white/10 hover:text-white/30 transition-colors" data-testid="link-eli-perform" aria-label="Perform">
+            <Smartphone className="h-4 w-4" />
+          </Link>
+          <Link href="/eli/teams" className="text-white/10 hover:text-white/30 transition-colors" data-testid="link-eli-teams" aria-label="Teams">
+            <User className="h-4 w-4" />
+          </Link>
+          <button
+            onClick={() => setAdminOpen(true)}
+            className="text-white/10 hover:text-white/30 transition-colors"
+            data-testid="button-admin-key"
+            aria-label="Admin"
+          >
+            <KeyRound className="h-4 w-4" />
+          </button>
+        </div>
         <EliAdminPanel isOpen={adminOpen} onClose={() => setAdminOpen(false)} />
       </>
     );
@@ -2119,14 +2127,22 @@ export default function Eli() {
             <img src={logoIcon} alt="Everperform" className="h-7 w-7 opacity-60" />
             <span className="text-xs font-normal tracking-[0.2em] text-white/40 uppercase">Everperform</span>
           </Link>
-          <button
-            onClick={() => setAdminOpen(true)}
-            className="text-white/20 hover:text-white/50 transition-colors"
-            data-testid="button-admin-key-main"
-            aria-label="Admin"
-          >
-            <KeyRound className="h-4 w-4" />
-          </button>
+          <div className="flex items-center gap-3">
+            <Link href="/eli/perform" className="text-white/20 hover:text-white/50 transition-colors" data-testid="link-eli-perform-main" aria-label="Perform">
+              <Smartphone className="h-4 w-4" />
+            </Link>
+            <Link href="/eli/teams" className="text-white/20 hover:text-white/50 transition-colors" data-testid="link-eli-teams-main" aria-label="Teams">
+              <User className="h-4 w-4" />
+            </Link>
+            <button
+              onClick={() => setAdminOpen(true)}
+              className="text-white/20 hover:text-white/50 transition-colors"
+              data-testid="button-admin-key-main"
+              aria-label="Admin"
+            >
+              <KeyRound className="h-4 w-4" />
+            </button>
+          </div>
         </div>
       </header>
       <EliAdminPanel isOpen={adminOpen} onClose={() => setAdminOpen(false)} />
