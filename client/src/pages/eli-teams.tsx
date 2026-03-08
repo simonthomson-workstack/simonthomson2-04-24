@@ -1511,127 +1511,217 @@ function RollsBrochureContent({ expanded, onToggle }: { expanded: boolean; onTog
   );
 }
 
-function PerformanceWellbeingMatrix() {
-  const quadrants = [
-    { emoji: "⚡", title: "Boredom Risk", desc: "High wellbeing, low output. Underutilised, role mismatch, or coasting. Need stretch & challenge.", color: "#F59E0B", position: "top-left" },
-    { emoji: "🔥", title: "Burnout Risk", desc: "High wellbeing + high output — but for how long? At-risk overperformers. Intervene before the crash.", color: "#EF4444", position: "top-right" },
-    { emoji: "🚪", title: "Resignation Risk", desc: "Low wellbeing, low output. Disengaged, potentially job-searching. Urgent conversation needed.", color: "#DC2626", position: "bottom-left" },
-    { emoji: "🎭", title: "Role Risk", desc: "Low wellbeing, high output. Performing through gritted teeth. Unsustainable. Likely to crash or quit suddenly.", color: "#8B5CF6", position: "bottom-right" },
-  ];
+const foundationSources = [
+  {
+    name: "EVEDA",
+    tagline: "Breakthrough Medical Diagnostics",
+    description: "Next-generation diagnostic hardware capturing real-time biometric and medical data with clinical-grade accuracy. Medical diagnostic in 15 minutes, anywhere in the world.",
+    image: evedaHubImg,
+  },
+  {
+    name: "Everperform",
+    tagline: "Performance × Wellbeing Matrix",
+    description: "By plotting individual performance data against wellbeing sentiment, Everperform reveals four distinct population groups — each requiring a fundamentally different management approach.",
+    image: eliBrainCircuitImg,
+  },
+  {
+    name: "Rolls Performance Lab",
+    tagline: "Data & AI Performance Lab",
+    description: "World-leading knowledge graph formula connecting data to reveal meaningful patterns that drive actionable change. Every tool has its use — the trick is knowing what the primary use is to ensure accuracy and personalisation.",
+    image: digitalTwinImg,
+  },
+];
+
+function FoundationCards() {
+  const [expandedCard, setExpandedCard] = useState<string | null>(null);
+
+  const toggleCard = (name: string) => {
+    setExpandedCard(expandedCard === name ? null : name);
+  };
 
   return (
-    <div>
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.3 }}
-        variants={stagger}
-        className="mb-16"
-      >
-        <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-[#3EA8AE] mb-4">
-          Performance × Wellbeing Matrix
-        </motion.p>
-        <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-[#020617] mb-6">
-          Four quadrants. <span className="text-[#3EA8AE]">Four conversations.</span>
-        </motion.h2>
-        <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-[#020617]/50 max-w-3xl">
-          By plotting individual performance data against wellbeing sentiment, Everperform reveals four distinct population groups — each requiring a fundamentally different management approach.
-        </motion.p>
-      </motion.div>
+    <>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-12 items-stretch">
+        {foundationSources.map((source, i) => {
+          const isActive = expandedCard === source.name;
+          const iconMap: Record<string, any> = { "EVEDA": Activity, "Everperform": Target, "Rolls Performance Lab": Layers };
+          const Icon = iconMap[source.name] || Layers;
+          return (
+            <div key={source.name} className="flex flex-col items-center">
+              <motion.button
+                onClick={() => toggleCard(source.name)}
+                type="button"
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.15 * i }}
+                className={`relative rounded-2xl border bg-[#020617]/[0.03] backdrop-blur-sm overflow-hidden transition-colors duration-300 text-left flex flex-col w-full flex-1 ${isActive ? "border-[#6B8DD6]/30" : "border-[#020617]/10"}`}
+                aria-label={`${source.name} — ${source.tagline}`}
+                data-testid={`card-foundation-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
+              >
+                <div className="aspect-[16/10] overflow-hidden relative flex-shrink-0">
+                  <img
+                    src={source.image}
+                    alt={source.name}
+                    className="w-full h-full object-cover object-center brightness-125"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="relative rounded-2xl border border-[#020617]/10 bg-[#f8f6f1] p-6 sm:p-10 mb-12"
-      >
-        <div className="relative aspect-[4/3] sm:aspect-[16/10]">
-          <div className="absolute left-8 top-0 bottom-8 w-px bg-[#020617]/10" />
-          <div className="absolute left-8 right-0 bottom-8 h-px bg-[#020617]/10" />
-          <div className="absolute left-[calc(50%+4px)] top-0 bottom-8 w-px bg-[#020617]/5" />
-          <div className="absolute left-8 right-0 top-[calc(50%-4px)] h-px bg-[#020617]/5" />
+                <div className="p-4 sm:p-6 flex-1 flex flex-col">
+                  <h3 className="text-lg sm:text-xl font-semibold text-[#020617] mb-1">{source.name}</h3>
+                  <p className="text-sm font-medium mb-3 text-[#6B8DD6]">{source.tagline}</p>
+                  <p className="text-sm text-[#020617]/40 leading-relaxed flex-1">{source.description}</p>
+                </div>
+              </motion.button>
 
-          <div className="absolute left-0 top-0 text-[10px] text-[#020617]/30 uppercase tracking-widest" style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}>Wellbeing Score →</div>
-          <div className="absolute left-8 bottom-0 right-0 text-center text-[10px] text-[#020617]/30 uppercase tracking-widest">Performance Output →</div>
-          <div className="absolute left-9 top-1 text-[9px] text-[#020617]/20">High</div>
-          <div className="absolute left-9 bottom-9 text-[9px] text-[#020617]/20">Low</div>
-          <div className="absolute right-0 bottom-9 text-[9px] text-[#020617]/20">High</div>
-
-          <div className="absolute top-[15%] left-[15%] text-center w-[30%]">
-            <span className="text-2xl sm:text-3xl">⚡</span>
-            <p className="text-sm sm:text-base font-bold text-[#F59E0B] mt-1">Boredom Risk</p>
-            <p className="text-[10px] sm:text-xs text-[#020617]/40 mt-1 leading-relaxed hidden sm:block">High wellbeing, low output. Underutilised, role mismatch, or coasting. Need stretch & challenge.</p>
-          </div>
-
-          <div className="absolute top-[15%] right-[5%] text-center w-[30%]">
-            <span className="text-2xl sm:text-3xl">🔥</span>
-            <p className="text-sm sm:text-base font-bold text-[#EF4444] mt-1">Burnout Risk</p>
-            <p className="text-[10px] sm:text-xs text-[#020617]/40 mt-1 leading-relaxed hidden sm:block">High wellbeing + high output — but for how long? At-risk overperformers. Intervene before the crash.</p>
-          </div>
-
-          <div className="absolute bottom-[15%] left-[15%] text-center w-[30%]">
-            <span className="text-2xl sm:text-3xl">🚪</span>
-            <p className="text-sm sm:text-base font-bold text-[#DC2626] mt-1">Resignation Risk</p>
-            <p className="text-[10px] sm:text-xs text-[#020617]/40 mt-1 leading-relaxed hidden sm:block">Low wellbeing, low output. Disengaged, potentially job-searching. Urgent conversation needed.</p>
-          </div>
-
-          <div className="absolute bottom-[15%] right-[5%] text-center w-[30%]">
-            <span className="text-2xl sm:text-3xl">🎭</span>
-            <p className="text-sm sm:text-base font-bold text-[#8B5CF6] mt-1">Role Risk</p>
-            <p className="text-[10px] sm:text-xs text-[#020617]/40 mt-1 leading-relaxed hidden sm:block">Low wellbeing, high output. Performing through gritted teeth. Unsustainable. Likely to crash or quit suddenly.</p>
-          </div>
-
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-[#3EA8AE] flex flex-col items-center justify-center text-white shadow-lg">
-            <p className="text-[8px] sm:text-[10px] uppercase tracking-widest opacity-70">Optimal</p>
-            <p className="text-xs sm:text-sm font-bold leading-tight text-center">Performance<br />Culture Zone</p>
-            <p className="text-xl sm:text-2xl font-bold mt-1">38%</p>
-          </div>
-
-          <div className="absolute top-[22%] left-[22%] w-2 h-2 rounded-full bg-[#F59E0B]/60" />
-          <div className="absolute top-[12%] left-[35%] w-2 h-2 rounded-full bg-[#F59E0B]/40" />
-          <div className="absolute top-[8%] right-[15%] w-2.5 h-2.5 rounded-full bg-[#EF4444]/60" />
-          <div className="absolute top-[12%] right-[22%] w-2 h-2 rounded-full bg-[#EF4444]/40" />
-          <div className="absolute top-[18%] right-[10%] w-2 h-2 rounded-full bg-[#EF4444]/50" />
-          <div className="absolute bottom-[22%] left-[22%] w-2 h-2 rounded-full bg-[#DC2626]/50" />
-          <div className="absolute bottom-[15%] left-[35%] w-2 h-2 rounded-full bg-[#DC2626]/40" />
-          <div className="absolute bottom-[22%] right-[15%] w-2.5 h-2.5 rounded-full bg-[#8B5CF6]/50" />
-          <div className="absolute bottom-[15%] right-[25%] w-2 h-2 rounded-full bg-[#8B5CF6]/40" />
-        </div>
-
-        <div className="flex flex-wrap items-center justify-center gap-4 mt-6 pt-4 border-t border-[#020617]/5">
-          {[
-            { color: "#EF4444", label: "Burnout Risk" },
-            { color: "#F59E0B", label: "Boredom Risk" },
-            { color: "#DC2626", label: "Resignation Risk" },
-            { color: "#8B5CF6", label: "Role Risk" },
-            { color: "#3EA8AE", label: "Optimal" },
-          ].map((item) => (
-            <div key={item.label} className="flex items-center gap-2">
-              <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.color }} />
-              <span className="text-xs text-[#020617]/40">{item.label}</span>
+              <motion.button
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4 }}
+                onClick={() => toggleCard(source.name)}
+                className="flex items-center gap-2 mt-4 px-5 py-2.5 rounded-full border border-[#020617]/10 bg-[#020617]/[0.03] hover:bg-[#020617]/[0.06] transition-colors duration-300"
+                data-testid={`button-foundation-expand-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
+              >
+                <Icon className="w-4 h-4 text-[#6B8DD6]" />
+                <span className="text-sm text-[#020617]/50">{source.name}</span>
+                {isActive ? <ChevronUp className="w-3.5 h-3.5 text-[#020617]/35" /> : <ChevronDown className="w-3.5 h-3.5 text-[#020617]/35" />}
+              </motion.button>
             </div>
-          ))}
-        </div>
-      </motion.div>
+          );
+        })}
+      </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="rounded-2xl border border-[#3EA8AE]/20 bg-[#3EA8AE]/5 p-6 sm:p-8"
-      >
-        <div className="flex items-start gap-3">
-          <span className="text-xl mt-0.5">💡</span>
-          <div>
-            <h4 className="text-base font-bold text-[#020617] mb-3">The Quadrant Insight</h4>
-            <p className="text-sm text-[#020617]/50 leading-relaxed">
-              The top-right quadrant is the most dangerous — and the most commonly missed. These are your highest performers who also report high wellbeing right now. But the trend data tells a different story: declining wellbeing scores week-on-week, increasing overtime, rising sick leave. Without Everperform's convergence of objective and subjective data, these individuals look like your best people. In reality, they're 8–12 weeks from burnout.
-            </p>
-          </div>
-        </div>
-      </motion.div>
+      <EvedaBrochureContent expanded={expandedCard === "EVEDA"} onToggle={() => toggleCard("EVEDA")} />
+      <PerformanceWellbeingMatrixContent expanded={expandedCard === "Everperform"} onToggle={() => toggleCard("Everperform")} />
+      <RollsBrochureContent expanded={expandedCard === "Rolls Performance Lab"} onToggle={() => toggleCard("Rolls Performance Lab")} />
+    </>
+  );
+}
+
+function PerformanceWellbeingMatrixContent({ expanded, onToggle }: { expanded: boolean; onToggle: () => void }) {
+  return (
+    <div>
+      <AnimatePresence>
+        {expanded && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.5, ease: "easeInOut" }}
+            className="overflow-hidden"
+          >
+            <div className="space-y-12 pt-8 border-t border-[#020617]/5 max-w-5xl mx-auto">
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-center">
+                <p className="text-sm uppercase tracking-[0.2em] text-[#3EA8AE] mb-4">Performance × Wellbeing Matrix</p>
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#020617] mb-4">Four quadrants. <span className="text-[#3EA8AE]">Four conversations.</span></h3>
+                <p className="text-base text-[#020617]/50 leading-relaxed max-w-3xl mx-auto">
+                  By plotting individual performance data against wellbeing sentiment, Everperform reveals four distinct population groups — each requiring a fundamentally different management approach.
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.1 }}
+                className="relative rounded-2xl border border-[#020617]/10 bg-[#f8f6f1] p-6 sm:p-10"
+              >
+                <div className="relative aspect-[4/3] sm:aspect-[16/10]">
+                  <div className="absolute left-8 top-0 bottom-8 w-px bg-[#020617]/10" />
+                  <div className="absolute left-8 right-0 bottom-8 h-px bg-[#020617]/10" />
+                  <div className="absolute left-[calc(50%+4px)] top-0 bottom-8 w-px bg-[#020617]/5" />
+                  <div className="absolute left-8 right-0 top-[calc(50%-4px)] h-px bg-[#020617]/5" />
+
+                  <div className="absolute left-0 top-0 text-[10px] text-[#020617]/30 uppercase tracking-widest" style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}>Wellbeing Score →</div>
+                  <div className="absolute left-8 bottom-0 right-0 text-center text-[10px] text-[#020617]/30 uppercase tracking-widest">Performance Output →</div>
+                  <div className="absolute left-9 top-1 text-[9px] text-[#020617]/20">High</div>
+                  <div className="absolute left-9 bottom-9 text-[9px] text-[#020617]/20">Low</div>
+                  <div className="absolute right-0 bottom-9 text-[9px] text-[#020617]/20">High</div>
+
+                  <div className="absolute top-[15%] left-[15%] text-center w-[30%]">
+                    <span className="text-2xl sm:text-3xl">⚡</span>
+                    <p className="text-sm sm:text-base font-bold text-[#F59E0B] mt-1">Boredom Risk</p>
+                    <p className="text-[10px] sm:text-xs text-[#020617]/40 mt-1 leading-relaxed hidden sm:block">High wellbeing, low output. Underutilised, role mismatch, or coasting. Need stretch & challenge.</p>
+                  </div>
+
+                  <div className="absolute top-[15%] right-[5%] text-center w-[30%]">
+                    <span className="text-2xl sm:text-3xl">🔥</span>
+                    <p className="text-sm sm:text-base font-bold text-[#EF4444] mt-1">Burnout Risk</p>
+                    <p className="text-[10px] sm:text-xs text-[#020617]/40 mt-1 leading-relaxed hidden sm:block">High wellbeing + high output — but for how long? At-risk overperformers. Intervene before the crash.</p>
+                  </div>
+
+                  <div className="absolute bottom-[15%] left-[15%] text-center w-[30%]">
+                    <span className="text-2xl sm:text-3xl">🚪</span>
+                    <p className="text-sm sm:text-base font-bold text-[#DC2626] mt-1">Resignation Risk</p>
+                    <p className="text-[10px] sm:text-xs text-[#020617]/40 mt-1 leading-relaxed hidden sm:block">Low wellbeing, low output. Disengaged, potentially job-searching. Urgent conversation needed.</p>
+                  </div>
+
+                  <div className="absolute bottom-[15%] right-[5%] text-center w-[30%]">
+                    <span className="text-2xl sm:text-3xl">🎭</span>
+                    <p className="text-sm sm:text-base font-bold text-[#8B5CF6] mt-1">Role Risk</p>
+                    <p className="text-[10px] sm:text-xs text-[#020617]/40 mt-1 leading-relaxed hidden sm:block">Low wellbeing, high output. Performing through gritted teeth. Unsustainable. Likely to crash or quit suddenly.</p>
+                  </div>
+
+                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-[#3EA8AE] flex flex-col items-center justify-center text-white shadow-lg">
+                    <p className="text-[8px] sm:text-[10px] uppercase tracking-widest opacity-70">Optimal</p>
+                    <p className="text-xs sm:text-sm font-bold leading-tight text-center">Performance<br />Culture Zone</p>
+                    <p className="text-xl sm:text-2xl font-bold mt-1">38%</p>
+                  </div>
+
+                  <div className="absolute top-[22%] left-[22%] w-2 h-2 rounded-full bg-[#F59E0B]/60" />
+                  <div className="absolute top-[12%] left-[35%] w-2 h-2 rounded-full bg-[#F59E0B]/40" />
+                  <div className="absolute top-[8%] right-[15%] w-2.5 h-2.5 rounded-full bg-[#EF4444]/60" />
+                  <div className="absolute top-[12%] right-[22%] w-2 h-2 rounded-full bg-[#EF4444]/40" />
+                  <div className="absolute top-[18%] right-[10%] w-2 h-2 rounded-full bg-[#EF4444]/50" />
+                  <div className="absolute bottom-[22%] left-[22%] w-2 h-2 rounded-full bg-[#DC2626]/50" />
+                  <div className="absolute bottom-[15%] left-[35%] w-2 h-2 rounded-full bg-[#DC2626]/40" />
+                  <div className="absolute bottom-[22%] right-[15%] w-2.5 h-2.5 rounded-full bg-[#8B5CF6]/50" />
+                  <div className="absolute bottom-[15%] right-[25%] w-2 h-2 rounded-full bg-[#8B5CF6]/40" />
+                </div>
+
+                <div className="flex flex-wrap items-center justify-center gap-4 mt-6 pt-4 border-t border-[#020617]/5">
+                  {[
+                    { color: "#EF4444", label: "Burnout Risk" },
+                    { color: "#F59E0B", label: "Boredom Risk" },
+                    { color: "#DC2626", label: "Resignation Risk" },
+                    { color: "#8B5CF6", label: "Role Risk" },
+                    { color: "#3EA8AE", label: "Optimal" },
+                  ].map((item) => (
+                    <div key={item.label} className="flex items-center gap-2">
+                      <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.color }} />
+                      <span className="text-xs text-[#020617]/40">{item.label}</span>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="rounded-2xl border border-[#3EA8AE]/20 bg-[#3EA8AE]/5 p-6 sm:p-8"
+              >
+                <div className="flex items-start gap-3">
+                  <span className="text-xl mt-0.5">💡</span>
+                  <div>
+                    <h4 className="text-base font-bold text-[#020617] mb-3">The Quadrant Insight</h4>
+                    <p className="text-sm text-[#020617]/50 leading-relaxed">
+                      The top-right quadrant is the most dangerous — and the most commonly missed. These are your highest performers who also report high wellbeing right now. But the trend data tells a different story: declining wellbeing scores week-on-week, increasing overtime, rising sick leave. Without Everperform's convergence of objective and subjective data, these individuals look like your best people. In reality, they're 8–12 weeks from burnout.
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }} className="text-center pb-4">
+                <a href="https://www.everperform.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-[#6B8DD6] hover:text-[#6B8DD6]/80 transition-colors">
+                  www.everperform.com <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              </motion.div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -2662,7 +2752,25 @@ export default function EliTeams() {
         </div>
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <PerformanceWellbeingMatrix />
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={stagger}
+            className="text-center mb-20"
+          >
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-[#020617]/25 mb-4">
+              The Foundation
+            </motion.p>
+            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-[#020617] mb-6">
+              Three worlds.<br />One intelligence.
+            </motion.h2>
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-[#020617]/40 max-w-xl mx-auto" data-testid="text-convergence-description">
+              Eli is born from the convergence of medical diagnostics, performance intelligence, and data architecture.
+            </motion.p>
+          </motion.div>
+
+          <FoundationCards />
         </div>
       </section>
 
