@@ -2698,7 +2698,7 @@ export default function EliTeams() {
             className="text-center mb-16"
           >
             <p className="text-lg md:text-xl text-[#6B8DD6] font-medium leading-relaxed max-w-3xl mx-auto">
-              Without this foundation, trust is broken. People are for themselves — or for whoever holds the power. Annual anonymous surveys let frustrations fester. Boards and partners carry significant, largely invisible risk.
+              When trust is broken, boards and leaders carry significant invisible risk. Unfortunately most companies have little trust.
             </p>
           </motion.div>
 
