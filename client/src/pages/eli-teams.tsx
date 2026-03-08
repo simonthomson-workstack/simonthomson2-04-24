@@ -2230,10 +2230,10 @@ export default function EliTeams() {
               The Problem
             </motion.p>
             <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[#020617] mb-4 leading-tight">
-              Physical, emotional and mental marginal errors get missed without the right signals at the right time.
+              Compounding demands on people are accelerating physical, emotional, and mental pressures. Trust is so difficult to earn, yet so easily lost — without the right signals managers are completely blind and exposed to the risks.
             </motion.h2>
             <p className="text-lg md:text-xl text-[#6B8DD6] font-medium mb-8">
-              It's the difference between first and second.
+              High performing teams are no longer an aspiration, it is a requirement to compete.
             </p>
           </motion.div>
         </div>
