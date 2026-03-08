@@ -2354,6 +2354,35 @@ export default function EliTeams() {
         </div>
       </section>
 
+      <section className="relative py-20 sm:py-32 md:py-40 overflow-hidden" data-testid="section-eli-convergence">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        </div>
+
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={stagger}
+            className="text-center mb-20"
+          >
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-[#020617]/25 mb-4">
+              The Foundation
+            </motion.p>
+            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-[#020617] mb-6">
+              Three worlds.<br />One intelligence.
+            </motion.h2>
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-[#020617]/40 max-w-xl mx-auto" data-testid="text-convergence-description">
+              Eli is born from the convergence of medical diagnostics, performance intelligence, and data architecture.
+            </motion.p>
+          </motion.div>
+
+          <ConvergenceCards />
+
+        </div>
+      </section>
+
       <section className="relative py-20 sm:py-32 md:py-40 overflow-hidden" data-testid="section-eli-partners">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
