@@ -1656,7 +1656,7 @@ function EliCTASection() {
         <div>
           <p className="text-sm uppercase tracking-[0.2em] text-[#020617]/25 mb-4">The Start</p>
           <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight text-[#020617] mb-8 leading-[1.2]" data-testid="text-stealth-statement">
-            Working in stealth, building together.<span className="block mt-3">For the best athletes, teams and brands whose sole focus is on elite performance.</span>
+            Working in stealth, building together.<span className="block mt-3">For the best leaders, teams and brands whose sole focus is on a high performance culture.</span>
           </h2>
 
           <p className="text-lg md:text-xl text-[#6B8DD6] mb-6 font-medium">
