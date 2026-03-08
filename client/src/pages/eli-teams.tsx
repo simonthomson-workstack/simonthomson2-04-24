@@ -2549,7 +2549,7 @@ export default function EliTeams() {
               transition={{ duration: 0.6 }}
               className="rounded-2xl border border-[#020617]/10 bg-[#020617]/[0.03] p-5 sm:p-8"
             >
-              <h3 className="text-lg font-bold text-[#020617] mb-2">The Headwinds You're Facing</h3>
+              <h3 className="text-lg font-bold text-[#020617] mb-2">The Headwinds</h3>
               <div className="space-y-4 mt-4">
                 {[
                   { icon: "🤖", title: "AI Transition", desc: "30–50% of tasks face automation. Who do you keep, grow, or transition?" },
