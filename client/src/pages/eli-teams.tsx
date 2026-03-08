@@ -2230,7 +2230,7 @@ export default function EliTeams() {
               The Problem
             </motion.p>
             <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[#020617] mb-4 leading-tight">
-              Compounding demands on people are accelerating physical, emotional, and mental pressures. Trust is so difficult to earn, yet so easily lost — without the right signals managers are completely blind and exposed to the risks.
+              Compounding pressures erode trust faster than managers can see it — and by the time the signals are obvious, the damage is done.
             </motion.h2>
             <p className="text-lg md:text-xl text-[#6B8DD6] font-medium mb-8">
               High performing teams are no longer an aspiration, it is a requirement to compete.
