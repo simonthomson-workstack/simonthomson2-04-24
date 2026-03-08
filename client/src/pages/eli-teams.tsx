@@ -2583,7 +2583,7 @@ export default function EliTeams() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="rounded-2xl border border-[#020617]/10 bg-[#020617]/[0.03] p-5 sm:p-8"
             >
-              <h3 className="text-lg font-bold text-[#020617] mb-4">High Performance Standards</h3>
+              <h3 className="text-lg font-bold text-[#020617] mb-4">The Standards</h3>
 
               <div className="mb-5">
                 <p className="text-xs uppercase tracking-wider text-[#6B8DD6] font-semibold mb-2">Compliance</p>
