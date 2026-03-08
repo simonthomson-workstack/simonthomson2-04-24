@@ -1724,9 +1724,10 @@ function EliAccessGate({ onUnlock }: { onUnlock: (isAdmin?: boolean) => void }) 
         transition={{ duration: 0.6 }}
         className="relative z-10 w-full max-w-2xl text-center"
       >
-        <h1 className="text-5xl sm:text-7xl md:text-9xl font-bold tracking-tight mb-6" data-testid="text-gate-title">
+        <h1 className="text-5xl sm:text-7xl md:text-9xl font-bold tracking-tight mb-1" data-testid="text-gate-title">
           <span className="bg-gradient-to-r from-[#020617] via-[#020617] to-[#020617]/60 bg-clip-text text-transparent">Eli</span>
         </h1>
+        <p className="text-lg sm:text-xl md:text-2xl font-medium text-[#6B8DD6] mb-6 tracking-wide">for teams</p>
         <p className="text-lg sm:text-xl md:text-2xl font-medium text-[#020617]/80 mb-4 tracking-tight">Connected data. Instant insight. Peak performance.</p>
         <p className="text-[#020617]/30 text-sm mb-10">Enter your access code to continue</p>
 
@@ -2174,6 +2175,16 @@ export default function EliTeams() {
               Eli
             </span>
           </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            className="text-lg sm:text-xl md:text-2xl font-medium text-[#6B8DD6] -mt-4 mb-6 tracking-wide"
+            data-testid="text-eli-for-teams"
+          >
+            for teams
+          </motion.p>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
