@@ -2766,7 +2766,7 @@ export default function EliTeams() {
               Data accuracy is essential.<br />Configuration is absolutely critical.
             </h2>
             <p className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight text-[#020617] mb-0 max-w-none">
-              Interpretation is the difference between<br /><span className="text-[#6B8DD6]">first</span> and second.
+              Interpretation is the difference between<br /><span className="text-[#6B8DD6]">risk</span> and <span className="text-[#6B8DD6]">opportunity</span>.
             </p>
           </motion.div>
 
