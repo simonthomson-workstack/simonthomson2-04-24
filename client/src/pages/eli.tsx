@@ -2050,8 +2050,14 @@ export default function Eli() {
     const root = document.documentElement;
     const hadDark = root.classList.contains("dark");
     root.classList.add("dark");
+    const prevBodyBg = document.body.style.backgroundColor;
+    const prevRootBg = root.style.backgroundColor;
+    document.body.style.backgroundColor = "#000";
+    root.style.backgroundColor = "#000";
     return () => {
       if (!hadDark) root.classList.remove("dark");
+      document.body.style.backgroundColor = prevBodyBg;
+      root.style.backgroundColor = prevRootBg;
     };
   }, []);
 

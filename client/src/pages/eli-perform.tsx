@@ -7,6 +7,18 @@ export default function EliPerform() {
   const [, setLocation] = useLocation();
 
   useEffect(() => {
+    const root = document.documentElement;
+    const prevBodyBg = document.body.style.backgroundColor;
+    const prevRootBg = root.style.backgroundColor;
+    document.body.style.backgroundColor = "#000";
+    root.style.backgroundColor = "#000";
+    return () => {
+      document.body.style.backgroundColor = prevBodyBg;
+      root.style.backgroundColor = prevRootBg;
+    };
+  }, []);
+
+  useEffect(() => {
     const token = localStorage.getItem("eli_access_token");
     if (!token) {
       setLocation("/eli");
