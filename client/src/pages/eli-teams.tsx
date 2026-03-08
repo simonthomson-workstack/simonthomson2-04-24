@@ -43,6 +43,7 @@ import {
   Smartphone,
   CheckCircle,
   Beaker,
+  AlertTriangle,
 } from "lucide-react";
 
 import evedaHubImg from "@assets/Screenshot_2026-03-03_at_12.20.58_pm_1772500897023.png";
@@ -2494,85 +2495,231 @@ export default function EliTeams() {
         </div>
       </section>
 
-      <section className="relative py-20 sm:py-32 md:py-40 overflow-hidden" data-testid="section-eli-problem">
+      <section className="relative py-20 sm:py-32 md:py-40 overflow-hidden" data-testid="section-eli-landscape">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#EF4444]/5 rounded-full blur-[150px]" />
         </div>
 
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-20"
+            className="text-center mb-16"
           >
             <p className="text-sm uppercase tracking-[0.2em] text-[#020617]/25 mb-4">
-              The Landscape
+              People Performance Playbook
             </p>
-            <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-[#020617] mb-6">
-              The core gap: technology vs. utilisation.
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#020617] mb-4 leading-tight">
+              Wellbeing-Led. Performance-Driven.<br />Manager Accountability.
             </h2>
             <p className="text-lg text-[#020617]/40 max-w-2xl mx-auto leading-relaxed">
-              The world is drowning in data but starving for insight. Raw information sits in siloed systems, manually interpreted, producing standardised outputs that miss what matters most — the individual.
+              A structured framework for building high-performance cultures that are measurable, scalable, and built to survive AI-era disruption.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 mb-20"
+          >
+            {[
+              { value: "+8–10%", label: "Profit from same headcount" },
+              { value: "+20%", label: "Productivity increase" },
+              { value: "–31%", label: "Reduction in critical risk signals" },
+              { value: "+9%", label: "Engagement improvement" },
+              { value: "300%", label: "Potential productivity uplift (3yr horizon)" },
+              { value: "7%", label: "Overall safety signal decline" },
+            ].map((stat, i) => (
+              <div key={i} className="text-center p-3 rounded-xl bg-[#1e293b] text-white">
+                <p className="text-lg sm:text-xl font-bold text-[#6B8DD6]">{stat.value}</p>
+                <p className="text-[10px] sm:text-xs text-white/50 leading-tight mt-1">{stat.label}</p>
+              </div>
+            ))}
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
               className="rounded-2xl border border-[#020617]/10 bg-[#020617]/[0.03] p-5 sm:p-8"
             >
-              <h3 className="text-xl font-bold text-[#020617] mb-2">Current State</h3>
-              <p className="text-sm text-[#6B8DD6] mb-6">Where most organisations are stuck</p>
-              <div className="space-y-4">
-                {["Raw information with no context", "Siloed data sets that never connect", "Manual interpretation prone to bias", "Standardised output that ignores the individual"].map((item, i) => (
+              <h3 className="text-lg font-bold text-[#020617] mb-2">The Headwinds You're Facing</h3>
+              <div className="space-y-4 mt-4">
+                {[
+                  { icon: "🤖", title: "AI Transition", desc: "30–50% of tasks face automation. Who do you keep, grow, or transition?" },
+                  { icon: "🛡️", title: "Workforce Safety & Compliance", desc: "Risk signals are growing, auditable data is scarce." },
+                  { icon: "🔥", title: "Manager Burnout", desc: "Key people are stretched. Retention is fragile without structured support." },
+                  { icon: "📊", title: "Governance Gaps", desc: "Executive layers lack the tools and experience to lead through this transition." },
+                  { icon: "😓", title: "Change Fatigue", desc: "Your people have absorbed too much. The next wave needs a better framework." },
+                ].map((item, i) => (
                   <motion.div
                     key={i}
                     initial={{ opacity: 0, x: -10 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: 0.1 * i }}
+                    transition={{ duration: 0.4, delay: 0.05 * i }}
                     className="flex items-start gap-3"
                   >
-                    <div className="w-2 h-2 rounded-full bg-red-500/60 mt-2 flex-shrink-0" />
-                    <p className="text-sm text-[#020617]/40">{item}</p>
+                    <span className="text-base flex-shrink-0 mt-0.5">{item.icon}</span>
+                    <div>
+                      <p className="text-sm font-semibold text-[#020617]/70">{item.title}</p>
+                      <p className="text-xs text-[#020617]/40 leading-relaxed">{item.desc}</p>
+                    </div>
                   </motion.div>
                 ))}
               </div>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="rounded-2xl border border-[#635BFF]/20 bg-[#635BFF]/[0.04] p-5 sm:p-8"
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="rounded-2xl border border-[#020617]/10 bg-[#020617]/[0.03] p-5 sm:p-8"
             >
-              <h3 className="text-xl font-bold text-[#020617] mb-2">The Eli Roadmap</h3>
-              <p className="text-sm text-[#6B8DD6] mb-6">Where connected intelligence takes you</p>
-              <div className="space-y-4">
-                {["Connected and accurate data across every source", "Personalised data with relevance and meaning", "Intelligent, personalised connected insights", "Faster diagnosis, early warning systems, and sustainable competitive edge"].map((item, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, x: 10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: 0.1 * i }}
-                    className="flex items-start gap-3"
-                  >
-                    <div className="w-2 h-2 rounded-full bg-[#635BFF]/60 mt-2 flex-shrink-0" />
-                    <p className="text-sm text-[#020617]/40">{item}</p>
-                  </motion.div>
+              <h3 className="text-lg font-bold text-[#020617] mb-4">High Performance Standards</h3>
+
+              <div className="mb-5">
+                <p className="text-xs uppercase tracking-wider text-[#6B8DD6] font-semibold mb-2">Compliance</p>
+                <div className="space-y-1.5">
+                  {["80%+ team participation rate (all people)", "80%+ actionable follow-up to signals weekly", "80%+ actionable conversations monthly", "100% of all risk signals auditable"].map((item, i) => (
+                    <div key={i} className="flex items-start gap-2">
+                      <span className="text-[#6B8DD6] text-xs mt-0.5">✓</span>
+                      <p className="text-xs text-[#020617]/45 leading-relaxed">{item}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mb-5">
+                <p className="text-xs uppercase tracking-wider text-[#635BFF] font-semibold mb-2">Wellbeing</p>
+                <div className="space-y-1.5">
+                  {["80%+ team health results", "80%+ engagement results", "80%+ psychological safety results", "80%+ transparency & trust results"].map((item, i) => (
+                    <div key={i} className="flex items-start gap-2">
+                      <span className="text-[#635BFF] text-xs mt-0.5">✓</span>
+                      <p className="text-xs text-[#020617]/45 leading-relaxed">{item}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mb-5">
+                <p className="text-xs uppercase tracking-wider text-[#3EA8AE] font-semibold mb-2">Performance</p>
+                <div className="space-y-1.5">
+                  {["80%+ people meeting targets", "103%+ targets achieved", "<30% variance spread in target-to-actuals", "100% of review conversations held quarterly"].map((item, i) => (
+                    <div key={i} className="flex items-start gap-2">
+                      <span className="text-[#3EA8AE] text-xs mt-0.5">✓</span>
+                      <p className="text-xs text-[#020617]/45 leading-relaxed">{item}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <p className="text-xs uppercase tracking-wider text-[#D97706] font-semibold mb-2">Employee Experience</p>
+                <div className="space-y-1.5">
+                  {["80%+ positive employee results", "80%+ manager ability to administer results"].map((item, i) => (
+                    <div key={i} className="flex items-start gap-2">
+                      <span className="text-[#D97706] text-xs mt-0.5">✓</span>
+                      <p className="text-xs text-[#020617]/45 leading-relaxed">{item}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="rounded-2xl border border-[#020617]/10 bg-[#020617]/[0.03] p-5 sm:p-8"
+            >
+              <h3 className="text-lg font-bold text-[#020617] mb-4">The 8 Employee Promises</h3>
+              <p className="text-xs text-[#020617]/40 mb-4">When culture is working, every person in your organisation should be able to say:</p>
+              <div className="space-y-3">
+                {[
+                  "My promotability is being actively worked on each week",
+                  "My manager cares about the quality of my output",
+                  "My manager cares about me as a person",
+                  "My company is a great place to work",
+                  "I trust my organisation to balance what's right for them and me",
+                  "I have clear development goals and am supported in achieving them",
+                  "My career pathway is clear and on track",
+                  "I go out of my way to ensure my team comes first",
+                ].map((item, i) => (
+                  <div key={i} className="flex items-start gap-3">
+                    <span className="flex-shrink-0 w-5 h-5 rounded-full bg-[#635BFF]/15 border border-[#635BFF]/30 flex items-center justify-center text-[10px] font-bold text-[#020617]/60">{i + 1}</span>
+                    <p className="text-xs text-[#020617]/50 leading-relaxed">{item}</p>
+                  </div>
                 ))}
               </div>
             </motion.div>
           </div>
 
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="rounded-2xl border border-[#020617]/10 bg-[#020617]/[0.03] p-5 sm:p-8 mb-16"
+          >
+            <h3 className="text-lg font-bold text-[#020617] mb-4">Why Most Companies Fail</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+              {[
+                "Can't distinguish utilisation from productivity",
+                "Measure outputs, not controllable inputs",
+                "Set targets as a standard, not a science",
+                "Can't detect unbalanced teams or workloads",
+                "Lack manager discipline for right conversations at the right time",
+                "HR operates reactively, not proactively",
+                "Data is fragmented and poorly timed",
+                "L&D spend is spread wide, not personalised",
+              ].map((item, i) => (
+                <div key={i} className="flex items-start gap-2.5">
+                  <span className="flex-shrink-0 w-5 h-5 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center text-[10px] font-bold text-red-500/70">{i + 1}</span>
+                  <p className="text-xs text-[#020617]/45 leading-relaxed">{item}</p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="rounded-2xl border border-red-500/20 bg-red-500/[0.04] p-5 sm:p-8 mb-16"
+          >
+            <div className="flex items-start gap-3">
+              <AlertTriangle className="w-5 h-5 text-red-500/70 flex-shrink-0 mt-0.5" />
+              <div>
+                <h4 className="text-sm font-bold text-red-500/80 uppercase tracking-wider mb-2">The Risk Without This</h4>
+                <p className="text-sm text-[#020617]/50 leading-relaxed">
+                  Without this foundation, trust is broken. People are for themselves — or for whoever holds the power. Annual anonymous surveys let frustrations fester. Boards and partners carry significant, largely invisible risk.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="rounded-2xl bg-[#1e293b] p-6 sm:p-10 text-center"
+          >
+            <p className="text-xs uppercase tracking-[0.2em] text-white/30 mb-3">Our Thesis</p>
+            <p className="text-base sm:text-lg text-white/80 leading-relaxed max-w-3xl mx-auto">
+              Great calibration comes from <span className="text-[#6B8DD6] font-semibold">great data and consistency</span> — not the most persuasive partner in the room. Early detection removes the need for senior people to fight fires and allows them to lead. That's high-performance culture.
+            </p>
+          </motion.div>
         </div>
       </section>
 
