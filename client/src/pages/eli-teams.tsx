@@ -269,7 +269,7 @@ function PhoneCarousel() {
       transition={{ duration: 0.8 }}
       className="mb-16"
     >
-      <p className="text-center text-xs text-white/30 mb-4">
+      <p className="text-center text-xs text-[#020617]/25 mb-4">
         {phoneScreens[activeIndex].label}
       </p>
 
@@ -308,7 +308,7 @@ function PhoneCarousel() {
       <div className="flex justify-center items-center gap-4 mt-8">
         <button
           onClick={() => setActiveIndex((prev) => (prev - 1 + total) % total)}
-          className="w-8 h-8 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-white/40 hover:text-white/70 transition-colors"
+          className="w-8 h-8 rounded-full border border-[#020617]/10 bg-[#020617]/5 flex items-center justify-center text-[#020617]/35 hover:text-[#020617]/60 transition-colors"
           data-testid="button-phone-prev"
           aria-label="Previous screen"
         >
@@ -333,7 +333,7 @@ function PhoneCarousel() {
 
         <button
           onClick={() => setActiveIndex((prev) => (prev + 1) % total)}
-          className="w-8 h-8 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-white/40 hover:text-white/70 transition-colors"
+          className="w-8 h-8 rounded-full border border-[#020617]/10 bg-[#020617]/5 flex items-center justify-center text-[#020617]/35 hover:text-[#020617]/60 transition-colors"
           data-testid="button-phone-next"
           aria-label="Next screen"
         >
@@ -786,7 +786,7 @@ function ManifestoContent() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        className="text-base md:text-lg text-white/70 leading-relaxed mb-10 text-center"
+        className="text-base md:text-lg text-[#020617]/60 leading-relaxed mb-10 text-center"
         data-testid="text-manifesto-summary"
       >
         We do not wait for the results.<br />
@@ -809,13 +809,13 @@ function ManifestoContent() {
             }, 100);
           }
         }}
-        className="flex items-center gap-3 mx-auto mb-8 px-5 py-2.5 rounded-full border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] transition-colors duration-300"
+        className="flex items-center gap-3 mx-auto mb-8 px-5 py-2.5 rounded-full border border-[#020617]/10 bg-[#020617]/[0.03] hover:bg-[#020617]/[0.06] transition-colors duration-300"
         data-testid="button-manifesto-expand"
       >
         <img src={agentEli} alt="Eli" className="w-6 h-6 rounded-full object-cover" />
-        <span className="text-sm text-white/60">{expanded ? "Close the full manifesto" : "Read the full manifesto"}</span>
-        <BookOpen className="w-3.5 h-3.5 text-white/40" />
-        {expanded ? <ChevronUp className="w-3.5 h-3.5 text-white/40" /> : <ChevronDown className="w-3.5 h-3.5 text-white/40" />}
+        <span className="text-sm text-[#020617]/50">{expanded ? "Close the full manifesto" : "Read the full manifesto"}</span>
+        <BookOpen className="w-3.5 h-3.5 text-[#020617]/35" />
+        {expanded ? <ChevronUp className="w-3.5 h-3.5 text-[#020617]/35" /> : <ChevronDown className="w-3.5 h-3.5 text-[#020617]/35" />}
       </motion.button>
 
       <AnimatePresence>
@@ -827,82 +827,82 @@ function ManifestoContent() {
             transition={{ duration: 0.5, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <div ref={manifestoTopRef} className="space-y-8 pt-4 border-t border-white/5">
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-1">
+            <div ref={manifestoTopRef} className="space-y-8 pt-4 border-t border-[#020617]/5">
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-1">
                 For decades, we measured performance by its outputs. Goals hit. Revenue earned. Time elapsed. In sport, in medicine, in business — the scoreboard was the only instrument that mattered. But outputs arrive too late. By the time a target is missed, a person burns out, or a team fractures, the signals were already there. We just weren't reading them.
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-2">
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-2">
                 Sport figured this out first. Coaches stopped watching the scoreboard and started watching the data upstream — heart rate variability, training load, recovery, sleep patterns, fatigue under pressure. The game didn't change. The measurement of it did. And with better measurement came better coaching, better decisions, and dramatically better performance.
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-3">
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-3">
                 Medicine followed. Diagnostics moved from reactive treatment to accurate predictive monitoring — real-time biomarkers, continuous data capture, clinical-grade accuracy that could see a condition forming before the patient felt the first symptom. The breakthrough was not in the treatment. It was in the signal.
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-4">
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-4">
                 Business, however, is still operating with fragments. Medical teams analyse biology. Performance teams analyse output. Data teams analyse systems and siloed data. Each world holds a piece of the truth. But none see the whole signal.
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-5">
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-5">
                 The result? Critical insights arrive too late. Patterns remain invisible. And marginal gains — the difference between first and second — are missed.
               </motion.p>
 
               <motion.blockquote initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.5 }} className="border-l-2 border-[#6B8DD6]/40 pl-4 sm:pl-6 py-2 my-8 sm:my-12">
-                <p className="text-lg sm:text-xl md:text-2xl font-medium text-white/80 leading-relaxed italic" data-testid="text-manifesto-quote">
+                <p className="text-lg sm:text-xl md:text-2xl font-medium text-[#020617]/80 leading-relaxed italic" data-testid="text-manifesto-quote">
                   "For every person who resigns, burns out, or breaks down, there were a hundred signals that went unseen. We exist to see them."
                 </p>
               </motion.blockquote>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.6 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-6">
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.6 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-6">
                 The signals that precede a psychological injury, a resignation, or a collapse in performance are not mysterious. They are measurable. Readiness. Recovery. Engagement. Workload relative to capacity. Biometric stress. Sleep. Training load. Behavioural change.
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.7 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-7">
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.7 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-7">
                 These signals exist everywhere — in biology, in behaviour, in environment. But they only become valuable when they are connected.
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.8 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-8">
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.8 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-8">
                 The problem has never been the data. It has been the disconnection. Medical diagnostics live in one system. Workforce intelligence lives in another. Wearable biometrics sit in an app nobody reads. Performance reviews capture a period, not a person. An engagement survey captures a mood, not a trend. None of them were designed to see the whole system. And none of them, alone, ever will.
               </motion.p>
 
               <motion.blockquote initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.9 }} className="border-l-2 border-[#6B8DD6]/40 pl-4 sm:pl-6 py-2 my-8 sm:my-12">
-                <p className="text-lg sm:text-xl md:text-2xl font-medium text-white/80 leading-relaxed italic" data-testid="text-manifesto-quote-2">
+                <p className="text-lg sm:text-xl md:text-2xl font-medium text-[#020617]/80 leading-relaxed italic" data-testid="text-manifesto-quote-2">
                   "The future of performance is not more management. It is better measurement — the right signal, in the right hands, with the right context, at the right time."
                 </p>
               </motion.blockquote>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.0 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-9">
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.0 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-9">
                 This is why Eli exists. Not as another platform. But as an integrated intelligence layer. A system designed to unify three worlds that have never truly worked as one:
               </motion.p>
 
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.1 }} className="space-y-2 pl-4 border-l border-white/10" data-testid="text-manifesto-pillars">
-                <p className="text-base md:text-lg text-white/70 leading-relaxed"><span className="text-[#6B8DD6] font-medium">Medical diagnostics</span> — real biological signals captured in minutes.</p>
-                <p className="text-base md:text-lg text-white/70 leading-relaxed"><span className="text-[#635BFF] font-medium">Performance intelligence</span> — understanding how humans perform under pressure, fatigue, stress and recovery.</p>
-                <p className="text-base md:text-lg text-white/70 leading-relaxed"><span className="text-[#3EA8AE] font-medium">Data architecture</span> — the ability to connect thousands of signals into a single interpretable system, aligning context with meaning.</p>
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.1 }} className="space-y-2 pl-4 border-l border-[#020617]/10" data-testid="text-manifesto-pillars">
+                <p className="text-base md:text-lg text-[#020617]/60 leading-relaxed"><span className="text-[#6B8DD6] font-medium">Medical diagnostics</span> — real biological signals captured in minutes.</p>
+                <p className="text-base md:text-lg text-[#020617]/60 leading-relaxed"><span className="text-[#635BFF] font-medium">Performance intelligence</span> — understanding how humans perform under pressure, fatigue, stress and recovery.</p>
+                <p className="text-base md:text-lg text-[#020617]/60 leading-relaxed"><span className="text-[#3EA8AE] font-medium">Data architecture</span> — the ability to connect thousands of signals into a single interpretable system, aligning context with meaning.</p>
               </motion.div>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.2 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-10">
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.2 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-10">
                 Individually, these worlds are powerful. Together, they become something else entirely. A living performance model. One that continuously learns. One that sees patterns humans cannot. One that identifies the small signals before they become problems.
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.3 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-11">
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.3 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-11">
                 Not months later. Not after the injury. Not after performance drops. But in the critical moments it matters.
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.4 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-12">
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.4 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-12">
                 Because performance is rarely lost through dramatic failure. It is lost through marginal errors. A missed recovery signal. An unnoticed fatigue pattern. A stress marker that appears days before the crash.
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.5 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-13">
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.5 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-13">
                 Eli connects every signal. Across biology. Across behaviour. Across environment. Across teams. Across organisations. One integrated intelligence. Reading every signal.
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.6 }} className="text-base md:text-lg text-white/60 leading-relaxed" data-testid="text-manifesto-14">
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.6 }} className="text-base md:text-lg text-[#020617]/50 leading-relaxed" data-testid="text-manifesto-14">
                 So individuals can perform at their absolute edge — safely, sustainably, and repeatedly.
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.7 }} className="text-lg md:text-xl text-white/80 font-medium leading-relaxed" data-testid="text-manifesto-closing">
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.7 }} className="text-lg md:text-xl text-[#020617]/80 font-medium leading-relaxed" data-testid="text-manifesto-closing">
                 Because the future of performance is not more data. It is interpreted intelligence that leverages the latest in artificial intelligence but simplifies it for optimal human intelligence. And in elite environments, integrated intelligence is the difference between competing… and winning.
               </motion.p>
             </div>
@@ -936,14 +936,14 @@ function SolutionChatPrompt() {
       className="mt-16 sm:mt-20 w-full max-w-md mx-auto"
       data-testid="coach-eli-chat-prompt"
     >
-      <p className="text-white/60 text-sm sm:text-base text-center mb-4">ok Oscar, let's move....</p>
+      <p className="text-[#020617]/50 text-sm sm:text-base text-center mb-4">ok Oscar, let's move....</p>
       <form onSubmit={handleSubmit} className="flex items-center gap-3">
         <input
           type="text"
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           placeholder="ask Eli anything..."
-          className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-left text-white text-sm sm:text-base placeholder:text-white/30 focus:outline-none focus:border-white/20"
+          className="flex-1 bg-[#020617]/5 border border-[#020617]/10 rounded-xl px-4 py-3 text-left text-[#020617] text-sm sm:text-base placeholder:text-[#020617]/25 focus:outline-none focus:border-[#020617]/15"
           data-testid="input-eli-question"
         />
         <button
@@ -951,7 +951,7 @@ function SolutionChatPrompt() {
           className="w-10 h-10 rounded-lg bg-[#3EA8AE] flex items-center justify-center flex-shrink-0 hover:bg-[#3EA8AE]/80 transition-colors"
           data-testid="button-eli-question-send"
         >
-          <Send className="h-4 w-4 text-white" />
+          <Send className="h-4 w-4 text-[#020617]" />
         </button>
       </form>
       <div className="flex flex-wrap justify-center gap-2 mt-3">
@@ -960,7 +960,7 @@ function SolutionChatPrompt() {
             key={pill}
             type="button"
             onClick={() => navigate(pill)}
-            className="text-white/50 text-xs border border-white/15 rounded-full px-3 py-1 hover:bg-white/5 transition-colors cursor-pointer"
+            className="text-[#020617]/40 text-xs border border-white/15 rounded-full px-3 py-1 hover:bg-[#020617]/5 transition-colors cursor-pointer"
             data-testid={`pill-${pill.toLowerCase().replace(/\s+/g, "-")}`}
           >
             {pill}
@@ -992,7 +992,7 @@ function ConvergenceCards() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.15 * i }}
-              className={`relative rounded-2xl border bg-white/[0.03] backdrop-blur-sm overflow-hidden transition-colors duration-300 text-left ${isEveda && evedaExpanded ? "border-[#6B8DD6]/30" : "border-white/10"}`}
+              className={`relative rounded-2xl border bg-[#020617]/[0.03] backdrop-blur-sm overflow-hidden transition-colors duration-300 text-left ${isEveda && evedaExpanded ? "border-[#6B8DD6]/30" : "border-[#020617]/10"}`}
               aria-label={`${source.name} — ${source.tagline}`}
               data-testid={`card-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
             >
@@ -1010,9 +1010,9 @@ function ConvergenceCards() {
               </div>
 
               <div className="p-4 sm:p-6">
-                <h3 className="text-lg sm:text-xl font-semibold text-white mb-1" data-testid={`text-source-name-${source.name.toLowerCase().replace(/\s+/g, "-")}`}>{source.name}</h3>
+                <h3 className="text-lg sm:text-xl font-semibold text-[#020617] mb-1" data-testid={`text-source-name-${source.name.toLowerCase().replace(/\s+/g, "-")}`}>{source.name}</h3>
                 <p className="text-sm font-medium mb-3 text-[#6B8DD6]">{source.tagline}</p>
-                <p className="text-sm text-white/50 leading-relaxed">{source.description}</p>
+                <p className="text-sm text-[#020617]/40 leading-relaxed">{source.description}</p>
               </div>
             </CardTag>
           );
@@ -1073,12 +1073,12 @@ function EvedaBrochureContent({ expanded, onToggle }: { expanded: boolean; onTog
         viewport={{ once: true }}
         transition={{ duration: 0.4 }}
         onClick={onToggle}
-        className="flex items-center gap-3 mx-auto mb-8 px-5 py-2.5 rounded-full border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] transition-colors duration-300"
+        className="flex items-center gap-3 mx-auto mb-8 px-5 py-2.5 rounded-full border border-[#020617]/10 bg-[#020617]/[0.03] hover:bg-[#020617]/[0.06] transition-colors duration-300"
         data-testid="button-eveda-expand"
       >
         <Activity className="w-4 h-4 text-[#6B8DD6]" />
-        <span className="text-sm text-white/60">{expanded ? "Close EVEDA overview" : "Learn more about EVEDA"}</span>
-        {expanded ? <ChevronUp className="w-3.5 h-3.5 text-white/40" /> : <ChevronDown className="w-3.5 h-3.5 text-white/40" />}
+        <span className="text-sm text-[#020617]/50">{expanded ? "Close EVEDA overview" : "Learn more about EVEDA"}</span>
+        {expanded ? <ChevronUp className="w-3.5 h-3.5 text-[#020617]/35" /> : <ChevronDown className="w-3.5 h-3.5 text-[#020617]/35" />}
       </motion.button>
 
       <AnimatePresence>
@@ -1090,46 +1090,46 @@ function EvedaBrochureContent({ expanded, onToggle }: { expanded: boolean; onTog
             transition={{ duration: 0.5, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <div className="space-y-12 pt-8 border-t border-white/5 max-w-4xl mx-auto">
+            <div className="space-y-12 pt-8 border-t border-[#020617]/5 max-w-4xl mx-auto">
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-center">
                 <p className="text-sm uppercase tracking-[0.2em] text-[#6B8DD6] mb-4">The EVEDA Solution for High-Performance Sport</p>
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4">Real-time health diagnostics for elite performance environments</h3>
-                <p className="text-sm text-white/40 mb-8">Clinical-grade testing delivered trackside in under 15 minutes</p>
-                <p className="text-base text-white/60 leading-relaxed max-w-3xl mx-auto">
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#020617] mb-4">Real-time health diagnostics for elite performance environments</h3>
+                <p className="text-sm text-[#020617]/35 mb-8">Clinical-grade testing delivered trackside in under 15 minutes</p>
+                <p className="text-base text-[#020617]/50 leading-relaxed max-w-3xl mx-auto">
                   EVEDA is an Australian medical diagnostics platform delivering rapid, on-site health insights through a 5.6kg portable diagnostic device. In elite sport, small physiological changes can impact cognitive performance, reaction time, recovery and endurance. EVEDA enables race teams to measure those signals instantly, providing real-time data that can support performance optimisation, recovery management and early risk detection.
                 </p>
               </motion.div>
 
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {features.map((f, i) => (
-                  <div key={i} className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-center">
+                  <div key={i} className="rounded-xl border border-[#020617]/10 bg-[#020617]/[0.03] p-4 text-center">
                     <f.icon className="w-6 h-6 text-[#6B8DD6] mx-auto mb-3" />
-                    <h4 className="text-sm font-semibold text-white mb-2">{f.title}</h4>
-                    <p className="text-xs text-white/50 leading-relaxed">{f.desc}</p>
+                    <h4 className="text-sm font-semibold text-[#020617] mb-2">{f.title}</h4>
+                    <p className="text-xs text-[#020617]/40 leading-relaxed">{f.desc}</p>
                   </div>
                 ))}
               </motion.div>
 
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
-                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
+                <div className="rounded-xl border border-[#020617]/10 bg-[#020617]/[0.03] p-6 sm:p-8">
                   <div className="flex flex-col md:flex-row md:items-start gap-8">
                     <div className="flex-1">
                       <p className="text-sm uppercase tracking-[0.15em] text-[#6B8DD6] mb-2">What EVEDA tests</p>
-                      <h4 className="text-xl font-bold text-white mb-1">300+ Clinical parameters</h4>
-                      <p className="text-sm text-white/50 mb-4">Screening across six vital organ systems</p>
-                      <p className="text-sm text-white/40 mb-6">A comprehensive picture of physiological health</p>
-                      <div className="flex items-center gap-6 text-xs text-white/40">
+                      <h4 className="text-xl font-bold text-[#020617] mb-1">300+ Clinical parameters</h4>
+                      <p className="text-sm text-[#020617]/40 mb-4">Screening across six vital organ systems</p>
+                      <p className="text-sm text-[#020617]/35 mb-6">A comprehensive picture of physiological health</p>
+                      <div className="flex items-center gap-6 text-xs text-[#020617]/35">
                         <span className="flex items-center gap-2"><Droplets className="w-3.5 h-3.5 text-[#6B8DD6]" /> Only 5 drops of blood</span>
                         <span className="flex items-center gap-2"><FlaskConical className="w-3.5 h-3.5 text-[#6B8DD6]" /> 1 urine sample</span>
                       </div>
                     </div>
                     <div className="flex-1">
-                      <p className="text-sm font-medium text-white/70 mb-3">Holistic Health Screening</p>
+                      <p className="text-sm font-medium text-[#020617]/60 mb-3">Holistic Health Screening</p>
                       <div className="space-y-2.5">
                         {healthScreening.map((item, i) => (
                           <div key={i} className="flex items-start gap-2">
                             <CheckCircle className="w-3.5 h-3.5 text-[#6B8DD6] mt-0.5 flex-shrink-0" />
-                            <span className="text-sm text-white/50">{item}</span>
+                            <span className="text-sm text-[#020617]/40">{item}</span>
                           </div>
                         ))}
                       </div>
@@ -1139,16 +1139,16 @@ function EvedaBrochureContent({ expanded, onToggle }: { expanded: boolean; onTog
               </motion.div>
 
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}>
-                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
+                <div className="rounded-xl border border-[#020617]/10 bg-[#020617]/[0.03] p-6 sm:p-8">
                   <p className="text-sm uppercase tracking-[0.15em] text-[#6B8DD6] mb-2">Tailored biomarker panels for elite sport</p>
-                  <p className="text-sm text-white/60 mb-6 leading-relaxed">
+                  <p className="text-sm text-[#020617]/50 mb-6 leading-relaxed">
                     EVEDA supports customisable diagnostic panels, allowing sports performance teams to monitor biomarkers relevant to elite athlete performance. These may include markers linked to:
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {biomarkers.map((item, i) => (
                       <div key={i} className="flex items-start gap-2">
                         <CheckCircle className="w-3.5 h-3.5 text-[#6B8DD6] mt-0.5 flex-shrink-0" />
-                        <span className="text-sm text-white/50">{item}</span>
+                        <span className="text-sm text-[#020617]/40">{item}</span>
                       </div>
                     ))}
                   </div>
@@ -1159,12 +1159,12 @@ function EvedaBrochureContent({ expanded, onToggle }: { expanded: boolean; onTog
                 <p className="text-center text-sm uppercase tracking-[0.15em] text-[#6B8DD6] mb-6">Simple, rapid testing — anywhere</p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                   {steps.map((step) => (
-                    <div key={step.num} className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-center">
+                    <div key={step.num} className="rounded-xl border border-[#020617]/10 bg-[#020617]/[0.03] p-4 text-center">
                       <div className="w-8 h-8 rounded-full border border-[#6B8DD6]/30 bg-[#6B8DD6]/10 flex items-center justify-center mx-auto mb-3">
                         <span className="text-sm font-bold text-[#6B8DD6]">{step.num}</span>
                       </div>
-                      <h4 className="text-sm font-semibold text-white mb-2">{step.title}</h4>
-                      <p className="text-xs text-white/50 leading-relaxed">{step.desc}</p>
+                      <h4 className="text-sm font-semibold text-[#020617] mb-2">{step.title}</h4>
+                      <p className="text-xs text-[#020617]/40 leading-relaxed">{step.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -1172,33 +1172,33 @@ function EvedaBrochureContent({ expanded, onToggle }: { expanded: boolean; onTog
 
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.5 }}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6">
+                  <div className="rounded-xl border border-[#020617]/10 bg-[#020617]/[0.03] p-6">
                     <div className="flex items-center gap-2 mb-4">
                       <ShieldCheck className="w-5 h-5 text-[#6B8DD6]" />
-                      <h4 className="text-base font-semibold text-white">Sovereign Data Security</h4>
+                      <h4 className="text-base font-semibold text-[#020617]">Sovereign Data Security</h4>
                     </div>
-                    <p className="text-sm text-white/50 leading-relaxed mb-4">
+                    <p className="text-sm text-[#020617]/40 leading-relaxed mb-4">
                       Employee data is securely hosted on an Australian-based platform. EVEDA employs automated security controls and is HIPAA-compliant, ensuring the protection of sensitive health information.
                     </p>
-                    <h5 className="text-sm font-medium text-white/70 mb-2">EVEDA's accuracy</h5>
-                    <p className="text-sm text-white/50 leading-relaxed">
+                    <h5 className="text-sm font-medium text-[#020617]/60 mb-2">EVEDA's accuracy</h5>
+                    <p className="text-sm text-[#020617]/40 leading-relaxed">
                       EVEDA's technology exceeds industry benchmarks and is externally validated and regularly recalibrated for accuracy, including RANDOX ACUSERA and RIQAS quality assurance testing.
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6">
+                  <div className="rounded-xl border border-[#020617]/10 bg-[#020617]/[0.03] p-6">
                     <div className="flex items-center gap-2 mb-4">
                       <Shield className="w-5 h-5 text-[#6B8DD6]" />
-                      <h4 className="text-base font-semibold text-white">Global Certification & Compliance</h4>
+                      <h4 className="text-base font-semibold text-[#020617]">Global Certification & Compliance</h4>
                     </div>
-                    <p className="text-sm text-white/50 leading-relaxed mb-4">
+                    <p className="text-sm text-[#020617]/40 leading-relaxed mb-4">
                       EVEDA meets international standards for medical device quality, safety and data security, enabling global deployment.
                     </p>
                     <div className="space-y-2">
                       {certifications.map((cert, i) => (
                         <div key={i} className="flex items-start gap-2">
                           <CheckCircle className="w-3 h-3 text-[#6B8DD6] mt-1 flex-shrink-0" />
-                          <span className="text-xs text-white/50">{cert}</span>
+                          <span className="text-xs text-[#020617]/40">{cert}</span>
                         </div>
                       ))}
                     </div>
@@ -1377,19 +1377,19 @@ function AgentOrchestration() {
                   className={`flex items-start gap-3 rounded-xl border p-3 transition-all duration-300 cursor-default ${
                     isActive
                       ? "border-white/15 bg-white/[0.05]"
-                      : "border-white/5 bg-transparent"
+                      : "border-[#020617]/5 bg-transparent"
                   }`}
                   data-testid={`agent-card-${agent.id}`}
                 >
-                  <div className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 mt-0.5 border border-white/10" style={{ boxShadow: `0 0 12px ${agent.color}20` }}>
+                  <div className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 mt-0.5 border border-[#020617]/10" style={{ boxShadow: `0 0 12px ${agent.color}20` }}>
                     <img src={agent.avatar} alt={agent.name} className="w-full h-full object-cover" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-0.5">
-                      <p className="text-xs font-bold text-white">{agent.name}</p>
-                      <span className="text-[10px] text-white/25 uppercase tracking-wider">{agent.label}</span>
+                      <p className="text-xs font-bold text-[#020617]">{agent.name}</p>
+                      <span className="text-[10px] text-[#020617]/25 uppercase tracking-wider">{agent.label}</span>
                     </div>
-                    <p className="text-[11px] text-white/35 leading-relaxed">{agent.desc}</p>
+                    <p className="text-[11px] text-[#020617]/35 leading-relaxed">{agent.desc}</p>
                   </div>
                 </motion.div>
               );
@@ -1405,9 +1405,9 @@ const partnerLogos = [
   {
     name: "AFL",
     icon: (
-      <svg viewBox="0 0 100 60" className="h-9 md:h-12 w-auto fill-white/50">
-        <ellipse cx="50" cy="30" rx="28" ry="22" fill="none" stroke="currentColor" strokeWidth="4" className="stroke-white/50" />
-        <text x="50" y="36" textAnchor="middle" fontSize="20" fontWeight="bold" className="fill-white/50">AFL</text>
+      <svg viewBox="0 0 100 60" className="h-9 md:h-12 w-auto fill-[#020617]/40">
+        <ellipse cx="50" cy="30" rx="28" ry="22" fill="none" stroke="currentColor" strokeWidth="4" className="stroke-[#020617]/40" />
+        <text x="50" y="36" textAnchor="middle" fontSize="20" fontWeight="bold" className="fill-[#020617]/40">AFL</text>
       </svg>
     ),
   },
@@ -1415,24 +1415,24 @@ const partnerLogos = [
     name: "Olympics",
     icon: (
       <svg viewBox="0 0 120 50" className="h-9 md:h-12 w-auto">
-        <circle cx="20" cy="20" r="12" fill="none" strokeWidth="3" className="stroke-white/50" />
-        <circle cx="45" cy="20" r="12" fill="none" strokeWidth="3" className="stroke-white/50" />
-        <circle cx="70" cy="20" r="12" fill="none" strokeWidth="3" className="stroke-white/50" />
-        <circle cx="32" cy="32" r="12" fill="none" strokeWidth="3" className="stroke-white/50" />
-        <circle cx="57" cy="32" r="12" fill="none" strokeWidth="3" className="stroke-white/50" />
+        <circle cx="20" cy="20" r="12" fill="none" strokeWidth="3" className="stroke-[#020617]/40" />
+        <circle cx="45" cy="20" r="12" fill="none" strokeWidth="3" className="stroke-[#020617]/40" />
+        <circle cx="70" cy="20" r="12" fill="none" strokeWidth="3" className="stroke-[#020617]/40" />
+        <circle cx="32" cy="32" r="12" fill="none" strokeWidth="3" className="stroke-[#020617]/40" />
+        <circle cx="57" cy="32" r="12" fill="none" strokeWidth="3" className="stroke-[#020617]/40" />
       </svg>
     ),
   },
   {
     name: "Formula 1",
     icon: (
-      <SiF1 className="h-9 md:h-12 w-auto text-white/50" />
+      <SiF1 className="h-9 md:h-12 w-auto text-[#020617]/40" />
     ),
   },
   {
     name: "Microsoft",
     icon: (
-      <svg viewBox="0 0 23 23" className="h-8 md:h-11 w-auto fill-white/50">
+      <svg viewBox="0 0 23 23" className="h-8 md:h-11 w-auto fill-[#020617]/40">
         <rect x="0" y="0" width="11" height="11" />
         <rect x="12" y="0" width="11" height="11" />
         <rect x="0" y="12" width="11" height="11" />
@@ -1455,21 +1455,21 @@ const partnerLogos = [
   {
     name: "Airbus",
     icon: (
-      <SiAirbus className="h-9 md:h-12 w-auto text-white/50" />
+      <SiAirbus className="h-9 md:h-12 w-auto text-[#020617]/40" />
     ),
   },
   {
     name: "UCI",
     icon: (
       <svg viewBox="0 0 60 30" className="h-8 md:h-11 w-auto">
-        <text x="0" y="24" fontSize="26" fontWeight="900" letterSpacing="3" className="fill-white/50" fontFamily="sans-serif">UCI</text>
+        <text x="0" y="24" fontSize="26" fontWeight="900" letterSpacing="3" className="fill-[#020617]/40" fontFamily="sans-serif">UCI</text>
       </svg>
     ),
   },
   {
     name: "VIS",
     icon: (
-      <svg viewBox="0 0 40 40" className="h-9 md:h-12 w-auto fill-white/50">
+      <svg viewBox="0 0 40 40" className="h-9 md:h-12 w-auto fill-[#020617]/40">
         <path d="M20 2 L24 18 L38 18 L27 27 L31 38 L20 31 L9 38 L13 27 L2 18 L16 18 Z" />
       </svg>
     ),
@@ -1489,7 +1489,7 @@ const partnerLogos = [
   {
     name: "CommBank",
     icon: (
-      <svg viewBox="0 0 40 40" className="h-9 md:h-12 w-auto fill-white/50">
+      <svg viewBox="0 0 40 40" className="h-9 md:h-12 w-auto fill-[#020617]/40">
         <polygon points="20,2 38,20 20,38 2,20" />
       </svg>
     ),
@@ -1537,8 +1537,8 @@ function EliCTASection() {
 
       <div className="relative z-10 max-w-none mx-auto px-4 sm:px-6 text-center">
         <div>
-          <p className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">The Start</p>
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight text-white mb-8 leading-[1.2]" data-testid="text-stealth-statement">
+          <p className="text-sm uppercase tracking-[0.2em] text-[#020617]/25 mb-4">The Start</p>
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight text-[#020617] mb-8 leading-[1.2]" data-testid="text-stealth-statement">
             Working in stealth, building together.<span className="block mt-3">For the best athletes, teams and brands whose sole focus is on elite performance.</span>
           </h2>
 
@@ -1559,8 +1559,8 @@ function EliCTASection() {
                 <div className="w-12 h-12 rounded-full bg-green-500/10 border border-green-500/20 flex items-center justify-center mx-auto mb-4">
                   <svg className="w-6 h-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
                 </div>
-                <p className="text-lg text-white/80 font-medium">You're on the list.</p>
-                <p className="text-sm text-white/40 mt-2">We'll be in touch soon.</p>
+                <p className="text-lg text-[#020617]/80 font-medium">You're on the list.</p>
+                <p className="text-sm text-[#020617]/35 mt-2">We'll be in touch soon.</p>
               </motion.div>
             ) : (
               <motion.form
@@ -1578,7 +1578,7 @@ function EliCTASection() {
                     value={formData.name}
                     onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
                     required
-                    className="bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-12 rounded-xl focus:border-[#635BFF]/50 focus:ring-[#635BFF]/20 flex-1"
+                    className="bg-white/[0.05] border-[#020617]/10 text-[#020617] placeholder:text-[#020617]/25 h-12 rounded-xl focus:border-[#635BFF]/50 focus:ring-[#635BFF]/20 flex-1"
                     data-testid="input-waitlist-name"
                   />
                   <Input
@@ -1587,7 +1587,7 @@ function EliCTASection() {
                     value={formData.email}
                     onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
                     required
-                    className="bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-12 rounded-xl focus:border-[#635BFF]/50 focus:ring-[#635BFF]/20 flex-1"
+                    className="bg-white/[0.05] border-[#020617]/10 text-[#020617] placeholder:text-[#020617]/25 h-12 rounded-xl focus:border-[#635BFF]/50 focus:ring-[#635BFF]/20 flex-1"
                     data-testid="input-waitlist-email"
                   />
                   <Input
@@ -1595,7 +1595,7 @@ function EliCTASection() {
                     placeholder="Company (optional)"
                     value={formData.company}
                     onChange={(e) => setFormData(prev => ({ ...prev, company: e.target.value }))}
-                    className="bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-12 rounded-xl focus:border-[#635BFF]/50 focus:ring-[#635BFF]/20 flex-1"
+                    className="bg-white/[0.05] border-[#020617]/10 text-[#020617] placeholder:text-[#020617]/25 h-12 rounded-xl focus:border-[#635BFF]/50 focus:ring-[#635BFF]/20 flex-1"
                     data-testid="input-waitlist-company"
                   />
                   <button
@@ -1604,7 +1604,7 @@ function EliCTASection() {
                     className="w-12 h-12 rounded-lg bg-[#3EA8AE] flex items-center justify-center flex-shrink-0 hover:bg-[#3EA8AE]/80 transition-colors disabled:opacity-50"
                     data-testid="button-eli-cta"
                   >
-                    <Send className="h-4 w-4 text-white" />
+                    <Send className="h-4 w-4 text-[#020617]" />
                   </button>
                 </div>
               </motion.form>
@@ -1622,7 +1622,7 @@ function EliCTASection() {
                   <div className="h-8 md:h-10 flex items-center justify-center mb-2">
                     {partner.icon}
                   </div>
-                  <span className="text-white/20 text-[9px] md:text-[10px] font-medium tracking-[0.15em] uppercase whitespace-nowrap">
+                  <span className="text-[#020617]/15 text-[9px] md:text-[10px] font-medium tracking-[0.15em] uppercase whitespace-nowrap">
                     {partner.name}
                   </span>
                 </div>
@@ -1647,7 +1647,7 @@ function EliCTASection() {
               ].map((cert, i) => (
                 <div key={`${setIdx}-${i}`} className="flex items-center gap-2 flex-shrink-0 mx-2 md:mx-4">
                   <CheckCircle className="w-3.5 h-3.5 text-[#6B8DD6] flex-shrink-0" />
-                  <span className="text-white/50 text-sm md:text-base font-medium whitespace-nowrap">
+                  <span className="text-[#020617]/40 text-sm md:text-base font-medium whitespace-nowrap">
                     {cert}
                   </span>
                 </div>
@@ -1753,7 +1753,7 @@ function EliAccessGate({ onUnlock }: { onUnlock: (isAdmin?: boolean) => void }) 
             className="w-10 h-10 rounded-full bg-[#3831FA] flex items-center justify-center flex-shrink-0 hover:bg-[#3831FA]/80 transition-colors disabled:opacity-50"
             data-testid="button-gate-submit"
           >
-            <Send className="h-4 w-4 text-white" />
+            <Send className="h-4 w-4 text-[#020617]" />
           </button>
         </form>
         {error && <p className="text-red-500 text-xs mt-3 text-center" data-testid="text-gate-error">{error}</p>}
@@ -1870,11 +1870,11 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className="bg-[#0a0a0a] border border-white/10 rounded-xl w-full max-w-lg max-h-[85vh] overflow-hidden flex flex-col"
+        className="bg-[#0a0a0a] border border-[#020617]/10 rounded-xl w-full max-w-lg max-h-[85vh] overflow-hidden flex flex-col"
       >
-        <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[#020617]/10">
           <h2 className="text-white text-sm font-medium">Admin Panel</h2>
-          <button onClick={handleClose} className="text-white/40 hover:text-white/70 transition-colors" data-testid="button-admin-close">
+          <button onClick={handleClose} className="text-[#020617]/35 hover:text-[#020617]/60 transition-colors" data-testid="button-admin-close">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -1882,20 +1882,20 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
         <div className="flex-1 overflow-y-auto p-5">
           {!isAuthenticated ? (
             <form onSubmit={handleAuth} className="space-y-3">
-              <p className="text-white/40 text-xs mb-4">Enter master password to manage access codes</p>
+              <p className="text-[#020617]/35 text-xs mb-4">Enter master password to manage access codes</p>
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
                   placeholder="Master password"
                   value={masterPassword}
                   onChange={(e) => setMasterPassword(e.target.value)}
-                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 pr-10 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-white/20"
+                  className="w-full bg-[#020617]/5 border border-[#020617]/10 rounded-lg px-4 py-3 pr-10 text-[#020617] text-sm placeholder:text-[#020617]/25 focus:outline-none focus:border-[#020617]/15"
                   data-testid="input-admin-password"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/50"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#020617]/25 hover:text-[#020617]/40"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -1903,7 +1903,7 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
               {authError && <p className="text-red-400 text-xs">{authError}</p>}
               <button
                 type="submit"
-                className="w-full bg-white/10 hover:bg-white/15 border border-white/10 rounded-lg px-4 py-2.5 text-white text-sm font-medium transition-colors"
+                className="w-full bg-white/10 hover:bg-white/15 border border-[#020617]/10 rounded-lg px-4 py-2.5 text-[#020617] text-sm font-medium transition-colors"
                 data-testid="button-admin-auth"
               >
                 Authenticate
@@ -1914,21 +1914,21 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
               <div className="flex gap-2 mb-5">
                 <button
                   onClick={() => setActiveTab("codes")}
-                  className={`text-xs px-3 py-1.5 rounded-lg transition-colors ${activeTab === "codes" ? "bg-white/10 text-white" : "text-white/40 hover:text-white/60"}`}
+                  className={`text-xs px-3 py-1.5 rounded-lg transition-colors ${activeTab === "codes" ? "bg-white/10 text-[#020617]" : "text-[#020617]/35 hover:text-[#020617]/50"}`}
                   data-testid="button-tab-codes"
                 >
                   Access Codes ({codes.length}/5)
                 </button>
                 <button
                   onClick={() => { setActiveTab("logs"); fetchLogs(); }}
-                  className={`text-xs px-3 py-1.5 rounded-lg transition-colors ${activeTab === "logs" ? "bg-white/10 text-white" : "text-white/40 hover:text-white/60"}`}
+                  className={`text-xs px-3 py-1.5 rounded-lg transition-colors ${activeTab === "logs" ? "bg-white/10 text-[#020617]" : "text-[#020617]/35 hover:text-[#020617]/50"}`}
                   data-testid="button-tab-logs"
                 >
                   Access Log
                 </button>
                 <button
                   onClick={() => { setActiveTab("registrations"); fetchWaitlist(); }}
-                  className={`text-xs px-3 py-1.5 rounded-lg transition-colors ${activeTab === "registrations" ? "bg-white/10 text-white" : "text-white/40 hover:text-white/60"}`}
+                  className={`text-xs px-3 py-1.5 rounded-lg transition-colors ${activeTab === "registrations" ? "bg-white/10 text-[#020617]" : "text-[#020617]/35 hover:text-[#020617]/50"}`}
                   data-testid="button-tab-registrations"
                 >
                   Registrations ({waitlist.length})
@@ -1938,10 +1938,10 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
               {activeTab === "codes" && (
                 <div className="space-y-3">
                   {codes.map((c) => (
-                    <div key={c.id} className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-lg px-3 py-2.5" data-testid={`code-item-${c.id}`}>
+                    <div key={c.id} className="flex items-center gap-2 bg-[#020617]/5 border border-[#020617]/10 rounded-lg px-3 py-2.5" data-testid={`code-item-${c.id}`}>
                       <div className="flex-1 min-w-0">
                         <p className="text-white text-sm font-mono truncate">{c.code}</p>
-                        {c.label && <p className="text-white/30 text-xs truncate">{c.label}</p>}
+                        {c.label && <p className="text-[#020617]/25 text-xs truncate">{c.label}</p>}
                       </div>
                       <button
                         onClick={() => handleToggleCode(c.id, c.isActive)}
@@ -1952,7 +1952,7 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
                       </button>
                       <button
                         onClick={() => handleDeleteCode(c.id)}
-                        className="text-white/20 hover:text-red-400 transition-colors"
+                        className="text-[#020617]/15 hover:text-red-400 transition-colors"
                         data-testid={`button-delete-${c.id}`}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -1961,14 +1961,14 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
                   ))}
 
                   {codes.length < 5 && (
-                    <div className="border border-dashed border-white/10 rounded-lg p-3 space-y-2">
+                    <div className="border border-dashed border-[#020617]/10 rounded-lg p-3 space-y-2">
                       <div className="flex gap-2">
                         <input
                           type="text"
                           placeholder="New code"
                           value={newCode}
                           onChange={(e) => setNewCode(e.target.value)}
-                          className="flex-1 bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-xs placeholder:text-white/30 focus:outline-none focus:border-white/20"
+                          className="flex-1 bg-[#020617]/5 border border-[#020617]/10 rounded-lg px-3 py-2 text-[#020617] text-xs placeholder:text-[#020617]/25 focus:outline-none focus:border-[#020617]/15"
                           data-testid="input-new-code"
                         />
                         <input
@@ -1976,13 +1976,13 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
                           placeholder="Label (optional)"
                           value={newLabel}
                           onChange={(e) => setNewLabel(e.target.value)}
-                          className="flex-1 bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-xs placeholder:text-white/30 focus:outline-none focus:border-white/20"
+                          className="flex-1 bg-[#020617]/5 border border-[#020617]/10 rounded-lg px-3 py-2 text-[#020617] text-xs placeholder:text-[#020617]/25 focus:outline-none focus:border-[#020617]/15"
                           data-testid="input-new-label"
                         />
                       </div>
                       <button
                         onClick={handleAddCode}
-                        className="w-full flex items-center justify-center gap-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg px-3 py-2 text-white/50 text-xs transition-colors"
+                        className="w-full flex items-center justify-center gap-1.5 bg-[#020617]/5 hover:bg-white/10 border border-[#020617]/10 rounded-lg px-3 py-2 text-[#020617]/40 text-xs transition-colors"
                         data-testid="button-add-code"
                       >
                         <Plus className="h-3 w-3" /> Add Code
@@ -1995,15 +1995,15 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
               {activeTab === "logs" && (
                 <div className="space-y-1">
                   {logs.length === 0 ? (
-                    <p className="text-white/30 text-xs text-center py-8">No access logs yet</p>
+                    <p className="text-[#020617]/25 text-xs text-center py-8">No access logs yet</p>
                   ) : (
                     logs.map((log) => (
-                      <div key={log.id} className="flex items-center justify-between bg-white/5 border border-white/10 rounded-lg px-3 py-2" data-testid={`log-item-${log.id}`}>
+                      <div key={log.id} className="flex items-center justify-between bg-[#020617]/5 border border-[#020617]/10 rounded-lg px-3 py-2" data-testid={`log-item-${log.id}`}>
                         <div className="min-w-0">
                           <p className="text-white text-xs truncate">{log.email}</p>
-                          <p className="text-white/30 text-[10px] font-mono">{log.codeValue}</p>
+                          <p className="text-[#020617]/25 text-[10px] font-mono">{log.codeValue}</p>
                         </div>
-                        <p className="text-white/20 text-[10px] whitespace-nowrap ml-2">
+                        <p className="text-[#020617]/15 text-[10px] whitespace-nowrap ml-2">
                           {log.accessedAt ? new Date(log.accessedAt).toLocaleString() : "—"}
                         </p>
                       </div>
@@ -2015,18 +2015,18 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
               {activeTab === "registrations" && (
                 <div className="space-y-1">
                   {waitlist.length === 0 ? (
-                    <p className="text-white/30 text-xs text-center py-8">No registrations yet</p>
+                    <p className="text-[#020617]/25 text-xs text-center py-8">No registrations yet</p>
                   ) : (
                     waitlist.map((entry) => (
-                      <div key={entry.id} className="bg-white/5 border border-white/10 rounded-lg px-3 py-2.5" data-testid={`waitlist-item-${entry.id}`}>
+                      <div key={entry.id} className="bg-[#020617]/5 border border-[#020617]/10 rounded-lg px-3 py-2.5" data-testid={`waitlist-item-${entry.id}`}>
                         <div className="flex items-center justify-between mb-1">
                           <p className="text-white text-xs font-medium truncate">{entry.name}</p>
-                          <p className="text-white/20 text-[10px] whitespace-nowrap ml-2">
+                          <p className="text-[#020617]/15 text-[10px] whitespace-nowrap ml-2">
                             {entry.createdAt ? new Date(entry.createdAt).toLocaleString() : "—"}
                           </p>
                         </div>
                         <p className="text-[#3EA8AE] text-xs truncate">{entry.email}</p>
-                        {entry.company && <p className="text-white/30 text-[10px] mt-0.5">{entry.company}</p>}
+                        {entry.company && <p className="text-[#020617]/25 text-[10px] mt-0.5">{entry.company}</p>}
                       </div>
                     ))
                   )}
@@ -2170,7 +2170,7 @@ export default function EliTeams() {
             className="text-5xl sm:text-7xl md:text-9xl font-bold tracking-tight mb-6"
             data-testid="text-eli-heading"
           >
-            <span className="bg-gradient-to-r from-white via-white to-white/60 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#7C3AED] via-[#6366F1] to-[#3B82F6] bg-clip-text text-transparent">
               Eli
             </span>
           </motion.h1>
@@ -2179,7 +2179,7 @@ export default function EliTeams() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="text-lg sm:text-xl md:text-2xl font-medium text-white/80 mb-4 tracking-tight"
+            className="text-lg sm:text-xl md:text-2xl font-medium text-[#020617]/80 mb-4 tracking-tight"
             data-testid="text-eli-tagline"
           >
             Connected data. Instant insight. Peak performance.
@@ -2194,7 +2194,7 @@ export default function EliTeams() {
             <motion.div
               animate={{ y: [0, 8, 0] }}
               transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              className="w-6 h-10 rounded-full border-2 border-white/20 flex items-start justify-center pt-2"
+              className="w-6 h-10 rounded-full border-2 border-[#020617]/15 flex items-start justify-center pt-2"
             >
               <div className="w-1 h-2 rounded-full bg-white/40" />
             </motion.div>
@@ -2214,10 +2214,10 @@ export default function EliTeams() {
             viewport={{ once: true, amount: 0.3 }}
             variants={stagger}
           >
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-[#020617]/25 mb-4">
               The Problem
             </motion.p>
-            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4 leading-tight">
+            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[#020617] mb-4 leading-tight">
               Physical, emotional and mental marginal errors get missed without the right signals at the right time.
             </motion.h2>
             <p className="text-lg md:text-xl text-[#6B8DD6] font-medium mb-8">
@@ -2240,13 +2240,13 @@ export default function EliTeams() {
             variants={stagger}
             className="text-center mb-20"
           >
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-[#020617]/25 mb-4">
               The Foundation
             </motion.p>
-            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
+            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-[#020617] mb-6">
               Three worlds.<br />One intelligence.
             </motion.h2>
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-white/50 max-w-xl mx-auto" data-testid="text-convergence-description">
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-[#020617]/40 max-w-xl mx-auto" data-testid="text-convergence-description">
               Eli is born from the convergence of medical diagnostics, performance intelligence, and data architecture.
             </motion.p>
           </motion.div>
@@ -2270,13 +2270,13 @@ export default function EliTeams() {
             variants={stagger}
             className="text-center mb-16"
           >
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-[#020617]/25 mb-4">
               The Platform
             </motion.p>
-            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
+            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-[#020617] mb-6">
               Every signal. Every source. One view.
             </motion.h2>
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-white/50 max-w-none w-full leading-relaxed" data-testid="text-platform-description">
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-[#020617]/40 max-w-none w-full leading-relaxed" data-testid="text-platform-description">
               Eli connects wearables, diagnostics, sentiment, performance targets, and compliance data into a single intelligence layer — so you see the complete picture, instantly.
             </motion.p>
           </motion.div>
@@ -2297,11 +2297,11 @@ export default function EliTeams() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: 0.05 * i }}
-                className="flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03]"
+                className="flex items-center gap-2 px-4 py-2 rounded-full border border-[#020617]/10 bg-[#020617]/[0.03]"
                 data-testid={`pill-capability-${cap.label.toLowerCase()}`}
               >
-                <cap.icon className="h-3.5 w-3.5 text-white/50" />
-                <span className="text-xs text-white/60 font-medium">{cap.label}</span>
+                <cap.icon className="h-3.5 w-3.5 text-[#020617]/40" />
+                <span className="text-xs text-[#020617]/50 font-medium">{cap.label}</span>
               </motion.div>
             ))}
           </motion.div>
@@ -2315,8 +2315,8 @@ export default function EliTeams() {
           >
             <div className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#635BFF]/30 bg-[#635BFF]/10 mb-6">
               <img src={agentEli} alt="Eli" className="w-5 h-5 rounded-full object-cover" />
-              <span className="text-sm font-semibold text-white">AI Engine</span>
-              <span className="text-xs text-white/40 ml-1">: Let Eli do the work for you</span>
+              <span className="text-sm font-semibold text-[#020617]">AI Engine</span>
+              <span className="text-xs text-[#020617]/35 ml-1">: Let Eli do the work for you</span>
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-2 max-w-2xl" data-testid="platform-agent-pills">
@@ -2325,10 +2325,10 @@ export default function EliTeams() {
                 return (
                   <div
                     key={agent.id}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.03]"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#020617]/10 bg-[#020617]/[0.03]"
                   >
                     <img src={agent.avatar} alt={agent.name} className="w-4 h-4 rounded-full object-cover" />
-                    <span className="text-xs text-white/50">{agent.name}</span>
+                    <span className="text-xs text-[#020617]/40">{agent.name}</span>
                   </div>
                 );
               })}
@@ -2351,13 +2351,13 @@ export default function EliTeams() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <p className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
+            <p className="text-sm uppercase tracking-[0.2em] text-[#020617]/25 mb-4">
               The Manifesto
             </p>
-            <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-white mb-5">
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-[#020617] mb-5">
               What is performance?
             </h2>
-            <p className="text-lg md:text-xl text-white/40 leading-relaxed">
+            <p className="text-lg md:text-xl text-[#020617]/35 leading-relaxed">
               11 years in the making. Over $65m combined dollars spent. 100+ years of experience converging to solve one problem.
             </p>
           </motion.div>
@@ -2380,13 +2380,13 @@ export default function EliTeams() {
             transition={{ duration: 0.6 }}
             className="text-center mb-20"
           >
-            <p className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
+            <p className="text-sm uppercase tracking-[0.2em] text-[#020617]/25 mb-4">
               The Landscape
             </p>
-            <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-[#020617] mb-6">
               The core gap: technology vs. utilisation.
             </h2>
-            <p className="text-lg text-white/50 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-lg text-[#020617]/40 max-w-2xl mx-auto leading-relaxed">
               The world is drowning in data but starving for insight. Raw information sits in siloed systems, manually interpreted, producing standardised outputs that miss what matters most — the individual.
             </p>
           </motion.div>
@@ -2397,9 +2397,9 @@ export default function EliTeams() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-8"
+              className="rounded-2xl border border-[#020617]/10 bg-[#020617]/[0.03] p-5 sm:p-8"
             >
-              <h3 className="text-xl font-bold text-white mb-2">Current State</h3>
+              <h3 className="text-xl font-bold text-[#020617] mb-2">Current State</h3>
               <p className="text-sm text-[#6B8DD6] mb-6">Where most organisations are stuck</p>
               <div className="space-y-4">
                 {["Raw information with no context", "Siloed data sets that never connect", "Manual interpretation prone to bias", "Standardised output that ignores the individual"].map((item, i) => (
@@ -2412,7 +2412,7 @@ export default function EliTeams() {
                     className="flex items-start gap-3"
                   >
                     <div className="w-2 h-2 rounded-full bg-red-500/60 mt-2 flex-shrink-0" />
-                    <p className="text-sm text-white/50">{item}</p>
+                    <p className="text-sm text-[#020617]/40">{item}</p>
                   </motion.div>
                 ))}
               </div>
@@ -2425,7 +2425,7 @@ export default function EliTeams() {
               transition={{ duration: 0.6 }}
               className="rounded-2xl border border-[#635BFF]/20 bg-[#635BFF]/[0.04] p-5 sm:p-8"
             >
-              <h3 className="text-xl font-bold text-white mb-2">The Eli Roadmap</h3>
+              <h3 className="text-xl font-bold text-[#020617] mb-2">The Eli Roadmap</h3>
               <p className="text-sm text-[#6B8DD6] mb-6">Where connected intelligence takes you</p>
               <div className="space-y-4">
                 {["Connected and accurate data across every source", "Personalised data with relevance and meaning", "Intelligent, personalised connected insights", "Faster diagnosis, early warning systems, and sustainable competitive edge"].map((item, i) => (
@@ -2438,7 +2438,7 @@ export default function EliTeams() {
                     className="flex items-start gap-3"
                   >
                     <div className="w-2 h-2 rounded-full bg-[#635BFF]/60 mt-2 flex-shrink-0" />
-                    <p className="text-sm text-white/50">{item}</p>
+                    <p className="text-sm text-[#020617]/40">{item}</p>
                   </motion.div>
                 ))}
               </div>
@@ -2461,7 +2461,7 @@ export default function EliTeams() {
             variants={stagger}
             className="flex flex-col items-center"
           >
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-[#020617]/25 mb-4">
               The Solution
             </motion.p>
             <motion.div variants={fadeUp} transition={{ duration: 0.6 }} className="flex items-center gap-4 mb-8">
@@ -2471,7 +2471,7 @@ export default function EliTeams() {
                 <div className="w-2 h-2 rounded-full bg-[#635BFF]" />
                 <div className="w-2 h-2 rounded-full bg-[#3EA8AE]" />
               </div>
-              <Layers className="h-5 w-5 text-white/30" />
+              <Layers className="h-5 w-5 text-[#020617]/25" />
               <div className="flex items-center gap-3">
                 <div className="w-2 h-2 rounded-full bg-[#6B8DD6]" />
                 <div className="w-2 h-2 rounded-full bg-[#635BFF]" />
@@ -2479,9 +2479,9 @@ export default function EliTeams() {
               </div>
               <div className="h-px w-16 md:w-32 bg-gradient-to-l from-transparent to-white/20" />
             </motion.div>
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm text-white/30 uppercase tracking-[0.15em]">Converging the physical, mental and emotional elements of human performance</motion.p>
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-white mt-4">Eli</motion.p>
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg md:text-xl text-white/50 font-medium mt-4">Suggesting micro interventions to <span className="text-[#6B8DD6]">win</span></motion.p>
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm text-[#020617]/25 uppercase tracking-[0.15em]">Converging the physical, mental and emotional elements of human performance</motion.p>
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-[#020617] mt-4">Eli</motion.p>
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg md:text-xl text-[#020617]/40 font-medium mt-4">Suggesting micro interventions to <span className="text-[#6B8DD6]">win</span></motion.p>
           </motion.div>
 
           <SolutionChatPrompt />
@@ -2505,10 +2505,10 @@ export default function EliTeams() {
             <p className="text-sm uppercase tracking-[0.2em] text-[#6B8DD6] mb-4">
               The Performance Graph
             </p>
-            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight text-white mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight text-[#020617] mb-4">
               Data accuracy is essential.<br />Configuration is absolutely critical.
             </h2>
-            <p className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight text-white mb-0 max-w-none">
+            <p className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight text-[#020617] mb-0 max-w-none">
               Interpretation is the difference between<br /><span className="text-[#6B8DD6]">first</span> and second.
             </p>
           </motion.div>
@@ -2539,13 +2539,13 @@ export default function EliTeams() {
             transition={{ duration: 0.6 }}
             className="text-center mb-20"
           >
-            <p className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
+            <p className="text-sm uppercase tracking-[0.2em] text-[#020617]/25 mb-4">
               The Learning
             </p>
-            <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-[#020617] mb-6">
               The perfect signal is learnt, not built.
             </h2>
-            <p className="text-lg text-white/50 max-w-none mx-auto leading-relaxed mb-6" data-testid="text-learning-description">
+            <p className="text-lg text-[#020617]/40 max-w-none mx-auto leading-relaxed mb-6" data-testid="text-learning-description">
               Eli is an orchestration intelligent agent — continuously learning from each domain expert, to deliver the most precise, personalised signal possible.
             </p>
           </motion.div>
@@ -2557,7 +2557,7 @@ export default function EliTeams() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-sm text-white/25 max-w-none mx-auto leading-relaxed italic text-center mt-16"
+            className="text-sm text-[#020617]/25 max-w-none mx-auto leading-relaxed italic text-center mt-16"
             data-testid="text-eli-meaning"
           >
             The name Eli (feminine) meaning "height," "ascended" — a name rooted in spiritual elevation and lofty aspiration. It represents the act of climbing higher, an exalted spirit reaching its peak. That is what Eli does: it lifts every signal, every insight, to its highest possible form.
@@ -2578,13 +2578,13 @@ export default function EliTeams() {
             variants={stagger}
             className="text-center mb-20"
           >
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-white/30 mb-4">
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.2em] text-[#020617]/25 mb-4">
               The Product
             </motion.p>
-            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
+            <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-[#020617] mb-6">
               Scale from self to system.
             </motion.h2>
-            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-white/50 max-w-xl mx-auto" data-testid="text-products-description">
+            <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-[#020617]/40 max-w-xl mx-auto" data-testid="text-products-description">
               One platform, three levels of intelligence. Start with you, extend to your team, transform your enterprise.
             </motion.p>
           </motion.div>
@@ -2601,24 +2601,24 @@ export default function EliTeams() {
             >
               <ol className="space-y-10">
                 <li className="flex items-start gap-5">
-                  <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#635BFF]/15 border border-[#635BFF]/30 flex items-center justify-center text-sm font-bold text-white">1</span>
+                  <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#635BFF]/15 border border-[#635BFF]/30 flex items-center justify-center text-sm font-bold text-[#020617]">1</span>
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-semibold text-white mb-2">Get Connected</h3>
-                    <p className="text-sm text-white/40 leading-relaxed">Link your data sources, wearables, and diagnostic tools into one unified platform.</p>
+                    <h3 className="text-xl sm:text-2xl font-semibold text-[#020617] mb-2">Get Connected</h3>
+                    <p className="text-sm text-[#020617]/35 leading-relaxed">Link your data sources, wearables, and diagnostic tools into one unified platform.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-5">
-                  <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#3EA8AE]/15 border border-[#3EA8AE]/30 flex items-center justify-center text-sm font-bold text-white">2</span>
+                  <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#3EA8AE]/15 border border-[#3EA8AE]/30 flex items-center justify-center text-sm font-bold text-[#020617]">2</span>
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-semibold text-white mb-2">Partner with us to configure the right signals</h3>
-                    <p className="text-sm text-white/40 leading-relaxed">We work with you to identify which data points matter most for your performance goals.</p>
+                    <h3 className="text-xl sm:text-2xl font-semibold text-[#020617] mb-2">Partner with us to configure the right signals</h3>
+                    <p className="text-sm text-[#020617]/35 leading-relaxed">We work with you to identify which data points matter most for your performance goals.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-5">
-                  <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#6B8DD6]/15 border border-[#6B8DD6]/30 flex items-center justify-center text-sm font-bold text-white">3</span>
+                  <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#6B8DD6]/15 border border-[#6B8DD6]/30 flex items-center justify-center text-sm font-bold text-[#020617]">3</span>
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-semibold text-white mb-2">Allow us to train your agent to interpret the right recommendation</h3>
-                    <p className="text-sm text-white/40 leading-relaxed">Your personalised AI learns from your unique data to deliver actionable, tailored insights.</p>
+                    <h3 className="text-xl sm:text-2xl font-semibold text-[#020617] mb-2">Allow us to train your agent to interpret the right recommendation</h3>
+                    <p className="text-sm text-[#020617]/35 leading-relaxed">Your personalised AI learns from your unique data to deliver actionable, tailored insights.</p>
                   </div>
                 </li>
               </ol>
