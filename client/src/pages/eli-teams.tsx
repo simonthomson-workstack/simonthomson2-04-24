@@ -2509,7 +2509,7 @@ export default function EliTeams() {
             className="text-center mb-16"
           >
             <p className="text-sm uppercase tracking-[0.2em] text-[#020617]/25 mb-4">
-              People Performance Playbook
+              The Landscape
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#020617] mb-4 leading-tight">
               Wellbeing-Led. Performance-Driven.<br />Manager Accountability.
