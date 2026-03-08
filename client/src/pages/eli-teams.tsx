@@ -2702,18 +2702,6 @@ export default function EliTeams() {
             </p>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="rounded-2xl bg-[#1e293b] p-6 sm:p-10 text-center"
-          >
-            <p className="text-xs uppercase tracking-[0.2em] text-white/30 mb-3">Our Thesis</p>
-            <p className="text-base sm:text-lg text-white/80 leading-relaxed max-w-3xl mx-auto">
-              Great calibration comes from <span className="text-[#6B8DD6] font-semibold">great data and consistency</span> — not the most persuasive partner in the room. Early detection removes the need for senior people to fight fires and allows them to lead. That's high-performance culture.
-            </p>
-          </motion.div>
         </div>
       </section>
 
