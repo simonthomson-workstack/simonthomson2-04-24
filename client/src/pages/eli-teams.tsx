@@ -1728,7 +1728,7 @@ function EliAccessGate({ onUnlock }: { onUnlock: (isAdmin?: boolean) => void }) 
           <span className="bg-gradient-to-r from-[#020617] via-[#020617] to-[#020617]/60 bg-clip-text text-transparent">Eli</span>
         </h1>
         <p className="text-base sm:text-lg md:text-xl font-medium text-[#6B8DD6] -mt-2 mb-6 tracking-[0.15em] text-center" style={{ paddingLeft: '0.15em' }}>for teams</p>
-        <p className="text-lg sm:text-xl md:text-2xl font-medium text-[#020617]/40 mb-4 tracking-tight">Connected data. Instant insight. Peak performance.</p>
+        <p className="text-lg sm:text-xl md:text-2xl font-medium text-[#020617]/40 mb-4 tracking-tight">Connected data. Instant insight. Sustainable performance.</p>
         <p className="text-[#020617]/30 text-sm mb-10">Enter your access code to continue</p>
 
         <form onSubmit={handleSubmit} className="flex items-center gap-3">
@@ -2194,7 +2194,7 @@ export default function EliTeams() {
             className="text-lg sm:text-xl md:text-2xl font-medium text-[#020617]/40 mb-4 tracking-tight"
             data-testid="text-eli-tagline"
           >
-            Connected data. Instant insight. Peak performance.
+            Connected data. Instant insight. Sustainable performance.
           </motion.p>
 
           <motion.div
