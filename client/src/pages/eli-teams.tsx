@@ -52,6 +52,7 @@ import eliOrchestrationImg from "@assets/Screenshot_2026-03-03_at_3.49.19_pm_177
 import eliBrainImg from "@assets/Screenshot_2026-03-03_at_4.04.10_pm_1772514255081.png";
 import eliAgentsImg from "@assets/Screenshot_2026-03-03_at_4.16.38_pm_1772515007403.png";
 import eliBrainCircuitImg from "@assets/Screenshot_2026-03-03_at_4.23.56_pm_1772515455284.png";
+import howdenPeopleRiskImg from "@assets/screenshot-1772963233830.png";
 import digitalTwinImg from "@assets/Screenshot_2026-03-03_at_3.53.54_pm_1772513639634.png";
 import coachEliPhoneImg from "@assets/IMG_1781_1772523947393.PNG";
 
@@ -111,11 +112,11 @@ const sources = [
     customImage: null,
   },
   {
-    name: "Everperform",
-    tagline: "AI Powered Performance Intelligence",
-    description: "Unified performance, wellbeing, and compliance intelligence platform. Creating the most trusted early warning signals to improve workplace performance.",
-    image: eliBrainCircuitImg,
-    url: "https://www.everperform.com",
+    name: "Howden People Risk",
+    tagline: "People Risk & Wellbeing Consultancy",
+    description: "Specialist people risk partner integrating workers' compensation, employee benefits, wellness and safety. Data-driven insights to protect your people and enhance your business.",
+    image: howdenPeopleRiskImg,
+    url: "https://www.howdengroup.com/au-en/people-risk",
     customImage: null,
   },
   {
@@ -1120,9 +1121,6 @@ function ConvergenceCards() {
                   className="w-full h-full object-cover object-center brightness-125"
                   data-testid={`img-source-${source.name.toLowerCase().replace(/\s+/g, "-")}`}
                 />
-                {source.name === "Everperform" && (
-                  <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 60% 55% at 50% 45%, transparent 0%, rgba(0,0,0,0.7) 70%, rgba(0,0,0,0.95) 100%)" }} />
-                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               </div>
 
