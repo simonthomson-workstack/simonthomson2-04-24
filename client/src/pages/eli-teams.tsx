@@ -792,7 +792,7 @@ function ManifestoContent() {
         We do not wait for the results.<br />
         We read the signals before they become a problem.<br />
         We suggest micro interventions to improve performance.<br />
-        <span className="text-[#6B8DD6]">We only care about first place.</span>
+        <span className="text-[#6B8DD6]">We make it easier to become a high performance culture.</span>
       </motion.p>
 
       <motion.button
@@ -1543,7 +1543,7 @@ function EliCTASection() {
           </h2>
 
           <p className="text-lg md:text-xl text-[#6B8DD6] mb-6 font-medium">
-            We only care about first place.
+            We make it easier to become a high performance culture.
           </p>
 
           <AnimatePresence mode="wait">
