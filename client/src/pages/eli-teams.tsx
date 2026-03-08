@@ -1711,11 +1711,12 @@ function EliAccessGate({ onUnlock }: { onUnlock: (isAdmin?: boolean) => void }) 
   };
 
   return (
-    <div className="min-h-screen bg-black flex items-center justify-center px-4 relative overflow-hidden">
+    <div className="min-h-screen bg-[#ECF1FF] flex items-center justify-center px-4 relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#635BFF]/8 rounded-full blur-[120px]" />
-        <div className="absolute top-1/3 left-1/4 w-[400px] h-[400px] bg-[#3EA8AE]/6 rounded-full blur-[100px]" />
-        <div className="absolute bottom-1/3 right-1/4 w-[300px] h-[300px] bg-[#6B8DD6]/6 rounded-full blur-[100px]" />
+        <div className="absolute top-[10%] left-[5%] w-[500px] h-[500px] bg-[#3EA8AE]/20 rounded-full blur-[120px]" />
+        <div className="absolute top-[30%] right-[10%] w-[400px] h-[400px] bg-[#E8D5C4]/40 rounded-full blur-[100px]" />
+        <div className="absolute bottom-[15%] left-[20%] w-[600px] h-[600px] bg-[#635BFF]/10 rounded-full blur-[140px]" />
+        <div className="absolute bottom-[5%] right-[5%] w-[350px] h-[350px] bg-[#D4B896]/30 rounded-full blur-[100px]" />
       </div>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -1724,10 +1725,10 @@ function EliAccessGate({ onUnlock }: { onUnlock: (isAdmin?: boolean) => void }) 
         className="relative z-10 w-full max-w-2xl text-center"
       >
         <h1 className="text-5xl sm:text-7xl md:text-9xl font-bold tracking-tight mb-6" data-testid="text-gate-title">
-          <span className="bg-gradient-to-r from-white via-white to-white/60 bg-clip-text text-transparent">Eli</span>
+          <span className="bg-gradient-to-r from-[#020617] via-[#020617] to-[#020617]/60 bg-clip-text text-transparent">Eli</span>
         </h1>
-        <p className="text-lg sm:text-xl md:text-2xl font-medium text-white/80 mb-4 tracking-tight">Connected data. Instant insight. Peak performance.</p>
-        <p className="text-white/30 text-sm mb-10">Enter your access code to continue</p>
+        <p className="text-lg sm:text-xl md:text-2xl font-medium text-[#020617]/80 mb-4 tracking-tight">Connected data. Instant insight. Peak performance.</p>
+        <p className="text-[#020617]/30 text-sm mb-10">Enter your access code to continue</p>
 
         <form onSubmit={handleSubmit} className="flex items-center gap-3">
           <input
@@ -1735,7 +1736,7 @@ function EliAccessGate({ onUnlock }: { onUnlock: (isAdmin?: boolean) => void }) 
             placeholder="Email address"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-white/20"
+            className="flex-1 bg-white/60 border border-[#020617]/10 rounded-xl px-4 py-3 text-[#020617] text-sm placeholder:text-[#020617]/30 focus:outline-none focus:border-[#3831FA]/40"
             data-testid="input-gate-email"
           />
           <input
@@ -1743,19 +1744,19 @@ function EliAccessGate({ onUnlock }: { onUnlock: (isAdmin?: boolean) => void }) 
             placeholder="Access code"
             value={code}
             onChange={(e) => setCode(e.target.value)}
-            className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-white/20"
+            className="flex-1 bg-white/60 border border-[#020617]/10 rounded-xl px-4 py-3 text-[#020617] text-sm placeholder:text-[#020617]/30 focus:outline-none focus:border-[#3831FA]/40"
             data-testid="input-gate-code"
           />
           <button
             type="submit"
             disabled={loading}
-            className="w-10 h-10 rounded-lg bg-[#3EA8AE] flex items-center justify-center flex-shrink-0 hover:bg-[#3EA8AE]/80 transition-colors disabled:opacity-50"
+            className="w-10 h-10 rounded-full bg-[#3831FA] flex items-center justify-center flex-shrink-0 hover:bg-[#3831FA]/80 transition-colors disabled:opacity-50"
             data-testid="button-gate-submit"
           >
             <Send className="h-4 w-4 text-white" />
           </button>
         </form>
-        {error && <p className="text-red-400 text-xs mt-3 text-center" data-testid="text-gate-error">{error}</p>}
+        {error && <p className="text-red-500 text-xs mt-3 text-center" data-testid="text-gate-error">{error}</p>}
       </motion.div>
     </div>
   );
@@ -2049,13 +2050,13 @@ export default function EliTeams() {
   useEffect(() => {
     const root = document.documentElement;
     const hadDark = root.classList.contains("dark");
-    root.classList.add("dark");
+    root.classList.remove("dark");
     const prevBodyBg = document.body.style.backgroundColor;
     const prevRootBg = root.style.backgroundColor;
-    document.body.style.backgroundColor = "#000";
-    root.style.backgroundColor = "#000";
+    document.body.style.backgroundColor = "#ECF1FF";
+    root.style.backgroundColor = "#ECF1FF";
     return () => {
-      if (!hadDark) root.classList.remove("dark");
+      if (hadDark) root.classList.add("dark");
       document.body.style.backgroundColor = prevBodyBg;
       root.style.backgroundColor = prevRootBg;
     };
@@ -2091,42 +2092,65 @@ export default function EliTeams() {
   }, []);
 
   if (isChecking) {
-    return <div className="min-h-screen bg-black" />;
+    return <div className="min-h-screen bg-[#ECF1FF]" />;
   }
 
   if (!isUnlocked) {
     return (
       <>
         <EliAccessGate onUnlock={(isAdmin) => { setIsUnlocked(true); if (isAdmin) setAdminOpen(true); }} />
-        <button
-          onClick={() => setAdminOpen(true)}
-          className="fixed top-4 right-4 z-50 text-white/10 hover:text-white/30 transition-colors"
-          data-testid="button-admin-key"
-          aria-label="Admin"
-        >
-          <KeyRound className="h-4 w-4" />
-        </button>
+        <div className="fixed top-4 right-4 z-50 flex items-center gap-3">
+          <Link href="/eli/perform" className="text-[#020617]/10 hover:text-[#020617]/30 transition-colors" data-testid="link-eli-perform" aria-label="Perform">
+            <Smartphone className="h-4 w-4" />
+          </Link>
+          <Link href="/eli" className="text-[#020617]/10 hover:text-[#020617]/30 transition-colors" data-testid="link-eli-main" aria-label="Eli">
+            <User className="h-4 w-4" />
+          </Link>
+          <button
+            onClick={() => setAdminOpen(true)}
+            className="text-[#020617]/10 hover:text-[#020617]/30 transition-colors"
+            data-testid="button-admin-key"
+            aria-label="Admin"
+          >
+            <KeyRound className="h-4 w-4" />
+          </button>
+        </div>
         <EliAdminPanel isOpen={adminOpen} onClose={() => setAdminOpen(false)} />
       </>
     );
   }
 
   return (
-    <div className="min-h-screen bg-black text-white overflow-x-hidden">
-      <header className="fixed top-0 z-50 w-full bg-black border-b border-white/5">
+    <div className="min-h-screen bg-[#ECF1FF] text-[#020617] overflow-x-hidden relative">
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div className="absolute top-[10%] left-[5%] w-[500px] h-[500px] bg-[#3EA8AE]/20 rounded-full blur-[120px]" />
+        <div className="absolute top-[30%] right-[10%] w-[400px] h-[400px] bg-[#E8D5C4]/40 rounded-full blur-[100px]" />
+        <div className="absolute bottom-[15%] left-[20%] w-[600px] h-[600px] bg-[#635BFF]/10 rounded-full blur-[140px]" />
+        <div className="absolute bottom-[5%] right-[5%] w-[350px] h-[350px] bg-[#D4B896]/30 rounded-full blur-[100px]" />
+        <div className="absolute top-[60%] left-[50%] w-[300px] h-[300px] bg-[#6B8DD6]/15 rounded-full blur-[100px]" />
+      </div>
+      <header className="fixed top-0 z-50 w-full bg-[#ECF1FF]/80 backdrop-blur-md border-b border-[#020617]/5">
         <div className="container flex h-16 items-center justify-between px-4 md:px-6">
           <Link href="/" className="flex items-center gap-2 shrink-0" data-testid="link-eli-logo">
-            <img src={logoIcon} alt="Everperform" className="h-7 w-7 opacity-60" />
-            <span className="text-xs font-normal tracking-[0.2em] text-white/40 uppercase">Everperform</span>
+            <img src={logoIcon} alt="Everperform" className="h-7 w-7" />
+            <span className="text-xs font-normal tracking-[0.2em] text-[#020617]/40 uppercase">Everperform</span>
           </Link>
-          <button
-            onClick={() => setAdminOpen(true)}
-            className="text-white/20 hover:text-white/50 transition-colors"
-            data-testid="button-admin-key-main"
-            aria-label="Admin"
-          >
-            <KeyRound className="h-4 w-4" />
-          </button>
+          <div className="flex items-center gap-3">
+            <Link href="/eli/perform" className="text-[#020617]/20 hover:text-[#020617]/50 transition-colors" data-testid="link-eli-perform-main" aria-label="Perform">
+              <Smartphone className="h-4 w-4" />
+            </Link>
+            <Link href="/eli" className="text-[#020617]/20 hover:text-[#020617]/50 transition-colors" data-testid="link-eli-main" aria-label="Eli">
+              <User className="h-4 w-4" />
+            </Link>
+            <button
+              onClick={() => setAdminOpen(true)}
+              className="text-[#020617]/20 hover:text-[#020617]/50 transition-colors"
+              data-testid="button-admin-key-main"
+              aria-label="Admin"
+            >
+              <KeyRound className="h-4 w-4" />
+            </button>
+          </div>
         </div>
       </header>
       <EliAdminPanel isOpen={adminOpen} onClose={() => setAdminOpen(false)} />
@@ -2605,7 +2629,7 @@ export default function EliTeams() {
 
       <EliCTASection />
 
-      <Footer dark />
+      <Footer />
     </div>
   );
 }
