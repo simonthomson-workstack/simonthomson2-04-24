@@ -315,7 +315,7 @@ function GroupedBarChart({ data, color }: { data: { month: string; target: numbe
           <span className="text-[9px] md:text-[10px] text-white/40">Actual</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <div className="w-4 h-0 border-t-2 border-dashed" style={{ borderColor: "#F59E0B" }} />
+          <div className="w-4 h-0 border-t-2 border-dashed" style={{ borderColor: "rgba(220, 230, 255, 0.6)" }} />
           <span className="text-[9px] md:text-[10px] text-white/40">Trend</span>
         </div>
       </div>
@@ -361,33 +361,29 @@ function GroupedBarChart({ data, color }: { data: { month: string; target: numbe
             </g>
           );
         })}
-        <motion.polyline
+        <polyline
           points={trendPoints}
           fill="none"
-          stroke="#F59E0B"
+          stroke="#dce6ff"
+          strokeOpacity="0.6"
           strokeWidth="2"
           strokeDasharray="6,4"
           strokeLinecap="round"
           strokeLinejoin="round"
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: 1, opacity: 0.85 }}
-          transition={{ duration: 1.5, delay: 0.8, ease: "easeOut" }}
         />
         {data.map((d, i) => {
           const cx = colW * i + colW / 2;
           const cy = chartH - (d.actual / maxVal) * chartH;
           return (
-            <motion.circle
+            <circle
               key={`dot-${i}`}
               cx={cx}
               cy={cy}
               r="3.5"
-              fill="#F59E0B"
-              stroke="rgba(0,0,0,0.3)"
+              fill="#dce6ff"
+              fillOpacity="0.6"
+              stroke="rgba(0,0,0,0.2)"
               strokeWidth="1"
-              initial={{ opacity: 0, r: 0 }}
-              animate={{ opacity: 0.9, r: 3.5 }}
-              transition={{ duration: 0.3, delay: 0.8 + i * 0.08 }}
             />
           );
         })}
