@@ -38,6 +38,7 @@ import EventForvisMazarsRoundtable1 from "@/pages/event-forvismazars-roundtable1
 import Eli from "@/pages/eli";
 import EliTeams from "@/pages/eli-teams";
 import EliPerform from "@/pages/eli-perform";
+import EliTeamsPerform from "@/pages/eli-teams-perform";
 import NotFound from "@/pages/not-found";
 
 function ScrollToTop() {
@@ -90,6 +91,7 @@ function Router() {
         <Route path="/case-studies" component={CaseStudies} />
         <Route path="/case-studies/pshassessment1" component={CaseStudyPSHAssessment} />
         <Route path="/events/forvismazars-roundtable1" component={EventForvisMazarsRoundtable1} />
+        <Route path="/eli/teams/perform" component={EliTeamsPerform} />
         <Route path="/eli/teams" component={EliTeams} />
         <Route path="/eli/perform" component={EliPerform} />
         <Route path="/eli" component={Eli} />
