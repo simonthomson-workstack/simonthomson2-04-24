@@ -289,9 +289,13 @@ function HorizontalBarChart({ data, color }: { data: { label: string; value: num
 function GroupedBarChart({ data, color }: { data: { month: string; target: number; actual: number }[]; color: string }) {
   const maxVal = Math.max(...data.flatMap((d) => [d.target, d.actual]));
   const n = data.length;
+  const svgW = 1000;
+  const svgH = 400;
+  const pad = 0;
+  const barAreaH = svgH;
   const trendPoints = data.map((d, i) => {
-    const x = ((i + 0.5) / n) * 100;
-    const y = 100 - (d.actual / maxVal) * 100;
+    const x = pad + ((i + 0.5) / n) * (svgW - pad * 2);
+    const y = barAreaH - (d.actual / maxVal) * barAreaH;
     return `${x},${y}`;
   }).join(" ");
 
@@ -307,67 +311,62 @@ function GroupedBarChart({ data, color }: { data: { month: string; target: numbe
           <span className="text-[9px] md:text-[10px] text-white/40">Actual</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <div className="w-4 h-0 border-t-2 border-dashed border-white/50" />
+          <div className="w-4 h-0 border-t-2 border-dashed" style={{ borderColor: "#F59E0B" }} />
           <span className="text-[9px] md:text-[10px] text-white/40">Trend</span>
         </div>
       </div>
-      <div className="relative flex-1">
-        <div className="flex items-end gap-1 md:gap-3 h-full">
-          {data.map((d, i) => (
-            <div key={d.month} className="flex-1 flex flex-col items-center gap-0.5">
-              <div className="flex items-end gap-[2px] md:gap-1 w-full justify-center flex-1">
-                <motion.div
-                  className="flex-1 max-w-3 md:max-w-5 rounded-t-sm border border-white/20 bg-white/[0.04]"
-                  initial={{ height: 0 }}
-                  animate={{ height: `${(d.target / maxVal) * 100}%` }}
-                  transition={{ duration: 0.6, delay: i * 0.08 }}
-                />
-                <motion.div
-                  className="flex-1 max-w-3 md:max-w-5 rounded-t-sm"
-                  style={{ backgroundColor: `hsl(var(--${color}))` }}
-                  initial={{ height: 0 }}
-                  animate={{ height: `${(d.actual / maxVal) * 100}%` }}
-                  transition={{ duration: 0.6, delay: i * 0.08 + 0.1 }}
-                />
-              </div>
-              <span className="text-[8px] md:text-[10px] text-white/35 mt-1">{d.month}</span>
+      <div className="flex items-end gap-1 md:gap-3 flex-1 relative">
+        {data.map((d, i) => (
+          <div key={d.month} className="flex-1 flex flex-col items-center gap-0.5 relative z-10">
+            <div className="flex items-end gap-[2px] md:gap-1 w-full justify-center flex-1">
+              <motion.div
+                className="flex-1 max-w-3 md:max-w-5 rounded-t-sm border border-white/20 bg-white/[0.04]"
+                initial={{ height: 0 }}
+                animate={{ height: `${(d.target / maxVal) * 100}%` }}
+                transition={{ duration: 0.6, delay: i * 0.08 }}
+              />
+              <motion.div
+                className="flex-1 max-w-3 md:max-w-5 rounded-t-sm"
+                style={{ backgroundColor: `hsl(var(--${color}))` }}
+                initial={{ height: 0 }}
+                animate={{ height: `${(d.actual / maxVal) * 100}%` }}
+                transition={{ duration: 0.6, delay: i * 0.08 + 0.1 }}
+              />
             </div>
-          ))}
-        </div>
+            <span className="text-[8px] md:text-[10px] text-white/35 mt-1">{d.month}</span>
+          </div>
+        ))}
         <svg
-          className="absolute inset-0 w-full pointer-events-none"
-          viewBox="0 0 100 100"
+          className="absolute left-0 right-0 top-0 pointer-events-none z-20"
+          viewBox={`0 0 ${svgW} ${svgH}`}
           preserveAspectRatio="none"
-          style={{ height: "calc(100% - 20px)" }}
+          style={{ height: "calc(100% - 18px)", width: "100%" }}
         >
-          <motion.polyline
+          <polyline
             points={trendPoints}
             fill="none"
-            stroke="white"
-            strokeOpacity="0.5"
-            strokeWidth="0.8"
-            strokeDasharray="2,2"
+            stroke="#F59E0B"
+            strokeOpacity="0.8"
+            strokeWidth="2"
+            strokeDasharray="6,4"
             strokeLinecap="round"
             strokeLinejoin="round"
             vectorEffect="non-scaling-stroke"
-            initial={{ pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={{ duration: 1.5, delay: 0.8, ease: "easeOut" }}
           />
           {data.map((d, i) => {
-            const cx = ((i + 0.5) / n) * 100;
-            const cy = 100 - (d.actual / maxVal) * 100;
+            const cx = pad + ((i + 0.5) / n) * (svgW - pad * 2);
+            const cy = barAreaH - (d.actual / maxVal) * barAreaH;
             return (
-              <motion.circle
+              <circle
                 key={i}
                 cx={cx}
                 cy={cy}
-                r="1.2"
-                fill="white"
-                fillOpacity="0.7"
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.3, delay: 0.8 + i * 0.08 }}
+                r="4"
+                fill="#F59E0B"
+                fillOpacity="0.9"
+                stroke="white"
+                strokeOpacity="0.3"
+                strokeWidth="1"
               />
             );
           })}
