@@ -2,9 +2,29 @@ import posthog from "posthog-js";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { DashboardHeroGraphic } from "@/components/dashboard-hero-graphic";
 import macbookFrame from "@assets/Macbook_Pro_Max_14_with_transparent_background_1773610459899.png";
+
+function useContainerScale(nativeWidth: number) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+
+  const measure = useCallback(() => {
+    if (ref.current) {
+      setScale(ref.current.offsetWidth / nativeWidth);
+    }
+  }, [nativeWidth]);
+
+  useEffect(() => {
+    measure();
+    const observer = new ResizeObserver(measure);
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [measure]);
+
+  return { ref, scale };
+}
 
 function useRepeatingWords() {
   const [visible, setVisible] = useState(true);
@@ -27,6 +47,8 @@ function useRepeatingWords() {
 export function HeroSection() {
   const { visible, cycle } = useRepeatingWords();
   const sectionRef = useRef<HTMLElement>(null);
+  const { ref: screenRef, scale: screenScale } = useContainerScale(1080);
+  const { ref: mobileScreenRef, scale: mobileScreenScale } = useContainerScale(500);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -177,17 +199,23 @@ export function HeroSection() {
                 draggable={false}
               />
               <div
+                ref={screenRef}
                 className="absolute z-10 overflow-hidden"
                 style={{
-                  top: "6.4%",
-                  left: "11.3%",
-                  width: "77.5%",
-                  height: "78.5%",
-                  borderRadius: "6px",
+                  top: "4.5%",
+                  left: "15.2%",
+                  width: "69.6%",
+                  height: "80.5%",
+                  borderRadius: "10px",
                   background: "#ffffff",
                 }}
               >
-                <div className="w-full h-full origin-top-left" style={{ transform: "scale(0.72)", transformOrigin: "top left", width: "138.9%", height: "138.9%" }}>
+                <div style={{
+                  width: 1080,
+                  height: 756,
+                  transform: `scale(${screenScale})`,
+                  transformOrigin: "top left",
+                }}>
                   <DashboardHeroGraphic />
                 </div>
               </div>
@@ -210,17 +238,23 @@ export function HeroSection() {
                 draggable={false}
               />
               <div
+                ref={mobileScreenRef}
                 className="absolute z-10 overflow-hidden"
                 style={{
-                  top: "6.4%",
-                  left: "11.3%",
-                  width: "77.5%",
-                  height: "78.5%",
-                  borderRadius: "4px",
+                  top: "4.5%",
+                  left: "15.2%",
+                  width: "69.6%",
+                  height: "80.5%",
+                  borderRadius: "8px",
                   background: "#ffffff",
                 }}
               >
-                <div className="w-full h-full" style={{ transform: "scale(0.72)", transformOrigin: "top left", width: "138.9%", height: "138.9%" }}>
+                <div style={{
+                  width: 500,
+                  height: 600,
+                  transform: `scale(${mobileScreenScale})`,
+                  transformOrigin: "top left",
+                }}>
                   <DashboardHeroGraphic mobile />
                 </div>
               </div>
