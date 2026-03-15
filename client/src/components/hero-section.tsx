@@ -202,10 +202,10 @@ export function HeroSection() {
                 ref={screenRef}
                 className="absolute z-10 overflow-hidden"
                 style={{
-                  top: "4.5%",
-                  left: "15.2%",
-                  width: "69.6%",
-                  height: "80.5%",
+                  top: "5.2%",
+                  left: "15.8%",
+                  width: "68.4%",
+                  height: "79%",
                   borderRadius: "10px",
                   background: "#ffffff",
                 }}
@@ -241,10 +241,10 @@ export function HeroSection() {
                 ref={mobileScreenRef}
                 className="absolute z-10 overflow-hidden"
                 style={{
-                  top: "4.5%",
-                  left: "15.2%",
-                  width: "69.6%",
-                  height: "80.5%",
+                  top: "5.2%",
+                  left: "15.8%",
+                  width: "68.4%",
+                  height: "79%",
                   borderRadius: "8px",
                   background: "#ffffff",
                 }}
