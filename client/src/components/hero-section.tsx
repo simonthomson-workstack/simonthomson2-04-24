@@ -184,13 +184,13 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="hidden md:block absolute z-0
-              top-[20px] right-[-200px]
-              w-[500px]
-              min-[900px]:right-[-160px] min-[900px]:w-[550px]
-              lg:right-[-100px] lg:w-[640px]
-              min-[1200px]:right-[-40px] min-[1200px]:w-[720px]
-              min-[1440px]:right-[0px] min-[1440px]:w-[800px]
-              2xl:right-[20px] 2xl:w-[880px]"
+              top-[20px] right-[-15%]
+              w-[65vw]
+              min-[900px]:w-[62vw]
+              lg:w-[58vw]
+              min-[1200px]:w-[55vw]
+              min-[1440px]:w-[52vw]
+              2xl:w-[50vw]"
             style={{ scale: laptopScale }}
             data-testid="demo-preview"
           >
