@@ -1,9 +1,10 @@
 import posthog from "posthog-js";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect } from "react";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
 import { DashboardHeroGraphic } from "@/components/dashboard-hero-graphic";
+import macbookFrame from "@assets/Macbook_Pro_Max_14_with_transparent_background_1773610459899.png";
 
 function useRepeatingWords() {
   const [visible, setVisible] = useState(true);
@@ -25,9 +26,17 @@ function useRepeatingWords() {
 
 export function HeroSection() {
   const { visible, cycle } = useRepeatingWords();
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  const laptopScale = useTransform(scrollYProgress, [0, 0.6], [0.85, 1.15]);
 
   return (
-    <section className="relative min-h-[100vh] flex flex-col overflow-x-clip overflow-y-visible" style={{ background: "#F4F5FA" }}>
+    <section ref={sectionRef} className="relative min-h-[100vh] flex flex-col overflow-x-clip overflow-y-visible" style={{ background: "#F4F5FA" }}>
       <div className="absolute inset-0 pointer-events-none" style={{
         background: "radial-gradient(ellipse 70% 60% at 5% 10%, rgba(108,71,255,0.14) 0%, transparent 60%), radial-gradient(ellipse 50% 50% at 95% 80%, rgba(0,184,173,0.12) 0%, transparent 60%), radial-gradient(ellipse 40% 40% at 60% 0%, rgba(229,62,90,0.08) 0%, transparent 50%), radial-gradient(ellipse 50% 50% at 50% 50%, rgba(108,71,255,0.05) 0%, transparent 70%)"
       }} />
@@ -149,21 +158,41 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="hidden md:block absolute w-[1080px] origin-top-right z-0
-              top-[-20px] right-[-540px] scale-[0.45]
-              min-[900px]:top-[-30px] min-[900px]:right-[-480px] min-[900px]:scale-[0.5]
-              lg:top-[-40px] lg:right-[-400px] lg:scale-[0.58]
-              min-[1200px]:top-[-50px] min-[1200px]:right-[-300px] min-[1200px]:scale-[0.68]
-              min-[1440px]:top-[-60px] min-[1440px]:right-[-140px] min-[1440px]:scale-[0.85]
-              2xl:top-[-80px] 2xl:right-[-120px] 2xl:scale-100"
-            style={{
-              maskImage: "linear-gradient(to right, transparent 0%, black 35%)",
-              WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 35%)",
-            }}
+            className="hidden md:block absolute z-0
+              top-[20px] right-[-200px]
+              w-[500px]
+              min-[900px]:right-[-160px] min-[900px]:w-[550px]
+              lg:right-[-100px] lg:w-[640px]
+              min-[1200px]:right-[-40px] min-[1200px]:w-[720px]
+              min-[1440px]:right-[0px] min-[1440px]:w-[800px]
+              2xl:right-[20px] 2xl:w-[880px]"
+            style={{ scale: laptopScale }}
             data-testid="demo-preview"
           >
-            <DashboardHeroGraphic />
-            <div className="absolute -bottom-16 left-1/2 -translate-x-1/2 w-3/4 h-32 bg-violet-500/15 rounded-full blur-[60px]" />
+            <div className="relative w-full">
+              <img
+                src={macbookFrame}
+                alt="MacBook Pro"
+                className="relative z-10 w-full h-auto pointer-events-none select-none"
+                draggable={false}
+              />
+              <div
+                className="absolute overflow-hidden"
+                style={{
+                  top: "3.8%",
+                  left: "11.4%",
+                  width: "77.2%",
+                  height: "79.5%",
+                  borderRadius: "4px",
+                  background: "#ffffff",
+                }}
+              >
+                <div className="w-full h-full origin-top-left" style={{ transform: "scale(0.72)", transformOrigin: "top left", width: "138.9%", height: "138.9%" }}>
+                  <DashboardHeroGraphic />
+                </div>
+              </div>
+            </div>
+            <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-3/4 h-24 bg-violet-500/10 rounded-full blur-[50px]" />
           </motion.div>
 
           <motion.div
@@ -173,8 +202,29 @@ export function HeroSection() {
             className="md:hidden mt-10 w-full"
             data-testid="demo-preview-mobile"
           >
-            <DashboardHeroGraphic mobile />
-            <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-3/4 h-20 bg-violet-500/15 rounded-full blur-[40px]" />
+            <div className="relative w-full max-w-[500px] mx-auto">
+              <img
+                src={macbookFrame}
+                alt="MacBook Pro"
+                className="relative z-10 w-full h-auto pointer-events-none select-none"
+                draggable={false}
+              />
+              <div
+                className="absolute overflow-hidden"
+                style={{
+                  top: "3.8%",
+                  left: "11.4%",
+                  width: "77.2%",
+                  height: "79.5%",
+                  borderRadius: "4px",
+                  background: "#ffffff",
+                }}
+              >
+                <div className="w-full h-full" style={{ transform: "scale(0.72)", transformOrigin: "top left", width: "138.9%", height: "138.9%" }}>
+                  <DashboardHeroGraphic mobile />
+                </div>
+              </div>
+            </div>
           </motion.div>
 
         </div>
