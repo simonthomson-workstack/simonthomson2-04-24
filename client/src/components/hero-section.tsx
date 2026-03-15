@@ -2,28 +2,31 @@ import posthog from "posthog-js";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import { DashboardHeroGraphic } from "@/components/dashboard-hero-graphic";
 import macbookFrame from "@assets/Macbook_Pro_Max_14_with_transparent_background_1773610459899.png";
 
 function useContainerScale(nativeWidth: number) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
-
-  const measure = useCallback(() => {
-    if (ref.current) {
-      setScale(ref.current.offsetWidth / nativeWidth);
-    }
-  }, [nativeWidth]);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    measure();
-    const observer = new ResizeObserver(measure);
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [measure]);
+    const container = containerRef.current;
+    const inner = innerRef.current;
+    if (!container || !inner) return;
 
-  return { ref, scale };
+    const sync = () => {
+      const s = container.offsetWidth / nativeWidth;
+      inner.style.transform = `scale(${s})`;
+    };
+
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [nativeWidth]);
+
+  return { containerRef, innerRef };
 }
 
 function useRepeatingWords() {
@@ -47,8 +50,8 @@ function useRepeatingWords() {
 export function HeroSection() {
   const { visible, cycle } = useRepeatingWords();
   const sectionRef = useRef<HTMLElement>(null);
-  const { ref: screenRef, scale: screenScale } = useContainerScale(1080);
-  const { ref: mobileScreenRef, scale: mobileScreenScale } = useContainerScale(500);
+  const { containerRef: screenRef, innerRef: screenInnerRef } = useContainerScale(1080);
+  const { containerRef: mobileScreenRef, innerRef: mobileScreenInnerRef } = useContainerScale(500);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -210,10 +213,9 @@ export function HeroSection() {
                   background: "#ffffff",
                 }}
               >
-                <div style={{
+                <div ref={screenInnerRef} style={{
                   width: 1080,
                   height: 756,
-                  transform: `scale(${screenScale})`,
                   transformOrigin: "top left",
                 }}>
                   <DashboardHeroGraphic />
@@ -249,10 +251,9 @@ export function HeroSection() {
                   background: "#ffffff",
                 }}
               >
-                <div style={{
+                <div ref={mobileScreenInnerRef} style={{
                   width: 500,
                   height: 600,
-                  transform: `scale(${mobileScreenScale})`,
                   transformOrigin: "top left",
                 }}>
                   <DashboardHeroGraphic mobile />
