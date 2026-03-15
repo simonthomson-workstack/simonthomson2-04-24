@@ -173,17 +173,17 @@ export function HeroSection() {
               <img
                 src={macbookFrame}
                 alt="MacBook Pro"
-                className="relative z-10 w-full h-auto pointer-events-none select-none"
+                className="relative z-0 w-full h-auto pointer-events-none select-none"
                 draggable={false}
               />
               <div
-                className="absolute overflow-hidden"
+                className="absolute z-10 overflow-hidden"
                 style={{
-                  top: "3.8%",
-                  left: "11.4%",
-                  width: "77.2%",
-                  height: "79.5%",
-                  borderRadius: "4px",
+                  top: "6.4%",
+                  left: "11.3%",
+                  width: "77.5%",
+                  height: "78.5%",
+                  borderRadius: "6px",
                   background: "#ffffff",
                 }}
               >
@@ -206,16 +206,16 @@ export function HeroSection() {
               <img
                 src={macbookFrame}
                 alt="MacBook Pro"
-                className="relative z-10 w-full h-auto pointer-events-none select-none"
+                className="relative z-0 w-full h-auto pointer-events-none select-none"
                 draggable={false}
               />
               <div
-                className="absolute overflow-hidden"
+                className="absolute z-10 overflow-hidden"
                 style={{
-                  top: "3.8%",
-                  left: "11.4%",
-                  width: "77.2%",
-                  height: "79.5%",
+                  top: "6.4%",
+                  left: "11.3%",
+                  width: "77.5%",
+                  height: "78.5%",
                   borderRadius: "4px",
                   background: "#ffffff",
                 }}
