@@ -644,17 +644,6 @@ export function ROICalculator() {
                         {formatCurrency(netROI)}
                       </p>
                     </div>
-                    <div className="text-right">
-                      <p className="text-xs text-muted-foreground uppercase tracking-wider">
-                        Platform Cost
-                      </p>
-                      <p
-                        className="text-base font-medium tabular-nums"
-                        data-testid="text-platform-cost"
-                      >
-                        {formatCurrency(platformCost)}/yr
-                      </p>
-                    </div>
                   </div>
                 </div>
 
