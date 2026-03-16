@@ -73,8 +73,8 @@ export function HeroSection() {
       <div className="relative z-10 flex-1 flex flex-col justify-center pt-20 md:pt-24 pb-12">
         <div className="relative container px-4 md:px-6">
 
-          <div className="relative z-10 max-w-[680px] xl:max-w-[760px] rounded-2xl px-6 py-4 md:px-8 md:py-6"
-            style={{ background: "rgba(244, 245, 250, 0.12)" }}
+          <div className="relative z-10 max-w-[680px] xl:max-w-[760px] rounded-2xl px-6 py-4 md:px-8 md:py-6 backdrop-blur-sm"
+            style={{ background: "rgba(244, 245, 250, 0.4)" }}
           >
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -184,8 +184,8 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="hidden md:block absolute z-0
-              top-[-70px] right-[-22%]"
-            style={{ scale: laptopScale, width: "clamp(600px, 85vw, 1300px)" }}
+              top-[-70px] md:left-[700px] xl:left-[780px]"
+            style={{ scale: laptopScale, width: "clamp(500px, 70vw, 1200px)", transformOrigin: "top left" }}
             data-testid="demo-preview"
           >
             <div className="relative w-full">
@@ -203,7 +203,7 @@ export function HeroSection() {
                   left: "15.21%",
                   width: "69.58%",
                   height: "80.56%",
-                  borderRadius: "20px",
+                  borderRadius: "3%",
                   background: "#ffffff",
                 }}
               >
@@ -241,7 +241,7 @@ export function HeroSection() {
                   left: "15.21%",
                   width: "69.58%",
                   height: "80.56%",
-                  borderRadius: "16px",
+                  borderRadius: "3%",
                   background: "#ffffff",
                 }}
               >
