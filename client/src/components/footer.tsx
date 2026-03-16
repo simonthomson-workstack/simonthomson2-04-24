@@ -213,36 +213,6 @@ export function Footer({ dark = false }: { dark?: boolean }) {
             &copy; {new Date().getFullYear()} Everperform Pty Ltd. All rights
             reserved.
           </p>
-          <div className="flex flex-wrap items-center gap-4 md:gap-6">
-            <Link
-              href="/privacy"
-              className={`${textHover} transition-colors`}
-              data-testid="link-privacy"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              href="/terms"
-              className={`${textHover} transition-colors`}
-              data-testid="link-terms"
-            >
-              Terms of Service
-            </Link>
-            <Link
-              href="/security"
-              className={`${textHover} transition-colors`}
-              data-testid="link-security"
-            >
-              Security
-            </Link>
-            <Link
-              href="/cookies"
-              className={`${textHover} transition-colors`}
-              data-testid="link-cookies"
-            >
-              Cookie Policy
-            </Link>
-          </div>
         </div>
       </div>
 
