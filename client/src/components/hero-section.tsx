@@ -184,7 +184,7 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="hidden md:block absolute z-0
-              top-[-70px] right-[-15%]"
+              top-[-70px] right-[-22%]"
             style={{ scale: laptopScale, width: "clamp(600px, 85vw, 1300px)" }}
             data-testid="demo-preview"
           >
