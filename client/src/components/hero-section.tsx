@@ -212,6 +212,13 @@ export function HeroSection() {
                 }}>
                   <DashboardHeroGraphic />
                 </div>
+                <div
+                  className="absolute inset-0 pointer-events-none"
+                  style={{
+                    borderRadius: "inherit",
+                    border: "2px solid rgba(128,128,128,0.10)",
+                  }}
+                />
               </div>
             </div>
             <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-3/4 h-24 bg-violet-500/10 rounded-full blur-[50px]" />
@@ -250,6 +257,13 @@ export function HeroSection() {
                 }}>
                   <DashboardHeroGraphic mobile />
                 </div>
+                <div
+                  className="absolute inset-0 pointer-events-none"
+                  style={{
+                    borderRadius: "inherit",
+                    border: "2px solid rgba(128,128,128,0.10)",
+                  }}
+                />
               </div>
             </div>
           </motion.div>
