@@ -184,14 +184,8 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="hidden md:block absolute z-0
-              top-[-70px] right-[-25%]
-              w-[110vw]
-              min-[900px]:w-[105vw]
-              lg:w-[99vw]
-              min-[1200px]:w-[93vw]
-              min-[1440px]:w-[88vw]
-              2xl:w-[85vw]"
-            style={{ scale: laptopScale }}
+              top-[-70px] right-[-15%]"
+            style={{ scale: laptopScale, width: "clamp(600px, 85vw, 1300px)" }}
             data-testid="demo-preview"
           >
             <div className="relative w-full">
