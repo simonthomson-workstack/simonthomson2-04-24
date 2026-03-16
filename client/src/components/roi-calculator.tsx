@@ -195,7 +195,7 @@ export function ROICalculator() {
   const gaugeId = useId();
   const [employees, setEmployees] = useState(100);
   const [avgSalary, setAvgSalary] = useState(100000);
-  const [industry, setIndustry] = useState("professional");
+  const [industry, setIndustry] = useState("accounting");
 
   const [showRippleDetails, setShowRippleDetails] = useState(false);
 
@@ -217,6 +217,31 @@ export function ROICalculator() {
       turnoverRate: 0.11,
       absenteeismPerFTE: 3000,
       regrettablePct: 0.6,
+    },
+    accounting: {
+      turnoverRate: 0.12,
+      absenteeismPerFTE: 3000,
+      regrettablePct: 0.7,
+    },
+    legal: {
+      turnoverRate: 0.12,
+      absenteeismPerFTE: 3000,
+      regrettablePct: 0.7,
+    },
+    architecture: {
+      turnoverRate: 0.12,
+      absenteeismPerFTE: 3000,
+      regrettablePct: 0.7,
+    },
+    engineering: {
+      turnoverRate: 0.12,
+      absenteeismPerFTE: 3000,
+      regrettablePct: 0.7,
+    },
+    consulting: {
+      turnoverRate: 0.12,
+      absenteeismPerFTE: 3000,
+      regrettablePct: 0.7,
     },
     professional: {
       turnoverRate: 0.12,
@@ -458,8 +483,23 @@ export function ROICalculator() {
                         <SelectItem value="financial">
                           Financial Services
                         </SelectItem>
+                        <SelectItem value="accounting">
+                          Accounting
+                        </SelectItem>
+                        <SelectItem value="legal">
+                          Legal
+                        </SelectItem>
+                        <SelectItem value="architecture">
+                          Architecture
+                        </SelectItem>
+                        <SelectItem value="engineering">
+                          Engineering
+                        </SelectItem>
+                        <SelectItem value="consulting">
+                          Consulting
+                        </SelectItem>
                         <SelectItem value="professional">
-                          Professional Services
+                          Other Professional Services
                         </SelectItem>
                         <SelectItem value="manufacturing">
                           Manufacturing
