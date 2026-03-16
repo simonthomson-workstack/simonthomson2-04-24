@@ -183,7 +183,7 @@ export function HeroSection() {
             transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="hidden md:block absolute z-0
               top-[20px] md:left-[700px] xl:left-[780px]"
-            style={{ scale: laptopScale, width: "clamp(500px, 70vw, 1200px)", transformOrigin: "top left" }}
+            style={{ scale: laptopScale, width: "clamp(650px, 91vw, 1560px)", transformOrigin: "top left" }}
             data-testid="demo-preview"
           >
             <div className="relative w-full pl-[0px] pr-[0px] ml-[-78px] mr-[-78px] mt-[37px] mb-[37px]">
