@@ -56,17 +56,17 @@ function TimelineNode({ step, index, isInView }: { step: typeof steps[0]; index:
   return (
     <div className="flex flex-col items-center flex-1 min-w-0">
       <motion.div
-        className={`relative w-14 h-14 rounded-xl bg-card border-2 ${step.accentColor} flex items-center justify-center z-10`}
-        initial={{ scale: 0.6, opacity: 0 }}
+        className={`relative w-20 h-20 rounded-xl bg-card border-2 ${step.accentColor} flex items-center justify-center z-10`}
+        initial={{ scale: 0.3, opacity: 0 }}
         animate={isInView ? { scale: 1, opacity: 1 } : {}}
-        transition={{ duration: 0.3, delay: delay + 0.1 }}
+        transition={{ duration: 0.4, delay: delay + 0.1 }}
       >
         <motion.div
           className="absolute inset-0 rounded-xl"
           animate={isInView ? {
             boxShadow: [
               `0 0 0px 0px ${step.glowColor.replace("0.4", "0")}`,
-              `0 0 20px 4px ${step.glowColor}`,
+              `0 0 30px 8px ${step.glowColor.replace("0.4", "0.6")}`,
               `0 0 0px 0px ${step.glowColor.replace("0.4", "0")}`,
             ],
           } : {}}
@@ -77,11 +77,23 @@ function TimelineNode({ step, index, isInView }: { step: typeof steps[0]; index:
             ease: "easeInOut",
           }}
         />
-        <step.icon className={`h-6 w-6 ${step.iconColor} relative z-10`} />
+        <motion.div
+          animate={isInView ? {
+            scale: [1, 1.15, 1],
+          } : {}}
+          transition={{
+            duration: 2.5,
+            repeat: Infinity,
+            delay: delay + 0.5,
+            ease: "easeInOut",
+          }}
+        >
+          <step.icon className={`h-9 w-9 ${step.iconColor} relative z-10`} />
+        </motion.div>
       </motion.div>
 
       <motion.div
-        className="mt-1.5 text-sm font-bold text-muted-foreground/60"
+        className="mt-2 text-base font-bold text-muted-foreground/60"
         initial={{ opacity: 0 }}
         animate={isInView ? { opacity: 1 } : {}}
         transition={{ duration: 0.3, delay: delay + 0.2 }}
@@ -154,7 +166,7 @@ export function HowItWorksSection() {
                 <div key={step.number} className="relative flex justify-center">
                   <TimelineNode step={step} index={index} isInView={isInView} />
                   {index < steps.length - 1 && (
-                    <div className="absolute top-7 left-[calc(50%+2rem)] right-[calc(-50%+2rem)] h-[2px]">
+                    <div className="absolute top-10 left-[calc(50%+2.75rem)] right-[calc(-50%+2.75rem)] h-[2px]">
                       <div className="absolute inset-0 bg-border/30" />
                       <motion.div
                         className="absolute inset-y-0 left-0 bg-gradient-to-r from-primary/60 to-primary/20"
