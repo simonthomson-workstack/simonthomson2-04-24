@@ -215,7 +215,7 @@ export function ROICalculator() {
   const [avgSalary, setAvgSalary] = useState(100000);
   const [industry, setIndustry] = useState("accounting");
 
-  const [showRippleDetails, setShowRippleDetails] = useState(false);
+  const [showRippleDetails, setShowRippleDetails] = useState(true);
 
   const industryBenchmarks: Record<
     string,
