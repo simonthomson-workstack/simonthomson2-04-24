@@ -652,20 +652,16 @@ export function ROICalculator() {
                 </div>
 
                 {/* Total Summary */}
-                <div className="p-3 rounded-lg bg-chart-1/10 border border-chart-1/20 mb-4">
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <p className="text-xs text-muted-foreground uppercase tracking-wider">
-                        Net Annual Savings
-                      </p>
-                      <p
-                        className={`text-xl md:text-2xl font-bold tabular-nums ${netROI >= 0 ? "text-chart-1" : "text-destructive"}`}
-                        data-testid="text-net-savings"
-                      >
-                        {formatCurrency(netROI)}
-                      </p>
-                    </div>
-                  </div>
+                <div className="p-4 rounded-lg bg-chart-1/10 border border-chart-1/20 mb-4 text-center">
+                  <p className="text-sm text-muted-foreground uppercase tracking-wider mb-1">
+                    Net Annual Savings
+                  </p>
+                  <p
+                    className={`text-2xl md:text-3xl font-bold tabular-nums ${netROI >= 0 ? "text-chart-1" : "text-destructive"}`}
+                    data-testid="text-net-savings"
+                  >
+                    {formatCurrency(netROI)}
+                  </p>
                 </div>
 
                 <Link href="/demo">
