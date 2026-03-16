@@ -21,7 +21,6 @@ const footerLinks = {
     { label: "Compliance Assurance", href: "/#platform" },
     { label: "AI Intelligence Engine", href: "/#platform" },
     { label: "EP Score", href: "/#ep-score" },
-    { label: "Integrations", href: "/#integrations" },
     { label: "Discover Your Path", href: "/discover" },
     { label: "Implementation Journey", href: "/implementation-journey" },
   ],
