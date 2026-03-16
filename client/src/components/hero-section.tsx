@@ -186,7 +186,7 @@ export function HeroSection() {
             style={{ scale: laptopScale, width: "clamp(650px, 91vw, 1560px)", transformOrigin: "bottom left" }}
             data-testid="demo-preview"
           >
-            <div className="relative w-full pl-[0px] pr-[0px] ml-[-78px] mr-[-78px] mt-[37px] mb-0">
+            <div className="relative w-full pl-[0px] pr-[0px] mr-[-78px] mt-[37px] mb-0 ml-[-160px]">
               <img
                 src={macbookFrame}
                 alt="MacBook Pro"
