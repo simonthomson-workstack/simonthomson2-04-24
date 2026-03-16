@@ -689,7 +689,7 @@ export function ROICalculator() {
               transition={{ duration: 0.5, delay: 0.1 }}
               viewport={{ once: true }}
             >
-              <Card className="p-5 h-full bg-primary/[0.03]">
+              <Card className="p-5 h-full bg-primary/[0.03] flex flex-col">
                 <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
                   <div className="h-7 w-7 rounded-lg bg-destructive/10 flex items-center justify-center">
                     <AlertTriangle className="h-3.5 w-3.5 text-destructive" />
@@ -854,6 +854,8 @@ export function ROICalculator() {
                     )}
                   </AnimatePresence>
                 </div>
+
+                <div className="flex-1" />
 
                 <div className="p-2.5 rounded-lg bg-primary/5 border border-primary/15">
                   <div className="flex items-start gap-2">
