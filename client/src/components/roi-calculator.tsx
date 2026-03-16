@@ -191,6 +191,24 @@ function SavingsBar({
   );
 }
 
+const industryInsights: Record<string, string> = {
+  accounting: "Accounting firms face rising burnout and attrition as peak workloads, talent shortages, and hybrid work challenges drive up people costs and erode margins.",
+  legal: "Law firms are losing experienced talent to burnout and competing offers, with high billable-hour pressure driving up turnover costs and knowledge loss.",
+  architecture: "Architecture practices struggle with project-driven workload spikes, junior staff burnout, and the steep cost of replacing experienced designers mid-project.",
+  engineering: "Engineering firms face critical skills shortages, long ramp-up times for new hires, and rising absenteeism as project demands outpace workforce capacity.",
+  consulting: "Consulting firms see high attrition among mid-level talent, with client-facing departures threatening relationships, revenue, and team morale.",
+  professional: "Professional services firms lose significant margin to turnover, presenteeism, and disengagement — with knowledge workers costly and slow to replace.",
+  technology: "Tech companies face intense competition for talent, with disengagement and burnout driving costly attrition among developers and product teams.",
+  healthcare: "Healthcare organisations battle chronic staff shortages, fatigue-driven absenteeism, and compliance risks that directly impact patient safety and costs.",
+  financial: "Financial services firms face regulatory pressure alongside talent churn, with high replacement costs for compliance-trained, client-facing professionals.",
+  manufacturing: "Manufacturing operations absorb hidden costs from absenteeism, safety incidents, and workforce instability that slow production and increase risk.",
+  retail: "Retail businesses face the highest turnover rates across industries, with constant hiring cycles draining budgets and undermining customer experience.",
+  education: "Education institutions contend with teacher burnout, rising absenteeism, and difficulty retaining experienced staff — impacting student outcomes.",
+  government: "Government agencies face growing presenteeism costs and difficulty retaining skilled workers as private-sector competition intensifies.",
+  notforprofit: "Not-for-profits stretch limited budgets further as staff burnout and turnover erode mission delivery and institutional knowledge.",
+  construction: "Construction firms face high turnover, safety-related absenteeism, and growing difficulty attracting skilled tradespeople to meet project demands.",
+};
+
 export function ROICalculator() {
   const gaugeId = useId();
   const [employees, setEmployees] = useState(100);
@@ -495,6 +513,9 @@ export function ROICalculator() {
                         <SelectItem value="technology">Technology</SelectItem>
                       </SelectContent>
                     </Select>
+                    <p className="text-xs text-muted-foreground mt-2 leading-relaxed" data-testid="text-industry-insight">
+                      {industryInsights[industry] || industryInsights.professional}
+                    </p>
                   </div>
                 </div>
 
