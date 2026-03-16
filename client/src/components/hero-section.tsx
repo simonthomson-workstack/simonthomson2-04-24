@@ -72,7 +72,7 @@ export function HeroSection() {
       <div className="relative z-10 flex-1 flex flex-col justify-center pt-20 md:pt-24 pb-12">
         <div className="relative container px-4 md:px-6">
 
-          <div className="relative z-10 max-w-[680px] xl:max-w-[760px] px-6 py-4 md:px-8 md:py-6 ml-[0px] mr-[0px] pl-[9px] pr-[9px] pt-[8px] pb-[8px]"
+          <div className="relative z-10 max-w-[680px] xl:max-w-[760px] px-6 py-4 md:px-8 md:py-6 pl-[9px] pr-[9px] pt-[8px] pb-[8px] ml-[-33px] mr-[-33px]"
           >
             <motion.div
               initial={{ opacity: 0, y: 16 }}
