@@ -202,7 +202,7 @@ export function HeroSection() {
                   top: "4.87%",
                   left: "15.58%",
                   width: "68.84%",
-                  height: "79.82%",
+                  height: "80.44%",
                   borderRadius: "3%",
                   background: "#ffffff",
                 }}
@@ -240,7 +240,7 @@ export function HeroSection() {
                   top: "4.87%",
                   left: "15.58%",
                   width: "68.84%",
-                  height: "79.82%",
+                  height: "80.44%",
                   borderRadius: "3%",
                   background: "#ffffff",
                 }}
