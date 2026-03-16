@@ -69,7 +69,6 @@ export function HeroSection() {
         backgroundImage: "radial-gradient(circle, rgba(0,0,0,0.25) 1px, transparent 1px)",
         backgroundSize: "24px 24px"
       }} />
-
       <div className="relative z-10 flex-1 flex flex-col justify-center pt-20 md:pt-24 pb-12">
         <div className="relative container px-4 md:px-6">
 
@@ -188,7 +187,7 @@ export function HeroSection() {
             style={{ scale: laptopScale, width: "clamp(500px, 70vw, 1200px)", transformOrigin: "top left" }}
             data-testid="demo-preview"
           >
-            <div className="relative w-full">
+            <div className="relative w-full pl-[0px] pr-[0px] ml-[-78px] mr-[-78px] mt-[37px] mb-[37px]">
               <img
                 src={macbookFrame}
                 alt="MacBook Pro"
