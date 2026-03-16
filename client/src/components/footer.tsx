@@ -38,7 +38,6 @@ const footerLinks = {
     { label: "Whitepapers", href: "/resources#whitepapers" },
     { label: "Webinars", href: "/resources#webinars" },
     { label: "ROI Calculator", href: "/#roi-calculator" },
-    { label: "API Documentation", href: "/resources#api" },
   ],
   company: [
     { label: "About Us", href: "/about", enquiryType: null },
