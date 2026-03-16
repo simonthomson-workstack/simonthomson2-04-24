@@ -46,7 +46,6 @@ const footerLinks = {
     { label: "Press", href: null, enquiryType: "press" as EnquiryType },
     { label: "Partners", href: null, enquiryType: "partners" as EnquiryType },
     { label: "Contact", href: null, enquiryType: "contact" as EnquiryType },
-    { label: "Security", href: null, enquiryType: "security" as EnquiryType },
   ],
 };
 
