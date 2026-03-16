@@ -425,7 +425,7 @@ export default function About() {
                 <div className="grid grid-cols-2 gap-4">
                   <Card className="p-4 text-center bg-background">
                     <div className="text-2xl font-bold gradient-text mb-1">
-                      30+
+                      20+
                     </div>
                     <p className="text-xs text-muted-foreground">
                       Team Members
@@ -445,7 +445,7 @@ export default function About() {
                   </Card>
                   <Card className="p-4 text-center bg-background">
                     <div className="text-2xl font-bold gradient-text mb-1">
-                      8
+                      4
                     </div>
                     <p className="text-xs text-muted-foreground">Open Roles</p>
                   </Card>
