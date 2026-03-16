@@ -1,0 +1,17 @@
+Landing Page 1: /director/
+Primary Persona: CxO / Managing Director
+Value Proposition: Turn engagement from a measurement exercise into a performance operating system.
+
+Page Architecture
+Hero Section
+Headline: "Your engagement survey measures culture. Everperform builds it." Subheadline reinforcing the shift from aggregate measurement to individual signal intelligence. Dynamic stat counter: "21% global engagement. 70% driven by managers. $438B in lost productivity. One relationship at a time." Primary CTA: "See how it works" (scrolls to interactive demo). Secondary CTA: "Talk to us" (booking link).
+Section 1: The Problem (Status Quo Challenge)
+Animated comparison: Top-Down vs Bottom-Up engagement model. Three columns showing what traditional surveys produce (scores, dashboards, action plans) vs what individual signals produce (conversations, connections, outcomes). Key stat callout: "Best-practice organisations achieve 70% engagement. The global average is 21%. The difference is not the survey. It is the system."
+Section 2: The Proof (ROI Evidence)
+Featured case study: $3.05M revenue uplift, 16.46x ROI from a 275-person professional services firm. Three to four additional proof points with metrics. ROI calculator: Interactive tool where visitors input number of employees, average revenue per employee, and current turnover rate to see potential impact. This is the highest-converting element for CxO visitors based on Gartner research showing interactive tools are associated with high-quality deals.
+Section 3: How It Works (Product Glimpse)
+Three-step visual: Individual Signals > Manager Intelligence > Enabled Conversations. Interactive product tour (Storylane or Navattic embed) showing what a manager sees when they receive a signal about a team member. Keep it focused on the manager experience, not the admin setup.
+Section 4: Cross-Persona Bridge
+"Performance is only one third of the story." Two cards linking to /wellbeing and /compliance pages, positioned as complementary value propositions. This enables the CxO to explore adjacent value and also share links with their HR leader or board member.
+Conversion Path
+Primary: "Book a 20-minute strategic briefing" (not a demo, not a sales call, a briefing). Secondary: "Download the Performance Intelligence Guide" (gated PDF with email capture). Tertiary: "See our latest client results" (ungated case study page for those not ready to engage).
