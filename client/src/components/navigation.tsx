@@ -22,7 +22,6 @@ import {
   Target,
   Building2,
   BarChart3,
-  GraduationCap,
   BookOpen,
   Factory,
   Compass,
@@ -104,12 +103,6 @@ const resourcesItems = [
     href: "/industry-benchmarks",
     description: "Australian workforce statistics and analytics",
     icon: BarChart3,
-  },
-  {
-    title: "Learning",
-    href: "/development",
-    description: "Coaching, training, workshops and advisory services",
-    icon: GraduationCap,
   },
 ];
 

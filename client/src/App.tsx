@@ -15,7 +15,6 @@ import Partners from "@/pages/partners";
 import About from "@/pages/about";
 import Demo from "@/pages/demo";
 import IndustryBenchmarks from "@/pages/industry-benchmarks";
-import Development from "@/pages/development";
 import Discover from "@/pages/discover";
 import ImplementationJourney from "@/pages/implementation-journey";
 import WorkforceInsights from "@/pages/workforce-insights";
@@ -64,7 +63,6 @@ function Router() {
         <Route path="/about" component={About} />
         <Route path="/demo" component={Demo} />
         <Route path="/industry-benchmarks" component={IndustryBenchmarks} />
-        <Route path="/development" component={Development} />
         <Route path="/discover" component={Discover} />
         <Route
           path="/implementation-journey"
