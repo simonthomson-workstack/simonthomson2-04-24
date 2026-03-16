@@ -350,9 +350,10 @@ export default function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: index * 0.1 }}
                   viewport={{ once: true }}
+                  className="h-full"
                 >
                   <Card
-                    className="p-6 text-center hover-elevate shadow-soft transition-default"
+                    className="p-6 text-center hover-elevate shadow-soft transition-default h-full flex flex-col"
                     data-testid={`team-${member.initials.toLowerCase()}`}
                   >
                     <Avatar className="h-20 w-20 mx-auto mb-4">
@@ -379,7 +380,7 @@ export default function About() {
                       </a>
                     </div>
                     <p className="text-sm text-primary mb-3">{member.role}</p>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-muted-foreground flex-grow">
                       {member.bio}
                     </p>
                   </Card>
