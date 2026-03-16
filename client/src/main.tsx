@@ -17,6 +17,8 @@ if (posthogKey) {
     capture_pageview: true,
     capture_pageleave: true,
   });
+
+  posthog.register({ source: "website" });
 }
 
 if (gaMeasurementId) {
