@@ -72,7 +72,7 @@ export function HeroSection() {
       <div className="relative z-10 flex-1 flex flex-col justify-center pt-20 md:pt-24 pb-12">
         <div className="relative container px-4 md:px-6">
 
-          <div className="relative z-10 max-w-[680px] xl:max-w-[760px] rounded-2xl px-6 py-4 md:px-8 md:py-6 backdrop-blur-sm"
+          <div className="relative z-10 max-w-[680px] xl:max-w-[760px] rounded-2xl px-6 py-4 md:px-8 md:py-6 backdrop-blur-sm ml-[0px] mr-[0px] pl-[9px] pr-[9px] pt-[8px] pb-[8px]"
             style={{ background: "rgba(244, 245, 250, 0.4)" }}
           >
             <motion.div
