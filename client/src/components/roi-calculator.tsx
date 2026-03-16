@@ -308,7 +308,7 @@ export function ROICalculator() {
     presenteeismSavings +
     regrettableSavings +
     generalTurnoverSavings;
-  const platformCost = employees * 15 * 12;
+  const platformCost = employees * 25 * 12;
   const netROI = totalSavings - platformCost;
   const roiMultiple = netROI > 0 ? totalSavings / platformCost : 0;
 
