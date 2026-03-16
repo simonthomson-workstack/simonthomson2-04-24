@@ -155,6 +155,26 @@ export const insertEliAccessLogSchema = createInsertSchema(eliAccessLog).omit({
 export type InsertEliAccessLog = z.infer<typeof insertEliAccessLogSchema>;
 export type EliAccessLogEntry = typeof eliAccessLog.$inferSelect;
 
+// PSH lead capture (offer landing pages)
+export const pshLeads = pgTable("psh_leads", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  firstName: text("first_name").notNull(),
+  email: text("email").notNull(),
+  source: text("source").default("PSHaccounting"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertPshLeadSchema = createInsertSchema(pshLeads).omit({
+  id: true,
+  createdAt: true,
+}).extend({
+  email: z.string().email("Please enter a valid work email"),
+  firstName: z.string().min(1, "First name is required"),
+});
+
+export type InsertPshLead = z.infer<typeof insertPshLeadSchema>;
+export type PshLead = typeof pshLeads.$inferSelect;
+
 // Users table (kept for compatibility)
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),

@@ -14,7 +14,9 @@ import {
   type EliAccessCode,
   type InsertEliAccessCode,
   type EliAccessLogEntry,
-  type InsertEliAccessLog
+  type InsertEliAccessLog,
+  type PshLead,
+  type InsertPshLead
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -44,6 +46,9 @@ export interface IStorage {
   deleteEliAccessCode(id: string): Promise<boolean>;
   createEliAccessLog(log: InsertEliAccessLog): Promise<EliAccessLogEntry>;
   getEliAccessLogs(): Promise<EliAccessLogEntry[]>;
+
+  createPshLead(lead: InsertPshLead): Promise<PshLead>;
+  getPshLeads(): Promise<PshLead[]>;
 }
 
 export class MemStorage implements IStorage {
@@ -55,6 +60,7 @@ export class MemStorage implements IStorage {
   private eliWaitlist: Map<string, EliWaitlistEntry>;
   private eliAccessCodes: Map<string, EliAccessCode>;
   private eliAccessLogs: Map<string, EliAccessLogEntry>;
+  private pshLeads: Map<string, PshLead>;
 
   constructor() {
     this.users = new Map();
@@ -65,6 +71,7 @@ export class MemStorage implements IStorage {
     this.eliWaitlist = new Map();
     this.eliAccessCodes = new Map();
     this.eliAccessLogs = new Map();
+    this.pshLeads = new Map();
 
     const rollsId = randomUUID();
     this.eliAccessCodes.set(rollsId, {
@@ -254,6 +261,24 @@ export class MemStorage implements IStorage {
   async getEliAccessLogs(): Promise<EliAccessLogEntry[]> {
     return Array.from(this.eliAccessLogs.values()).sort(
       (a, b) => (b.accessedAt?.getTime() || 0) - (a.accessedAt?.getTime() || 0)
+    );
+  }
+
+  async createPshLead(lead: InsertPshLead): Promise<PshLead> {
+    const id = randomUUID();
+    const pshLead: PshLead = {
+      ...lead,
+      id,
+      source: lead.source ?? "PSHaccounting",
+      createdAt: new Date(),
+    };
+    this.pshLeads.set(id, pshLead);
+    return pshLead;
+  }
+
+  async getPshLeads(): Promise<PshLead[]> {
+    return Array.from(this.pshLeads.values()).sort(
+      (a, b) => (b.createdAt?.getTime() || 0) - (a.createdAt?.getTime() || 0)
     );
   }
 }

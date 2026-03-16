@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertDemoRequestSchema, insertNewsletterSchema, insertContactSchema, insertEnquirySchema, insertEliWaitlistSchema } from "@shared/schema";
+import { insertDemoRequestSchema, insertNewsletterSchema, insertContactSchema, insertEnquirySchema, insertEliWaitlistSchema, insertPshLeadSchema } from "@shared/schema";
 import nodemailer from "nodemailer";
 import { z } from "zod";
 import { createHmac } from "crypto";
@@ -266,6 +266,56 @@ export async function registerRoutes(
         });
       } else {
         console.error("Eli waitlist error:", error);
+        res.status(500).json({ success: false, error: "Internal server error" });
+      }
+    }
+  });
+
+  // PSH lead capture (offer landing pages)
+  app.post("/api/psh-lead", async (req, res) => {
+    try {
+      const validatedData = insertPshLeadSchema.parse(req.body);
+      const lead = await storage.createPshLead(validatedData);
+
+      const notifyEmail = "simon.thomson@everperform.com";
+      try {
+        const transporter = nodemailer.createTransport({
+          host: process.env.SMTP_HOST || "smtp.gmail.com",
+          port: parseInt(process.env.SMTP_PORT || "587"),
+          secure: false,
+          auth: {
+            user: process.env.SMTP_USER,
+            pass: process.env.SMTP_PASS,
+          },
+        });
+
+        if (process.env.SMTP_USER && process.env.SMTP_PASS) {
+          await transporter.sendMail({
+            from: process.env.SMTP_USER,
+            to: notifyEmail,
+            subject: `PSH Lead: ${validatedData.firstName} (${validatedData.email})`,
+            text: `New PSH assessment lead:\n\nName: ${validatedData.firstName}\nEmail: ${validatedData.email}\nSource: ${validatedData.source || "PSHaccounting"}\nDate: ${new Date().toISOString()}`,
+            html: `<h2>New PSH Assessment Lead</h2><p><strong>Name:</strong> ${validatedData.firstName}</p><p><strong>Email:</strong> ${validatedData.email}</p><p><strong>Source:</strong> ${validatedData.source || "PSHaccounting"}</p><p><strong>Date:</strong> ${new Date().toISOString()}</p>`,
+          });
+        }
+      } catch (emailErr) {
+        console.error("PSH lead email notification error:", emailErr);
+      }
+
+      res.status(201).json({
+        success: true,
+        id: lead.id,
+        message: "Thank you — we'll be in touch within 24 hours.",
+      });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({
+          success: false,
+          error: "Validation failed",
+          details: error.errors,
+        });
+      } else {
+        console.error("PSH lead error:", error);
         res.status(500).json({ success: false, error: "Internal server error" });
       }
     }
