@@ -37,6 +37,7 @@ import Eli from "@/pages/eli";
 import EliTeams from "@/pages/eli-teams";
 import EliPerform from "@/pages/eli-perform";
 import EliTeamsPerform from "@/pages/eli-teams-perform";
+import OfferPshAccounting from "@/pages/offer-psh-accounting";
 import NotFound from "@/pages/not-found";
 
 function ScrollToTop() {
@@ -91,6 +92,7 @@ function Router() {
         <Route path="/eli/teams" component={EliTeams} />
         <Route path="/eli/perform" component={EliPerform} />
         <Route path="/eli" component={Eli} />
+        <Route path="/offer/PSHaccounting" component={OfferPshAccounting} />
         <Route component={NotFound} />
       </Switch>
     </>
