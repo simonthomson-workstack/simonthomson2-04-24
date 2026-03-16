@@ -38,7 +38,6 @@ import EliTeams from "@/pages/eli-teams";
 import EliPerform from "@/pages/eli-perform";
 import EliTeamsPerform from "@/pages/eli-teams-perform";
 import OfferPshAccounting from "@/pages/offer-psh-accounting";
-import GuardianHawthornAFLW from "@/pages/guardian-hawthorn-aflw";
 import NotFound from "@/pages/not-found";
 
 function ScrollToTop() {
@@ -95,8 +94,6 @@ function Router() {
         <Route path="/eli" component={Eli} />
         <Route path="/offer/PSHaccounting" component={OfferPshAccounting} />
         <Route path="/offer/PSHaccounting/" component={OfferPshAccounting} />
-        <Route path="/guardian/HawthornAFLW" component={GuardianHawthornAFLW} />
-        <Route path="/guardian/HawthornAFLW/" component={GuardianHawthornAFLW} />
         <Route component={NotFound} />
       </Switch>
     </>
