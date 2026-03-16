@@ -201,7 +201,7 @@ export function HeroSection() {
                   left: "15.58%",
                   width: "68.84%",
                   height: "80.44%",
-                  borderRadius: "3%",
+                  borderRadius: "12px",
                   background: "#ffffff",
                 }}
               >
@@ -239,7 +239,7 @@ export function HeroSection() {
                   left: "15.58%",
                   width: "68.84%",
                   height: "80.44%",
-                  borderRadius: "3%",
+                  borderRadius: "12px",
                   background: "#ffffff",
                 }}
               >
