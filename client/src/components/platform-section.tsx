@@ -473,6 +473,7 @@ export function PlatformSection({
   return (
     <section id="platform" className={`relative ${activeContent.heroGradient}`}>
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-white/[0.03] via-transparent to-transparent" />
+      <div className="container px-4 md:px-6 relative">
       <div className="flex lg:min-h-screen relative">
         {/* Sticky Side Navigation */}
         <div className="hidden lg:block w-72 flex-shrink-0">
@@ -597,8 +598,8 @@ export function PlatformSection({
 
               {/* Hero Area */}
               <div className="relative py-6 md:py-10 lg:py-14">
-                <div className="relative px-4 md:px-8 lg:px-12">
-                  <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-6 lg:gap-12 items-center max-w-5xl mx-auto">
+                <div className="relative">
+                  <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-6 lg:gap-12 items-center">
                     <motion.div
                       initial={{ opacity: 0, y: 30 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -668,7 +669,7 @@ export function PlatformSection({
 
               {/* Content Area */}
               <div className="py-6 md:py-10 lg:py-14 border-t border-white/[0.06]">
-                <div className="px-4 md:px-8 lg:px-12 max-w-5xl mx-auto">
+                <div>
                   {/* Capabilities Grid */}
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -833,6 +834,7 @@ export function PlatformSection({
             </motion.div>
           </AnimatePresence>
         </div>
+      </div>
       </div>
     </section>
   );
