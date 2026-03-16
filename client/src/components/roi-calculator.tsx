@@ -478,41 +478,21 @@ export function ROICalculator() {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="technology">Technology</SelectItem>
-                        <SelectItem value="healthcare">Healthcare</SelectItem>
-                        <SelectItem value="financial">
-                          Financial Services
-                        </SelectItem>
-                        <SelectItem value="accounting">
-                          Accounting
-                        </SelectItem>
-                        <SelectItem value="legal">
-                          Legal
-                        </SelectItem>
-                        <SelectItem value="architecture">
-                          Architecture
-                        </SelectItem>
-                        <SelectItem value="engineering">
-                          Engineering
-                        </SelectItem>
-                        <SelectItem value="consulting">
-                          Consulting
-                        </SelectItem>
-                        <SelectItem value="professional">
-                          Other Professional Services
-                        </SelectItem>
-                        <SelectItem value="manufacturing">
-                          Manufacturing
-                        </SelectItem>
-                        <SelectItem value="retail">Retail</SelectItem>
+                        <SelectItem value="accounting">Accounting</SelectItem>
+                        <SelectItem value="architecture">Architecture</SelectItem>
+                        <SelectItem value="construction">Construction</SelectItem>
+                        <SelectItem value="consulting">Consulting</SelectItem>
                         <SelectItem value="education">Education</SelectItem>
+                        <SelectItem value="engineering">Engineering</SelectItem>
+                        <SelectItem value="financial">Financial Services</SelectItem>
                         <SelectItem value="government">Government</SelectItem>
-                        <SelectItem value="notforprofit">
-                          Not-for-Profit
-                        </SelectItem>
-                        <SelectItem value="construction">
-                          Construction
-                        </SelectItem>
+                        <SelectItem value="healthcare">Healthcare</SelectItem>
+                        <SelectItem value="legal">Legal</SelectItem>
+                        <SelectItem value="manufacturing">Manufacturing</SelectItem>
+                        <SelectItem value="notforprofit">Not-for-Profit</SelectItem>
+                        <SelectItem value="professional">Professional Services</SelectItem>
+                        <SelectItem value="retail">Retail</SelectItem>
+                        <SelectItem value="technology">Technology</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
