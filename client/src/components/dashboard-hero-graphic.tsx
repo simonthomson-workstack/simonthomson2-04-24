@@ -353,9 +353,9 @@ export function DashboardHeroGraphic({ mobile = false }: { mobile?: boolean }) {
         {/* Panel 1: EP Score + Dimension Scores */}
         <div style={{ background: "#fff", padding: "20px 18px 14px", display: "flex", flexDirection: "column", gap: 14, overflow: "hidden" }}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
-            <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_PURPLE, display: "flex", alignItems: "center", gap: 7 }}>
+            <div style={{ fontSize: 13, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: EP_PURPLE, display: "flex", alignItems: "center", gap: 7 }}>
               <span style={{ width: 3, height: 12, borderRadius: 2, background: EP_PURPLE }} />
-              Dimension Scores
+              Overall Score
             </div>
             <EPRing value={79} active={inView} resetKey={resetKey} />
           </div>
