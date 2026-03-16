@@ -21,7 +21,6 @@ import {
   Users,
   Target,
   Building2,
-  Bot,
   BarChart3,
   GraduationCap,
   BookOpen,
@@ -240,19 +239,6 @@ export function Navigation() {
               </Link>
             </NavigationMenuItem>
 
-            <NavigationMenuItem>
-              <Link
-                href="/ai-studio"
-                className={cn(
-                  "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-default hover:bg-primary/10 hover:text-primary focus:bg-primary/10 focus:text-primary focus:outline-none disabled:pointer-events-none disabled:opacity-50",
-                  location === "/ai-studio" && "bg-primary/10 text-primary",
-                )}
-                data-testid="nav-link-ai-studio"
-              >
-                <Bot className="h-4 w-4 mr-1" />
-                AI Studio
-              </Link>
-            </NavigationMenuItem>
 
             <NavigationMenuItem>
               <Link
@@ -363,15 +349,6 @@ export function Navigation() {
                 >
                   <Monitor className="h-4 w-4" />
                   Product
-                </Link>
-                <Link
-                  href="/ai-studio"
-                  onClick={() => setMobileOpen(false)}
-                  className="py-2 text-sm font-medium flex items-center gap-2"
-                  data-testid="link-mobile-ai-studio"
-                >
-                  <Bot className="h-4 w-4" />
-                  AI Studio
                 </Link>
                 <Link
                   href="/discover"

@@ -9,7 +9,6 @@ export default function NotFound() {
   const popularPages = [
     { title: "Solutions", href: "/solutions" },
     { title: "Pricing", href: "/pricing" },
-    { title: "AI Studio", href: "/ai-studio" },
     { title: "Resources", href: "/resources" },
     { title: "About", href: "/about" },
     { title: "Request Demo", href: "/demo" },

@@ -14,7 +14,6 @@ import Industries from "@/pages/industries";
 import Partners from "@/pages/partners";
 import About from "@/pages/about";
 import Demo from "@/pages/demo";
-import AIStudio from "@/pages/ai-studio";
 import IndustryBenchmarks from "@/pages/industry-benchmarks";
 import Development from "@/pages/development";
 import Discover from "@/pages/discover";
@@ -64,7 +63,6 @@ function Router() {
         <Route path="/partners" component={Partners} />
         <Route path="/about" component={About} />
         <Route path="/demo" component={Demo} />
-        <Route path="/ai-studio" component={AIStudio} />
         <Route path="/industry-benchmarks" component={IndustryBenchmarks} />
         <Route path="/development" component={Development} />
         <Route path="/discover" component={Discover} />
