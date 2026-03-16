@@ -1,81 +1,96 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import {
-  Stethoscope,
-  Building2,
-  Factory,
-  Laptop,
-  Landmark,
-  Briefcase,
-  ShoppingCart,
-  GraduationCap,
-  ArrowRight,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
+
+import healthcareImg from "@assets/stock_images/healthcare.jpg";
+import financialImg from "@assets/stock_images/financial-services.jpg";
+import manufacturingImg from "@assets/stock_images/manufacturing.jpg";
+import technologyImg from "@assets/stock_images/technology.jpg";
+import governmentImg from "@assets/stock_images/government.jpg";
+import professionalImg from "@assets/stock_images/professional-services.jpg";
+import retailImg from "@assets/stock_images/retail.jpg";
+import educationImg from "@assets/stock_images/education.jpg";
 
 const industries = [
   {
     name: "Healthcare",
-    icon: Stethoscope,
     tagline: "Protecting those who protect us",
-    color: "from-destructive/20 to-destructive/10",
-    iconColor: "text-destructive",
+    image: healthcareImg,
+    accent: "#E53E5E",
   },
   {
     name: "Financial Services",
-    icon: Building2,
     tagline: "Trust through transparency",
-    color: "from-primary/20 to-primary/10",
-    iconColor: "text-primary",
+    image: financialImg,
+    accent: "#6C47FF",
   },
   {
     name: "Manufacturing",
-    icon: Factory,
     tagline: "Safety meets productivity",
-    color: "from-chart-4/20 to-chart-4/10",
-    iconColor: "text-chart-4",
+    image: manufacturingImg,
+    accent: "#E8734A",
   },
   {
     name: "Technology",
-    icon: Laptop,
     tagline: "Innovation without burnout",
-    color: "from-chart-1/20 to-chart-1/10",
-    iconColor: "text-chart-1",
+    image: technologyImg,
+    accent: "#5B8DEF",
   },
   {
     name: "Government",
-    icon: Landmark,
     tagline: "Public trust, private wellbeing",
-    color: "from-chart-3/20 to-chart-3/10",
-    iconColor: "text-chart-3",
+    image: governmentImg,
+    accent: "#1DB4A2",
   },
   {
     name: "Professional Services",
-    icon: Briefcase,
     tagline: "Excellence through balance",
-    color: "from-accent/20 to-accent/10",
-    iconColor: "text-accent",
+    image: professionalImg,
+    accent: "#8B5CF6",
   },
   {
     name: "Retail",
-    icon: ShoppingCart,
     tagline: "Engaged teams, happy customers",
-    color: "from-chart-5/20 to-chart-5/10",
-    iconColor: "text-chart-5",
+    image: retailImg,
+    accent: "#F5A623",
   },
   {
     name: "Education",
-    icon: GraduationCap,
     tagline: "Nurturing those who nurture",
-    color: "from-chart-2/20 to-chart-2/10",
-    iconColor: "text-chart-2",
+    image: educationImg,
+    accent: "#10B981",
   },
 ];
 
 const topRow = industries.slice(0, 4);
 const bottomRow = industries.slice(4);
+
+function IndustryCard({ industry, testId }: { industry: typeof industries[0]; testId: string }) {
+  return (
+    <Link href="/industries">
+      <div
+        className="group flex-shrink-0 w-72 h-44 rounded-2xl overflow-hidden relative cursor-pointer shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+        data-testid={testId}
+      >
+        <img
+          src={industry.image}
+          alt={industry.name}
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+        />
+        <div className="absolute inset-0" style={{
+          background: `linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.25) 50%, rgba(0,0,0,0.1) 100%)`
+        }} />
+        <div className="absolute bottom-0 left-0 right-0 p-5">
+          <div className="w-8 h-1 rounded-full mb-3 transition-all duration-300 group-hover:w-12" style={{ background: industry.accent }} />
+          <h3 className="text-white font-bold text-[15px] mb-1 leading-tight">{industry.name}</h3>
+          <p className="text-white/70 text-[13px] leading-snug">{industry.tagline}</p>
+        </div>
+      </div>
+    </Link>
+  );
+}
 
 export function IndustriesSection() {
   return (
@@ -111,15 +126,12 @@ export function IndustriesSection() {
         </motion.div>
       </div>
 
-      {/* Two-Row Carousel Container */}
       <div className="relative space-y-4">
-        {/* Fade edges */}
         <div className="absolute left-0 top-0 bottom-0 w-24 md:w-40 z-10 pointer-events-none" style={{ background: 'linear-gradient(to right, var(--scroll-bg, hsl(var(--background))), transparent)' }} />
         <div className="absolute right-0 top-0 bottom-0 w-24 md:w-40 z-10 pointer-events-none" style={{ background: 'linear-gradient(to left, var(--scroll-bg, hsl(var(--background))), transparent)' }} />
 
-        {/* Top row - scrolling left */}
         <motion.div
-          className="flex gap-4 py-2"
+          className="flex gap-5 py-2"
           animate={{ x: ["0%", "-50%"] }}
           transition={{
             x: {
@@ -132,33 +144,17 @@ export function IndustriesSection() {
         >
           {[...topRow, ...topRow, ...topRow, ...topRow].map(
             (industry, index) => (
-              <Link key={`top-${industry.name}-${index}`} href="/industries">
-                <Card
-                  className="hover-elevate cursor-pointer group flex-shrink-0 w-64 shadow-soft transition-default"
-                  data-testid={`industry-card-${industry.name.toLowerCase().replace(/\s+/g, "-")}-${index}`}
-                >
-                  <CardContent className="p-5">
-                    <div
-                      className={`w-12 h-12 rounded-xl bg-gradient-to-br ${industry.color} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300`}
-                    >
-                      <industry.icon
-                        className={`h-6 w-6 ${industry.iconColor}`}
-                      />
-                    </div>
-                    <h3 className="font-semibold mb-1">{industry.name}</h3>
-                    <p className="text-sm text-muted-foreground">
-                      {industry.tagline}
-                    </p>
-                  </CardContent>
-                </Card>
-              </Link>
+              <IndustryCard
+                key={`top-${industry.name}-${index}`}
+                industry={industry}
+                testId={`industry-card-${industry.name.toLowerCase().replace(/\s+/g, "-")}-${index}`}
+              />
             ),
           )}
         </motion.div>
 
-        {/* Bottom row - scrolling right */}
         <motion.div
-          className="flex gap-4 py-2"
+          className="flex gap-5 py-2"
           animate={{ x: ["-50%", "0%"] }}
           transition={{
             x: {
@@ -171,26 +167,11 @@ export function IndustriesSection() {
         >
           {[...bottomRow, ...bottomRow, ...bottomRow, ...bottomRow].map(
             (industry, index) => (
-              <Link key={`bottom-${industry.name}-${index}`} href="/industries">
-                <Card
-                  className="hover-elevate cursor-pointer group flex-shrink-0 w-64 shadow-soft transition-default"
-                  data-testid={`industry-card-${industry.name.toLowerCase().replace(/\s+/g, "-")}-bottom-${index}`}
-                >
-                  <CardContent className="p-5">
-                    <div
-                      className={`w-12 h-12 rounded-xl bg-gradient-to-br ${industry.color} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300`}
-                    >
-                      <industry.icon
-                        className={`h-6 w-6 ${industry.iconColor}`}
-                      />
-                    </div>
-                    <h3 className="font-semibold mb-1">{industry.name}</h3>
-                    <p className="text-sm text-muted-foreground">
-                      {industry.tagline}
-                    </p>
-                  </CardContent>
-                </Card>
-              </Link>
+              <IndustryCard
+                key={`bottom-${industry.name}-${index}`}
+                industry={industry}
+                testId={`industry-card-${industry.name.toLowerCase().replace(/\s+/g, "-")}-bottom-${index}`}
+              />
             ),
           )}
         </motion.div>
