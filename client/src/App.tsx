@@ -93,6 +93,7 @@ function Router() {
         <Route path="/eli/perform" component={EliPerform} />
         <Route path="/eli" component={Eli} />
         <Route path="/offer/PSHaccounting" component={OfferPshAccounting} />
+        <Route path="/offer/PSHaccounting/" component={OfferPshAccounting} />
         <Route component={NotFound} />
       </Switch>
     </>
