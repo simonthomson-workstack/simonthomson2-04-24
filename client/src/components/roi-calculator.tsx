@@ -775,7 +775,7 @@ export function ROICalculator() {
                         transition={{ duration: 0.25 }}
                         className="flex items-center justify-center"
                       >
-                        <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
+                        <ChevronDown className="h-5 w-5 text-destructive/70" />
                       </motion.span>
                     </span>
                   </button>
