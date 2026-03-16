@@ -195,7 +195,7 @@ export function ROICalculator() {
   const gaugeId = useId();
   const [employees, setEmployees] = useState(100);
   const [avgSalary, setAvgSalary] = useState(100000);
-  const [industry, setIndustry] = useState("technology");
+  const [industry, setIndustry] = useState("professional");
 
   const [showRippleDetails, setShowRippleDetails] = useState(false);
 
@@ -542,11 +542,125 @@ export function ROICalculator() {
               </Card>
             </motion.div>
 
-            {/* Departure Impact Overview */}
+            {/* Results */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.05 }}
+              viewport={{ once: true }}
+            >
+              <Card className="p-5 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 border-primary/20 h-full flex flex-col">
+                <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+                  <div className="h-7 w-7 rounded-lg bg-primary/10 flex items-center justify-center">
+                    <Sparkles className="h-3.5 w-3.5 text-primary" />
+                  </div>
+                  Your Everperform ROI
+                </h3>
+
+                {/* Circular ROI Gauge */}
+                <div className="mb-4">
+                  <CircularGauge
+                    value={roiMultiple}
+                    maxValue={15}
+                    id={gaugeId}
+                  />
+                </div>
+
+                {/* Savings Progress Bars */}
+                <div className="space-y-3 mb-4 flex-1">
+                  <SavingsBar
+                    label="Reduced Absenteeism"
+                    subLabel="25% reduction"
+                    value={absenteeismSavings}
+                    maxValue={maxSaving}
+                    colorClass="text-chart-1"
+                    icon={Users}
+                    delay={0}
+                    testId="text-absenteeism-savings"
+                  />
+                  <SavingsBar
+                    label="Reduced Presenteeism"
+                    subLabel="30% reduction"
+                    value={presenteeismSavings}
+                    maxValue={maxSaving}
+                    colorClass="text-accent"
+                    icon={Clock}
+                    delay={0.1}
+                    testId="text-presenteeism-savings"
+                  />
+                  <SavingsBar
+                    label="Retained Key Talent"
+                    subLabel="40% fewer departures"
+                    value={regrettableSavings}
+                    maxValue={maxSaving}
+                    colorClass="text-accent"
+                    icon={UserMinus}
+                    delay={0.2}
+                    testId="text-regrettable-savings"
+                  />
+                  <SavingsBar
+                    label="Reduced Turnover"
+                    subLabel="32% reduction"
+                    value={generalTurnoverSavings}
+                    maxValue={maxSaving}
+                    colorClass="text-primary"
+                    icon={DollarSign}
+                    delay={0.3}
+                    testId="text-turnover-savings"
+                  />
+                </div>
+
+                {/* Total Summary */}
+                <div className="p-3 rounded-lg bg-chart-1/10 border border-chart-1/20 mb-4">
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <p className="text-xs text-muted-foreground uppercase tracking-wider">
+                        Net Annual Savings
+                      </p>
+                      <p
+                        className={`text-xl md:text-2xl font-bold tabular-nums ${netROI >= 0 ? "text-chart-1" : "text-destructive"}`}
+                        data-testid="text-net-savings"
+                      >
+                        {formatCurrency(netROI)}
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-xs text-muted-foreground uppercase tracking-wider">
+                        Platform Cost
+                      </p>
+                      <p
+                        className="text-base font-medium tabular-nums"
+                        data-testid="text-platform-cost"
+                      >
+                        {formatCurrency(platformCost)}/yr
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <Link href="/demo">
+                  <Button
+                    className="w-full gap-2"
+                    size="default"
+                    data-testid="button-get-custom-analysis"
+                  >
+                    Get Custom Analysis
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </Link>
+
+                <p className="text-[10px] text-center text-muted-foreground mt-3">
+                  Based on AIHW, DHS, Gallup & SHRM benchmarks. Actual results
+                  may vary.
+                </p>
+              </Card>
+            </motion.div>
+
+            {/* Departure Impact Overview */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
               viewport={{ once: true }}
             >
               <Card className="p-5 h-full bg-primary/[0.03]">
@@ -730,120 +844,6 @@ export function ROICalculator() {
 
                 <p className="text-[10px] text-muted-foreground/60 mt-2">
                   Sources: SHRM, Gallup, AHRI, Deloitte, Work Institute
-                </p>
-              </Card>
-            </motion.div>
-
-            {/* Results */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              viewport={{ once: true }}
-            >
-              <Card className="p-5 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 border-primary/20 h-full flex flex-col">
-                <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                  <div className="h-7 w-7 rounded-lg bg-primary/10 flex items-center justify-center">
-                    <Sparkles className="h-3.5 w-3.5 text-primary" />
-                  </div>
-                  Your Everperform ROI
-                </h3>
-
-                {/* Circular ROI Gauge */}
-                <div className="mb-4">
-                  <CircularGauge
-                    value={roiMultiple}
-                    maxValue={15}
-                    id={gaugeId}
-                  />
-                </div>
-
-                {/* Savings Progress Bars */}
-                <div className="space-y-3 mb-4 flex-1">
-                  <SavingsBar
-                    label="Reduced Absenteeism"
-                    subLabel="25% reduction"
-                    value={absenteeismSavings}
-                    maxValue={maxSaving}
-                    colorClass="text-chart-1"
-                    icon={Users}
-                    delay={0}
-                    testId="text-absenteeism-savings"
-                  />
-                  <SavingsBar
-                    label="Reduced Presenteeism"
-                    subLabel="30% reduction"
-                    value={presenteeismSavings}
-                    maxValue={maxSaving}
-                    colorClass="text-accent"
-                    icon={Clock}
-                    delay={0.1}
-                    testId="text-presenteeism-savings"
-                  />
-                  <SavingsBar
-                    label="Retained Key Talent"
-                    subLabel="40% fewer departures"
-                    value={regrettableSavings}
-                    maxValue={maxSaving}
-                    colorClass="text-accent"
-                    icon={UserMinus}
-                    delay={0.2}
-                    testId="text-regrettable-savings"
-                  />
-                  <SavingsBar
-                    label="Reduced Turnover"
-                    subLabel="32% reduction"
-                    value={generalTurnoverSavings}
-                    maxValue={maxSaving}
-                    colorClass="text-primary"
-                    icon={DollarSign}
-                    delay={0.3}
-                    testId="text-turnover-savings"
-                  />
-                </div>
-
-                {/* Total Summary */}
-                <div className="p-3 rounded-lg bg-chart-1/10 border border-chart-1/20 mb-4">
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <p className="text-xs text-muted-foreground uppercase tracking-wider">
-                        Net Annual Savings
-                      </p>
-                      <p
-                        className={`text-xl md:text-2xl font-bold tabular-nums ${netROI >= 0 ? "text-chart-1" : "text-destructive"}`}
-                        data-testid="text-net-savings"
-                      >
-                        {formatCurrency(netROI)}
-                      </p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-xs text-muted-foreground uppercase tracking-wider">
-                        Platform Cost
-                      </p>
-                      <p
-                        className="text-base font-medium tabular-nums"
-                        data-testid="text-platform-cost"
-                      >
-                        {formatCurrency(platformCost)}/yr
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <Link href="/demo">
-                  <Button
-                    className="w-full gap-2"
-                    size="default"
-                    data-testid="button-get-custom-analysis"
-                  >
-                    Get Custom Analysis
-                    <ArrowRight className="h-4 w-4" />
-                  </Button>
-                </Link>
-
-                <p className="text-[10px] text-center text-muted-foreground mt-3">
-                  Based on AIHW, DHS, Gallup & SHRM benchmarks. Actual results
-                  may vary.
                 </p>
               </Card>
             </motion.div>
