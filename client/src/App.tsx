@@ -30,6 +30,7 @@ import CollateralCapabilityStatement from "@/pages/collateral-capability-stateme
 import PartnersForvisMazars from "@/pages/partners-forvismazars";
 import PartnersForvisMazars1 from "@/pages/partners-forvismazars1";
 import PartnersHowden from "@/pages/partners-howden";
+import PartnersGPHR from "@/pages/partners-gphr";
 import CaseStudies from "@/pages/case-studies";
 import CaseStudyPSHAssessment from "@/pages/case-study-psh-assessment";
 import EventForvisMazarsRoundtable1 from "@/pages/event-forvismazars-roundtable1";
@@ -87,6 +88,8 @@ function Router() {
         <Route path="/partners/forvismazars" component={PartnersForvisMazars} />
         <Route path="/partners/forvismazars1" component={PartnersForvisMazars1} />
         <Route path="/partners/howden" component={PartnersHowden} />
+        <Route path="/partners/GPHR" component={PartnersGPHR} />
+        <Route path="/partners/gphr" component={PartnersGPHR} />
         <Route path="/case-studies" component={CaseStudies} />
         <Route path="/case-studies/pshassessment1" component={CaseStudyPSHAssessment} />
         <Route path="/events/forvismazars-roundtable1" component={EventForvisMazarsRoundtable1} />
