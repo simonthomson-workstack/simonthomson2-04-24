@@ -26,11 +26,21 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { usePageMeta } from "@/hooks/use-page-meta";
 
+import healthcareImg from "@assets/stock_images/industry_healthcare.jpg";
+import financialImg from "@assets/stock_images/industry_financial.jpg";
+import manufacturingImg from "@assets/stock_images/industry_manufacturing.jpg";
+import technologyImg from "@assets/stock_images/industry_technology.jpg";
+import governmentImg from "@assets/stock_images/industry_government.jpg";
+import professionalImg from "@assets/stock_images/industry_professional.jpg";
+import retailImg from "@assets/stock_images/industry_retail.jpg";
+import educationImg from "@assets/stock_images/industry_education.jpg";
+
 const industries = [
   {
     id: "healthcare",
     name: "Healthcare",
     icon: Stethoscope,
+    image: healthcareImg,
     tagline: "Protecting those who protect us",
     challenges: [
       "Staff burnout and mental health crises",
@@ -49,6 +59,7 @@ const industries = [
     id: "financial-services",
     name: "Financial Services",
     icon: Building2,
+    image: financialImg,
     tagline: "Building trust through transparency",
     challenges: [
       "High-pressure environments affecting employee wellbeing",
@@ -67,6 +78,7 @@ const industries = [
     id: "manufacturing",
     name: "Manufacturing",
     icon: Factory,
+    image: manufacturingImg,
     tagline: "Safety meets productivity",
     challenges: [
       "Workplace health and safety incident prevention",
@@ -85,6 +97,7 @@ const industries = [
     id: "technology",
     name: "Technology",
     icon: Laptop,
+    image: technologyImg,
     tagline: "Retaining your greatest asset—your people",
     challenges: [
       "High turnover and talent retention in competitive markets",
@@ -103,6 +116,7 @@ const industries = [
     id: "government",
     name: "Government",
     icon: Landmark,
+    image: governmentImg,
     tagline: "Accountable, resilient public service",
     challenges: [
       "Public sector accountability and transparency requirements",
@@ -121,6 +135,7 @@ const industries = [
     id: "professional-services",
     name: "Professional Services",
     icon: Briefcase,
+    image: professionalImg,
     tagline: "Empowering knowledge workers",
     challenges: [
       "Consultant burnout and work-life balance",
@@ -139,6 +154,7 @@ const industries = [
     id: "retail",
     name: "Retail",
     icon: ShoppingCart,
+    image: retailImg,
     tagline: "Engaged teams, exceptional experiences",
     challenges: [
       "High turnover among frontline workers",
@@ -157,6 +173,7 @@ const industries = [
     id: "education",
     name: "Education",
     icon: GraduationCap,
+    image: educationImg,
     tagline: "Supporting those who shape the future",
     challenges: [
       "Teacher burnout and staff wellbeing",
@@ -264,21 +281,32 @@ export default function Industries() {
               {industries.map((industry) => (
                 <motion.div key={industry.id} variants={itemVariants}>
                   <Card 
-                    className="h-full hover-elevate transition-all duration-300"
+                    className="h-full hover-elevate transition-all duration-300 overflow-hidden"
                     data-testid={`card-industry-${industry.id}`}
                   >
-                    <CardHeader className="pb-4">
-                      <div className={`inline-flex items-center justify-center w-12 h-12 rounded-lg bg-gradient-to-br ${industry.color} mb-4`}>
-                        <industry.icon className="h-6 w-6 text-primary" />
+                    <div className="relative h-40 overflow-hidden">
+                      <img
+                        src={industry.image}
+                        alt={`${industry.name} industry`}
+                        className="w-full h-full object-cover"
+                        data-testid={`img-industry-${industry.id}`}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
+                      <div className="absolute bottom-3 left-4 right-4 flex items-end gap-3">
+                        <div className={`inline-flex items-center justify-center w-10 h-10 rounded-lg bg-gradient-to-br ${industry.color} backdrop-blur-sm border border-white/20 flex-shrink-0`}>
+                          <industry.icon className="h-5 w-5 text-primary" />
+                        </div>
+                        <div>
+                          <CardTitle className="text-lg leading-tight">
+                            {industry.name}
+                          </CardTitle>
+                          <p className="text-xs text-muted-foreground italic">
+                            {industry.tagline}
+                          </p>
+                        </div>
                       </div>
-                      <CardTitle className="text-xl flex items-center gap-2">
-                        {industry.name}
-                      </CardTitle>
-                      <p className="text-sm text-muted-foreground italic">
-                        {industry.tagline}
-                      </p>
-                    </CardHeader>
-                    <CardContent className="space-y-6">
+                    </div>
+                    <CardContent className="space-y-6 pt-4">
                       {/* Challenges */}
                       <div>
                         <div className="flex items-center gap-2 mb-3">
