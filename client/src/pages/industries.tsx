@@ -291,16 +291,16 @@ export default function Industries() {
                         className="w-full h-full object-cover"
                         data-testid={`img-industry-${industry.id}`}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
-                      <div className="absolute bottom-3 left-4 right-4 flex items-end gap-3">
-                        <div className={`inline-flex items-center justify-center w-10 h-10 rounded-lg bg-gradient-to-br ${industry.color} backdrop-blur-sm border border-white/20 flex-shrink-0`}>
-                          <industry.icon className="h-5 w-5 text-primary" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
+                      <div className="absolute bottom-4 left-4 right-4 flex items-end gap-3">
+                        <div className={`inline-flex items-center justify-center w-11 h-11 rounded-lg bg-white/15 backdrop-blur-md border border-white/25 flex-shrink-0`}>
+                          <industry.icon className="h-5 w-5 text-white" />
                         </div>
                         <div>
-                          <CardTitle className="text-lg leading-tight">
+                          <h3 className="text-xl font-bold leading-tight text-white drop-shadow-md">
                             {industry.name}
-                          </CardTitle>
-                          <p className="text-xs text-muted-foreground italic">
+                          </h3>
+                          <p className="text-sm text-white/80 italic">
                             {industry.tagline}
                           </p>
                         </div>
