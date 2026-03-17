@@ -39,6 +39,7 @@ import EliPerform from "@/pages/eli-perform";
 import EliTeamsPerform from "@/pages/eli-teams-perform";
 import OfferPshAccounting from "@/pages/offer-psh-accounting";
 import Director from "@/pages/director";
+import ToolsManagerSignalToolkit from "@/pages/tools-manager-signal-toolkit";
 import NotFound from "@/pages/not-found";
 
 function ScrollToTop() {
@@ -97,6 +98,8 @@ function Router() {
         <Route path="/offer/PSHaccounting/" component={OfferPshAccounting} />
         <Route path="/director" component={Director} />
         <Route path="/director/" component={Director} />
+        <Route path="/tools/managersignaltoolkit" component={ToolsManagerSignalToolkit} />
+        <Route path="/tools/managersignaltoolkit/" component={ToolsManagerSignalToolkit} />
         <Route component={NotFound} />
       </Switch>
     </>
