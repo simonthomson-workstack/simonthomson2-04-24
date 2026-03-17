@@ -675,9 +675,8 @@ export function ROICalculator() {
                   </Button>
                 </Link>
 
-                <p className="text-[10px] text-center text-muted-foreground mt-3">
-                  Based on AIHW, DHS, Gallup & SHRM benchmarks. Actual results
-                  may vary.
+                <p className="text-[10px] text-center text-muted-foreground mt-3 whitespace-nowrap">
+                  Based on AIHW, DHS, Gallup & SHRM benchmarks. Results may vary.
                 </p>
               </Card>
             </motion.div>
