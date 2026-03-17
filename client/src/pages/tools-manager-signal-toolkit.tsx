@@ -62,7 +62,7 @@ interface SignalCategory {
   exampleStatements: string[];
   startingQuestions: string[];
   ifThen: { condition: string; action: string }[];
-  eiTip?: string;
+  eiTip: string;
 }
 
 const signalCategories: SignalCategory[] = [
@@ -114,6 +114,7 @@ const signalCategories: SignalCategory[] = [
       { condition: "Distributive unfairness (pay, workload)", action: "Escalate to HR/leadership." },
       { condition: "Interpersonal unfairness", action: "Address respect/communication immediately." },
     ],
+    eiTip: "Acknowledge the feeling first. Fairness is deeply emotional — validate before explaining.",
   },
   {
     id: "bullying_harassment",
@@ -163,6 +164,7 @@ const signalCategories: SignalCategory[] = [
       { condition: "Systemic distrust", action: "Team retrospective + norm-setting." },
       { condition: "Bullying/exclusion", action: "Escalate per Bullying/Harassment pathway." },
     ],
+    eiTip: "Be curious, not corrective. Ask what good teamwork looks like to them before suggesting fixes.",
   },
   {
     id: "leadership_trust",
@@ -187,6 +189,7 @@ const signalCategories: SignalCategory[] = [
       { condition: "It's about senior leaders", action: "Share feedback upward, clarify comms." },
       { condition: "It's about misconduct process credibility", action: "Escalate to HR/ethics." },
     ],
+    eiTip: "If the feedback is about you, resist defensiveness. Model the vulnerability you want to see.",
   },
   {
     id: "work_life_balance",
@@ -210,6 +213,7 @@ const signalCategories: SignalCategory[] = [
       { condition: "Workload-driven", action: "Reprioritise, reduce scope, renegotiate deadlines." },
       { condition: 'Culture-driven ("always on")', action: "You model boundaries + reset team norms." },
     ],
+    eiTip: "Normalise boundaries. Share your own balance strategies to make it safe for them to set theirs.",
   },
   {
     id: "workload_burnout",
@@ -258,6 +262,7 @@ const signalCategories: SignalCategory[] = [
       { condition: "Fear is linked to a person's behaviour", action: "Potential bullying/harassment pathway." },
       { condition: "Fear is linked to past punishments for mistakes", action: "Reset norms, model learning." },
     ],
+    eiTip: "Create safety in this very conversation. Respond to candour with gratitude, not correction.",
   },
   {
     id: "goal_clarity",
@@ -281,6 +286,7 @@ const signalCategories: SignalCategory[] = [
       { condition: "Misalignment with leaders", action: "You clarify and protect focus." },
       { condition: "Too many priorities", action: "Reduce, sequence, and renegotiate." },
     ],
+    eiTip: "Help them feel in control. Focus on what can be decided together, not what's imposed.",
   },
   {
     id: "recognition",
@@ -303,6 +309,7 @@ const signalCategories: SignalCategory[] = [
       { condition: "They want feedback", action: "Set cadence (weekly micro-feedback)." },
       { condition: "It's fairness-related recognition", action: "Tie back to organisational justice." },
     ],
+    eiTip: "Ask what recognition means to them. Avoid assuming — some prefer private praise, others public.",
   },
   {
     id: "skill_development",
@@ -326,6 +333,7 @@ const signalCategories: SignalCategory[] = [
       { condition: "Skills are underutilised", action: "Look for stretch assignments or cross-functional projects." },
       { condition: "Skills gap creating stress", action: "Training plan + temporary workload adjustment." },
     ],
+    eiTip: "Frame development as investment, not deficit. Ask what excites them, not just what's missing.",
   },
 ];
 
@@ -434,8 +442,9 @@ export default function ToolsManagerSignalToolkit() {
 
   const handleCategorySelect = (catId: string) => {
     setSelectedCategory(catId);
+    setSeverityOverridden(false);
     const cat = signalCategories.find((c) => c.id === catId);
-    if (cat && !severityOverridden) {
+    if (cat) {
       setSeverity(cat.defaultSeverity);
     }
   };
@@ -768,7 +777,7 @@ export default function ToolsManagerSignalToolkit() {
                             </Card>
                           ))}
                         </div>
-                        {category.eiTip && (
+                        {category.eiTip && category.eiTip.length > 0 && (
                           <Card className="p-3 mt-3 bg-violet-50/50 dark:bg-violet-950/20 border-violet-200 dark:border-violet-800">
                             <div className="flex items-start gap-2">
                               <Brain className="h-4 w-4 text-violet-600 dark:text-violet-400 shrink-0 mt-0.5" />
