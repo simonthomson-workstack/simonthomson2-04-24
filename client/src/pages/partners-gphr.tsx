@@ -145,7 +145,7 @@ export default function PartnersGPHR() {
             </motion.p>
             <motion.div variants={fadeUp} className="flex flex-wrap gap-3">
               <a href="#contact" className="bg-green-600 text-white px-7 py-3.5 rounded-full text-sm font-semibold no-underline hover:bg-green-800 transition-colors" data-testid="button-hero-cta">
-                Book a Discovery Consultation
+                Email Us
               </a>
               <a href="#program" className="border border-gray-200 text-gray-900 px-6 py-3.5 rounded-full text-sm font-medium no-underline hover:border-green-600 hover:text-green-700 transition-colors" data-testid="link-hero-approach">
                 See Our Approach →
