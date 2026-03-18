@@ -126,7 +126,7 @@ export default function PartnersGPHR() {
           <a href="#engine" className="text-[13px] font-medium text-gray-500 hover:text-gray-900 transition-colors no-underline">Intelligence Engine</a>
           <a href="#sectors" className="text-[13px] font-medium text-gray-500 hover:text-gray-900 transition-colors no-underline">Sectors</a>
           <a href="#proof" className="text-[13px] font-medium text-gray-500 hover:text-gray-900 transition-colors no-underline">Proof of Impact</a>
-          <a href="#contact" className="bg-green-600 text-white px-6 py-2.5 rounded-full text-[14px] font-semibold no-underline hover:bg-green-800 transition-colors whitespace-nowrap" data-testid="button-header-cta">Get a Demo</a>
+          <a href="#contact" className="bg-green-600 text-white px-6 py-2.5 rounded-full text-[14px] font-semibold no-underline hover:bg-green-800 transition-colors whitespace-nowrap" data-testid="button-header-cta">Email Us</a>
         </nav>
       </header>
 
@@ -145,7 +145,7 @@ export default function PartnersGPHR() {
             </motion.p>
             <motion.div variants={fadeUp} className="flex flex-wrap gap-3">
               <a href="#contact" className="bg-green-600 text-white px-7 py-3.5 rounded-full text-sm font-semibold no-underline hover:bg-green-800 transition-colors" data-testid="button-hero-cta">
-                Email Us
+                Reach Out to Us
               </a>
               <a href="#program" className="border border-gray-200 text-gray-900 px-6 py-3.5 rounded-full text-sm font-medium no-underline hover:border-green-600 hover:text-green-700 transition-colors" data-testid="link-hero-approach">
                 See Our Approach →
