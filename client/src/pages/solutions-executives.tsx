@@ -507,8 +507,8 @@ export default function SolutionsExecutives() {
                     data-testid={`card-stakeholder-${stakeholder.role.toLowerCase()}`}
                   >
                     <div className="flex items-center gap-3 mb-3">
-                      <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                        <span className="text-sm font-bold text-primary">
+                      <div className="rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 px-3 py-2">
+                        <span className="text-sm font-bold text-primary whitespace-nowrap">
                           {stakeholder.role}
                         </span>
                       </div>
