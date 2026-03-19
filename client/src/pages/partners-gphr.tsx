@@ -840,8 +840,8 @@ export default function PartnersGPHR() {
               className="relative bg-white border border-gray-200 rounded-3xl p-9 flex gap-8 items-start hover:shadow-[0_8px_32px_rgba(76,175,80,0.08)] hover:border-green-200 transition-all"
               data-testid="card-team-wendy"
             >
-              <div className="absolute top-7 right-8 bg-white rounded-lg px-2 py-1">
-                <img src={gphrLogo} alt="GPHR" className="h-6 object-contain opacity-80" />
+              <div className="absolute top-7 right-8 bg-white rounded-lg px-3 py-2">
+                <img src={gphrLogo} alt="GPHR" className="h-14 object-contain opacity-90" />
               </div>
               <div className="shrink-0 w-[110px] h-[110px] rounded-full border-2 border-gray-200 overflow-hidden bg-gray-100">
                 <img src={wendyPhoto} alt="Wendy Jeffery-Lonnie" className="w-full h-full object-cover object-top" data-testid="img-wendy-photo" />
