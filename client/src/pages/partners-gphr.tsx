@@ -822,8 +822,8 @@ export default function PartnersGPHR() {
               GPHR brings deep expertise in HR advisory, workplace wellbeing, and psychosocial safety — backed by Everperform's data intelligence platform.
             </motion.p>
             <motion.div variants={fadeUp} className="mt-6 flex items-center gap-3">
-              <div className="bg-white rounded-lg px-2 py-1">
-                <img src={gphrLogo} alt="GPHR" className="h-5 object-contain" />
+              <div className="bg-white rounded-lg px-3 py-1.5">
+                <img src={gphrLogo} alt="GPHR" className="h-10 object-contain" />
               </div>
               <span className="text-gray-300">×</span>
               <img src={logoIcon} alt="Everperform" className="h-5 w-5" />
