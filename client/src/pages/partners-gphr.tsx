@@ -743,7 +743,7 @@ export default function PartnersGPHR() {
               {[
                 { lbl: "Program", val: "Wellbeing, Engagement & Psychosocial Safety" },
                 { lbl: "Delivery", val: "Australia-wide · Virtual & In-Person" },
-                { lbl: "Timeline", val: "7-day turnaround from survey launch to report" },
+                { lbl: "Timeline", val: "Fast turnaround from survey launch to report" },
                 { lbl: "Partner", val: "Data & analytics powered by Everperform AI" },
               ].map((row) => (
                 <motion.div key={row.lbl} variants={fadeUp} className="flex items-start gap-3 text-sm text-gray-700">
