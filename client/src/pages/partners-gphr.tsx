@@ -847,18 +847,18 @@ export default function PartnersGPHR() {
                 <img src={wendyPhoto} alt="Wendy Jeffery-Lonnie" className="w-full h-full object-cover object-top" data-testid="img-wendy-photo" />
               </div>
               <div className="flex-1 flex flex-col gap-1">
-                <p className="text-xl font-extrabold text-gray-950 tracking-tight leading-tight">Wendy Jeffery-Lonnie</p>
-                <p className="text-sm font-semibold text-green-700">Director</p>
-                <p className="text-xs text-gray-500 mb-4">GPHR</p>
-                <div className="flex flex-col gap-2 mb-5">
-                  <a href="tel:+61411559697" className="flex items-center gap-2 text-[13px] text-gray-700 no-underline hover:text-green-700 transition-colors">
-                    <span className="w-5 text-center text-sm">📞</span>+61 411 559 697
+                <p className="text-2xl font-extrabold text-gray-950 tracking-tight leading-tight">Wendy Jeffery-Lonnie</p>
+                <p className="text-base font-semibold text-green-700">Director</p>
+                <p className="text-sm text-gray-500 mb-4">GPHR</p>
+                <div className="flex flex-col gap-3 mb-5">
+                  <a href="tel:+61411559697" className="flex items-center gap-2 text-sm text-gray-700 no-underline hover:text-green-700 transition-colors">
+                    <span className="w-5 text-center text-base">📞</span>+61 411 559 697
                   </a>
-                  <a href="mailto:wendy@gphr.com.au" className="flex items-center gap-2 text-[13px] text-gray-700 no-underline hover:text-green-700 transition-colors">
-                    <span className="w-5 text-center text-sm">✉️</span>wendy@gphr.com.au
+                  <a href="mailto:wendy@gphr.com.au" className="flex items-center gap-2 text-sm text-gray-700 no-underline hover:text-green-700 transition-colors">
+                    <span className="w-5 text-center text-base">✉️</span>wendy@gphr.com.au
                   </a>
-                  <a href="https://gphr.com.au" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[13px] text-gray-700 no-underline hover:text-green-700 transition-colors">
-                    <span className="w-5 text-center text-sm">🌐</span>gphr.com.au
+                  <a href="https://gphr.com.au" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-gray-700 no-underline hover:text-green-700 transition-colors">
+                    <span className="w-5 text-center text-base">🌐</span>gphr.com.au
                   </a>
                 </div>
               </div>
