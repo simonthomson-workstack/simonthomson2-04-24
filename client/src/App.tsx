@@ -28,7 +28,6 @@ import CollateralSalesDeck from "@/pages/collateral-sales-deck";
 import CollateralPitchDeck from "@/pages/collateral-pitch-deck";
 import CollateralCapabilityStatement from "@/pages/collateral-capability-statement";
 import PartnersForvisMazars from "@/pages/partners-forvismazars";
-//import PartnersForvisMazars1 from "@/pages/partners-forvismazars-oldcopy";
 import PartnersHowden from "@/pages/partners-howden";
 import PartnersGPHR from "@/pages/partners-gphr";
 import CaseStudies from "@/pages/case-studies";
@@ -41,6 +40,7 @@ import EliTeamsPerform from "@/pages/eli-teams-perform";
 import OfferPshAccounting from "@/pages/offer-psh-accounting";
 import Director from "@/pages/director";
 import ToolsManagerSignalToolkit from "@/pages/tools-manager-signal-toolkit";
+import GuardianHawthornAFLW from "@/pages/guardian-hawthorn-aflw";
 import NotFound from "@/pages/not-found";
 
 function ScrollToTop() {
@@ -102,6 +102,10 @@ function Router() {
         <Route path="/director/" component={Director} />
         <Route path="/tools/managersignaltoolkit" component={ToolsManagerSignalToolkit} />
         <Route path="/tools/managersignaltoolkit/" component={ToolsManagerSignalToolkit} />
+        <Route path="/guardian/HawthornAFLW" component={GuardianHawthornAFLW} />
+        <Route path="/guardian/HawthornAFLW/" component={GuardianHawthornAFLW} />
+        <Route path="/guardian/hawthornaflw" component={GuardianHawthornAFLW} />
+        <Route path="/guardian/hawthornaflw/" component={GuardianHawthornAFLW} />
         <Route component={NotFound} />
       </Switch>
     </>
