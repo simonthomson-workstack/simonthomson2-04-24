@@ -124,14 +124,30 @@ const principles = [
 ];
 
 function OrbitingLoop({ activeStep, onStepClick }: { activeStep: number | null; onStepClick: (i: number) => void }) {
-  return (
-    <div className="py-8 md:py-10 px-16 md:px-20">
-      <div className="relative w-[min(360px,calc(100vw-10rem))] h-[min(360px,calc(100vw-10rem))] md:w-[480px] md:h-[480px] mx-auto" role="group" aria-label="Continuous Wellbeing Loop - 6 interactive steps">
+  const orbitR = 130;
+  const iconSize = 56;
+  const half = iconSize / 2;
 
-        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 520 520" fill="none">
-          <circle cx="260" cy="260" r="210" stroke="url(#orbitGrad)" strokeWidth="2" strokeDasharray="8 6" opacity="0.3" />
+  const labelCfg: Record<number, { anchor: string; offset: React.CSSProperties }> = {
+    0: { anchor: "items-center", offset: { bottom: "100%", left: "50%", transform: "translateX(-50%)", paddingBottom: 6 } },
+    1: { anchor: "items-start",  offset: { top: "50%", left: "100%", transform: "translateY(-50%)", paddingLeft: 10 } },
+    2: { anchor: "items-start",  offset: { top: "50%", left: "100%", transform: "translateY(-50%)", paddingLeft: 10 } },
+    3: { anchor: "items-center", offset: { top: "100%", left: "50%", transform: "translateX(-50%)", paddingTop: 6 } },
+    4: { anchor: "items-end",    offset: { top: "50%", right: "100%", transform: "translateY(-50%)", paddingRight: 10 } },
+    5: { anchor: "items-end",    offset: { top: "50%", right: "100%", transform: "translateY(-50%)", paddingRight: 10 } },
+  };
+
+  return (
+    <div className="flex justify-center py-10 px-20 md:px-24 overflow-visible">
+      <div
+        className="relative w-[300px] h-[300px] md:w-[400px] md:h-[400px] overflow-visible"
+        role="group"
+        aria-label="Continuous Wellbeing Loop - 6 interactive steps"
+      >
+        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 400 400" fill="none">
+          <circle cx="200" cy="200" r="130" stroke="url(#orbitGrad)" strokeWidth="1.5" strokeDasharray="8 5" opacity="0.35" />
           <defs>
-            <linearGradient id="orbitGrad" x1="0" y1="0" x2="520" y2="520">
+            <linearGradient id="orbitGrad" x1="0" y1="0" x2="400" y2="400">
               <stop offset="0%" stopColor="#6C47FF" />
               <stop offset="100%" stopColor="#1DB4A2" />
             </linearGradient>
@@ -140,7 +156,7 @@ function OrbitingLoop({ activeStep, onStepClick }: { activeStep: number | null; 
 
         <div className="absolute inset-0 flex items-center justify-center">
           <motion.div
-            className="w-36 h-36 md:w-44 md:h-44 rounded-full bg-white flex flex-col items-center justify-center shadow-xl z-10 border border-gray-100"
+            className="w-[120px] h-[120px] md:w-[150px] md:h-[150px] rounded-full bg-white flex flex-col items-center justify-center shadow-xl z-10 border border-gray-100"
             style={{ boxShadow: "0 4px 30px rgba(108, 71, 255, 0.12), 0 0 60px rgba(29, 180, 162, 0.06)" }}
             animate={{ scale: [1, 1.02, 1] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
@@ -150,32 +166,22 @@ function OrbitingLoop({ activeStep, onStepClick }: { activeStep: number | null; 
               transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
               className="mb-1"
             >
-              <RefreshCw className="h-6 w-6 md:h-7 md:w-7 text-primary" />
+              <RefreshCw className="h-5 w-5 md:h-6 md:w-6 text-primary" />
             </motion.div>
-            <span className="text-[10px] md:text-xs text-primary font-bold tracking-[2px] uppercase">Continuous</span>
-            <span className="text-xl md:text-2xl font-extrabold text-gray-900 leading-tight">Wellbeing</span>
-            <span className="text-xl md:text-2xl font-extrabold text-primary leading-tight">Loop</span>
+            <span className="text-[9px] md:text-[10px] text-primary font-bold tracking-[2px] uppercase">Continuous</span>
+            <span className="text-lg md:text-xl font-extrabold text-gray-900 leading-tight">Wellbeing</span>
+            <span className="text-lg md:text-xl font-extrabold text-primary leading-tight">Loop</span>
           </motion.div>
         </div>
 
         {steps.map((step, i) => {
           const angleDeg = i * 60 - 90;
           const angle = angleDeg * (Math.PI / 180);
-          const radius = 40.4;
-          const x = 50 + radius * Math.cos(angle);
-          const y = 50 + radius * Math.sin(angle);
+          const cx = Math.cos(angle);
+          const cy = Math.sin(angle);
           const StepIcon = step.icon;
           const isActive = activeStep === i;
-
-          const labelStyles: Record<number, { pos: React.CSSProperties; align: string }> = {
-            0: { pos: { bottom: "100%", left: "50%", transform: "translateX(-50%)", marginBottom: 6 }, align: "items-center" },
-            1: { pos: { top: "50%", left: "100%", transform: "translateY(-50%)", marginLeft: 8 }, align: "items-start" },
-            2: { pos: { top: "50%", left: "100%", transform: "translateY(-50%)", marginLeft: 8 }, align: "items-start" },
-            3: { pos: { top: "100%", left: "50%", transform: "translateX(-50%)", marginTop: 6 }, align: "items-center" },
-            4: { pos: { top: "50%", right: "100%", transform: "translateY(-50%)", marginRight: 8 }, align: "items-end" },
-            5: { pos: { top: "50%", right: "100%", transform: "translateY(-50%)", marginRight: 8 }, align: "items-end" },
-          };
-          const label = labelStyles[i];
+          const label = labelCfg[i];
 
           return (
             <motion.button
@@ -184,11 +190,10 @@ function OrbitingLoop({ activeStep, onStepClick }: { activeStep: number | null; 
               aria-label={`Step ${step.num}: ${step.title} - ${step.label}`}
               className="absolute cursor-pointer z-20"
               style={{
-                left: `${x}%`,
-                top: `${y}%`,
-                transform: "translate(-50%, -50%)",
-                width: 64,
-                height: 64,
+                left: `calc(50% + ${cx * orbitR}px - ${half}px)`,
+                top: `calc(50% + ${cy * orbitR}px - ${half}px)`,
+                width: iconSize,
+                height: iconSize,
               }}
               initial={{ opacity: 0, scale: 0 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -210,22 +215,22 @@ function OrbitingLoop({ activeStep, onStepClick }: { activeStep: number | null; 
                 }}
               >
                 <StepIcon
-                  className="h-6 w-6 md:h-7 md:w-7"
+                  className="h-5 w-5 md:h-6 md:w-6"
                   style={{ color: step.color }}
                 />
               </div>
               <div
-                className={`absolute flex flex-col ${label.align}`}
-                style={label.pos}
+                className={`absolute flex flex-col ${label.anchor} pointer-events-none`}
+                style={label.offset}
               >
                 <span
-                  className="text-[11px] md:text-xs font-bold tracking-wide whitespace-nowrap"
+                  className="text-[10px] md:text-xs font-bold tracking-wide whitespace-nowrap leading-tight"
                   style={{ color: isActive ? step.color : "rgba(107, 114, 128, 1)" }}
                 >
                   {step.label}
                 </span>
                 <span
-                  className="text-[10px] md:text-[11px] font-medium whitespace-nowrap"
+                  className="text-[9px] md:text-[11px] font-medium whitespace-nowrap leading-tight"
                   style={{ color: isActive ? "rgba(55, 65, 81, 1)" : "rgba(156, 163, 175, 1)" }}
                 >
                   {step.title}
