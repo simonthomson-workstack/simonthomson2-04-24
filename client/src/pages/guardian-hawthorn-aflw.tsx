@@ -324,7 +324,7 @@ export default function GuardianHawthornAFLW() {
             <p className="text-lg md:text-xl text-gray-300 mb-4 leading-relaxed max-w-2xl mx-auto">
               A continuous wellbeing safety net for your AFLW athletes, staff, and support community.
             </p>
-            <p className="text-primary italic text-base md:text-lg">
+            <p className="text-lg md:text-xl font-medium italic text-transparent bg-clip-text bg-gradient-to-r from-[#1DB4A2] to-[#8B5CF6]">
               Behind every performance is a person. We're watching out for them.
             </p>
 
