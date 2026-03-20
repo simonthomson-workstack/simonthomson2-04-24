@@ -286,7 +286,7 @@ export default function GuardianHawthornAFLW() {
                 className="flex flex-col items-center"
                 whileHover={{ scale: 1.05 }}
               >
-                <img src={logoIcon} alt="Everperform" className="h-14 w-14 md:h-20 md:w-20 mb-2" />
+                <img src={logoIcon} alt="Everperform" className="h-20 md:h-28 mb-2 object-contain" />
               </motion.div>
               <div className="flex flex-col items-center">
                 <span className="text-gray-500 text-2xl md:text-3xl font-light">×</span>
