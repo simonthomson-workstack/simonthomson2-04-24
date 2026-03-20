@@ -1,8 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
   Radio,
@@ -11,7 +10,6 @@ import {
   Handshake,
   ShieldCheck,
   BarChart3,
-  ChevronDown,
   Activity,
   Plane,
   Zap,
@@ -24,8 +22,6 @@ import {
   Eye,
   RefreshCw,
   Sparkles,
-  Clock,
-  ArrowRight,
   Mail,
   Phone,
 } from "lucide-react";
@@ -126,6 +122,129 @@ const principles = [
   { title: "Care-First, Not Compliance-First", desc: "Built around the WHS duty of care framework but led by genuine care for people. Compliance is the floor, not the ceiling.", icon: Heart },
 ];
 
+function OrbitingLoop({ activeStep, onStepClick }: { activeStep: number | null; onStepClick: (i: number) => void }) {
+  const [currentHighlight, setCurrentHighlight] = useState(0);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+
+  useEffect(() => {
+    if (activeStep !== null) {
+      setIsAutoPlaying(false);
+      return;
+    }
+    setIsAutoPlaying(true);
+  }, [activeStep]);
+
+  useEffect(() => {
+    if (!isAutoPlaying) return;
+    const interval = setInterval(() => {
+      setCurrentHighlight((prev) => (prev + 1) % 6);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [isAutoPlaying]);
+
+  const highlightIdx = activeStep !== null ? activeStep : currentHighlight;
+
+  return (
+    <div className="relative w-[min(340px,calc(100vw-3rem))] h-[min(340px,calc(100vw-3rem))] md:w-[420px] md:h-[420px] mx-auto" role="group" aria-label="Continuous Wellbeing Loop - 6 interactive steps">
+      <motion.div
+        className="absolute inset-0 rounded-full"
+        style={{
+          border: "2px dashed rgba(108, 71, 255, 0.15)",
+        }}
+        animate={{ rotate: 360 }}
+        transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+      />
+
+      <motion.div
+        className="absolute inset-[15%] rounded-full"
+        style={{
+          border: "1px solid rgba(29, 180, 162, 0.1)",
+        }}
+        animate={{ rotate: -360 }}
+        transition={{ duration: 45, repeat: Infinity, ease: "linear" }}
+      />
+
+      <div className="absolute inset-0 flex items-center justify-center">
+        <motion.div
+          className="w-28 h-28 md:w-36 md:h-36 rounded-full bg-gradient-to-br from-[#0F2B46] to-[#0A1F33] flex flex-col items-center justify-center shadow-2xl z-10"
+          style={{ boxShadow: "0 0 40px rgba(108, 71, 255, 0.15), 0 0 80px rgba(29, 180, 162, 0.08)" }}
+          animate={{ scale: [1, 1.03, 1] }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+            className="mb-1"
+          >
+            <RefreshCw className="h-5 w-5 md:h-6 md:w-6 text-primary" />
+          </motion.div>
+          <span className="text-[9px] md:text-[10px] text-primary font-bold tracking-[2px] uppercase">Continuous</span>
+          <span className="text-lg md:text-xl font-extrabold text-white leading-tight">Wellbeing</span>
+          <span className="text-lg md:text-xl font-extrabold text-primary leading-tight">Loop</span>
+        </motion.div>
+      </div>
+
+      {steps.map((step, i) => {
+        const angle = (i * 60 - 90) * (Math.PI / 180);
+        const radius = 46;
+        const x = 50 + radius * Math.cos(angle);
+        const y = 50 + radius * Math.sin(angle);
+        const StepIcon = step.icon;
+        const isHighlighted = highlightIdx === i;
+        const isActive = activeStep === i;
+
+        return (
+          <motion.button
+            key={step.num}
+            aria-pressed={isActive}
+            aria-label={`Step ${step.num}: ${step.title} - ${step.label}`}
+            className="absolute flex flex-col items-center gap-1 cursor-pointer z-20"
+            style={{
+              left: `${x}%`,
+              top: `${y}%`,
+              transform: "translate(-50%, -50%)",
+            }}
+            initial={{ opacity: 0, scale: 0 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: i * 0.1 }}
+            onClick={() => onStepClick(i)}
+            whileHover={{ scale: 1.15 }}
+            whileTap={{ scale: 0.95 }}
+            data-testid={`orbit-step-${step.num}`}
+          >
+            <motion.div
+              className="rounded-full flex items-center justify-center shadow-lg"
+              style={{
+                background: isHighlighted ? step.color : "rgba(15, 43, 70, 0.9)",
+                border: `2px solid ${isHighlighted ? step.color : "rgba(108, 71, 255, 0.2)"}`,
+                boxShadow: isHighlighted ? `0 0 20px ${step.color}40, 0 0 40px ${step.color}15` : "none",
+                width: isActive ? 56 : 48,
+                height: isActive ? 56 : 48,
+              }}
+              animate={{
+                scale: isHighlighted ? [1, 1.1, 1] : 1,
+              }}
+              transition={{ duration: 1.5, repeat: isHighlighted ? Infinity : 0 }}
+            >
+              <StepIcon
+                className="h-5 w-5 md:h-6 md:w-6"
+                style={{ color: isHighlighted ? "white" : step.color }}
+              />
+            </motion.div>
+            <span
+              className="text-[9px] md:text-[10px] font-bold tracking-wider whitespace-nowrap"
+              style={{ color: isHighlighted ? step.color : "rgba(156, 163, 175, 0.7)" }}
+            >
+              {step.label}
+            </span>
+          </motion.button>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function GuardianHawthornAFLW() {
   usePageMeta({
     title: "Hawthorn AFLW — Team Health Pulse | Everperform Guardian Program",
@@ -138,64 +257,109 @@ export default function GuardianHawthornAFLW() {
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
-        <div className="container flex h-14 items-center justify-between px-4 md:px-6">
+        <div className="container flex h-16 items-center justify-between px-4 md:px-6">
           <Link href="/">
             <div className="flex items-center gap-2 cursor-pointer" data-testid="link-home-logo">
               <img src={logoIcon} alt="Everperform" className="h-8 w-8" />
               <span className="font-bold text-lg">Everperform</span>
             </div>
           </Link>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <img src={hawthornLogo} alt="Hawthorn Football Club" className="h-10 w-10 object-contain" />
             <img src={aflwLogo} alt="AFLW" className="h-10 object-contain" />
           </div>
         </div>
       </header>
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0F2B46] via-[#0A1F33] to-[#0F2B46] py-16 md:py-24">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-accent/10 rounded-full blur-3xl" />
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0F2B46] via-[#0A1F33] to-[#0F2B46] py-20 md:py-28">
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/8 rounded-full blur-[120px]" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-accent/8 rounded-full blur-[100px]" />
         <div className="container px-4 md:px-6 relative">
-          <motion.div {...fadeInUp} className="max-w-3xl">
-            <div className="flex items-center gap-3 mb-6">
-              <span className="text-primary font-bold text-sm tracking-[3px] uppercase">Everperform</span>
-              <span className="text-muted-foreground text-sm">×</span>
-              <span className="text-gray-300 font-semibold text-sm tracking-[2px]">Hawthorn AFLW</span>
-            </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-4 leading-tight" data-testid="text-hero-heading">
+          <motion.div {...fadeInUp} className="max-w-3xl mx-auto text-center">
+            <motion.div
+              className="flex flex-wrap items-center justify-center gap-6 md:gap-10 mb-10"
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              <motion.div
+                className="flex flex-col items-center"
+                whileHover={{ scale: 1.05 }}
+              >
+                <img src={logoIcon} alt="Everperform" className="h-14 w-14 md:h-20 md:w-20 mb-2" />
+                <span className="text-primary font-bold text-xs md:text-sm tracking-[2px] uppercase">Everperform</span>
+              </motion.div>
+              <div className="flex flex-col items-center">
+                <span className="text-gray-500 text-2xl md:text-3xl font-light">×</span>
+              </div>
+              <motion.div
+                className="flex flex-col items-center"
+                whileHover={{ scale: 1.05 }}
+              >
+                <img src={hawthornLogo} alt="Hawthorn Football Club" className="h-14 w-14 md:h-20 md:w-20 mb-2 object-contain" />
+                <span className="text-gray-300 font-semibold text-xs md:text-sm tracking-[1px]">Hawthorn</span>
+              </motion.div>
+              <motion.div
+                className="flex flex-col items-center"
+                whileHover={{ scale: 1.05 }}
+              >
+                <img src={aflwLogo} alt="AFLW" className="h-14 md:h-20 mb-2 object-contain" />
+                <span className="text-gray-300 font-semibold text-xs md:text-sm tracking-[1px]">AFLW</span>
+              </motion.div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3, duration: 0.8 }}
+            >
+              <Badge variant="secondary" className="mb-6 text-xs tracking-wider">THE GUARDIAN PROGRAM</Badge>
+            </motion.div>
+
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6 leading-tight" data-testid="text-hero-heading">
               The Team Health Pulse
             </h1>
-            <p className="text-lg md:text-xl text-gray-300 mb-3 leading-relaxed max-w-2xl">
+            <p className="text-lg md:text-xl text-gray-300 mb-4 leading-relaxed max-w-2xl mx-auto">
               A continuous wellbeing safety net for your AFLW athletes, staff, and support community.
             </p>
-            <p className="text-primary italic text-base">
+            <p className="text-primary italic text-base md:text-lg">
               Behind every performance is a person. We're watching out for them.
             </p>
-            <div className="flex gap-6 mt-8">
+
+            <div className="flex flex-wrap justify-center gap-8 md:gap-12 mt-10">
               {[
                 { val: "< 60 sec", label: "Per pulse response" },
                 { val: "Real-time", label: "Wellbeing visibility" },
                 { val: "Day 1", label: "Actionable insights" },
-              ].map((stat) => (
-                <div key={stat.label}>
-                  <p className="text-2xl font-bold text-white">{stat.val}</p>
-                  <p className="text-xs text-gray-400">{stat.label}</p>
-                </div>
+              ].map((stat, i) => (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.6 + i * 0.15, duration: 0.5 }}
+                  className="text-center"
+                >
+                  <p className="text-2xl md:text-3xl font-bold text-white">{stat.val}</p>
+                  <p className="text-xs md:text-sm text-gray-400 mt-1">{stat.label}</p>
+                </motion.div>
               ))}
             </div>
           </motion.div>
         </div>
       </section>
 
-      <section className="py-14 md:py-20">
-        <div className="container px-4 md:px-6 max-w-4xl">
+      <section className="py-16 md:py-24">
+        <div className="container px-4 md:px-6 max-w-3xl">
           <motion.div {...fadeInUp}>
-            <Card className="p-6 md:p-8" data-testid="card-how-it-works">
-              <h2 className="text-2xl font-bold mb-4">How It Works</h2>
-              <p className="text-muted-foreground leading-relaxed">
+            <Card className="p-8 md:p-10" data-testid="card-how-it-works">
+              <h2 className="text-2xl md:text-3xl font-bold mb-6">How It Works</h2>
+              <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
                 The Team Health Pulse is a <strong className="text-foreground">continuous wellbeing loop</strong> — not a one-off survey.
                 Every fortnight, each person answers 5 short questions via their phone. The platform surfaces early warning signals.
-                Designated wellbeing leads review, act, and monitor. The loop never stops. Drawing on established WHS risk management
+                Designated wellbeing leads review, act, and monitor. The loop never stops.
+              </p>
+              <p className="text-muted-foreground text-base md:text-lg leading-relaxed mt-4">
+                Drawing on established WHS risk management
                 principles (identify → assess → control → review), we've built a care-first framework designed specifically for
                 high-performance environments where people are conditioned to push through.
               </p>
@@ -204,112 +368,146 @@ export default function GuardianHawthornAFLW() {
         </div>
       </section>
 
-      <section className="pb-14 md:pb-20">
-        <div className="container px-4 md:px-6 max-w-4xl">
-          <motion.div {...fadeInUp} className="text-center mb-10">
-            <Badge variant="secondary" className="mb-4" data-testid="badge-loop">Continuous Wellbeing Loop</Badge>
-            <div className="mx-auto w-36 h-36 rounded-full bg-gradient-to-br from-[#0F2B46] to-[#0A1F33] flex flex-col items-center justify-center shadow-lg ring-4 ring-primary/20">
-              <span className="text-[10px] text-primary font-bold tracking-[2px] uppercase">Continuous</span>
-              <span className="text-xl font-extrabold text-white leading-tight">Wellbeing</span>
-              <span className="text-xl font-extrabold text-primary leading-tight">Loop</span>
-              <span className="text-[10px] text-gray-400 mt-1">↻ Never stops</span>
-            </div>
-            <p className="text-sm text-muted-foreground mt-4 italic">Click any step to learn more</p>
+      <section className="py-16 md:py-24 bg-gradient-to-b from-background via-muted/20 to-background">
+        <div className="container px-4 md:px-6 max-w-5xl">
+          <motion.div {...fadeInUp} className="text-center mb-12">
+            <Badge variant="secondary" className="mb-4 text-xs tracking-wider" data-testid="badge-loop">CONTINUOUS WELLBEING LOOP</Badge>
+            <h2 className="text-2xl md:text-3xl font-bold mb-3">Six Steps. One Continuous Cycle.</h2>
+            <p className="text-muted-foreground text-base max-w-xl mx-auto">
+              Click any step on the loop to explore how each stage protects your people.
+            </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-4">
-            {steps.map((step, i) => {
-              const isActive = activeStep === i;
-              const StepIcon = step.icon;
-              return (
-                <motion.div
-                  key={step.num}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.08 }}
-                >
-                  <Card
-                    className={`p-5 cursor-pointer transition-all duration-200 h-full ${isActive ? "ring-2 shadow-lg" : "hover:shadow-md"}`}
-                    style={{
-                      borderColor: isActive ? step.color : undefined,
-                      ringColor: isActive ? step.color : undefined,
-                      boxShadow: isActive ? `0 4px 20px ${step.color}20` : undefined,
-                    }}
-                    onClick={() => setActiveStep(isActive ? null : i)}
-                    data-testid={`card-step-${step.num}`}
-                  >
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className="text-[10px] font-extrabold text-white px-2 py-0.5 rounded"
-                          style={{ background: step.color }}
-                        >
-                          {step.num}
-                        </span>
-                        <span
-                          className="text-[10px] font-bold tracking-[1.5px] uppercase"
-                          style={{ color: step.color }}
-                        >
-                          {step.label}
-                        </span>
-                      </div>
-                      <StepIcon className="h-5 w-5" style={{ color: step.color }} />
-                    </div>
-                    <h3 className="font-bold text-[15px] mb-2">{step.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {isActive ? step.desc : step.desc.substring(0, 100) + "..."}
-                    </p>
-                    <AnimatePresence>
-                      {isActive && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: "auto" }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.25 }}
-                          className="overflow-hidden"
-                        >
-                          <div className="mt-3 pt-3 border-t space-y-2" style={{ borderColor: `${step.color}30` }}>
-                            <p className="text-xs text-muted-foreground">
-                              <strong style={{ color: step.color }}>WHO:</strong> {step.who}
-                            </p>
-                            <p className="text-xs text-muted-foreground">
-                              <strong style={{ color: step.color }}>WHEN:</strong> {step.freq}
-                            </p>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </Card>
-                </motion.div>
-              );
-            })}
-          </div>
+          <OrbitingLoop
+            activeStep={activeStep}
+            onStepClick={(i) => setActiveStep(activeStep === i ? null : i)}
+          />
 
-          <motion.div {...fadeInUp} className="text-center mt-6">
-            <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/20 px-5 py-2 rounded-full">
-              <RefreshCw className="h-4 w-4 text-primary" />
+          <AnimatePresence mode="wait">
+            {activeStep !== null && (
+              <motion.div
+                key={activeStep}
+                initial={{ opacity: 0, y: 20, height: 0 }}
+                animate={{ opacity: 1, y: 0, height: "auto" }}
+                exit={{ opacity: 0, y: -10, height: 0 }}
+                transition={{ duration: 0.35 }}
+                className="mt-10 max-w-2xl mx-auto overflow-hidden"
+              >
+                <Card
+                  className="p-6 md:p-8 border-l-4"
+                  style={{ borderLeftColor: steps[activeStep].color }}
+                  data-testid={`card-step-detail-${steps[activeStep].num}`}
+                >
+                  <div className="flex items-center gap-3 mb-4">
+                    <span
+                      className="text-xs font-extrabold text-white px-3 py-1 rounded-full"
+                      style={{ background: steps[activeStep].color }}
+                    >
+                      STEP {steps[activeStep].num}
+                    </span>
+                    <span
+                      className="text-xs font-bold tracking-[2px] uppercase"
+                      style={{ color: steps[activeStep].color }}
+                    >
+                      {steps[activeStep].label}
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-bold mb-3">{steps[activeStep].title}</h3>
+                  <p className="text-muted-foreground text-base leading-relaxed mb-4">
+                    {steps[activeStep].desc}
+                  </p>
+                  <div className="grid sm:grid-cols-2 gap-3 pt-4 border-t" style={{ borderColor: `${steps[activeStep].color}20` }}>
+                    <div>
+                      <p className="text-xs font-bold mb-1" style={{ color: steps[activeStep].color }}>WHO</p>
+                      <p className="text-sm text-muted-foreground leading-relaxed">{steps[activeStep].who}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold mb-1" style={{ color: steps[activeStep].color }}>WHEN</p>
+                      <p className="text-sm text-muted-foreground leading-relaxed">{steps[activeStep].freq}</p>
+                    </div>
+                  </div>
+                </Card>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {activeStep === null && (
+            <div className="grid md:grid-cols-3 gap-4 mt-10">
+              {steps.map((step, i) => {
+                const StepIcon = step.icon;
+                return (
+                  <motion.div
+                    key={step.num}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: i * 0.08 }}
+                  >
+                    <Card
+                      className="p-5 cursor-pointer transition-all duration-200 h-full hover:shadow-md hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-primary outline-none"
+                      onClick={() => setActiveStep(i)}
+                      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActiveStep(i); } }}
+                      tabIndex={0}
+                      role="button"
+                      aria-label={`Step ${step.num}: ${step.title}`}
+                      data-testid={`card-step-${step.num}`}
+                    >
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className="text-[10px] font-extrabold text-white px-2 py-0.5 rounded"
+                            style={{ background: step.color }}
+                          >
+                            {step.num}
+                          </span>
+                          <span
+                            className="text-[10px] font-bold tracking-[1.5px] uppercase"
+                            style={{ color: step.color }}
+                          >
+                            {step.label}
+                          </span>
+                        </div>
+                        <StepIcon className="h-5 w-5" style={{ color: step.color }} />
+                      </div>
+                      <h3 className="font-bold text-base mb-2">{step.title}</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {step.desc.substring(0, 90)}...
+                      </p>
+                    </Card>
+                  </motion.div>
+                );
+              })}
+            </div>
+          )}
+
+          <motion.div {...fadeInUp} className="text-center mt-8">
+            <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/20 px-6 py-3 rounded-full">
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+              >
+                <RefreshCw className="h-4 w-4 text-primary" />
+              </motion.div>
               <span className="text-sm font-semibold text-primary">
-                Loop repeats continuously — the next pulse is always coming
+                The loop repeats continuously — the next pulse is always coming
               </span>
             </div>
           </motion.div>
         </div>
       </section>
 
-      <section className="py-14 md:py-20 bg-muted/30">
+      <section className="py-16 md:py-24 bg-muted/30">
         <div className="container px-4 md:px-6 max-w-4xl">
           <motion.div {...fadeInUp}>
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-1 h-6 rounded bg-accent" />
-              <h2 className="text-xl font-bold">Event-Triggered Pulses</h2>
-              <span className="text-sm text-muted-foreground italic">— beyond the regular cycle</span>
+            <div className="flex items-center gap-3 mb-8">
+              <div className="w-1.5 h-8 rounded bg-accent" />
+              <h2 className="text-2xl md:text-3xl font-bold">Event-Triggered Pulses</h2>
             </div>
-            <p className="text-muted-foreground text-sm mb-6 leading-relaxed">
+            <p className="text-muted-foreground text-base md:text-lg mb-8 leading-relaxed max-w-2xl">
               In addition to the continuous loop, specific events trigger targeted wellbeing checks. These ensure
               critical moments don't slip through the regular monitoring cadence.
             </p>
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
               {eventTriggers.map((t, i) => {
                 const TriggerIcon = t.icon;
                 return (
@@ -320,10 +518,10 @@ export default function GuardianHawthornAFLW() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.3, delay: i * 0.06 }}
                   >
-                    <Card className="p-4 text-center h-full" data-testid={`card-trigger-${i}`}>
-                      <TriggerIcon className="h-6 w-6 mx-auto mb-3 text-accent" />
-                      <p className="text-xs font-bold mb-2 leading-snug">{t.event}</p>
-                      <p className="text-[11px] text-muted-foreground leading-relaxed">{t.desc}</p>
+                    <Card className="p-5 text-center h-full hover:shadow-md transition-shadow" data-testid={`card-trigger-${i}`}>
+                      <TriggerIcon className="h-7 w-7 mx-auto mb-3 text-accent" />
+                      <p className="text-sm font-bold mb-2 leading-snug">{t.event}</p>
+                      <p className="text-xs text-muted-foreground leading-relaxed">{t.desc}</p>
                     </Card>
                   </motion.div>
                 );
@@ -333,14 +531,14 @@ export default function GuardianHawthornAFLW() {
         </div>
       </section>
 
-      <section className="py-14 md:py-20">
+      <section className="py-16 md:py-24">
         <div className="container px-4 md:px-6 max-w-4xl">
           <motion.div {...fadeInUp}>
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-1 h-6 rounded bg-primary" />
-              <h2 className="text-xl font-bold">Who's Protected</h2>
+            <div className="flex items-center gap-3 mb-8">
+              <div className="w-1.5 h-8 rounded bg-primary" />
+              <h2 className="text-2xl md:text-3xl font-bold">Who's Protected</h2>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {cohorts.map((g, i) => {
                 const GroupIcon = g.icon;
                 return (
@@ -351,11 +549,11 @@ export default function GuardianHawthornAFLW() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: i * 0.08 }}
                   >
-                    <Card className="p-5 h-full border-t-[3px] border-t-primary" data-testid={`card-cohort-${i}`}>
-                      <GroupIcon className="h-6 w-6 text-primary mb-3" />
-                      <h3 className="text-sm font-bold mb-1">{g.group}</h3>
-                      <p className="text-xs text-muted-foreground leading-relaxed mb-3">{g.detail}</p>
-                      <Badge variant="secondary" className="text-[10px]">{g.pulse}</Badge>
+                    <Card className="p-6 h-full border-t-[3px] border-t-primary hover:shadow-md transition-shadow" data-testid={`card-cohort-${i}`}>
+                      <GroupIcon className="h-7 w-7 text-primary mb-4" />
+                      <h3 className="text-base font-bold mb-2">{g.group}</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed mb-3">{g.detail}</p>
+                      <Badge variant="secondary" className="text-xs">{g.pulse}</Badge>
                     </Card>
                   </motion.div>
                 );
@@ -365,11 +563,11 @@ export default function GuardianHawthornAFLW() {
         </div>
       </section>
 
-      <section className="py-14 md:py-20 bg-gradient-to-br from-[#0F2B46] via-[#0A1F33] to-[#0F2B46]">
+      <section className="py-16 md:py-24 bg-gradient-to-br from-[#0F2B46] via-[#0A1F33] to-[#0F2B46]">
         <div className="container px-4 md:px-6 max-w-4xl">
           <motion.div {...fadeInUp}>
-            <h2 className="text-primary text-xs font-bold tracking-[2px] uppercase mb-6">How This Is Different</h2>
-            <div className="grid sm:grid-cols-2 gap-5">
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-8">How This Is Different</h2>
+            <div className="grid sm:grid-cols-2 gap-6">
               {principles.map((p, i) => {
                 const PrinIcon = p.icon;
                 return (
@@ -381,9 +579,13 @@ export default function GuardianHawthornAFLW() {
                     transition={{ duration: 0.4, delay: i * 0.08 }}
                     className="flex gap-4 items-start"
                   >
-                    <div className="w-1 min-h-[40px] bg-primary rounded flex-shrink-0 mt-1" />
+                    <div className="flex-shrink-0 mt-1">
+                      <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                        <PrinIcon className="h-5 w-5 text-primary" />
+                      </div>
+                    </div>
                     <div>
-                      <h3 className="text-white text-sm font-bold mb-1">{p.title}</h3>
+                      <h3 className="text-white text-base font-bold mb-2">{p.title}</h3>
                       <p className="text-gray-300 text-sm leading-relaxed">{p.desc}</p>
                     </div>
                   </motion.div>
@@ -394,12 +596,13 @@ export default function GuardianHawthornAFLW() {
         </div>
       </section>
 
-      <section className="py-14 md:py-20 bg-muted/30">
-        <div className="container px-4 md:px-6 max-w-4xl">
+      <section className="py-16 md:py-24 bg-muted/30">
+        <div className="container px-4 md:px-6 max-w-3xl">
           <motion.div {...fadeInUp}>
-            <Card className="p-6 md:p-8 border-l-4 border-l-primary bg-primary/5" data-testid="card-regulatory">
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                <strong className="text-foreground">Regulatory Context:</strong> Victoria's Occupational Health & Safety
+            <Card className="p-8 md:p-10 border-l-4 border-l-primary bg-primary/5" data-testid="card-regulatory">
+              <h3 className="text-lg font-bold mb-4">Regulatory Context</h3>
+              <p className="text-base leading-relaxed text-muted-foreground">
+                Victoria's Occupational Health & Safety
                 (Psychological Health) Regulations 2025 require all organisations to identify, assess, and control psychosocial
                 hazards with the same rigour as physical risks. The Team Health Pulse provides a structured, evidence-based
                 framework for meeting this duty of care — while keeping the focus where it belongs: on the people.
@@ -409,21 +612,21 @@ export default function GuardianHawthornAFLW() {
         </div>
       </section>
 
-      <section className="py-14 md:py-20">
-        <div className="container px-4 md:px-6 max-w-4xl">
+      <section className="py-16 md:py-24">
+        <div className="container px-4 md:px-6 max-w-3xl">
           <motion.div {...fadeInUp}>
-            <Card className="p-6 md:p-8 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 border-primary/20" data-testid="card-investment">
-              <Badge variant="secondary" className="mb-4">Guardian Program Partnership</Badge>
-              <h2 className="text-2xl font-bold mb-4">Investment</h2>
-              <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+            <Card className="p-8 md:p-10 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 border-primary/20" data-testid="card-investment">
+              <Badge variant="secondary" className="mb-6 text-xs tracking-wider">GUARDIAN PROGRAM PARTNERSHIP</Badge>
+              <h2 className="text-2xl md:text-3xl font-bold mb-6">Investment</h2>
+              <p className="text-muted-foreground text-base leading-relaxed mb-8">
                 As a Founding Guardian Partner, Hawthorn receives Everperform's core platform capability at a substantially
                 subsidised rate. This is a purpose-led strategic partnership.
               </p>
-              <div className="flex items-baseline gap-2 mb-6">
-                <span className="text-5xl font-black gradient-text">$10</span>
-                <span className="text-muted-foreground text-sm">per person / per month (~33c per day)</span>
+              <div className="flex items-baseline gap-3 mb-8">
+                <span className="text-5xl md:text-6xl font-black gradient-text">$10</span>
+                <span className="text-muted-foreground text-base">per person / per month (~33c per day)</span>
               </div>
-              <div className="grid sm:grid-cols-2 gap-3 mb-6">
+              <div className="grid sm:grid-cols-2 gap-4 mb-8">
                 {[
                   "Full platform access for AFLW",
                   "Dedicated onboarding and configuration",
@@ -431,13 +634,13 @@ export default function GuardianHawthornAFLW() {
                   "Quarterly wellbeing reviews with EP team",
                   "Seasonal reporting (pre / mid / end)",
                 ].map((item) => (
-                  <div key={item} className="flex items-start gap-2">
-                    <ShieldCheck className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-sm">{item}</span>
+                  <div key={item} className="flex items-start gap-3">
+                    <ShieldCheck className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+                    <span className="text-base">{item}</span>
                   </div>
                 ))}
               </div>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-sm text-muted-foreground leading-relaxed">
                 12-month partnership commitment. Commercial equivalent value: $20–$30 per person per month. The Guardian rate
                 represents a 50–70% subsidy in recognition of the purpose-led nature of this partnership.
               </p>
@@ -446,16 +649,16 @@ export default function GuardianHawthornAFLW() {
         </div>
       </section>
 
-      <section className="py-14 md:py-20 bg-muted/30">
+      <section className="py-16 md:py-24 bg-muted/30">
         <div className="container px-4 md:px-6 max-w-4xl">
-          <motion.div {...fadeInUp} className="text-center mb-10">
-            <h2 className="text-2xl font-bold mb-3">Next Steps</h2>
-            <p className="text-muted-foreground">
+          <motion.div {...fadeInUp} className="text-center mb-12">
+            <h2 className="text-2xl md:text-3xl font-bold mb-4">Next Steps</h2>
+            <p className="text-muted-foreground text-base md:text-lg max-w-xl mx-auto">
               This isn't a pitch to sign today. It's an invitation to explore whether the Guardian Program
               is the right fit for your AFLW family.
             </p>
           </motion.div>
-          <div className="grid md:grid-cols-3 gap-4">
+          <div className="grid md:grid-cols-3 gap-5">
             {[
               {
                 num: "01",
@@ -480,9 +683,9 @@ export default function GuardianHawthornAFLW() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
               >
-                <Card className="p-5 h-full" data-testid={`card-next-${step.num}`}>
-                  <span className="text-primary font-extrabold text-lg">{step.num}</span>
-                  <h3 className="font-bold mt-1 mb-2">{step.title}</h3>
+                <Card className="p-6 md:p-8 h-full hover:shadow-md transition-shadow" data-testid={`card-next-${step.num}`}>
+                  <span className="text-primary font-extrabold text-2xl">{step.num}</span>
+                  <h3 className="font-bold text-lg mt-2 mb-3">{step.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
                 </Card>
               </motion.div>
@@ -491,37 +694,42 @@ export default function GuardianHawthornAFLW() {
         </div>
       </section>
 
-      <section className="py-14 md:py-20 bg-gradient-to-br from-[#0F2B46] via-[#0A1F33] to-[#0F2B46]">
+      <section className="py-16 md:py-24 bg-gradient-to-br from-[#0F2B46] via-[#0A1F33] to-[#0F2B46]">
         <div className="container px-4 md:px-6 max-w-4xl">
           <motion.div {...fadeInUp} className="text-center">
-            <p className="text-primary italic text-lg mb-8">
+            <div className="flex items-center justify-center gap-6 mb-8">
+              <img src={logoIcon} alt="Everperform" className="h-10 w-10 opacity-80" />
+              <img src={hawthornLogo} alt="Hawthorn" className="h-12 w-12 object-contain opacity-80" />
+              <img src={aflwLogo} alt="AFLW" className="h-10 object-contain opacity-80" />
+            </div>
+            <p className="text-primary italic text-lg md:text-xl mb-10 leading-relaxed">
               Behind every performance is a high performing team.<br />
               We're here to watch out for them.
             </p>
-            <div className="grid sm:grid-cols-2 gap-6 max-w-xl mx-auto">
+            <div className="grid sm:grid-cols-2 gap-8 max-w-xl mx-auto">
               <div className="text-center">
-                <p className="text-white font-bold text-sm">Matt Von der Muhll</p>
-                <p className="text-gray-400 text-xs mb-2">Co-CEO | Commercial & Operations</p>
-                <div className="flex items-center justify-center gap-2 text-gray-300 text-xs">
-                  <Phone className="h-3 w-3" />
+                <p className="text-white font-bold text-base">Matt Von der Muhll</p>
+                <p className="text-gray-400 text-sm mb-3">Co-CEO | Commercial & Operations</p>
+                <div className="flex items-center justify-center gap-2 text-gray-300 text-sm">
+                  <Phone className="h-4 w-4" />
                   <span>0419 599 261</span>
                 </div>
-                <div className="flex items-center justify-center gap-2 text-gray-300 text-xs mt-1">
-                  <Mail className="h-3 w-3" />
+                <div className="flex items-center justify-center gap-2 text-gray-300 text-sm mt-1">
+                  <Mail className="h-4 w-4" />
                   <a href="mailto:matt.vondermuhll@everperform.com" className="hover:text-primary transition-colors">
                     matt.vondermuhll@everperform.com
                   </a>
                 </div>
               </div>
               <div className="text-center">
-                <p className="text-white font-bold text-sm">Simon Thomson</p>
-                <p className="text-gray-400 text-xs mb-2">Head of Commercial</p>
-                <div className="flex items-center justify-center gap-2 text-gray-300 text-xs">
-                  <Phone className="h-3 w-3" />
+                <p className="text-white font-bold text-base">Simon Thomson</p>
+                <p className="text-gray-400 text-sm mb-3">Head of Commercial</p>
+                <div className="flex items-center justify-center gap-2 text-gray-300 text-sm">
+                  <Phone className="h-4 w-4" />
                   <span>0409 355 508</span>
                 </div>
-                <div className="flex items-center justify-center gap-2 text-gray-300 text-xs mt-1">
-                  <Mail className="h-3 w-3" />
+                <div className="flex items-center justify-center gap-2 text-gray-300 text-sm mt-1">
+                  <Mail className="h-4 w-4" />
                   <a href="mailto:simon.thomson@everperform.com" className="hover:text-primary transition-colors">
                     simon.thomson@everperform.com
                   </a>
@@ -532,14 +740,15 @@ export default function GuardianHawthornAFLW() {
         </div>
       </section>
 
-      <footer className="border-t border-border/40 py-6">
+      <footer className="border-t border-border/40 py-8">
         <div className="container px-4 md:px-6 text-center">
-          <div className="flex justify-center items-center gap-3 mb-2">
+          <div className="flex justify-center items-center gap-4 mb-3">
+            <img src={logoIcon} alt="Everperform" className="h-6 w-6" />
             <span className="text-sm font-bold tracking-[2px]">EVERPERFORM</span>
             <span className="text-muted-foreground text-sm">|</span>
             <span className="text-sm text-primary italic">The Guardian Program</span>
           </div>
-          <p className="text-xs text-muted-foreground">Protecting Those Who Protect Us</p>
+          <p className="text-sm text-muted-foreground">Protecting Those Who Protect Us</p>
           <p className="text-xs text-muted-foreground mt-1">everperform.com</p>
         </div>
       </footer>
