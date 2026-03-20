@@ -322,7 +322,7 @@ export default function GuardianHawthornAFLW() {
               Behind every performance is a person. We're watching out for them.
             </p>
 
-            <div className="flex flex-wrap justify-center gap-8 md:gap-12 mt-10">
+            <div className="grid grid-cols-3 gap-4 md:gap-6 mt-10 max-w-2xl mx-auto">
               {[
                 { val: "< 60 sec", label: "Per pulse response" },
                 { val: "Real-time", label: "Wellbeing visibility" },
@@ -333,10 +333,11 @@ export default function GuardianHawthornAFLW() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.6 + i * 0.15, duration: 0.5 }}
-                  className="text-center"
                 >
-                  <p className="text-2xl md:text-3xl font-bold text-white">{stat.val}</p>
-                  <p className="text-xs md:text-sm text-gray-400 mt-1">{stat.label}</p>
+                  <Card className="p-4 md:p-6 text-center bg-white/5 border-white/10 backdrop-blur-sm" data-testid={`card-stat-${i}`}>
+                    <p className="text-xl md:text-3xl font-bold text-white">{stat.val}</p>
+                    <p className="text-[10px] md:text-sm text-gray-400 mt-1">{stat.label}</p>
+                  </Card>
                 </motion.div>
               ))}
             </div>
