@@ -685,7 +685,7 @@ export default function GuardianHawthornAFLW() {
         <div className="container px-4 md:px-6 max-w-4xl">
           <motion.div {...fadeInUp} className="text-center">
             <div className="flex items-center justify-center gap-6 mb-8">
-              <img src={logoIcon} alt="Everperform" className="h-10 w-10 opacity-80" />
+              <img src={logoIcon} alt="Everperform" className="h-14 object-contain opacity-80" />
               <img src={hawthornLogo} alt="Hawthorn" className="h-12 w-12 object-contain opacity-80" />
               <img src={aflwLogo} alt="AFLW" className="h-10 object-contain opacity-80" />
             </div>
@@ -729,7 +729,7 @@ export default function GuardianHawthornAFLW() {
       <footer className="border-t border-border/40 py-8">
         <div className="container px-4 md:px-6 text-center">
           <div className="flex justify-center items-center gap-4 mb-3">
-            <img src={logoIcon} alt="Everperform" className="h-6 w-6" />
+            <img src={logoIcon} alt="Everperform" className="h-8 object-contain" />
             <span className="text-sm font-bold tracking-[2px]">EVERPERFORM</span>
             <span className="text-muted-foreground text-sm">|</span>
             <span className="text-sm text-primary italic">The Guardian Program</span>
