@@ -26,7 +26,7 @@ import {
   Phone,
 } from "lucide-react";
 import { usePageMeta } from "@/hooks/use-page-meta";
-import logoIcon from "@assets/image_1770743595788.png";
+import logoIcon from "@assets/Everperform_Large_Circle_(Purple_&_Transparent)_1773980646544.png";
 import hawthornLogo from "@assets/Hawthorn-football-club-brand.svg_1773977349873.png";
 import aflwLogo from "@assets/aflw-logo-600x651_1773977349872.png";
 
