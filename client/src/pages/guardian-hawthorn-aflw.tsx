@@ -125,8 +125,8 @@ const principles = [
 
 function OrbitingLoop({ activeStep, onStepClick }: { activeStep: number | null; onStepClick: (i: number) => void }) {
   return (
-    <div className="py-8 md:py-10">
-      <div className="relative w-[min(420px,calc(100vw-3rem))] h-[min(420px,calc(100vw-3rem))] md:w-[520px] md:h-[520px] mx-auto" role="group" aria-label="Continuous Wellbeing Loop - 6 interactive steps">
+    <div className="py-8 md:py-10 px-16 md:px-20">
+      <div className="relative w-[min(360px,calc(100vw-10rem))] h-[min(360px,calc(100vw-10rem))] md:w-[480px] md:h-[480px] mx-auto" role="group" aria-label="Continuous Wellbeing Loop - 6 interactive steps">
 
         <svg className="absolute inset-0 w-full h-full" viewBox="0 0 520 520" fill="none">
           <circle cx="260" cy="260" r="210" stroke="url(#orbitGrad)" strokeWidth="2" strokeDasharray="8 6" opacity="0.3" />
@@ -166,7 +166,16 @@ function OrbitingLoop({ activeStep, onStepClick }: { activeStep: number | null; 
           const y = 50 + radius * Math.sin(angle);
           const StepIcon = step.icon;
           const isActive = activeStep === i;
-          const labelAbove = angleDeg > 0 && angleDeg < 180;
+
+          const labelStyles: Record<number, { pos: React.CSSProperties; align: string }> = {
+            0: { pos: { bottom: "100%", left: "50%", transform: "translateX(-50%)", marginBottom: 6 }, align: "items-center" },
+            1: { pos: { top: "50%", left: "100%", transform: "translateY(-50%)", marginLeft: 8 }, align: "items-start" },
+            2: { pos: { top: "50%", left: "100%", transform: "translateY(-50%)", marginLeft: 8 }, align: "items-start" },
+            3: { pos: { top: "100%", left: "50%", transform: "translateX(-50%)", marginTop: 6 }, align: "items-center" },
+            4: { pos: { top: "50%", right: "100%", transform: "translateY(-50%)", marginRight: 8 }, align: "items-end" },
+            5: { pos: { top: "50%", right: "100%", transform: "translateY(-50%)", marginRight: 8 }, align: "items-end" },
+          };
+          const label = labelStyles[i];
 
           return (
             <motion.button
@@ -206,11 +215,8 @@ function OrbitingLoop({ activeStep, onStepClick }: { activeStep: number | null; 
                 />
               </div>
               <div
-                className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center"
-                style={labelAbove
-                  ? { bottom: "100%", marginBottom: 6 }
-                  : { top: "100%", marginTop: 6 }
-                }
+                className={`absolute flex flex-col ${label.align}`}
+                style={label.pos}
               >
                 <span
                   className="text-[11px] md:text-xs font-bold tracking-wide whitespace-nowrap"
