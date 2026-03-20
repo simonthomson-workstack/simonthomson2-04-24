@@ -85,7 +85,7 @@ function Router() {
         <Route path="/collateral/sales-deck" component={CollateralSalesDeck} />
         <Route path="/collateral/pitch-deck" component={CollateralPitchDeck} />
         <Route path="/collateral/capability-statement" component={CollateralCapabilityStatement} />
-        <Route path="/partners/forvismazars" component={PartnersForvisMazars} /
+        <Route path="/partners/forvismazars" component={PartnersForvisMazars} />
         <Route path="/partners/howden" component={PartnersHowden} />
         <Route path="/partners/GPHR" component={PartnersGPHR} />
         <Route path="/partners/gphr" component={PartnersGPHR} />
