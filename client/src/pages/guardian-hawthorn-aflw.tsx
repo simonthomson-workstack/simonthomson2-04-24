@@ -147,7 +147,7 @@ export default function GuardianHawthornAFLW() {
           </Link>
           <div className="flex items-center gap-3">
             <img src={hawthornLogo} alt="Hawthorn Football Club" className="h-10 w-10 object-contain" />
-            <img src={aflwLogo} alt="AFLW" className="h-8 object-contain" />
+            <img src={aflwLogo} alt="AFLW" className="h-10 object-contain" />
           </div>
         </div>
       </header>
