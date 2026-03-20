@@ -282,7 +282,6 @@ export default function GuardianHawthornAFLW() {
           </div>
         </div>
       </header>
-
       <section className="relative overflow-hidden bg-gradient-to-br from-[#0F2B46] via-[#0A1F33] to-[#0F2B46] py-20 md:py-28">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/8 rounded-full blur-[120px]" />
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-accent/8 rounded-full blur-[100px]" />
@@ -358,7 +357,6 @@ export default function GuardianHawthornAFLW() {
           </motion.div>
         </div>
       </section>
-
       <section className="py-16 md:py-24">
         <div className="container px-4 md:px-6 max-w-3xl">
           <motion.div {...fadeInUp}>
@@ -378,8 +376,7 @@ export default function GuardianHawthornAFLW() {
           </motion.div>
         </div>
       </section>
-
-      <section className="py-16 md:py-24 bg-gradient-to-b from-background via-muted/20 to-background">
+      <section className="py-16 md:py-24 bg-gradient-to-b from-background via-muted/20 to-background pt-[69px] pb-[69px]">
         <div className="container px-4 md:px-6 max-w-5xl">
           <motion.div {...fadeInUp} className="text-center mb-12">
             <Badge variant="secondary" className="mb-4 text-xs tracking-wider" data-testid="badge-loop">CONTINUOUS WELLBEING LOOP</Badge>
@@ -506,7 +503,6 @@ export default function GuardianHawthornAFLW() {
           </motion.div>
         </div>
       </section>
-
       <section className="py-16 md:py-24 bg-muted/30">
         <div className="container px-4 md:px-6 max-w-4xl">
           <motion.div {...fadeInUp}>
@@ -541,7 +537,6 @@ export default function GuardianHawthornAFLW() {
           </motion.div>
         </div>
       </section>
-
       <section className="py-16 md:py-24">
         <div className="container px-4 md:px-6 max-w-4xl">
           <motion.div {...fadeInUp}>
@@ -573,7 +568,6 @@ export default function GuardianHawthornAFLW() {
           </motion.div>
         </div>
       </section>
-
       <section className="py-16 md:py-24 bg-gradient-to-br from-[#0F2B46] via-[#0A1F33] to-[#0F2B46]">
         <div className="container px-4 md:px-6 max-w-4xl">
           <motion.div {...fadeInUp}>
@@ -606,7 +600,6 @@ export default function GuardianHawthornAFLW() {
           </motion.div>
         </div>
       </section>
-
       <section className="py-16 md:py-24 bg-muted/30">
         <div className="container px-4 md:px-6 max-w-3xl">
           <motion.div {...fadeInUp}>
@@ -622,7 +615,6 @@ export default function GuardianHawthornAFLW() {
           </motion.div>
         </div>
       </section>
-
       <section className="py-16 md:py-24">
         <div className="container px-4 md:px-6 max-w-3xl">
           <motion.div {...fadeInUp}>
@@ -659,7 +651,6 @@ export default function GuardianHawthornAFLW() {
           </motion.div>
         </div>
       </section>
-
       <section className="py-16 md:py-24 bg-muted/30">
         <div className="container px-4 md:px-6 max-w-4xl">
           <motion.div {...fadeInUp} className="text-center mb-12">
@@ -704,7 +695,6 @@ export default function GuardianHawthornAFLW() {
           </div>
         </div>
       </section>
-
       <section className="py-16 md:py-24 bg-gradient-to-br from-[#0F2B46] via-[#0A1F33] to-[#0F2B46]">
         <div className="container px-4 md:px-6 max-w-4xl">
           <motion.div {...fadeInUp} className="text-center">
@@ -750,7 +740,6 @@ export default function GuardianHawthornAFLW() {
           </motion.div>
         </div>
       </section>
-
       <footer className="border-t border-border/40 py-8">
         <div className="container px-4 md:px-6 text-center">
           <div className="flex justify-center items-center gap-4 mb-3">
