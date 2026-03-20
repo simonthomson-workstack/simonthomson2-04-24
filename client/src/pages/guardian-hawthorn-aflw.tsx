@@ -144,7 +144,13 @@ function OrbitingLoop({ activeStep, onStepClick }: { activeStep: number | null; 
         role="group"
         aria-label="Continuous Wellbeing Loop - 6 interactive steps"
       >
-        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 400 400" fill="none">
+        <motion.svg
+          className="absolute inset-0 w-full h-full"
+          viewBox="0 0 400 400"
+          fill="none"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+        >
           <circle cx="200" cy="200" r="130" stroke="url(#orbitGrad)" strokeWidth="1.5" strokeDasharray="8 5" opacity="0.35" />
           <defs>
             <linearGradient id="orbitGrad" x1="0" y1="0" x2="400" y2="400">
@@ -152,7 +158,7 @@ function OrbitingLoop({ activeStep, onStepClick }: { activeStep: number | null; 
               <stop offset="100%" stopColor="#1DB4A2" />
             </linearGradient>
           </defs>
-        </svg>
+        </motion.svg>
 
         <div className="absolute inset-0 flex items-center justify-center">
           <motion.div
