@@ -125,100 +125,110 @@ const principles = [
 
 function OrbitingLoop({ activeStep, onStepClick }: { activeStep: number | null; onStepClick: (i: number) => void }) {
   return (
-    <div className="relative w-[min(420px,calc(100vw-3rem))] h-[min(420px,calc(100vw-3rem))] md:w-[520px] md:h-[520px] mx-auto" role="group" aria-label="Continuous Wellbeing Loop - 6 interactive steps">
+    <div className="py-8 md:py-10">
+      <div className="relative w-[min(420px,calc(100vw-3rem))] h-[min(420px,calc(100vw-3rem))] md:w-[520px] md:h-[520px] mx-auto" role="group" aria-label="Continuous Wellbeing Loop - 6 interactive steps">
 
-      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 520 520" fill="none">
-        <circle cx="260" cy="260" r="210" stroke="url(#orbitGrad)" strokeWidth="2" strokeDasharray="8 6" opacity="0.3" />
-        <defs>
-          <linearGradient id="orbitGrad" x1="0" y1="0" x2="520" y2="520">
-            <stop offset="0%" stopColor="#6C47FF" />
-            <stop offset="100%" stopColor="#1DB4A2" />
-          </linearGradient>
-        </defs>
-      </svg>
+        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 520 520" fill="none">
+          <circle cx="260" cy="260" r="210" stroke="url(#orbitGrad)" strokeWidth="2" strokeDasharray="8 6" opacity="0.3" />
+          <defs>
+            <linearGradient id="orbitGrad" x1="0" y1="0" x2="520" y2="520">
+              <stop offset="0%" stopColor="#6C47FF" />
+              <stop offset="100%" stopColor="#1DB4A2" />
+            </linearGradient>
+          </defs>
+        </svg>
 
-      <div className="absolute inset-0 flex items-center justify-center">
-        <motion.div
-          className="w-36 h-36 md:w-44 md:h-44 rounded-full bg-white flex flex-col items-center justify-center shadow-xl z-10 border border-gray-100"
-          style={{ boxShadow: "0 4px 30px rgba(108, 71, 255, 0.12), 0 0 60px rgba(29, 180, 162, 0.06)" }}
-          animate={{ scale: [1, 1.02, 1] }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        >
+        <div className="absolute inset-0 flex items-center justify-center">
           <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-            className="mb-1"
+            className="w-36 h-36 md:w-44 md:h-44 rounded-full bg-white flex flex-col items-center justify-center shadow-xl z-10 border border-gray-100"
+            style={{ boxShadow: "0 4px 30px rgba(108, 71, 255, 0.12), 0 0 60px rgba(29, 180, 162, 0.06)" }}
+            animate={{ scale: [1, 1.02, 1] }}
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
           >
-            <RefreshCw className="h-6 w-6 md:h-7 md:w-7 text-primary" />
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+              className="mb-1"
+            >
+              <RefreshCw className="h-6 w-6 md:h-7 md:w-7 text-primary" />
+            </motion.div>
+            <span className="text-[10px] md:text-xs text-primary font-bold tracking-[2px] uppercase">Continuous</span>
+            <span className="text-xl md:text-2xl font-extrabold text-gray-900 leading-tight">Wellbeing</span>
+            <span className="text-xl md:text-2xl font-extrabold text-primary leading-tight">Loop</span>
           </motion.div>
-          <span className="text-[10px] md:text-xs text-primary font-bold tracking-[2px] uppercase">Continuous</span>
-          <span className="text-xl md:text-2xl font-extrabold text-gray-900 leading-tight">Wellbeing</span>
-          <span className="text-xl md:text-2xl font-extrabold text-primary leading-tight">Loop</span>
-        </motion.div>
-      </div>
+        </div>
 
-      {steps.map((step, i) => {
-        const angle = (i * 60 - 90) * (Math.PI / 180);
-        const radius = 40.4;
-        const x = 50 + radius * Math.cos(angle);
-        const y = 50 + radius * Math.sin(angle);
-        const StepIcon = step.icon;
-        const isActive = activeStep === i;
+        {steps.map((step, i) => {
+          const angleDeg = i * 60 - 90;
+          const angle = angleDeg * (Math.PI / 180);
+          const radius = 40.4;
+          const x = 50 + radius * Math.cos(angle);
+          const y = 50 + radius * Math.sin(angle);
+          const StepIcon = step.icon;
+          const isActive = activeStep === i;
+          const labelAbove = angleDeg > 0 && angleDeg < 180;
 
-        return (
-          <motion.button
-            key={step.num}
-            aria-pressed={isActive}
-            aria-label={`Step ${step.num}: ${step.title} - ${step.label}`}
-            className="absolute flex flex-col items-center cursor-pointer z-20"
-            style={{
-              left: `${x}%`,
-              top: `${y}%`,
-              transform: "translate(-50%, -50%)",
-            }}
-            initial={{ opacity: 0, scale: 0 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: i * 0.1 }}
-            onClick={() => onStepClick(i)}
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            data-testid={`orbit-step-${step.num}`}
-          >
-            <div
-              className="rounded-full flex items-center justify-center border-2 transition-all duration-300"
+          return (
+            <motion.button
+              key={step.num}
+              aria-pressed={isActive}
+              aria-label={`Step ${step.num}: ${step.title} - ${step.label}`}
+              className="absolute cursor-pointer z-20"
               style={{
-                background: "white",
-                borderColor: isActive ? step.color : "rgba(229, 231, 235, 1)",
-                boxShadow: isActive
-                  ? `0 4px 16px ${step.color}30, 0 0 0 4px ${step.color}10`
-                  : "0 2px 8px rgba(0,0,0,0.06)",
+                left: `${x}%`,
+                top: `${y}%`,
+                transform: "translate(-50%, -50%)",
                 width: 64,
                 height: 64,
               }}
+              initial={{ opacity: 0, scale: 0 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: i * 0.1 }}
+              onClick={() => onStepClick(i)}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+              data-testid={`orbit-step-${step.num}`}
             >
-              <StepIcon
-                className="h-6 w-6 md:h-7 md:w-7"
-                style={{ color: step.color }}
-              />
-            </div>
-            <div className="flex flex-col items-center mt-1.5">
-              <span
-                className="text-[11px] md:text-xs font-bold tracking-wide whitespace-nowrap"
-                style={{ color: isActive ? step.color : "rgba(107, 114, 128, 1)" }}
+              <div
+                className="rounded-full flex items-center justify-center border-2 transition-all duration-300 w-full h-full"
+                style={{
+                  background: "white",
+                  borderColor: isActive ? step.color : "rgba(229, 231, 235, 1)",
+                  boxShadow: isActive
+                    ? `0 4px 16px ${step.color}30, 0 0 0 4px ${step.color}10`
+                    : "0 2px 8px rgba(0,0,0,0.06)",
+                }}
               >
-                {step.label}
-              </span>
-              <span
-                className="text-[10px] md:text-[11px] font-medium whitespace-nowrap"
-                style={{ color: isActive ? "rgba(55, 65, 81, 1)" : "rgba(156, 163, 175, 1)" }}
+                <StepIcon
+                  className="h-6 w-6 md:h-7 md:w-7"
+                  style={{ color: step.color }}
+                />
+              </div>
+              <div
+                className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center"
+                style={labelAbove
+                  ? { bottom: "100%", marginBottom: 6 }
+                  : { top: "100%", marginTop: 6 }
+                }
               >
-                {step.title}
-              </span>
-            </div>
-          </motion.button>
-        );
-      })}
+                <span
+                  className="text-[11px] md:text-xs font-bold tracking-wide whitespace-nowrap"
+                  style={{ color: isActive ? step.color : "rgba(107, 114, 128, 1)" }}
+                >
+                  {step.label}
+                </span>
+                <span
+                  className="text-[10px] md:text-[11px] font-medium whitespace-nowrap"
+                  style={{ color: isActive ? "rgba(55, 65, 81, 1)" : "rgba(156, 163, 175, 1)" }}
+                >
+                  {step.title}
+                </span>
+              </div>
+            </motion.button>
+          );
+        })}
+      </div>
     </div>
   );
 }
