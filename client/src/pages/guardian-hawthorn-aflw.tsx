@@ -339,8 +339,9 @@ export default function GuardianHawthornAFLW() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.6 + i * 0.15, duration: 0.5 }}
+                  className="flex"
                 >
-                  <Card className="p-4 md:p-6 text-center bg-white/5 border-white/10 backdrop-blur-sm" data-testid={`card-stat-${i}`}>
+                  <Card className="p-4 md:p-6 text-center bg-white/5 border-white/10 backdrop-blur-sm flex flex-col items-center justify-center w-full aspect-[4/3]" data-testid={`card-stat-${i}`}>
                     <p className="text-xl md:text-3xl font-bold text-white">{stat.val}</p>
                     <p className="text-[10px] md:text-sm text-gray-400 mt-1">{stat.label}</p>
                   </Card>
