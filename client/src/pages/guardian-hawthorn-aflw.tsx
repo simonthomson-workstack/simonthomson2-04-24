@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import logoIcon from "@assets/Everperform_Large_Circle_(Purple_&_Transparent)_1773980646544.png";
+import logoHorizontal from "@assets/Everperform_Logo_-_Transparent_Background_HQ_1773981505415.png";
 import hawthornLogo from "@assets/Hawthorn-football-club-brand.svg_1773977349873.png";
 import aflwLogo from "@assets/aflw-logo-600x651_1773977349872.png";
 
@@ -123,20 +124,6 @@ const principles = [
 ];
 
 function OrbitingLoop({ activeStep, onStepClick }: { activeStep: number | null; onStepClick: (i: number) => void }) {
-  const [pulseIndex, setPulseIndex] = useState(0);
-
-  useEffect(() => {
-    if (activeStep !== null) return;
-    const interval = setInterval(() => {
-      setPulseIndex((prev) => (prev + 1) % 6);
-    }, 2000);
-    return () => clearInterval(interval);
-  }, [activeStep]);
-
-  const travelIdx = activeStep !== null ? activeStep : pulseIndex;
-
-  const orbitAngle = (travelIdx * 60 - 90);
-
   return (
     <div className="relative w-[min(420px,calc(100vw-3rem))] h-[min(420px,calc(100vw-3rem))] md:w-[520px] md:h-[520px] mx-auto" role="group" aria-label="Continuous Wellbeing Loop - 6 interactive steps">
 
@@ -149,22 +136,6 @@ function OrbitingLoop({ activeStep, onStepClick }: { activeStep: number | null; 
           </linearGradient>
         </defs>
       </svg>
-
-      <motion.div
-        className="absolute z-30"
-        style={{
-          width: 14,
-          height: 14,
-          borderRadius: "50%",
-          background: "linear-gradient(135deg, #6C47FF, #1DB4A2)",
-          boxShadow: "0 0 12px rgba(108,71,255,0.5), 0 0 24px rgba(29,180,162,0.3)",
-        }}
-        animate={{
-          left: `${50 + 40.4 * Math.cos(orbitAngle * Math.PI / 180)}%`,
-          top: `${50 + 40.4 * Math.sin(orbitAngle * Math.PI / 180)}%`,
-        }}
-        transition={{ duration: 0.8, ease: "easeInOut" }}
-      />
 
       <div className="absolute inset-0 flex items-center justify-center">
         <motion.div
@@ -192,7 +163,6 @@ function OrbitingLoop({ activeStep, onStepClick }: { activeStep: number | null; 
         const x = 50 + radius * Math.cos(angle);
         const y = 50 + radius * Math.sin(angle);
         const StepIcon = step.icon;
-        const isPassed = travelIdx === i;
         const isActive = activeStep === i;
 
         return (
@@ -215,37 +185,33 @@ function OrbitingLoop({ activeStep, onStepClick }: { activeStep: number | null; 
             whileTap={{ scale: 0.95 }}
             data-testid={`orbit-step-${step.num}`}
           >
-            <motion.div
-              className="rounded-full flex items-center justify-center border-2"
+            <div
+              className="rounded-full flex items-center justify-center border-2 transition-all duration-300"
               style={{
                 background: "white",
-                borderColor: isPassed || isActive ? step.color : "rgba(229, 231, 235, 1)",
-                boxShadow: isPassed || isActive
+                borderColor: isActive ? step.color : "rgba(229, 231, 235, 1)",
+                boxShadow: isActive
                   ? `0 4px 16px ${step.color}30, 0 0 0 4px ${step.color}10`
                   : "0 2px 8px rgba(0,0,0,0.06)",
                 width: 64,
                 height: 64,
               }}
-              animate={{
-                scale: isPassed ? [1, 1.25, 1] : 1,
-              }}
-              transition={{ duration: 0.8, ease: "easeInOut" }}
             >
               <StepIcon
                 className="h-6 w-6 md:h-7 md:w-7"
                 style={{ color: step.color }}
               />
-            </motion.div>
+            </div>
             <div className="flex flex-col items-center mt-1.5">
               <span
                 className="text-[11px] md:text-xs font-bold tracking-wide whitespace-nowrap"
-                style={{ color: isPassed || isActive ? step.color : "rgba(107, 114, 128, 1)" }}
+                style={{ color: isActive ? step.color : "rgba(107, 114, 128, 1)" }}
               >
                 {step.label}
               </span>
               <span
                 className="text-[10px] md:text-[11px] font-medium whitespace-nowrap"
-                style={{ color: isPassed || isActive ? "rgba(55, 65, 81, 1)" : "rgba(156, 163, 175, 1)" }}
+                style={{ color: isActive ? "rgba(55, 65, 81, 1)" : "rgba(156, 163, 175, 1)" }}
               >
                 {step.title}
               </span>
@@ -271,9 +237,8 @@ export default function GuardianHawthornAFLW() {
       <header className="border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
         <div className="container flex h-16 items-center justify-between px-4 md:px-6">
           <Link href="/">
-            <div className="flex items-center gap-2 cursor-pointer" data-testid="link-home-logo">
-              <img src={logoIcon} alt="Everperform" className="h-8 w-8" />
-              <span className="font-bold text-lg">Everperform</span>
+            <div className="flex items-center cursor-pointer" data-testid="link-home-logo">
+              <img src={logoHorizontal} alt="Everperform" className="h-8 object-contain" />
             </div>
           </Link>
           <div className="flex items-center gap-4">
