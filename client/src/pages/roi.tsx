@@ -666,14 +666,16 @@ export default function ROIPage() {
                       document.getElementById(`pillar-${pillar.id}`)?.scrollIntoView({ behavior: "smooth" });
                     }}
                   >
-                    <div className={`bg-gradient-to-br ${pillar.color} rounded-xl p-4 text-center hover:scale-105 transition-transform duration-300 h-full`}>
-                      <div className="text-[10px] uppercase tracking-[2px] text-white/40 font-bold mb-1">
-                        Dimension {pillar.pillarNum}
+                    <div className={`bg-gradient-to-br ${pillar.color} rounded-xl p-4 text-center hover:scale-105 transition-transform duration-300 h-full flex flex-col justify-between`}>
+                      <div>
+                        <div className="text-[10px] uppercase tracking-[2px] text-white/40 font-bold mb-1">
+                          Dimension {pillar.pillarNum}
+                        </div>
+                        <div className="text-xl md:text-2xl font-black text-white mb-1">
+                          {pillar.roiValue}
+                        </div>
                       </div>
-                      <div className="text-xl md:text-2xl font-black text-white mb-1">
-                        {pillar.roiValue}
-                      </div>
-                      <div className="text-[11px] text-white/70 font-medium leading-tight">
+                      <div className="text-[11px] text-white/70 font-medium leading-tight mt-auto">
                         {pillar.title}
                       </div>
                     </div>
