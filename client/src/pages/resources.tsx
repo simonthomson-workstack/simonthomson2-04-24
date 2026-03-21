@@ -24,6 +24,20 @@ import { useState, useEffect, useRef } from "react";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { apiRequest } from "@/lib/queryClient";
 import placeholderImage from "@assets/image_1771553831984.png";
+import imgEngagement from "@assets/stock_images/engagement_workplace.jpg";
+import imgPerformance from "@assets/stock_images/performance_analytics.jpg";
+import imgWellbeing from "@assets/stock_images/wellbeing_mental_health.jpg";
+import imgCompliance from "@assets/stock_images/compliance_regulation.jpg";
+import imgLeadership from "@assets/stock_images/leadership_strategy.jpg";
+import imgSafety from "@assets/stock_images/workplace_safety.jpg";
+import imgGovernment from "@assets/stock_images/government_policy.jpg";
+import imgBurnout from "@assets/stock_images/burnout_stress.jpg";
+import imgTeam from "@assets/stock_images/team_collaboration.jpg";
+import imgFeedback from "@assets/stock_images/feedback_coaching.jpg";
+import imgResearch from "@assets/stock_images/research_study.jpg";
+import imgRetention from "@assets/stock_images/employee_retention.jpg";
+import imgRisk from "@assets/stock_images/risk_management.jpg";
+import imgCulture from "@assets/stock_images/workplace_culture.jpg";
 
 type ResourceCategory = "performance" | "wellbeing" | "compliance" | "policy";
 type ResourceType = "article" | "research" | "legislation" | "guide" | "government";
@@ -1651,17 +1665,50 @@ function useOgImages(resources: Resource[]) {
   return images;
 }
 
+function getFallbackImage(resource: Resource): string {
+  const tags = resource.tags;
+  const cat = resource.category;
+  const type = resource.type;
+
+  if (tags.includes("Burnout") || tags.includes("Stress")) return imgBurnout;
+  if (tags.includes("Psychological Safety")) return imgTeam;
+  if (tags.includes("Mental Health") || tags.includes("Employee Wellness")) return imgWellbeing;
+  if (tags.includes("Work-Life Balance")) return imgRetention;
+  if (tags.includes("Feedback") || tags.includes("Reviews")) return imgFeedback;
+  if (tags.includes("Leadership")) return imgLeadership;
+  if (tags.includes("Engagement")) return imgEngagement;
+  if (tags.includes("Retention")) return imgRetention;
+  if (tags.includes("Goals") || tags.includes("Productivity")) return imgPerformance;
+  if (tags.includes("Analytics")) return imgPerformance;
+  if (tags.includes("Safety") || tags.includes("WHS")) return imgSafety;
+  if (tags.includes("Psychosocial Risk") || tags.includes("Risk Management")) return imgRisk;
+  if (tags.includes("Compliance") || tags.includes("Regulations") || tags.includes("ISO Standards")) return imgCompliance;
+  if (tags.includes("Legislation") || tags.includes("Government") || tags.includes("Policy")) return imgGovernment;
+  if (tags.includes("HR Trends")) return imgCulture;
+  if (tags.includes("Research")) return imgResearch;
+
+  if (type === "legislation" || type === "government") return imgGovernment;
+  if (type === "research") return imgResearch;
+
+  if (cat === "wellbeing") return imgWellbeing;
+  if (cat === "compliance") return imgCompliance;
+  if (cat === "policy") return imgGovernment;
+  if (cat === "performance") return imgPerformance;
+
+  return placeholderImage;
+}
+
 function ResourceCard({ resource, ogImage }: { resource: Resource; ogImage?: string | null }) {
   const [imgError, setImgError] = useState(false);
   const hasOgImage = ogImage && !imgError;
-  const placeholderSrc = placeholderImage;
+  const fallbackSrc = getFallbackImage(resource);
 
   return (
     <a href={resource.url} target="_blank" rel="noopener noreferrer">
       <Card className="h-full flex flex-col hover-elevate shadow-soft transition-default overflow-hidden" data-testid={`resource-${resource.id}`}>
         <div className="w-full h-40 bg-muted/30 overflow-hidden flex-shrink-0">
           <img
-            src={hasOgImage ? ogImage : placeholderSrc}
+            src={hasOgImage ? ogImage : fallbackSrc}
             alt=""
             className="w-full h-full object-cover"
             loading="lazy"
