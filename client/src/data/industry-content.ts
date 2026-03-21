@@ -318,7 +318,7 @@ export const industries: Record<string, IndustryContent> = {
     problemStats: [
       { value: "#1", label: "Sector for mental health claims in Australia", source: "Safe Work Australia" },
       { value: "$2.2B", label: "Total mental health claims cost nationally", source: "Safe Work Australia 2024" },
-      { value: "9% → 13%", label: "Growth in mental injury claims in Victoria", source: "WorkSafe Victoria" },
+      { value: "13%", label: "Growth in mental injury claims in Victoria", source: "WorkSafe Victoria" },
       { value: "70%", label: "Of engagement variance from the direct manager", source: "Gallup" },
     ],
 

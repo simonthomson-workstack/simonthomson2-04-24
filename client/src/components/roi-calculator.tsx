@@ -349,7 +349,7 @@ export function ROICalculator() {
           className="text-center mb-10"
         >
           <Badge variant="secondary" className="mb-4">
-            ROI
+            ROI – Engagement & Retention
           </Badge>
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             <span className="text-primary">Problem:</span> the cost of
@@ -877,6 +877,21 @@ export function ROICalculator() {
             </motion.div>
           </div>
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true }}
+          className="text-center mt-10"
+        >
+          <Button asChild variant="outline" size="lg" data-testid="link-see-full-roi">
+            <Link href="/roi">
+              See Full ROI Business Case
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
+        </motion.div>
       </div>
     </section>
   );
