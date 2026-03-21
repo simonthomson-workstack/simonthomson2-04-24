@@ -142,7 +142,13 @@ export default function IndustryPageTemplate({ content }: { content: IndustryCon
                   className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6 leading-[1.08] tracking-tight"
                   data-testid="text-hero-headline"
                 >
-                  {content.heroHeadline}
+                  {content.heroHeadline.split(/(your)/i).map((part, i) =>
+                    part.toLowerCase() === "your" ? (
+                      <span key={i} className="text-shimmer-white">{part}</span>
+                    ) : (
+                      <span key={i}>{part}</span>
+                    )
+                  )}
                 </h1>
 
                 <p className="text-lg md:text-xl text-gray-300 mb-3 leading-relaxed max-w-2xl lg:max-w-none">
