@@ -10,6 +10,12 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import legalImage from "@assets/stock_images/legal_industry.jpg";
+import engineeringImage from "@assets/stock_images/engineering_industry.jpg";
+import healthImage from "@assets/stock_images/health_industry.jpg";
+import constructionImage from "@assets/ricardo-gomez-angel-2qePAVRbGcc-unsplash_1774075312980.jpg";
+import accountingImage from "@assets/stock_images/accounting_industry.jpg";
+
 export interface IndustryStatBlock {
   value: string;
   label: string;
@@ -34,6 +40,7 @@ export interface IndustryContent {
   accentColorLight: string;
   accentGradient: string;
   heroIcon: LucideIcon;
+  heroImage?: string;
 
   problemTitle: string;
   problemNarrative: string;
@@ -79,6 +86,7 @@ export const industries: Record<string, IndustryContent> = {
     accentColorLight: "#8144EC",
     accentGradient: "from-[#1B2A4A] via-[#1B073C] to-[#1B2A4A]",
     heroIcon: Scale,
+    heroImage: legalImage,
 
     problemTitle: "The legal profession is under unprecedented pressure",
     problemNarrative: "Legal professionals have the highest occupational depression prevalence of any profession in Australia. High-pressure billing targets, adversarial work, emotional labour, long hours, and partnership track pressure create acute psychosocial hazard exposure. Junior lawyers and graduates face particularly high burnout and attrition rates. Managing partners face dual pressure: maintain profitability while meeting duty of care obligations.",
@@ -187,6 +195,7 @@ export const industries: Record<string, IndustryContent> = {
     accentColorLight: "#23C197",
     accentGradient: "from-[#1B2A4A] via-[#0F1B33] to-[#1B2A4A]",
     heroIcon: Compass,
+    heroImage: engineeringImage,
 
     problemTitle: "Engineering firms face a hidden structural risk",
     problemNarrative: "Engineering firms are inherently data-native — you understand measurement, systems thinking, and evidence-based decision making. Yet when it comes to your most important variable — your people — most firms are flying blind. High-pressure project environments, tight deadlines, matrix management complexity, and the site-vs-office divide create uneven workload distribution and psychosocial hazard exposure.",
@@ -293,6 +302,7 @@ export const industries: Record<string, IndustryContent> = {
     accentColorLight: "#8144EC",
     accentGradient: "from-[#0F2B2B] via-[#1B073C] to-[#0F2B2B]",
     heroIcon: Stethoscope,
+    heroImage: healthImage,
 
     problemTitle: "Healthcare leads Australia in workforce mental health claims",
     problemNarrative: "Healthcare and Social Assistance is the #1 sector for mental health claims volume in Australia. Compassion fatigue, emotional labour, shift work, understaffing, and exposure to traumatic events create extreme psychosocial hazard exposure. Manager capability is critical but underdeveloped — clinical expertise doesn't equal people leadership capability. High turnover compounds the problem as remaining staff absorb additional load.",
@@ -401,6 +411,7 @@ export const industries: Record<string, IndustryContent> = {
     accentColorLight: "#23C197",
     accentGradient: "from-[#1B2A4A] via-[#0A1520] to-[#1B2A4A]",
     heroIcon: HardHat,
+    heroImage: constructionImage,
 
     problemTitle: "Construction's deadliest hazard isn't on the safety board",
     problemNarrative: "Construction is one of the highest-risk industries for work-related fatalities — physical safety is well-legislated and managed, but psychosocial safety is the major gap. Unique workforce structures (subcontractors, FIFO/DIDO, project-based employment) create isolation. Masculine workplace culture can suppress help-seeking behaviour. The numbers are stark: construction workers are 6× more likely to die from suicide than a workplace accident.",
@@ -509,6 +520,7 @@ export const industries: Record<string, IndustryContent> = {
     accentColorLight: "#2866D6",
     accentGradient: "from-[#1B073C] via-[#0F0A2A] to-[#1B073C]",
     heroIcon: Calculator,
+    heroImage: accountingImage,
 
     problemTitle: "The accounting profession is losing its people faster than it can train them",
     problemNarrative: "90%+ of accounting firms are struggling to recruit skilled accountants. 68% cite unsustainable workloads as their top concern. Seasonal peaks create predictable but unmanaged burnout cycles — partners under fee pressure, managers absorbing the load, graduates burning out and leaving. The profession is losing graduates faster than it can train them. Retention is existential.",

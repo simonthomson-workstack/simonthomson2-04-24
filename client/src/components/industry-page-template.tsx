@@ -117,61 +117,82 @@ export default function IndustryPageTemplate({ content }: { content: IndustryCon
         >
           <DataVisualisationBg color={content.accentColor} />
           <motion.div style={{ opacity: heroOpacity, y: heroY }} className="container relative px-4 md:px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
-              className="max-w-4xl mx-auto text-center"
-            >
+            <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
               <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-8"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7 }}
+                className="text-center lg:text-left"
               >
-                <HeroIcon className="h-4 w-4 text-white/70" />
-                <span className="text-sm font-medium text-white/70 tracking-wide uppercase">{content.name} Industry</span>
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.5 }}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-8"
+                >
+                  <HeroIcon className="h-4 w-4 text-white/70" />
+                  <span className="text-sm font-medium text-white/70 tracking-wide uppercase">{content.name} Industry</span>
+                </motion.div>
+
+                <h1
+                  className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6 leading-[1.08] tracking-tight"
+                  data-testid="text-hero-headline"
+                >
+                  {content.heroHeadline}
+                </h1>
+
+                <p className="text-lg md:text-xl text-gray-300 mb-3 leading-relaxed max-w-2xl lg:max-w-none">
+                  {content.heroSubheadline}
+                </p>
+
+                <p
+                  className="text-base md:text-lg font-medium italic mb-10 text-transparent bg-clip-text bg-gradient-to-r"
+                  style={{
+                    backgroundImage: `linear-gradient(to right, ${content.accentColorLight}, ${content.accentColor === "#1B2A4A" ? "#8144EC" : content.accentColor})`,
+                  }}
+                >
+                  {content.heroTagline}
+                </p>
+
+                <div className="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-4">
+                  <Button asChild size="lg" className="rounded-full px-8 text-base font-semibold gap-2" data-testid="button-hero-demo">
+                    <Link href="/demo">
+                      <Calendar className="h-4 w-4" /> Book a Demo
+                    </Link>
+                  </Button>
+                  <Button
+                    asChild
+                    size="lg"
+                    variant="outline"
+                    className="rounded-full px-8 text-base font-semibold border-white/20 text-white hover:bg-white/10 gap-2"
+                    data-testid="button-hero-product"
+                  >
+                    <Link href="/product">
+                      See How It Works <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </Button>
+                </div>
               </motion.div>
 
-              <h1
-                className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6 leading-[1.08] tracking-tight"
-                data-testid="text-hero-headline"
-              >
-                {content.heroHeadline}
-              </h1>
-
-              <p className="text-lg md:text-xl text-gray-300 mb-3 leading-relaxed max-w-2xl mx-auto">
-                {content.heroSubheadline}
-              </p>
-
-              <p
-                className="text-base md:text-lg font-medium italic mb-10 text-transparent bg-clip-text bg-gradient-to-r"
-                style={{
-                  backgroundImage: `linear-gradient(to right, ${content.accentColorLight}, ${content.accentColor === "#1B2A4A" ? "#8144EC" : content.accentColor})`,
-                }}
-              >
-                {content.heroTagline}
-              </p>
-
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Button asChild size="lg" className="rounded-full px-8 text-base font-semibold gap-2" data-testid="button-hero-demo">
-                  <Link href="/demo">
-                    <Calendar className="h-4 w-4" /> Book a Demo
-                  </Link>
-                </Button>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="rounded-full px-8 text-base font-semibold border-white/20 text-white hover:bg-white/10 gap-2"
-                  data-testid="button-hero-product"
+              {content.heroImage && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.8, delay: 0.2 }}
+                  className="hidden lg:block"
                 >
-                  <Link href="/product">
-                    See How It Works <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </Button>
-              </div>
-            </motion.div>
+                  <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3]">
+                    <img
+                      src={content.heroImage}
+                      alt={`${content.name} industry`}
+                      className="w-full h-full object-cover"
+                      data-testid="img-hero-industry"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+                  </div>
+                </motion.div>
+              )}
+            </div>
           </motion.div>
         </section>
 
