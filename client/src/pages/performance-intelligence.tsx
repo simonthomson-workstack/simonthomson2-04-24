@@ -30,6 +30,9 @@ import {
   CheckCircle2,
   Activity,
   BrainCircuit,
+  Gauge,
+  ChartBar,
+  ChevronDown,
 } from "lucide-react";
 
 const sectionNavItems = [
@@ -56,12 +59,12 @@ const subjectiveData = [
 ];
 
 const metricCombinations = [
-  { formula: "Billed Hours", op: "×", formula2: "EP Score", desc: "Correlate revenue productivity with individual sentiment. Identify who's producing at the cost of their wellbeing.", audience: "Partners / Directors" },
-  { formula: "% Target", op: "×", formula2: "Wellbeing", desc: "Map target achievement against wellbeing trends. Surface sustainable vs unsustainable performance.", audience: "Team Leaders" },
-  { formula: "Overtime", op: "×", formula2: "Engagement", desc: "Track whether extra hours correlate with passion or pressure. Distinguish voluntary stretch from overload.", audience: "HR / People Team" },
-  { formula: "Sick Leave", op: "×", formula2: "Workload Score", desc: "Early-warning system: rising absence + declining workload sentiment = intervention needed now.", audience: "Managers" },
-  { formula: "Utilisation", op: "×", formula2: "Role Clarity", desc: "High utilisation + low role clarity = inefficiency risk. People working hard on the wrong things.", audience: "Operations" },
-  { formula: "Revenue/FTE", op: "×", formula2: "Team Health", desc: "Board-level view: revenue per head mapped against team health index. Is growth sustainable?", audience: "Board / CxO" },
+  { formula: "Billed Hours", op: "×", formula2: "EP Score", desc: "Correlate revenue productivity with individual sentiment. Identify who's producing at the cost of their wellbeing.", audience: "Partners / Directors", icon: Clock, color: "text-blue-500", bgColor: "bg-blue-500", insight: "Team averaging 42 billable hrs/wk with EP Score 6.8. Three individuals above 50 hrs showing score decline.", sparkline: [65, 72, 68, 74, 80, 78, 85, 82, 76, 71, 68, 62] },
+  { formula: "% Target", op: "×", formula2: "Wellbeing", desc: "Map target achievement against wellbeing trends. Surface sustainable vs unsustainable performance.", audience: "Team Leaders", icon: Target, color: "text-emerald-500", bgColor: "bg-emerald-500", insight: "78% hitting target, but only 38% sustainably. 4 team members above 110% with declining wellbeing scores.", sparkline: [55, 58, 62, 60, 65, 70, 72, 68, 64, 60, 58, 55] },
+  { formula: "Overtime", op: "×", formula2: "Engagement", desc: "Track whether extra hours correlate with passion or pressure. Distinguish voluntary stretch from overload.", audience: "HR / People Team", icon: TrendingUp, color: "text-amber-500", bgColor: "bg-amber-500", insight: "Overtime up 18% this quarter. Engagement stable for 60%, but dropping sharply for the top 15% of overtime workers.", sparkline: [40, 42, 45, 48, 52, 55, 58, 62, 65, 68, 72, 75] },
+  { formula: "Sick Leave", op: "×", formula2: "Workload Score", desc: "Early-warning system: rising absence + declining workload sentiment = intervention needed now.", audience: "Managers", icon: AlertTriangle, color: "text-rose-500", bgColor: "bg-rose-500", insight: "3 individuals showing correlation: sick days doubled in 8 weeks while workload sentiment dropped below 4.0.", sparkline: [20, 22, 25, 28, 35, 40, 48, 55, 60, 65, 72, 78] },
+  { formula: "Utilisation", op: "×", formula2: "Role Clarity", desc: "High utilisation + low role clarity = inefficiency risk. People working hard on the wrong things.", audience: "Operations", icon: Gauge, color: "text-violet-500", bgColor: "bg-violet-500", insight: "82% average utilisation, but role clarity sits at 5.2/10 for junior staff. Effort without alignment wastes capacity.", sparkline: [70, 72, 75, 78, 80, 82, 80, 78, 76, 74, 72, 70] },
+  { formula: "Revenue/FTE", op: "×", formula2: "Team Health", desc: "Board-level view: revenue per head mapped against team health index. Is growth sustainable?", audience: "Board / CxO", icon: ChartBar, color: "text-cyan-500", bgColor: "bg-cyan-500", insight: "Revenue/FTE up 12% YoY, but team health index down 1.4 points. Growth is real but may not be repeatable.", sparkline: [60, 62, 65, 68, 70, 72, 75, 73, 70, 68, 65, 63] },
 ];
 
 const gauges = [
@@ -225,6 +228,7 @@ export default function PerformanceIntelligence() {
   });
 
   const [activeSection, setActiveSection] = useState("quadrant");
+  const [activeMetric, setActiveMetric] = useState<number | null>(null);
 
   const handleScroll = useCallback(() => {
     const sections = sectionNavItems.map((item) => document.getElementById(item.id));
@@ -686,29 +690,141 @@ export default function PerformanceIntelligence() {
               </p>
             </motion.div>
 
-            <Card className="p-6 md:p-8 mt-10">
-              <h3 className="text-xl font-bold mb-2">Example Metric Combinations</h3>
-              <p className="text-sm text-muted-foreground mb-6">Configure any pairing of objective and subjective data to create the views your leaders need.</p>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {metricCombinations.map((metric, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.3, delay: i * 0.05 }}
-                  >
-                    <Card className="p-4 hover-elevate h-full" data-testid={`card-metric-${i}`}>
-                      <p className="text-sm font-semibold mb-2">
-                        {metric.formula} <span className="text-primary font-bold">{metric.op}</span> {metric.formula2}
-                      </p>
-                      <p className="text-xs text-muted-foreground leading-relaxed mb-3">{metric.desc}</p>
-                      <Badge variant="secondary">{metric.audience}</Badge>
-                    </Card>
-                  </motion.div>
-                ))}
+            <div className="mt-10">
+              <div className="flex items-center gap-3 mb-2">
+                <h3 className="text-xl font-bold">Metric Builder</h3>
+                <Badge variant="secondary" className="text-xs">Interactive</Badge>
               </div>
-            </Card>
+              <p className="text-sm text-muted-foreground mb-6">Click any combination to see how Everperform surfaces intelligence from paired data streams.</p>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {metricCombinations.map((metric, i) => {
+                  const isActive = activeMetric === i;
+                  const MetricIcon = metric.icon;
+                  return (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, y: 10 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.3, delay: i * 0.05 }}
+                      layout
+                    >
+                      <Card
+                        className={`cursor-pointer transition-all duration-300 overflow-hidden ${isActive ? "ring-2 ring-primary shadow-lg" : "hover-elevate"}`}
+                        onClick={() => setActiveMetric(isActive ? null : i)}
+                        data-testid={`card-metric-${i}`}
+                      >
+                        <div className="p-4">
+                          <div className="flex items-start justify-between gap-2 mb-3">
+                            <div className="flex items-center gap-2.5">
+                              <div className={`w-9 h-9 rounded-lg ${metric.bgColor}/10 flex items-center justify-center flex-shrink-0`}>
+                                <MetricIcon className={`w-4.5 h-4.5 ${metric.color}`} />
+                              </div>
+                              <div>
+                                <p className="text-sm font-semibold leading-tight">
+                                  {metric.formula} <span className={`font-bold ${metric.color}`}>{metric.op}</span> {metric.formula2}
+                                </p>
+                                <Badge variant="secondary" className="text-[10px] mt-1">{metric.audience}</Badge>
+                              </div>
+                            </div>
+                            <motion.div
+                              animate={{ rotate: isActive ? 180 : 0 }}
+                              transition={{ duration: 0.2 }}
+                            >
+                              <ChevronDown className="w-4 h-4 text-muted-foreground flex-shrink-0 mt-1" />
+                            </motion.div>
+                          </div>
+                          <p className="text-xs text-muted-foreground leading-relaxed">{metric.desc}</p>
+                        </div>
+
+                        <motion.div
+                          initial={false}
+                          animate={{
+                            height: isActive ? "auto" : 0,
+                            opacity: isActive ? 1 : 0,
+                          }}
+                          transition={{ duration: 0.3, ease: "easeInOut" }}
+                          className="overflow-hidden"
+                        >
+                          <div className="px-4 pb-4 pt-1 border-t border-border/50">
+                            <div className="flex items-center gap-2 mb-2 mt-2">
+                              <div className={`w-1.5 h-1.5 rounded-full ${metric.bgColor} animate-pulse`} />
+                              <span className="text-[10px] uppercase tracking-wider font-semibold text-muted-foreground">Live Intelligence</span>
+                            </div>
+                            <p className="text-xs leading-relaxed mb-3">{metric.insight}</p>
+
+                            <div className="bg-muted/30 rounded-lg p-3">
+                              <div className="flex items-center justify-between mb-2">
+                                <span className="text-[10px] text-muted-foreground font-medium">12-week trend</span>
+                                <span className={`text-[10px] font-semibold ${metric.color}`}>
+                                  {metric.sparkline[metric.sparkline.length - 1] > metric.sparkline[0] ? "↑" : "↓"} {Math.abs(metric.sparkline[metric.sparkline.length - 1] - metric.sparkline[0])}%
+                                </span>
+                              </div>
+                              <svg viewBox="0 0 220 50" className="w-full h-12" preserveAspectRatio="none">
+                                <defs>
+                                  <linearGradient id={`grad-${i}`} x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stopColor="currentColor" stopOpacity="0.2" />
+                                    <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+                                  </linearGradient>
+                                </defs>
+                                {isActive && (
+                                  <>
+                                    <motion.path
+                                      d={(() => {
+                                        const max = Math.max(...metric.sparkline);
+                                        const min = Math.min(...metric.sparkline);
+                                        const range = max - min || 1;
+                                        const points = metric.sparkline.map((v, idx) => {
+                                          const x = (idx / (metric.sparkline.length - 1)) * 220;
+                                          const y = 48 - ((v - min) / range) * 44;
+                                          return `${x},${y}`;
+                                        });
+                                        return `M${points.join(" L")}`;
+                                      })()}
+                                      fill="none"
+                                      stroke="currentColor"
+                                      strokeWidth="2"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      className={metric.color}
+                                      initial={{ pathLength: 0 }}
+                                      animate={{ pathLength: 1 }}
+                                      transition={{ duration: 1, ease: "easeOut" }}
+                                    />
+                                    <motion.path
+                                      d={(() => {
+                                        const max = Math.max(...metric.sparkline);
+                                        const min = Math.min(...metric.sparkline);
+                                        const range = max - min || 1;
+                                        const points = metric.sparkline.map((v, idx) => {
+                                          const x = (idx / (metric.sparkline.length - 1)) * 220;
+                                          const y = 48 - ((v - min) / range) * 44;
+                                          return `${x},${y}`;
+                                        });
+                                        return `M0,50 L${points.join(" L")} L220,50 Z`;
+                                      })()}
+                                      fill={`url(#grad-${i})`}
+                                      className={metric.color}
+                                      initial={{ opacity: 0 }}
+                                      animate={{ opacity: 1 }}
+                                      transition={{ duration: 0.8, delay: 0.5 }}
+                                    />
+                                  </>
+                                )}
+                              </svg>
+                              <div className="flex justify-between mt-1">
+                                <span className="text-[9px] text-muted-foreground/60">12 wks ago</span>
+                                <span className="text-[9px] text-muted-foreground/60">Today</span>
+                              </div>
+                            </div>
+                          </div>
+                        </motion.div>
+                      </Card>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
 
             {/* Gauge Row */}
             <div className="mt-10">
