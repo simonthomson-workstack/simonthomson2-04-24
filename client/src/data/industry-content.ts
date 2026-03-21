@@ -16,6 +16,7 @@ import healthImage from "@assets/rossella-porta-P-sKFuTg1HY-unsplash_17740762233
 import constructionImage from "@assets/ricardo-gomez-angel-2qePAVRbGcc-unsplash_1774075312980.jpg";
 import accountingImage from "@assets/stock_images/accounting_industry.jpg";
 import legalCredibilityImage from "@assets/amiel-gross-bOfROsjzrNs-unsplash_1774080074808.jpg";
+import healthCredibilityImage from "@assets/vitaly-gariev-EiL21cqvo58-unsplash_1774080602106.jpg";
 
 export interface IndustryStatBlock {
   value: string;
@@ -392,6 +393,7 @@ export const industries: Record<string, IndustryContent> = {
 
     socialProofQuote: "Healthcare workers experience the highest rate of mental stress claims of any industry in Australia, with median claim costs exceeding $58,000 and average time lost of 34 weeks per claim.",
     socialProofAttribution: "Safe Work Australia — Work-related Mental Health Conditions Report, 2024",
+    credibilityImage: healthCredibilityImage,
     regulatoryBodies: ["WorkSafe Victoria", "Comcare", "Safe Work Australia", "ISO 45003", "AHPRA"],
 
     ctaHeadline: "See how healthcare leaders are protecting their workforce",
