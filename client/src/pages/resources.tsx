@@ -2074,6 +2074,7 @@ export default function Resources() {
       id: "all", 
       label: "All", 
       icon: LayoutGrid,
+      iconColor: "text-slate-500",
       description: "Browse all resources across performance, wellbeing, compliance, and policy",
       count: allResources.length
     },
@@ -2081,6 +2082,7 @@ export default function Resources() {
       id: "performance", 
       label: "Performance", 
       icon: TrendingUp,
+      iconColor: "text-blue-500",
       description: "Research-backed articles on employee performance, productivity, goal-setting, and feedback",
       count: performanceResources.length
     },
@@ -2088,6 +2090,7 @@ export default function Resources() {
       id: "wellbeing", 
       label: "Wellbeing", 
       icon: Heart,
+      iconColor: "text-rose-500",
       description: "Mental health, work-life balance, burnout prevention, and employee wellness",
       count: wellbeingResources.length
     },
@@ -2095,6 +2098,7 @@ export default function Resources() {
       id: "compliance", 
       label: "Compliance", 
       icon: Shield,
+      iconColor: "text-amber-500",
       description: "WHS compliance, psychosocial risk management, and workplace safety",
       count: complianceResources.length
     },
@@ -2102,6 +2106,7 @@ export default function Resources() {
       id: "policy", 
       label: "Policy", 
       icon: Scale,
+      iconColor: "text-emerald-600",
       description: "Legislations, government resources, and support structures by country",
       count: policyResources.length
     },
@@ -2134,17 +2139,17 @@ export default function Resources() {
         <section className="py-12 md:py-16 bg-card">
           <div className="container px-4 md:px-6">
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <TabsList className="grid w-full grid-cols-2 md:grid-cols-5 mb-8 h-auto gap-2 bg-transparent">
+              <TabsList className="grid w-full grid-cols-2 md:grid-cols-5 mb-8 h-auto gap-3 bg-transparent">
                 {tabConfig.map((tab) => (
                   <TabsTrigger
                     key={tab.id}
                     value={tab.id}
-                    className="flex flex-col items-center gap-1 py-4 px-4 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-lg border data-[state=active]:border-primary"
+                    className="group flex flex-col items-center gap-2 py-6 md:py-8 px-5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-xl border data-[state=active]:border-primary"
                     data-testid={`tab-${tab.id}`}
                   >
-                    <tab.icon className="h-5 w-5" />
-                    <span className="font-medium">{tab.label}</span>
-                    <span className="text-xs opacity-70">{tab.count} resources</span>
+                    <tab.icon className={`h-8 w-8 md:h-10 md:w-10 ${tab.iconColor} group-data-[state=active]:text-primary-foreground`} />
+                    <span className="font-semibold text-base md:text-lg">{tab.label}</span>
+                    <span className="text-sm opacity-70">{tab.count} resources</span>
                   </TabsTrigger>
                 ))}
               </TabsList>
