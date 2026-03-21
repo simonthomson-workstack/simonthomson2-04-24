@@ -416,20 +416,21 @@ export default function IndustryPageTemplate({ content }: { content: IndustryCon
               </h2>
             </motion.div>
 
-            <div className="grid lg:grid-cols-2 gap-10">
+            <div className="grid lg:grid-cols-2 gap-10 items-stretch">
               <motion.div
                 variants={stagger}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
+                className="flex flex-col"
               >
                 <h3 className="text-lg font-bold mb-5 flex items-center gap-2">
                   <AlertTriangle className="h-5 w-5 text-destructive" /> Cost of Inaction
                 </h3>
-                <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-4 flex-1">
                   {content.costOfInaction.map((cost, i) => (
-                    <motion.div key={cost.label} variants={staggerItem}>
-                      <Card className="p-5 border-l-4 border-l-destructive/50 hover:shadow-md transition-shadow" data-testid={`card-cost-${i}`}>
+                    <motion.div key={cost.label} variants={staggerItem} className="flex-1 flex">
+                      <Card className="p-5 border-l-4 border-l-destructive/50 hover:shadow-md transition-shadow w-full flex flex-col justify-center" data-testid={`card-cost-${i}`}>
                         <div className="flex items-baseline justify-between mb-1">
                           <span className="text-xs font-bold tracking-wider uppercase text-muted-foreground">{cost.label}</span>
                           <span className="text-xl font-black gradient-text">{cost.value}</span>
@@ -446,14 +447,15 @@ export default function IndustryPageTemplate({ content }: { content: IndustryCon
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
+                className="flex flex-col"
               >
                 <h3 className="text-lg font-bold mb-5 flex items-center gap-2">
                   <CheckCircle2 className="h-5 w-5" style={{ color: content.accentColorLight }} /> Everperform ROI
                 </h3>
-                <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-4 flex-1">
                   {content.roiPoints.map((point, i) => (
-                    <motion.div key={i} variants={staggerItem}>
-                      <Card className="p-5 border-l-4 hover:shadow-md transition-shadow" style={{ borderLeftColor: `${content.accentColorLight}80` }} data-testid={`card-roi-${i}`}>
+                    <motion.div key={i} variants={staggerItem} className="flex-1 flex">
+                      <Card className="p-5 border-l-4 hover:shadow-md transition-shadow w-full flex flex-col justify-center" style={{ borderLeftColor: `${content.accentColorLight}80` }} data-testid={`card-roi-${i}`}>
                         <div className="flex items-start gap-3">
                           <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" style={{ color: content.accentColorLight }} />
                           <p className="text-sm leading-relaxed">{point}</p>
