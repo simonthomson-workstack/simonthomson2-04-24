@@ -10,7 +10,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import legalImage from "@assets/stock_images/legal_industry.jpg";
+import legalImage from "@assets/tim-gouw-bwki71ap-y8-unsplash_1774080201333.jpg";
 import engineeringImage from "@assets/alim-ng68bl7t5UU-unsplash_1774075802193.jpg";
 import healthImage from "@assets/rossella-porta-P-sKFuTg1HY-unsplash_1774076223328.jpg";
 import constructionImage from "@assets/ricardo-gomez-angel-2qePAVRbGcc-unsplash_1774075312980.jpg";
