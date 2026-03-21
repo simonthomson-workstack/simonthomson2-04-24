@@ -470,7 +470,7 @@ function PillarSection({
               </div>
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-[3px] text-white/50 block mb-1">
-                  Pillar {pillar.pillarNum}
+                  Dimension {pillar.pillarNum}
                 </span>
                 <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
                   {pillar.title}
@@ -583,7 +583,7 @@ export default function ROIPage() {
   usePageMeta({
     title: "ROI - The Business Case for Smarter People Performance | Everperform",
     description:
-      "Four pillars of measurable ROI: Wellbeing & Engagement (21×), Performance (19×), Compliance, and Reputation Protection. Evidence-based research from Gallup, HBR, and Safe Work Australia.",
+      "Four dimensions of measurable ROI: Wellbeing & Engagement (21×), Performance (19×), Compliance, and Reputation Protection. Evidence-based research from Gallup, HBR, and Safe Work Australia.",
   });
 
   const [expandedPillars, setExpandedPillars] = useState<Set<string>>(
@@ -647,7 +647,7 @@ export default function ROIPage() {
               </h1>
               <p className="text-lg md:text-xl text-white/60 max-w-3xl mx-auto leading-relaxed mb-10">
                 Everperform's framework is built around four interconnected
-                pillars, each grounded in independent research from the world's
+                dimensions, each grounded in independent research from the world's
                 leading authorities on work, performance, and human potential.
               </p>
 
@@ -668,7 +668,7 @@ export default function ROIPage() {
                   >
                     <div className={`bg-gradient-to-br ${pillar.color} rounded-xl p-4 text-center hover:scale-105 transition-transform duration-300 h-full`}>
                       <div className="text-[10px] uppercase tracking-[2px] text-white/40 font-bold mb-1">
-                        Pillar {pillar.pillarNum}
+                        Dimension {pillar.pillarNum}
                       </div>
                       <div className="text-xl md:text-2xl font-black text-white mb-1">
                         {pillar.roiValue}
@@ -764,10 +764,10 @@ export default function ROIPage() {
                 viewport={{ once: true }}
               >
                 <h2 className="text-2xl md:text-3xl font-bold" data-testid="heading-pillars">
-                  Four Pillars of Measurable ROI
+                  Four Dimensions of Measurable ROI
                 </h2>
                 <p className="text-muted-foreground mt-1 text-sm">
-                  Click each pillar to explore the research and evidence
+                  Click each dimension to explore the research and evidence
                 </p>
               </motion.div>
               <div className="hidden md:flex gap-2">
@@ -814,7 +814,7 @@ export default function ROIPage() {
               className="text-center mb-10"
             >
               <h2 className="text-2xl md:text-3xl font-bold text-white mb-3" data-testid="heading-connections">
-                How the Pillars{" "}
+                How the Dimensions{" "}
                 <span className="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
                   Reinforce Each Other
                 </span>
