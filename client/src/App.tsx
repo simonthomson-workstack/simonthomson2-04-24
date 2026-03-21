@@ -46,6 +46,7 @@ import IndustryEngineering from "@/pages/industry-engineering";
 import IndustryHealth from "@/pages/industry-health";
 import IndustryConstruction from "@/pages/industry-construction";
 import IndustryAccounting from "@/pages/industry-accounting";
+import IndustryLanding from "@/pages/industry";
 import NotFound from "@/pages/not-found";
 
 function ScrollToTop() {
@@ -111,6 +112,8 @@ function Router() {
         <Route path="/guardian/HawthornAFLW/" component={GuardianHawthornAFLW} />
         <Route path="/guardian/hawthornaflw" component={GuardianHawthornAFLW} />
         <Route path="/guardian/hawthornaflw/" component={GuardianHawthornAFLW} />
+        <Route path="/industry" component={IndustryLanding} />
+        <Route path="/industry/" component={IndustryLanding} />
         <Route path="/industry/legal" component={IndustryLegal} />
         <Route path="/industry/legal/" component={IndustryLegal} />
         <Route path="/industry/engineering" component={IndustryEngineering} />

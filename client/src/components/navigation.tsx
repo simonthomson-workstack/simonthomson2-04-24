@@ -27,6 +27,9 @@ import {
   Compass,
   Route,
   Monitor,
+  Scale,
+  HardHat,
+  Calculator,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -77,9 +80,9 @@ const platformItems = [
   },
   {
     title: "Industries",
-    href: "/industries",
+    href: "/industry",
     description:
-      "Tailored solutions for Healthcare, Finance, Manufacturing & more",
+      "Tailored solutions for Legal, Engineering, Healthcare & more",
     icon: Factory,
   },
   {
@@ -87,6 +90,45 @@ const platformItems = [
     href: "/implementation-journey",
     description: "Change management roadmap for deploying Everperform",
     icon: Route,
+  },
+];
+
+const industriesItems = [
+  {
+    title: "All Industries",
+    href: "/industry",
+    description: "Overview of how Everperform serves every sector",
+    icon: Factory,
+  },
+  {
+    title: "Legal",
+    href: "/industry/legal",
+    description: "Psychosocial compliance and burnout prevention for law firms",
+    icon: Scale,
+  },
+  {
+    title: "Engineering",
+    href: "/industry/engineering",
+    description: "Data-driven workforce intelligence for engineering teams",
+    icon: Compass,
+  },
+  {
+    title: "Health & Aged Care",
+    href: "/industry/health",
+    description: "Early-warning wellbeing signals for the care sector",
+    icon: Heart,
+  },
+  {
+    title: "Construction",
+    href: "/industry/construction",
+    description: "Extend safety frameworks to cover psychosocial risk",
+    icon: HardHat,
+  },
+  {
+    title: "Accounting",
+    href: "/industry/accounting",
+    description: "Tackle peak-season burnout and graduate retention",
+    icon: Calculator,
   },
 ];
 
@@ -219,6 +261,38 @@ export function Navigation() {
             </NavigationMenuItem>
 
             <NavigationMenuItem>
+              <NavigationMenuTrigger
+                className="bg-transparent"
+                data-testid="nav-trigger-industries"
+              >
+                Industries
+              </NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <ul className="grid w-[450px] gap-3 p-4 md:grid-cols-2">
+                  {industriesItems.map((item) => (
+                    <li key={item.title}>
+                      <button
+                        onClick={() => handleNavClick(item.href)}
+                        className="block w-full text-left select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover-elevate"
+                        data-testid={`link-industries-${item.title.toLowerCase().replace(/\s+/g, "-")}`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <item.icon className="h-4 w-4 text-primary" />
+                          <div className="text-sm font-medium leading-none">
+                            {item.title}
+                          </div>
+                        </div>
+                        <p className="line-clamp-2 text-sm leading-snug text-muted-foreground mt-1">
+                          {item.description}
+                        </p>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem>
               <Link
                 href="/product"
                 className={cn(
@@ -264,12 +338,16 @@ export function Navigation() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Link href="/demo" className="hidden sm:block" onClick={() => posthog.capture('cta_clicked', { cta_name: 'get_demo', location: 'navigation' })}>
-            <Button data-testid="button-get-demo">Get a Demo</Button>
-          </Link>
-          <a href="https://go.everperform.com" className="hidden sm:block" target="_blank" rel="noopener noreferrer" data-testid="link-login" onClick={() => posthog.capture('cta_clicked', { cta_name: 'login', location: 'navigation' })}>
-            <Button variant="outline" data-testid="button-login">Login</Button>
-          </a>
+          <Button asChild className="hidden sm:block" data-testid="button-get-demo">
+            <Link href="/demo" onClick={() => posthog.capture('cta_clicked', { cta_name: 'get_demo', location: 'navigation' })}>
+              Get a Demo
+            </Link>
+          </Button>
+          <Button asChild variant="outline" className="hidden sm:block" data-testid="button-login">
+            <a href="https://go.everperform.com" target="_blank" rel="noopener noreferrer" onClick={() => posthog.capture('cta_clicked', { cta_name: 'login', location: 'navigation' })}>
+              Login
+            </a>
+          </Button>
 
           {/* Mobile Menu */}
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -285,17 +363,16 @@ export function Navigation() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] sm:w-[400px] overflow-y-auto">
               <nav className="flex flex-col gap-4 mt-8 pb-8">
-                <a
-                  href="https://go.everperform.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-testid="link-mobile-login"
-                  onClick={() => { posthog.capture('cta_clicked', { cta_name: 'login', location: 'mobile_navigation' }); setMobileOpen(false); }}
-                >
-                  <Button variant="outline" className="w-full" data-testid="button-mobile-login">
+                <Button asChild variant="outline" className="w-full" data-testid="button-mobile-login">
+                  <a
+                    href="https://go.everperform.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => { posthog.capture('cta_clicked', { cta_name: 'login', location: 'mobile_navigation' }); setMobileOpen(false); }}
+                  >
                     Login
-                  </Button>
-                </a>
+                  </a>
+                </Button>
                 <div className="space-y-3">
                   <h4 className="font-medium text-sm text-muted-foreground">
                     Platform
@@ -320,6 +397,25 @@ export function Navigation() {
                     Resources
                   </h4>
                   {resourcesItems.map((item) => (
+                    <button
+                      key={item.title}
+                      onClick={() => {
+                        handleNavClick(item.href);
+                        setMobileOpen(false);
+                      }}
+                      className="flex items-center gap-3 py-2 text-sm w-full text-left"
+                      data-testid={`link-mobile-${item.title.toLowerCase().replace(/\s+/g, "-")}`}
+                    >
+                      <item.icon className="h-4 w-4 text-primary" />
+                      {item.title}
+                    </button>
+                  ))}
+                </div>
+                <div className="space-y-3">
+                  <h4 className="font-medium text-sm text-muted-foreground">
+                    Industries
+                  </h4>
+                  {industriesItems.map((item) => (
                     <button
                       key={item.title}
                       onClick={() => {
@@ -360,15 +456,14 @@ export function Navigation() {
                 >
                   About
                 </Link>
-                <Link
-                  href="/demo"
-                  onClick={() => { posthog.capture('cta_clicked', { cta_name: 'get_demo', location: 'mobile_navigation' }); setMobileOpen(false); }}
-                  className="mt-4"
-                >
-                  <Button className="w-full" data-testid="button-mobile-demo">
+                <Button asChild className="w-full mt-4" data-testid="button-mobile-demo">
+                  <Link
+                    href="/demo"
+                    onClick={() => { posthog.capture('cta_clicked', { cta_name: 'get_demo', location: 'mobile_navigation' }); setMobileOpen(false); }}
+                  >
                     Get a Demo
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </nav>
             </SheetContent>
           </Sheet>
