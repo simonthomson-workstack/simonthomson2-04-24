@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 import legalImage from "@assets/stock_images/legal_industry.jpg";
-import engineeringImage from "@assets/alim-ng68bl7t5UU-unsplash_1774075802193.jpg";
+import engineeringImage from "@assets/rossella-porta-P-sKFuTg1HY-unsplash_1774076223328.jpg";
 import healthImage from "@assets/stock_images/health_industry.jpg";
 import constructionImage from "@assets/ricardo-gomez-angel-2qePAVRbGcc-unsplash_1774075312980.jpg";
 import accountingImage from "@assets/stock_images/accounting_industry.jpg";
@@ -197,7 +197,7 @@ export const industries: Record<string, IndustryContent> = {
     accentGradient: "from-[#1B2A4A] via-[#0F1B33] to-[#1B2A4A]",
     heroIcon: Compass,
     heroImage: engineeringImage,
-    heroImageAspect: "4/5",
+    heroImageAspect: "1/1",
 
     problemTitle: "Engineering firms face a hidden structural risk",
     problemNarrative: "Engineering firms are inherently data-native — you understand measurement, systems thinking, and evidence-based decision making. Yet when it comes to your most important variable — your people — most firms are flying blind. High-pressure project environments, tight deadlines, matrix management complexity, and the site-vs-office divide create uneven workload distribution and psychosocial hazard exposure.",
