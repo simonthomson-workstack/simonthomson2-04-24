@@ -254,8 +254,8 @@ export default function IndustryPageTemplate({ content }: { content: IndustryCon
               </p>
             </motion.div>
 
-            <div className="flex flex-col lg:flex-row gap-8">
-              <div className="flex lg:flex-col gap-3 lg:w-[220px] shrink-0">
+            <div className="flex flex-col lg:flex-row gap-8 items-start">
+              <div className="flex lg:flex-col gap-3 lg:w-[240px] shrink-0">
                 {content.pillars.map((pillar, i) => {
                   const PillarIcon = pillar.icon;
                   return (
@@ -289,9 +289,9 @@ export default function IndustryPageTemplate({ content }: { content: IndustryCon
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.35 }}
-                className="flex-1"
+                className="flex-1 min-w-0"
               >
-                <Card className="p-8 md:p-10 h-full" data-testid={`card-pillar-detail-${activePillar}`}>
+                <Card className="p-8 md:p-10" data-testid={`card-pillar-detail-${activePillar}`}>
                   <div className="flex items-center gap-3 mb-6">
                     <div
                       className="w-10 h-10 rounded-lg flex items-center justify-center"
