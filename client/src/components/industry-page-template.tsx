@@ -254,15 +254,15 @@ export default function IndustryPageTemplate({ content }: { content: IndustryCon
               </p>
             </motion.div>
 
-            <div className="flex flex-col lg:flex-row gap-8 items-start">
-              <div className="flex lg:flex-col gap-3 lg:w-[240px] shrink-0">
+            <div className="flex flex-col lg:flex-row gap-8 items-stretch">
+              <div className="flex lg:flex-col gap-3 lg:w-[240px] shrink-0 justify-between">
                 {content.pillars.map((pillar, i) => {
                   const PillarIcon = pillar.icon;
                   return (
                     <button
                       key={pillar.title}
                       onClick={() => setActivePillar(i)}
-                      className={`flex items-center gap-3 px-5 py-4 rounded-xl text-left transition-all w-full ${
+                      className={`flex items-center gap-3 px-5 py-4 rounded-xl text-left transition-all w-full flex-1 ${
                         activePillar === i
                           ? "bg-card shadow-lg border border-border"
                           : "bg-transparent hover:bg-card/50"
@@ -289,9 +289,9 @@ export default function IndustryPageTemplate({ content }: { content: IndustryCon
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.35 }}
-                className="flex-1 min-w-0"
+                className="flex-1 min-w-0 flex"
               >
-                <Card className="p-8 md:p-10" data-testid={`card-pillar-detail-${activePillar}`}>
+                <Card className="p-8 md:p-10 flex-1" data-testid={`card-pillar-detail-${activePillar}`}>
                   <div className="flex items-center gap-3 mb-6">
                     <div
                       className="w-10 h-10 rounded-lg flex items-center justify-center"
