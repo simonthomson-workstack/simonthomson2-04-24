@@ -15,6 +15,7 @@ import engineeringImage from "@assets/alim-ng68bl7t5UU-unsplash_1774075802193.jp
 import healthImage from "@assets/rossella-porta-P-sKFuTg1HY-unsplash_1774076223328.jpg";
 import constructionImage from "@assets/ricardo-gomez-angel-2qePAVRbGcc-unsplash_1774075312980.jpg";
 import accountingImage from "@assets/stock_images/accounting_industry.jpg";
+import legalCredibilityImage from "@assets/amiel-gross-bOfROsjzrNs-unsplash_1774080074808.jpg";
 
 export interface IndustryStatBlock {
   value: string;
@@ -64,6 +65,7 @@ export interface IndustryContent {
 
   socialProofQuote?: string;
   socialProofAttribution?: string;
+  credibilityImage?: string;
   regulatoryBodies: string[];
 
   ctaHeadline: string;
@@ -169,6 +171,7 @@ export const industries: Record<string, IndustryContent> = {
 
     socialProofQuote: "One in three solicitors reported high or very high psychological distress — more than three times the rate of the general population. The profession's culture of overwork is a systemic risk, not an individual failing.",
     socialProofAttribution: "International Journal of the Legal Profession, 2020 — Adapted from the National Study of Wellbeing of Law Students and Lawyers",
+    credibilityImage: legalCredibilityImage,
     regulatoryBodies: ["WorkSafe Victoria", "Comcare", "Safe Work Australia", "ISO 45003", "Law Council of Australia"],
 
     ctaHeadline: "See how leading legal practices are protecting their people",

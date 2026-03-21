@@ -529,7 +529,7 @@ export default function IndustryPageTemplate({ content }: { content: IndustryCon
 
             <div className="grid md:grid-cols-2 gap-10 items-start">
               {content.socialProofQuote && (
-                <motion.div {...fadeInUp}>
+                <motion.div {...fadeInUp} className="flex flex-col gap-6">
                   <Card className="p-8 bg-gradient-to-br from-card via-card to-primary/5 border-primary/20" data-testid="card-quote">
                     <div className="text-4xl text-primary/30 mb-3 font-serif">"</div>
                     <p className="text-base md:text-lg italic leading-relaxed mb-4">
@@ -539,6 +539,17 @@ export default function IndustryPageTemplate({ content }: { content: IndustryCon
                       <p className="text-sm font-semibold text-muted-foreground">— {content.socialProofAttribution}</p>
                     )}
                   </Card>
+                  {content.credibilityImage && (
+                    <div className="relative rounded-2xl overflow-hidden shadow-lg aspect-[16/9]">
+                      <img
+                        src={content.credibilityImage}
+                        alt={`${content.name} industry professionals`}
+                        className="w-full h-full object-cover"
+                        data-testid="img-credibility"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+                    </div>
+                  )}
                 </motion.div>
               )}
 
