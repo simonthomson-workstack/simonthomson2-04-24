@@ -45,18 +45,37 @@ const sectionNavItems = [
 ];
 
 const objectiveData = [
-  { icon: Clock, title: "Time Data", desc: "Productive hours, downtime, client-facing vs internal. Utilisation rates by week, month, quarter." },
-  { icon: DollarSign, title: "Billing Data", desc: "Revenue-earning hours, WIP, realization rates. Internal cost centre allocation for non-billing roles." },
-  { icon: Target, title: "Targets Data", desc: "Expected output metrics — e.g. 1,300 of 1,700 billable hours/yr for accountants. Progress-to-target ratios." },
-  { icon: User, title: "Employee Data", desc: "Availability, FTE status, sick leave consumed, holiday leave taken, hours worked, overtime patterns." },
+  { icon: Clock, title: "Time Data", desc: "Productive hours, downtime, client-facing vs internal. Utilisation rates by week, month, quarter.", shortLabel: "Time" },
+  { icon: DollarSign, title: "Billing Data", desc: "Revenue-earning hours, WIP, realization rates. Internal cost centre allocation for non-billing roles.", shortLabel: "Billing" },
+  { icon: Target, title: "Targets Data", desc: "Expected output metrics — e.g. 1,300 of 1,700 billable hours/yr for accountants. Progress-to-target ratios.", shortLabel: "Targets" },
+  { icon: User, title: "Employee Data", desc: "Availability, FTE status, sick leave consumed, holiday leave taken, hours worked, overtime patterns.", shortLabel: "Employee" },
 ];
 
 const subjectiveData = [
-  { icon: MessageCircle, title: "Transparent Pulse Responses", desc: "Weekly individual sentiment signals across wellbeing, workload, role clarity, team dynamics, and purpose." },
-  { icon: FileText, title: "Comments & Notes", desc: "Open-text responses, manager conversation notes, action item narratives. Rich qualitative context." },
-  { icon: ClipboardList, title: "Performance Reviews", desc: "Structured performance management reports, goal assessments, development conversations." },
-  { icon: Zap, title: "Action Items & Interventions", desc: "Manager actions taken, escalations logged, support provided. Full audit trail of care and response." },
+  { icon: MessageCircle, title: "Pulse Responses", desc: "Weekly individual sentiment signals across wellbeing, workload, role clarity, team dynamics, and purpose.", shortLabel: "Pulse" },
+  { icon: FileText, title: "Comments & Notes", desc: "Open-text responses, manager conversation notes, action item narratives. Rich qualitative context.", shortLabel: "Comments" },
+  { icon: ClipboardList, title: "Performance Reviews", desc: "Structured performance management reports, goal assessments, development conversations.", shortLabel: "Reviews" },
+  { icon: Zap, title: "Action Items & Interventions", desc: "Manager actions taken, escalations logged, support provided. Full audit trail of care and response.", shortLabel: "Actions" },
 ];
+
+const convergenceInsights: Record<string, { title: string; finding: string; action: string }> = {
+  "0-0": { title: "Utilisation vs Sentiment", finding: "Sarah logs 48hr weeks but her pulse shows declining energy and rising workload concern.", action: "Flag for workload review — high output masking unsustainable pace." },
+  "0-1": { title: "Hours vs Narrative", finding: "Comments reveal 'staying late to fix others' work' — overtime isn't ambition, it's dysfunction.", action: "Investigate team dynamics and redistribute workload." },
+  "0-2": { title: "Time vs Reviews", finding: "Performance reviews say 'exceeds expectations' but time data shows 52hr average weeks.", action: "Reframe 'exceeding expectations' as potential burnout indicator." },
+  "0-3": { title: "Hours vs Interventions", finding: "No manager actions recorded despite 3 consecutive weeks of overtime spikes.", action: "Alert manager — intervention gap detected." },
+  "1-0": { title: "Revenue vs Wellbeing", finding: "Top 3 billers all show declining wellbeing. Revenue is strong but the people creating it aren't.", action: "Leadership briefing: revenue sustainability at risk." },
+  "1-1": { title: "Billing vs Commentary", finding: "High-billing team member comments: 'I can't keep this up.' Revenue target at risk.", action: "Proactive wellbeing check and workload rebalancing." },
+  "1-2": { title: "Revenue vs Reviews", finding: "Review says 'strong contributor' but billing data shows 30% drop in last quarter.", action: "Investigate — are they shifting to non-billable work or disengaging?" },
+  "1-3": { title: "Billing vs Actions", finding: "3 support actions logged for a team member whose billing is 140% of target.", action: "Good management — proactive care even for top performers." },
+  "2-0": { title: "Target vs Pulse", finding: "62% to target with pulse score of 8.4. Happy but underperforming.", action: "Not a wellbeing issue — explore role clarity and motivation." },
+  "2-1": { title: "Targets vs Notes", finding: "Manager notes show 'waiting for direction' — target gap is a leadership gap.", action: "Address clarity of expectations and goal-setting cadence." },
+  "2-2": { title: "Target vs Review", finding: "Performance review rates 'on track' despite being 38% below target.", action: "Calibration issue — reviews don't match objective data." },
+  "2-3": { title: "Target vs Actions", finding: "Zero interventions for someone 40% below target for 8 weeks.", action: "Critical gap — underperformance unaddressed. Escalate to manager." },
+  "3-0": { title: "Leave vs Sentiment", finding: "Sick leave doubled in 8 weeks. Pulse shows workload score dropping from 7.2 to 4.1.", action: "Psychosocial risk flag — WHS obligation to intervene." },
+  "3-1": { title: "Employee vs Notes", finding: "Manager notes: 'seems fine in meetings.' But leave patterns tell a different story.", action: "Surface the disconnect — qualitative perception vs quantitative reality." },
+  "3-2": { title: "Leave vs Reviews", finding: "Review says 'reliable team member' — but 12 sick days in the last quarter.", action: "Look beyond performance reviews. Attendance data reveals wellbeing risk." },
+  "3-3": { title: "Employee vs Interventions", finding: "4 interventions logged, sick leave still climbing. Current approach isn't working.", action: "Escalate — different support pathway needed. Consider EAP referral." },
+};
 
 const metricCombinations = [
   { formula: "Billed Hours", op: "×", formula2: "EP Score", desc: "Correlate revenue productivity with individual sentiment. Identify who's producing at the cost of their wellbeing.", audience: "Partners / Directors", icon: Clock, color: "text-blue-500", bgColor: "bg-blue-500", insight: "Team averaging 42 billable hrs/wk with EP Score 6.8. Three individuals above 50 hrs showing score decline.", sparkline: [65, 72, 68, 74, 80, 78, 85, 82, 76, 71, 68, 62] },
@@ -229,6 +248,10 @@ export default function PerformanceIntelligence() {
 
   const [activeSection, setActiveSection] = useState("quadrant");
   const [activeMetric, setActiveMetric] = useState<number | null>(null);
+  const [selectedObjective, setSelectedObjective] = useState<number | null>(null);
+  const [selectedSubjective, setSelectedSubjective] = useState<number | null>(null);
+  const convergenceKey = selectedObjective !== null && selectedSubjective !== null ? `${selectedObjective}-${selectedSubjective}` : null;
+  const convergenceResult = convergenceKey ? convergenceInsights[convergenceKey] : null;
 
   const handleScroll = useCallback(() => {
     const sections = sectionNavItems.map((item) => document.getElementById(item.id));
@@ -552,123 +575,246 @@ export default function PerformanceIntelligence() {
         </section>
 
         {/* Section 2: Data Convergence */}
-        <section id="convergence" className="scroll-mt-32 py-16 md:py-24 bg-muted/30">
+        <section id="convergence" className="scroll-mt-32 py-20 md:py-28 bg-muted/30">
           <div className="container mx-auto px-4 md:px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
+              className="text-center max-w-3xl mx-auto mb-12"
             >
-              <Badge variant="secondary" data-testid="badge-convergence">How It Works</Badge>
-              <h2 className="text-3xl md:text-4xl font-bold mt-4 mb-3">
+              <Badge variant="secondary" data-testid="badge-convergence" className="mb-4">How It Works</Badge>
+              <h2 className="text-3xl md:text-5xl font-bold mb-4">
                 Two data streams. <span className="text-primary">One intelligence engine.</span>
               </h2>
-              <p className="text-muted-foreground max-w-2xl leading-relaxed">
-                Traditional platforms look at performance or wellbeing in isolation. Everperform combines both at the individual level — creating a complete picture that enables genuinely proactive management.
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Traditional platforms look at performance or wellbeing in isolation. Everperform combines both at the individual level — select any pairing below to see what emerges.
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-0 mt-10">
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-0 items-stretch">
               {/* Objective Data */}
               <motion.div
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 0, x: -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
               >
-                <Card className="p-4 bg-primary/5 border h-full">
-                  <h3 className="text-sm font-bold mb-0.5">Objective Data</h3>
-                  <p className="text-xs text-muted-foreground italic mb-2">Factual, measurable, system-generated</p>
-                  <div className="space-y-0">
-                    {objectiveData.map((item) => (
-                      <div key={item.title} className="flex items-start gap-2 py-2 border-b border-border/50 last:border-b-0">
-                        <div className="w-6 h-6 rounded-md bg-primary/15 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <item.icon className="w-3 h-3 text-primary" />
-                        </div>
-                        <div>
-                          <h4 className="text-xs font-semibold leading-tight">{item.title}</h4>
-                          <p className="text-[10px] text-muted-foreground leading-snug">{item.desc}</p>
-                        </div>
-                      </div>
-                    ))}
+                <Card className="p-5 md:p-6 bg-primary/5 border-primary/20 h-full">
+                  <div className="flex items-center gap-3 mb-1">
+                    <div className="w-8 h-8 rounded-lg bg-primary/15 flex items-center justify-center">
+                      <Activity className="w-4 h-4 text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-bold">Objective Data</h3>
+                      <p className="text-xs text-muted-foreground">Factual, measurable, system-generated</p>
+                    </div>
+                  </div>
+                  <p className="text-xs text-muted-foreground mb-4 italic">Select one →</p>
+                  <div className="space-y-2">
+                    {objectiveData.map((item, i) => {
+                      const isSelected = selectedObjective === i;
+                      return (
+                        <motion.div
+                          key={item.title}
+                          whileHover={{ scale: 1.01 }}
+                          whileTap={{ scale: 0.99 }}
+                          onClick={() => setSelectedObjective(isSelected ? null : i)}
+                          className={`flex items-start gap-3 p-3 rounded-lg cursor-pointer transition-all duration-200 border ${isSelected ? "bg-primary/10 border-primary/40 shadow-sm" : "bg-background/50 border-transparent hover:bg-primary/5 hover:border-primary/20"}`}
+                          data-testid={`objective-${i}`}
+                        >
+                          <div className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors ${isSelected ? "bg-primary text-white" : "bg-primary/10"}`}>
+                            <item.icon className={`w-4 h-4 ${isSelected ? "text-white" : "text-primary"}`} />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <h4 className="text-sm font-semibold leading-tight">{item.title}</h4>
+                            <p className="text-xs text-muted-foreground leading-snug mt-0.5">{item.desc}</p>
+                          </div>
+                          {isSelected && (
+                            <motion.div
+                              initial={{ scale: 0 }}
+                              animate={{ scale: 1 }}
+                              className="w-5 h-5 rounded-full bg-primary flex items-center justify-center flex-shrink-0 mt-0.5"
+                            >
+                              <CheckCircle2 className="w-3 h-3 text-white" />
+                            </motion.div>
+                          )}
+                        </motion.div>
+                      );
+                    })}
                   </div>
                 </Card>
               </motion.div>
 
-              {/* Center - Convergence */}
+              {/* Center - Convergence Engine */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.2 }}
-                className="flex flex-row lg:flex-col items-center justify-center px-4 py-6 lg:py-0"
+                className="flex flex-row lg:flex-col items-center justify-center px-6 py-8 lg:py-0"
               >
                 <motion.div
-                  animate={{ opacity: [0.4, 1, 0.4], scale: [0.9, 1.1, 0.9] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                  animate={{ opacity: [0.3, 1, 0.3], x: ["-4px", "0px", "-4px"] }}
+                  transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                  className="hidden lg:block"
                 >
-                  <ArrowRight className="w-10 h-10 text-primary" />
+                  <ArrowRight className={`w-8 h-8 transition-colors ${convergenceResult ? "text-primary" : "text-muted-foreground/40"}`} />
                 </motion.div>
-                <Card className="bg-gradient-to-br from-primary to-primary/80 text-white rounded-md p-5 text-center w-[170px] mx-4 lg:mx-0 lg:my-4 border-primary-border shadow-lg">
-                  <BrainCircuit className="w-8 h-8 text-white/90 mx-auto mb-2" />
-                  <p className="text-[10px] uppercase tracking-wider text-white/70 font-semibold">Powered by</p>
-                  <p className="text-base font-bold mt-1 leading-tight">Everperform Intelligence</p>
-                  <p className="text-[10px] text-white/50 mt-1.5">AI correlation engine</p>
+
+                <Card className={`rounded-xl p-6 text-center w-[200px] mx-4 lg:mx-0 lg:my-5 shadow-xl transition-all duration-500 border-2 ${convergenceResult ? "bg-gradient-to-br from-primary to-primary/80 text-white border-primary" : "bg-card border-border"}`}>
+                  <motion.div
+                    animate={convergenceResult ? { rotate: [0, 360] } : {}}
+                    transition={{ duration: 2, ease: "easeInOut" }}
+                  >
+                    <BrainCircuit className={`w-10 h-10 mx-auto mb-3 ${convergenceResult ? "text-white" : "text-muted-foreground/40"}`} />
+                  </motion.div>
+                  {convergenceResult ? (
+                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                      <p className="text-[10px] uppercase tracking-wider text-white/70 font-semibold">Intelligence Found</p>
+                      <p className="text-sm font-bold mt-1 leading-tight">{convergenceResult.title}</p>
+                    </motion.div>
+                  ) : (
+                    <>
+                      <p className="text-[10px] uppercase tracking-wider text-muted-foreground/60 font-semibold">Everperform AI</p>
+                      <p className="text-sm font-bold mt-1 leading-tight text-muted-foreground/60">Select data from both sides</p>
+                    </>
+                  )}
                 </Card>
+
                 <motion.div
-                  animate={{ opacity: [0.4, 1, 0.4], scale: [0.9, 1.1, 0.9] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                  className="rotate-180 lg:rotate-0"
+                  animate={{ opacity: [0.3, 1, 0.3], x: ["4px", "0px", "4px"] }}
+                  transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut", delay: 0.75 }}
+                  className="hidden lg:block"
                 >
-                  <ArrowRight className="w-10 h-10 text-primary rotate-180" />
+                  <ArrowRight className={`w-8 h-8 rotate-180 transition-colors ${convergenceResult ? "text-accent" : "text-muted-foreground/40"}`} />
                 </motion.div>
               </motion.div>
 
               {/* Subjective Data */}
               <motion.div
-                initial={{ opacity: 0, x: 20 }}
+                initial={{ opacity: 0, x: 30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.3 }}
               >
-                <Card className="p-4 bg-accent/5 border h-full">
-                  <h3 className="text-sm font-bold mb-0.5">Subjective Data</h3>
-                  <p className="text-xs text-muted-foreground italic mb-2">Sentiment, feeling, human-reported</p>
-                  <div className="space-y-0">
-                    {subjectiveData.map((item) => (
-                      <div key={item.title} className="flex items-start gap-2 py-2 border-b border-border/50 last:border-b-0">
-                        <div className="w-6 h-6 rounded-md bg-accent/15 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <item.icon className="w-3 h-3 text-accent" />
-                        </div>
-                        <div>
-                          <h4 className="text-xs font-semibold leading-tight">{item.title}</h4>
-                          <p className="text-[10px] text-muted-foreground leading-snug">{item.desc}</p>
-                        </div>
-                      </div>
-                    ))}
+                <Card className="p-5 md:p-6 bg-accent/5 border-accent/20 h-full">
+                  <div className="flex items-center gap-3 mb-1">
+                    <div className="w-8 h-8 rounded-lg bg-accent/15 flex items-center justify-center">
+                      <MessageCircle className="w-4 h-4 text-accent" />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-bold">Subjective Data</h3>
+                      <p className="text-xs text-muted-foreground">Sentiment, feeling, human-reported</p>
+                    </div>
+                  </div>
+                  <p className="text-xs text-muted-foreground mb-4 italic">← Select one</p>
+                  <div className="space-y-2">
+                    {subjectiveData.map((item, i) => {
+                      const isSelected = selectedSubjective === i;
+                      return (
+                        <motion.div
+                          key={item.title}
+                          whileHover={{ scale: 1.01 }}
+                          whileTap={{ scale: 0.99 }}
+                          onClick={() => setSelectedSubjective(isSelected ? null : i)}
+                          className={`flex items-start gap-3 p-3 rounded-lg cursor-pointer transition-all duration-200 border ${isSelected ? "bg-accent/10 border-accent/40 shadow-sm" : "bg-background/50 border-transparent hover:bg-accent/5 hover:border-accent/20"}`}
+                          data-testid={`subjective-${i}`}
+                        >
+                          <div className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors ${isSelected ? "bg-accent text-white" : "bg-accent/10"}`}>
+                            <item.icon className={`w-4 h-4 ${isSelected ? "text-white" : "text-accent"}`} />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <h4 className="text-sm font-semibold leading-tight">{item.title}</h4>
+                            <p className="text-xs text-muted-foreground leading-snug mt-0.5">{item.desc}</p>
+                          </div>
+                          {isSelected && (
+                            <motion.div
+                              initial={{ scale: 0 }}
+                              animate={{ scale: 1 }}
+                              className="w-5 h-5 rounded-full bg-accent flex items-center justify-center flex-shrink-0 mt-0.5"
+                            >
+                              <CheckCircle2 className="w-3 h-3 text-white" />
+                            </motion.div>
+                          )}
+                        </motion.div>
+                      );
+                    })}
                   </div>
                 </Card>
               </motion.div>
             </div>
 
-            {/* Insight Box */}
+            {/* Convergence Result */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              initial={false}
+              animate={{
+                height: convergenceResult ? "auto" : 0,
+                opacity: convergenceResult ? 1 : 0,
+                marginTop: convergenceResult ? 32 : 0,
+              }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
+              className="overflow-hidden"
             >
-              <Card className="p-6 mt-8 bg-accent/5 border-accent/20">
-                <div className="flex items-center gap-2 mb-3">
-                  <Lightbulb className="w-5 h-5 text-primary" />
-                  <h4 className="text-sm font-bold text-primary">The Convergence Insight</h4>
-                </div>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Neither data stream tells the full story alone. An employee hitting 110% of their billing target looks like a star performer — until you see their wellbeing score has dropped 30% over 8 weeks, their sick leave is climbing, and they've flagged "workload" as a concern twice. That's not performance. That's a burnout trajectory. Everperform sees both.
-                </p>
-              </Card>
+              {convergenceResult && (
+                <Card className="p-6 md:p-8 bg-gradient-to-r from-primary/5 via-background to-accent/5 border-primary/20 shadow-lg" data-testid="convergence-result">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                      <Lightbulb className="w-5 h-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="text-[10px] uppercase tracking-wider text-primary font-semibold">Convergence Intelligence</p>
+                      <h4 className="text-lg font-bold">{convergenceResult.title}</h4>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="p-4 rounded-lg bg-background/80 border">
+                      <div className="flex items-center gap-2 mb-2">
+                        <div className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+                        <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">What the data reveals</span>
+                      </div>
+                      <p className="text-sm leading-relaxed">{convergenceResult.finding}</p>
+                    </div>
+                    <div className="p-4 rounded-lg bg-background/80 border">
+                      <div className="flex items-center gap-2 mb-2">
+                        <div className="w-2 h-2 rounded-full bg-emerald-500" />
+                        <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Recommended action</span>
+                      </div>
+                      <p className="text-sm leading-relaxed">{convergenceResult.action}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 mt-4 pt-3 border-t border-border/50">
+                    <span className="text-xs text-muted-foreground">
+                      Pairing: <span className="font-semibold text-foreground">{objectiveData[selectedObjective!].shortLabel}</span>
+                      {" × "}
+                      <span className="font-semibold text-foreground">{subjectiveData[selectedSubjective!].shortLabel}</span>
+                    </span>
+                    <span className="text-xs text-muted-foreground ml-auto">Try different combinations →</span>
+                  </div>
+                </Card>
+              )}
             </motion.div>
+
+            {/* Default Insight (shown when no convergence selected) */}
+            {!convergenceResult && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+              >
+                <Card className="p-6 mt-8 bg-accent/5 border-accent/20">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Lightbulb className="w-5 h-5 text-primary" />
+                    <h4 className="text-sm font-bold text-primary">Try it: Select one item from each side</h4>
+                  </div>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Neither data stream tells the full story alone. An employee hitting 110% of their billing target looks like a star performer — until you see their wellbeing score has dropped 30% over 8 weeks, their sick leave is climbing, and they've flagged "workload" as a concern twice. That's not performance. That's a burnout trajectory. Everperform sees both. <span className="font-semibold">Click any data source from each column above to see what intelligence emerges.</span>
+                  </p>
+                </Card>
+              </motion.div>
+            )}
           </div>
         </section>
 
