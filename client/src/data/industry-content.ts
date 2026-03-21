@@ -303,7 +303,7 @@ export const industries: Record<string, IndustryContent> = {
   health: {
     slug: "health",
     name: "Healthcare",
-    heroHeadline: "You care for everyone else. Who's looking after your people?",
+    heroHeadline: "They care for everyone else. Who's looking after your people?",
     heroSubheadline: "Healthcare's hidden patient: your workforce",
     heroTagline: "From compassion fatigue to connected care teams",
     accentColor: "#23C197",
