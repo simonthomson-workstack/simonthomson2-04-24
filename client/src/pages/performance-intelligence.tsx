@@ -387,6 +387,113 @@ export default function PerformanceIntelligence() {
               ))}
             </div>
 
+            {/* Four Conversations Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-10">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4 }}
+              >
+                <Card className="p-6 h-full border-t-[3px] border-t-primary/60" data-testid="card-conversation-uplift">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                      <Zap className="w-5 h-5 text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-bold">Performance Uplift</h3>
+                      <p className="text-xs text-muted-foreground">High wellbeing, low output</p>
+                    </div>
+                  </div>
+                  <p className="text-sm font-semibold mb-2">The conversation: "You're thriving — let's unlock more."</p>
+                  <ul className="space-y-1.5 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2"><span className="text-primary mt-0.5">•</span>Role alignment — are they in the right seat?</li>
+                    <li className="flex items-start gap-2"><span className="text-primary mt-0.5">•</span>Skill stretch opportunities and development goals</li>
+                    <li className="flex items-start gap-2"><span className="text-primary mt-0.5">•</span>Clarity on expectations and performance benchmarks</li>
+                    <li className="flex items-start gap-2"><span className="text-primary mt-0.5">•</span>Motivation drivers — what would make work more fulfilling?</li>
+                  </ul>
+                </Card>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.1 }}
+              >
+                <Card className="p-6 h-full border-t-[3px] border-t-[hsl(var(--chart-5))]" data-testid="card-conversation-burnout">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-lg bg-[hsl(var(--chart-5))]/10 flex items-center justify-center">
+                      <Flame className="w-5 h-5 text-[hsl(var(--chart-5))]" />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-bold">Burnout Risk</h3>
+                      <p className="text-xs text-muted-foreground">High output, declining wellbeing</p>
+                    </div>
+                  </div>
+                  <p className="text-sm font-semibold mb-2">The conversation: "You're delivering — but at what cost?"</p>
+                  <ul className="space-y-1.5 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2"><span className="text-[hsl(var(--chart-5))] mt-0.5">•</span>Workload sustainability and overtime patterns</li>
+                    <li className="flex items-start gap-2"><span className="text-[hsl(var(--chart-5))] mt-0.5">•</span>Recovery time, leave usage, and boundary setting</li>
+                    <li className="flex items-start gap-2"><span className="text-[hsl(var(--chart-5))] mt-0.5">•</span>Delegation support and resource redistribution</li>
+                    <li className="flex items-start gap-2"><span className="text-[hsl(var(--chart-5))] mt-0.5">•</span>Early warning signs — sleep, energy, and engagement trends</li>
+                  </ul>
+                </Card>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.2 }}
+              >
+                <Card className="p-6 h-full border-t-[3px] border-t-destructive" data-testid="card-conversation-resignation">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-lg bg-destructive/10 flex items-center justify-center">
+                      <LogOut className="w-5 h-5 text-destructive" />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-bold">Resignation Risk</h3>
+                      <p className="text-xs text-muted-foreground">Low wellbeing, low output</p>
+                    </div>
+                  </div>
+                  <p className="text-sm font-semibold mb-2">The conversation: "What's changed — and how can we help?"</p>
+                  <ul className="space-y-1.5 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2"><span className="text-destructive mt-0.5">•</span>Root cause exploration — personal, professional, or cultural?</li>
+                    <li className="flex items-start gap-2"><span className="text-destructive mt-0.5">•</span>Psychological safety and trust in the team</li>
+                    <li className="flex items-start gap-2"><span className="text-destructive mt-0.5">•</span>Support pathways — EAP, flexible arrangements, role change</li>
+                    <li className="flex items-start gap-2"><span className="text-destructive mt-0.5">•</span>Re-engagement plan with clear milestones and check-ins</li>
+                  </ul>
+                </Card>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.3 }}
+              >
+                <Card className="p-6 h-full border-t-[3px] border-t-primary" data-testid="card-conversation-role-risk">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                      <UserX className="w-5 h-5 text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-bold">Role Risk</h3>
+                      <p className="text-xs text-muted-foreground">Low wellbeing, high output</p>
+                    </div>
+                  </div>
+                  <p className="text-sm font-semibold mb-2">The conversation: "The numbers look good — but you don't."</p>
+                  <ul className="space-y-1.5 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2"><span className="text-primary mt-0.5">•</span>Disconnect between results and personal experience</li>
+                    <li className="flex items-start gap-2"><span className="text-primary mt-0.5">•</span>Hidden stressors — toxic dynamics, unclear growth path</li>
+                    <li className="flex items-start gap-2"><span className="text-primary mt-0.5">•</span>Retention risk assessment and career conversation</li>
+                    <li className="flex items-start gap-2"><span className="text-primary mt-0.5">•</span>Proactive intervention before performance follows wellbeing down</li>
+                  </ul>
+                </Card>
+              </motion.div>
+            </div>
+
             {/* Quadrant Insight */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
