@@ -38,6 +38,22 @@ import imgResearch from "@assets/stock_images/research_study.jpg";
 import imgRetention from "@assets/stock_images/employee_retention.jpg";
 import imgRisk from "@assets/stock_images/risk_management.jpg";
 import imgCulture from "@assets/stock_images/workplace_culture.jpg";
+import imgPerfPresentation from "@assets/stock_images/perf_presentation.jpg";
+import imgPerfTeamwork from "@assets/stock_images/perf_teamwork.jpg";
+import imgPerfDataReview from "@assets/stock_images/perf_data_review.jpg";
+import imgPerfGoals from "@assets/stock_images/perf_goals.jpg";
+import imgWellMeditation from "@assets/stock_images/well_meditation.jpg";
+import imgWellHappyTeam from "@assets/stock_images/well_happy_team.jpg";
+import imgWellFitness from "@assets/stock_images/well_fitness.jpg";
+import imgWellSupport from "@assets/stock_images/well_support.jpg";
+import imgCompLegal from "@assets/stock_images/comp_legal.jpg";
+import imgCompInspection from "@assets/stock_images/comp_inspection.jpg";
+import imgCompBoardroom from "@assets/stock_images/comp_boardroom.jpg";
+import imgPolParliament from "@assets/stock_images/pol_parliament.jpg";
+import imgPolLawBooks from "@assets/stock_images/pol_law_books.jpg";
+import imgPolDocument from "@assets/stock_images/pol_document.jpg";
+import imgGenBrainstorm from "@assets/stock_images/gen_brainstorm.jpg";
+import imgGenFocusedWork from "@assets/stock_images/gen_focused_work.jpg";
 
 type ResourceCategory = "performance" | "wellbeing" | "compliance" | "policy";
 type ResourceType = "article" | "research" | "legislation" | "guide" | "government";
@@ -1665,37 +1681,40 @@ function useOgImages(resources: Resource[]) {
   return images;
 }
 
+const performanceImages = [imgEngagement, imgPerformance, imgLeadership, imgFeedback, imgRetention, imgCulture, imgPerfPresentation, imgPerfTeamwork, imgPerfDataReview, imgPerfGoals, imgGenBrainstorm, imgGenFocusedWork];
+const wellbeingImages = [imgWellbeing, imgBurnout, imgTeam, imgRetention, imgWellMeditation, imgWellHappyTeam, imgWellFitness, imgWellSupport, imgGenBrainstorm, imgCulture];
+const complianceImages = [imgCompliance, imgSafety, imgRisk, imgCompLegal, imgCompInspection, imgCompBoardroom, imgResearch, imgGenFocusedWork];
+const policyImages = [imgGovernment, imgPolParliament, imgPolLawBooks, imgPolDocument, imgCompLegal, imgResearch, imgCompBoardroom, imgGenFocusedWork];
+
+function hashString(str: string): number {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    const char = str.charCodeAt(i);
+    hash = ((hash << 5) - hash) + char;
+    hash |= 0;
+  }
+  return Math.abs(hash);
+}
+
 function getFallbackImage(resource: Resource): string {
-  const tags = resource.tags;
   const cat = resource.category;
   const type = resource.type;
+  const hash = hashString(resource.title + resource.url);
 
-  if (tags.includes("Burnout") || tags.includes("Stress")) return imgBurnout;
-  if (tags.includes("Psychological Safety")) return imgTeam;
-  if (tags.includes("Mental Health") || tags.includes("Employee Wellness")) return imgWellbeing;
-  if (tags.includes("Work-Life Balance")) return imgRetention;
-  if (tags.includes("Feedback") || tags.includes("Reviews")) return imgFeedback;
-  if (tags.includes("Leadership")) return imgLeadership;
-  if (tags.includes("Engagement")) return imgEngagement;
-  if (tags.includes("Retention")) return imgRetention;
-  if (tags.includes("Goals") || tags.includes("Productivity")) return imgPerformance;
-  if (tags.includes("Analytics")) return imgPerformance;
-  if (tags.includes("Safety") || tags.includes("WHS")) return imgSafety;
-  if (tags.includes("Psychosocial Risk") || tags.includes("Risk Management")) return imgRisk;
-  if (tags.includes("Compliance") || tags.includes("Regulations") || tags.includes("ISO Standards")) return imgCompliance;
-  if (tags.includes("Legislation") || tags.includes("Government") || tags.includes("Policy")) return imgGovernment;
-  if (tags.includes("HR Trends")) return imgCulture;
-  if (tags.includes("Research")) return imgResearch;
+  let pool: string[];
+  if (type === "legislation" || type === "government" || cat === "policy") {
+    pool = policyImages;
+  } else if (cat === "compliance") {
+    pool = complianceImages;
+  } else if (cat === "wellbeing") {
+    pool = wellbeingImages;
+  } else if (cat === "performance") {
+    pool = performanceImages;
+  } else {
+    pool = [...performanceImages, ...wellbeingImages, imgResearch, imgGenBrainstorm];
+  }
 
-  if (type === "legislation" || type === "government") return imgGovernment;
-  if (type === "research") return imgResearch;
-
-  if (cat === "wellbeing") return imgWellbeing;
-  if (cat === "compliance") return imgCompliance;
-  if (cat === "policy") return imgGovernment;
-  if (cat === "performance") return imgPerformance;
-
-  return placeholderImage;
+  return pool[hash % pool.length];
 }
 
 function ResourceCard({ resource, ogImage }: { resource: Resource; ogImage?: string | null }) {
