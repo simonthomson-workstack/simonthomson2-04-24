@@ -185,7 +185,7 @@ export default function IndustryPageTemplate({ content }: { content: IndustryCon
                   transition={{ duration: 0.8, delay: 0.2 }}
                   className="hidden lg:block"
                 >
-                  <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3]">
+                  <div className="relative rounded-2xl overflow-hidden shadow-2xl" style={{ aspectRatio: content.heroImageAspect || "4/3" }}>
                     <img
                       src={content.heroImage}
                       alt={`${content.name} industry`}
