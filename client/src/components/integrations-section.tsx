@@ -239,12 +239,12 @@ export function IntegrationsSection() {
         </div>
         
         <div className="text-center">
-          <Link href="/demo">
-            <Button variant="outline" className="gap-2" data-testid="button-view-integrations">
+          <Button asChild variant="outline" className="gap-2" data-testid="button-view-integrations">
+            <Link href="/demo">
               View All Integrations
               <ArrowRight className="h-4 w-4" />
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
       </div>
     </section>

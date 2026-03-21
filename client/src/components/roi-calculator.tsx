@@ -664,16 +664,17 @@ export function ROICalculator() {
                   </p>
                 </div>
 
-                <Link href="/demo">
-                  <Button
-                    className="w-full gap-2"
-                    size="default"
-                    data-testid="button-get-custom-analysis"
-                  >
+                <Button
+                  asChild
+                  className="w-full gap-2"
+                  size="default"
+                  data-testid="button-get-custom-analysis"
+                >
+                  <Link href="/demo">
                     Get Custom Analysis
                     <ArrowRight className="h-4 w-4" />
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
 
                 <p className="text-[10px] text-center text-muted-foreground mt-3 whitespace-nowrap">
                   Based on AIHW, DHS, Gallup & SHRM benchmarks. Results may vary.

@@ -63,17 +63,18 @@ export function CTASection() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/demo">
-              <Button
-                size="lg"
-                className="w-full sm:w-auto gap-2"
-                data-testid="button-cta-demo"
-              >
+            <Button
+              asChild
+              size="lg"
+              className="w-full sm:w-auto gap-2"
+              data-testid="button-cta-demo"
+            >
+              <Link href="/demo">
                 <Calendar className="h-4 w-4" />
                 Book a Demo
                 <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
 
           <p className="text-sm text-muted-foreground mt-6">

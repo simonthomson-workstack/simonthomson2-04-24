@@ -213,12 +213,12 @@ export function StatsSection() {
               When performance, wellbeing, and compliance live in silos, organisations lose billions annually. 
               The cost isn't just financial—it's human.
             </p>
-            <Link href="/demo">
-              <Button variant="outline" className="gap-2" data-testid="button-stats-learn-more">
+            <Button asChild variant="outline" className="gap-2" data-testid="button-stats-learn-more">
+              <Link href="/demo">
                 See how we solve this
                 <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </motion.div>
           
           {/* Right side - Stats grid */}

@@ -185,12 +185,12 @@ export function IndustriesSection() {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="text-center mt-10"
         >
-          <Link href="/industries">
-            <Button variant="outline" data-testid="button-view-industries">
+          <Button asChild variant="outline" data-testid="button-view-industries">
+            <Link href="/industry">
               Explore all industries
               <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </motion.div>
       </div>
     </section>

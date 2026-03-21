@@ -72,7 +72,7 @@ export function HeroSection() {
       <div className="relative z-10 flex-1 flex flex-col justify-center pt-20 md:pt-24 pb-12">
         <div className="relative container px-4 md:px-6">
 
-          <div className="relative z-10 max-w-[680px] xl:max-w-[760px] px-6 py-4 md:px-8 md:py-6 pl-[9px] pr-[9px] pt-[8px] pb-[8px] ml-[-33px] mr-[-33px]"
+          <div className="relative z-10 max-w-[680px] xl:max-w-[760px] px-2 py-2 md:px-8 md:py-6"
           >
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -94,7 +94,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="text-[44px] md:text-[56px] lg:text-[64px] xl:text-[72px] font-black tracking-[-0.04em] leading-[1.06] mt-[28px] mb-[28px] pt-[40px] pb-[40px]"
+              className="text-[32px] md:text-[56px] lg:text-[64px] xl:text-[72px] font-black tracking-[-0.04em] leading-[1.06] mt-4 mb-4 pt-6 pb-6 md:mt-[28px] md:mb-[28px] md:pt-[40px] md:pb-[40px]"
               style={{ color: "#0f0d1a" }}
               data-testid="hero-heading"
             >
@@ -102,7 +102,7 @@ export function HeroSection() {
               without <span className="text-glimmer-dark">transparency.</span>
             </motion.h1>
 
-            <div className="flex items-baseline gap-4 md:gap-6 mb-8 min-h-[48px] md:min-h-[64px]">
+            <div className="flex items-baseline gap-3 md:gap-6 mb-8 min-h-[40px] md:min-h-[64px]">
               <AnimatePresence mode="wait">
                 {visible && (
                   <motion.div
@@ -126,7 +126,7 @@ export function HeroSection() {
                           exit: { opacity: 0, y: -12, scale: 0.95 },
                         }}
                         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                        className="text-[36px] md:text-[46px] xl:text-[54px] font-extrabold tracking-[-0.03em] leading-none"
+                        className="text-[26px] md:text-[46px] xl:text-[54px] font-extrabold tracking-[-0.03em] leading-none"
                         style={{ color: "#6C47FF" }}
                       >
                         {word}
@@ -141,7 +141,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="text-[17px] md:text-[19px] max-w-[540px] mb-9 leading-relaxed"
+              className="text-[15px] md:text-[19px] max-w-[540px] mb-6 md:mb-9 leading-relaxed"
               style={{ color: "#5A607A" }}
               data-testid="hero-tagline"
             >

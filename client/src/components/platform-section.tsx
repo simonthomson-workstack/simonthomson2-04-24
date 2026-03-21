@@ -626,24 +626,26 @@ export function PlatformSection({
                         {activeContent.description}
                       </p>
                       <div className="flex flex-wrap gap-3">
-                        <Link href="/demo">
-                          <Button
-                            className="gap-2"
-                            data-testid={`button-demo-hero-${activeTab}`}
-                          >
+                        <Button
+                          asChild
+                          className="gap-2"
+                          data-testid={`button-demo-hero-${activeTab}`}
+                        >
+                          <Link href="/demo">
                             See it in action
                             <ArrowRight className="h-4 w-4" />
-                          </Button>
-                        </Link>
-                        <Link href="/demo">
-                          <Button
-                            variant="outline"
-                            className="gap-2 backdrop-blur-md bg-white/[0.08]"
-                            data-testid={`button-learn-${activeTab}`}
-                          >
+                          </Link>
+                        </Button>
+                        <Button
+                          asChild
+                          variant="outline"
+                          className="gap-2 backdrop-blur-md bg-white/[0.08]"
+                          data-testid={`button-learn-${activeTab}`}
+                        >
+                          <Link href="/demo">
                             Learn more
-                          </Button>
-                        </Link>
+                          </Link>
+                        </Button>
                       </div>
                     </motion.div>
 
@@ -818,16 +820,17 @@ export function PlatformSection({
                     transition={{ duration: 0.5, delay: 0.4 }}
                     className="mt-8 md:mt-16 text-center"
                   >
-                    <Link href="/demo">
-                      <Button
-                        size="lg"
-                        className="gap-2 w-full sm:w-auto"
-                        data-testid={`button-demo-${activeTab}`}
-                      >
+                    <Button
+                      asChild
+                      size="lg"
+                      className="gap-2 w-full sm:w-auto"
+                      data-testid={`button-demo-${activeTab}`}
+                    >
+                      <Link href="/demo">
                         See {activeContent.label} in action
                         <ArrowRight className="h-4 w-4" />
-                      </Button>
-                    </Link>
+                      </Link>
+                    </Button>
                   </motion.div>
                 </div>
               </div>
