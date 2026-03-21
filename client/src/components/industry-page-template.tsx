@@ -17,6 +17,10 @@ import {
   Shield,
   Users,
   CheckCircle2,
+  Award,
+  BadgeCheck,
+  ShieldCheck,
+  Scale,
 } from "lucide-react";
 import type { IndustryContent } from "@/data/industry-content";
 
@@ -463,8 +467,8 @@ export default function IndustryPageTemplate({ content }: { content: IndustryCon
           </div>
         </section>
 
-        <section className="py-20 md:py-28 bg-muted/30">
-          <div className="container px-4 md:px-6 max-w-5xl">
+        <section className="py-20 md:py-28 bg-muted/30 relative overflow-hidden">
+          <div className="container px-4 md:px-6 max-w-5xl relative">
             <motion.div {...fadeInUp} className="text-center mb-14">
               <Badge variant="secondary" className="mb-4 text-xs tracking-wider" data-testid="badge-proof">
                 CREDIBILITY & COMPLIANCE
@@ -472,6 +476,55 @@ export default function IndustryPageTemplate({ content }: { content: IndustryCon
               <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">
                 Built on evidence. Aligned with regulation.
               </h2>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="mb-14"
+            >
+              <div
+                className="relative rounded-2xl p-8 md:p-10 overflow-hidden"
+                style={{ background: `linear-gradient(135deg, ${content.accentColor}12, ${content.accentColorLight}08)` }}
+              >
+                <div
+                  className="absolute inset-0 opacity-[0.03]"
+                  style={{
+                    backgroundImage: `radial-gradient(circle at 25% 25%, ${content.accentColorLight} 1px, transparent 1px), radial-gradient(circle at 75% 75%, ${content.accentColor} 1px, transparent 1px)`,
+                    backgroundSize: '40px 40px',
+                  }}
+                />
+                <div className="relative grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+                  {[
+                    { icon: ShieldCheck, label: "ISO 45003 Aligned", desc: "Psychosocial safety" },
+                    { icon: Scale, label: "WHS Compliant", desc: "All AU jurisdictions" },
+                    { icon: Award, label: "Evidence-Based", desc: "Peer-reviewed research" },
+                    { icon: BadgeCheck, label: "Data Sovereign", desc: "Australian hosted" },
+                  ].map((item, i) => (
+                    <motion.div
+                      key={item.label}
+                      initial={{ opacity: 0, y: 15 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.4, delay: i * 0.1 }}
+                      className="flex flex-col items-center text-center gap-3"
+                    >
+                      <div
+                        className="w-14 h-14 rounded-xl flex items-center justify-center shadow-sm"
+                        style={{ background: `linear-gradient(135deg, ${content.accentColorLight}20, ${content.accentColor}15)` }}
+                      >
+                        <item.icon className="h-6 w-6" style={{ color: content.accentColorLight }} />
+                      </div>
+                      <div>
+                        <p className="text-sm font-bold">{item.label}</p>
+                        <p className="text-xs text-muted-foreground">{item.desc}</p>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
             </motion.div>
 
             <div className="grid md:grid-cols-2 gap-10 items-start">
