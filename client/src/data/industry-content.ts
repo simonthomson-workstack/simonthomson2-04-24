@@ -167,8 +167,8 @@ export const industries: Record<string, IndustryContent> = {
       "Conservative 10% reduction in cost of inaction = significant net benefit in Year 1",
     ],
 
-    socialProofQuote: "The best managing partners already have these conversations. Everperform makes it systematic, visible, and defensible.",
-    socialProofAttribution: "Everperform Legal Advisory",
+    socialProofQuote: "One in three solicitors reported high or very high psychological distress — more than three times the rate of the general population. The profession's culture of overwork is a systemic risk, not an individual failing.",
+    socialProofAttribution: "International Journal of the Legal Profession, 2020 — Adapted from the National Study of Wellbeing of Law Students and Lawyers",
     regulatoryBodies: ["WorkSafe Victoria", "Comcare", "Safe Work Australia", "ISO 45003", "Law Council of Australia"],
 
     ctaHeadline: "See how leading legal practices are protecting their people",
@@ -277,6 +277,8 @@ export const industries: Record<string, IndustryContent> = {
       "Reduce project delivery risk by monitoring team health alongside project health",
     ],
 
+    socialProofQuote: "56% of professional services workers report burnout symptoms, with project-based environments showing significantly higher rates of psychological distress than role-based structures.",
+    socialProofAttribution: "Deloitte — Workplace Burnout Survey & Engineers Australia Workforce Report, 2023",
     regulatoryBodies: ["WorkSafe Victoria", "Comcare", "Safe Work Australia", "ISO 45003"],
 
     ctaHeadline: "See how engineering firms are building smarter people intelligence",
@@ -385,8 +387,8 @@ export const industries: Record<string, IndustryContent> = {
       "Reduce agency staffing costs by retaining experienced permanent staff",
     ],
 
-    socialProofQuote: "Healthcare is the most researched sector for psychosocial claims data — the evidence base is overwhelming. The question is whether you're acting on it.",
-    socialProofAttribution: "Everperform Healthcare Advisory",
+    socialProofQuote: "Healthcare workers experience the highest rate of mental stress claims of any industry in Australia, with median claim costs exceeding $58,000 and average time lost of 34 weeks per claim.",
+    socialProofAttribution: "Safe Work Australia — Work-related Mental Health Conditions Report, 2024",
     regulatoryBodies: ["WorkSafe Victoria", "Comcare", "Safe Work Australia", "ISO 45003", "AHPRA"],
 
     ctaHeadline: "See how healthcare leaders are protecting their workforce",
@@ -494,8 +496,8 @@ export const industries: Record<string, IndustryContent> = {
       "Reduce workers' compensation premiums through documented proactive management",
     ],
 
-    socialProofQuote: "Physical safety in construction is world-class. Psychosocial safety is decades behind. The gap is costing lives.",
-    socialProofAttribution: "Everperform Construction Advisory",
+    socialProofQuote: "Construction workers are six times more likely to die from suicide than a workplace accident. Every single day in Australia, a construction worker takes their own life.",
+    socialProofAttribution: "MATES in Construction — National Suicide Prevention Research, 2023",
     regulatoryBodies: ["WorkSafe Victoria", "Comcare", "Safe Work Australia", "ISO 45003", "MATES in Construction"],
 
     ctaHeadline: "See how construction leaders are closing the psychosocial safety gap",
@@ -603,8 +605,8 @@ export const industries: Record<string, IndustryContent> = {
       "Conservative 10% reduction in cost of inaction = significant net benefit in Year 1",
     ],
 
-    socialProofQuote: "The question isn't 'Can we afford this?' — it's 'Can we afford NOT to have this intelligence?'",
-    socialProofAttribution: "Everperform Advisory",
+    socialProofQuote: "Over 90% of accounting firms are struggling to recruit skilled professionals, while 68% of accountants cite unsustainable workloads as their primary concern. The profession is losing graduates faster than it can train them.",
+    socialProofAttribution: "CPA Australia & Chartered Accountants ANZ — Workforce Attraction & Retention Report, 2023",
     regulatoryBodies: ["WorkSafe Victoria", "Comcare", "Safe Work Australia", "ISO 45003", "CPA Australia", "CA ANZ"],
 
     ctaHeadline: "See how accounting firms are protecting their people and their practice",
