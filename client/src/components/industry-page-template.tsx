@@ -542,7 +542,7 @@ export default function IndustryPageTemplate({ content }: { content: IndustryCon
                 <motion.div {...fadeInUp} className="flex flex-col gap-6">
                   <Card className="p-8 bg-gradient-to-br from-card via-card to-primary/5 border-primary/20" data-testid="card-quote">
                     <div className="text-4xl text-primary/30 mb-3 font-serif">"</div>
-                    <p className="text-base md:text-lg italic leading-relaxed mb-4">
+                    <p className="text-base md:text-lg italic leading-relaxed mb-4 mt-[-35px]">
                       {content.socialProofQuote}
                     </p>
                     {content.socialProofAttribution && (
