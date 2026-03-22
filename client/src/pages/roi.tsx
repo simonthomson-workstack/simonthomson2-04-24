@@ -489,11 +489,11 @@ function PillarSection({
                   {pillar.roiLabel}
                 </span>
               </div>
-              <div className="text-white/60">
+              <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
                 {isExpanded ? (
-                  <ChevronUp className="h-6 w-6" />
+                  <ChevronUp className="h-6 w-6 md:h-7 md:w-7 text-white" />
                 ) : (
-                  <ChevronDown className="h-6 w-6" />
+                  <ChevronDown className="h-6 w-6 md:h-7 md:w-7 text-white" />
                 )}
               </div>
             </div>
