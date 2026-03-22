@@ -7,7 +7,7 @@ import { Link } from "wouter";
 import { usePageMeta } from "@/hooks/use-page-meta";
 
 import legalImg from "@assets/stock_images/legal_industry.jpg";
-import engineeringImg from "@assets/stock_images/engineering_industry.jpg";
+import engineeringImg from "@assets/ricardo-gomez-angel-sYK-jN0sKBY-unsplash_1774158812750.jpg";
 import healthImg from "@assets/stock_images/health_industry.jpg";
 import constructionImg from "@assets/stock_images/construction_industry.jpg";
 import accountingImg from "@assets/stock_images/accounting_industry.jpg";
