@@ -10,7 +10,7 @@ import legalImg from "@assets/stock_images/legal_industry.jpg";
 import engineeringImg from "@assets/ricardo-gomez-angel-sYK-jN0sKBY-unsplash_1774158812750.jpg";
 import healthImg from "@assets/jonathan-borba-yQZkB9rbK7o-unsplash_1774159360124.jpg";
 import constructionImg from "@assets/stock_images/construction_industry.jpg";
-import accountingImg from "@assets/stock_images/accounting_industry.jpg";
+import accountingImg from "@assets/jakub-zerdzicki-LNnmSumlwO4-unsplash_1774159478961.jpg";
 
 const industries = [
   {
