@@ -17,6 +17,7 @@ import constructionImage from "@assets/wes-hicks-GlIoShgt2PQ-unsplash_1774160032
 import accountingImage from "@assets/jakub-zerdzicki-LNnmSumlwO4-unsplash_1774159478961.jpg";
 import legalCredibilityImage from "@assets/amiel-gross-bOfROsjzrNs-unsplash_1774080074808.jpg";
 import healthCredibilityImage from "@assets/vitaly-gariev-EiL21cqvo58-unsplash_1774080602106.jpg";
+import engineeringCredibilityImage from "@assets/ricardo-gomez-angel-sYK-jN0sKBY-unsplash_1774160094786.jpg";
 
 export interface IndustryStatBlock {
   value: string;
@@ -283,6 +284,7 @@ export const industries: Record<string, IndustryContent> = {
 
     socialProofQuote: "56% of professional services workers report burnout symptoms, with project-based environments showing significantly higher rates of psychological distress than role-based structures.",
     socialProofAttribution: "Deloitte — Workplace Burnout Survey & Engineers Australia Workforce Report, 2023",
+    credibilityImage: engineeringCredibilityImage,
     regulatoryBodies: ["WorkSafe Victoria", "Comcare", "Safe Work Australia", "ISO 45003"],
 
     ctaHeadline: "See how engineering firms are building smarter people intelligence",
