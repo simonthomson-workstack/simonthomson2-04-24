@@ -13,7 +13,7 @@ import {
 import legalImage from "@assets/tim-gouw-bwki71ap-y8-unsplash_1774080201333.jpg";
 import engineeringImage from "@assets/alim-ng68bl7t5UU-unsplash_1774075802193.jpg";
 import healthImage from "@assets/jonathan-borba-yQZkB9rbK7o-unsplash_1774159360124.jpg";
-import constructionImage from "@assets/ricardo-gomez-angel-2qePAVRbGcc-unsplash_1774075312980.jpg";
+import constructionImage from "@assets/wes-hicks-GlIoShgt2PQ-unsplash_1774160032428.jpg";
 import accountingImage from "@assets/jakub-zerdzicki-LNnmSumlwO4-unsplash_1774159478961.jpg";
 import legalCredibilityImage from "@assets/amiel-gross-bOfROsjzrNs-unsplash_1774080074808.jpg";
 import healthCredibilityImage from "@assets/vitaly-gariev-EiL21cqvo58-unsplash_1774080602106.jpg";
