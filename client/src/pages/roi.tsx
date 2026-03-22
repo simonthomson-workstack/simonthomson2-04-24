@@ -411,15 +411,15 @@ function StatCard({
       className="group"
       data-testid={`stat-card-${index}`}
     >
-      <Card className="relative overflow-hidden h-full p-5 hover:shadow-lg transition-all duration-300 border-border/50 hover:border-border">
-        <div className={`absolute top-0 left-0 w-1 h-full bg-gradient-to-b ${accentColor} opacity-60 group-hover:opacity-100 transition-opacity`} />
-        <div className={`text-2xl md:text-3xl font-black mb-2 ${accentColor.includes("blue") ? "text-blue-600 dark:text-blue-400" : accentColor.includes("emerald") ? "text-emerald-600 dark:text-emerald-400" : accentColor.includes("purple") ? "text-purple-600 dark:text-purple-400" : "text-slate-700 dark:text-slate-300"}`}>
+      <Card className="relative overflow-hidden h-full p-6 hover:shadow-lg transition-all duration-300 border-border/50 hover:border-border">
+        <div className={`absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b ${accentColor} opacity-60 group-hover:opacity-100 transition-opacity`} />
+        <div className={`text-3xl md:text-4xl font-black mb-3 ${accentColor.includes("blue") ? "text-blue-600 dark:text-blue-400" : accentColor.includes("emerald") ? "text-emerald-600 dark:text-emerald-400" : accentColor.includes("purple") ? "text-purple-600 dark:text-purple-400" : "text-slate-700 dark:text-slate-300"}`}>
           {stat.value}
         </div>
-        <p className="text-sm text-foreground/80 leading-relaxed mb-2">
+        <p className="text-base text-foreground/80 leading-relaxed mb-3">
           {stat.description}
         </p>
-        <p className="text-[11px] text-muted-foreground/60 italic">
+        <p className="text-xs text-muted-foreground/60 italic">
           {stat.source}
         </p>
       </Card>
@@ -458,42 +458,42 @@ function PillarSection({
     >
       <Card className="overflow-hidden border-border/50">
         <div
-          className={`relative bg-gradient-to-r ${pillar.color} p-6 md:p-8 cursor-pointer`}
+          className={`relative bg-gradient-to-r ${pillar.color} p-8 md:p-10 cursor-pointer`}
           onClick={onToggle}
           data-testid={`pillar-header-${pillar.id}`}
         >
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.1),transparent_70%)]" />
-          <div className="relative z-10 flex items-start justify-between gap-4">
-            <div className="flex items-start gap-4 flex-1">
-              <div className="w-12 h-12 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center flex-shrink-0">
-                <Icon className="h-6 w-6 text-white" />
+          <div className="relative z-10 flex items-start justify-between gap-6">
+            <div className="flex items-start gap-5 flex-1">
+              <div className="w-14 h-14 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center flex-shrink-0">
+                <Icon className="h-7 w-7 text-white" />
               </div>
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-[3px] text-white/50 block mb-1">
+                <span className="text-xs font-bold uppercase tracking-[3px] text-white/50 block mb-1.5">
                   Dimension {pillar.pillarNum}
                 </span>
-                <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
+                <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
                   {pillar.title}
                 </h3>
-                <p className="text-white/70 text-sm max-w-xl leading-relaxed hidden md:block">
+                <p className="text-white/70 text-base max-w-xl leading-relaxed hidden md:block">
                   {pillar.description}
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-3 flex-shrink-0">
-              <div className="bg-black/20 backdrop-blur-sm rounded-xl px-4 py-3 text-center">
-                <span className="text-2xl md:text-3xl font-black text-white block leading-tight">
+            <div className="flex items-center gap-4 flex-shrink-0">
+              <div className="bg-black/20 backdrop-blur-sm rounded-xl px-5 py-4 text-center">
+                <span className="text-3xl md:text-4xl font-black text-white block leading-tight">
                   {pillar.roiValue}
                 </span>
-                <span className="text-[9px] uppercase tracking-wider text-white/60 font-semibold">
+                <span className="text-[10px] uppercase tracking-wider text-white/60 font-semibold">
                   {pillar.roiLabel}
                 </span>
               </div>
               <div className="text-white/60">
                 {isExpanded ? (
-                  <ChevronUp className="h-5 w-5" />
+                  <ChevronUp className="h-6 w-6" />
                 ) : (
-                  <ChevronDown className="h-5 w-5" />
+                  <ChevronDown className="h-6 w-6" />
                 )}
               </div>
             </div>
@@ -508,12 +508,12 @@ function PillarSection({
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.4, ease: "easeInOut" }}
             >
-              <div className="p-6 md:p-8 space-y-6">
-                <p className="text-sm text-muted-foreground leading-relaxed md:hidden">
+              <div className="p-8 md:p-10 space-y-8">
+                <p className="text-base text-muted-foreground leading-relaxed md:hidden">
                   {pillar.description}
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {pillar.stats.map((stat, i) => (
                     <StatCard
                       key={i}
@@ -525,11 +525,11 @@ function PillarSection({
                 </div>
 
                 {pillar.id === "engagement" && pillar.contextStats && (
-                  <div className="space-y-3">
-                    <h4 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
+                  <div className="space-y-4">
+                    <h4 className="text-base font-bold uppercase tracking-wider text-muted-foreground">
                       The True Cost of Turnover
                     </h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       {pillar.contextStats.map((stat, i) => (
                         <StatCard
                           key={i}
@@ -543,11 +543,11 @@ function PillarSection({
                 )}
 
                 {pillar.id === "engagement" && pillar.mentalHealthStats && (
-                  <div className="space-y-3">
-                    <h4 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
+                  <div className="space-y-4">
+                    <h4 className="text-base font-bold uppercase tracking-wider text-muted-foreground">
                       Australian Mental Health at Work
                     </h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       {pillar.mentalHealthStats.map((stat, i) => (
                         <StatCard
                           key={i}
@@ -561,11 +561,11 @@ function PillarSection({
                 )}
 
                 <div
-                  className={`${pillar.bgLight} rounded-xl p-5 border-l-4 ${pillar.borderColor}`}
+                  className={`${pillar.bgLight} rounded-xl p-6 border-l-4 ${pillar.borderColor}`}
                 >
-                  <p className="text-sm italic leading-relaxed text-foreground/80">
+                  <p className="text-base italic leading-relaxed text-foreground/80">
                     <strong>Key insight:</strong> {pillar.insight}{" "}
-                    <span className="text-muted-foreground text-xs">
+                    <span className="text-muted-foreground text-sm">
                       ({pillar.insightSource})
                     </span>
                   </p>
