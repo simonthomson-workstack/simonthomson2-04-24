@@ -12,7 +12,7 @@ import {
 
 import legalImage from "@assets/tim-gouw-bwki71ap-y8-unsplash_1774080201333.jpg";
 import engineeringImage from "@assets/alim-ng68bl7t5UU-unsplash_1774075802193.jpg";
-import healthImage from "@assets/rossella-porta-P-sKFuTg1HY-unsplash_1774076223328.jpg";
+import healthImage from "@assets/jonathan-borba-yQZkB9rbK7o-unsplash_1774159360124.jpg";
 import constructionImage from "@assets/ricardo-gomez-angel-2qePAVRbGcc-unsplash_1774075312980.jpg";
 import accountingImage from "@assets/stock_images/accounting_industry.jpg";
 import legalCredibilityImage from "@assets/amiel-gross-bOfROsjzrNs-unsplash_1774080074808.jpg";
