@@ -376,8 +376,8 @@ export function Navigation() {
                 <span className="sr-only">Toggle menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px] overflow-y-auto">
-              <nav className="flex flex-col gap-4 mt-8 pb-8">
+            <SheetContent side="right" className="w-[85vw] max-w-[400px] overflow-y-auto">
+              <nav className="flex flex-col gap-4 mt-8 pb-8" aria-label="Mobile navigation">
                 <Button asChild variant="outline" className="w-full" data-testid="button-mobile-login">
                   <a
                     href="https://go.everperform.com"

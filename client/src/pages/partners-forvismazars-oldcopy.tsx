@@ -314,7 +314,7 @@ export default function PartnersForvisMazars() {
                   </Badge>
                 </div>
 
-                <div className="grid grid-cols-3 gap-3 mb-5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
                   <div className="bg-white/[0.05] rounded-xl p-3 text-center" data-testid="text-dashboard-sentiment">
                     <p className="text-2xl font-bold text-emerald-400">+53</p>
                     <p className="text-[10px] text-white/50 mt-0.5">Org Sentiment</p>

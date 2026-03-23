@@ -175,7 +175,7 @@ export default function CollateralSalesDeck() {
                 <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
                   A single metric that links performance, wellbeing and compliance across every level of your organisation. The EP Score gives leaders one number to understand, one system to act on, and one source of truth for the board.
                 </p>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {[
                     { label: "Performance", value: "Growth", color: "border-emerald-400" },
                     { label: "Wellbeing", value: "Sustainability", color: "border-violet-400" },
@@ -255,7 +255,7 @@ export default function CollateralSalesDeck() {
             </motion.div>
 
             {/* Key Stats Banner */}
-            <div className="grid grid-cols-3 gap-4 mb-8">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
               {[
                 { value: "+9%", label: "Revenue Growth" },
                 { value: "–28%", label: "Risk Incidents" },

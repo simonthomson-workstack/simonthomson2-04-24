@@ -82,7 +82,7 @@ export default function CollateralCapabilityStatement() {
                 Everperform unites performance, wellbeing, and compliance data into one AI-driven platform — so leaders can see risk early, act consistently, and prove improvement over time.
               </p>
 
-              <div className="grid grid-cols-3 gap-5 max-w-[500px] mx-auto">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-[500px] mx-auto">
                 {[
                   { icon: Activity, label: "Performance", sub: "Measurable Outcomes", bg: "bg-emerald-50 dark:bg-emerald-950/40", color: "text-emerald-600 dark:text-emerald-400" },
                   { icon: Heart, label: "Wellbeing", sub: "Human Sustainability", bg: "bg-violet-50 dark:bg-violet-950/40", color: "text-violet-600 dark:text-violet-400" },

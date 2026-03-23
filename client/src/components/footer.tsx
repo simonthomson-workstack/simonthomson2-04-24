@@ -142,22 +142,19 @@ export function Footer({ dark = false }: { dark?: boolean }) {
           </div>
 
           {(["platform", "solutions", "resources", "company"] as const).map((section) => {
-            const isOpen = !dark || expandedSections[section];
+            const isOpen = expandedSections[section];
             return (
               <div key={section}>
-                {dark ? (
-                  <button
-                    onClick={() => toggleSection(section)}
-                    className="flex items-center justify-between w-full mb-4 group"
-                    data-testid={`button-footer-toggle-${section}`}
-                  >
-                    <h4 className="font-semibold text-white/70 capitalize">{section}</h4>
-                    <ChevronDown className={`h-4 w-4 text-white/40 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
-                  </button>
-                ) : (
-                  <h4 className="font-semibold mb-4 capitalize">{section}</h4>
-                )}
-                <div className={`overflow-hidden transition-all duration-300 ease-in-out ${dark ? (isOpen ? "max-h-96 opacity-100 mb-2" : "max-h-0 opacity-0") : ""}`}>
+                <button
+                  onClick={() => toggleSection(section)}
+                  className="flex md:hidden items-center justify-between w-full mb-4 group"
+                  data-testid={`button-footer-toggle-${section}`}
+                >
+                  <h4 className={`font-semibold capitalize ${dark ? "text-white/70" : "text-foreground"}`}>{section}</h4>
+                  <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${dark ? "text-white/40" : "text-muted-foreground"} ${isOpen ? "rotate-180" : ""}`} />
+                </button>
+                <h4 className={`hidden md:block font-semibold mb-4 capitalize ${dark ? "text-white/70" : ""}`}>{section}</h4>
+                <div className={`overflow-hidden transition-all duration-300 ease-in-out md:!max-h-none md:!opacity-100 ${isOpen ? "max-h-96 opacity-100 mb-2" : "max-h-0 opacity-0"}`}>
                   <ul className="space-y-3">
                     {footerLinks[section].map((link, index) => (
                       <li key={link.label}>

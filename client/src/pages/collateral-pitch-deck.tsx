@@ -115,7 +115,7 @@ export default function CollateralPitchDeck() {
                 The AI platform uniting Performance, Wellbeing and Compliance — transforming complex human data into adaptive, actionable intelligence.
               </p>
 
-              <div className="grid grid-cols-3 gap-6 max-w-[500px] w-full mt-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-[500px] w-full mt-4">
                 {[
                   { icon: Activity, label: "Performance", sub: "Measurable Outcomes", color: "text-emerald-500" },
                   { icon: Heart, label: "Wellbeing", sub: "Human Sustainability", color: "text-violet-500" },
@@ -357,7 +357,7 @@ export default function CollateralPitchDeck() {
                 <p className="text-base text-muted-foreground mb-6 max-w-[600px] mx-auto">
                   A single metric that links performance, wellbeing and compliance across every level of an organisation — from individual contributor to board room.
                 </p>
-                <div className="grid grid-cols-3 gap-4 max-w-[500px] mx-auto">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-[500px] mx-auto">
                   {[
                     { label: "Performance", value: "Drives Growth", color: "border-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/20" },
                     { label: "Wellbeing", value: "Sustains It", color: "border-violet-400 bg-violet-50/50 dark:bg-violet-950/20" },
@@ -384,7 +384,7 @@ export default function CollateralPitchDeck() {
             <motion.div variants={fadeIn} initial="hidden" whileInView="visible" viewport={{ once: true }}>
               <h2 className="text-3xl font-bold text-foreground mb-6" data-testid="text-proof-heading-pitch">Proof of Impact</h2>
 
-              <div className="grid grid-cols-3 gap-4 mb-8">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
                 {[
                   { value: "+9%", label: "Revenue Growth" },
                   { value: "–28%", label: "Risk Incidents Reduced" },
