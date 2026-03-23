@@ -73,21 +73,23 @@ export function usePageMeta({
       }
     }
 
+    let robotsMeta = document.querySelector('meta[name="robots"]');
     if (noIndex) {
-      let robotsMeta = document.querySelector('meta[name="robots"]');
       if (!robotsMeta) {
         robotsMeta = document.createElement("meta");
         robotsMeta.setAttribute("name", "robots");
         document.head.appendChild(robotsMeta);
       }
       robotsMeta.setAttribute("content", "noindex, nofollow");
+    } else if (robotsMeta) {
+      robotsMeta.remove();
     }
 
     return () => {
       if (noIndex) {
-        const robotsMeta = document.querySelector('meta[name="robots"]');
-        if (robotsMeta) {
-          robotsMeta.remove();
+        const meta = document.querySelector('meta[name="robots"]');
+        if (meta) {
+          meta.remove();
         }
       }
     };

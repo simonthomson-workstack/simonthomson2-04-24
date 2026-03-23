@@ -1,3 +1,16 @@
 User-agent: *
 Allow: /
+
+Disallow: /eli
+Disallow: /eli/
+Disallow: /collateral
+Disallow: /collateral/
+Disallow: /partners/forvismazars
+Disallow: /partners/forvismazars-copy
+Disallow: /partners/howden
+Disallow: /partners/gphr
+Disallow: /director
+Disallow: /case-studies
+Disallow: /guardian/
+
 Sitemap: https://everperform.com/sitemap.xml

@@ -1,7 +1,14 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
+import { usePageMeta } from "@/hooks/use-page-meta";
 
 export default function EliPerform() {
+  usePageMeta({
+    title: "Perform | Everperform",
+    description: "Everperform performance dashboard.",
+    noIndex: true,
+  });
+
   const [iframeSrc, setIframeSrc] = useState("");
   const [isVerifying, setIsVerifying] = useState(true);
   const [, setLocation] = useLocation();
