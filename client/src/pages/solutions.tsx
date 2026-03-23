@@ -458,7 +458,7 @@ export default function Solutions() {
                             <h3 className="text-lg font-semibold">Key Outcomes</h3>
                           </div>
                           
-                          <div className="grid grid-cols-3 gap-4 mb-6">
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
                             {solution.metrics.map((metric, metricIndex) => {
                               const parsed = parseMetricValue(metric.value);
                               return (

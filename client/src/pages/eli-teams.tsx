@@ -1381,7 +1381,7 @@ function HowdenBrochureContent({ expanded, onToggle }: { expanded: boolean; onTo
                 </p>
               </motion.div>
 
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="grid grid-cols-3 gap-4">
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {stats.map((stat, i) => (
                   <div key={i} className="rounded-xl border border-[#020617]/10 bg-[#020617]/[0.03] p-4 text-center">
                     <p className="text-2xl sm:text-3xl font-bold text-[#6B8DD6] mb-2">{stat.value}</p>

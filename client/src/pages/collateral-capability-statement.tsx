@@ -425,7 +425,7 @@ export default function CollateralCapabilityStatement() {
                 </Card>
               </div>
 
-              <div className="grid grid-cols-4 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {[
                   { value: "19×", label: "ROI (Future Advisory)" },
                   { value: "$3.05M", label: "Revenue uplift" },
