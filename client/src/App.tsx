@@ -28,6 +28,7 @@ import CollateralSalesDeck from "@/pages/collateral-sales-deck";
 import CollateralPitchDeck from "@/pages/collateral-pitch-deck";
 import CollateralCapabilityStatement from "@/pages/collateral-capability-statement";
 import PartnersForvisMazars from "@/pages/partners-forvismazars";
+import PartnersForvisMazarsCopy from "@/pages/partners-forvismazars-copy";
 import PartnersHowden from "@/pages/partners-howden";
 import PartnersGPHR from "@/pages/partners-gphr";
 import CaseStudies from "@/pages/case-studies";
@@ -93,7 +94,7 @@ function Router() {
         <Route path="/collateral/pitch-deck" component={CollateralPitchDeck} />
         <Route path="/collateral/capability-statement" component={CollateralCapabilityStatement} />
         <Route path="/partners/forvismazars" component={PartnersForvisMazars} />
-        <Route path="/partners/forvismazars-copy" component={PartnersForvisMazars} />
+        <Route path="/partners/forvismazars-copy" component={PartnersForvisMazarsCopy} />
         <Route path="/partners/howden" component={PartnersHowden} />
         <Route path="/partners/GPHR" component={PartnersGPHR} />
         <Route path="/partners/gphr" component={PartnersGPHR} />
