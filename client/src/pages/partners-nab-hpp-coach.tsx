@@ -1,4 +1,4 @@
-import { useState, useMemo, Fragment } from "react";
+import { useState, useMemo, useEffect, Fragment } from "react";
 import { motion } from "framer-motion";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { Link } from "wouter";
@@ -63,6 +63,14 @@ const riskBandOrder: Record<string, number> = {
   "Moderate": 2,
   "High": 3,
   "Very High": 4,
+};
+
+const riskBandColors: Record<string, string> = {
+  "Low Risk": "#22c55e",
+  "Low-Moderate": "#3b82f6",
+  "Moderate": "#eab308",
+  "High": "#f97316",
+  "Very High": "#ef4444",
 };
 
 const cellColors: Record<string, string> = {
@@ -177,6 +185,8 @@ export default function PartnersNabHPPCoach() {
   const [cardPage, setCardPage] = useState(0);
   const CARDS_PER_PAGE = 12;
 
+  useEffect(() => { setCardPage(0); }, [searchQuery, genderFilter, riskFilter, sortField, sortDirection]);
+
   const filteredData = useMemo(() => {
     let data = [...heatmapData];
     if (searchQuery) {
@@ -239,7 +249,7 @@ export default function PartnersNabHPPCoach() {
     return uniqueRiskBands.map((band) => ({
       name: band,
       value: stats.riskDist[band] || 0,
-      color: riskColors[band] || riskColors["Normal"],
+      color: riskBandColors[band] || "#3b82f6",
     }));
   }, [uniqueRiskBands, stats.riskDist]);
 
@@ -463,7 +473,7 @@ export default function PartnersNabHPPCoach() {
                         >
                           <div
                             className="w-10 h-10 rounded-full mx-auto mb-2 flex items-center justify-center text-sm font-bold"
-                            style={{ backgroundColor: `${riskColors[band] || riskColors["Normal"]}20`, color: riskColors[band] || riskColors["Normal"] }}
+                            style={{ backgroundColor: `${riskBandColors[band] || "#3b82f6"}20`, color: riskBandColors[band] || "#3b82f6" }}
                           >
                             {count}
                           </div>
@@ -472,7 +482,7 @@ export default function PartnersNabHPPCoach() {
                           <div className="mt-2 h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
                             <div
                               className="h-full rounded-full"
-                              style={{ width: `${pct}%`, backgroundColor: riskColors[band] || riskColors["Normal"] }}
+                              style={{ width: `${pct}%`, backgroundColor: riskBandColors[band] || "#3b82f6" }}
                             />
                           </div>
                         </div>
@@ -726,7 +736,7 @@ export default function PartnersNabHPPCoach() {
                     {filteredData.slice(cardPage * CARDS_PER_PAGE, (cardPage + 1) * CARDS_PER_PAGE).map((hp) => {
                       const persona = personas.find((p) => p.id === hp.id);
                       const isExpanded = expandedParticipant === hp.id;
-                      const riskColor = riskColors[hp.riskBand] || riskColors["Normal"];
+                      const riskColor = riskBandColors[hp.riskBand] || "#3b82f6";
                       const scanDate = hp.id <= "P025" ? "Oct 14, 2025" : "Oct 15, 2025";
                       return (
                         <div
