@@ -93,6 +93,7 @@ const pilotTimeline = [
 const valueStats = [
   { value: "$502K", label: "Saved per avoided mental health claim", source: "DHS 2023" },
   { value: "32 wks", label: "Average paid time off per MH claim", source: "Safe Work Australia" },
+  { value: "17%", label: "Return rate after mental health claim", source: "Safe Work Australia" },
   { value: "83%", label: "Don't return to same role after MH claim", source: "Industry Research" },
   { value: "<$1K", label: "Per person annually — our combined solution", source: "Eveda + Everperform" },
 ];
@@ -574,13 +575,14 @@ export default function PartnersNabHPP() {
 
       <section className="border-y border-white/[0.06] bg-white/[0.02]" data-testid="section-nab-stats">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 py-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {valueStats.map((stat) => (
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
+            {valueStats.map((stat, i) => (
               <motion.div
                 key={stat.label}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
                 className="text-center"
                 data-testid={`stat-${stat.value.replace(/[^a-zA-Z0-9]/g, '')}`}
               >
