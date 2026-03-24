@@ -61,7 +61,7 @@ export function HeroSection() {
   const laptopScale = useTransform(scrollYProgress, [0, 0.6], [0.85, 1.15]);
 
   return (
-    <section ref={sectionRef} className="relative min-h-[100vh] flex flex-col overflow-x-clip overflow-y-visible" style={{ background: "#F4F5FA" }}>
+    <section ref={sectionRef} className="relative min-h-[100vh] flex flex-col" style={{ background: "#F4F5FA", overflowX: "clip", overflowY: "visible" }}>
       <div className="absolute inset-0 pointer-events-none" style={{
         background: "radial-gradient(ellipse 70% 60% at 5% 10%, rgba(108,71,255,0.14) 0%, transparent 60%), radial-gradient(ellipse 50% 50% at 95% 80%, rgba(0,184,173,0.12) 0%, transparent 60%), radial-gradient(ellipse 40% 40% at 60% 0%, rgba(229,62,90,0.08) 0%, transparent 50%), radial-gradient(ellipse 50% 50% at 50% 50%, rgba(108,71,255,0.05) 0%, transparent 70%)"
       }} />
@@ -69,7 +69,7 @@ export function HeroSection() {
         backgroundImage: "radial-gradient(circle, rgba(0,0,0,0.25) 1px, transparent 1px)",
         backgroundSize: "24px 24px"
       }} />
-      <div className="relative z-10 flex-1 flex flex-col justify-center pt-20 md:pt-24 pb-12">
+      <div className="relative z-10 flex-1 flex flex-col justify-center pt-20 md:pt-24 pb-12 md:pb-20">
         <div className="relative container px-4 md:px-6">
 
           <div className="relative z-10 max-w-[680px] xl:max-w-[760px] px-2 py-2 md:px-8 md:py-6"
@@ -178,8 +178,8 @@ export function HeroSection() {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, scale: 0.82 }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="hidden md:block absolute z-0
               bottom-[8px] md:left-[700px] xl:left-[780px]"
