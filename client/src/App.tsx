@@ -52,6 +52,7 @@ import ROI from "@/pages/roi";
 import PartnersNabHPP from "@/pages/partners-nab-hpp";
 import PartnersNabHPPPerformer from "@/pages/partners-nab-hpp-performer";
 import PartnersNabHPPCoach from "@/pages/partners-nab-hpp-coach";
+import PartnersNabHPPEvents from "@/pages/partners-nab-hpp-events";
 import NotFound from "@/pages/not-found";
 
 function ScrollToTop() {
@@ -134,6 +135,10 @@ function Router() {
         <Route path="/partners/NAB-HPP/coach/" component={PartnersNabHPPCoach} />
         <Route path="/partners/nab-hpp/coach" component={PartnersNabHPPCoach} />
         <Route path="/partners/nab-hpp/coach/" component={PartnersNabHPPCoach} />
+        <Route path="/partners/NAB-HPP/events" component={PartnersNabHPPEvents} />
+        <Route path="/partners/NAB-HPP/events/" component={PartnersNabHPPEvents} />
+        <Route path="/partners/nab-hpp/events" component={PartnersNabHPPEvents} />
+        <Route path="/partners/nab-hpp/events/" component={PartnersNabHPPEvents} />
         <Route path="/roi" component={ROI} />
         <Route path="/roi/" component={ROI} />
         <Route path="/industry" component={IndustryLanding} />
