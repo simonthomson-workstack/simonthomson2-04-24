@@ -516,65 +516,102 @@ function DemoVideo({ src, testId }: { src: string; testId: string }) {
   );
 }
 
+function DashboardMediaContainer({ accentBorder }: { accentBorder: string }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.5);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const update = () => {
+      const rect = el.getBoundingClientRect();
+      const scaleX = rect.width / 1080;
+      const scaleY = rect.height / 756;
+      setScale(Math.min(scaleX, scaleY) * 0.95);
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      className={`relative w-full rounded-xl border ${accentBorder} bg-card backdrop-blur-sm overflow-hidden shadow-lg`}
+      style={{ aspectRatio: "16 / 10" }}
+      data-testid="dashboard-media-container"
+    >
+      <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
+        <div style={{ width: 1080, height: 756, transform: `scale(${scale})`, transformOrigin: "center center", flexShrink: 0 }}>
+          <DashboardHeroGraphic />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function DashboardProductSection({ section }: { section: (typeof sections)[0] }) {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center h-full" data-testid="section-dashboard-content">
+    <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 items-center h-full py-8 lg:py-12" data-testid="section-dashboard-content">
       <motion.div
-        initial={{ opacity: 0, x: -30 }}
+        initial={{ opacity: 0, x: 30 }}
         whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className="order-2 lg:order-1 flex justify-center"
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{ duration: 0.6 }}
+        className="lg:w-[30%] flex-shrink-0 lg:order-2"
       >
-        <div className="w-full max-w-[580px] transform scale-[0.55] origin-center lg:scale-[0.62] xl:scale-[0.68]">
-          <DashboardHeroGraphic />
+        <div className="space-y-4">
+          <Card className="p-5 md:p-6 backdrop-blur-sm bg-card/80">
+            <div className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-background/90 backdrop-blur-sm ${section.accentBorder} border-2 mb-4 shadow-sm`}>
+              <LayoutDashboard className={`h-4 w-4 ${section.accentColor}`} />
+              <span className={`text-sm font-semibold ${section.accentColor}`}>{section.label}</span>
+            </div>
+
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2 leading-[1.1]" data-testid="text-dashboard-title">
+              {section.title}
+            </h2>
+
+            <p className="text-sm text-muted-foreground leading-relaxed" data-testid="text-dashboard-description">
+              {section.description}
+            </p>
+          </Card>
+
+          <Card className="p-5 md:p-6 backdrop-blur-sm bg-card/80">
+            <ul className="space-y-2.5 mb-5" data-testid="list-dashboard-bullets">
+              {section.bullets.map((bullet, i) => (
+                <motion.li
+                  key={i}
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.3, delay: 0.1 * i }}
+                  className="flex items-start gap-2.5"
+                >
+                  <div className={`mt-1.5 w-1.5 h-1.5 rounded-full ${section.dotColor} flex-shrink-0`} />
+                  <span className="text-sm text-foreground/70">{bullet}</span>
+                </motion.li>
+              ))}
+            </ul>
+
+            <Link href="/demo">
+              <Button variant="outline" className="gap-2 w-full" data-testid="button-dashboard-demo">
+                See Dashboard in action
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+            </Link>
+          </Card>
         </div>
       </motion.div>
 
       <motion.div
-        initial={{ opacity: 0, x: 30 }}
+        initial={{ opacity: 0, x: -30 }}
         whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
-        className="order-1 lg:order-2 flex flex-col gap-5"
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.6, delay: 0.15 }}
+        className="lg:order-1 flex-1 min-w-0 flex items-center"
       >
-        <Badge variant="secondary" className="w-fit" data-testid="badge-dashboard">
-          <LayoutDashboard className="h-3 w-3 mr-1.5" />
-          Dashboard
-        </Badge>
-
-        <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-tight" data-testid="text-dashboard-title">
-          {section.title}
-        </h2>
-
-        <p className="text-sm md:text-base text-muted-foreground leading-relaxed max-w-lg" data-testid="text-dashboard-description">
-          {section.description}
-        </p>
-
-        <ul className="space-y-2.5 mt-1" data-testid="list-dashboard-bullets">
-          {section.bullets.map((bullet, i) => (
-            <motion.li
-              key={i}
-              initial={{ opacity: 0, x: 10 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 + i * 0.08 }}
-              className="flex items-start gap-2.5 text-sm text-muted-foreground"
-            >
-              <div className={`w-1.5 h-1.5 rounded-full ${section.dotColor} mt-1.5 flex-shrink-0`} />
-              {bullet}
-            </motion.li>
-          ))}
-        </ul>
-
-        <div className="mt-2">
-          <Button asChild size="sm" className="gap-2" data-testid="button-dashboard-demo">
-            <Link href="/demo">
-              See Dashboard in action
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </Button>
-        </div>
+        <DashboardMediaContainer accentBorder={section.accentBorder} />
       </motion.div>
     </div>
   );
