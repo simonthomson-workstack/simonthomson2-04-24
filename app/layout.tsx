@@ -136,7 +136,13 @@ export default function RootLayout({
       className={`${openSans.variable} ${dmSans.variable} ${dmMono.variable} ${inter.variable} ${plusJakartaSans.variable}`}
       suppressHydrationWarning
     >
-      <head>
+      <head />
+      <body className="font-sans antialiased">
+        <Providers>
+          <Toaster />
+          {children}
+          {process.env.NEXT_PUBLIC_INTERCOM_APP_ID && <IntercomFloatingButton />}
+        </Providers>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -149,13 +155,6 @@ export default function RootLayout({
             __html: JSON.stringify(softwareSchema),
           }}
         />
-      </head>
-      <body className="font-sans antialiased">
-        <Providers>
-          <Toaster />
-          {children}
-          {process.env.NEXT_PUBLIC_INTERCOM_APP_ID && <IntercomFloatingButton />}
-        </Providers>
 
         {gaMeasurementId && (
           <>
