@@ -10,7 +10,6 @@ import {
   Check,
   Plus,
   Minus,
-  Filter,
   Star,
   Heart,
   Mountain,
@@ -23,13 +22,20 @@ import {
   X,
   Clock,
   Shield,
-  ExternalLink,
   Zap,
 } from "lucide-react";
 
 import nabLogo from "@assets/NAB-white-red-trans_logo_1774343017595.png";
 import evedaLogo from "@assets/Eveda_Logo_-_Blue_&_Trans_1774342674428.png";
 import everperformLogo from "@assets/Everperform_Logo_White_&_Trans_1774342713551.png";
+
+import hotSpringsImg from "@assets/stock_images/hot_springs_spa_1.jpg";
+import f1RacingImg from "@assets/stock_images/f1_racing_1.jpg";
+import whitewaterImg from "@assets/stock_images/whitewater_rafting_1.jpg";
+import nrlImg from "@assets/stock_images/nrl_rugby_1.jpg";
+import horseRacingImg from "@assets/stock_images/horse_racing_1.jpg";
+import netballImg from "@assets/stock_images/netball_sport.jpg";
+import aflImg from "@assets/stock_images/afl_football.jpg";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -83,7 +89,7 @@ const events: HPPEvent[] = [
     category: "wellness",
     costPerPerson: 450,
     groupSize: 50,
-    image: "https://images.unsplash.com/photo-1540555700478-4be289fbec6d?w=800&h=500&fit=crop",
+    image: hotSpringsImg,
     description: "A full day of guided recovery at Australia's premier hot springs. Experience traditional Japanese bathing rituals, contrast therapy with hot and cold plunges, guided breathwork at sunrise, and a masterclass in recovery science from sports physiologists.",
     highlights: ["Private onsen circuit", "Contrast therapy masterclass", "Guided breathwork session", "Recovery nutrition lunch"],
     facilitator: "Dr. Marc Bubbs — Sports Physiologist",
@@ -101,7 +107,7 @@ const events: HPPEvent[] = [
     category: "luxury",
     costPerPerson: 1800,
     groupSize: 20,
-    image: "https://images.unsplash.com/photo-1504707748692-419802cf939d?w=800&h=500&fit=crop",
+    image: f1RacingImg,
     description: "VIP paddock access at the Australian Grand Prix with pit lane walks, driver meet-and-greets, and a private hospitality suite. Includes a 'Performance Under Pressure' debrief with a former F1 team strategist drawing parallels between F1 and corporate high performance.",
     highlights: ["Paddock & pit lane access", "Driver meet-and-greet", "Performance Under Pressure workshop", "Champagne hospitality suite"],
     facilitator: "Former F1 Team Strategist",
@@ -137,7 +143,7 @@ const events: HPPEvent[] = [
     category: "sport",
     costPerPerson: 350,
     groupSize: 50,
-    image: "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=800&h=500&fit=crop",
+    image: aflImg,
     description: "Exclusive access to an AFL club's training session, high performance department, and recovery facilities. Includes a panel discussion with the head of performance, senior players, and sports psychologist on what it takes to sustain elite performance season after season.",
     highlights: ["Watch live training session", "High performance facility tour", "Player & coach panel Q&A", "Sports psychology insights"],
     facilitator: "Collingwood FC Performance Department",
@@ -209,7 +215,7 @@ const events: HPPEvent[] = [
     category: "sport",
     costPerPerson: 950,
     groupSize: 30,
-    image: "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=800&h=500&fit=crop",
+    image: nrlImg,
     description: "State of Origin at the MCG in a private corporate suite with retired NRL legends as hosts. Pre-game dinner, live commentary with insights from former players, and a post-game wrap focused on the psychology of elite competition and resilience.",
     highlights: ["Private corporate suite", "NRL legend hosts", "Pre-game dinner", "Post-game psychology debrief"],
     facilitator: "NRL Legends Panel",
@@ -317,7 +323,7 @@ const events: HPPEvent[] = [
     category: "sport",
     costPerPerson: 310,
     groupSize: 50,
-    image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800&h=500&fit=crop",
+    image: netballImg,
     description: "An interactive workshop with Netball Australia's high performance team. Explores how elite netball squads build trust and communication under pressure, with direct parallels to corporate team dynamics. Includes live training observation and team-building challenges.",
     highlights: ["Live training observation", "Team dynamics workshop", "Diamonds player Q&A", "Corporate parallels session"],
     facilitator: "Netball Australia High Performance",
@@ -389,7 +395,7 @@ const events: HPPEvent[] = [
     category: "luxury",
     costPerPerson: 1500,
     groupSize: 30,
-    image: "https://images.unsplash.com/photo-1565073182887-6bcefbe225b1?w=800&h=500&fit=crop",
+    image: horseRacingImg,
     description: "The ultimate Melbourne Cup experience in The Birdcage marquee precinct. Includes premium dining, champagne service, celebrity stylist consultations, and access to the exclusive enclosure with connections to racing industry leaders and celebrities.",
     highlights: ["Birdcage marquee access", "Premium dining & champagne", "Celebrity connections", "Stylist consultations"],
     facilitator: "Premium Events Team",
@@ -443,7 +449,7 @@ const events: HPPEvent[] = [
     category: "adventure",
     costPerPerson: 390,
     groupSize: 30,
-    image: "https://images.unsplash.com/photo-1530866495561-507c83ab13cc?w=800&h=500&fit=crop",
+    image: whitewaterImg,
     description: "An adrenaline-fueled day on Grade 3-4 rapids with former Olympic kayaking athletes as guides. The experience combines physical challenge with lessons in reading risk, making split-second decisions, and trusting your team — all highly transferable to corporate performance.",
     highlights: ["Grade 3-4 rapids adventure", "Olympic kayaker guides", "Risk & decision-making debrief", "Riverside BBQ lunch"],
     facilitator: "Former Olympic Kayaking Team",
