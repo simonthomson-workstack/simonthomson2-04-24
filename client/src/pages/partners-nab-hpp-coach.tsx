@@ -3,6 +3,9 @@ import { motion } from "framer-motion";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { Link } from "wouter";
 import {
+  AreaChart, Area, BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell,
+} from "recharts";
+import {
   Users,
   TrendingUp,
   AlertTriangle,
@@ -14,6 +17,20 @@ import {
   Activity,
   Shield,
   Filter,
+  Calendar,
+  Brain,
+  Heart,
+  Zap,
+  Target,
+  FileText,
+  Bell,
+  CheckCircle,
+  Clock,
+  MapPin,
+  Sparkles,
+  ArrowRight,
+  User,
+  TrendingDown,
 } from "lucide-react";
 
 import nabLogo from "@assets/NAB-Symbol_1774337454201.png";
@@ -27,6 +44,7 @@ import {
   riskColors,
   riskBgColors,
   profileRiskColors,
+  personas,
   type HeatmapEntry,
 } from "@/data/nab-hpp-data";
 
@@ -67,6 +85,102 @@ function getRiskBandColors(band: string): string {
   return "bg-white/10 text-white/60";
 }
 
+function hashStr(s: string): number {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) {
+    h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+  }
+  return Math.abs(h);
+}
+
+function seededRandom(seed: number) {
+  let s = seed;
+  return () => {
+    s = (s * 16807 + 0) % 2147483647;
+    return s / 2147483647;
+  };
+}
+
+const monthLabels = ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar"];
+
+const trendData = monthLabels.map((month, i) => {
+  const base = 72 + i * 2.8;
+  return {
+    month,
+    avgScore: +(base + Math.sin(i * 0.8) * 2).toFixed(1),
+    lowRisk: Math.round(22 + i * 2.5),
+    moderate: Math.round(15 - i * 1.2),
+    high: Math.round(8 - i * 0.8),
+    engagement: +(68 + i * 3.2 + Math.cos(i) * 1.5).toFixed(1),
+    wellbeing: +(65 + i * 2.5 + Math.sin(i * 1.2) * 2).toFixed(1),
+  };
+});
+
+const redFlagAlerts = [
+  { id: "RF001", personId: "P009", name: "Andrew Chen", severity: "critical" as const, metric: "Depression (DASS)", detail: "Severe depression score detected — significant decline from previous Normal baseline", daysAgo: 3, category: "mind" as const },
+  { id: "RF002", personId: "P039", name: "Aisha Mitchell", severity: "critical" as const, metric: "Depression (DASS)", detail: "Extremely severe depression score — requires immediate wellbeing intervention", daysAgo: 1, category: "mind" as const },
+  { id: "RF003", personId: "P006", name: "Rachel Lewis", severity: "high" as const, metric: "Blood Pressure", detail: "SBP 141 mmHg — Stage 1 hypertension with elevated BMI (31.3)", daysAgo: 5, category: "body" as const },
+  { id: "RF004", personId: "P013", name: "Liam Phillips", severity: "high" as const, metric: "Depression (DASS)", detail: "Severe depression score with declining engagement — recommend coaching session", daysAgo: 7, category: "mind" as const },
+  { id: "RF005", personId: "P017", name: "Nathan Campbell", severity: "moderate" as const, metric: "Multiple Biomarkers", detail: "Elevated cholesterol ratio (5.36), borderline liver enzymes, rising blood sugar", daysAgo: 12, category: "body" as const },
+  { id: "RF006", personId: "P045", name: "James Robinson", severity: "moderate" as const, metric: "Wellbeing Score", detail: "Wellbeing score dropped 15% over past 30 days — work-life balance concern", daysAgo: 8, category: "mind" as const },
+];
+
+const plannedActivities = [
+  { id: "ACT001", title: "HubX Diagnostic Scan Day — Round 2", date: "Apr 7–8, 2026", location: "NAB Melbourne HQ, L14", type: "diagnostic" as const, participants: 50, status: "confirmed" as const },
+  { id: "ACT002", title: "High Performance Retreat", date: "Apr 25–26, 2026", location: "Golden Door, Elysia", type: "retreat" as const, participants: 50, status: "planning" as const },
+  { id: "ACT003", title: "Guest Speaker: Dr Stacey Sims", date: "May 12, 2026", location: "NAB Melbourne HQ", type: "speaker" as const, participants: 50, status: "confirmed" as const },
+  { id: "ACT004", title: "1:1 Coaching Sessions — April Block", date: "Apr 14–18, 2026", location: "Virtual / In-person", type: "coaching" as const, participants: 20, status: "scheduling" as const },
+  { id: "ACT005", title: "Nutritionist Workshop", date: "May 5, 2026", location: "NAB Melbourne HQ", type: "workshop" as const, participants: 50, status: "planning" as const },
+];
+
+const interventions = [
+  { id: "INT001", personId: "P039", name: "Aisha Mitchell", type: "Wellbeing Check-in", status: "active" as const, assignedTo: "Dr. Sarah Wellbeing Coach", startDate: "Mar 22, 2026", notes: "Referred to external psychologist. Weekly check-ins scheduled." },
+  { id: "INT002", personId: "P009", name: "Andrew Chen", type: "Mental Health Support", status: "active" as const, assignedTo: "Internal EAP + Coach", startDate: "Mar 20, 2026", notes: "EAP referral made. Coaching session booked for Apr 2." },
+  { id: "INT003", personId: "P006", name: "Rachel Lewis", type: "Health Management Plan", status: "active" as const, assignedTo: "GP via UpDoc", startDate: "Mar 18, 2026", notes: "BP monitoring plan. Dietitian referral for weight management." },
+  { id: "INT004", personId: "P013", name: "Liam Phillips", type: "Coaching Engagement", status: "monitoring" as const, assignedTo: "Performance Coach", startDate: "Mar 10, 2026", notes: "Bi-weekly coaching. Engagement improving slightly." },
+  { id: "INT005", personId: "P017", name: "Nathan Campbell", type: "Lifestyle Modification", status: "monitoring" as const, assignedTo: "Dietitian + Fitness Coach", startDate: "Mar 5, 2026", notes: "Diet plan initiated. Walking program started. Next blood test in 6 weeks." },
+];
+
+const aiRecommendations = [
+  { id: "AI001", priority: "high" as const, title: "Schedule urgent wellbeing check-ins", detail: "2 participants showing critical depression scores. Recommend immediate 1:1 sessions with qualified psychologist and follow-up within 48 hours.", affectedCount: 2, category: "Wellbeing" },
+  { id: "AI002", priority: "high" as const, title: "Cardiovascular risk mitigation", detail: "3 participants with elevated blood pressure combined with high BMI. Recommend GP referral and structured exercise program through fitness coach.", affectedCount: 3, category: "Health" },
+  { id: "AI003", priority: "medium" as const, title: "Cholesterol management cohort", detail: "8 participants with borderline-to-elevated LDL-C levels. Consider group nutrition workshop and individual dietitian consultations.", affectedCount: 8, category: "Health" },
+  { id: "AI004", priority: "medium" as const, title: "Stress management programme", detail: "12 participants reporting moderate+ stress on DASS. Recommend mindfulness workshop at upcoming retreat and ongoing resilience coaching.", affectedCount: 12, category: "Wellbeing" },
+  { id: "AI005", priority: "low" as const, title: "Engagement boost for remote team", detail: "Perth-based team members showing 8% lower engagement than Melbourne cohort. Consider dedicated virtual social events and peer mentoring pairs.", affectedCount: 6, category: "Engagement" },
+];
+
+const CHART_COLORS = {
+  cyan: "#22d3ee",
+  violet: "#8b5cf6",
+  emerald: "#10b981",
+  orange: "#f97316",
+  red: "#ef4444",
+  blue: "#3b82f6",
+  pink: "#ec4899",
+};
+
+const activityTypeColors: Record<string, string> = {
+  diagnostic: "bg-cyan-500/20 text-cyan-400 border-cyan-500/30",
+  retreat: "bg-violet-500/20 text-violet-400 border-violet-500/30",
+  speaker: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+  coaching: "bg-blue-500/20 text-blue-400 border-blue-500/30",
+  workshop: "bg-pink-500/20 text-pink-400 border-pink-500/30",
+};
+
+const activityStatusColors: Record<string, string> = {
+  confirmed: "bg-green-500/20 text-green-400",
+  planning: "bg-yellow-500/20 text-yellow-400",
+  scheduling: "bg-blue-500/20 text-blue-400",
+};
+
+function GlassCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return (
+    <div className={`bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl ${className}`}>
+      {children}
+    </div>
+  );
+}
+
 export default function PartnersNabHPPCoach() {
   usePageMeta({ title: "NAB HPP — Coach Dashboard", description: "Coach dashboard for monitoring NAB High Performance Professionals participant health metrics and risk patterns.", noIndex: true });
 
@@ -75,10 +189,10 @@ export default function PartnersNabHPPCoach() {
   const [riskFilter, setRiskFilter] = useState<string>("All");
   const [sortField, setSortField] = useState<SortField>("compositeScore");
   const [sortDirection, setSortDirection] = useState<SortDirection>("desc");
+  const [activeTab, setActiveTab] = useState<"overview" | "alerts" | "activities" | "report">("overview");
 
   const filteredData = useMemo(() => {
     let data = [...heatmapData];
-
     if (searchQuery) {
       const q = searchQuery.toLowerCase();
       data = data.filter((p) => p.name.toLowerCase().includes(q));
@@ -89,7 +203,6 @@ export default function PartnersNabHPPCoach() {
     if (riskFilter !== "All") {
       data = data.filter((p) => p.riskBand === riskFilter);
     }
-
     data.sort((a, b) => {
       let cmp = 0;
       if (sortField === "name") cmp = a.name.localeCompare(b.name);
@@ -97,7 +210,6 @@ export default function PartnersNabHPPCoach() {
       else cmp = a.compositeScore - b.compositeScore;
       return sortDirection === "asc" ? cmp : -cmp;
     });
-
     return data;
   }, [searchQuery, genderFilter, riskFilter, sortField, sortDirection]);
 
@@ -111,7 +223,8 @@ export default function PartnersNabHPPCoach() {
     const atRisk = heatmapData.filter(
       (p) => p.riskBand === "Moderate" || p.riskBand === "High" || p.riskBand === "Very High"
     ).length;
-    return { total, avgScore, riskDist, atRisk };
+    const criticalAlerts = redFlagAlerts.filter((a) => a.severity === "critical").length;
+    return { total, avgScore, riskDist, atRisk, criticalAlerts };
   }, []);
 
   const handleSort = (field: SortField) => {
@@ -128,6 +241,21 @@ export default function PartnersNabHPPCoach() {
     return Array.from(bands).sort((a, b) => (riskBandOrder[a] ?? 99) - (riskBandOrder[b] ?? 99));
   }, []);
 
+  const piData = useMemo(() => {
+    return uniqueRiskBands.map((band) => ({
+      name: band,
+      value: stats.riskDist[band] || 0,
+      color: riskColors[band] || riskColors["Normal"],
+    }));
+  }, [uniqueRiskBands, stats.riskDist]);
+
+  const tabs = [
+    { key: "overview" as const, label: "Overview", icon: Activity },
+    { key: "alerts" as const, label: `Alerts (${redFlagAlerts.length})`, icon: Bell },
+    { key: "activities" as const, label: "Activities", icon: Calendar },
+    { key: "report" as const, label: "Executive Report", icon: FileText },
+  ];
+
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <header className="sticky top-0 z-50 bg-[#0a0e17]/80 backdrop-blur-xl border-b border-white/[0.06]">
@@ -141,6 +269,11 @@ export default function PartnersNabHPPCoach() {
           </div>
           <div className="flex items-center gap-3">
             <span className="text-xs text-white/40 hidden md:inline">Coach View</span>
+            {stats.criticalAlerts > 0 && (
+              <span className="text-[10px] font-bold tracking-wider uppercase bg-red-500/20 text-red-400 px-2 py-1 rounded border border-red-500/30 animate-pulse" data-testid="badge-critical-count">
+                {stats.criticalAlerts} Critical
+              </span>
+            )}
             <span className="text-[10px] font-bold tracking-wider uppercase bg-violet-500/20 text-violet-300 px-2 py-1 rounded border border-violet-500/30">
               Dashboard
             </span>
@@ -148,372 +281,817 @@ export default function PartnersNabHPPCoach() {
         </div>
       </header>
 
-      <main className="max-w-[1600px] mx-auto px-4 md:px-8 py-8 space-y-8">
-        <motion.section
-          initial="hidden"
-          animate="visible"
-          variants={stagger}
-        >
-          <motion.div variants={fadeUp} className="mb-6">
-            <p className="text-xs font-bold tracking-[0.15em] uppercase text-cyan-400 mb-2" data-testid="text-coach-label">
-              High Performance Professionals
-            </p>
-            <h1 className="text-3xl md:text-4xl font-bold" data-testid="text-coach-heading">
-              Coach Dashboard
-            </h1>
-            <p className="text-white/50 mt-2 max-w-xl">
-              Monitor participant health metrics, identify risk patterns, and track cohort wellbeing across all diagnostic categories.
-            </p>
-          </motion.div>
+      <div className="max-w-[1600px] mx-auto px-4 md:px-8 py-4">
+        <div className="flex items-center gap-1 border-b border-white/[0.06] mb-6 overflow-x-auto">
+          {tabs.map((tab) => (
+            <button
+              key={tab.key}
+              onClick={() => setActiveTab(tab.key)}
+              className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
+                activeTab === tab.key
+                  ? "border-cyan-400 text-cyan-400"
+                  : "border-transparent text-white/40 hover:text-white/70"
+              }`}
+              data-testid={`tab-${tab.key}`}
+            >
+              <tab.icon className="h-4 w-4" />
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
 
-          <motion.div variants={fadeUp} className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-5" data-testid="stat-total-participants">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-cyan-500/15 flex items-center justify-center">
-                  <Users className="h-5 w-5 text-cyan-400" />
-                </div>
-              </div>
-              <p className="text-3xl font-bold" data-testid="text-total-participants">{stats.total}</p>
-              <p className="text-xs text-white/40 mt-1">Total Participants</p>
-            </div>
-            <div className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-5" data-testid="stat-avg-score">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-violet-500/15 flex items-center justify-center">
-                  <TrendingUp className="h-5 w-5 text-violet-400" />
-                </div>
-              </div>
-              <p className="text-3xl font-bold" data-testid="text-avg-score">{stats.avgScore.toFixed(1)}</p>
-              <p className="text-xs text-white/40 mt-1">Avg Composite Score</p>
-            </div>
-            <div className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-5" data-testid="stat-at-risk">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-orange-500/15 flex items-center justify-center">
-                  <AlertTriangle className="h-5 w-5 text-orange-400" />
-                </div>
-              </div>
-              <p className="text-3xl font-bold" data-testid="text-at-risk">{stats.atRisk}</p>
-              <p className="text-xs text-white/40 mt-1">At Risk (Moderate+)</p>
-            </div>
-            <div className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-5" data-testid="stat-risk-distribution">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/15 flex items-center justify-center">
-                  <Activity className="h-5 w-5 text-emerald-400" />
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-1.5 mt-1">
-                {Object.entries(stats.riskDist)
-                  .sort(([a], [b]) => (riskBandOrder[a] ?? 99) - (riskBandOrder[b] ?? 99))
-                  .map(([band, count]) => (
-                    <span
-                      key={band}
-                      className={`text-[10px] px-1.5 py-0.5 rounded border ${getRiskBandColors(band)}`}
-                      data-testid={`badge-risk-${band.replace(/\s+/g, "-").toLowerCase()}`}
-                    >
-                      {count}
-                    </span>
-                  ))}
-              </div>
-              <p className="text-xs text-white/40 mt-2">Risk Distribution</p>
-            </div>
-          </motion.div>
-        </motion.section>
+      <main className="max-w-[1600px] mx-auto px-4 md:px-8 pb-8 space-y-8">
+        {activeTab === "overview" && (
+          <>
+            <motion.section initial="hidden" animate="visible" variants={stagger}>
+              <motion.div variants={fadeUp} className="mb-6">
+                <p className="text-xs font-bold tracking-[0.15em] uppercase text-cyan-400 mb-2" data-testid="text-coach-label">
+                  High Performance Professionals
+                </p>
+                <h1 className="text-3xl md:text-4xl font-bold" data-testid="text-coach-heading">
+                  Coach Dashboard
+                </h1>
+                <p className="text-white/50 mt-2 max-w-xl">
+                  Monitor participant health metrics, identify risk patterns, and track cohort wellbeing across all diagnostic categories.
+                </p>
+              </motion.div>
 
-        <motion.section
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          variants={stagger}
-        >
-          <motion.div variants={fadeUp}>
-            <div className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-5">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-                <div className="flex items-center gap-2">
-                  <Shield className="h-5 w-5 text-cyan-400" />
-                  <h2 className="text-lg font-bold" data-testid="text-risk-overview-heading">Risk Distribution Overview</h2>
+              <motion.div variants={fadeUp} className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <GlassCard className="p-5">
+                  <div className="flex items-center gap-3 mb-3" data-testid="stat-total-participants">
+                    <div className="w-10 h-10 rounded-xl bg-cyan-500/15 flex items-center justify-center">
+                      <Users className="h-5 w-5 text-cyan-400" />
+                    </div>
+                  </div>
+                  <p className="text-3xl font-bold" data-testid="text-total-participants">{stats.total}</p>
+                  <p className="text-xs text-white/40 mt-1">Total Participants</p>
+                </GlassCard>
+                <GlassCard className="p-5">
+                  <div className="flex items-center gap-3 mb-3" data-testid="stat-avg-score">
+                    <div className="w-10 h-10 rounded-xl bg-violet-500/15 flex items-center justify-center">
+                      <TrendingUp className="h-5 w-5 text-violet-400" />
+                    </div>
+                  </div>
+                  <p className="text-3xl font-bold" data-testid="text-avg-score">{stats.avgScore.toFixed(1)}</p>
+                  <p className="text-xs text-white/40 mt-1">Avg Composite Score</p>
+                </GlassCard>
+                <GlassCard className="p-5">
+                  <div className="flex items-center gap-3 mb-3" data-testid="stat-at-risk">
+                    <div className="w-10 h-10 rounded-xl bg-orange-500/15 flex items-center justify-center">
+                      <AlertTriangle className="h-5 w-5 text-orange-400" />
+                    </div>
+                  </div>
+                  <p className="text-3xl font-bold" data-testid="text-at-risk">{stats.atRisk}</p>
+                  <p className="text-xs text-white/40 mt-1">At Risk (Moderate+)</p>
+                </GlassCard>
+                <GlassCard className="p-5">
+                  <div className="flex items-center gap-3 mb-3" data-testid="stat-risk-distribution">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/15 flex items-center justify-center">
+                      <Activity className="h-5 w-5 text-emerald-400" />
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 mt-1">
+                    {Object.entries(stats.riskDist)
+                      .sort(([a], [b]) => (riskBandOrder[a] ?? 99) - (riskBandOrder[b] ?? 99))
+                      .map(([band, count]) => (
+                        <span
+                          key={band}
+                          className={`text-[10px] px-1.5 py-0.5 rounded border ${getRiskBandColors(band)}`}
+                          data-testid={`badge-risk-${band.replace(/\s+/g, "-").toLowerCase()}`}
+                        >
+                          {count}
+                        </span>
+                      ))}
+                  </div>
+                  <p className="text-xs text-white/40 mt-2">Risk Distribution</p>
+                </GlassCard>
+              </motion.div>
+            </motion.section>
+
+            <motion.section initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} variants={stagger}>
+              <motion.div variants={fadeUp}>
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                  <GlassCard className="p-5 lg:col-span-2">
+                    <h2 className="text-lg font-bold mb-4 flex items-center gap-2" data-testid="text-trend-heading">
+                      <TrendingUp className="h-5 w-5 text-cyan-400" />
+                      6-Month Cohort Trend
+                    </h2>
+                    <div className="h-[260px]">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <AreaChart data={trendData} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
+                          <defs>
+                            <linearGradient id="gradCyan" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0%" stopColor={CHART_COLORS.cyan} stopOpacity={0.3} />
+                              <stop offset="100%" stopColor={CHART_COLORS.cyan} stopOpacity={0} />
+                            </linearGradient>
+                            <linearGradient id="gradViolet" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0%" stopColor={CHART_COLORS.violet} stopOpacity={0.3} />
+                              <stop offset="100%" stopColor={CHART_COLORS.violet} stopOpacity={0} />
+                            </linearGradient>
+                          </defs>
+                          <XAxis dataKey="month" stroke="rgba(255,255,255,0.2)" tick={{ fill: "rgba(255,255,255,0.4)", fontSize: 11 }} axisLine={false} tickLine={false} />
+                          <YAxis stroke="rgba(255,255,255,0.1)" tick={{ fill: "rgba(255,255,255,0.3)", fontSize: 10 }} axisLine={false} tickLine={false} domain={[60, 100]} />
+                          <Tooltip contentStyle={{ background: "rgba(10,14,23,0.95)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "12px", color: "#fff", fontSize: 12 }} />
+                          <Area type="monotone" dataKey="avgScore" name="Composite Score" stroke={CHART_COLORS.cyan} fill="url(#gradCyan)" strokeWidth={2} dot={{ r: 3, fill: CHART_COLORS.cyan }} />
+                          <Area type="monotone" dataKey="wellbeing" name="Wellbeing" stroke={CHART_COLORS.violet} fill="url(#gradViolet)" strokeWidth={2} dot={{ r: 3, fill: CHART_COLORS.violet }} />
+                          <Area type="monotone" dataKey="engagement" name="Engagement" stroke={CHART_COLORS.emerald} fill="transparent" strokeWidth={2} strokeDasharray="5 5" dot={{ r: 3, fill: CHART_COLORS.emerald }} />
+                        </AreaChart>
+                      </ResponsiveContainer>
+                    </div>
+                    <div className="flex items-center gap-5 mt-3 text-[10px] text-white/50">
+                      <span className="flex items-center gap-1.5"><span className="w-3 h-0.5 rounded bg-cyan-400 inline-block" /> Composite Score</span>
+                      <span className="flex items-center gap-1.5"><span className="w-3 h-0.5 rounded bg-violet-400 inline-block" /> Wellbeing</span>
+                      <span className="flex items-center gap-1.5"><span className="w-3 h-0.5 rounded bg-emerald-400 inline-block border-dashed" /> Engagement</span>
+                    </div>
+                  </GlassCard>
+
+                  <GlassCard className="p-5">
+                    <h2 className="text-lg font-bold mb-4 flex items-center gap-2" data-testid="text-distribution-heading">
+                      <Shield className="h-5 w-5 text-violet-400" />
+                      Risk Distribution
+                    </h2>
+                    <div className="h-[180px]">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <PieChart>
+                          <Pie data={piData} cx="50%" cy="50%" innerRadius={50} outerRadius={75} paddingAngle={3} dataKey="value" stroke="none">
+                            {piData.map((entry, i) => (
+                              <Cell key={i} fill={entry.color} />
+                            ))}
+                          </Pie>
+                          <Tooltip contentStyle={{ background: "rgba(10,14,23,0.95)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "12px", color: "#fff", fontSize: 12 }} />
+                        </PieChart>
+                      </ResponsiveContainer>
+                    </div>
+                    <div className="space-y-1.5 mt-2">
+                      {piData.map((d) => (
+                        <div key={d.name} className="flex items-center justify-between text-xs">
+                          <span className="flex items-center gap-2">
+                            <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: d.color }} />
+                            <span className="text-white/60">{d.name}</span>
+                          </span>
+                          <span className="text-white/80 font-medium">{d.value} ({((d.value / stats.total) * 100).toFixed(0)}%)</span>
+                        </div>
+                      ))}
+                    </div>
+                  </GlassCard>
                 </div>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-                {uniqueRiskBands.map((band) => {
-                  const count = stats.riskDist[band] || 0;
-                  const pct = ((count / stats.total) * 100).toFixed(0);
-                  return (
-                    <div
-                      key={band}
-                      className="bg-white/[0.04] border border-white/[0.08] rounded-xl p-4 text-center"
-                      data-testid={`card-risk-band-${band.replace(/\s+/g, "-").toLowerCase()}`}
-                    >
-                      <div
-                        className="w-10 h-10 rounded-full mx-auto mb-2 flex items-center justify-center text-sm font-bold"
-                        style={{ backgroundColor: `${riskColors[band] || riskColors["Normal"]}20`, color: riskColors[band] || riskColors["Normal"] }}
-                      >
-                        {count}
-                      </div>
-                      <p className="text-xs font-semibold text-white/80">{band}</p>
-                      <p className="text-[10px] text-white/40 mt-0.5">{pct}% of cohort</p>
-                      <div className="mt-2 h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
+              </motion.div>
+            </motion.section>
+
+            <motion.section initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} variants={stagger}>
+              <motion.div variants={fadeUp}>
+                <GlassCard className="p-5">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                    <div className="flex items-center gap-2">
+                      <Shield className="h-5 w-5 text-cyan-400" />
+                      <h2 className="text-lg font-bold" data-testid="text-risk-overview-heading">Risk Distribution Overview</h2>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                    {uniqueRiskBands.map((band) => {
+                      const count = stats.riskDist[band] || 0;
+                      const pct = ((count / stats.total) * 100).toFixed(0);
+                      return (
                         <div
-                          className="h-full rounded-full"
-                          style={{ width: `${pct}%`, backgroundColor: riskColors[band] || riskColors["Normal"] }}
+                          key={band}
+                          className="bg-white/[0.04] border border-white/[0.08] rounded-xl p-4 text-center"
+                          data-testid={`card-risk-band-${band.replace(/\s+/g, "-").toLowerCase()}`}
+                        >
+                          <div
+                            className="w-10 h-10 rounded-full mx-auto mb-2 flex items-center justify-center text-sm font-bold"
+                            style={{ backgroundColor: `${riskColors[band] || riskColors["Normal"]}20`, color: riskColors[band] || riskColors["Normal"] }}
+                          >
+                            {count}
+                          </div>
+                          <p className="text-xs font-semibold text-white/80">{band}</p>
+                          <p className="text-[10px] text-white/40 mt-0.5">{pct}% of cohort</p>
+                          <div className="mt-2 h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
+                            <div
+                              className="h-full rounded-full"
+                              style={{ width: `${pct}%`, backgroundColor: riskColors[band] || riskColors["Normal"] }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </GlassCard>
+              </motion.div>
+            </motion.section>
+
+            <motion.section initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} variants={stagger}>
+              <motion.div variants={fadeUp}>
+                <GlassCard className="p-5">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                    <h2 className="text-lg font-bold flex items-center gap-2" data-testid="text-heatmap-heading">
+                      <Activity className="h-5 w-5 text-cyan-400" />
+                      Participant Health Heatmap
+                    </h2>
+                    <div className="flex items-center gap-3 flex-wrap">
+                      <div className="relative">
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/30" />
+                        <input
+                          type="text"
+                          placeholder="Search by name..."
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
+                          className="pl-9 pr-4 py-2 bg-white/[0.06] border border-white/[0.1] rounded-xl text-sm text-white placeholder:text-white/30 outline-none focus:border-cyan-500/50 w-48"
+                          data-testid="input-search"
                         />
                       </div>
+                      <div className="flex items-center gap-1.5">
+                        <Filter className="h-4 w-4 text-white/30" />
+                        <select
+                          value={genderFilter}
+                          onChange={(e) => setGenderFilter(e.target.value as "All" | "M" | "F")}
+                          className="bg-white/[0.06] border border-white/[0.1] rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-cyan-500/50 appearance-none cursor-pointer"
+                          data-testid="select-gender-filter"
+                        >
+                          <option value="All" className="bg-[#0a0e17]">All Genders</option>
+                          <option value="M" className="bg-[#0a0e17]">Male</option>
+                          <option value="F" className="bg-[#0a0e17]">Female</option>
+                        </select>
+                      </div>
+                      <select
+                        value={riskFilter}
+                        onChange={(e) => setRiskFilter(e.target.value)}
+                        className="bg-white/[0.06] border border-white/[0.1] rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-cyan-500/50 appearance-none cursor-pointer"
+                        data-testid="select-risk-filter"
+                      >
+                        <option value="All" className="bg-[#0a0e17]">All Risk Bands</option>
+                        {uniqueRiskBands.map((band) => (
+                          <option key={band} value={band} className="bg-[#0a0e17]">{band}</option>
+                        ))}
+                      </select>
                     </div>
-                  );
-                })}
-              </div>
-            </div>
-          </motion.div>
-        </motion.section>
+                  </div>
 
-        <motion.section
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          variants={stagger}
-        >
-          <motion.div variants={fadeUp}>
-            <div className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-5">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
-                <h2 className="text-lg font-bold flex items-center gap-2" data-testid="text-heatmap-heading">
-                  <Activity className="h-5 w-5 text-cyan-400" />
-                  Participant Health Heatmap
-                </h2>
-                <div className="flex items-center gap-3 flex-wrap">
-                  <div className="relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/30" />
-                    <input
-                      type="text"
-                      placeholder="Search by name..."
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      className="pl-9 pr-4 py-2 bg-white/[0.06] border border-white/[0.1] rounded-xl text-sm text-white placeholder:text-white/30 outline-none focus:border-cyan-500/50 w-48"
-                      data-testid="input-search"
-                    />
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <Filter className="h-4 w-4 text-white/30" />
-                    <select
-                      value={genderFilter}
-                      onChange={(e) => setGenderFilter(e.target.value as "All" | "M" | "F")}
-                      className="bg-white/[0.06] border border-white/[0.1] rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-cyan-500/50 appearance-none cursor-pointer"
-                      data-testid="select-gender-filter"
-                    >
-                      <option value="All" className="bg-[#0a0e17]">All Genders</option>
-                      <option value="M" className="bg-[#0a0e17]">Male</option>
-                      <option value="F" className="bg-[#0a0e17]">Female</option>
-                    </select>
-                  </div>
-                  <select
-                    value={riskFilter}
-                    onChange={(e) => setRiskFilter(e.target.value)}
-                    className="bg-white/[0.06] border border-white/[0.1] rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-cyan-500/50 appearance-none cursor-pointer"
-                    data-testid="select-risk-filter"
-                  >
-                    <option value="All" className="bg-[#0a0e17]">All Risk Bands</option>
-                    {uniqueRiskBands.map((band) => (
-                      <option key={band} value={band} className="bg-[#0a0e17]">{band}</option>
+                  <div className="flex items-center gap-1.5 mb-4 text-[10px] text-white/50">
+                    <span>Legend:</span>
+                    {(["Optimal", "Normal", "Borderline", "Elevated", "High Risk"] as const).map((band) => (
+                      <span key={band} className={`px-1.5 py-0.5 rounded ${cellColors[band]}`}>{band}</span>
                     ))}
-                  </select>
-                </div>
-              </div>
+                  </div>
 
-              <div className="flex items-center gap-1.5 mb-4 text-[10px] text-white/50">
-                <span>Legend:</span>
-                {(["Optimal", "Normal", "Borderline", "Elevated", "High Risk"] as const).map((band) => (
-                  <span key={band} className={`px-1.5 py-0.5 rounded ${cellColors[band]}`}>{band}</span>
-                ))}
-              </div>
-
-              <div className="overflow-x-auto -mx-5 px-5">
-                <table className="w-full min-w-[1100px] text-xs" data-testid="table-heatmap">
-                  <thead>
-                    <tr className="border-b border-white/[0.08]">
-                      <th className="text-left py-3 px-2 text-white/40 font-medium w-10">#</th>
-                      <th
-                        className="text-left py-3 px-2 text-white/40 font-medium cursor-pointer select-none whitespace-nowrap"
-                        onClick={() => handleSort("name")}
-                        data-testid="th-sort-name"
-                      >
-                        <span className="inline-flex items-center gap-1">
-                          Name
-                          {sortField === "name" ? (
-                            sortDirection === "asc" ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />
-                          ) : (
-                            <ArrowUpDown className="h-3 w-3 opacity-30" />
-                          )}
-                        </span>
-                      </th>
-                      <th
-                        className="text-center py-3 px-2 text-white/40 font-medium cursor-pointer select-none whitespace-nowrap"
-                        onClick={() => handleSort("age")}
-                        data-testid="th-sort-age"
-                      >
-                        <span className="inline-flex items-center gap-1">
-                          Age
-                          {sortField === "age" ? (
-                            sortDirection === "asc" ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />
-                          ) : (
-                            <ArrowUpDown className="h-3 w-3 opacity-30" />
-                          )}
-                        </span>
-                      </th>
-                      <th className="text-center py-3 px-1 text-white/40 font-medium">G</th>
-                      {heatmapMetricKeys.map((key) => (
-                        <th key={key} className="text-center py-3 px-1 text-white/40 font-medium whitespace-nowrap">
-                          {heatmapMetricLabels[key]}
-                        </th>
-                      ))}
-                      <th
-                        className="text-center py-3 px-2 text-white/40 font-medium cursor-pointer select-none whitespace-nowrap"
-                        onClick={() => handleSort("compositeScore")}
-                        data-testid="th-sort-score"
-                      >
-                        <span className="inline-flex items-center gap-1">
-                          Score
-                          {sortField === "compositeScore" ? (
-                            sortDirection === "asc" ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />
-                          ) : (
-                            <ArrowUpDown className="h-3 w-3 opacity-30" />
-                          )}
-                        </span>
-                      </th>
-                      <th className="text-center py-3 px-2 text-white/40 font-medium whitespace-nowrap">Risk</th>
-                      <th className="text-center py-3 px-2 text-white/40 font-medium w-10"></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredData.map((person, idx) => (
-                      <tr
-                        key={person.id}
-                        className="border-b border-white/[0.04] hover:bg-white/[0.03] transition-colors"
-                        data-testid={`row-participant-${person.id}`}
-                      >
-                        <td className="py-2.5 px-2 text-white/30">{idx + 1}</td>
-                        <td className="py-2.5 px-2 font-medium text-white whitespace-nowrap" data-testid={`text-name-${person.id}`}>
-                          {person.name}
-                        </td>
-                        <td className="py-2.5 px-2 text-center text-white/60">{person.age}</td>
-                        <td className="py-2.5 px-1 text-center text-white/50">{person.gender}</td>
-                        {heatmapMetricKeys.map((key) => {
-                          const value = person[key as keyof HeatmapEntry] as string;
-                          const colorClass = cellColors[value] || "bg-white/[0.04] text-white/40";
-                          return (
-                            <td key={key} className="py-2.5 px-1 text-center">
-                              <span
-                                className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-medium ${colorClass}`}
-                                data-testid={`cell-${person.id}-${key}`}
-                              >
-                                {value === "Optimal" ? "OPT" : value === "Normal" ? "NRM" : value === "Borderline" ? "BDR" : value === "Elevated" ? "ELV" : value === "High Risk" ? "HGH" : value?.substring(0, 3) || "-"}
+                  <div className="overflow-x-auto -mx-5 px-5">
+                    <table className="w-full min-w-[1100px] text-xs" data-testid="table-heatmap">
+                      <thead>
+                        <tr className="border-b border-white/[0.08]">
+                          <th className="text-left py-3 px-2 text-white/40 font-medium w-10">#</th>
+                          <th
+                            className="text-left py-3 px-2 text-white/40 font-medium cursor-pointer select-none whitespace-nowrap"
+                            onClick={() => handleSort("name")}
+                            data-testid="th-sort-name"
+                          >
+                            <span className="inline-flex items-center gap-1">
+                              Name
+                              {sortField === "name" ? (
+                                sortDirection === "asc" ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />
+                              ) : (
+                                <ArrowUpDown className="h-3 w-3 opacity-30" />
+                              )}
+                            </span>
+                          </th>
+                          <th
+                            className="text-center py-3 px-2 text-white/40 font-medium cursor-pointer select-none whitespace-nowrap"
+                            onClick={() => handleSort("age")}
+                            data-testid="th-sort-age"
+                          >
+                            <span className="inline-flex items-center gap-1">
+                              Age
+                              {sortField === "age" ? (
+                                sortDirection === "asc" ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />
+                              ) : (
+                                <ArrowUpDown className="h-3 w-3 opacity-30" />
+                              )}
+                            </span>
+                          </th>
+                          <th className="text-center py-3 px-1 text-white/40 font-medium">G</th>
+                          {heatmapMetricKeys.map((key) => (
+                            <th key={key} className="text-center py-3 px-1 text-white/40 font-medium whitespace-nowrap">
+                              {heatmapMetricLabels[key]}
+                            </th>
+                          ))}
+                          <th
+                            className="text-center py-3 px-2 text-white/40 font-medium cursor-pointer select-none whitespace-nowrap"
+                            onClick={() => handleSort("compositeScore")}
+                            data-testid="th-sort-score"
+                          >
+                            <span className="inline-flex items-center gap-1">
+                              Score
+                              {sortField === "compositeScore" ? (
+                                sortDirection === "asc" ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />
+                              ) : (
+                                <ArrowUpDown className="h-3 w-3 opacity-30" />
+                              )}
+                            </span>
+                          </th>
+                          <th className="text-center py-3 px-2 text-white/40 font-medium whitespace-nowrap">Risk</th>
+                          <th className="text-center py-3 px-2 text-white/40 font-medium w-10"></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {filteredData.map((person, idx) => (
+                          <tr
+                            key={person.id}
+                            className="border-b border-white/[0.04] hover:bg-white/[0.03] transition-colors"
+                            data-testid={`row-participant-${person.id}`}
+                          >
+                            <td className="py-2.5 px-2 text-white/30">{idx + 1}</td>
+                            <td className="py-2.5 px-2 font-medium text-white whitespace-nowrap" data-testid={`text-name-${person.id}`}>
+                              {person.name}
+                            </td>
+                            <td className="py-2.5 px-2 text-center text-white/60">{person.age}</td>
+                            <td className="py-2.5 px-1 text-center text-white/50">{person.gender}</td>
+                            {heatmapMetricKeys.map((key) => {
+                              const value = person[key as keyof HeatmapEntry] as string;
+                              const colorClass = cellColors[value] || "bg-white/[0.04] text-white/40";
+                              return (
+                                <td key={key} className="py-2.5 px-1 text-center">
+                                  <span
+                                    className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-medium ${colorClass}`}
+                                    data-testid={`cell-${person.id}-${key}`}
+                                  >
+                                    {value === "Optimal" ? "OPT" : value === "Normal" ? "NRM" : value === "Borderline" ? "BDR" : value === "Elevated" ? "ELV" : value === "High Risk" ? "HGH" : value?.substring(0, 3) || "-"}
+                                  </span>
+                                </td>
+                              );
+                            })}
+                            <td className="py-2.5 px-2 text-center">
+                              <span className="font-bold text-white" data-testid={`text-score-${person.id}`}>
+                                {person.compositeScore.toFixed(1)}
                               </span>
                             </td>
-                          );
-                        })}
-                        <td className="py-2.5 px-2 text-center">
-                          <span className="font-bold text-white" data-testid={`text-score-${person.id}`}>
-                            {person.compositeScore.toFixed(1)}
-                          </span>
-                        </td>
-                        <td className="py-2.5 px-2 text-center">
-                          <span
-                            className={`inline-block text-[10px] font-semibold px-2 py-0.5 rounded border ${getRiskBandColors(person.riskBand)}`}
-                            data-testid={`badge-risk-${person.id}`}
-                          >
-                            {person.riskBand}
-                          </span>
-                        </td>
-                        <td className="py-2.5 px-2 text-center">
-                          <Link href={`/partners/nab-hpp/performer?id=${person.id}`}>
-                            <span
-                              className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white/[0.06] text-white/40 hover:text-cyan-400 hover:bg-white/[0.1] transition-colors cursor-pointer"
-                              data-testid={`link-performer-${person.id}`}
-                            >
-                              <ExternalLink className="h-3.5 w-3.5" />
-                            </span>
-                          </Link>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                            <td className="py-2.5 px-2 text-center">
+                              <span
+                                className={`inline-block text-[10px] font-semibold px-2 py-0.5 rounded border ${getRiskBandColors(person.riskBand)}`}
+                                data-testid={`badge-risk-${person.id}`}
+                              >
+                                {person.riskBand}
+                              </span>
+                            </td>
+                            <td className="py-2.5 px-2 text-center">
+                              <Link href={`/partners/nab-hpp/performer?id=${person.id}`}>
+                                <span
+                                  className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white/[0.06] text-white/40 hover:text-cyan-400 hover:bg-white/[0.1] transition-colors cursor-pointer"
+                                  data-testid={`link-performer-${person.id}`}
+                                >
+                                  <ExternalLink className="h-3.5 w-3.5" />
+                                </span>
+                              </Link>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
 
-              {filteredData.length === 0 && (
-                <div className="text-center py-12 text-white/30" data-testid="text-no-results">
-                  No participants match the current filters.
-                </div>
-              )}
+                  {filteredData.length === 0 && (
+                    <div className="text-center py-12 text-white/30" data-testid="text-no-results">
+                      No participants match the current filters.
+                    </div>
+                  )}
 
-              <div className="flex items-center justify-between mt-4 text-xs text-white/40 flex-wrap gap-2">
-                <span data-testid="text-result-count">Showing {filteredData.length} of {stats.total} participants</span>
-                <span>Sorted by {sortField === "compositeScore" ? "Composite Score" : sortField === "name" ? "Name" : "Age"} ({sortDirection === "asc" ? "ascending" : "descending"})</span>
-              </div>
-            </div>
-          </motion.div>
-        </motion.section>
+                  <div className="flex items-center justify-between mt-4 text-xs text-white/40 flex-wrap gap-2">
+                    <span data-testid="text-result-count">Showing {filteredData.length} of {stats.total} participants</span>
+                    <span>Sorted by {sortField === "compositeScore" ? "Composite Score" : sortField === "name" ? "Name" : "Age"} ({sortDirection === "asc" ? "ascending" : "descending"})</span>
+                  </div>
+                </GlassCard>
+              </motion.div>
+            </motion.section>
 
-        <motion.section
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          variants={stagger}
-        >
-          <motion.div variants={fadeUp}>
-            <div className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-5">
-              <h2 className="text-lg font-bold mb-4 flex items-center gap-2" data-testid="text-metric-breakdown-heading">
-                <TrendingUp className="h-5 w-5 text-violet-400" />
-                Metric Risk Breakdown
-              </h2>
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-                {heatmapMetricKeys.map((key) => {
-                  const metricCounts: Record<string, number> = {};
-                  heatmapData.forEach((p) => {
-                    const val = p[key as keyof HeatmapEntry] as string;
-                    metricCounts[val] = (metricCounts[val] || 0) + 1;
-                  });
-                  const elevated = (metricCounts["Elevated"] || 0) + (metricCounts["High Risk"] || 0);
-                  const borderline = metricCounts["Borderline"] || 0;
-                  return (
-                    <div
-                      key={key}
-                      className="bg-white/[0.04] border border-white/[0.08] rounded-xl p-3"
-                      data-testid={`metric-breakdown-${key}`}
-                    >
-                      <p className="text-xs font-semibold text-white/80 mb-2">{heatmapMetricLabels[key]}</p>
-                      <div className="space-y-1">
-                        {["Optimal", "Normal", "Borderline", "Elevated", "High Risk"].map((band) => {
-                          const count = metricCounts[band] || 0;
-                          if (count === 0) return null;
-                          const pct = ((count / stats.total) * 100).toFixed(0);
-                          return (
-                            <div key={band} className="flex items-center gap-1.5">
-                              <div
-                                className="w-2 h-2 rounded-full shrink-0"
-                                style={{ backgroundColor: riskColors[band] || "#666" }}
-                              />
-                              <span className="text-[10px] text-white/50 flex-1 truncate">{band}</span>
-                              <span className="text-[10px] text-white/70 font-medium">{count}</span>
-                              <span className="text-[10px] text-white/30">({pct}%)</span>
+            <motion.section initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} variants={stagger}>
+              <motion.div variants={fadeUp}>
+                <GlassCard className="p-5">
+                  <h2 className="text-lg font-bold mb-4 flex items-center gap-2" data-testid="text-metric-breakdown-heading">
+                    <TrendingUp className="h-5 w-5 text-violet-400" />
+                    Metric Risk Breakdown
+                  </h2>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                    {heatmapMetricKeys.map((key) => {
+                      const metricCounts: Record<string, number> = {};
+                      heatmapData.forEach((p) => {
+                        const val = p[key as keyof HeatmapEntry] as string;
+                        metricCounts[val] = (metricCounts[val] || 0) + 1;
+                      });
+                      const elevated = (metricCounts["Elevated"] || 0) + (metricCounts["High Risk"] || 0);
+                      const borderline = metricCounts["Borderline"] || 0;
+                      return (
+                        <div
+                          key={key}
+                          className="bg-white/[0.04] border border-white/[0.08] rounded-xl p-3"
+                          data-testid={`metric-breakdown-${key}`}
+                        >
+                          <p className="text-xs font-semibold text-white/80 mb-2">{heatmapMetricLabels[key]}</p>
+                          <div className="space-y-1">
+                            {["Optimal", "Normal", "Borderline", "Elevated", "High Risk"].map((band) => {
+                              const count = metricCounts[band] || 0;
+                              if (count === 0) return null;
+                              const pct = ((count / stats.total) * 100).toFixed(0);
+                              return (
+                                <div key={band} className="flex items-center gap-1.5">
+                                  <div
+                                    className="w-2 h-2 rounded-full shrink-0"
+                                    style={{ backgroundColor: riskColors[band] || "#666" }}
+                                  />
+                                  <span className="text-[10px] text-white/50 flex-1 truncate">{band}</span>
+                                  <span className="text-[10px] text-white/70 font-medium">{count}</span>
+                                  <span className="text-[10px] text-white/30">({pct}%)</span>
+                                </div>
+                              );
+                            })}
+                          </div>
+                          {(elevated > 0 || borderline > 0) && (
+                            <div className="mt-2 pt-2 border-t border-white/[0.06] text-[10px]">
+                              {elevated > 0 && (
+                                <span className="text-orange-400">{elevated} at risk</span>
+                              )}
+                              {elevated > 0 && borderline > 0 && <span className="text-white/20"> | </span>}
+                              {borderline > 0 && (
+                                <span className="text-yellow-400">{borderline} borderline</span>
+                              )}
                             </div>
-                          );
-                        })}
-                      </div>
-                      {(elevated > 0 || borderline > 0) && (
-                        <div className="mt-2 pt-2 border-t border-white/[0.06] text-[10px]">
-                          {elevated > 0 && (
-                            <span className="text-orange-400">{elevated} at risk</span>
-                          )}
-                          {elevated > 0 && borderline > 0 && <span className="text-white/20"> | </span>}
-                          {borderline > 0 && (
-                            <span className="text-yellow-400">{borderline} borderline</span>
                           )}
                         </div>
-                      )}
+                      );
+                    })}
+                  </div>
+                </GlassCard>
+              </motion.div>
+            </motion.section>
+          </>
+        )}
+
+        {activeTab === "alerts" && (
+          <>
+            <motion.section initial="hidden" animate="visible" variants={stagger}>
+              <motion.div variants={fadeUp} className="mb-6">
+                <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-3" data-testid="text-alerts-heading">
+                  <Bell className="h-6 w-6 text-red-400" />
+                  Red Flag Alerts
+                </h1>
+                <p className="text-white/50 mt-2 max-w-xl">
+                  Participants with significant health or wellbeing declines requiring attention. Privacy controls respected — only flagged within consent boundaries.
+                </p>
+              </motion.div>
+
+              <motion.div variants={fadeUp} className="space-y-4">
+                {redFlagAlerts.map((alert) => (
+                  <GlassCard
+                    key={alert.id}
+                    className={`p-5 border-l-4 ${
+                      alert.severity === "critical"
+                        ? "border-l-red-500"
+                        : alert.severity === "high"
+                          ? "border-l-orange-500"
+                          : "border-l-yellow-500"
+                    }`}
+                  >
+                    <div className="flex flex-col md:flex-row md:items-start justify-between gap-3" data-testid={`alert-${alert.id}`}>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-2 flex-wrap">
+                          <span className={`text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded ${
+                            alert.severity === "critical"
+                              ? "bg-red-500/20 text-red-400"
+                              : alert.severity === "high"
+                                ? "bg-orange-500/20 text-orange-400"
+                                : "bg-yellow-500/20 text-yellow-400"
+                          }`}>
+                            {alert.severity}
+                          </span>
+                          <span className={`text-[10px] font-medium px-2 py-0.5 rounded ${
+                            alert.category === "mind"
+                              ? "bg-violet-500/20 text-violet-400"
+                              : "bg-cyan-500/20 text-cyan-400"
+                          }`}>
+                            {alert.category === "mind" ? "Mind" : "Body"}
+                          </span>
+                          <span className="text-[10px] text-white/30">{alert.daysAgo}d ago</span>
+                        </div>
+                        <p className="text-sm font-semibold text-white mb-1" data-testid={`alert-name-${alert.id}`}>{alert.name}</p>
+                        <p className="text-xs text-white/50 mb-1">{alert.metric}</p>
+                        <p className="text-xs text-white/70">{alert.detail}</p>
+                      </div>
+                      <Link href={`/partners/nab-hpp/performer?id=${alert.personId}`}>
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.06] text-white/60 hover:text-cyan-400 hover:bg-white/[0.1] transition-colors cursor-pointer text-xs whitespace-nowrap" data-testid={`alert-view-${alert.id}`}>
+                          View Profile <ExternalLink className="h-3.5 w-3.5" />
+                        </span>
+                      </Link>
                     </div>
-                  );
-                })}
-              </div>
-            </div>
-          </motion.div>
-        </motion.section>
+                  </GlassCard>
+                ))}
+              </motion.div>
+            </motion.section>
+
+            <motion.section initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} variants={stagger}>
+              <motion.div variants={fadeUp}>
+                <GlassCard className="p-5">
+                  <h2 className="text-lg font-bold mb-4 flex items-center gap-2" data-testid="text-interventions-heading">
+                    <Target className="h-5 w-5 text-emerald-400" />
+                    Active Interventions
+                  </h2>
+                  <div className="space-y-3">
+                    {interventions.map((int) => (
+                      <div
+                        key={int.id}
+                        className="bg-white/[0.04] border border-white/[0.08] rounded-xl p-4"
+                        data-testid={`intervention-${int.id}`}
+                      >
+                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-2">
+                          <div className="flex items-center gap-3">
+                            <span className="text-sm font-semibold text-white">{int.name}</span>
+                            <span className={`text-[10px] font-medium px-2 py-0.5 rounded ${
+                              int.status === "active"
+                                ? "bg-emerald-500/20 text-emerald-400"
+                                : "bg-blue-500/20 text-blue-400"
+                            }`}>
+                              {int.status}
+                            </span>
+                          </div>
+                          <span className="text-[10px] text-white/30">{int.type}</span>
+                        </div>
+                        <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-6 text-xs text-white/50">
+                          <span className="flex items-center gap-1"><User className="h-3 w-3" /> {int.assignedTo}</span>
+                          <span className="flex items-center gap-1"><Calendar className="h-3 w-3" /> Started {int.startDate}</span>
+                        </div>
+                        <p className="text-xs text-white/60 mt-2 bg-white/[0.03] rounded-lg px-3 py-2">{int.notes}</p>
+                      </div>
+                    ))}
+                  </div>
+                </GlassCard>
+              </motion.div>
+            </motion.section>
+
+            <motion.section initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} variants={stagger}>
+              <motion.div variants={fadeUp}>
+                <GlassCard className="p-5">
+                  <h2 className="text-lg font-bold mb-4 flex items-center gap-2" data-testid="text-ai-heading">
+                    <Sparkles className="h-5 w-5 text-violet-400" />
+                    AI Recommendations
+                  </h2>
+                  <p className="text-xs text-white/40 mb-4">
+                    Powered by Eli — Everperform's AI performance intelligence engine. Recommendations based on aggregate de-identified cohort patterns.
+                  </p>
+                  <div className="space-y-3">
+                    {aiRecommendations.map((rec) => (
+                      <div
+                        key={rec.id}
+                        className="bg-white/[0.04] border border-white/[0.08] rounded-xl p-4"
+                        data-testid={`ai-rec-${rec.id}`}
+                      >
+                        <div className="flex items-start gap-3">
+                          <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
+                            rec.priority === "high"
+                              ? "bg-red-500/15"
+                              : rec.priority === "medium"
+                                ? "bg-yellow-500/15"
+                                : "bg-blue-500/15"
+                          }`}>
+                            {rec.priority === "high" ? (
+                              <AlertTriangle className={`h-4 w-4 text-red-400`} />
+                            ) : rec.priority === "medium" ? (
+                              <Zap className={`h-4 w-4 text-yellow-400`} />
+                            ) : (
+                              <Brain className={`h-4 w-4 text-blue-400`} />
+                            )}
+                          </div>
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2 mb-1 flex-wrap">
+                              <p className="text-sm font-semibold text-white">{rec.title}</p>
+                              <span className={`text-[10px] px-1.5 py-0.5 rounded ${
+                                rec.priority === "high"
+                                  ? "bg-red-500/20 text-red-400"
+                                  : rec.priority === "medium"
+                                    ? "bg-yellow-500/20 text-yellow-400"
+                                    : "bg-blue-500/20 text-blue-400"
+                              }`}>{rec.priority}</span>
+                              <span className="text-[10px] text-white/30 bg-white/[0.05] px-1.5 py-0.5 rounded">{rec.category}</span>
+                            </div>
+                            <p className="text-xs text-white/60">{rec.detail}</p>
+                            <p className="text-[10px] text-white/30 mt-1.5">{rec.affectedCount} participant{rec.affectedCount !== 1 ? "s" : ""} affected</p>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </GlassCard>
+              </motion.div>
+            </motion.section>
+          </>
+        )}
+
+        {activeTab === "activities" && (
+          <motion.section initial="hidden" animate="visible" variants={stagger}>
+            <motion.div variants={fadeUp} className="mb-6">
+              <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-3" data-testid="text-activities-heading">
+                <Calendar className="h-6 w-6 text-emerald-400" />
+                Planned Activities
+              </h1>
+              <p className="text-white/50 mt-2 max-w-xl">
+                Upcoming events, scan days, retreats, and coaching sessions for the HPP cohort.
+              </p>
+            </motion.div>
+
+            <motion.div variants={fadeUp} className="space-y-4">
+              {plannedActivities.map((act) => (
+                <GlassCard key={act.id} className="p-5" data-testid={`activity-${act.id}`}>
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-2 flex-wrap">
+                        <span className={`text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded border ${activityTypeColors[act.type] || "bg-white/10 text-white/60"}`}>
+                          {act.type}
+                        </span>
+                        <span className={`text-[10px] font-medium px-2 py-0.5 rounded ${activityStatusColors[act.status] || "bg-white/10 text-white/60"}`}>
+                          {act.status}
+                        </span>
+                      </div>
+                      <p className="text-sm font-semibold text-white mb-1">{act.title}</p>
+                      <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-5 text-xs text-white/50">
+                        <span className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" /> {act.date}</span>
+                        <span className="flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5" /> {act.location}</span>
+                        <span className="flex items-center gap-1.5"><Users className="h-3.5 w-3.5" /> {act.participants} participants</span>
+                      </div>
+                    </div>
+                  </div>
+                </GlassCard>
+              ))}
+            </motion.div>
+
+            <motion.div variants={fadeUp} className="mt-8">
+              <GlassCard className="p-5">
+                <h2 className="text-lg font-bold mb-4 flex items-center gap-2" data-testid="text-activity-timeline-heading">
+                  <Clock className="h-5 w-5 text-cyan-400" />
+                  6-Month Programme Timeline
+                </h2>
+                <div className="relative">
+                  <div className="absolute left-4 top-0 bottom-0 w-px bg-white/[0.08]" />
+                  <div className="space-y-6 ml-10">
+                    {[
+                      { month: "Month 1 (Oct 2025)", items: ["Programme Launch & Onboarding", "HubX Diagnostic Scan Day — Round 1", "Everperform Platform Setup & Baseline Surveys"] },
+                      { month: "Month 2 (Nov 2025)", items: ["Results Analysis & Individual Briefings", "1:1 Coaching Sessions Begin", "Goal Setting Workshop"] },
+                      { month: "Month 3 (Dec 2025)", items: ["Mid-Pilot Health Check", "Guest Speaker Event", "Holiday Wellbeing Programme"] },
+                      { month: "Month 4 (Jan 2026)", items: ["New Year Reset Workshop", "Nutritionist Group Sessions", "Engagement & Retention Analysis"] },
+                      { month: "Month 5 (Feb 2026)", items: ["Half-Yearly Retreat (Golden Door style)", "Peer Mentoring Programme Launch", "Executive Report #1 for Denton Pugh"] },
+                      { month: "Month 6 (Mar 2026)", items: ["HubX Diagnostic Scan Day — Round 2", "Final Assessments & Outcome Report", "Programme Renewal Decision"] },
+                    ].map((phase, i) => (
+                      <div key={i} className="relative">
+                        <div className="absolute -left-10 top-1 w-3 h-3 rounded-full bg-cyan-400/30 border-2 border-cyan-400" />
+                        <p className="text-sm font-semibold text-cyan-400 mb-1.5">{phase.month}</p>
+                        <div className="space-y-1">
+                          {phase.items.map((item, j) => (
+                            <div key={j} className="flex items-center gap-2 text-xs text-white/60">
+                              <CheckCircle className="h-3 w-3 text-emerald-400/50 shrink-0" />
+                              {item}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </GlassCard>
+            </motion.div>
+          </motion.section>
+        )}
+
+        {activeTab === "report" && (
+          <motion.section initial="hidden" animate="visible" variants={stagger}>
+            <motion.div variants={fadeUp} className="mb-6">
+              <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-3" data-testid="text-report-heading">
+                <FileText className="h-6 w-6 text-violet-400" />
+                Monthly Executive Report
+              </h1>
+              <p className="text-white/50 mt-2 max-w-xl">
+                De-identified aggregate report for Denton Pugh, Exec GM Residential Lending — NAB.
+              </p>
+            </motion.div>
+
+            <motion.div variants={fadeUp}>
+              <GlassCard className="p-6 md:p-8">
+                <div className="border-b border-white/[0.08] pb-6 mb-6">
+                  <div className="flex items-center justify-between flex-wrap gap-4">
+                    <div>
+                      <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-cyan-400 mb-1">Confidential — Executive Summary</p>
+                      <h2 className="text-xl font-bold" data-testid="text-report-title">
+                        High Performance Professionals — March 2026 Report
+                      </h2>
+                      <p className="text-xs text-white/40 mt-1">NAB Residential Lending — Pilot Cohort (50 Participants)</p>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <img src={nabLogo} alt="NAB" className="h-8 w-auto opacity-60" />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                  <div className="bg-white/[0.04] rounded-xl p-4 text-center" data-testid="report-stat-score">
+                    <p className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">{stats.avgScore.toFixed(1)}</p>
+                    <p className="text-xs text-white/50 mt-1">Avg Composite Health Score</p>
+                    <p className="text-[10px] text-emerald-400 mt-0.5 flex items-center justify-center gap-1"><TrendingUp className="h-3 w-3" /> +8.2% vs Month 1</p>
+                  </div>
+                  <div className="bg-white/[0.04] rounded-xl p-4 text-center" data-testid="report-stat-risk">
+                    <p className="text-3xl font-bold text-white">{((stats.total - stats.atRisk) / stats.total * 100).toFixed(0)}%</p>
+                    <p className="text-xs text-white/50 mt-1">Within Healthy Range</p>
+                    <p className="text-[10px] text-emerald-400 mt-0.5 flex items-center justify-center gap-1"><TrendingUp className="h-3 w-3" /> +12% improvement</p>
+                  </div>
+                  <div className="bg-white/[0.04] rounded-xl p-4 text-center" data-testid="report-stat-engagement">
+                    <p className="text-3xl font-bold text-white">82%</p>
+                    <p className="text-xs text-white/50 mt-1">Programme Engagement Rate</p>
+                    <p className="text-[10px] text-emerald-400 mt-0.5 flex items-center justify-center gap-1"><TrendingUp className="h-3 w-3" /> +15% vs baseline</p>
+                  </div>
+                </div>
+
+                <div className="space-y-5">
+                  <div>
+                    <h3 className="text-sm font-bold text-white mb-3 flex items-center gap-2">
+                      <Heart className="h-4 w-4 text-cyan-400" />
+                      Physical Health Summary
+                    </h3>
+                    <div className="bg-white/[0.03] rounded-xl p-4 space-y-2 text-xs text-white/70">
+                      <p>• <strong className="text-white">Cardiovascular:</strong> 78% of cohort maintaining optimal blood pressure ranges. 3 participants under active GP monitoring for Stage 1 hypertension — all showing improvement with lifestyle modifications.</p>
+                      <p>• <strong className="text-white">Metabolic Health:</strong> Average blood sugar levels decreased 6% across cohort following nutritionist workshops. 8 participants enrolled in targeted cholesterol management programme.</p>
+                      <p>• <strong className="text-white">Body Composition:</strong> Average BMI stable at healthy range. 5 participants showing measurable improvements in body composition following fitness coaching engagement.</p>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="text-sm font-bold text-white mb-3 flex items-center gap-2">
+                      <Brain className="h-4 w-4 text-violet-400" />
+                      Mental Wellbeing Summary
+                    </h3>
+                    <div className="bg-white/[0.03] rounded-xl p-4 space-y-2 text-xs text-white/70">
+                      <p>• <strong className="text-white">Wellbeing Scores:</strong> Team average wellbeing increased 11% since programme inception. Everperform engagement surveys show positive trajectory across all dimensions.</p>
+                      <p>• <strong className="text-white">Stress Management:</strong> 12 participants flagged moderate+ stress levels — resilience coaching and mindfulness workshops scheduled. DASS scores trending favourably overall.</p>
+                      <p>• <strong className="text-white">Red Flags:</strong> 2 participants flagged for significant wellbeing decline — both have been connected with qualified support services within 48 hours of flag being raised. Privacy controls fully respected.</p>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="text-sm font-bold text-white mb-3 flex items-center gap-2">
+                      <Activity className="h-4 w-4 text-emerald-400" />
+                      Programme Activities Completed
+                    </h3>
+                    <div className="bg-white/[0.03] rounded-xl p-4 text-xs text-white/70">
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                        <div className="text-center">
+                          <p className="text-lg font-bold text-cyan-400">50</p>
+                          <p className="text-white/40">Diagnostic Scans</p>
+                        </div>
+                        <div className="text-center">
+                          <p className="text-lg font-bold text-violet-400">38</p>
+                          <p className="text-white/40">Coaching Sessions</p>
+                        </div>
+                        <div className="text-center">
+                          <p className="text-lg font-bold text-emerald-400">3</p>
+                          <p className="text-white/40">Group Events</p>
+                        </div>
+                        <div className="text-center">
+                          <p className="text-lg font-bold text-pink-400">5</p>
+                          <p className="text-white/40">Active Interventions</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="text-sm font-bold text-white mb-3 flex items-center gap-2">
+                      <Shield className="h-4 w-4 text-orange-400" />
+                      Risk & Compliance
+                    </h3>
+                    <div className="bg-white/[0.03] rounded-xl p-4 space-y-2 text-xs text-white/70">
+                      <p>• <strong className="text-white">Psychosocial Safety:</strong> All WHS and ISO 45003 psychosocial safety obligations being proactively addressed through continuous monitoring.</p>
+                      <p>• <strong className="text-white">Data Privacy:</strong> 100% compliance with individual privacy controls. All aggregate data fully de-identified per programme agreement.</p>
+                      <p>• <strong className="text-white">ROI Indicator:</strong> Based on industry benchmarks ($502K per avoided mental health claim, 32 weeks avg time off), early intervention on 2 critical cases represents potential avoided cost of ~$1M+ in workers' compensation claims.</p>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="text-sm font-bold text-white mb-3 flex items-center gap-2">
+                      <ArrowRight className="h-4 w-4 text-cyan-400" />
+                      Next Month Priorities
+                    </h3>
+                    <div className="bg-white/[0.03] rounded-xl p-4 space-y-1.5 text-xs text-white/70">
+                      <p>1. Complete Round 2 HubX Diagnostic Scans (Apr 7–8) for longitudinal trending data</p>
+                      <p>2. High Performance Retreat at Golden Door (Apr 25–26) — dietary review, guest speakers, team building</p>
+                      <p>3. Continue 1:1 coaching engagement for all active intervention participants</p>
+                      <p>4. Launch Perth satellite programme for remote team members</p>
+                      <p>5. Begin preparation for Half-Year Programme Outcome Report</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-8 pt-6 border-t border-white/[0.08] text-center">
+                  <p className="text-[10px] text-white/30">
+                    This report contains de-identified aggregate data only. Individual participant data is protected under the HPP Privacy Framework.
+                    <br />
+                    Prepared by Everperform Intelligence Platform • Powered by Eveda HubX Diagnostics
+                  </p>
+                </div>
+              </GlassCard>
+            </motion.div>
+          </motion.section>
+        )}
       </main>
 
       <footer className="border-t border-white/[0.06] py-6">
