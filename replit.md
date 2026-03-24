@@ -51,6 +51,11 @@ Preferred communication style: Simple, everyday language.
 - **Interactive Tools**: Includes a "Manager's Signal Toolkit" for guided conversations and an "ROI Calculator".
 - **Dynamic Content**: Industry-specific pages (`/industry/*`) use a shared template with tailored content.
 - **Access Control**: Specific pages (e.g., `/eli`, `/partners/forvismazars`) are hidden or token-gated.
+- **NAB HPP Partnership**: Hidden partnership proposal pages for NAB × Eveda × Everperform "High Performance Professionals" program:
+  - `/partners/NAB-HPP/` (alias `/partners/eveda/`) — Premium dark landing page with partnership overview, pilot timeline, interactive pricing calculator, portal mockup, and exclusive events
+  - `/partners/NAB-HPP/Performer/` — Full individual health & wellbeing dashboard with: persona selector (50 HubX personas), Body section (body composition, cardiovascular, blood lipids, liver/kidney function, respiratory, urine analysis with color-coded risk bands), Mind section (Everperform synthesised wellbeing, psychosocial safety, engagement, stress, work-life balance, resilience), combined Body & Mind composite score, device integrations (Oura Ring sleep/readiness/HRV, Apple Watch activity rings/resting HR/VO₂ max/steps), 6-month trend charts (Recharts), goal-setting cards with progress bars, upcoming appointments panel, and privacy controls with data sharing toggles
+  - `/partners/coach/` — Team coach monitoring dashboard with heatmap table, risk distribution overview, search/filter/sort, and click-through to individual performer views
+  - Shared data: `client/src/data/nab-hpp-data.ts` contains 50 persona profiles, heatmap scoring, metric labels/units, and risk color mappings parsed from the Eveda HubX Excel workbook
 - **EP Score**: Core metric unifying performance, wellbeing, and compliance data.
 - **AI Studio**: No-code platform for custom automation and AI agents.
 

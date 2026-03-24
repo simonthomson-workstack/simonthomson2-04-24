@@ -1,0 +1,114 @@
+DRAFT CONCEPT OF:
+‘High Performance Professionals’
+concept for National Australia Bank (NAB)
+
+Target Prospect: 	Denton Pugh – Exec GM of Residential Lending
+Services for:		High Performing cohort of NAB brokers and exec employees who are worked hard and NAB wants to protect and support them – physically and mentally. Mitigate health risks related to their work, and outside of work – holistic wellbeing – body and mind.
+
+Partnership:		Eveda – HubX 	https://www.eveda.com.au/
+			Everperform		https://www.everperform.com
+
+The following is the notes, summary items and action items from the online meeting:
+
+Online Meeting: March 24, 2026 10:30 AM Eveda team: Zack Baala, Lindsey Warner Everperform team: Matt Von der Muhll, Simon Thomson
+Action Items
+•	[ ] Matt to share commercial numbers for existing seats/modules with team
+•	[ ] Zach and Lindsay to share diagnostic testing pricing structure
+•	[ ] Team to develop macro-level proposal document for NAB
+•	[ ] Matt to schedule in-person meeting with Denton in Melbourne
+•	[ ] Team to prepare specific questions for Denton regarding budget and requirements
+•	[ ] Matt to connect Alok (CTO) with Zach's team for data integration framework discussion
+•	[ ] Team to explore UpDoc platform as potential allied health partner
+•	[ ] Develop bundled pricing proposal including fitness coach, dietitian, and doctor consultations
+Background & NAB Opportunity
+•	NAB recently experienced a suicide incident at their 14th level office approximately three weeks ago, creating urgent psychosocial safety concerns
+•	Some staff members refusing to return to building, raising productivity and retention concerns
+•	Criminal liability precedent from Defence Department suicide case (December 1st) puts board-level pressure on NAB to take action
+•	Timing described as ideal for comprehensive corporate health initiative due to heightened awareness and need for response
+•	NAB has approximately 40,000 employees total
+Denton Pugh - Key Contact
+•	Executive GM of Home Lending at NAB
+•	Manages 1,000+ people across multiple locations including Perth
+•	Holds 73% of military/veteran lending book (Air Force, Navy personnel with 4+ years service)
+•	Recently signed renewal for military lending program
+•	Tasked with reducing broker-based lending from 18% to under 6-8% of book
+•	Has budget authority to approve pilot without full NAB procurement process
+•	Already engaged and enthusiastic about physical diagnostic and psychosocial approach
+•	Team includes high performers in various locations (e.g., Perth, Western Australia)
+Pilot Program Structure
+•	Initial pilot targeting first 100 of Denton's team members
+•	Two-phase approach: macro overview first, then detailed user experience for team members
+•	Recommended testing frequency: minimum every 6 months for proper trending data
+•	Debate about pilot timing - balance between getting two data points (90 days apart) versus moving quickly to avoid delays
+•	Team leaning toward starting quickly with one test and expanding rather than waiting
+•	Can process entire team through testing within first week, with results in 30 days
+•	Testing capacity: 20-24 people per day with dedicated staff
+Pricing Strategy
+•	Target EVEDA pricing: under $1,000 per person annually to be competitive (2 x 6 monthly tests)
+•	Current EVERPERFORM psychosocial/wellbeing module pricing: $20 per user per month ($240 annually at scale)
+•	Considering 50% pilot discount with co-marketing rights (similar to Hickory deal approach)
+•	Physical diagnostic testing described as under $500, cheapest in market
+•	Plan to ask Denton directly for budget parameters rather than guessing
+•	Pilot should be "few hundred" to "few thousand" to make worthwhile for all parties
+Product Offering & Services
+•	Comprehensive solution combining physical diagnostics with psychosocial safety monitoring
+•	Physical diagnostic testing is portable and non-invasive
+•	Proposed bundled add-ons: 
+o	Fitness coach (on-demand booking)
+o	Dietitian (on-demand booking)
+o	GP/doctor consultations
+o	Psychologist/counsellor consultations (mental performance)
+•	Unlimited access model for pilot phase to demonstrate value
+•	Integration with existing NAB resources (insurance partners, psychologists, etc.)
+•	User onboarding will be automated; accounts set up before testing begins
+•	Mobile app for users to access and share their own data
+•	Consider Medical & Allied Health Partnership (eg. UpDoc, etc)
+Value Proposition & Messaging
+•	Each avoided claim saves $502,000 per individual claim
+•	Average mental health claim results in 32 weeks paid time off
+•	83% of staff don't return to same role after mental health claim (17% return rate)
+•	Focus on "chasing good health, not chasing sickness" - differentiation from competitors
+•	Preventive approach rather than disease-focused (unlike competitors like Everlab, one MRI)
+•	Gentle progression approach - encouraging small lifestyle changes (e.g., walking) rather than shocking people
+•	Messaging needs careful consideration to avoid employee fear about health data affecting job security
+Data Privacy & Access
+•	NAB can receive all de-identified aggregate data
+•	Individual identified data requires patient consent and direct sharing
+•	Clear liability boundaries: team provides diagnostics and measurement, not responsible for work environment issues
+•	External doctor consultations carry their own duty of care liability
+•	HR/authorized personnel can access employee records with proper authorization
+•	Private health data protected from employer access without consent
+Geographic & Operational Considerations
+•	Testing equipment is portable and can travel to any location
+•	Requires physician physically present to perform tests
+•	Travel costs need to be factored into pricing for dispersed teams
+•	For large deployments (thousands), dedicated staff would be stationed at location
+•	Some of Denton's key performers located in Perth, Western Australia
+Competitive Landscape
+•	Competitors like Everlab, one MRI charging $3,000+ for comprehensive scans
+•	These services often leave customers disappointed with results vs. expectations
+•	Current market solutions described as "long-drawn, time-consuming, and cumbersome"
+•	Team's solution positioned as faster, more affordable, and more actionable
+Next Steps
+•	Finalize commercial proposal combining both companies' offerings
+•	Arrange in-person meeting with Denton in Melbourne (next week target)
+•	Prepare direct questions about budget, requirements, and timeline for Denton
+•	Develop proposal framework that can be replicated for other large organizations
+•	Two parallel pathways at NAB: Denton's team (physical/diagnostic entry) and People & Culture team (psychosocial entry)
+•	Shaun Rolls already in conversation with NAB's head of data regarding AI specialist work
+•	Success with Denton's pilot could lead to introductions across NAB divisions (JB Were: Michael Saadi, Brett Moore)
+
+Additional ideas from Simon to build out a first-class proposal for Denton and for the Eveda team to be super impressed:
+•	Access to specific (potentially high-profile) ‘high performance coaches’ to help motivate and embed learning and development with the NAB participants
+•	Arrange separate cohorts of similar objective-aligned individuals into groups to socialise some of the less private elements and motivate in a voluntary collaborative setting
+•	‘Goal achievement’ recognition for personal health and wellbeing achievement??
+•	High performance Professional participant only events with guest speakers
+•	Half Yearly 2 day retreat. In the style of Golden Door and Gwinngana etc
+Dietary review
+Recognised health specialists like eg Gary Brecka, Dr Stacey Sim etc etc?? or Australian equivalents. Possible AFL, Netball Aust, NRL performance teams (Coaches, Nutritionists, Psychologists etc)
+•	Money can’t buy type experiences to built loyalty for key people at NAB – high value employees (they represent a large revenue and human capital quotient)
+•	Build a dedicated secure Web Application with user access controls and dashboards enabling individuals (and individual ‘approved’ support like doctors, allied health, psychologists). Capture the data from the HubX Eveda tests (blood work, DEXA scans, Spiro, Urine etc), from the Everperform Platform (Wellbeing, psychosocial safety, etc) and other devices like Oura Rings, Apple Watches, etc. And possible other technologies and services reports (eg. Psychologist, injury care, etc)
+•	Enable permissions to be set by each individual participant about what they want to share and what they want to remain private.
+•	Important note: aggregate level data ‘at scale’ is anonymised and shareable with NAB Denton Pugh and other similar authorised people.
+•	We should offer comprehensive strategic reporting sessions and monthly reports for Denton Pugh and the key NAB executive team about how their key ‘High Performance Professionals’ are going. What threats exist to these individuals – wellbeing, psychosocial safety, physical health changes, engagement issues and retention issues.
+•	Red flag events should be raise in the circumstances that any individual experiences significant decline in wellness or wellbeing (within the confines of their privacy controls)

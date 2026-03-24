@@ -18,7 +18,21 @@
       "Bash(find app:*)",
       "Bash(grep -v \"^$\")",
       "Bash(npm install:*)",
-      "Bash(npm audit:*)"
+      "Bash(npm audit:*)",
+      "Bash(git fetch:*)",
+      "Bash(git merge:*)",
+      "Bash(ls client/src/pages/partners-nab*)",
+      "Bash(find /Users/alancito/Documents/Dev/shadowboxer/everperform-website -name *NAB* -o -name *nab*)",
+      "Bash(find /Users/alancito/Documents/Dev/shadowboxer/everperform-website -name *Eveda*)",
+      "Bash(ls /Users/alancito/Documents/Dev/shadowboxer/everperform-website/attached_assets/Everperform_Logo_White*)",
+      "Bash(for f:*)",
+      "Bash(do cp:*)",
+      "Bash(echo \"copied $f\")",
+      "Bash(echo \"MISSING $f\")",
+      "Bash(done)",
+      "Bash(git add:*)",
+      "Bash(rsync -a /Users/alancito/Documents/Dev/shadowboxer/everperform-website/attached_assets/ /Users/alancito/Documents/Dev/shadowboxer/everperform-website/public/assets/)",
+      "Bash(git commit:*)"
     ]
   }
 }

@@ -24,10 +24,12 @@ import {
   ClipboardCheck,
   Maximize2,
   X,
+  LayoutDashboard,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import posthog from 'posthog-js';
+import { DashboardHeroGraphic } from "@/components/dashboard-hero-graphic";
 const videoTopLeft = "/assets/video_top_left_1770560098663.mp4";
 const videoTopRight = "/assets/video_top_right_1770560098663.mp4";
 const videoBottomLeft = "/assets/video_bottom_left_1770560098662.mp4";
@@ -39,6 +41,32 @@ const demoInbox = "/assets/Product_-_Inbox_1770754917662.mp4";
 const demoReview = "/assets/Product_-_Review__1770934901584.mp4";
 
 const sections = [
+  {
+    id: "dashboard",
+    label: "Dashboard",
+    icon: LayoutDashboard,
+    layout: "dashboard" as const,
+    accentColor: "text-primary",
+    accentBg: "bg-primary/10",
+    accentBorder: "border-primary/20",
+    dotColor: "bg-primary",
+    gradientLight: "from-violet-100/60 via-pink-50/40 to-transparent",
+    gradientDark: "from-primary/15 via-primary/5 to-transparent",
+    title: "Your workforce intelligence command centre",
+    description:
+      "The Everperform dashboard brings together every signal — performance, wellbeing, compliance, and risk — into a single, real-time view. See what matters at a glance and act before small issues become big problems.",
+    bullets: [
+      "Real-time EP Scores across performance, wellbeing, and compliance",
+      "Active risk signals and psychosocial hazard alerts",
+      "Pulse participation and engagement tracking",
+      "Action progress with done vs overdue visibility",
+    ],
+    mediaLabel: "",
+    mediaDescription: "",
+    backgroundVideo: videoTopRight,
+    demoVideo: undefined as string | undefined,
+    demoPath: "/demo",
+  },
   {
     id: "heatmap",
     label: "Heatmap",
@@ -338,6 +366,8 @@ export default function Product() {
             <div className={`relative w-full max-w-7xl mx-auto px-4 md:px-8 lg:px-12 ${section.layout === "full" ? "h-full overflow-y-auto py-6" : "py-12 md:py-0"}`}>
               {section.layout === "full" ? (
                 <PerformanceSection section={section} />
+              ) : section.layout === "dashboard" ? (
+                <DashboardProductSection section={section} />
               ) : (
                 <StandardSection
                   section={section}
@@ -477,6 +507,105 @@ function DemoVideo({ src, testId }: { src: string; testId: string }) {
         </div>
       )}
     </>
+  );
+}
+
+function DashboardMediaContainer({ accentBorder }: { accentBorder: string }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.5);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const update = () => {
+      const rect = el.getBoundingClientRect();
+      setScale(rect.width / 1080);
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      className={`relative w-full rounded-xl border ${accentBorder} bg-card backdrop-blur-sm overflow-hidden shadow-lg`}
+      style={{ aspectRatio: "1080 / 756" }}
+      data-testid="dashboard-media-container"
+    >
+      <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
+        <div style={{ width: 1080, height: 756, transform: `scale(${scale})`, transformOrigin: "center center", flexShrink: 0 }}>
+          <DashboardHeroGraphic />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DashboardProductSection({ section }: { section: (typeof sections)[0] }) {
+  return (
+    <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 items-center h-full py-8 lg:py-12" data-testid="section-dashboard-content">
+      <motion.div
+        initial={{ opacity: 0, x: 30 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{ duration: 0.6 }}
+        className="lg:w-[30%] flex-shrink-0 lg:order-2"
+      >
+        <div className="space-y-4">
+          <Card className="p-5 md:p-6 backdrop-blur-sm bg-card/80">
+            <div className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-background/90 backdrop-blur-sm ${section.accentBorder} border-2 mb-4 shadow-sm`}>
+              <LayoutDashboard className={`h-4 w-4 ${section.accentColor}`} />
+              <span className={`text-sm font-semibold ${section.accentColor}`}>{section.label}</span>
+            </div>
+
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2 leading-[1.1]" data-testid="text-dashboard-title">
+              {section.title}
+            </h2>
+
+            <p className="text-sm text-muted-foreground leading-relaxed" data-testid="text-dashboard-description">
+              {section.description}
+            </p>
+          </Card>
+
+          <Card className="p-5 md:p-6 backdrop-blur-sm bg-card/80">
+            <ul className="space-y-2.5 mb-5" data-testid="list-dashboard-bullets">
+              {section.bullets.map((bullet, i) => (
+                <motion.li
+                  key={i}
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.3, delay: 0.1 * i }}
+                  className="flex items-start gap-2.5"
+                >
+                  <div className={`mt-1.5 w-1.5 h-1.5 rounded-full ${section.dotColor} flex-shrink-0`} />
+                  <span className="text-sm text-foreground/70">{bullet}</span>
+                </motion.li>
+              ))}
+            </ul>
+
+            <Link href="/demo">
+              <Button variant="outline" className="gap-2 w-full" data-testid="button-dashboard-demo">
+                See Dashboard in action
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+            </Link>
+          </Card>
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, x: -30 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.6, delay: 0.15 }}
+        className="lg:order-1 flex-1 min-w-0 flex items-center"
+      >
+        <DashboardMediaContainer accentBorder={section.accentBorder} />
+      </motion.div>
+    </div>
   );
 }
 
@@ -662,7 +791,7 @@ function ProductVideoModal({
   );
 }
 
-function PerformanceSection({ section }: { section: (typeof sections)[4] }) {
+function PerformanceSection({ section }: { section: (typeof sections)[number] }) {
   return (
     <div>
       <motion.div
