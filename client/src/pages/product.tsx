@@ -527,7 +527,7 @@ function DashboardMediaContainer({ accentBorder }: { accentBorder: string }) {
       const rect = el.getBoundingClientRect();
       const scaleX = rect.width / 1080;
       const scaleY = rect.height / 756;
-      setScale(Math.min(scaleX, scaleY) * 0.95);
+      setScale(Math.min(scaleX, scaleY));
     };
     update();
     const observer = new ResizeObserver(update);
