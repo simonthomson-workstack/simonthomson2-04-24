@@ -1,12 +1,18 @@
 "use client";
 
-import { useCallback } from 'react';
+import { useCallback, Component, type ReactNode } from 'react';
 import { useIntercom } from 'react-use-intercom';
 import { usePathname } from 'next/navigation';
 
 const HIDDEN_ROUTES = ['/eli/perform'];
 
-export default function IntercomFloatingButton() {
+class IntercomBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
+  state = { hasError: false };
+  static getDerivedStateFromError() { return { hasError: true }; }
+  render() { return this.state.hasError ? null : this.props.children; }
+}
+
+function IntercomButtonInner() {
   const { show } = useIntercom();
   const location = usePathname();
 
@@ -26,5 +32,13 @@ export default function IntercomFloatingButton() {
     >
       <img src="/logo-small.svg" alt="Help" width={24} height={24} />
     </button>
+  );
+}
+
+export default function IntercomFloatingButton() {
+  return (
+    <IntercomBoundary>
+      <IntercomButtonInner />
+    </IntercomBoundary>
   );
 }

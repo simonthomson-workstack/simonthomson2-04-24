@@ -154,7 +154,7 @@ export default function RootLayout({
         <Providers>
           <Toaster />
           {children}
-          <IntercomFloatingButton />
+          {process.env.NEXT_PUBLIC_INTERCOM_APP_ID && <IntercomFloatingButton />}
         </Providers>
 
         {gaMeasurementId && (

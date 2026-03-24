@@ -10,40 +10,41 @@ Preferred communication style: Simple, everyday language.
 
 ## System Architecture
 
-### Frontend Architecture
-- **Framework**: React 18 with TypeScript
-- **Build Tool**: Vite
-- **Routing**: Wouter
+### Framework
+- **Next.js 16.2.1** with App Router and Turbopack
+- **React 19** with TypeScript
+- **Routing**: Next.js App Router (file-based routing in `app/` directory)
 - **State Management**: TanStack React Query for server state
 - **Styling**: Tailwind CSS with CSS variables for theming (light/dark mode)
 - **UI Components**: shadcn/ui (built on Radix UI primitives)
 - **Animations**: Framer Motion for transitions, interactions, and parallax effects
 - **Forms**: React Hook Form with Zod validation
 
-### Backend Architecture
-- **Framework**: Express.js 5.x on Node.js
-- **Language**: TypeScript with ES modules
-- **API Design**: RESTful endpoints
-- **Build Process**: esbuild for server, Vite for client
+### API Routes
+- **Next.js Route Handlers** in `app/api/` directory
+- **Middleware**: `middleware.ts` at project root for redirects (bare domain → www, uppercase → lowercase paths)
 
 ### Data Layer
 - **ORM**: Drizzle ORM with PostgreSQL dialect
-- **Schema**: Defined in `shared/schema.ts`, shared between client and server
+- **Schema**: Defined in `shared/schema.ts`
 - **Validation**: Zod schemas generated from Drizzle schemas
-- **Storage**: Interface-based storage abstraction with an in-memory implementation for flexibility
 
 ### Project Structure
-- **Monorepo**: Client, server, and shared code in a single repository.
-- **Client**: React frontend (`client/`)
-- **Server**: Express backend (`server/`)
-- **Shared**: Common code like database schemas and validators (`shared/`)
-- **Migrations**: Drizzle database migrations (`migrations/`)
+- **App Router**: Pages and layouts in `app/` directory
+- **Components**: Shared components in `components/`
+- **Data**: Static data files in `data/`
+- **Hooks**: Custom hooks in `hooks/`
+- **Lib**: Utility functions in `lib/`
+- **Shared**: Database schemas and validators in `shared/`
+- **Public**: Static assets in `public/`
+- **Types**: TypeScript type definitions in `types/`
 
 ### Key Design Patterns
 - **Schema-First Validation**: Drizzle schemas define types and Zod validators.
-- **Path Aliases**: For organized imports (`@/`, `@shared/`).
+- **Path Aliases**: `@/` maps to project root for clean imports.
 - **Theme System**: CSS custom properties for dynamic theming.
 - **Parallax Effects**: Utilizes Framer Motion for depth and engaging visuals.
+- **Server Components**: Default server-rendered pages with `"use client"` for interactive components.
 
 ### Feature Specifications
 - **Website Pages**: A comprehensive set of static and dynamic pages covering marketing, solutions, industries, resources, partner information, and interactive tools.
@@ -52,12 +53,13 @@ Preferred communication style: Simple, everyday language.
 - **Dynamic Content**: Industry-specific pages (`/industry/*`) use a shared template with tailored content.
 - **Access Control**: Specific pages (e.g., `/eli`, `/partners/forvismazars`) are hidden or token-gated.
 - **NAB HPP Partnership**: Hidden partnership proposal pages for NAB × Eveda × Everperform "High Performance Professionals" program:
-  - `/partners/NAB-HPP/` (alias `/partners/eveda/`) — Premium dark landing page with partnership overview, pilot timeline, interactive pricing calculator, portal mockup, and exclusive events
-  - `/partners/NAB-HPP/Performer/` — Full individual health & wellbeing dashboard with: persona selector (50 HubX personas), Body section (body composition, cardiovascular, blood lipids, liver/kidney function, respiratory, urine analysis with color-coded risk bands), Mind section (Everperform synthesised wellbeing, psychosocial safety, engagement, stress, work-life balance, resilience), combined Body & Mind composite score, device integrations (Oura Ring sleep/readiness/HRV, Apple Watch activity rings/resting HR/VO₂ max/steps), 6-month trend charts (Recharts), goal-setting cards with progress bars, upcoming appointments panel, and privacy controls with data sharing toggles
-  - `/partners/coach/` — Team coach monitoring dashboard with heatmap table, risk distribution overview, search/filter/sort, and click-through to individual performer views
-  - Shared data: `client/src/data/nab-hpp-data.ts` contains 50 persona profiles, heatmap scoring, metric labels/units, and risk color mappings parsed from the Eveda HubX Excel workbook
+  - `/partners/NAB-HPP/` (alias `/partners/eveda/`) — Premium dark landing page
+  - `/partners/NAB-HPP/Performer/` — Full individual health & wellbeing dashboard
+  - `/partners/coach/` — Team coach monitoring dashboard
+  - Shared data: `data/nab-hpp-data.ts` contains 50 persona profiles
 - **EP Score**: Core metric unifying performance, wellbeing, and compliance data.
 - **AI Studio**: No-code platform for custom automation and AI agents.
+- **Product Page Dashboard Section**: Snap-scroll product tour with Dashboard (DashboardHeroGraphic), Heatmap, Pulse, Insights, Inbox, Review, and Performance sections.
 
 ## External Dependencies
 
@@ -70,14 +72,27 @@ Preferred communication style: Simple, everyday language.
 - **Google Generative AI**: Alternative AI provider.
 - **Stripe**: For payment processing.
 - **Nodemailer**: For email delivery.
-
-### Session Management
-- **express-session**: Server-side session management.
-- **connect-pg-simple**: PostgreSQL store for sessions.
+- **Intercom**: Customer support chat (conditional — only loads when NEXT_PUBLIC_INTERCOM_APP_ID is set).
+- **PostHog**: Product analytics (conditional — only loads when NEXT_PUBLIC_POSTHOG_KEY is set).
 
 ### Key NPM Packages
+- **next**: 16.2.1 — Full-stack React framework
 - **react-day-picker**: Calendar component.
 - **embla-carousel-react**: Carousel functionality.
 - **recharts**: Data visualization.
 - **vaul**: Drawer component.
 - **input-otp**: OTP input handling.
+- **react-use-intercom**: Intercom chat integration.
+- **posthog-js / @posthog/react**: Analytics.
+
+## Running the Project
+
+- The workflow named 'Start application' runs `PORT=5000 npm run dev` which starts the Next.js dev server with Turbopack on port 5000.
+- The `next.config.ts` has `allowedDevOrigins` configured for the Replit domain.
+- Google Analytics: GA4 Measurement ID `G-6C8982SPKT` set via `VITE_PUBLIC_GA_MEASUREMENT_ID` secret.
+
+## Design Rules
+- Never use `text-primary` class
+- Admin panel overlay keeps dark theme
+- Collateral pages have intentional fixed grid layouts for print/PDF
+- Colors: EVEDA blue #6B8DD6, Eli purple #635BFF, teal #3EA8AE
