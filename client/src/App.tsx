@@ -49,6 +49,9 @@ import IndustryConstruction from "@/pages/industry-construction";
 import IndustryAccounting from "@/pages/industry-accounting";
 import IndustryLanding from "@/pages/industry";
 import ROI from "@/pages/roi";
+import PartnersNabHPP from "@/pages/partners-nab-hpp";
+import PartnersNabHPPPerformer from "@/pages/partners-nab-hpp-performer";
+import PartnersNabHPPCoach from "@/pages/partners-nab-hpp-coach";
 import NotFound from "@/pages/not-found";
 
 function ScrollToTop() {
@@ -115,6 +118,20 @@ function Router() {
         <Route path="/guardian/HawthornAFLW/" component={GuardianHawthornAFLW} />
         <Route path="/guardian/hawthornaflw" component={GuardianHawthornAFLW} />
         <Route path="/guardian/hawthornaflw/" component={GuardianHawthornAFLW} />
+        <Route path="/partners/NAB-HPP" component={PartnersNabHPP} />
+        <Route path="/partners/NAB-HPP/" component={PartnersNabHPP} />
+        <Route path="/partners/nab-hpp" component={PartnersNabHPP} />
+        <Route path="/partners/nab-hpp/" component={PartnersNabHPP} />
+        <Route path="/partners/eveda" component={PartnersNabHPP} />
+        <Route path="/partners/eveda/" component={PartnersNabHPP} />
+        <Route path="/partners/NAB-HPP/Performer" component={PartnersNabHPPPerformer} />
+        <Route path="/partners/NAB-HPP/Performer/" component={PartnersNabHPPPerformer} />
+        <Route path="/partners/NAB-HPP/performer" component={PartnersNabHPPPerformer} />
+        <Route path="/partners/NAB-HPP/performer/" component={PartnersNabHPPPerformer} />
+        <Route path="/partners/nab-hpp/performer" component={PartnersNabHPPPerformer} />
+        <Route path="/partners/nab-hpp/performer/" component={PartnersNabHPPPerformer} />
+        <Route path="/partners/coach" component={PartnersNabHPPCoach} />
+        <Route path="/partners/coach/" component={PartnersNabHPPCoach} />
         <Route path="/roi" component={ROI} />
         <Route path="/roi/" component={ROI} />
         <Route path="/industry" component={IndustryLanding} />
