@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, Fragment } from "react";
 import { motion } from "framer-motion";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { Link } from "wouter";
@@ -173,6 +173,9 @@ export default function PartnersNabHPPCoach() {
   const [sortDirection, setSortDirection] = useState<SortDirection>("desc");
   const [activeTab, setActiveTab] = useState<"overview" | "alerts" | "activities" | "report">("overview");
   const [expandedParticipant, setExpandedParticipant] = useState<string | null>(null);
+  const [expandedHeatmapRow, setExpandedHeatmapRow] = useState<string | null>(null);
+  const [cardPage, setCardPage] = useState(0);
+  const CARDS_PER_PAGE = 12;
 
   const filteredData = useMemo(() => {
     let data = [...heatmapData];
@@ -592,57 +595,107 @@ export default function PartnersNabHPPCoach() {
                         </tr>
                       </thead>
                       <tbody>
-                        {filteredData.map((person, idx) => (
-                          <tr
-                            key={person.id}
-                            className="border-b border-white/[0.04] hover:bg-white/[0.03] transition-colors"
-                            data-testid={`row-participant-${person.id}`}
-                          >
-                            <td className="py-2.5 px-2 text-white/30">{idx + 1}</td>
-                            <td className="py-2.5 px-2 font-medium text-white whitespace-nowrap" data-testid={`text-name-${person.id}`}>
-                              {person.name}
-                            </td>
-                            <td className="py-2.5 px-2 text-center text-white/60">{person.age}</td>
-                            <td className="py-2.5 px-1 text-center text-white/50">{person.gender}</td>
-                            {heatmapMetricKeys.map((key) => {
-                              const value = person[key as keyof HeatmapEntry] as string;
-                              const colorClass = cellColors[value] || "bg-white/[0.04] text-white/40";
-                              return (
-                                <td key={key} className="py-2.5 px-1 text-center">
-                                  <span
-                                    className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-medium ${colorClass}`}
-                                    data-testid={`cell-${person.id}-${key}`}
-                                  >
-                                    {value === "Optimal" ? "OPT" : value === "Normal" ? "NRM" : value === "Borderline" ? "BDR" : value === "Elevated" ? "ELV" : value === "High Risk" ? "HGH" : value?.substring(0, 3) || "-"}
+                        {filteredData.map((person, idx) => {
+                          const isRowExpanded = expandedHeatmapRow === person.id;
+                          const rowPersona = personas.find((p) => p.id === person.id);
+                          return (
+                            <Fragment key={person.id}>
+                              <tr
+                                className={`border-b border-white/[0.04] hover:bg-white/[0.03] transition-colors cursor-pointer ${isRowExpanded ? "bg-white/[0.04]" : ""}`}
+                                onClick={() => setExpandedHeatmapRow(isRowExpanded ? null : person.id)}
+                                data-testid={`row-participant-${person.id}`}
+                              >
+                                <td className="py-2.5 px-2 text-white/30">{idx + 1}</td>
+                                <td className="py-2.5 px-2 font-medium text-white whitespace-nowrap" data-testid={`text-name-${person.id}`}>
+                                  <span className="flex items-center gap-1.5">
+                                    <ChevronDown className={`h-3 w-3 text-white/30 transition-transform ${isRowExpanded ? "rotate-180" : ""}`} />
+                                    {person.name}
                                   </span>
                                 </td>
-                              );
-                            })}
-                            <td className="py-2.5 px-2 text-center">
-                              <span className="font-bold text-white" data-testid={`text-score-${person.id}`}>
-                                {person.compositeScore.toFixed(1)}
-                              </span>
-                            </td>
-                            <td className="py-2.5 px-2 text-center">
-                              <span
-                                className={`inline-block text-[10px] font-semibold px-2 py-0.5 rounded border ${getRiskBandColors(person.riskBand)}`}
-                                data-testid={`badge-risk-${person.id}`}
-                              >
-                                {person.riskBand}
-                              </span>
-                            </td>
-                            <td className="py-2.5 px-2 text-center">
-                              <Link href={`/partners/nab-hpp/performer?id=${person.id}`}>
-                                <span
-                                  className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white/[0.06] text-white/40 hover:text-cyan-400 hover:bg-white/[0.1] transition-colors cursor-pointer"
-                                  data-testid={`link-performer-${person.id}`}
-                                >
-                                  <ExternalLink className="h-3.5 w-3.5" />
-                                </span>
-                              </Link>
-                            </td>
-                          </tr>
-                        ))}
+                                <td className="py-2.5 px-2 text-center text-white/60">{person.age}</td>
+                                <td className="py-2.5 px-1 text-center text-white/50">{person.gender}</td>
+                                {heatmapMetricKeys.map((key) => {
+                                  const value = person[key as keyof HeatmapEntry] as string;
+                                  const colorClass = cellColors[value] || "bg-white/[0.04] text-white/40";
+                                  return (
+                                    <td key={key} className="py-2.5 px-1 text-center">
+                                      <span
+                                        className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-medium ${colorClass}`}
+                                        data-testid={`cell-${person.id}-${key}`}
+                                      >
+                                        {value === "Optimal" ? "OPT" : value === "Normal" ? "NRM" : value === "Borderline" ? "BDR" : value === "Elevated" ? "ELV" : value === "High Risk" ? "HGH" : value?.substring(0, 3) || "-"}
+                                      </span>
+                                    </td>
+                                  );
+                                })}
+                                <td className="py-2.5 px-2 text-center">
+                                  <span className="font-bold text-white" data-testid={`text-score-${person.id}`}>
+                                    {person.compositeScore.toFixed(1)}
+                                  </span>
+                                </td>
+                                <td className="py-2.5 px-2 text-center">
+                                  <span
+                                    className={`inline-block text-[10px] font-semibold px-2 py-0.5 rounded border ${getRiskBandColors(person.riskBand)}`}
+                                    data-testid={`badge-risk-${person.id}`}
+                                  >
+                                    {person.riskBand}
+                                  </span>
+                                </td>
+                                <td className="py-2.5 px-2 text-center" onClick={(e) => e.stopPropagation()}>
+                                  <Link href={`/partners/nab-hpp/performer?id=${person.id}`}>
+                                    <span
+                                      className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white/[0.06] text-white/40 hover:text-cyan-400 hover:bg-white/[0.1] transition-colors cursor-pointer"
+                                      data-testid={`link-performer-${person.id}`}
+                                    >
+                                      <ExternalLink className="h-3.5 w-3.5" />
+                                    </span>
+                                  </Link>
+                                </td>
+                              </tr>
+                              {isRowExpanded && rowPersona && (
+                                <tr className="border-b border-white/[0.06] bg-white/[0.02]" data-testid={`row-expanded-${person.id}`}>
+                                  <td colSpan={heatmapMetricKeys.length + 6} className="py-3 px-4">
+                                    <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3 text-xs">
+                                      <div className="bg-white/[0.04] rounded-lg p-2 text-center">
+                                        <p className="text-white/40 text-[10px]">BMI</p>
+                                        <p className="font-semibold text-white">{rowPersona.bmi}</p>
+                                      </div>
+                                      <div className="bg-white/[0.04] rounded-lg p-2 text-center">
+                                        <p className="text-white/40 text-[10px]">Blood Pressure</p>
+                                        <p className="font-semibold text-white">{rowPersona.sbp}/{rowPersona.dbp}</p>
+                                      </div>
+                                      <div className="bg-white/[0.04] rounded-lg p-2 text-center">
+                                        <p className="text-white/40 text-[10px]">Depression</p>
+                                        <p className={`font-semibold ${rowPersona.dassDepression === "Normal" ? "text-green-400" : rowPersona.dassDepression === "Mild" ? "text-blue-400" : "text-yellow-400"}`}>{rowPersona.dassDepression}</p>
+                                      </div>
+                                      <div className="bg-white/[0.04] rounded-lg p-2 text-center">
+                                        <p className="text-white/40 text-[10px]">Anxiety</p>
+                                        <p className={`font-semibold ${rowPersona.dassAnxiety === "Normal" ? "text-green-400" : rowPersona.dassAnxiety === "Mild" ? "text-blue-400" : "text-yellow-400"}`}>{rowPersona.dassAnxiety}</p>
+                                      </div>
+                                      <div className="bg-white/[0.04] rounded-lg p-2 text-center">
+                                        <p className="text-white/40 text-[10px]">Risk Profile</p>
+                                        <p className={`font-semibold ${rowPersona.riskProfile === "Low" ? "text-green-400" : rowPersona.riskProfile === "Moderate" ? "text-yellow-400" : "text-red-400"}`}>{rowPersona.riskProfile}</p>
+                                      </div>
+                                      <div className="bg-white/[0.04] rounded-lg p-2 text-center">
+                                        <p className="text-white/40 text-[10px]">Body Score</p>
+                                        <p className="font-semibold text-white">{rowPersona.bodyScore}</p>
+                                      </div>
+                                    </div>
+                                    <div className="flex items-center gap-4 mt-2 text-[10px] text-white/40">
+                                      <span>Risk Score: {rowPersona.riskScore}</span>
+                                      <span>SpO₂: {rowPersona.spo2}%</span>
+                                      <span>Body Fat: {rowPersona.bodyFatPct}%</span>
+                                      <span>Stress: {rowPersona.dassStress}</span>
+                                      <Link href={`/partners/nab-hpp/performer?id=${person.id}`}>
+                                        <span className="text-cyan-400 hover:text-cyan-300 cursor-pointer">View Full Dashboard →</span>
+                                      </Link>
+                                    </div>
+                                  </td>
+                                </tr>
+                              )}
+                            </Fragment>
+                          );
+                        })}
                       </tbody>
                     </table>
                   </div>
@@ -670,7 +723,7 @@ export default function PartnersNabHPPCoach() {
                   </h2>
                   <p className="text-xs text-white/40 mb-4">Click a card to expand detailed health and wellbeing metrics.</p>
                   <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-                    {filteredData.slice(0, 12).map((hp) => {
+                    {filteredData.slice(cardPage * CARDS_PER_PAGE, (cardPage + 1) * CARDS_PER_PAGE).map((hp) => {
                       const persona = personas.find((p) => p.id === hp.id);
                       const isExpanded = expandedParticipant === hp.id;
                       const riskColor = riskColors[hp.riskBand] || riskColors["Normal"];
@@ -829,8 +882,28 @@ export default function PartnersNabHPPCoach() {
                       );
                     })}
                   </div>
-                  {filteredData.length > 12 && (
-                    <p className="text-xs text-white/30 mt-3 text-center">Showing 12 of {filteredData.length} participants. Use the heatmap table above for the full list.</p>
+                  {filteredData.length > CARDS_PER_PAGE && (
+                    <div className="flex items-center justify-center gap-4 mt-4">
+                      <button
+                        onClick={() => setCardPage((p) => Math.max(0, p - 1))}
+                        disabled={cardPage === 0}
+                        className="px-3 py-1.5 text-xs rounded-lg bg-white/[0.06] text-white/60 hover:bg-white/[0.1] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                        data-testid="button-cards-prev"
+                      >
+                        Previous
+                      </button>
+                      <span className="text-xs text-white/40">
+                        Page {cardPage + 1} of {Math.ceil(filteredData.length / CARDS_PER_PAGE)} ({filteredData.length} participants)
+                      </span>
+                      <button
+                        onClick={() => setCardPage((p) => Math.min(Math.ceil(filteredData.length / CARDS_PER_PAGE) - 1, p + 1))}
+                        disabled={cardPage >= Math.ceil(filteredData.length / CARDS_PER_PAGE) - 1}
+                        className="px-3 py-1.5 text-xs rounded-lg bg-white/[0.06] text-white/60 hover:bg-white/[0.1] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                        data-testid="button-cards-next"
+                      >
+                        Next
+                      </button>
+                    </div>
                   )}
                 </GlassCard>
               </motion.div>
