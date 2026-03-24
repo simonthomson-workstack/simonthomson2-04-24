@@ -9,8 +9,6 @@ import IntercomFloatingButton from "./components/IntercomFloatingButton";
 const posthogKey = import.meta.env.VITE_PUBLIC_POSTHOG_KEY;
 const posthogHost = import.meta.env.VITE_PUBLIC_POSTHOG_HOST;
 const intercomAppId = import.meta.env.VITE_PUBLIC_INTERCOM_APP_ID;
-const gaMeasurementId = import.meta.env.VITE_PUBLIC_GA_MEASUREMENT_ID;
-
 if (posthogKey) {
   posthog.init(posthogKey, {
     api_host: posthogHost,
@@ -19,20 +17,6 @@ if (posthogKey) {
   });
 
   posthog.register({ source: "website" });
-}
-
-if (gaMeasurementId) {
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`;
-  document.head.appendChild(script);
-
-  window.dataLayer = window.dataLayer || [];
-  const gtag = (...args: unknown[]) => {
-    window.dataLayer.push(args);
-  };
-  gtag("js", new Date());
-  gtag("config", gaMeasurementId);
 }
 
 const app = intercomAppId ? (
