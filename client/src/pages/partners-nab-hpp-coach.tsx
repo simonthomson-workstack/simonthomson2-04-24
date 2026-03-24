@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { Link } from "wouter";
 import {
-  AreaChart, Area, BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell,
+  AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell,
 } from "recharts";
 import {
   Users,
@@ -30,7 +30,6 @@ import {
   Sparkles,
   ArrowRight,
   User,
-  TrendingDown,
 } from "lucide-react";
 
 import nabLogo from "@assets/NAB_Logo_Trans_1774342674429.png";
@@ -42,8 +41,6 @@ import {
   heatmapMetricKeys,
   heatmapMetricLabels,
   riskColors,
-  riskBgColors,
-  profileRiskColors,
   personas,
   type HeatmapEntry,
 } from "@/data/nab-hpp-data";
@@ -83,22 +80,6 @@ function getRiskBandColors(band: string): string {
   if (band === "High") return "bg-orange-500/20 text-orange-400 border-orange-500/30";
   if (band === "Very High") return "bg-red-500/20 text-red-400 border-red-500/30";
   return "bg-white/10 text-white/60";
-}
-
-function hashStr(s: string): number {
-  let h = 0;
-  for (let i = 0; i < s.length; i++) {
-    h = ((h << 5) - h + s.charCodeAt(i)) | 0;
-  }
-  return Math.abs(h);
-}
-
-function seededRandom(seed: number) {
-  let s = seed;
-  return () => {
-    s = (s * 16807 + 0) % 2147483647;
-    return s / 2147483647;
-  };
 }
 
 const monthLabels = ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar"];
@@ -190,6 +171,7 @@ export default function PartnersNabHPPCoach() {
   const [sortField, setSortField] = useState<SortField>("compositeScore");
   const [sortDirection, setSortDirection] = useState<SortDirection>("desc");
   const [activeTab, setActiveTab] = useState<"overview" | "alerts" | "activities" | "report">("overview");
+  const [expandedParticipant, setExpandedParticipant] = useState<string | null>(null);
 
   const filteredData = useMemo(() => {
     let data = [...heatmapData];
@@ -657,6 +639,147 @@ export default function PartnersNabHPPCoach() {
                     <span data-testid="text-result-count">Showing {filteredData.length} of {stats.total} participants</span>
                     <span>Sorted by {sortField === "compositeScore" ? "Composite Score" : sortField === "name" ? "Name" : "Age"} ({sortDirection === "asc" ? "ascending" : "descending"})</span>
                   </div>
+                </GlassCard>
+              </motion.div>
+            </motion.section>
+
+            <motion.section initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} variants={stagger}>
+              <motion.div variants={fadeUp}>
+                <GlassCard className="p-5">
+                  <h2 className="text-lg font-bold mb-4 flex items-center gap-2" data-testid="text-participant-cards-heading">
+                    <User className="h-5 w-5 text-cyan-400" />
+                    Individual Participant Cards
+                  </h2>
+                  <p className="text-xs text-white/40 mb-4">Click a card to expand detailed health and wellbeing metrics.</p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                    {filteredData.slice(0, 12).map((hp) => {
+                      const persona = personas.find((p) => p.id === hp.id);
+                      const isExpanded = expandedParticipant === hp.id;
+                      const riskColor = riskColors[hp.riskBand] || riskColors["Normal"];
+                      const scanDate = hp.id <= "P025" ? "Oct 14, 2025" : "Oct 15, 2025";
+                      return (
+                        <div
+                          key={hp.id}
+                          className={`bg-white/[0.04] border rounded-xl transition-all cursor-pointer ${isExpanded ? "border-cyan-500/30 bg-white/[0.06]" : "border-white/[0.08] hover:border-white/[0.15]"}`}
+                          onClick={() => setExpandedParticipant(isExpanded ? null : hp.id)}
+                          data-testid={`participant-card-${hp.id}`}
+                        >
+                          <div className="p-4">
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="flex items-center gap-3">
+                                <div className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold" style={{ backgroundColor: `${riskColor}20`, color: riskColor }}>
+                                  {hp.name.split(" ").map(n => n[0]).join("")}
+                                </div>
+                                <div>
+                                  <p className="text-sm font-semibold text-white" data-testid={`card-name-${hp.id}`}>{hp.name}</p>
+                                  <p className="text-[10px] text-white/40">{hp.age}y • {hp.gender === "M" ? "Male" : "Female"}</p>
+                                </div>
+                              </div>
+                              <div className="text-right">
+                                <p className="text-lg font-bold" style={{ color: riskColor }}>{hp.compositeScore.toFixed(1)}</p>
+                                <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded border ${getRiskBandColors(hp.riskBand)}`}>{hp.riskBand}</span>
+                              </div>
+                            </div>
+
+                            <div className="flex items-center gap-1 mt-2">
+                              {heatmapMetricKeys.slice(0, 6).map((key) => {
+                                const val = hp[key as keyof HeatmapEntry] as string;
+                                const dotColor = val === "Optimal" ? "#22c55e" : val === "Normal" ? "#3b82f6" : val === "Borderline" ? "#eab308" : val === "Elevated" ? "#f97316" : val === "High Risk" ? "#ef4444" : "#666";
+                                return <div key={key} className="w-2 h-2 rounded-full" style={{ backgroundColor: dotColor }} title={`${heatmapMetricLabels[key]}: ${val}`} />;
+                              })}
+                              <span className="text-[10px] text-white/20 ml-1">+{heatmapMetricKeys.length - 6} more</span>
+                            </div>
+
+                            <div className="flex items-center gap-3 mt-2 text-[10px] text-white/30">
+                              <span className="flex items-center gap-1"><Calendar className="h-3 w-3" /> Last scan: {scanDate}</span>
+                              <ChevronDown className={`h-3 w-3 ml-auto transition-transform ${isExpanded ? "rotate-180" : ""}`} />
+                            </div>
+                          </div>
+
+                          {isExpanded && persona && (
+                            <div className="px-4 pb-4 border-t border-white/[0.06] pt-3 space-y-3" data-testid={`card-detail-${hp.id}`}>
+                              <div>
+                                <p className="text-[10px] font-bold tracking-wider uppercase text-cyan-400 mb-1.5">Physical Health</p>
+                                <div className="grid grid-cols-3 gap-2 text-xs">
+                                  <div className="bg-white/[0.04] rounded-lg p-2 text-center">
+                                    <p className="text-white/40 text-[10px]">BMI</p>
+                                    <p className="font-semibold text-white">{persona.bmi}</p>
+                                  </div>
+                                  <div className="bg-white/[0.04] rounded-lg p-2 text-center">
+                                    <p className="text-white/40 text-[10px]">BP</p>
+                                    <p className="font-semibold text-white">{persona.sbp}/{persona.dbp}</p>
+                                  </div>
+                                  <div className="bg-white/[0.04] rounded-lg p-2 text-center">
+                                    <p className="text-white/40 text-[10px]">SpO₂</p>
+                                    <p className="font-semibold text-white">{persona.spo2}%</p>
+                                  </div>
+                                  <div className="bg-white/[0.04] rounded-lg p-2 text-center">
+                                    <p className="text-white/40 text-[10px]">Body Fat</p>
+                                    <p className="font-semibold text-white">{persona.bodyFatPct}%</p>
+                                  </div>
+                                  <div className="bg-white/[0.04] rounded-lg p-2 text-center">
+                                    <p className="text-white/40 text-[10px]">LDL-C</p>
+                                    <p className="font-semibold text-white">{persona.ldlC}</p>
+                                  </div>
+                                  <div className="bg-white/[0.04] rounded-lg p-2 text-center">
+                                    <p className="text-white/40 text-[10px]">eGFR</p>
+                                    <p className="font-semibold text-white">{persona.egfr}</p>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div>
+                                <p className="text-[10px] font-bold tracking-wider uppercase text-violet-400 mb-1.5">Wellbeing (DASS)</p>
+                                <div className="grid grid-cols-3 gap-2 text-xs">
+                                  {[
+                                    { label: "Depression", value: persona.dassDepression },
+                                    { label: "Anxiety", value: persona.dassAnxiety },
+                                    { label: "Stress", value: persona.dassStress },
+                                  ].map((d) => {
+                                    const severityColor = d.value === "Normal" ? "text-green-400" : d.value === "Mild" ? "text-blue-400" : d.value === "Moderate" ? "text-yellow-400" : "text-red-400";
+                                    return (
+                                      <div key={d.label} className="bg-white/[0.04] rounded-lg p-2 text-center">
+                                        <p className="text-white/40 text-[10px]">{d.label}</p>
+                                        <p className={`font-semibold ${severityColor}`}>{d.value}</p>
+                                      </div>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+
+                              <div>
+                                <p className="text-[10px] font-bold tracking-wider uppercase text-emerald-400 mb-1.5">Active Goals</p>
+                                <div className="space-y-1">
+                                  {[
+                                    persona.riskScore > 20 ? "Reduce cardiovascular risk markers" : "Maintain optimal health metrics",
+                                    persona.dassStress !== "Normal" ? "Stress management programme" : "Sustain mental resilience",
+                                    "Complete Round 2 HubX scan",
+                                  ].map((goal, gi) => (
+                                    <div key={gi} className="flex items-center gap-2 text-[10px] text-white/60">
+                                      <Target className="h-3 w-3 text-emerald-400/50 shrink-0" />
+                                      {goal}
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+
+                              <div className="flex items-center justify-between pt-2">
+                                <span className="text-[10px] text-white/30">Risk Score: {persona.riskScore} • Profile: {persona.riskProfile}</span>
+                                <Link href={`/partners/nab-hpp/performer?id=${hp.id}`}>
+                                  <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 text-[10px] font-medium hover:bg-cyan-500/20 transition-colors cursor-pointer" data-testid={`card-view-profile-${hp.id}`}>
+                                    Full Dashboard <ExternalLink className="h-3 w-3" />
+                                  </span>
+                                </Link>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                  {filteredData.length > 12 && (
+                    <p className="text-xs text-white/30 mt-3 text-center">Showing 12 of {filteredData.length} participants. Use the heatmap table above for the full list.</p>
+                  )}
                 </GlassCard>
               </motion.div>
             </motion.section>
