@@ -458,38 +458,38 @@ function PillarSection({
     >
       <Card className="overflow-hidden border-border/50">
         <div
-          className={`relative bg-gradient-to-r ${pillar.color} p-8 md:p-10 cursor-pointer`}
+          className={`relative bg-gradient-to-r ${pillar.color} p-5 sm:p-8 md:p-10 cursor-pointer`}
           onClick={onToggle}
           data-testid={`pillar-header-${pillar.id}`}
         >
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.1),transparent_70%)]" />
-          <div className="relative z-10 flex items-start justify-between gap-6">
-            <div className="flex items-start gap-5 flex-1">
-              <div className="w-14 h-14 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center flex-shrink-0">
-                <Icon className="h-7 w-7 text-white" />
+          <div className="relative z-10">
+            <div className="flex items-start gap-4 sm:gap-5 mb-4 sm:mb-0">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center flex-shrink-0">
+                <Icon className="h-6 w-6 sm:h-7 sm:w-7 text-white" />
               </div>
-              <div>
+              <div className="flex-1 min-w-0">
                 <span className="text-xs font-bold uppercase tracking-[3px] text-white/50 block mb-1.5">
                   Dimension {pillar.pillarNum}
                 </span>
-                <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
+                <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-2">
                   {pillar.title}
                 </h3>
-                <p className="text-white/70 text-base max-w-xl leading-relaxed hidden md:block">
+                <p className="text-white/70 text-sm sm:text-base max-w-xl leading-relaxed hidden md:block">
                   {pillar.description}
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-4 flex-shrink-0">
-              <div className="bg-black/20 backdrop-blur-sm rounded-xl px-5 py-4 text-center">
-                <span className="text-3xl md:text-4xl font-black text-white block leading-tight">
+            <div className="flex items-center justify-between sm:justify-end gap-3 sm:gap-4 sm:absolute sm:top-0 sm:right-0">
+              <div className="bg-black/20 backdrop-blur-sm rounded-xl px-4 py-3 sm:px-5 sm:py-4 text-center">
+                <span className="text-2xl sm:text-3xl md:text-4xl font-black text-white block leading-tight">
                   {pillar.roiValue}
                 </span>
                 <span className="text-[10px] uppercase tracking-wider text-white/60 font-semibold">
                   {pillar.roiLabel}
                 </span>
               </div>
-              <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+              <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0">
                 {isExpanded ? (
                   <ChevronUp className="h-6 w-6 md:h-7 md:w-7 text-white" />
                 ) : (
