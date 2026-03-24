@@ -98,12 +98,13 @@ const trendData = monthLabels.map((month, i) => {
 });
 
 const redFlagAlerts = [
-  { id: "RF001", personId: "P009", name: "Andrew Chen", severity: "critical" as const, metric: "Depression (DASS)", detail: "Severe depression score detected — significant decline from previous Normal baseline", daysAgo: 3, category: "mind" as const },
-  { id: "RF002", personId: "P039", name: "Aisha Mitchell", severity: "critical" as const, metric: "Depression (DASS)", detail: "Extremely severe depression score — requires immediate wellbeing intervention", daysAgo: 1, category: "mind" as const },
-  { id: "RF003", personId: "P006", name: "Rachel Lewis", severity: "high" as const, metric: "Blood Pressure", detail: "SBP 141 mmHg — Stage 1 hypertension with elevated BMI (31.3)", daysAgo: 5, category: "body" as const },
-  { id: "RF004", personId: "P013", name: "Liam Phillips", severity: "high" as const, metric: "Depression (DASS)", detail: "Severe depression score with declining engagement — recommend coaching session", daysAgo: 7, category: "mind" as const },
-  { id: "RF005", personId: "P017", name: "Nathan Campbell", severity: "moderate" as const, metric: "Multiple Biomarkers", detail: "Elevated cholesterol ratio (5.36), borderline liver enzymes, rising blood sugar", daysAgo: 12, category: "body" as const },
-  { id: "RF006", personId: "P045", name: "James Robinson", severity: "moderate" as const, metric: "Wellbeing Score", detail: "Wellbeing score dropped 15% over past 30 days — work-life balance concern", daysAgo: 8, category: "mind" as const },
+  { id: "RF001", personId: "P009", name: "Andrew Chen", severity: "critical" as const, metric: "Depression (DASS)", detail: "Severe depression score detected — significant decline from previous Normal baseline", daysAgo: 3, category: "mind" as const, anonymized: false },
+  { id: "RF002", personId: "P039", name: "Aisha Mitchell", severity: "critical" as const, metric: "Depression (DASS)", detail: "Extremely severe depression score — requires immediate wellbeing intervention", daysAgo: 1, category: "mind" as const, anonymized: false },
+  { id: "RF003", personId: "P006", name: "Rachel Lewis", severity: "high" as const, metric: "Blood Pressure", detail: "SBP 141 mmHg — Stage 1 hypertension with elevated BMI (31.3)", daysAgo: 5, category: "body" as const, anonymized: false },
+  { id: "RF004", personId: null, name: "Participant 12", severity: "high" as const, metric: "Depression (DASS)", detail: "Severe depression score with declining engagement — recommend coaching session", daysAgo: 7, category: "mind" as const, anonymized: true },
+  { id: "RF005", personId: null, name: "Participant 28", severity: "moderate" as const, metric: "Multiple Biomarkers", detail: "Elevated cholesterol ratio, borderline liver enzymes, rising blood sugar", daysAgo: 12, category: "body" as const, anonymized: true },
+  { id: "RF006", personId: "P045", name: "James Robinson", severity: "moderate" as const, metric: "Wellbeing Score", detail: "Wellbeing score dropped 15% over past 30 days — work-life balance concern", daysAgo: 8, category: "mind" as const, anonymized: false },
+  { id: "RF007", personId: null, name: "Participant 37", severity: "moderate" as const, metric: "Anxiety (DASS)", detail: "Moderate anxiety score — participant has not consented to name sharing", daysAgo: 10, category: "mind" as const, anonymized: true },
 ];
 
 const plannedActivities = [
@@ -843,6 +844,168 @@ export default function PartnersNabHPPCoach() {
                 </GlassCard>
               </motion.div>
             </motion.section>
+
+            <motion.section initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} variants={stagger}>
+              <motion.div variants={fadeUp}>
+                <GlassCard className="p-5">
+                  <h2 className="text-lg font-bold mb-4 flex items-center gap-2" data-testid="text-wellbeing-distributions-heading">
+                    <Heart className="h-5 w-5 text-pink-400" />
+                    Wellbeing, Psychosocial &amp; Engagement Distributions
+                  </h2>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {([
+                      { key: "dassDepression" as const, label: "Depression (DASS-21)", color: CHART_COLORS.violet },
+                      { key: "dassAnxiety" as const, label: "Anxiety (DASS-21)", color: CHART_COLORS.orange },
+                      { key: "dassStress" as const, label: "Stress (DASS-21)", color: CHART_COLORS.pink },
+                    ] as const).map(({ key, label, color }) => {
+                      const dist: Record<string, number> = {};
+                      const bands = ["Normal", "Mild", "Moderate", "Severe", "Extremely Severe"];
+                      bands.forEach((b) => { dist[b] = 0; });
+                      personas.forEach((p) => {
+                        const val = p[key];
+                        if (dist[val] !== undefined) dist[val]++;
+                      });
+                      const chartData = bands.map((b) => ({ name: b, value: dist[b] })).filter(d => d.value > 0);
+                      return (
+                        <div key={key} className="bg-white/[0.03] rounded-xl p-4 border border-white/[0.06]" data-testid={`dist-chart-${key}`}>
+                          <p className="text-xs font-bold text-white/80 mb-3">{label}</p>
+                          <ResponsiveContainer width="100%" height={140}>
+                            <PieChart>
+                              <Pie data={chartData} dataKey="value" cx="50%" cy="50%" outerRadius={50} innerRadius={25} paddingAngle={2}>
+                                {chartData.map((d, i) => {
+                                  const segColor = d.name === "Normal" ? "#22c55e" : d.name === "Mild" ? "#3b82f6" : d.name === "Moderate" ? "#eab308" : d.name === "Severe" ? "#f97316" : "#ef4444";
+                                  return <Cell key={i} fill={segColor} />;
+                                })}
+                              </Pie>
+                              <Tooltip contentStyle={{ backgroundColor: "#1a1f2e", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "8px", fontSize: "11px", color: "#fff" }} />
+                            </PieChart>
+                          </ResponsiveContainer>
+                          <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 justify-center">
+                            {chartData.map((d) => {
+                              const dotColor = d.name === "Normal" ? "#22c55e" : d.name === "Mild" ? "#3b82f6" : d.name === "Moderate" ? "#eab308" : d.name === "Severe" ? "#f97316" : "#ef4444";
+                              return (
+                                <div key={d.name} className="flex items-center gap-1">
+                                  <div className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: dotColor }} />
+                                  <span className="text-[10px] text-white/50">{d.name}</span>
+                                  <span className="text-[10px] text-white/70 font-medium">{d.value}</span>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    <div className="bg-white/[0.03] rounded-xl p-4 border border-white/[0.06]" data-testid="dist-chart-psychosocial">
+                      <p className="text-xs font-bold text-white/80 mb-3">Psychosocial Safety — Risk Profile Distribution</p>
+                      <ResponsiveContainer width="100%" height={140}>
+                        <PieChart>
+                          <Pie
+                            data={(() => {
+                              const dist: Record<string, number> = {};
+                              personas.forEach((p) => { dist[p.riskProfile] = (dist[p.riskProfile] || 0) + 1; });
+                              return Object.entries(dist).map(([k, v]) => ({ name: k, value: v }));
+                            })()}
+                            dataKey="value" cx="50%" cy="50%" outerRadius={50} innerRadius={25} paddingAngle={2}
+                          >
+                            {(() => {
+                              const dist: Record<string, number> = {};
+                              personas.forEach((p) => { dist[p.riskProfile] = (dist[p.riskProfile] || 0) + 1; });
+                              return Object.entries(dist).map(([k], i) => {
+                                const c = k === "Low" ? "#22c55e" : k === "Moderate" ? "#eab308" : k === "High" ? "#f97316" : "#ef4444";
+                                return <Cell key={i} fill={c} />;
+                              });
+                            })()}
+                          </Pie>
+                          <Tooltip contentStyle={{ backgroundColor: "#1a1f2e", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "8px", fontSize: "11px", color: "#fff" }} />
+                        </PieChart>
+                      </ResponsiveContainer>
+                      <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 justify-center">
+                        {(() => {
+                          const dist: Record<string, number> = {};
+                          personas.forEach((p) => { dist[p.riskProfile] = (dist[p.riskProfile] || 0) + 1; });
+                          return Object.entries(dist).map(([k, v]) => {
+                            const c = k === "Low" ? "#22c55e" : k === "Moderate" ? "#eab308" : k === "High" ? "#f97316" : "#ef4444";
+                            return (
+                              <div key={k} className="flex items-center gap-1">
+                                <div className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: c }} />
+                                <span className="text-[10px] text-white/50">{k}</span>
+                                <span className="text-[10px] text-white/70 font-medium">{v}</span>
+                              </div>
+                            );
+                          });
+                        })()}
+                      </div>
+                    </div>
+
+                    <div className="bg-white/[0.03] rounded-xl p-4 border border-white/[0.06]" data-testid="dist-chart-engagement">
+                      <p className="text-xs font-bold text-white/80 mb-3">Engagement — Composite Score Distribution</p>
+                      <ResponsiveContainer width="100%" height={140}>
+                        <PieChart>
+                          <Pie
+                            data={(() => {
+                              const buckets = [
+                                { name: "Highly Engaged (85+)", min: 85, max: 100, count: 0 },
+                                { name: "Engaged (70-84)", min: 70, max: 84.99, count: 0 },
+                                { name: "Moderate (55-69)", min: 55, max: 69.99, count: 0 },
+                                { name: "Low (<55)", min: 0, max: 54.99, count: 0 },
+                              ];
+                              heatmapData.forEach((p) => {
+                                const s = p.compositeScore;
+                                const b = buckets.find(b => s >= b.min && s <= b.max);
+                                if (b) b.count++;
+                              });
+                              return buckets.filter(b => b.count > 0).map(b => ({ name: b.name, value: b.count }));
+                            })()}
+                            dataKey="value" cx="50%" cy="50%" outerRadius={50} innerRadius={25} paddingAngle={2}
+                          >
+                            {(() => {
+                              const buckets = [
+                                { name: "Highly Engaged (85+)", color: "#22c55e", min: 85, max: 100, count: 0 },
+                                { name: "Engaged (70-84)", color: "#3b82f6", min: 70, max: 84.99, count: 0 },
+                                { name: "Moderate (55-69)", color: "#eab308", min: 55, max: 69.99, count: 0 },
+                                { name: "Low (<55)", color: "#ef4444", min: 0, max: 54.99, count: 0 },
+                              ];
+                              heatmapData.forEach((p) => {
+                                const s = p.compositeScore;
+                                const b = buckets.find(b => s >= b.min && s <= b.max);
+                                if (b) b.count++;
+                              });
+                              return buckets.filter(b => b.count > 0).map((b, i) => <Cell key={i} fill={b.color} />);
+                            })()}
+                          </Pie>
+                          <Tooltip contentStyle={{ backgroundColor: "#1a1f2e", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "8px", fontSize: "11px", color: "#fff" }} />
+                        </PieChart>
+                      </ResponsiveContainer>
+                      <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 justify-center">
+                        {(() => {
+                          const buckets = [
+                            { name: "Highly Engaged (85+)", color: "#22c55e", min: 85, max: 100, count: 0 },
+                            { name: "Engaged (70-84)", color: "#3b82f6", min: 70, max: 84.99, count: 0 },
+                            { name: "Moderate (55-69)", color: "#eab308", min: 55, max: 69.99, count: 0 },
+                            { name: "Low (<55)", color: "#ef4444", min: 0, max: 54.99, count: 0 },
+                          ];
+                          heatmapData.forEach((p) => {
+                            const s = p.compositeScore;
+                            const b = buckets.find(b => s >= b.min && s <= b.max);
+                            if (b) b.count++;
+                          });
+                          return buckets.filter(b => b.count > 0).map((b) => (
+                            <div key={b.name} className="flex items-center gap-1">
+                              <div className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: b.color }} />
+                              <span className="text-[10px] text-white/50">{b.name}</span>
+                              <span className="text-[10px] text-white/70 font-medium">{b.count}</span>
+                            </div>
+                          ));
+                        })()}
+                      </div>
+                    </div>
+                  </div>
+                </GlassCard>
+              </motion.div>
+            </motion.section>
           </>
         )}
 
@@ -892,15 +1055,26 @@ export default function PartnersNabHPPCoach() {
                           </span>
                           <span className="text-[10px] text-white/30">{alert.daysAgo}d ago</span>
                         </div>
-                        <p className="text-sm font-semibold text-white mb-1" data-testid={`alert-name-${alert.id}`}>{alert.name}</p>
+                        <div className="flex items-center gap-2 mb-1">
+                          <p className="text-sm font-semibold text-white" data-testid={`alert-name-${alert.id}`}>{alert.name}</p>
+                          {alert.anonymized && (
+                            <span className="text-[9px] font-medium px-1.5 py-0.5 rounded bg-white/[0.06] text-white/30 border border-white/[0.08]">Anonymized</span>
+                          )}
+                        </div>
                         <p className="text-xs text-white/50 mb-1">{alert.metric}</p>
                         <p className="text-xs text-white/70">{alert.detail}</p>
                       </div>
-                      <Link href={`/partners/nab-hpp/performer?id=${alert.personId}`}>
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.06] text-white/60 hover:text-cyan-400 hover:bg-white/[0.1] transition-colors cursor-pointer text-xs whitespace-nowrap" data-testid={`alert-view-${alert.id}`}>
-                          View Profile <ExternalLink className="h-3.5 w-3.5" />
+                      {alert.personId ? (
+                        <Link href={`/partners/nab-hpp/performer?id=${alert.personId}`}>
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.06] text-white/60 hover:text-cyan-400 hover:bg-white/[0.1] transition-colors cursor-pointer text-xs whitespace-nowrap" data-testid={`alert-view-${alert.id}`}>
+                            View Profile <ExternalLink className="h-3.5 w-3.5" />
+                          </span>
+                        </Link>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] text-white/25 text-xs whitespace-nowrap cursor-not-allowed" data-testid={`alert-view-${alert.id}`}>
+                          No Consent <Shield className="h-3.5 w-3.5" />
                         </span>
-                      </Link>
+                      )}
                     </div>
                   </GlassCard>
                 ))}
