@@ -62,7 +62,7 @@ const sections = [
     ],
     mediaLabel: "",
     mediaDescription: "",
-    backgroundVideo: undefined as string | undefined,
+    backgroundVideo: videoTopRight,
     demoVideo: undefined as string | undefined,
     demoPath: "/demo",
   },
