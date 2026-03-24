@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Everperform — The ROI of Smarter People Performance</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #1A2E4A;
+    --blue:    #2A5FA5;
+    --teal:    #00B4D8;
+    --green:   #1A7A6E;
+    --purple:  #6B3FA0;
+    --gold:    #C9882A;
+    --light:   #E8F4FD;
+    --grey:    #444444;
+    --lgrey:   #F4F6FA;
+    --white:   #FFFFFF;
+  }
+
+  body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--lgrey);
+    color: var(--grey);
+  }
+
+  .page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 44px 28px 64px;
+  }
+
+  /* ── HERO ─────────────────────────────────────────────────── */
+  .hero {
+    background: linear-gradient(140deg, var(--navy) 0%, #1E4A82 100%);
+    border-radius: 20px;
+    padding: 56px 52px 48px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-blob-1 {
+    position: absolute;
+    top: -70px; right: -70px;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,180,216,0.18) 0%, transparent 70%);
+  }
+  .hero-blob-2 {
+    position: absolute;
+    bottom: -80px; left: 160px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+  }
+  .hero-eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 3.5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 3.8vw, 48px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.12;
+    margin-bottom: 18px;
+    max-width: 700px;
+  }
+  .hero h1 em { color: var(--teal); font-style: normal; }
+  .hero-sub {
+    font-size: 15.5px;
+    color: rgba(255,255,255,0.72);
+    max-width: 660px;
+    line-height: 1.65;
+    margin-bottom: 40px;
+  }
+
+  /* Framework definition strip */
+  .framework-strip {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .fw-tag {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 30px;
+    padding: 7px 16px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.88);
+    letter-spacing: 0.3px;
+  }
+  .fw-tag.teal-tag {
+    background: rgba(0,180,216,0.2);
+    border-color: rgba(0,180,216,0.4);
+    color: var(--teal);
+  }
+
+  /* ── PILLAR BAND ──────────────────────────────────────────── */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 32px;
+    box-shadow: 0 10px 40px rgba(26,46,74,0.14);
+  }
+  .pillar {
+    padding: 36px 26px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pillar-shine {
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .p1 { background: var(--blue); }
+  .p2 { background: var(--green); }
+  .p3 { background: var(--purple); }
+  .p4 { background: var(--navy); }
+
+  .pillar-num {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 10px;
+  }
+  .pillar h2 {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 18px;
+  }
+  .roi-box {
+    background: rgba(0,0,0,0.18);
+    border-radius: 10px;
+    padding: 10px 14px 8px;
+    margin-bottom: 18px;
+    display: inline-block;
+  }
+  .roi-big { font-size: 32px; font-weight: 900; color: #fff; line-height: 1; display: block; }
+  .roi-small { font-size: 9.5px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+  .pillar-desc {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.6;
+  }
+
+  /* ── SECTION LABEL ──────────────────────────────────────── */
+  .section-label {
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--blue);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1; height: 1px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+    opacity: 0.5;
+  }
+
+  /* ── CONTEXT BAND ─────────────────────────────────────── */
+  .context-band {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .context-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 28px 28px 24px;
+    box-shadow: 0 2px 14px rgba(26,46,74,0.08);
+    border-top: 4px solid var(--teal);
+  }
+  .context-card h4 {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--navy);
+    margin-bottom: 16px;
+  }
+  .context-stat-row {
+    display: flex;
+    gap: 16px;
+  }
+  .context-stat {
+    flex: 1;
+    text-align: center;
+    padding: 14px 10px;
+    background: var(--lgrey);
+    border-radius: 10px;
+  }
+  .cs-num {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1;
+    display: block;
+    margin-bottom: 5px;
+  }
+  .cs-num.teal { color: var(--teal); }
+  .cs-num.blue { color: var(--blue); }
+  .cs-num.green { color: var(--green); }
+  .cs-num.purple { color: var(--purple); }
+  .cs-num.gold { color: var(--gold); }
+  .cs-desc { font-size: 11px; color: #666; line-height: 1.4; }
+  .cs-src { font-size: 9.5px; color: #AAAAAA; margin-top: 5px; font-style: italic; }
+
+  /* ── DEEP DIVE PANELS ──────────────────────────────────── */
+  .panel {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 36px 40px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 18px rgba(26,46,74,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+  .panel-accent {
+    position: absolute;
+    top: 0; left: 0;
+    width: 6px; height: 100%;
+  }
+  .blue-accent   { background: linear-gradient(180deg, var(--blue), var(--teal)); }
+  .green-accent  { background: linear-gradient(180deg, var(--green), #5DC9A8); }
+  .purple-accent { background: linear-gradient(180deg, var(--purple), #A67DC9); }
+  .navy-accent   { background: linear-gradient(180deg, var(--navy), var(--blue)); }
+
+  .panel-top {
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+    margin-bottom: 26px;
+  }
+  .panel-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; flex-shrink: 0;
+  }
+  .bi { background: #EAF2FF; }
+  .gi { background: #E4F5F2; }
+  .pi { background: #EEE6F7; }
+  .ni { background: #E6EAF2; }
+
+  .panel-title-block { flex: 1; }
+  .panel-title-block h3 {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 5px;
+  }
+  .panel-title-block p {
+    font-size: 13px; color: #777; line-height: 1.55; max-width: 620px;
+  }
+  .panel-roi-badge {
+    border-radius: 10px;
+    padding: 10px 20px;
+    text-align: center;
+    flex-shrink: 0;
+    color: #fff;
+  }
+  .broi  { background: var(--blue); }
+  .groi  { background: var(--green); }
+  .proi  { background: var(--purple); }
+  .nroi  { background: var(--navy); }
+  .prb-num { font-size: 26px; font-weight: 900; display: block; line-height: 1; }
+  .prb-sub { font-size: 9px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; }
+
+  /* Evidence grid inside panel */
+  .ev-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .ev-card {
+    background: var(--lgrey);
+    border-radius: 10px;
+    padding: 16px 15px 13px;
+  }
+  .ev-num {
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 5px;
+    color: var(--navy);
+  }
+  .ev-num.b { color: var(--blue); }
+  .ev-num.g { color: var(--green); }
+  .ev-num.p { color: var(--purple); }
+  .ev-num.t { color: var(--teal); }
+  .ev-num.go { color: var(--gold); }
+  .ev-desc { font-size: 12px; color: #555; line-height: 1.5; }
+  .ev-src { font-size: 9.5px; color: #AAAAAA; margin-top: 6px; font-style: italic; }
+
+  /* Pull-quote insight */
+  .insight {
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-size: 13px;
+    line-height: 1.65;
+    font-style: italic;
+  }
+  .bi-insight  { background: #EAF2FF; color: #1A3A6A; border-left: 3px solid var(--blue); }
+  .gi-insight  { background: #E4F5F2; color: #0E4A3E; border-left: 3px solid var(--green); }
+  .pi-insight  { background: #EEE6F7; color: #3A1A60; border-left: 3px solid var(--purple); }
+  .ni-insight  { background: #E6EAF2; color: #1A2E4A; border-left: 3px solid var(--navy); }
+
+  /* ── CONNECTIVE TISSUE — how pillars interact ─────────── */
+  .connect-block {
+    background: linear-gradient(135deg, var(--navy) 0%, #204080 100%);
+    border-radius: 16px;
+    padding: 40px 44px;
+    margin-bottom: 28px;
+    color: #fff;
+  }
+  .connect-block h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 22px;
+  }
+  .connect-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .connect-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 18px 16px;
+  }
+  .connect-card .arrow { font-size: 18px; margin-bottom: 8px; display: block; }
+  .connect-card p { font-size: 12.5px; color: rgba(255,255,255,0.78); line-height: 1.55; }
+
+  /* ── THOUGHT LEADERS ──────────────────────────────────── */
+  .leaders-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+  .leader-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 16px 14px;
+    box-shadow: 0 1px 8px rgba(26,46,74,0.07);
+    border-top: 3px solid var(--blue);
+    text-align: center;
+  }
+  .leader-card.gt  { border-color: var(--green); }
+  .leader-card.pt  { border-color: var(--purple); }
+  .leader-card.nt  { border-color: var(--navy); }
+  .leader-name { font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
+  .leader-role { font-size: 11px; color: #888; line-height: 1.45; }
+
+  /* ── BOTTOM CTA ───────────────────────────────────────── */
+  .cta-band {
+    background: linear-gradient(100deg, var(--blue) 0%, var(--teal) 100%);
+    border-radius: 16px;
+    padding: 38px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    margin-bottom: 32px;
+  }
+  .cta-text h2 { font-size: 21px; font-weight: 900; color: #fff; margin-bottom: 7px; }
+  .cta-text p  { font-size: 13.5px; color: rgba(255,255,255,0.75); line-height: 1.55; max-width: 580px; }
+  .cta-btn {
+    background: #fff;
+    color: var(--blue);
+    font-weight: 800;
+    font-size: 13.5px;
+    padding: 14px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    white-space: nowrap;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ───────────────────────────────────────────── */
+  .footer {
+    text-align: center;
+    font-size: 10.5px;
+    color: #AAAAAA;
+    padding-top: 22px;
+    border-top: 1px solid #E0E4EC;
+    line-height: 1.7;
+  }
+  .footer strong { color: var(--blue); }
+
+  @media print {
+    body { background: #fff; }
+    .page { padding: 20px; }
+    .pillars, .panel, .connect-block { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-blob-1"></div>
+    <div class="hero-blob-2"></div>
+    <div class="hero-eyebrow">Everperform &nbsp;·&nbsp; Evidence-Based People Performance</div>
+    <h1>Sustainable Performance.<br><em>Real, Measurable Returns.</em></h1>
+    <p class="hero-sub">
+      Organisations that invest in understanding their people — their wellbeing, their risks, their sustainable capacity — consistently outperform those that don't. Everperform's framework is built around four interconnected pillars, each grounded in independent research from the world's leading authorities on work, performance, and human potential.
+    </p>
+    <div class="framework-strip">
+      <span class="fw-tag teal-tag">Performance &amp; Productivity</span>
+      <span class="fw-tag">Wellbeing &amp; Retention</span>
+      <span class="fw-tag">Psychosocial Safety</span>
+      <span class="fw-tag">People Risk Management</span>
+      <span class="fw-tag">Reputation &amp; Trust</span>
+    </div>
+  </div>
+
+  <!-- 4 PILLARS -->
+  <div class="pillars">
+    <div class="pillar p1">
+      <div class="pillar-shine"></div>
+      <div class="pillar-num">Pillar 01</div>
+      <h2>Wellbeing &amp;<br>Engagement</h2>
+      <div class="roi-box">
+        <span class="roi-big">21×</span>
+        <span class="roi-small">Return on Investment</span>
+      </div>
+      <p class="pillar-desc">Proactively address burnout, stress, and disengagement before they become absences, departures, or claims.</p>
+    </div>
+    <div class="pillar p2">
+      <div class="pillar-shine"></div>
+      <div class="pillar-num">Pillar 02</div>
+      <h2>Performance<br>Uplift</h2>
+      <div class="roi-box">
+        <span class="roi-big">19×</span>
+        <span class="roi-small">Return on Investment</span>
+      </div>
+      <p class="pillar-desc">Connect productivity signals with wellbeing data to sustain high performers, lift underperformers, and protect capacity.</p>
+    </div>
+    <div class="pillar p3">
+      <div class="pillar-shine"></div>
+      <div class="pillar-num">Pillar 03</div>
+      <h2>Psychosocial<br>Safety &amp; Compliance</h2>
+      <div class="roi-box">
+        <span class="roi-big" style="font-size:20px; line-height:1.3; display:block; padding: 4px 0;">Risk<br>Mitigated</span>
+        <span class="roi-small">Proactive Duty of Care</span>
+      </div>
+      <p class="pillar-desc">Meet and document proactive obligations for psychosocial hazard management, mental health, and duty of care.</p>
+    </div>
+    <div class="pillar p4">
+      <div class="pillar-shine"></div>
+      <div class="pillar-num">Pillar 04</div>
+      <h2>Reputation<br>Protection</h2>
+      <div class="roi-box">
+        <span class="roi-big" style="font-size:18px; line-height:1.3; display:block; padding: 4px 0;">Incalculable<br>Upside</span>
+        <span class="roi-small">Protect What Can't Be Recovered</span>
+      </div>
+      <p class="pillar-desc">Demonstrate responsible people leadership to clients, partners, regulators, and procurement panels.</p>
+    </div>
+  </div>
+
+  <!-- CONTEXT: THE AUSTRALIAN PEOPLE RISK LANDSCAPE -->
+  <div class="section-label">The Australian People Risk Landscape — Why This Matters Now</div>
+  <div class="context-band">
+    <div class="context-card">
+      <h4>🧠 Psychosocial Safety &amp; Mental Health at Work</h4>
+      <div class="context-stat-row">
+        <div class="context-stat">
+          <span class="cs-num gold">$1B+</span>
+          <div class="cs-desc">Mental injury compensation claims — 5 years ahead of projections</div>
+          <div class="cs-src">Safe Work Australia / InCheq, 2025</div>
+        </div>
+        <div class="context-stat">
+          <span class="cs-num gold">$288K</span>
+          <div class="cs-desc">Average mental health claim cost — up from $146K in 2019–20</div>
+          <div class="cs-src">Safe Work Australia, 2024–25</div>
+        </div>
+        <div class="context-stat">
+          <span class="cs-num gold">38%</span>
+          <div class="cs-desc">Of all workers' comp costs are mental health claims — despite being 12% by volume</div>
+          <div class="cs-src">Safe Work Australia, 2024</div>
+        </div>
+      </div>
+    </div>
+    <div class="context-card">
+      <h4>📉 Engagement, Burnout &amp; Turnover</h4>
+      <div class="context-stat-row">
+        <div class="context-stat">
+          <span class="cs-num blue">21%</span>
+          <div class="cs-desc">Global employee engagement rate in 2024 — down year-on-year</div>
+          <div class="cs-src">Gallup, State of the Global Workplace 2024</div>
+        </div>
+        <div class="context-stat">
+          <span class="cs-num blue">52%</span>
+          <div class="cs-desc">Of employees globally reported feeling burned out in 2024</div>
+          <div class="cs-src">Gallup / Teamout, 2024</div>
+        </div>
+        <div class="context-stat">
+          <span class="cs-num blue">42%</span>
+          <div class="cs-desc">Of all employee turnover is preventable with better visibility and management action</div>
+          <div class="cs-src">Gallup, 2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL 1: WELLBEING & ENGAGEMENT -->
+  <div class="section-label">Pillar 1 — Research &amp; Evidence</div>
+  <div class="panel">
+    <div class="panel-accent blue-accent"></div>
+    <div class="panel-top">
+      <div class="panel-icon bi">🧠</div>
+      <div class="panel-title-block">
+        <h3>Wellbeing &amp; Engagement</h3>
+        <p>Burnout, presenteeism, and the domino effect of regrettable departures are among the most preventable costs organisations face. Visibility is the precondition for action.</p>
+      </div>
+      <div class="panel-roi-badge broi">
+        <span class="prb-num">21×</span>
+        <span class="prb-sub">platform ROI</span>
+      </div>
+    </div>
+    <div class="ev-grid">
+      <div class="ev-card">
+        <div class="ev-num b">41%</div>
+        <div class="ev-desc">of workers globally feel "a lot of stress" daily — the foundational driver of disengagement and burnout.</div>
+        <div class="ev-src">Gallup, State of the Global Workplace 2024</div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-num b">63%</div>
+        <div class="ev-desc">more likely to take a sick day when burned out. 23% more likely to visit an emergency room — direct cost to the business.</div>
+        <div class="ev-src">Gallup research synthesis</div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-num b">18–20%</div>
+        <div class="ev-desc">lower productivity recorded in high-burnout teams, alongside measurably reduced discretionary effort and innovation.</div>
+        <div class="ev-src">Multiple research sources, 2024</div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-num go">$1.5T</div>
+        <div class="ev-desc">Annual cost of presenteeism — showing up but underperforming — to the US economy alone. Australian proportional cost: tens of billions.</div>
+        <div class="ev-src">Wellhub, 2024</div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-num b">42%</div>
+        <div class="ev-desc">of employee turnover is preventable. Half of all departures could be avoided with better people visibility and earlier intervention.</div>
+        <div class="ev-src">Gallup, 2025</div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-num go">3–4×</div>
+        <div class="ev-desc">salary: the true replacement cost of a departing employee when recruitment, onboarding, lost knowledge, and team disruption are included.</div>
+        <div class="ev-src">Gallup / Foremind.com.au, 2024</div>
+      </div>
+    </div>
+    <div class="insight bi-insight">
+      <strong>The domino effect:</strong> Research consistently shows that when valued colleagues leave, remaining team members reassess their own commitment — creating cycles of attrition that are far harder to reverse once underway. Everperform surfaces these early warning signals before the cycle begins. <em>(Work Institute / Gallup)</em>
+    </div>
+  </div>
+
+  <!-- PANEL 2: PERFORMANCE UPLIFT -->
+  <div class="section-label">Pillar 2 — Research &amp; Evidence</div>
+  <div class="panel">
+    <div class="panel-accent green-accent"></div>
+    <div class="panel-top">
+      <div class="panel-icon gi">📈</div>
+      <div class="panel-title-block">
+        <h3>Performance Uplift</h3>
+        <p>Sustainable productivity comes from understanding the person behind the output — their capacity, their load, their motivation, and their moment. Everperform makes that visible in real time.</p>
+      </div>
+      <div class="panel-roi-badge groi">
+        <span class="prb-num">19×</span>
+        <span class="prb-sub">platform ROI</span>
+      </div>
+    </div>
+    <div class="ev-grid">
+      <div class="ev-card">
+        <div class="ev-num g">23%</div>
+        <div class="ev-desc">higher profitability in organisations that adopt data-driven performance strategies versus those that rely on gut feel or annual reviews.</div>
+        <div class="ev-src">Industry research synthesis, 2024</div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-num g">Only 45%</div>
+        <div class="ev-desc">of organisations use consistent performance tools across their business — the majority can't benchmark, compare, or act equitably.</div>
+        <div class="ev-src">HBR Analytic Services / Quantum Workplace, 2024</div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-num g">40%</div>
+        <div class="ev-desc">of managers say they lack the data to understand what motivates their people — so performance conversations stay reactive rather than proactive.</div>
+        <div class="ev-src">HBR Analytic Services, 2024</div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-num g">68.9%</div>
+        <div class="ev-desc">Average billable utilisation in professional services, 2024 — down from 73.2% in 2021. Each point lost represents significant foregone revenue.</div>
+        <div class="ev-src">Deltek Professional Services Benchmarks, 2025</div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-num g">73.4%</div>
+        <div class="ev-desc">On-time project delivery in 2024, down from 80.2% in 2021 — linked to poor capacity visibility and wellbeing-driven productivity variation.</div>
+        <div class="ev-src">SPI Research Benchmark, 2025</div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-num g">13×</div>
+        <div class="ev-desc">ROI demonstrated by workforce management software — saving $14M+ over three years in independent modelling of organisations at scale.</div>
+        <div class="ev-src">Legion.co Workforce ROI Research, 2024</div>
+      </div>
+    </div>
+    <div class="insight gi-insight">
+      <strong>The time-billing superpower:</strong> For law, accounting, consulting, and engineering firms where time is tracked to six-minute increments, Everperform's integration of productivity data, leave, availability, and wellbeing signals creates an unmatched view of sustainable productive capacity — enabling smarter allocation and protecting revenue without burning out the people who generate it.
+    </div>
+  </div>
+
+  <!-- PANEL 3: PSYCHOSOCIAL SAFETY & COMPLIANCE -->
+  <div class="section-label">Pillar 3 — Research &amp; Evidence</div>
+  <div class="panel">
+    <div class="panel-accent purple-accent"></div>
+    <div class="panel-top">
+      <div class="panel-icon pi">🛡️</div>
+      <div class="panel-title-block">
+        <h3>Psychosocial Safety &amp; Compliance</h3>
+        <p>Every Australian employer now has proactive legal duties to identify and manage psychosocial hazards at work. The cost of failing — in human, financial, and legal terms — has never been higher.</p>
+      </div>
+      <div class="panel-roi-badge proi">
+        <span class="prb-num" style="font-size:17px; line-height:1.35;">Risk<br>Mitigated</span>
+        <span class="prb-sub">people-first compliance</span>
+      </div>
+    </div>
+    <div class="ev-grid">
+      <div class="ev-card">
+        <div class="ev-num p">17,600</div>
+        <div class="ev-desc">Psychological injury compensation claims lodged in Australia in 2023–24, representing 12% of claims and 38% of all costs.</div>
+        <div class="ev-src">Safe Work Australia, 2024</div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-num p">5× more</div>
+        <div class="ev-desc">Mental health claims cost up to 5× more than physical injury claims, and result in significantly longer periods away from work.</div>
+        <div class="ev-src">Scratchie.com.au / Safe Work Australia</div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-num p">40%</div>
+        <div class="ev-desc">of workers with psychological injuries remain separated from their workplace after one year — compared to the majority of physical injury claimants who return within 13 weeks.</div>
+        <div class="ev-src">Safe Work Australia</div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-num p">All States</div>
+        <div class="ev-desc">Updated psychosocial hazard WHS regulations now require all Australian employers to proactively identify and control risks like overwork, role conflict, and poor relationships.</div>
+        <div class="ev-src">Safe Work Australia / Lexology, 2024</div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-num p">Aug 2024</div>
+        <div class="ev-desc">Right to Disconnect laws. Employers must manage out-of-hours expectations, workload boundaries, and availability — with documented, consistent approaches.</div>
+        <div class="ev-src">Fair Work Act 2024</div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-num p">Growing</div>
+        <div class="ev-desc">Regulator enforcement of psychosocial hazard obligations is increasing — with Safe Work Australia and state regulators actively reviewing employer systems and records.</div>
+        <div class="ev-src">Safe Work Australia / Lexology, 2025</div>
+      </div>
+    </div>
+    <div class="insight pi-insight">
+      Everperform's continuous monitoring of wellbeing signals — combined with structured records of management check-ins, support interventions, and workload adjustments — creates the documented evidence of proactive duty of care that regulators, insurers, and legal counsel need to see. <strong>Prevention is always cheaper than consequence.</strong>
+    </div>
+  </div>
+
+  <!-- PANEL 4: REPUTATION -->
+  <div class="section-label">Pillar 4 — Research &amp; Evidence</div>
+  <div class="panel">
+    <div class="panel-accent navy-accent"></div>
+    <div class="panel-top">
+      <div class="panel-icon ni">🏆</div>
+      <div class="panel-title-block">
+        <h3>Reputation Protection</h3>
+        <p>How an organisation treats its people is increasingly visible — to prospective employees, clients, procurement panels, investors, and the public. Getting it right is now a competitive advantage.</p>
+      </div>
+      <div class="panel-roi-badge nroi">
+        <span class="prb-num" style="font-size:17px; line-height:1.35;">Protect<br>Opportunity</span>
+        <span class="prb-sub">can't be recovered once lost</span>
+      </div>
+    </div>
+    <div class="ev-grid">
+      <div class="ev-card">
+        <div class="ev-num" style="color:var(--navy);">55%</div>
+        <div class="ev-desc">of companies rank reputation as a top-5 organisational risk. 26% place it in their top 3 — above many traditional business risks.</div>
+        <div class="ev-src">WTW, Counting the True Cost of Reputation Risk, 2023</div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-num" style="color:var(--navy);">95%</div>
+        <div class="ev-desc">of companies have allocated specific budget to managing reputational damage — reflecting how central this is to board-level risk strategy.</div>
+        <div class="ev-src">WTW, 2023</div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-num" style="color:var(--navy);">Proven</div>
+        <div class="ev-desc">Research confirms that strong ESG governance performance — particularly how people are managed — measurably reduces reputational damage from adverse events.</div>
+        <div class="ev-src">Financial Review / Wiley, 2025</div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-num" style="color:var(--navy);">$7.5M+</div>
+        <div class="ev-desc">Government construction contracts now require demonstrable ESG compliance, including people governance (from July 2024). ICT and professional services from July 2025.</div>
+        <div class="ev-src">Dept of Finance, Sustainable Procurement Policy</div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-num" style="color:var(--navy);">Jan 2025</div>
+        <div class="ev-desc">Mandatory sustainability reporting for large Australian companies commenced, with people and culture disclosures part of the required framework.</div>
+        <div class="ev-src">Guthrie Legal / K&amp;L Gates, 2024</div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-num" style="color:var(--navy);">Defence &amp; Gov</div>
+        <div class="ev-desc">Security clearances, government panel approvals, and large commercial tenders increasingly assess leadership conduct, workplace culture, and people governance practices.</div>
+        <div class="ev-src">Felix.net / Clayton Utz, 2025</div>
+      </div>
+    </div>
+    <div class="insight ni-insight">
+      Everperform provides the structured, auditable evidence of proactive people leadership — wellbeing monitoring, performance engagement, psychosocial risk management, leadership accountability — that procurement assessors, investors, and strategic partners now look for as standard. <strong>This is not just risk avoidance. It is a competitive differentiator.</strong>
+    </div>
+  </div>
+
+  <!-- HOW THE PILLARS CONNECT -->
+  <div class="connect-block">
+    <h3>How the Pillars Reinforce Each Other</h3>
+    <div class="connect-grid">
+      <div class="connect-card">
+        <span class="arrow">🔗</span>
+        <p><strong style="color:rgba(255,255,255,0.95);">Wellbeing drives Performance.</strong> Employees who are psychologically safe and engaged consistently outperform those who aren't. Addressing wellbeing first protects productive capacity at the source.</p>
+      </div>
+      <div class="connect-card">
+        <span class="arrow">🔗</span>
+        <p><strong style="color:rgba(255,255,255,0.95);">Performance data flags People Risk.</strong> Sustained decline in output — especially when combined with attendance and workload signals — is often the earliest detectable sign of a psychosocial hazard emerging.</p>
+      </div>
+      <div class="connect-card">
+        <span class="arrow">🔗</span>
+        <p><strong style="color:rgba(255,255,255,0.95);">Safety compliance protects Reputation.</strong> Organisations that proactively manage psychosocial risk and document their interventions are more resilient to adverse events — and more trusted by clients, partners, and regulators.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- THOUGHT LEADERS / SOURCES -->
+  <div class="section-label">Research Authorities</div>
+  <div class="leaders-grid">
+    <div class="leader-card">
+      <div class="leader-name">Gallup</div>
+      <div class="leader-role">State of the Global Workplace — the definitive annual benchmark on engagement, burnout, and performance</div>
+    </div>
+    <div class="leader-card gt">
+      <div class="leader-name">Safe Work Australia</div>
+      <div class="leader-role">Official data on psychological injury claims, WHS obligations, and psychosocial hazard regulation</div>
+    </div>
+    <div class="leader-card pt">
+      <div class="leader-name">Harvard Business Review</div>
+      <div class="leader-role">HBR Analytic Services research on performance management ROI, data gaps, and engagement outcomes</div>
+    </div>
+    <div class="leader-card nt">
+      <div class="leader-name">Gartner</div>
+      <div class="leader-role">HR technology research, workforce analytics market sizing, and people platform business value</div>
+    </div>
+    <div class="leader-card">
+      <div class="leader-name">Deltek / SPI Research</div>
+      <div class="leader-role">Annual benchmarks on utilisation, productivity, and delivery performance in professional services</div>
+    </div>
+    <div class="leader-card gt">
+      <div class="leader-name">WTW</div>
+      <div class="leader-role">Quantification of reputational risk, ESG risk management, and the financial cost of people governance failures</div>
+    </div>
+    <div class="leader-card pt">
+      <div class="leader-name">K&amp;L Gates / Guthrie Legal</div>
+      <div class="leader-role">Australian ESG regulatory developments and evolving psychosocial compliance requirements</div>
+    </div>
+    <div class="leader-card nt">
+      <div class="leader-name">Dept of Finance (AU)</div>
+      <div class="leader-role">Federal sustainable procurement policy, contract requirements, and government supplier standards</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-band">
+    <div class="cta-text">
+      <h2>The organisations that lead don't just work their people harder. They understand them better.</h2>
+      <p>Everperform provides the intelligence, the evidence, and the integrated platform to sustainably optimise performance, protect wellbeing, manage psychosocial risk, and strengthen organisational reputation — all in one place.</p>
+    </div>
+    <a class="cta-btn" href="https://everperform.com">everperform.com →</a>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p><strong>Everperform</strong> &nbsp;·&nbsp; Sustainable Performance. Real Returns. &nbsp;·&nbsp; March 2026</p>
+    <p>Research sourced from: Gallup (2024–25) &nbsp;·&nbsp; Safe Work Australia (2024–25) &nbsp;·&nbsp; Harvard Business Review Analytic Services (2024) &nbsp;·&nbsp; Deltek / SPI Research (2025) &nbsp;·&nbsp; WTW (2023) &nbsp;·&nbsp; K&amp;L Gates / Guthrie Legal (2024) &nbsp;·&nbsp; Australian Department of Finance (2024) &nbsp;·&nbsp; InCheq (2025) &nbsp;·&nbsp; Wellhub (2024) &nbsp;·&nbsp; Teamout (2025)</p>
+  </div>
+
+</div>
+</body>
+</html>

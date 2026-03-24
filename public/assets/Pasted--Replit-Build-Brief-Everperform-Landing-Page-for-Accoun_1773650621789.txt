@@ -1,0 +1,302 @@
+# Replit Build Brief: Everperform Landing Page for Accounting Firms
+
+## Route: `/offer/PSHaccounting/`
+
+---
+
+## Overview
+
+Build a high-converting landing page targeting Australian accounting firms. The page promotes Everperform — a platform that unifies psychosocial safety (PSH) compliance, employee wellbeing, and sustainable performance in one system. The page should feel authoritative, modern, and conversion-focused — not salesy.
+
+The core narrative: Australia's new psychosocial safety laws now apply to every employer, including accounting firms. Everperform is the fastest path to compliance — and the platform delivers massive ROI beyond compliance through productivity gains, burnout prevention, and talent retention.
+
+---
+
+## Design Direction
+
+- **Match the look and feel of https://everperform.com** — pull brand colours, fonts, and visual tone from the live site
+- Clean, modern SaaS aesthetic with generous whitespace
+- Professional but warm — this is for senior partners and HR leaders at accounting firms
+- Use subtle gradients, cards, and section dividers to create visual rhythm
+- Mobile-first responsive design
+- Smooth scroll behaviour between sections
+- No stock photography — use icons, data visualisations, and clean typography instead
+- Stats/numbers should be large, bold, and visually prominent (animated count-up on scroll is a nice touch)
+
+---
+
+## Page Structure & Content
+
+### Section 1: Hero
+
+**Layout:** Full-width hero with headline left, lead capture form right (on desktop). On mobile, headline stacks above form.
+
+**Headline:**
+```
+Compliance, Wellbeing & Performance.
+One Platform. Sorted.
+```
+
+**Subheadline:**
+```
+Australia's new psychosocial safety laws apply to every employer — including yours.
+Everperform gives accounting firms the fastest path to compliance, while unlocking
+the productivity and retention gains that actually move the bottom line.
+```
+
+**CTA context line above form:**
+```
+Get your free PSH risk assessment — no obligation
+```
+
+**Form fields:**
+- First name (required)
+- Work email (required)
+- Submit button: **"Get My Free Assessment →"**
+
+**Small print below form:**
+```
+Free 17-factor PSH risk assessment and risk register included.
+New customers also qualify for a discounted first 12-month subscription.
+```
+
+---
+
+### Section 2: The Problem (Why This Matters Now)
+
+**Section headline:**
+```
+Your Clients Are Compliant. Are You?
+```
+
+**Body copy (render as 2-3 short paragraphs, not bullet points):**
+```
+Australia's national psychosocial safety regulations now require every employer to
+identify, assess, and control psychosocial hazards in the workplace. The obligations
+are clear, the penalties are significant, and accounting firms — with their high-pressure
+deadlines, long hours, and seasonal workload spikes — sit squarely in the high-risk category.
+
+Most accounting firms we speak to advise their clients on compliance every day, but
+haven't started on their own PSH obligations. The gap between knowing what's required
+and actually doing it is where the risk lives — regulatory, reputational, and in the
+talent you're quietly losing.
+
+This isn't just about avoiding fines. Burnout, presenteeism, and regrettable departures
+are costing Australian accounting firms millions in lost productivity and replacement costs
+every year. The firms that act first will have a measurable advantage — in compliance,
+culture, and commercial performance.
+```
+
+---
+
+### Section 3: The Everperform Difference (Unique Value Proposition)
+
+**Section headline:**
+```
+See What Other Platforms Can't Show You
+```
+
+**Body copy:**
+```
+Most compliance tools tick a box. Most wellbeing tools measure sentiment. Everperform
+does something neither can do alone — it shows you the relationship between how your
+people are performing and how they're actually doing.
+```
+
+**Three insight cards (use icons + short descriptions, laid out in a 3-column grid on desktop):**
+
+**Card 1 — Icon: Warning/Alert triangle**
+```
+Title: High Performers at Risk
+Description: Identify your top performers who are struggling to sustain their
+outputs — before they burn out and leave. Catch the warning signs weeks earlier
+than traditional methods.
+```
+
+**Card 2 — Icon: Chart/wave with peak**
+```
+Title: Peak Period Impact
+Description: See exactly how tax time, audit season, and major projects are
+impacting your team's wellbeing and capacity — in real time, not in hindsight.
+```
+
+**Card 3 — Icon: Target/compass**
+```
+Title: Underperformers Who Need Guidance
+Description: Spot team members who feel fine but aren't hitting targets — so
+you can coach them before the gap becomes a performance issue.
+```
+
+**Below the cards, a standout quote/callout box:**
+```
+"This unique lens has enabled major accounting firms to find millions of dollars
+worth of hidden productivity and profitability — all whilst ensuring the wellbeing
+and retention of their people."
+```
+
+---
+
+### Section 4: The Results (Stats Grid)
+
+**Section headline:**
+```
+The Numbers Behind the Platform
+```
+
+**Subheadline:**
+```
+Real outcomes from real organisations. Not projections — proof.
+```
+
+**Stats grid — 2 rows of 4 cards each. Each card has a large number, a label, and a one-line descriptor. Use animated count-up on scroll.**
+
+Row 1:
+| Stat | Label | Descriptor |
+|------|-------|-----------|
+| 9–19x | ROI (Productivity) | Conservative to accounting methodology |
+| 23% | Productivity Gain | Average across clients |
+| ~40% | Less Regrettable Losses | Retention improvement |
+| 25% | Reduced Absenteeism | Attendance improvement |
+
+Row 2:
+| Stat | Label | Descriptor |
+|------|-------|-----------|
+| 30% | Reduced Presenteeism | Performance recovery |
+| 41% | Burnout Prevention | Early detection |
+| 100% | PSH Compliance Ready | Psychosocial safety |
+| 3 Weeks | Earlier Risk Detection | Enabling intervention |
+
+**Below the grid, a contextual callout:**
+```
+19x return on productivity alone — that's before you factor in the cost savings
+from reduced burnout, fewer regrettable departures, lower absenteeism, and recovered
+presenteeism. For a mid-size accounting firm, the impact runs into the millions.
+```
+
+---
+
+### Section 5: How It Works (3-Step Process)
+
+**Section headline:**
+```
+From Compliance Gap to High-Performance Culture in Three Steps
+```
+
+**Step 1:**
+```
+Number: 01
+Title: Assess
+Description: We run a comprehensive 17-factor PSH risk assessment across your
+firm — free of charge. You receive a full risk register and detailed report
+identifying your specific psychosocial hazards and priority areas.
+```
+
+**Step 2:**
+```
+Number: 02
+Title: Activate
+Description: Onboard your team onto the Everperform platform. Compliance monitoring,
+wellbeing tracking, and performance insights are unified in one dashboard — giving
+leaders real-time visibility into the health and productivity of their teams.
+```
+
+**Step 3:**
+```
+Number: 03
+Title: Accelerate
+Description: Move beyond compliance to a genuinely high-performing, sustainable culture.
+Identify risks earlier, intervene faster, retain your best people, and unlock the
+productivity gains that transform your bottom line.
+```
+
+---
+
+### Section 6: The Offer (Limited Time)
+
+**Section headline:**
+```
+Launch Offer for Accounting Firms
+```
+
+**Two offer cards side by side:**
+
+**Card 1 — "Free" badge**
+```
+Title: PSH Risk Assessment & Report
+Details:
+- Full 17-factor psychosocial hazard assessment
+- Complete risk register for your firm
+- Detailed report with prioritised recommendations
+- No obligation, no cost
+CTA Button: "Get Started Free →" (scrolls to hero form)
+```
+
+**Card 2 — "Limited" badge**
+```
+Title: First 12 Months — Discounted
+Details:
+- Full platform access: compliance, wellbeing & performance
+- Ongoing PSH compliance monitoring & reporting
+- Burnout prevention & early risk detection
+- Performance and productivity insights
+- Exclusive reduced pricing for new customers
+CTA Button: "Get Started Free →" (scrolls to hero form)
+```
+
+**Note: Do not display a specific price. The CTA on both cards should scroll up to the hero form.**
+
+---
+
+### Section 7: Final CTA (Closing Section)
+
+**Layout:** Centered text on a slightly contrasting background. Form repeated here for convenience.
+
+**Headline:**
+```
+The Firms That Move First Will Lead
+```
+
+**Subheadline:**
+```
+Psychosocial safety compliance is mandatory. The productivity and culture gains
+are a bonus. Start with a free assessment and see what Everperform can do for your firm.
+```
+
+**Repeated form (same fields as hero):**
+- First name
+- Work email
+- Submit button: **"Get My Free Assessment →"**
+
+---
+
+### Footer
+
+- Everperform logo
+- Links: Privacy Policy | Terms of Service | Contact
+- Copyright line: © 2026 Everperform. All rights reserved.
+- Small text: "Everperform acknowledges the Traditional Custodians of the lands on which we work."
+
+---
+
+## Technical Notes
+
+- **Route:** The page should be served at `/offer/PSHaccounting/`
+- **SEO:** Add appropriate meta title ("PSH Compliance for Accounting Firms | Everperform"), meta description, and Open Graph tags
+- **Form submission:** For now, wire the form to either (a) a simple email notification to simon.thomson@everperform.com, or (b) store submissions in a simple database/JSON file that can be viewed in Replit. Include a basic "Thank you — we'll be in touch within 24 hours" confirmation message after submit.
+- **Performance:** Optimise for fast load times — lazy load below-fold content, compress images, minimise JS
+- **Analytics:** Add a placeholder for Google Analytics / Google Tag Manager snippet in the head
+- **Favicon:** Pull from everperform.com or use a placeholder
+- **Scroll behaviour:** Smooth scroll for all anchor links. The CTA buttons in the offer section and closing section should scroll to the hero form.
+- **Animations:** Subtle fade-in on scroll for each section. Animated count-up for the stats numbers when they enter the viewport. Keep it professional — no bouncing or excessive motion.
+- **Accessibility:** Proper heading hierarchy (h1 → h2 → h3), alt text on all images/icons, sufficient colour contrast, keyboard-navigable form
+
+---
+
+## Content Tone
+
+- Authoritative but not aggressive
+- Direct and confident — no hedging language
+- Speak to senior partners and HR/people leaders at mid-to-large accounting firms
+- Use "your firm" and "your people" — make it personal
+- Avoid generic SaaS jargon ("leverage", "synergy", "ecosystem")
+- Let the numbers do the convincing — the copy frames them, doesn't oversell them

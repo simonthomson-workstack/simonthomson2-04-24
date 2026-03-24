@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study — Everperform</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ep-navy: #0f172a;
+    --ep-blue: #4B6BFB;
+    --ep-blue-light: #6b83fc;
+    --ep-green: #10b981;
+    --ep-green-bg: #d1fae5;
+    --ep-purple: #8b5cf6;
+    --ep-purple-bg: #ede9fe;
+    --ep-amber: #f59e0b;
+    --ep-amber-bg: #fef3c7;
+    --ep-red: #ef4444;
+    --ep-red-bg: #fee2e2;
+    --ep-gray-50: #f8fafc;
+    --ep-gray-100: #f1f5f9;
+    --ep-gray-200: #e2e8f0;
+    --ep-gray-400: #94a3b8;
+    --ep-gray-600: #475569;
+    --ep-gray-700: #334155;
+    --ep-gray-800: #1e293b;
+    --ep-white: #ffffff;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+font-family: ‘DM Sans’, sans-serif;
+background: var(–ep-white);
+color: var(–ep-navy);
+line-height: 1.6;
+}
+
+/* NAV */
+nav {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 0 48px;
+height: 64px;
+background: var(–ep-white);
+border-bottom: 1px solid var(–ep-gray-200);
+position: sticky;
+top: 0;
+z-index: 100;
+}
+
+.nav-logo {
+display: flex;
+align-items: center;
+gap: 10px;
+font-family: ‘Sora’, sans-serif;
+font-weight: 600;
+font-size: 15px;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+color: var(–ep-navy);
+text-decoration: none;
+}
+
+.nav-logo svg { width: 28px; height: 28px; }
+
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+
+.btn-demo {
+background: var(–ep-blue);
+color: var(–ep-white);
+border: none;
+padding: 9px 22px;
+border-radius: 999px;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 14px;
+font-weight: 500;
+cursor: pointer;
+text-decoration: none;
+}
+
+.btn-login {
+background: transparent;
+color: var(–ep-navy);
+border: 1px solid var(–ep-gray-200);
+padding: 9px 22px;
+border-radius: 999px;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 14px;
+font-weight: 500;
+cursor: pointer;
+text-decoration: none;
+}
+
+/* BREADCRUMB */
+.breadcrumb {
+padding: 14px 48px;
+display: flex;
+align-items: center;
+gap: 8px;
+font-size: 13.5px;
+color: var(–ep-gray-400);
+border-bottom: 1px solid var(–ep-gray-200);
+}
+
+.breadcrumb a { color: var(–ep-gray-400); text-decoration: none; }
+.breadcrumb span { color: var(–ep-navy); font-weight: 500; }
+
+/* HERO */
+.hero {
+padding: 72px 48px 56px;
+max-width: 900px;
+}
+
+.hero-eyebrow {
+font-family: ‘Sora’, sans-serif;
+font-size: 11px;
+font-weight: 600;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: var(–ep-blue);
+margin-bottom: 20px;
+}
+
+.hero h1 {
+font-family: ‘Sora’, sans-serif;
+font-size: clamp(36px, 5vw, 56px);
+font-weight: 800;
+line-height: 1.1;
+color: var(–ep-navy);
+margin-bottom: 24px;
+}
+
+.hero-sub {
+font-size: 18px;
+color: var(–ep-gray-600);
+line-height: 1.65;
+max-width: 700px;
+margin-bottom: 36px;
+}
+
+.hero-tags {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+}
+
+.tag {
+padding: 5px 14px;
+border-radius: 999px;
+font-size: 12.5px;
+font-weight: 500;
+}
+
+.tag-blue { background: #eff3ff; color: var(–ep-blue); }
+.tag-green { background: var(–ep-green-bg); color: #059669; }
+.tag-purple { background: var(–ep-purple-bg); color: var(–ep-purple); }
+
+/* DIVIDER */
+.section-divider {
+height: 1px;
+background: var(–ep-gray-200);
+margin: 0 48px;
+}
+
+/* IMPACT STATS BAR */
+.impact-bar {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+border-top: 1px solid var(–ep-gray-200);
+border-bottom: 1px solid var(–ep-gray-200);
+}
+
+.impact-stat {
+padding: 36px 40px;
+border-right: 1px solid var(–ep-gray-200);
+}
+.impact-stat:last-child { border-right: none; }
+
+.impact-number {
+font-family: ‘Sora’, sans-serif;
+font-size: 40px;
+font-weight: 800;
+color: var(–ep-navy);
+line-height: 1;
+margin-bottom: 6px;
+}
+
+.impact-number span { color: var(–ep-blue); }
+
+.impact-label {
+font-size: 13.5px;
+color: var(–ep-gray-600);
+line-height: 1.4;
+}
+
+/* SECTIONS */
+.section {
+padding: 64px 48px;
+max-width: 1100px;
+}
+
+.section-title {
+font-family: ‘Sora’, sans-serif;
+font-size: 28px;
+font-weight: 700;
+color: var(–ep-navy);
+margin-bottom: 8px;
+}
+
+.section-intro {
+font-size: 16px;
+color: var(–ep-gray-600);
+max-width: 680px;
+margin-bottom: 40px;
+line-height: 1.7;
+}
+
+/* CARDS GRID */
+.cards-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 16px;
+}
+
+.card {
+background: var(–ep-gray-50);
+border: 1px solid var(–ep-gray-200);
+border-radius: 16px;
+padding: 28px;
+}
+
+.card-icon {
+width: 40px;
+height: 40px;
+border-radius: 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+margin-bottom: 16px;
+font-size: 18px;
+}
+
+.card-icon-green { background: var(–ep-green-bg); }
+.card-icon-blue { background: #eff3ff; }
+.card-icon-purple { background: var(–ep-purple-bg); }
+.card-icon-amber { background: var(–ep-amber-bg); }
+
+.card h3 {
+font-family: ‘Sora’, sans-serif;
+font-size: 15px;
+font-weight: 600;
+color: var(–ep-navy);
+margin-bottom: 10px;
+}
+
+.card p {
+font-size: 14px;
+color: var(–ep-gray-600);
+line-height: 1.6;
+}
+
+/* PROOF OF IMPACT */
+.proof-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 20px;
+margin-bottom: 32px;
+}
+
+.proof-card {
+background: var(–ep-white);
+border: 1px solid var(–ep-gray-200);
+border-radius: 16px;
+padding: 32px;
+}
+
+.proof-badge {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+padding: 5px 12px;
+border-radius: 999px;
+font-size: 12.5px;
+font-weight: 600;
+margin-bottom: 20px;
+}
+
+.badge-green { background: var(–ep-green-bg); color: #059669; }
+.badge-blue { background: #eff3ff; color: var(–ep-blue); }
+.badge-purple { background: var(–ep-purple-bg); color: var(–ep-purple); }
+
+.proof-sub {
+font-size: 13px;
+color: var(–ep-gray-400);
+margin-bottom: 20px;
+}
+
+.proof-item {
+display: flex;
+align-items: flex-start;
+gap: 10px;
+margin-bottom: 12px;
+font-size: 14.5px;
+color: var(–ep-gray-700);
+line-height: 1.45;
+}
+
+.proof-check {
+width: 20px;
+height: 20px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+margin-top: 1px;
+}
+
+.check-green { background: var(–ep-green-bg); color: #059669; }
+.check-blue { background: #eff3ff; color: var(–ep-blue); }
+
+/* HAZARD FINDINGS */
+.hazard-list {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 16px;
+}
+
+.hazard-item {
+display: flex;
+align-items: center;
+gap: 16px;
+background: var(–ep-white);
+border: 1px solid var(–ep-gray-200);
+border-radius: 12px;
+padding: 18px 20px;
+}
+
+.hazard-score {
+font-family: ‘Sora’, sans-serif;
+font-size: 22px;
+font-weight: 700;
+min-width: 52px;
+text-align: center;
+}
+
+.score-amber { color: var(–ep-amber); }
+.score-red { color: var(–ep-red); }
+.score-green { color: var(–ep-green); }
+
+.hazard-meta h4 {
+font-size: 14px;
+font-weight: 600;
+color: var(–ep-navy);
+margin-bottom: 3px;
+}
+
+.hazard-meta p {
+font-size: 12.5px;
+color: var(–ep-gray-400);
+}
+
+.risk-pill {
+margin-left: auto;
+padding: 3px 10px;
+border-radius: 999px;
+font-size: 11.5px;
+font-weight: 600;
+white-space: nowrap;
+}
+
+.risk-elevated { background: #fef9c3; color: #92400e; }
+.risk-critical { background: var(–ep-red-bg); color: #b91c1c; }
+.risk-healthy { background: var(–ep-green-bg); color: #065f46; }
+
+/* METHODOLOGY COMPARISON */
+.compare-table {
+width: 100%;
+border: 1px solid var(–ep-gray-200);
+border-radius: 16px;
+overflow: hidden;
+}
+
+.compare-table th {
+padding: 16px 24px;
+text-align: left;
+font-family: ‘Sora’, sans-serif;
+font-size: 13px;
+font-weight: 600;
+background: var(–ep-gray-50);
+border-bottom: 1px solid var(–ep-gray-200);
+}
+
+.compare-table td {
+padding: 14px 24px;
+font-size: 13.5px;
+border-bottom: 1px solid var(–ep-gray-100);
+vertical-align: top;
+line-height: 1.5;
+}
+
+.compare-table tr:last-child td { border-bottom: none; }
+
+.compare-table td:first-child { color: var(–ep-gray-700); font-weight: 500; }
+.compare-table td:nth-child(2) { color: var(–ep-gray-400); }
+.compare-table td:nth-child(3) { color: #059669; font-weight: 500; }
+
+/* QUOTE BLOCK */
+.quote-block {
+background: linear-gradient(135deg, #eff3ff 0%, #f5f3ff 100%);
+border-left: 4px solid var(–ep-blue);
+border-radius: 0 16px 16px 0;
+padding: 32px 36px;
+margin: 40px 0;
+}
+
+.quote-block p {
+font-size: 17px;
+font-style: italic;
+color: var(–ep-gray-700);
+line-height: 1.7;
+margin-bottom: 16px;
+}
+
+.quote-source {
+font-size: 13px;
+font-weight: 600;
+color: var(–ep-blue);
+}
+
+/* OUTCOME TIMELINE */
+.timeline {
+position: relative;
+padding-left: 28px;
+}
+
+.timeline::before {
+content: ‘’;
+position: absolute;
+left: 7px;
+top: 8px;
+bottom: 0;
+width: 2px;
+background: var(–ep-gray-200);
+}
+
+.timeline-item {
+position: relative;
+padding-bottom: 32px;
+}
+
+.timeline-dot {
+position: absolute;
+left: -24px;
+top: 4px;
+width: 16px;
+height: 16px;
+border-radius: 50%;
+border: 2px solid var(–ep-white);
+box-shadow: 0 0 0 2px var(–ep-gray-200);
+}
+
+.dot-blue { background: var(–ep-blue); box-shadow: 0 0 0 3px #dbeafe; }
+.dot-green { background: var(–ep-green); box-shadow: 0 0 0 3px var(–ep-green-bg); }
+.dot-purple { background: var(–ep-purple); box-shadow: 0 0 0 3px #ede9fe; }
+.dot-amber { background: var(–ep-amber); box-shadow: 0 0 0 3px var(–ep-amber-bg); }
+
+.timeline-label {
+font-size: 11.5px;
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: 0.1em;
+color: var(–ep-gray-400);
+margin-bottom: 4px;
+}
+
+.timeline-title {
+font-family: ‘Sora’, sans-serif;
+font-size: 15px;
+font-weight: 600;
+color: var(–ep-navy);
+margin-bottom: 6px;
+}
+
+.timeline-body {
+font-size: 14px;
+color: var(–ep-gray-600);
+line-height: 1.6;
+max-width: 620px;
+}
+
+/* CTA */
+.cta-section {
+background: var(–ep-navy);
+padding: 72px 48px;
+text-align: center;
+}
+
+.cta-section h2 {
+font-family: ‘Sora’, sans-serif;
+font-size: 34px;
+font-weight: 800;
+color: var(–ep-white);
+margin-bottom: 16px;
+}
+
+.cta-section p {
+font-size: 16px;
+color: #94a3b8;
+max-width: 520px;
+margin: 0 auto 36px;
+}
+
+.cta-section .btn-demo {
+font-size: 15px;
+padding: 13px 32px;
+font-weight: 600;
+}
+
+/* FOOTER */
+footer {
+padding: 24px 48px;
+border-top: 1px solid var(–ep-gray-200);
+display: flex;
+align-items: center;
+justify-content: space-between;
+font-size: 13px;
+color: var(–ep-gray-400);
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.animate { animation: fadeUp 0.5s ease both; }
+
+.a1 { animation-delay: 0.05s; }
+.a2 { animation-delay: 0.15s; }
+.a3 { animation-delay: 0.25s; }
+.a4 { animation-delay: 0.35s; }
+
+@media (max-width: 900px) {
+nav, .breadcrumb, .hero, .section { padding-left: 24px; padding-right: 24px; }
+.cards-grid, .proof-grid, .hazard-list { grid-template-columns: 1fr; }
+.impact-bar { grid-template-columns: repeat(2, 1fr); }
+.impact-stat:nth-child(2) { border-right: none; }
+footer { flex-direction: column; gap: 8px; text-align: center; }
+.cta-section { padding: 48px 24px; }
+.section-divider { margin: 0 24px; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAV -->
+
+<nav>
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="16" cy="16" r="14" stroke="#4B6BFB" stroke-width="2.5" fill="none"/>
+      <circle cx="16" cy="16" r="8" stroke="#8b5cf6" stroke-width="2.5" fill="none"/>
+      <circle cx="16" cy="16" r="3" fill="#4B6BFB"/>
+    </svg>
+    Everperform
+  </a>
+  <div class="nav-actions">
+    <a href="#" class="btn-login">Login</a>
+    <a href="#" class="btn-demo">Get a Demo</a>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+
+<div class="breadcrumb">
+  <a href="#">Case Studies</a>
+  <span style="color:#e2e8f0">/</span>
+  <span>Australian Product Design &amp; Manufacturing Company</span>
+</div>
+
+<!-- HERO -->
+
+<div class="hero animate a1">
+  <div class="hero-eyebrow">Consulting Partner Case Study · Psychosocial Safety</div>
+  <h1>From risk exposure to<br>targeted action in weeks.</h1>
+  <p class="hero-sub">
+    How a trusted consulting partner used Everperform to deliver a complete, organisation-wide psychosocial safety assessment for an Australian household-name product design, manufacturing and distribution company — producing individual-level insights, prioritised action plans, and a compliance-ready roadmap in a single assessment cycle.
+  </p>
+  <div class="hero-tags">
+    <span class="tag tag-blue">189 Employees · 5 States</span>
+    <span class="tag tag-green">SafeWork Australia Aligned</span>
+    <span class="tag tag-purple">Named-Response Methodology</span>
+    <span class="tag tag-blue">16 Hazard Dimensions</span>
+  </div>
+</div>
+
+<!-- IMPACT BAR -->
+
+<div class="impact-bar animate a2">
+  <div class="impact-stat">
+    <div class="impact-number"><span>75%</span></div>
+    <div class="impact-label">Response rate across<br>all 5 state locations</div>
+  </div>
+  <div class="impact-stat">
+    <div class="impact-number"><span>32</span></div>
+    <div class="impact-label">Individuals identified<br>at elevated or at-risk level</div>
+  </div>
+  <div class="impact-stat">
+    <div class="impact-number"><span>16</span></div>
+    <div class="impact-label">Psychosocial hazard<br>dimensions assessed</div>
+  </div>
+  <div class="impact-stat">
+    <div class="impact-number"><span>P1</span></div>
+    <div class="impact-label">Prioritised actions<br>within 48 hours of delivery</div>
+  </div>
+</div>
+
+<!-- CHALLENGE -->
+
+<div class="section animate a3">
+  <div class="section-title">The challenge</div>
+  <p class="section-intro">
+    A national product design, manufacturing and distribution organisation with nearly 200 employees across five states needed to fulfil its obligations under the <em>Managing Psychosocial Hazards at Work Code of Practice (2024)</em>. Leadership needed more than a compliance tick-box — they needed to understand exactly where risk sat, at the individual and team level, and what to do about it immediately.
+  </p>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-icon card-icon-green">⚠️</div>
+      <h3>Compliance obligation</h3>
+      <p>Growing regulatory requirements under SafeWork Australia and ComCare demanded a structured, defensible assessment aligned to the 17 recognised psychosocial hazard categories.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon card-icon-blue">🎯</div>
+      <h3>Actionable intelligence</h3>
+      <p>Traditional anonymous surveys couldn't identify who was at risk or where. The organisation needed individual-level data to enable targeted, not generic, intervention.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon card-icon-purple">🏢</div>
+      <h3>Multi-site complexity</h3>
+      <p>With operations spanning VIC, QLD, NSW, SA and WA — each with different risk profiles — the assessment needed to surface state-level and division-level variation, not just averages.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- THE APPROACH -->
+
+<div class="section">
+  <div class="section-title">The approach</div>
+  <p class="section-intro">
+    The consulting partner deployed the Everperform Wellness &amp; Safety Pulse across the full organisation via email and SMS. Within a single assessment cycle, the platform produced a complete picture of psychosocial risk — from organisational averages down to named individual signals — enabling the partner to deliver a board-ready report, a prioritised action register, and a compliance framework in one integrated engagement.
+  </p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot dot-blue"></div>
+      <div class="timeline-label">Step 1 — Deploy</div>
+      <div class="timeline-title">Organisation-wide survey deployment</div>
+      <div class="timeline-body">39 validated questions across 16 psychosocial hazard dimensions, delivered by email and SMS to all 189 employees. Scored on a 0–100 scale, aligned to the Job Demands–Resources (JDR) model and SafeWork Australia hazard categories.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot dot-green"></div>
+      <div class="timeline-label">Step 2 — Identify</div>
+      <div class="timeline-title">Real-time risk scoring at every level</div>
+      <div class="timeline-body">Individual, division, location and seniority-level scores generated automatically. Named-response methodology enabled identification of 5 critical-tier individuals requiring immediate welfare outreach — invisible in any anonymous survey.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot dot-purple"></div>
+      <div class="timeline-label">Step 3 — Prioritise</div>
+      <div class="timeline-title">Tiered hazard criticality framework</div>
+      <div class="timeline-body">Hazards classified by harm type, latency and severity — distinguishing acute Tier 1 risks (bullying, trauma) from cumulative Tier 2 risks (change management, job demands) and amplifying Tier 3 factors. Priority actions assigned P1–P4 with named owners and 48-hour timelines.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot dot-amber"></div>
+      <div class="timeline-label">Step 4 — Act</div>
+      <div class="timeline-title">Structured action plans, not just findings</div>
+      <div class="timeline-body">Division-by-division and location-by-location action plans, individual-level P1 welfare registers, and a human capital risk analysis for senior managers and executives — translating data into decisions, not recommendations to further investigate.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- PROOF OF IMPACT -->
+
+<div class="section">
+  <div class="section-title">Proof of impact</div>
+  <p class="section-intro">The assessment produced organisation-wide and location-specific findings that enabled the consulting partner to deliver precise, immediate, and long-term value across compliance, wellbeing, and performance.</p>
+
+  <div class="proof-grid">
+    <div class="proof-card">
+      <div class="proof-badge badge-green">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M10.5 3L5 8.5 1.5 5"/></svg>
+        Compliance &amp; Safety
+      </div>
+      <div class="proof-sub">Australian household-name manufacturer · 189 employees · 5 states</div>
+      <div class="proof-item">
+        <div class="proof-check check-green">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        Full alignment with <em>Managing Psychosocial Hazards at Work Code of Practice (2024)</em>
+      </div>
+      <div class="proof-item">
+        <div class="proof-check check-green">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        5 critical-tier individuals identified requiring immediate (48-hour) welfare intervention
+      </div>
+      <div class="proof-item">
+        <div class="proof-check check-green">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        32 at-risk or elevated individuals documented in a complete, named welfare register
+      </div>
+      <div class="proof-item">
+        <div class="proof-check check-green">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        Zero-score signals surfaced for targeted Tier 1 hazard follow-up across operations
+      </div>
+    </div>
+
+```
+<div class="proof-card">
+  <div class="proof-badge badge-blue">
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M6 3v4M6 8.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    Insights &amp; Action
+  </div>
+  <div class="proof-sub">Complete organisational view in a single assessment cycle</div>
+  <div class="proof-item">
+    <div class="proof-check check-blue">
+      <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    Net sentiment score of +53 — Low Exposure benchmark — with meaningful division-level variation surfaced beneath it
+  </div>
+  <div class="proof-item">
+    <div class="proof-check check-blue">
+      <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    WA identified as highest-performing location (score: 89.4), used as internal best-practice benchmark
+  </div>
+  <div class="proof-item">
+    <div class="proof-check check-blue">
+      <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    Division, state, seniority and individual action plans with P1–P4 priority tiers and named owners
+  </div>
+  <div class="proof-item">
+    <div class="proof-check check-blue">
+      <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    Human capital risk assessment for senior managers and executives, including commercial and succession implications
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- KEY HAZARD FINDINGS -->
+
+<div class="section">
+  <div class="section-title">Key hazard findings</div>
+  <p class="section-intro">Eight priority hazards were identified from 16 dimensions assessed. Poor change management emerged as the top organisational risk, with 39% of individual responses at critical levels — a finding invisible to any anonymous survey instrument.</p>
+
+  <div class="hazard-list">
+    <div class="hazard-item">
+      <div class="hazard-score score-red">65.6</div>
+      <div class="hazard-meta">
+        <h4>Poor Change Management</h4>
+        <p>39% of responses at critical level (≤50)</p>
+      </div>
+      <div class="risk-pill risk-critical">At Risk</div>
+    </div>
+    <div class="hazard-item">
+      <div class="hazard-score score-red">67.2</div>
+      <div class="hazard-meta">
+        <h4>Job Insecurity</h4>
+        <p>34% of responses at critical level</p>
+      </div>
+      <div class="risk-pill risk-critical">At Risk</div>
+    </div>
+    <div class="hazard-item">
+      <div class="hazard-score score-amber">72.7</div>
+      <div class="hazard-meta">
+        <h4>Intrusive Surveillance</h4>
+        <p>28% of responses flagged</p>
+      </div>
+      <div class="risk-pill risk-elevated">Elevated</div>
+    </div>
+    <div class="hazard-item">
+      <div class="hazard-score score-amber">73.4</div>
+      <div class="hazard-meta">
+        <h4>High Job Demands</h4>
+        <p>26% of responses at critical level</p>
+      </div>
+      <div class="risk-pill risk-elevated">Elevated</div>
+    </div>
+    <div class="hazard-item">
+      <div class="hazard-score score-amber">73.5</div>
+      <div class="hazard-meta">
+        <h4>Remote / Isolated Work</h4>
+        <p>32% of applicable respondents flagged</p>
+      </div>
+      <div class="risk-pill risk-elevated">Elevated</div>
+    </div>
+    <div class="hazard-item">
+      <div class="hazard-score score-amber">73.8</div>
+      <div class="hazard-meta">
+        <h4>Low Job Control</h4>
+        <p>25% of responses at critical level</p>
+      </div>
+      <div class="risk-pill risk-elevated">Elevated</div>
+    </div>
+    <div class="hazard-item">
+      <div class="hazard-score score-amber">74.7</div>
+      <div class="hazard-meta">
+        <h4>Bullying</h4>
+        <p>29% flagged; Tier 1 signal at executive level</p>
+      </div>
+      <div class="risk-pill risk-elevated">Elevated</div>
+    </div>
+    <div class="hazard-item">
+      <div class="hazard-score score-amber">75.6</div>
+      <div class="hazard-meta">
+        <h4>Poor Organisational Justice</h4>
+        <p>23% of responses flagged</p>
+      </div>
+      <div class="risk-pill risk-elevated">Elevated</div>
+    </div>
+  </div>
+
+  <div class="quote-block">
+    <p>"The data reveals a workforce that is, in large parts, doing well. It also reveals specific individuals, teams, and divisions where the risk of psychological harm is elevated and, in some cases, critical. The organisation now has both the knowledge and the obligation to act."</p>
+    <div class="quote-source">— Assessment Report, Everperform Consulting Partner Engagement</div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- WHY THIS APPROACH IS DIFFERENT -->
+
+<div class="section">
+  <div class="section-title">Why named-response changes everything</div>
+  <p class="section-intro">Anonymous surveys have been the industry default for decades. But anonymity has a cost: it trades actionability for perceived candour. Here's what this assessment could — and couldn't — have found with a traditional approach.</p>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Assessment dimension</th>
+        <th>Anonymous survey result</th>
+        <th>Everperform named-response result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Organisational average score</td>
+        <td>+53 net sentiment (low exposure) — appears reassuring</td>
+        <td>+53 with division, state, seniority and individual breakdowns that reveal critical variation beneath the average</td>
+      </tr>
+      <tr>
+        <td>Bullying risk</td>
+        <td>74.7 average — appears moderate; no action trigger</td>
+        <td>29% flagged; Tier 1 signal at executive level with specific team concentration identified — immediate escalation required</td>
+      </tr>
+      <tr>
+        <td>Critical-tier individuals</td>
+        <td>Not visible — group data only</td>
+        <td>5 individuals at critical tier (mean score &lt;45) identified by name, enabling welfare outreach within 48 hours</td>
+      </tr>
+      <tr>
+        <td>People &amp; Culture division risk</td>
+        <td>Division average suggests elevated concern</td>
+        <td>Job insecurity score of 25 — critical level — in the team responsible for managing employee welfare. A structural risk requiring executive escalation, not departmental monitoring</td>
+      </tr>
+      <tr>
+        <td>Zero-score distress signals</td>
+        <td>Averaged away; invisible at group level</td>
+        <td>Individual zero scores on Tier 1 hazards (bullying, trauma, harassment) documented by name for immediate investigation</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- THE CONSULTING PARTNER ADVANTAGE -->
+
+<div class="section">
+  <div class="section-title">The consulting partner advantage</div>
+  <p class="section-intro">
+    This outcome is a model for what trusted consulting partners can deliver when they combine their organisational expertise with Everperform's data infrastructure. The platform does not replace the consultant — it amplifies them.
+  </p>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-icon card-icon-blue">⚡</div>
+      <h3>Swift deployment</h3>
+      <p>Full organisation assessed in a single cycle via email and SMS. No setup complexity, no lengthy procurement. Results available in real time from the Everperform platform.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon card-icon-green">🎯</div>
+      <h3>Targeted precision</h3>
+      <p>Individual, division, location and seniority breakdowns enable the consulting partner to recommend targeted intervention — not generic programmes that miss the populations most in need.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon card-icon-purple">📋</div>
+      <h3>Compliance-ready output</h3>
+      <p>Every finding maps to the <em>Managing Psychosocial Hazards at Work Code of Practice (2024)</em>. The report is structured to support regulatory submissions, insurance reporting, and board-level governance.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon card-icon-amber">🔄</div>
+      <h3>Ongoing management</h3>
+      <p>The assessment is a baseline, not a one-time event. The Everperform platform enables quarterly pulse tracking, progress measurement, and continuous compliance — turning a compliance obligation into a strategic capability.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon card-icon-green">📊</div>
+      <h3>Data-driven decisions</h3>
+      <p>Priority tiers, human capital risk analysis, and named action registers give leadership and consulting partners the confidence to act decisively — not hedge behind further investigation.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon card-icon-blue">🤝</div>
+      <h3>Partner-led delivery</h3>
+      <p>The consulting partner retains full ownership of the client relationship and the implementation strategy. Everperform provides the data infrastructure; the partner provides the expertise, context, and trusted advisory relationship.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+
+<div class="cta-section">
+  <h2>Deliver this for your clients.</h2>
+  <p>Become an Everperform consulting partner and bring individual-level psychosocial safety intelligence to every engagement.</p>
+  <a href="#" class="btn-demo">Get a Demo</a>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><circle cx="12" cy="12" r="10" stroke="#4B6BFB" stroke-width="2"/><circle cx="12" cy="12" r="6" stroke="#8b5cf6" stroke-width="2"/><circle cx="12" cy="12" r="2.5" fill="#4B6BFB"/></svg>
+    <span style="font-family:'Sora',sans-serif;font-weight:600;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#334155">Everperform</span>
+  </div>
+  <span>© 2026 Everperform. All rights reserved. Client identity anonymised.</span>
+</footer>
+
+</body>
+</html>

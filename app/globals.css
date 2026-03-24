@@ -1,0 +1,974 @@
+/* Everperform Design System */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.seo-nav {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* LIGHT MODE - Everperform Design System */
+:root {
+  --button-outline: rgba(0,0,0, .08);
+  --badge-outline: rgba(0,0,0, .04);
+
+  /* Automatic computation of border around primary / danger buttons */
+  --opaque-button-border-intensity: -8;
+  /* In terms of percentages */
+
+  /* Backgrounds applied on top of other backgrounds when hovered/active */
+  --elevate-1: rgba(0,0,0, .02);
+  --elevate-2: rgba(0,0,0, .05);
+
+  /* Apple Liquid Glass effect variables */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-bg-heavy: rgba(255, 255, 255, 0.85);
+  --glass-bg-light: rgba(255, 255, 255, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-border-subtle: rgba(255, 255, 255, 0.3);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  --glass-shadow-elevated: 0 20px 60px rgba(0, 0, 0, 0.1), 0 8px 24px rgba(0, 0, 0, 0.06);
+  --glass-inner-glow: inset 0 1px 1px rgba(255, 255, 255, 0.8), inset 0 -1px 1px rgba(255, 255, 255, 0.2);
+  --liquid-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0.7) 100%);
+
+  /* Everperform backgrounds: #FFFFFF, #F8FAFC */
+  --background: 0deg 0% 100%;
+
+  /* Everperform text: #020617 */
+  --foreground: 222.86deg 84% 4.9%;
+
+  /* Everperform borders: #e9eae6 or #CBD5E1 */
+  --border: 214.29deg 30.43% 90.98%;
+
+  /* Everperform panel: #fbfbf9 */
+  --card: 60deg 20% 98.04%;
+
+  --card-foreground: 222.86deg 84% 4.9%;
+
+  --card-border: 40 13% 91%;
+
+  --sidebar: 40 20% 98%;
+
+  --sidebar-foreground: 222 84% 5%;
+
+  --sidebar-border: 40 13% 91%;
+
+  /* Everperform brand-600: #3831FA */
+  --sidebar-primary: 243 95% 59%;
+
+  --sidebar-primary-foreground: 0 0% 100%;
+
+  --sidebar-accent: 243 60% 95%;
+
+  --sidebar-accent-foreground: 243 95% 45%;
+
+  --sidebar-ring: 243 95% 59%;
+
+  --popover: 0 0% 100%;
+
+  --popover-foreground: 222 84% 5%;
+
+  --popover-border: 40 13% 91%;
+
+  /* Primary: Everperform brand-600 (#3831FA) */
+  --primary: 242.09deg 95.26% 58.63%;
+
+  --primary-foreground: 0 0% 100%;
+
+  /* Secondary: Soft neutral */
+  --secondary: 210deg 40% 98.04%;
+
+  --secondary-foreground: 222.86deg 84% 4.9%;
+
+  /* Muted: Everperform text-subtle #475569 */
+  --muted: 210deg 40% 98.04%;
+
+  --muted-foreground: 214.74deg 15.83% 47.06%;
+
+  /* Accent: Teal/Cyan for highlights */
+  --accent: 232.82deg 100% 72.16%;
+
+  --accent-foreground: 0 0% 100%;
+
+  /* Destructive: #DC2626 */
+  --destructive: 0deg 72.22% 50.59%;
+
+  --destructive-foreground: 0 0% 100%;
+
+  --input: 0deg 0% 100%;
+  --ring: 242.09deg 95.26% 58.63%;
+
+  /* Chart colors - Performance, Wellbeing, Compliance triangle */
+  --chart-1: 242.09deg 95.26% 58.63%;
+  --chart-2: 232.82deg 100% 72.16%;
+  --chart-3: 228.12deg 100% 80.2%;
+  --chart-4: 222.86deg 100% 93.14%;
+  --chart-5: 0deg 72.22% 50.59%;
+
+  /* Everperform Design System - Typography (Open Sauce One with fallbacks) */
+  --font-sans: 'Open Sauce One', 'Open Sans', 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: 'Courier New', Menlo, monospace;
+
+  /* Everperform Brand Palette - brand-600 is #3831FA (243 95% 59%) */
+  --brand-50: hsl(243 100% 97%);
+  --brand-100: hsl(243 100% 93%);
+  --brand-200: hsl(243 100% 88%);
+  --brand-300: hsl(243 100% 81%);
+  --brand-400: hsl(243 100% 75%);
+  --brand-500: hsl(243 100% 66%);
+  --brand-600: hsl(243 95% 59%);
+  --brand-700: hsl(243 85% 51%);
+  --brand-800: hsl(243 80% 42%);
+  --brand-900: hsl(243 76% 35%);
+  --brand-950: hsl(243 85% 20%);
+  --brand-secondary: hsl(240 100% 10%);
+
+  /* Text colors from design system: #020617, #475569 */
+  --text-primary: 222 84% 5%;
+  --text-subtle: hsl(215 16% 47%);
+  --text-placeholder: hsl(215 16% 47%);
+  --text-reverse: 0 0% 100%;
+
+  /* Background tokens: #FFFFFF, #F8FAFC, #fbfbf9 */
+  --background-2: 210 40% 98%;
+  --background-3: 240 100% 10%;
+  --background-panel: 40 20% 98%;
+
+  /* Border tokens: #e9eae6, #CBD5E1 */
+  --border-lowContrast: 40 13% 91%;
+  --border-mediumContrast: 214 32% 91%;
+  --border-highContrast: 222 84% 5%;
+
+  /* Feedback colors */
+  --error: 0 84% 50%;
+
+  /* Gradient endpoint tokens */
+  --gradient-pink: 300 100% 98%;
+
+  /* Design system shadows */
+  --shadow-soft: 0px 1px 12px rgba(0, 0, 0, 0.05);
+  --shadow-breadcrumb: 0px 1px 2px -1px rgba(0, 0, 0, 0.10), 0px 1px 3px rgba(0, 0, 0, 0.10);
+
+  /* Spacing tokens */
+  --spacing-compact: 56px;
+  --spacing-sidenav: 200px;
+  --spacing-sidenav-expanded: 320px;
+  --spacing-modal-sm: 384px;
+  --spacing-modal-md: 512px;
+  --spacing-modal-lg: 640px;
+  --spacing-modal-xl: 704px;
+  --radius: 0.5rem;
+  /* 8px */
+  --radius-lg: 1rem;
+  /* 16px */
+  --shadow-2xs: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  /* Disabled state color */
+  --disabled: 214 32% 91%;
+
+  /* Automatically computed borders - intensity can be controlled by the user by the --opaque-button-border-intensity setting */
+
+  /* Fallback for older browsers */
+  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+.dark {
+  --button-outline: rgba(255,255,255, .08);
+  --badge-outline: rgba(255,255,255, .04);
+
+  --opaque-button-border-intensity: 9;
+  /* In terms of percentages */
+
+  /* Backgrounds applied on top of other backgrounds when hovered/active */
+  --elevate-1: rgba(255,255,255, .03);
+  --elevate-2: rgba(255,255,255, .07);
+
+  /* Apple Liquid Glass effect variables - Dark mode */
+  --glass-bg: rgba(20, 20, 35, 0.75);
+  --glass-bg-heavy: rgba(20, 20, 35, 0.9);
+  --glass-bg-light: rgba(40, 40, 60, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-subtle: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --glass-shadow-elevated: 0 20px 60px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.3);
+  --glass-inner-glow: inset 0 1px 1px rgba(255, 255, 255, 0.1), inset 0 -1px 1px rgba(255, 255, 255, 0.05);
+  --liquid-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(255, 255, 255, 0.08) 100%);
+
+  --background: 230 35% 7%;
+
+  --foreground: 210 40% 98%;
+
+  --border: 230 30% 18%;
+
+  --card: 230 35% 10%;
+
+  --card-foreground: 210 40% 98%;
+
+  --card-border: 230 30% 16%;
+
+  --sidebar: 230 35% 8%;
+
+  --sidebar-foreground: 210 40% 98%;
+
+  --sidebar-border: 230 30% 15%;
+
+  /* Primary: Everperform brand-600 for dark mode */
+  --sidebar-primary: 243 95% 65%;
+
+  --sidebar-primary-foreground: 0 0% 100%;
+
+  --sidebar-accent: 243 50% 15%;
+
+  --sidebar-accent-foreground: 243 95% 75%;
+
+  --sidebar-ring: 243 95% 65%;
+
+  --popover: 222 47% 9%;
+
+  --popover-foreground: 210 40% 98%;
+
+  --popover-border: 217 33% 17%;
+
+  /* Primary: Everperform brand-600 for dark mode */
+  --primary: 243 95% 65%;
+
+  --primary-foreground: 0 0% 100%;
+
+  /* Secondary: Dark neutral */
+  --secondary: 230 30% 15%;
+
+  --secondary-foreground: 210 40% 98%;
+
+  /* Muted */
+  --muted: 217 33% 17%;
+
+  --muted-foreground: 215 20% 65%;
+
+  /* Accent: Teal/Cyan for highlights */
+  --accent: 187 92% 50%;
+
+  --accent-foreground: 0 0% 0%;
+
+  /* Destructive: #DC2626 */
+  --destructive: 0 84% 55%;
+
+  --destructive-foreground: 0 0% 100%;
+
+  /* Used as the border around inputs. Dark mode: Should be a border that is light enough to have high contrast when rendered on a --card background. More contrast than standard --border */
+  --input: 217 33% 25%;
+  --ring: 243 95% 65%;
+
+  /* Chart colors - Performance, Wellbeing, Compliance triangle */
+  --chart-1: 243 95% 65%;
+  --chart-2: 187 92% 50%;
+  --chart-3: 142 71% 50%;
+  --chart-4: 38 92% 55%;
+  --chart-5: 0 84% 55%;
+
+  --shadow-2xs: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.4), 0 1px 2px -1px rgba(0, 0, 0, 0.4);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+
+  /* Everperform Brand Palette - Dark Mode (slightly lighter for visibility) */
+  --brand-50: hsl(243 80% 20%);
+  --brand-100: hsl(243 80% 25%);
+  --brand-200: hsl(243 85% 35%);
+  --brand-300: hsl(243 90% 45%);
+  --brand-400: hsl(243 95% 60%);
+  --brand-500: hsl(243 100% 70%);
+  --brand-600: hsl(243 95% 65%);
+  --brand-700: hsl(243 85% 58%);
+  --brand-800: hsl(243 80% 52%);
+  --brand-900: hsl(243 76% 45%);
+  --brand-950: hsl(243 85% 30%);
+  --brand-secondary: hsl(240 80% 20%);
+
+  /* Text colors - Dark Mode */
+  --text-primary: 210 40% 98%;
+  --text-subtle: hsl(215 20% 65%);
+  --text-placeholder: hsl(215 16% 55%);
+  --text-reverse: 222 84% 5%;
+
+  /* Background tokens - Dark Mode */
+  --background-2: 230 35% 10%;
+  --background-3: 240 80% 20%;
+  --background-panel: 230 30% 12%;
+
+  /* Border tokens - Dark Mode */
+  --border-lowContrast: 230 20% 20%;
+  --border-mediumContrast: 230 25% 30%;
+  --border-highContrast: 210 40% 90%;
+
+  /* Design system shadows - Dark Mode */
+  --shadow-soft: 0px 1px 12px rgba(0, 0, 0, 0.2);
+  --shadow-breadcrumb: 0px 1px 2px -1px rgba(0, 0, 0, 0.25), 0px 1px 3px rgba(0, 0, 0, 0.25);
+
+  /* Gradient endpoint tokens - Dark Mode */
+  --gradient-pink: 300 50% 25%;
+
+  /* Disabled state color - Dark Mode */
+  --disabled: 230 20% 25%;
+
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/**
+ * Using the elevate system.
+ * Automatic contrast adjustment.
+ *
+ * <element className="hover-elevate" />
+ * <element className="active-elevate-2" />
+ *
+ * // Using the tailwind utility when a data attribute is "on"
+ * <element className="toggle-elevate data-[state=on]:toggle-elevated" />
+ * // Or manually controlling the toggle state
+ * <element className="toggle-elevate toggle-elevated" />
+ *
+ * Elevation systems have to handle many states.
+ * - not-hovered, vs. hovered vs. active  (three mutually exclusive states)
+ * - toggled or not
+ * - focused or not (this is not handled with these utilities)
+ *
+ * Even without handling focused or not, this is six possible combinations that
+ * need to be distinguished from eachother visually.
+ */
+/* Elevation system - kept outside @layer utilities to prevent Tailwind variant
+   transforms from generating invalid double pseudo-element selectors */
+
+/* Hide ugly search cancel button in Chrome until we can style it properly */
+input[type="search"]::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* Placeholder styling for contentEditable div */
+[contenteditable][data-placeholder]:empty::before {
+  content: attr(data-placeholder);
+  color: hsl(var(--muted-foreground));
+  pointer-events: none;
+}
+
+/* .no-default-hover-elevate/no-default-active-elevate is an escape hatch so consumers of
+ * buttons/badges can remove the automatic brightness adjustment on interactions
+ * and program their own. */
+.no-default-hover-elevate {}
+
+.no-default-active-elevate {}
+
+
+/**
+ * Toggleable backgrounds go behind the content. Hoverable/active goes on top.
+ * This way they can stack/compound. Both will overlap the parent's borders!
+ * So borders will be automatically adjusted both on toggle, and hover/active,
+ * and they will be compounded.
+ */
+.toggle-elevate::before,
+.toggle-elevate-2::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0px;
+  border-radius: inherit;
+  z-index: -1;
+}
+
+.toggle-elevate.toggle-elevated::before {
+  background-color: var(--elevate-2);
+}
+
+.border.toggle-elevate::before {
+  inset: -1px;
+}
+
+.hover-elevate:not(.no-default-hover-elevate),
+.active-elevate:not(.no-default-active-elevate),
+.hover-elevate-2:not(.no-default-hover-elevate),
+.active-elevate-2:not(.no-default-active-elevate) {
+  position: relative;
+  z-index: 0;
+}
+
+.hover-elevate:not(.no-default-hover-elevate)::after,
+.active-elevate:not(.no-default-active-elevate)::after,
+.hover-elevate-2:not(.no-default-hover-elevate)::after,
+.active-elevate-2:not(.no-default-active-elevate)::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0px;
+  border-radius: inherit;
+  z-index: 999;
+}
+
+.hover-elevate:hover:not(.no-default-hover-elevate)::after,
+.active-elevate:active:not(.no-default-active-elevate)::after {
+  background-color: var(--elevate-1);
+}
+
+.hover-elevate-2:hover:not(.no-default-hover-elevate)::after,
+.active-elevate-2:active:not(.no-default-active-elevate)::after {
+  background-color: var(--elevate-2);
+}
+
+.border.hover-elevate:not(.no-hover-interaction-elevate)::after,
+.border.active-elevate:not(.no-active-interaction-elevate)::after,
+.border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
+.border.active-elevate-2:not(.no-active-interaction-elevate)::after {
+  inset: -1px;
+}
+
+@layer utilities {
+
+  /* Gradient text utility - using Everperform brand-600 (#3831FA) */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(243 95% 59%) 0%, hsl(187 92% 42%) 100%);
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+  }
+
+  /* Hero gradient background - using Everperform brand colors */
+  .hero-gradient {
+    background: linear-gradient(135deg, hsl(243 95% 59% / 0.1) 0%, hsl(187 92% 42% / 0.05) 50%, transparent 100%);
+  }
+
+  /* Animated gradient border - using Everperform brand colors */
+  .gradient-border {
+    position: relative;
+  }
+
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, hsl(243 95% 59%) 0%, hsl(187 92% 42%) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  /* Floating animation */
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  /* Pulse glow animation - using Everperform brand-600 */
+  @keyframes pulse-glow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 20px hsl(243 95% 59% / 0.3);
+    }
+
+    50% {
+      box-shadow: 0 0 40px hsl(243 95% 59% / 0.5);
+    }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  /* Apple Glass Mode Utilities */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .glass-heavy {
+    background: var(--glass-bg-heavy);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+
+  /* Apple Liquid Glass - Card */
+  .glass-card {
+    background: var(--glass-bg-heavy);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-inner-glow), var(--glass-shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  }
+
+  /* Apple Liquid Glass - Elevated Card */
+  .glass-card-elevated {
+    background: var(--glass-bg-heavy);
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-inner-glow), var(--glass-shadow-elevated);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-card-elevated::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 10%, rgba(255, 255, 255, 0.6) 50%, transparent 90%);
+  }
+
+  /* Apple Liquid Glass - Light Panel */
+  .glass-panel {
+    background: var(--glass-bg-light);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid var(--glass-border-subtle);
+  }
+
+  /* Apple Liquid Glass - Navigation */
+  .glass-nav {
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-bottom: 1px solid var(--glass-border-subtle);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  /* Apple Liquid Glass - Button */
+  .glass-button {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-inner-glow);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-button:hover {
+    background: var(--glass-bg-heavy);
+    box-shadow: var(--glass-inner-glow), 0 8px 24px rgba(0, 0, 0, 0.12);
+    transform: translateY(-1px);
+  }
+
+  /* Apple Liquid Glass - Badge */
+  .glass-badge {
+    background: var(--glass-bg-light);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border-subtle);
+  }
+
+  /* Floating orb animation for ambient effects */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+  }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    33% { transform: translateY(-15px) translateX(10px); }
+    66% { transform: translateY(10px) translateX(-5px); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.05); }
+  }
+
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .float-slow-animation {
+    animation: float-slow 8s ease-in-out infinite;
+  }
+
+  .pulse-glow-animation {
+    animation: pulse-glow 4s ease-in-out infinite;
+  }
+
+  /* Liquid gradient overlay */
+  .liquid-overlay {
+    background: var(--liquid-gradient);
+    pointer-events: none;
+  }
+
+  /* Subtle inner glow for glass elements */
+  .glass-glow {
+    box-shadow: var(--glass-inner-glow), var(--glass-shadow);
+  }
+
+  /* Everperform Design System - Gradients (using brand tokens) */
+  .gradient-ai-summary {
+    background: linear-gradient(to right, hsl(var(--brand-50)), hsl(var(--gradient-pink)));
+  }
+
+  .gradient-reports-paywall {
+    background: linear-gradient(0deg, hsl(var(--brand-50)), hsl(var(--gradient-pink)));
+  }
+
+  /* Everperform Design System - Shadows */
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-breadcrumb {
+    box-shadow: var(--shadow-breadcrumb);
+  }
+
+  /* Everperform Design System - Motion/Transitions */
+  .transition-default {
+    transition: all 200ms ease;
+  }
+
+  .transition-expand {
+    transition: all 300ms ease-in-out;
+  }
+
+  /* Everperform Design System - Typography Scale
+     h1: 36px desktop / 30px mobile
+     h2: 36px desktop / 24px mobile
+     h3: 24px desktop / 20px mobile
+     h4: 20px desktop / 18px mobile
+     body: 16px
+     small: 14px
+     large: 18px */
+  .text-display-1 {
+    @apply text-[30px] md:text-[36px] font-bold leading-tight;
+  }
+
+  .text-display-2 {
+    @apply text-[24px] md:text-[36px] font-bold leading-tight;
+  }
+
+  .text-heading-1 {
+    @apply text-[30px] md:text-[36px] font-bold;
+  }
+
+  .text-heading-2 {
+    @apply text-[24px] md:text-[36px] font-bold;
+  }
+
+  .text-heading-3 {
+    @apply text-[20px] md:text-[24px] font-bold;
+  }
+
+  .text-heading-4 {
+    @apply text-[18px] md:text-[20px] font-bold;
+  }
+
+  .text-body-large {
+    @apply text-[18px];
+  }
+
+  .text-body {
+    @apply text-[16px];
+  }
+
+  .text-body-small {
+    @apply text-[14px];
+  }
+
+  /* Button pill style (full radius) */
+  .btn-pill {
+    @apply rounded-full;
+  }
+
+  /* Glimmer/shimmer animation for text */
+  @keyframes glimmer {
+    0% {
+      background-position: -200% center;
+    }
+    100% {
+      background-position: 200% center;
+    }
+  }
+
+  /* Subtle pulse animation for emphasis */
+  @keyframes pulse-subtle {
+    0%, 100% {
+      opacity: 1;
+      box-shadow: 0 0 0 0 rgba(var(--primary-rgb, 59, 130, 246), 0);
+    }
+    50% {
+      opacity: 0.95;
+      box-shadow: 0 0 12px 2px rgba(var(--primary-rgb, 59, 130, 246), 0.15);
+    }
+  }
+
+  .animate-pulse-subtle {
+    animation: pulse-subtle 3s ease-in-out infinite;
+  }
+
+  .text-glimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.6) 0%,
+      rgba(255, 255, 255, 0.6) 40%,
+      rgba(255, 255, 255, 1) 50%,
+      rgba(255, 255, 255, 0.6) 60%,
+      rgba(255, 255, 255, 0.6) 100%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: glimmer 3s ease-in-out infinite;
+  }
+
+  .text-glimmer-alt {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.6) 0%,
+      rgba(255, 255, 255, 0.6) 40%,
+      rgba(255, 255, 255, 1) 50%,
+      rgba(255, 255, 255, 0.6) 60%,
+      rgba(255, 255, 255, 0.6) 100%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: glimmer 4s ease-in-out 1.5s infinite;
+  }
+
+  @keyframes border-glimmer {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  .metallic-border-glimmer {
+    position: relative;
+    border-radius: 1rem;
+    padding: 3px;
+    background: linear-gradient(
+      135deg,
+      rgba(160, 160, 180, 0.4) 0%,
+      rgba(200, 200, 220, 0.7) 20%,
+      rgba(255, 255, 255, 0.9) 35%,
+      rgba(180, 180, 200, 0.5) 50%,
+      rgba(140, 140, 165, 0.4) 65%,
+      rgba(220, 220, 240, 0.8) 80%,
+      rgba(160, 160, 180, 0.4) 100%
+    );
+    background-size: 300% 300%;
+    animation: border-glimmer 4s ease-in-out infinite;
+  }
+
+  .metallic-border-glimmer > * {
+    border-radius: calc(1rem - 3px);
+    overflow: hidden;
+  }
+
+  .text-glimmer-dark {
+    background: linear-gradient(
+      90deg,
+      #0f0d1a 0%,
+      #0f0d1a 35%,
+      #6C47FF 48%,
+      #a78bfa 52%,
+      #0f0d1a 65%,
+      #0f0d1a 100%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: glimmer 3.5s ease-in-out 1s infinite;
+  }
+
+  .badge-up-hero { background: rgba(13,196,138,0.1); color: #0DC48A; }
+  .badge-down-hero { background: rgba(229,62,90,0.1); color: #E53E5A; }
+  .badge-warn-hero { background: rgba(232,149,10,0.1); color: #E8950A; }
+  .badge-neutral-hero { background: rgba(0,0,0,0.05); color: #5A607A; }
+
+}
+
+@keyframes dashTickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes dashPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Collateral Print Styles */
+.collateral-page {
+  position: relative;
+}
+
+.collateral-page + .collateral-page {
+  border-top: 1px solid hsl(var(--border));
+}
+
+@media print {
+  .no-print,
+  nav,
+  footer,
+  .no-print * {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: #020617 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .collateral-print-area {
+    padding: 0 !important;
+  }
+
+  .collateral-page {
+    page-break-after: always;
+    break-after: page;
+    border-top: none !important;
+  }
+
+  .collateral-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .print-header {
+    margin-bottom: 1.5rem !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 15mm 12mm;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    #fcd34d 0%,
+    #fef3c7 25%,
+    #fffbeb 50%,
+    #fef3c7 75%,
+    #fcd34d 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+.text-shimmer-white {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.6) 0%,
+    rgba(255,255,255,1) 25%,
+    rgba(255,255,255,1) 50%,
+    rgba(255,255,255,1) 75%,
+    rgba(255,255,255,0.6) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s ease-in-out infinite;
+}

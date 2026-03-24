@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Replit Build Brief — Everperform Capability Statement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --purple: #4B2D83;
+    --purple-dark: #2D1A55;
+    --purple-mid: #6B4AA0;
+    --purple-light: #9B7EC8;
+    --purple-pale: #F0EDF9;
+    --coral: #E85B4A;
+    --coral-light: #FDECEA;
+    --mint: #E6F5F0;
+    --mint-text: #1A7A5A;
+    --lavender: #EDE8F9;
+    --lavender-text: #5B3EA6;
+    --gold: #FEF3DC;
+    --gold-text: #92600A;
+    --white: #FFFFFF;
+    --gray-50: #F8F8FC;
+    --gray-100: #F0EDF9;
+    --gray-200: #E2DBF0;
+    --gray-400: #9B8FC0;
+    --gray-600: #5A4E7A;
+    --gray-800: #1A1030;
+    --font: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font);
+    background: var(--white);
+    color: var(--gray-800);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* NAV */
+  .site-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0 40px;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.12em;
+    color: var(--gray-800); text-decoration: none;
+  }
+  .logo-icon {
+    width: 28px; height: 28px;
+    border: 2.5px solid var(--purple);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon::after {
+    content: '';
+    width: 10px; height: 10px;
+    background: var(--purple);
+    border-radius: 50%;
+  }
+  .nav-breadcrumb {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--gray-600);
+  }
+  .nav-breadcrumb a { color: var(--gray-600); text-decoration: none; }
+  .nav-breadcrumb a:hover { color: var(--purple); }
+  .breadcrumb-sep { color: var(--gray-400); }
+  .breadcrumb-current {
+    display: flex; align-items: center; gap: 6px;
+    font-weight: 600; color: var(--gray-800);
+  }
+  .nav-actions { display: flex; gap: 10px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 16px; border-radius: 8px;
+    font-family: var(--font); font-size: 13px; font-weight: 500;
+    cursor: pointer; text-decoration: none; transition: all 0.15s;
+  }
+  .btn-outline {
+    border: 1px solid var(--gray-200); background: var(--white); color: var(--gray-800);
+  }
+  .btn-outline:hover { border-color: var(--purple); color: var(--purple); }
+  .btn-primary {
+    background: var(--purple); color: var(--white); border: none;
+  }
+  .btn-primary:hover { background: var(--purple-dark); }
+
+  /* LAYOUT */
+  .page-wrapper { max-width: 900px; margin: 0 auto; padding: 60px 40px; }
+
+  /* PAGE HEADER */
+  .page-header { margin-bottom: 56px; }
+  .overline {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+    color: var(--purple); text-transform: uppercase; margin-bottom: 12px;
+  }
+  .page-title {
+    font-size: 42px; font-weight: 700; line-height: 1.15;
+    color: var(--gray-800); margin-bottom: 16px;
+  }
+  .page-subtitle {
+    font-size: 18px; color: var(--gray-600); font-weight: 400;
+    max-width: 640px; line-height: 1.55;
+  }
+
+  /* SECTION */
+  .section { margin-bottom: 64px; }
+  .section-label {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 20px;
+  }
+  .section-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--purple); color: var(--white);
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 20px; font-weight: 700; color: var(--gray-800);
+  }
+  .section-body { color: var(--gray-600); line-height: 1.7; }
+  .section-body p { margin-bottom: 12px; }
+  .section-body p:last-child { margin-bottom: 0; }
+
+  /* CARDS */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    font-size: 14px; font-weight: 700; color: var(--gray-800);
+    margin-bottom: 8px;
+  }
+  .card-body { font-size: 14px; color: var(--gray-600); line-height: 1.6; }
+
+  /* FEATURE GRID */
+  .feature-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; margin-top: 20px;
+  }
+  .feature-card {
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    border: 1px solid transparent;
+  }
+  .feature-card.mint { background: var(--mint); border-color: #B8E4D4; }
+  .feature-card.lavender { background: var(--lavender); border-color: #C8BCF0; }
+  .feature-card.gold { background: var(--gold); border-color: #F0D9A0; }
+  .feature-card.coral { background: var(--coral-light); border-color: #F5C0BA; }
+  .feature-icon {
+    font-size: 20px; margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,0.7);
+  }
+  .feature-card-title {
+    font-size: 14px; font-weight: 700; margin-bottom: 6px;
+  }
+  .feature-card.mint .feature-card-title { color: var(--mint-text); }
+  .feature-card.lavender .feature-card-title { color: var(--lavender-text); }
+  .feature-card.gold .feature-card-title { color: var(--gold-text); }
+  .feature-card.coral .feature-card-title { color: #8B2A1E; }
+  .feature-card-body { font-size: 13px; color: var(--gray-600); line-height: 1.55; }
+
+  /* STAT ROW */
+  .stat-row {
+    display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap;
+  }
+  .stat-card {
+    flex: 1; min-width: 120px;
+    background: var(--purple-pale);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 18px 16px; text-align: center;
+  }
+  .stat-value {
+    font-size: 28px; font-weight: 700; color: var(--coral);
+    line-height: 1.1; margin-bottom: 4px;
+  }
+  .stat-label { font-size: 12px; color: var(--gray-600); }
+
+  /* PROOF CARDS */
+  .proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+  .proof-card {
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+    overflow: hidden;
+  }
+  .proof-header {
+    padding: 12px 18px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .proof-tag {
+    font-size: 11px; font-weight: 600; padding: 3px 10px;
+    border-radius: 20px; letter-spacing: 0.04em;
+  }
+  .proof-tag.green { background: var(--mint); color: var(--mint-text); }
+  .proof-tag.blue { background: var(--lavender); color: var(--lavender-text); }
+  .proof-client { font-size: 12px; color: var(--gray-600); }
+  .proof-body { padding: 16px 18px; background: var(--gray-50); }
+  .proof-item {
+    display: flex; align-items: flex-start; gap: 8px;
+    margin-bottom: 8px; font-size: 13px; color: var(--gray-800);
+  }
+  .proof-item:last-child { margin-bottom: 0; }
+  .proof-check {
+    width: 18px; height: 18px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px; font-size: 10px;
+  }
+  .proof-check.green { background: var(--mint); color: var(--mint-text); }
+  .proof-check.blue { background: var(--lavender); color: var(--lavender-text); }
+
+  /* PRICING */
+  .pricing-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 20px; }
+  .plan-card {
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+    padding: 20px 16px;
+    position: relative;
+  }
+  .plan-card.featured {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(75, 45, 131, 0.1);
+  }
+  .plan-badge {
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    background: var(--purple); color: white;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+    padding: 3px 10px; border-radius: 20px; white-space: nowrap;
+  }
+  .plan-name { font-size: 16px; font-weight: 700; color: var(--gray-800); margin-bottom: 4px; }
+  .plan-price { font-size: 26px; font-weight: 700; color: var(--coral); line-height: 1.1; }
+  .plan-price span { font-size: 12px; font-weight: 400; color: var(--gray-600); }
+  .plan-desc { font-size: 11px; color: var(--purple); font-style: italic; margin: 8px 0 12px; line-height: 1.4; }
+  .plan-divider { border: none; border-top: 1px solid var(--gray-200); margin-bottom: 12px; }
+  .plan-item {
+    display: flex; align-items: flex-start; gap: 6px;
+    font-size: 12px; color: var(--gray-600); margin-bottom: 6px; line-height: 1.4;
+  }
+  .plan-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--purple); flex-shrink: 0; margin-top: 5px; }
+  .plan-dot.coral { background: var(--coral); }
+
+  /* FLOW */
+  .flow-steps { display: flex; gap: 0; margin-top: 20px; }
+  .flow-step {
+    flex: 1;
+    padding: 16px 14px;
+    position: relative;
+  }
+  .flow-step:not(:last-child)::after {
+    content: '→';
+    position: absolute; right: -10px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--coral); font-size: 16px; font-weight: 700; z-index: 1;
+  }
+  .flow-step-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--purple); color: white;
+    font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 8px;
+  }
+  .flow-step.highlight .flow-step-num { background: var(--coral); }
+  .flow-step-title { font-size: 11px; font-weight: 700; color: var(--gray-800); margin-bottom: 4px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .flow-step-body { font-size: 11px; color: var(--gray-600); line-height: 1.5; }
+
+  /* STAKEHOLDER GRID */
+  .stakeholder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+  .stakeholder-card {
+    border-radius: var(--radius);
+    border-left: 4px solid var(--purple);
+    padding: 16px 18px;
+    background: var(--gray-50);
+  }
+  .stakeholder-card:nth-child(2) { border-left-color: var(--coral); }
+  .stakeholder-card:nth-child(3) { border-left-color: var(--purple-mid); }
+  .stakeholder-card:nth-child(4) { border-left-color: var(--purple-dark); }
+  .stakeholder-role { font-size: 13px; font-weight: 700; color: var(--gray-800); margin-bottom: 6px; }
+  .stakeholder-value { font-size: 12px; color: var(--purple); font-style: italic; margin-bottom: 8px; }
+  .stakeholder-items { list-style: none; }
+  .stakeholder-items li {
+    font-size: 12px; color: var(--gray-600);
+    padding: 2px 0; padding-left: 14px; position: relative;
+  }
+  .stakeholder-items li::before { content: '·'; position: absolute; left: 4px; color: var(--purple); font-weight: 700; }
+
+  /* CODE BLOCK */
+  .code-block {
+    background: var(--gray-800); color: #E2DBF0;
+    border-radius: var(--radius); padding: 20px 24px;
+    font-family: var(--mono); font-size: 12.5px;
+    line-height: 1.7; overflow-x: auto; margin-top: 16px;
+  }
+  .code-block .kw { color: #C084FC; }
+  .code-block .str { color: #86EFAC; }
+  .code-block .cmt { color: #6B7280; }
+  .code-block .fn { color: #67E8F9; }
+
+  /* ALERT */
+  .alert {
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    margin-top: 16px; margin-bottom: 16px;
+    font-size: 13px; line-height: 1.6;
+    display: flex; gap: 10px;
+  }
+  .alert.info { background: var(--lavender); border-left: 3px solid var(--purple); color: var(--gray-800); }
+  .alert.warning { background: var(--gold); border-left: 3px solid #D97706; color: var(--gray-800); }
+  .alert.success { background: var(--mint); border-left: 3px solid #059669; color: var(--gray-800); }
+  .alert-icon { flex-shrink: 0; font-size: 16px; }
+
+  /* SECTION BLOCKS */
+  .section-page {
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .section-page-header {
+    padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--gray-50); border-bottom: 1px solid var(--gray-200);
+  }
+  .section-page-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; font-weight: 700; color: var(--gray-800);
+  }
+  .section-page-tag {
+    font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 4px;
+    letter-spacing: 0.06em;
+  }
+  .section-page-tag.section { background: var(--lavender); color: var(--lavender-text); }
+  .section-page-tag.content { background: var(--mint); color: var(--mint-text); }
+  .section-page-tag.dark { background: #2D1A55; color: white; }
+  .section-page-body { padding: 16px 20px; }
+  .section-page-body p { font-size: 13px; color: var(--gray-600); margin-bottom: 4px; }
+  .section-page-body strong { color: var(--gray-800); }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--gray-200); margin: 48px 0; }
+
+  /* INLINE TAG */
+  .tag {
+    display: inline-flex; align-items: center;
+    padding: 2px 8px; border-radius: 4px;
+    font-size: 11px; font-weight: 600;
+  }
+  .tag.purple { background: var(--lavender); color: var(--lavender-text); }
+  .tag.coral { background: var(--coral-light); color: #8B2A1E; }
+  .tag.green { background: var(--mint); color: var(--mint-text); }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .page-wrapper { padding: 32px 20px; }
+    .feature-grid, .proof-grid, .pricing-grid, .stakeholder-grid { grid-template-columns: 1fr; }
+    .flow-steps { flex-direction: column; }
+    .flow-step:not(:last-child)::after { display: none; }
+    .page-title { font-size: 28px; }
+    .site-nav { padding: 0 20px; }
+    .nav-breadcrumb { display: none; }
+  }
+</style>
+
+</head>
+<body>
+
+<!-- NAV -->
+
+<nav class="site-nav">
+  <a href="#" class="nav-logo">
+    <div class="logo-icon"></div>
+    EVERPERFORM
+  </a>
+  <div class="nav-breadcrumb">
+    <a href="#">Collateral</a>
+    <span class="breadcrumb-sep">/</span>
+    <span class="breadcrumb-current">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      Capability Statement — Replit Build Brief
+    </span>
+  </div>
+  <div class="nav-actions">
+    <a href="#" class="btn btn-outline">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download PDF
+    </a>
+    <a href="#" class="btn btn-outline">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Open in Canva
+    </a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+
+<div class="page-wrapper">
+
+  <!-- PAGE HEADER -->
+
+  <div class="page-header">
+    <div class="overline">AI-DRIVEN WORKFORCE INTELLIGENCE</div>
+    <h1 class="page-title">Capability Statement<br>— Build Brief for Replit</h1>
+    <p class="page-subtitle">
+      This document is the complete specification for building the <strong>Everperform Capability Statement</strong> as a web page on the Collateral section of everperform.com. It covers design system, page structure, all content sections, component patterns, and implementation guidance.
+    </p>
+  </div>
+
+  <div class="alert info">
+    <span class="alert-icon">ℹ️</span>
+    <div><strong>Purpose:</strong> Build a scrollable, single-page web document that mirrors the design language of the existing collateral pages (2-Page Sales Overview). Users should be able to read it inline and download it as a PDF. Match the visual style shown in the site screenshots exactly — white background, pastel feature cards, large typography, circular check icons.</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 1. DESIGN SYSTEM -->
+
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">1</div>
+      <div class="section-title">Design System & Brand Tokens</div>
+    </div>
+    <p class="section-body">Implement the following CSS variables as the foundation. All components must derive from these tokens — no hardcoded colours.</p>
+
+```
+<div class="code-block">
+```
+
+<span class="cmt">/* ─── Everperform Brand Tokens ─── */</span>
+<span class="kw">:root</span> {
+<span class="cmt">/* Core brand */</span>
+–ep-purple:        <span class="str">#4B2D83</span>;   <span class="cmt">/* Primary — buttons, headings, icons */</span>
+–ep-purple-dark:   <span class="str">#2D1A55</span>;   <span class="cmt">/* Dark sections, footer */</span>
+–ep-purple-mid:    <span class="str">#6B4AA0</span>;   <span class="cmt">/* Secondary purple */</span>
+–ep-purple-light:  <span class="str">#9B7EC8</span>;   <span class="cmt">/* Subtext on dark bg */</span>
+–ep-purple-pale:   <span class="str">#F0EDF9</span>;   <span class="cmt">/* Light section background */</span>
+–ep-coral:         <span class="str">#E85B4A</span>;   <span class="cmt">/* Accent — stats, CTAs, highlights */</span>
+
+<span class="cmt">/* Pillar pastel cards (matching website) */</span>
+–ep-mint-bg:       <span class="str">#E6F5F0</span>;   <span class="cmt">/* Performance card */</span>
+–ep-mint-text:     <span class="str">#1A7A5A</span>;
+–ep-lavender-bg:   <span class="str">#EDE8F9</span>;   <span class="cmt">/* Wellbeing card */</span>
+–ep-lavender-text: <span class="str">#5B3EA6</span>;
+–ep-gold-bg:       <span class="str">#FEF3DC</span>;   <span class="cmt">/* Compliance card */</span>
+–ep-gold-text:     <span class="str">#92600A</span>;
+
+<span class="cmt">/* Neutral scale */</span>
+–ep-gray-50:  <span class="str">#F8F8FC</span>;
+–ep-gray-100: <span class="str">#F0EDF9</span>;
+–ep-gray-200: <span class="str">#E2DBF0</span>;
+–ep-gray-600: <span class="str">#5A4E7A</span>;
+–ep-gray-800: <span class="str">#1A1030</span>;
+
+<span class="cmt">/* Typography */</span>
+–ep-font: <span class="str">‘DM Sans’</span>, <span class="str">‘Inter’</span>, system-ui, sans-serif;
+–ep-radius: <span class="str">12px</span>;
+–ep-radius-sm: <span class="str">8px</span>;
+}
+</div>
+
+```
+<div class="alert warning">
+  <span class="alert-icon">⚠️</span>
+  <div><strong>Typography:</strong> Use <code style="font-family:monospace;font-size:12px">DM Sans</code> from Google Fonts. Weights needed: 300, 400, 500, 600, 700. The overline labels (e.g. "AI-DRIVEN WORKFORCE INTELLIGENCE") should use <code style="font-family:monospace;font-size:12px">letter-spacing: 0.12em; font-size: 11px; font-weight: 600</code> in purple.</div>
+</div>
+```
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- 2. PAGE STRUCTURE -->
+
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">2</div>
+      <div class="section-title">Page Structure & Navigation</div>
+    </div>
+    <div class="section-body">
+      <p>The page should be a single HTML file. It reuses the same sticky nav pattern visible on the existing collateral pages.</p>
+    </div>
+
+```
+<div class="alert info">
+  <span class="alert-icon">🧩</span>
+  <div><strong>Nav pattern:</strong> Sticky top bar with: <strong>Logo left</strong> → <strong>Breadcrumb center</strong> (Collateral / Capability Statement) → <strong>Action buttons right</strong> ("Download PDF" + "Open in Canva" outlined buttons). Matches the exact pattern in the screenshots.</div>
+</div>
+
+<div class="card">
+  <div class="card-title">HTML Skeleton</div>
+  <div class="code-block">
+```
+
+<span class="kw"><nav</span> <span class="fn">class</span>=<span class="str">“ep-nav”</span><span class="kw">></span>
+<span class="cmt"><!– logo | breadcrumb | download + canva buttons –></span>
+<span class="kw"></nav></span>
+
+<span class="kw"><main</span> <span class="fn">class</span>=<span class="str">“ep-page”</span><span class="kw">></span>
+<span class="kw"><section</span> <span class="fn">id</span>=<span class="str">“cover”</span><span class="kw">></span><span class="cmt"><!– Hero / Title –></span><span class="kw"></section></span>
+<span class="kw"><section</span> <span class="fn">id</span>=<span class="str">“about”</span><span class="kw">></span><span class="cmt"><!– About + the problem –></span><span class="kw"></section></span>
+<span class="kw"><section</span> <span class="fn">id</span>=<span class="str">“pillars”</span><span class="kw">></span><span class="cmt"><!– 3 pillar cards –></span><span class="kw"></section></span>
+<span class="kw"><section</span> <span class="fn">id</span>=<span class="str">“ai-engine”</span><span class="kw">></span><span class="cmt"><!– 5-step AI flow –></span><span class="kw"></section></span>
+<span class="kw"><section</span> <span class="fn">id</span>=<span class="str">“capabilities”</span><span class="kw">></span><span class="cmt"><!– Features by pillar –></span><span class="kw"></section></span>
+<span class="kw"><section</span> <span class="fn">id</span>=<span class="str">“toolkit”</span><span class="kw">></span><span class="cmt"><!– Assessment Toolkit –></span><span class="kw"></section></span>
+<span class="kw"><section</span> <span class="fn">id</span>=<span class="str">“results”</span><span class="kw">></span><span class="cmt"><!– Case studies –></span><span class="kw"></section></span>
+<span class="kw"><section</span> <span class="fn">id</span>=<span class="str">“pricing”</span><span class="kw">></span><span class="cmt"><!– Plans –></span><span class="kw"></section></span>
+<span class="kw"><section</span> <span class="fn">id</span>=<span class="str">“stakeholders”</span><span class="kw">></span><span class="cmt"><!– Roles –></span><span class="kw"></section></span>
+<span class="kw"><section</span> <span class="fn">id</span>=<span class="str">“cta”</span><span class="kw">></span><span class="cmt"><!– CTA / next steps –></span><span class="kw"></section></span>
+<span class="kw"></main></span>
+</div>
+</div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- 3. SECTION SPECIFICATIONS -->
+
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">3</div>
+      <div class="section-title">Section-by-Section Content Specification</div>
+    </div>
+    <p class="section-body">Build these 10 sections in order. Each section spec includes the exact content, layout pattern, and component type to use.</p>
+
+```
+<!-- Section 1 -->
+<div class="section-page">
+  <div class="section-page-header">
+    <div class="section-page-title">
+      <span style="color:var(--purple);font-size:13px;font-weight:700">01</span>
+      Hero / Cover Section
+    </div>
+    <span class="section-page-tag content">content</span>
+  </div>
+  <div class="section-page-body">
+    <p><strong>Layout:</strong> Full-width, white background. Overline + H1 + subtitle. Matches "Elevate wellbeing. Drive sustainable performance." pattern from screenshots.</p>
+    <p><strong>Overline:</strong> "AI-DRIVEN WORKFORCE INTELLIGENCE"</p>
+    <p><strong>H1:</strong> "Elevate wellbeing.<br>Drive sustainable performance."</p>
+    <p><strong>Subtitle:</strong> "Everperform unites performance, wellbeing, and compliance data into one AI-driven platform — so leaders can see risk early, act consistently, and prove improvement over time."</p>
+    <p><strong>Below subtitle:</strong> Three small icon cards in a row (matching screenshot bottom): Performance (green/mint, pulse-line icon), Wellbeing (lavender, heart icon), Compliance (gold/amber, shield icon). Each with a 2-word label.</p>
+    <p><strong>Max width:</strong> 800px, centered, <code style="font-family:monospace;font-size:12px">padding: 80px 40px 60px</code></p>
+  </div>
+</div>
+
+<!-- Section 2 -->
+<div class="section-page">
+  <div class="section-page-header">
+    <div class="section-page-title">
+      <span style="color:var(--purple);font-size:13px;font-weight:700">02</span>
+      About Everperform
+    </div>
+    <span class="section-page-tag content">content</span>
+  </div>
+  <div class="section-page-body">
+    <p><strong>Layout:</strong> Two-column. Left: narrative paragraph. Right: 4 stat cards (dark purple bg, coral stat value).</p>
+    <p><strong>Left column heading:</strong> "We exist because organisations deserve better than guesswork."</p>
+    <p><strong>Left column body:</strong> "Most organisations manage people reactively — responding to burnout, incidents, and turnover only after the damage is done. Compliance sits in silos. Wellbeing is measured annually. Performance is tracked in spreadsheets. Everperform changes that."</p>
+    <p><strong>Right column — 4 stat cards:</strong></p>
+    <p>• <strong>$17B</strong> — lost productivity cost to Australia each year</p>
+    <p>• <strong>70%</strong> — of engagement variance driven by manager quality</p>
+    <p>• <strong>WHS 2024</strong> — Psychosocial safety now a board-level legal obligation</p>
+    <p>• <strong>3–4×</strong> — cost of replacing a single employee lost to burnout</p>
+  </div>
+</div>
+
+<!-- Section 3 -->
+<div class="section-page">
+  <div class="section-page-header">
+    <div class="section-page-title">
+      <span style="color:var(--purple);font-size:13px;font-weight:700">03</span>
+      The Three Pillars
+    </div>
+    <span class="section-page-tag content">content</span>
+  </div>
+  <div class="section-page-body">
+    <p><strong>Layout:</strong> Section heading + 3-column card grid. Use the pastel card style from the site screenshots — each card has a tinted background, an icon, a coloured label, bold heading, description, and a bullet list of features.</p>
+    <p><strong>Heading:</strong> "A New Category of Workforce Intelligence"</p>
+    <p><strong>Subheading (italic, purple):</strong> "Performance drives growth. Wellbeing sustains it. Compliance protects it."</p>
+    <p><strong>Card 1 — PERFORMANCE</strong> — mint/green card</p>
+    <p style="margin-left:16px">Icon: pulse/chart-line · Heading: "Measurable Outcomes" · Features: Performance scorecards & target tracking · Billable hours & productivity analytics · 9-box talent calibration mapping · Real-time risk signal dashboards</p>
+    <p><strong>Card 2 — WELLBEING</strong> — lavender card</p>
+    <p style="margin-left:16px">Icon: heart · Heading: "Human Sustainability" · Features: Continuous pulse & engagement surveys · Heatmap visualisation by team & theme · Manager conversation intelligence · Burnout & resignation risk detection</p>
+    <p><strong>Card 3 — COMPLIANCE</strong> — gold/amber card</p>
+    <p style="margin-left:16px">Icon: shield · Heading: "Organisational Trust" · Features: Psychosocial hazard risk register · Automated compliance evidence trail · Board & director reporting dashboards · WHS 2024 regulatory alignment</p>
+  </div>
+</div>
+
+<!-- Section 4 -->
+<div class="section-page">
+  <div class="section-page-header">
+    <div class="section-page-title">
+      <span style="color:var(--purple);font-size:13px;font-weight:700">04</span>
+      The AI Engine™
+    </div>
+    <span class="section-page-tag dark">dark section</span>
+  </div>
+  <div class="section-page-body">
+    <p><strong>Layout:</strong> Dark purple background section (#2D1A55). White heading. 5-step horizontal flow with numbered cards. Step 3 (ACT) uses coral background as the highlighted centre step.</p>
+    <p><strong>Heading:</strong> "The Everperform AI Engine™"</p>
+    <p><strong>Subline:</strong> "AI-native from the ground up — every interaction makes it smarter"</p>
+    <p><strong>5 Steps:</strong></p>
+    <p>1. <strong>CAPTURE</strong> — Continuous signals from people, teams, and systems — wellbeing, performance, and compliance data.</p>
+    <p>2. <strong>ANALYSE</strong> — AI detects behavioural and operational patterns, identifying emerging risks and disengagement early.</p>
+    <p>3. <strong>ACT</strong> ← coral highlight — Insight-driven recommendations guide managers and teams to take proactive, targeted action.</p>
+    <p>4. <strong>ASSURE</strong> — Compliance and psychosocial obligations monitored and evidenced automatically — board-ready.</p>
+    <p>5. <strong>LEARN</strong> — Outcomes feed back into the AI engine, continuously refining models and improving prediction accuracy.</p>
+    <p><strong>Footer bar (inside section):</strong> "The more Everperform is used, the smarter it becomes — creating a compounding data and intelligence moat."</p>
+  </div>
+</div>
+
+<!-- Section 5 -->
+<div class="section-page">
+  <div class="section-page-header">
+    <div class="section-page-title">
+      <span style="color:var(--purple);font-size:13px;font-weight:700">05</span>
+      Core Capabilities (3 subsections)
+    </div>
+    <span class="section-page-tag content">content</span>
+  </div>
+  <div class="section-page-body">
+    <p><strong>Layout:</strong> Three subsections, each with a left-coloured panel + right feature cards. Use an alternating or tabbed layout if preferred. Each sub-section corresponds to one pillar.</p>
+    <p><strong>Sub A — Performance:</strong> Left panel purple, highlights: "16.46× ROI", right side: 4 feature detail cards (Performance Scorecards, Performance Risk Signals, 9-Box Talent Calibration, Productivity & Utilisation Analytics)</p>
+    <p><strong>Sub B — Wellbeing:</strong> Left panel coral. Pulse themes listed: Psychosocial Safety, Performance & Recognition, Wellbeing & Engagement, Organisational Change, Compliance & Safety. Right: 4 feature cards.</p>
+    <p><strong>Sub C — Compliance:</strong> Left panel mid-purple. WHS 2024 callout box. Right: 4 feature cards including Risk Register, Audit Trail, Board Dashboards, WEGA Reporting.</p>
+  </div>
+</div>
+
+<!-- Section 6 -->
+<div class="section-page">
+  <div class="section-page-header">
+    <div class="section-page-title">
+      <span style="color:var(--purple);font-size:13px;font-weight:700">06</span>
+      Assessment Toolkit
+    </div>
+    <span class="section-page-tag content">content</span>
+  </div>
+  <div class="section-page-body">
+    <p><strong>Layout:</strong> Section heading + 6-card grid (2 rows × 3 cols). Each card has a numbered circle, step title, a coloured badge tag (Mandatory / Recommended / Best Practice), and description.</p>
+    <p><strong>Heading:</strong> "The Everperform Assessment Toolkit"</p>
+    <p><strong>6 Steps:</strong></p>
+    <p>1. <strong>AWARENESS</strong> <span class="tag coral">Mandatory</span> — Recognise WHS psychosocial obligations now in effect Australia-wide.</p>
+    <p>2. <strong>ASSESSMENT</strong> <span class="tag coral">Mandatory</span> — Conduct anonymous survey or baseline measurement.</p>
+    <p>3. <strong>ANALYSIS</strong> <span class="tag coral">Mandatory</span> — Create risk register with deep analysis of psychosocial hazards.</p>
+    <p>4. <strong>IMPLEMENT</strong> <span class="tag coral">Mandatory</span> — Deploy ongoing measurement structure combining safety and engagement signals.</p>
+    <p>5. <strong>SUPPORT</strong> <span class="tag purple">Recommended</span> — Workshops, bullying prevention, leadership development, manager capability building.</p>
+    <p>6. <strong>GOVERN</strong> <span class="tag green">Best Practice</span> — Board governance: risk oversight, audit trail, compliance dashboard, regulatory reporting.</p>
+  </div>
+</div>
+
+<!-- Section 7 -->
+<div class="section-page">
+  <div class="section-page-header">
+    <div class="section-page-title">
+      <span style="color:var(--purple);font-size:13px;font-weight:700">07</span>
+      Proof of Impact
+    </div>
+    <span class="section-page-tag content">content</span>
+  </div>
+  <div class="section-page-body">
+    <p><strong>Layout:</strong> This section MUST match the screenshot almost exactly — two cards side by side with pill badge tags ("Safety & Wellbeing" in mint-green, "Performance & Productivity" in blue-lavender), client line, and circular check-icon bullet list.</p>
+    <p><strong>Heading:</strong> "Proof of Impact"</p>
+    <p><strong>Card 1 — Safety & Wellbeing</strong> (mint badge): National firm, 150+ employees. ✓ 21 employees identified with risk signals · ✓ 28% reduction in risk indicators · ✓ Estimated cost saving: $681,750+</p>
+    <p><strong>Card 2 — Performance & Productivity</strong> (blue badge): Sydney-based firm, 275 employees. ✓ Revenue uplift: $3.05M · ✓ High performers up: +14.06% · ✓ Underperformance down: −28.33% · ✓ ROI: 16.46×</p>
+    <p><strong>Below cards — 3 stat callouts</strong> (large numbers in coral, matching the partially visible bottom of the screenshot):</p>
+  </div>
+</div>
+<!-- Live preview of proof section -->
+<div class="proof-grid" style="margin-top:12px">
+  <div class="proof-card">
+    <div class="proof-header">
+      <span class="proof-tag green">Safety &amp; Wellbeing</span>
+      <span class="proof-client">National firm, 150+ employees</span>
+    </div>
+    <div class="proof-body">
+      <div class="proof-item"><div class="proof-check green">✓</div>21 employees identified with risk signals</div>
+      <div class="proof-item"><div class="proof-check green">✓</div>28% reduction in risk indicators</div>
+      <div class="proof-item"><div class="proof-check green">✓</div>Estimated cost saving: $681,750+</div>
+    </div>
+  </div>
+  <div class="proof-card">
+    <div class="proof-header">
+      <span class="proof-tag blue">Performance &amp; Productivity</span>
+      <span class="proof-client">Sydney-based firm, 275 employees</span>
+    </div>
+    <div class="proof-body">
+      <div class="proof-item"><div class="proof-check blue">✓</div>Revenue uplift: $3.05M</div>
+      <div class="proof-item"><div class="proof-check blue">✓</div>High performers up: +14.06%</div>
+      <div class="proof-item"><div class="proof-check blue">✓</div>Underperformance down: −28.33%</div>
+      <div class="proof-item"><div class="proof-check blue">✓</div>ROI: 16.46×</div>
+    </div>
+  </div>
+</div>
+<div class="stat-row" style="margin-top:12px">
+  <div class="stat-card"><div class="stat-value">19×</div><div class="stat-label">ROI (Future Advisory)</div></div>
+  <div class="stat-card"><div class="stat-value">$3.05M</div><div class="stat-label">Revenue uplift</div></div>
+  <div class="stat-card"><div class="stat-value">28%</div><div class="stat-label">Risk reduction</div></div>
+  <div class="stat-card"><div class="stat-value">$681K+</div><div class="stat-label">Cost savings</div></div>
+</div>
+<p style="font-size:12px;color:var(--gray-400);margin-top:8px;font-style:italic">↑ This is a live preview of the component pattern — build Section 07 to match this exactly.</p>
+
+<!-- Section 8 -->
+<div class="section-page" style="margin-top:20px">
+  <div class="section-page-header">
+    <div class="section-page-title">
+      <span style="color:var(--purple);font-size:13px;font-weight:700">08</span>
+      Plans &amp; Pricing
+    </div>
+    <span class="section-page-tag content">content</span>
+  </div>
+  <div class="section-page-body">
+    <p><strong>Layout:</strong> 4-column pricing cards. "Pro+" card gets a "Most Popular" badge and purple border treatment.</p>
+    <p><strong>Heading:</strong> "Simple, Transparent Pricing"</p>
+  </div>
+</div>
+<!-- Live pricing preview -->
+<div class="pricing-grid" style="margin-top:12px">
+  <div class="plan-card">
+    <div class="plan-name">Standard</div>
+    <div class="plan-price">$20<span> /seat/mo</span></div>
+    <div class="plan-desc">Performance &amp; Wellbeing Analytics</div>
+    <hr class="plan-divider">
+    <div class="plan-item"><div class="plan-dot"></div>Performance scorecards</div>
+    <div class="plan-item"><div class="plan-dot"></div>Wellbeing pulse surveys</div>
+    <div class="plan-item"><div class="plan-dot"></div>Team heatmaps</div>
+    <div class="plan-item"><div class="plan-dot"></div>Manager dashboards</div>
+    <div class="plan-item"><div class="plan-dot"></div>Basic reporting</div>
+  </div>
+  <div class="plan-card">
+    <div class="plan-name">Pro</div>
+    <div class="plan-price">$30<span> /seat/mo</span></div>
+    <div class="plan-desc">Standard + Billing &amp; Target Tracking</div>
+    <hr class="plan-divider">
+    <div class="plan-item"><div class="plan-dot"></div>Everything in Standard</div>
+    <div class="plan-item"><div class="plan-dot"></div>Billing &amp; utilisation tracking</div>
+    <div class="plan-item"><div class="plan-dot"></div>Target &amp; revenue analytics</div>
+    <div class="plan-item"><div class="plan-dot"></div>Performance risk signals</div>
+    <div class="plan-item"><div class="plan-dot"></div>Priority support</div>
+  </div>
+  <div class="plan-card featured">
+    <div class="plan-badge">MOST POPULAR</div>
+    <div class="plan-name">Pro+</div>
+    <div class="plan-price">$35<span> /seat/mo</span></div>
+    <div class="plan-desc">Pro + AI Insights &amp; Compliance Reporting</div>
+    <hr class="plan-divider">
+    <div class="plan-item"><div class="plan-dot coral"></div>Everything in Pro</div>
+    <div class="plan-item"><div class="plan-dot coral"></div>AI-driven insights engine</div>
+    <div class="plan-item"><div class="plan-dot coral"></div>Compliance risk register</div>
+    <div class="plan-item"><div class="plan-dot coral"></div>Audit trail &amp; evidence logs</div>
+    <div class="plan-item"><div class="plan-dot coral"></div>Board reporting dashboards</div>
+  </div>
+  <div class="plan-card">
+    <div class="plan-name">Enterprise</div>
+    <div class="plan-price" style="font-size:20px">Custom<span> pricing</span></div>
+    <div class="plan-desc">Full Custom Deployment</div>
+    <hr class="plan-divider">
+    <div class="plan-item"><div class="plan-dot"></div>Full platform access</div>
+    <div class="plan-item"><div class="plan-dot"></div>Custom integrations</div>
+    <div class="plan-item"><div class="plan-dot"></div>Managed AI services</div>
+    <div class="plan-item"><div class="plan-dot"></div>White-label analytics</div>
+    <div class="plan-item"><div class="plan-dot"></div>Dedicated implementation</div>
+  </div>
+</div>
+<p style="font-size:12px;color:var(--gray-400);margin-top:8px;font-style:italic">↑ Live pricing component preview — replicate this in the final page.</p>
+
+<!-- Section 9 -->
+<div class="section-page" style="margin-top:20px">
+  <div class="section-page-header">
+    <div class="section-page-title">
+      <span style="color:var(--purple);font-size:13px;font-weight:700">09</span>
+      For Every Stakeholder
+    </div>
+    <span class="section-page-tag content">content</span>
+  </div>
+  <div class="section-page-body">
+    <p><strong>Layout:</strong> 2×2 card grid. Each card has a left-side coloured border, role title, italic value proposition, and bullet list of specific benefits.</p>
+  </div>
+</div>
+<div class="stakeholder-grid" style="margin-top:12px">
+  <div class="stakeholder-card">
+    <div class="stakeholder-role">CEO / Executive</div>
+    <div class="stakeholder-value">Strategic people intelligence</div>
+    <ul class="stakeholder-items">
+      <li>Unified view of organisation health</li>
+      <li>Revenue &amp; performance correlation</li>
+      <li>Board-ready risk dashboards</li>
+      <li>ROI visibility across people investment</li>
+    </ul>
+  </div>
+  <div class="stakeholder-card">
+    <div class="stakeholder-role">HR Leader</div>
+    <div class="stakeholder-value">Proactive workforce management</div>
+    <ul class="stakeholder-items">
+      <li>Real employee voice, continuously</li>
+      <li>Actionable insights across all teams</li>
+      <li>Psychosocial compliance management</li>
+      <li>Evidence of culture investment</li>
+    </ul>
+  </div>
+  <div class="stakeholder-card">
+    <div class="stakeholder-role">People Manager</div>
+    <div class="stakeholder-value">Right conversations at the right time</div>
+    <ul class="stakeholder-items">
+      <li>Team performance at a glance</li>
+      <li>AI-guided conversation prompts</li>
+      <li>Early warning signals for at-risk staff</li>
+      <li>Documented support trail</li>
+    </ul>
+  </div>
+  <div class="stakeholder-card">
+    <div class="stakeholder-role">Board / Director</div>
+    <div class="stakeholder-value">Governance confidence</div>
+    <ul class="stakeholder-items">
+      <li>WHS 2024 compliance assurance</li>
+      <li>Audit-ready evidence trail</li>
+      <li>Real-time risk oversight</li>
+      <li>Director duty of care satisfied</li>
+    </ul>
+  </div>
+</div>
+<p style="font-size:12px;color:var(--gray-400);margin-top:8px;font-style:italic">↑ Live stakeholder component preview — replicate in final page.</p>
+
+<!-- Section 10 -->
+<div class="section-page" style="margin-top:20px">
+  <div class="section-page-header">
+    <div class="section-page-title">
+      <span style="color:var(--purple);font-size:13px;font-weight:700">10</span>
+      CTA / Next Steps
+    </div>
+    <span class="section-page-tag dark">dark section</span>
+  </div>
+  <div class="section-page-body">
+    <p><strong>Layout:</strong> Dark purple section (#2D1A55), split into left large heading + right 3-step card stack. Coral CTA button at bottom. Footer bar with contact details.</p>
+    <p><strong>Left heading:</strong> "Ready to transform how your people perform?"</p>
+    <p><strong>3 Steps:</strong></p>
+    <p>01 · <strong>Book a Discovery Call</strong> — 30-minute call to understand your current state and compliance obligations.</p>
+    <p>02 · <strong>Assessment Workshop</strong> — Guided session to baseline workforce data and identify priority risks.</p>
+    <p>03 · <strong>Platform Activation</strong> — Go live with your first pulse within 2–3 weeks. Real insights from day one.</p>
+    <p><strong>CTA Button:</strong> "Get a Demo" → links to everperform.com/demo (purple button, white text)</p>
+    <p><strong>Contact bar:</strong> everperform.com  |  sales@everperform.com</p>
+  </div>
+</div>
+```
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- 4. COMPONENT PATTERNS -->
+
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">4</div>
+      <div class="section-title">Reusable Component Patterns</div>
+    </div>
+    <p class="section-body" style="margin-bottom:20px">These patterns must be consistent across all sections. Build them as utility classes or components so they can be reused.</p>
+
+```
+<div class="feature-grid">
+  <div class="feature-card mint">
+    <div class="feature-icon">🏷️</div>
+    <div class="feature-card-title">Pill Badge / Tag</div>
+    <div class="feature-card-body">Rounded pill with tinted bg + matching text colour. Sizes: small (10–11px), medium (12–13px). Used for: section tags, step labels (Mandatory/Recommended), pillar labels (PERFORMANCE/WELLBEING/COMPLIANCE).</div>
+  </div>
+  <div class="feature-card lavender">
+    <div class="feature-icon">⭕</div>
+    <div class="feature-card-title">Circular Check Icon</div>
+    <div class="feature-card-body">16–18px circle with a checkmark inside. Colour varies by context (mint-green for safety, lavender-blue for performance). Used in the Proof of Impact case study cards — matches the screenshot exactly.</div>
+  </div>
+  <div class="feature-card gold">
+    <div class="feature-icon">📊</div>
+    <div class="feature-card-title">Stat Callout</div>
+    <div class="feature-card-body">Large number (28–36px) in coral, small label below in gray-600. Used in the About section (dark bg variant) and Proof of Impact (light bg variant). Never centre text in body — only centre numbers in stat cards.</div>
+  </div>
+  <div class="feature-card coral">
+    <div class="feature-icon">🃏</div>
+    <div class="feature-card-title">Pastel Feature Card</div>
+    <div class="feature-card-body">Rounded card with a tinted background (mint/lavender/gold), a small icon, a coloured label, bold heading, description text, and optional bullet list with square/dot markers. Do NOT use box-shadows — use border only.</div>
+  </div>
+</div>
+
+<div class="alert success" style="margin-top:20px">
+  <span class="alert-icon">✅</span>
+  <div><strong>Border radius consistency:</strong> All cards use <code style="font-family:monospace;font-size:12px">border-radius: 12px</code>. Buttons and tags use <code style="font-family:monospace;font-size:12px">border-radius: 8px</code>. Pill badges use <code style="font-family:monospace;font-size:12px">border-radius: 20px</code>. Never mix these.</div>
+</div>
+```
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- 5. IMPLEMENTATION NOTES -->
+
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">5</div>
+      <div class="section-title">Implementation Notes for Replit</div>
+    </div>
+
+```
+<div class="card">
+  <div class="card-title">File structure</div>
+  <div class="code-block">
+```
+
+everperform-capability/
+├── index.html          <span class="cmt"># Single-file build</span>
+├── styles/
+│   └── main.css        <span class="cmt"># Or embedded <style> tag in index.html</span>
+└── assets/
+└── logo.svg        <span class="cmt"># Everperform logo (circle-O wordmark)</span>
+</div>
+</div>
+
+```
+<div class="card" style="margin-top:12px">
+  <div class="card-title">PDF Download Button</div>
+  <div class="card-body">
+    Use <code style="font-family:monospace;font-size:12px">window.print()</code> with a <code style="font-family:monospace;font-size:12px">@media print</code> stylesheet that hides the nav, removes shadows, and sets sensible page breaks. Add <code style="font-family:monospace;font-size:12px">page-break-before: always</code> between major sections. The nav's "Download PDF" button should call this.
+  </div>
+</div>
+
+<div class="card" style="margin-top:12px">
+  <div class="card-title">Logo SVG — Build inline</div>
+  <div class="code-block">
+```
+
+<span class="kw"><svg</span> <span class="fn">viewBox</span>=<span class="str">“0 0 32 32”</span> <span class="fn">width</span>=<span class="str">“28”</span> <span class="fn">height</span>=<span class="str">“28”</span><span class="kw">></span>
+<span class="kw"><circle</span> <span class="fn">cx</span>=<span class="str">“16”</span> <span class="fn">cy</span>=<span class="str">“16”</span> <span class="fn">r</span>=<span class="str">“14”</span>
+<span class="fn">fill</span>=<span class="str">“none”</span> <span class="fn">stroke</span>=<span class="str">”#4B2D83”</span> <span class="fn">stroke-width</span>=<span class="str">“2.5”</span><span class="kw">/></span>
+<span class="kw"><circle</span> <span class="fn">cx</span>=<span class="str">“16”</span> <span class="fn">cy</span>=<span class="str">“16”</span> <span class="fn">r</span>=<span class="str">“5.5”</span>
+<span class="fn">fill</span>=<span class="str">”#4B2D83”</span><span class="kw">/></span>
+<span class="kw"></svg></span>
+</div>
+</div>
+
+```
+<div class="card" style="margin-top:12px">
+  <div class="card-title">Responsiveness</div>
+  <div class="card-body">
+    The page should be fully responsive. On mobile (≤ 640px): all multi-column grids collapse to single column, the nav hides the breadcrumb and action buttons compress. Use CSS Grid with <code style="font-family:monospace;font-size:12px">grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))</code> for most grids. The flow steps (AI Engine section) become a vertical stack on mobile.
+  </div>
+</div>
+
+<div class="card" style="margin-top:12px">
+  <div class="card-title">Animations (optional but recommended)</div>
+  <div class="card-body">
+    Subtle <code style="font-family:monospace;font-size:12px">fadeInUp</code> on sections as they enter viewport. Use <code style="font-family:monospace;font-size:12px">IntersectionObserver</code> to add an <code style="font-family:monospace;font-size:12px">is-visible</code> class. Keep animation duration 300–400ms, easing <code style="font-family:monospace;font-size:12px">ease-out</code>. The stat numbers should count up on first view (optional JavaScript counter effect).
+  </div>
+</div>
+```
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- 6. DESIGN REFERENCE -->
+
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">6</div>
+      <div class="section-title">Design Reference Summary</div>
+    </div>
+    <p class="section-body" style="margin-bottom:20px">Quick reference checklist to validate the build matches the existing collateral pages.</p>
+
+```
+<div class="feature-grid">
+  <div class="feature-card mint">
+    <div class="feature-card-title">✓ Match the nav pattern</div>
+    <div class="feature-card-body">Logo left · Breadcrumb "Collateral / [title]" center · "Download PDF" + "Open in Canva" outline buttons right — identical to 2-Page Sales Overview nav</div>
+  </div>
+  <div class="feature-card lavender">
+    <div class="feature-card-title">✓ Match the case study cards</div>
+    <div class="feature-card-body">Rounded card with soft border, pill tag top-left (mint for Safety, blue for Performance), client name, circular check icon bullets — pixel-perfect match to screenshot</div>
+  </div>
+  <div class="feature-card gold">
+    <div class="feature-card-title">✓ Match the hero pattern</div>
+    <div class="feature-card-body">Overline label in uppercase purple · Large bold heading · Subtitle paragraph · 3-icon row at bottom with mint/lavender/gold pastel backgrounds</div>
+  </div>
+  <div class="feature-card coral">
+    <div class="feature-card-title">✓ Consistent colour use</div>
+    <div class="feature-card-body">Coral (#E85B4A) for stats and accents only. Purple (#4B2D83) for labels, icons, section marks. No other accent colors introduced.</div>
+  </div>
+</div>
+
+<div class="alert info" style="margin-top:20px">
+  <span class="alert-icon">📎</span>
+  <div><strong>Reference files:</strong> The PPTX version of this Capability Statement (16 slides) has already been created and contains all content in full. Use it as the content source. This brief defines the web page's look, feel and HTML/CSS structure to match the existing website collateral section.</div>
+</div>
+```
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- 7. CONTENT QUICK REFERENCE -->
+
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">7</div>
+      <div class="section-title">Key Content Strings — Quick Reference</div>
+    </div>
+    <p class="section-body" style="margin-bottom:20px">Copy these strings verbatim into the page. Do not paraphrase the taglines or stat values.</p>
+
+```
+<div class="card">
+  <div class="card-title">Core Taglines (use verbatim)</div>
+  <div class="code-block">
+```
+
+<span class="cmt">Hero headline:</span>
+“Elevate wellbeing. Drive sustainable performance.”
+
+<span class="cmt">Core positioning:</span>
+“Performance drives growth. Wellbeing sustains it. Compliance protects it.”
+
+<span class="cmt">Platform descriptor:</span>
+“The AI platform uniting Performance, Wellbeing and Compliance.”
+
+<span class="cmt">AI engine descriptor:</span>
+“Everperform transforms complex human data into adaptive,
+actionable intelligence, helping leaders support their people
+and improve results.”
+
+<span class="cmt">Compounding moat:</span>
+“The more Everperform is used, the smarter it becomes —
+creating a compounding data and intelligence moat.”
+</div>
+</div>
+
+```
+<div class="card" style="margin-top:12px">
+  <div class="card-title">Verified Metrics (do not change)</div>
+  <div class="code-block">
+```
+
+<span class="cmt">Case Study 1 — Safety & Wellbeing (National firm, 150+ employees):</span>
+21 employees identified with risk signals
+28% reduction in risk indicators
+$681,750+ estimated cost saving
+
+<span class="cmt">Case Study 2 — Performance & Productivity (Sydney-based, 275 employees):</span>
+Revenue uplift: $3.05M
+High performers up: +14.06%
+Underperformance down: −28.33%
+ROI: 16.46×
+
+<span class="cmt">Future Advisory Case Study:</span>
++9% revenue · −28% risk incidents · 19× ROI
+“Everperform’s insights helped us understand our people
+and prevent issues before they arose.”
+— Jason Robinson, Director
+
+<span class="cmt">Market stats:</span>
+$17B lost productivity cost to Australia each year (PwC, SafeWork Australia)
+70% of engagement variance attributable to manager quality
+TAM: USD $175B across HR Tech, People Analytics, Wellness, GRC, Performance
+</div>
+</div>
+
+```
+<div class="card" style="margin-top:12px">
+  <div class="card-title">Pricing (exact values)</div>
+  <div class="code-block">
+```
+
+Standard  →  $20/seat/month  →  Performance & Wellbeing Analytics
+Pro       →  $30/seat/month  →  + Billing & Target Tracking
+Pro+      →  $35/seat/month  →  + AI Insights & Compliance Reporting  [FEATURED]
+Enterprise →  Contact Sales   →  Full Custom Deployment
+</div>
+</div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- FOOTER -->
+
+  <div style="text-align:center;padding:40px 0 20px">
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px">
+      <div class="logo-icon" style="width:24px;height:24px"></div>
+      <span style="font-size:12px;font-weight:700;letter-spacing:0.12em;color:var(--gray-600)">EVERPERFORM</span>
+    </div>
+    <p style="font-size:13px;color:var(--gray-400)">everperform.com  ·  sales@everperform.com</p>
+    <p style="font-size:11px;color:var(--gray-400);margin-top:8px">Capability Statement — Replit Build Brief  ·  February 2026</p>
+  </div>
+
+</div>
+</body>
+</html>

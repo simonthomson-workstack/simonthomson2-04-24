@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Everperform — Performance Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Fraunces:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ep-teal:#00B4A6; --ep-teal-dark:#009688; --ep-teal-light:#E0F7F5;
+  --ep-navy:#0D1B2A; --ep-slate:#1B2838;
+  --ep-orange:#FF6B35; --ep-orange-light:#FFF0EB;
+  --ep-amber:#F5A623; --ep-red:#E74C3C; --ep-red-light:#FDE8E6;
+  --ep-green:#27AE60; --ep-green-light:#E8F8EF;
+  --ep-blue:#3498DB; --ep-purple:#8E44AD;
+  --text-primary:#1a1a2e; --text-secondary:#4a5568; --text-muted:#718096;
+  --surface:#fff; --surface-alt:#F7F8FA; --border:#E2E8F0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--text-primary);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--ep-navy) 0%,var(--ep-slate) 40%,#1a3a4a 100%);color:#fff;padding:80px 40px 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;background:radial-gradient(circle,rgba(0,180,166,.15) 0%,transparent 70%);border-radius:50%}
+.hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.hero-badge{display:inline-block;background:rgba(0,180,166,.15);border:1px solid rgba(0,180,166,.3);border-radius:20px;padding:6px 16px;font-size:13px;font-weight:500;color:var(--ep-teal);letter-spacing:.5px;margin-bottom:24px;text-transform:uppercase}
+.hero h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(32px,5vw,52px);line-height:1.15;margin-bottom:20px;max-width:800px}
+.hero h1 span{color:var(--ep-teal)}
+.hero-sub{font-size:18px;color:rgba(255,255,255,.7);max-width:700px;line-height:1.7;margin-bottom:32px}
+.hero-sub strong{color:rgba(255,255,255,.95);font-weight:600}
+
+/* NAV */
+.section-nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 40px}
+.section-nav-inner{max-width:1100px;margin:0 auto;display:flex;gap:0;overflow-x:auto}
+.section-nav a{padding:14px 20px;text-decoration:none;font-size:13px;font-weight:500;color:var(--text-muted);border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s}
+.section-nav a:hover,.section-nav a.active{color:var(--ep-teal-dark);border-bottom-color:var(--ep-teal)}
+
+/* SECTIONS */
+.section{max-width:1100px;margin:0 auto;padding:60px 40px}
+.section-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--ep-teal);margin-bottom:8px}
+.section h2{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(24px,3vw,36px);line-height:1.2;color:var(--ep-navy);margin-bottom:12px}
+.section h2 span{color:var(--ep-teal)}
+.section-intro{font-size:16px;color:var(--text-secondary);max-width:700px;line-height:1.7}
+.divider{border:none;height:1px;background:var(--border);max-width:1100px;margin:0 auto}
+
+/* DATA CONVERGENCE */
+.convergence-container{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:stretch;margin-top:32px}
+.data-column{padding:28px;border-radius:16px}
+.data-column.objective{background:linear-gradient(135deg,#EBF5FB,#D4EFFC);border:1px solid #B8DAEF}
+.data-column.subjective{background:linear-gradient(135deg,var(--ep-teal-light),#C8F0EC);border:1px solid #9FE2DB}
+.data-column h3{font-family:'Fraunces',serif;font-size:18px;font-weight:700;margin-bottom:4px}
+.data-column.objective h3{color:#1A5276}
+.data-column.subjective h3{color:#0E6655}
+.col-desc{font-size:13px;color:var(--text-muted);margin-bottom:16px;font-style:italic}
+.data-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+.data-item:last-child{border-bottom:none}
+.data-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.objective .data-icon{background:rgba(52,152,219,.15)}
+.subjective .data-icon{background:rgba(0,180,166,.15)}
+.data-item-content h4{font-size:14px;font-weight:600;margin-bottom:2px}
+.data-item-content p{font-size:12px;color:var(--text-muted);line-height:1.4}
+.convergence-center{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 16px}
+.convergence-arrow{width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--ep-teal);font-size:20px;animation:pulseArrow 2s ease-in-out infinite}
+@keyframes pulseArrow{0%,100%{opacity:.4;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+.convergence-engine{background:linear-gradient(135deg,var(--ep-navy),var(--ep-slate));color:#fff;border-radius:12px;padding:16px 14px;text-align:center;width:120px}
+.eng-label{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--ep-teal);font-weight:600}
+.eng-name{font-family:'Fraunces',serif;font-size:14px;font-weight:700;margin:4px 0}
+.eng-sub{font-size:10px;color:rgba(255,255,255,.5)}
+
+/* INSIGHT BOX */
+.insight-box{background:linear-gradient(135deg,var(--ep-teal-light),#f0fdfb);border:1px solid rgba(0,180,166,.2);border-radius:12px;padding:20px 24px;margin-top:24px}
+.insight-box h4{font-size:14px;font-weight:700;color:var(--ep-teal-dark);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.insight-box p{font-size:14px;color:var(--text-secondary);line-height:1.7}
+
+/* METRICS */
+.metrics-section{background:var(--surface-alt);border-radius:16px;padding:32px;margin-top:40px}
+.metrics-section h3{font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:var(--ep-navy);margin-bottom:6px}
+.metrics-desc{font-size:14px;color:var(--text-muted);margin-bottom:20px}
+.metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.metric-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;transition:all .2s}
+.metric-card:hover{border-color:var(--ep-teal);box-shadow:0 4px 16px rgba(0,180,166,.1)}
+.mc-formula{font-size:13px;font-weight:600;color:var(--ep-navy);margin-bottom:6px}
+.mc-formula .op{color:var(--ep-teal);font-weight:700}
+.mc-desc{font-size:12px;color:var(--text-muted);line-height:1.5}
+.mc-audience{display:inline-block;margin-top:8px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:3px 8px;border-radius:4px;background:var(--ep-teal-light);color:var(--ep-teal-dark)}
+
+/* GAUGE ROW */
+.gauge-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;margin-top:24px}
+.gauge-item{text-align:center;padding:16px 8px;background:#fff;border:1px solid var(--border);border-radius:12px}
+.gauge-ring{width:80px;height:80px;margin:0 auto 8px;position:relative}
+.gauge-ring svg{transform:rotate(-90deg);width:80px;height:80px}
+.gauge-bg{fill:none;stroke:#f1f3f5;stroke-width:6}
+.gauge-fill{fill:none;stroke-width:6;stroke-linecap:round}
+.gauge-val{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:18px;font-weight:700}
+.gi-label{font-size:11px;font-weight:500;color:var(--text-muted)}
+.gi-sub{font-size:10px;color:#adb5bd}
+
+/* QUADRANT */
+.quadrant-chart{position:relative;width:100%;max-width:680px;aspect-ratio:1;margin:20px auto 0;background:#f8f9fa;border-radius:16px;overflow:hidden;border:1px solid var(--border)}
+.qz{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all .3s}
+.qz:hover{filter:brightness(.96)}
+.qz-tl{top:0;left:0;width:50%;height:50%;background:rgba(243,156,18,.08);border-bottom:2px dashed rgba(0,0,0,.08);border-right:2px dashed rgba(0,0,0,.08)}
+.qz-tr{top:0;right:0;width:50%;height:50%;background:rgba(231,76,60,.06);border-bottom:2px dashed rgba(0,0,0,.08)}
+.qz-bl{bottom:0;left:0;width:50%;height:50%;background:rgba(52,152,219,.06);border-right:2px dashed rgba(0,0,0,.08)}
+.qz-br{bottom:0;right:0;width:50%;height:50%;background:rgba(39,174,96,.06)}
+.qz-label{font-family:'Fraunces',serif;font-size:15px;font-weight:700;margin-bottom:4px}
+.qz-tl .qz-label{color:#D4A017} .qz-tr .qz-label{color:var(--ep-red)}
+.qz-bl .qz-label{color:var(--ep-orange)} .qz-br .qz-label{color:var(--ep-green)}
+.qz-desc{font-size:11px;color:var(--text-muted);text-align:center;padding:0 16px;line-height:1.4}
+.qz-icon{font-size:28px;margin-bottom:8px}
+.qz-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:130px;height:130px;background:linear-gradient(135deg,var(--ep-teal),var(--ep-teal-dark));border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 32px rgba(0,180,166,.3);z-index:2}
+.qc-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;opacity:.8}
+.qc-name{font-family:'Fraunces',serif;font-size:13px;font-weight:700;text-align:center;line-height:1.2}
+.qc-pct{font-size:22px;font-weight:700;margin-top:2px}
+.ax{position:absolute;font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;z-index:3}
+.ax-x{bottom:8px;left:50%;transform:translateX(-50%)}
+.ax-y{left:8px;top:50%;transform:translateY(-50%) rotate(-90deg)}
+.ax-sm{font-size:10px;color:#adb5bd;text-transform:none;font-weight:400;position:absolute;z-index:3}
+
+/* DOTS */
+.dot{position:absolute;border-radius:50%;z-index:4;cursor:pointer;transition:all .2s;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.dot:hover{transform:scale(1.4);z-index:10;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.dot-tip{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--ep-navy);color:#fff;padding:8px 12px;border-radius:8px;font-size:11px;white-space:nowrap;z-index:20;pointer-events:none}
+.dot:hover .dot-tip{display:block}
+
+/* SCATTER */
+.scatter-plot{position:relative;width:100%;max-width:900px;height:480px;margin:20px auto 0;background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.sg-h{position:absolute;left:50px;right:16px;height:1px;background:#f1f3f5}
+.sg-v{position:absolute;top:16px;bottom:36px;width:1px;background:#f1f3f5}
+.scatter-region{position:absolute;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.sr-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.sr-pct{font-size:20px;font-weight:700}
+.sd{position:absolute;border-radius:50%;border:1.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.15);cursor:pointer;transition:all .2s;z-index:5}
+.sd:hover{transform:scale(1.5);z-index:10;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.sd-tip{display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--ep-navy);color:#fff;padding:6px 10px;border-radius:6px;font-size:10px;white-space:nowrap;z-index:20}
+.sd:hover .sd-tip{display:block}
+.sax{position:absolute;font-size:10px;color:var(--text-muted)}
+
+/* TREND CARDS */
+.trend-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:32px}
+.trend-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px;position:relative;overflow:hidden}
+.trend-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.trend-card.t-burn::before{background:var(--ep-red)}
+.trend-card.t-bore::before{background:var(--ep-amber)}
+.trend-card.t-resign::before{background:var(--ep-orange)}
+.trend-card.t-opt::before{background:var(--ep-green)}
+.tc-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.tc-title{font-size:14px;font-weight:600;color:var(--ep-navy)}
+.tc-count{font-size:22px;font-weight:700}
+.t-burn .tc-count{color:var(--ep-red)} .t-bore .tc-count{color:var(--ep-amber)}
+.t-resign .tc-count{color:var(--ep-orange)} .t-opt .tc-count{color:var(--ep-green)}
+.tc-desc{font-size:12px;color:var(--text-muted);line-height:1.5;margin-bottom:12px}
+.tc-spark{height:40px;display:flex;align-items:flex-end;gap:3px}
+.tc-spark .bar{flex:1;border-radius:2px 2px 0 0;opacity:.7;transition:opacity .2s}
+.tc-spark .bar:hover{opacity:1}
+.tc-period{display:flex;justify-content:space-between;font-size:9px;color:#adb5bd;margin-top:4px}
+
+/* PROFILE CARDS */
+.profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:32px}
+.profile-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:24px;position:relative}
+.pc-header{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.pc-avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:#fff}
+.pc-info h4{font-size:16px;font-weight:600}
+.pc-info p{font-size:12px;color:var(--text-muted)}
+.pc-status{position:absolute;top:16px;right:16px;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600}
+.pc-status.burnout{background:var(--ep-red-light);color:var(--ep-red)}
+.pc-status.thriving{background:var(--ep-green-light);color:var(--ep-green)}
+.pc-status.at-risk{background:var(--ep-orange-light);color:var(--ep-orange)}
+.pc-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.pc-metric{padding:10px;border-radius:8px;background:var(--surface-alt)}
+.pm-label{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);margin-bottom:2px}
+.pm-value{font-size:18px;font-weight:700}
+.pm-sub{font-size:10px;color:var(--text-muted)}
+.pc-insight{background:var(--surface-alt);border-radius:8px;padding:12px;border-left:3px solid var(--ep-teal)}
+.pi-label{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--ep-teal);font-weight:600;margin-bottom:4px}
+.pc-insight p{font-size:12px;color:var(--text-secondary);line-height:1.5}
+
+/* DECISION LAYERS */
+.layers-stack{display:flex;flex-direction:column;gap:12px;margin-top:32px}
+.layer-row{display:grid;grid-template-columns:160px 1fr;gap:16px;align-items:stretch}
+.layer-persona{display:flex;align-items:center;gap:10px;padding:16px;border-radius:12px;background:var(--ep-navy);color:#fff}
+.lp-icon{font-size:24px}
+.lp-title{font-size:13px;font-weight:600;line-height:1.3}
+.layer-actions{display:flex;gap:10px;overflow-x:auto;padding:4px 0}
+.layer-action{flex:0 0 auto;min-width:200px;padding:14px 16px;background:#fff;border:1px solid var(--border);border-radius:12px;transition:all .2s}
+.layer-action:hover{border-color:var(--ep-teal);box-shadow:0 2px 12px rgba(0,180,166,.1)}
+.layer-action h5{font-size:13px;font-weight:600;color:var(--ep-navy);margin-bottom:4px}
+.layer-action p{font-size:11px;color:var(--text-muted);line-height:1.4}
+
+/* BAR CHART */
+.bar-chart{background:#fff;border:1px solid var(--border);border-radius:14px;padding:24px;margin-top:32px}
+.bar-chart-title{font-family:'Fraunces',serif;font-size:16px;font-weight:700;color:var(--ep-navy);margin-bottom:20px}
+.bar-row{display:grid;grid-template-columns:120px 1fr 60px;align-items:center;gap:12px;margin-bottom:10px}
+.br-label{font-size:12px;font-weight:500;color:var(--text-secondary);text-align:right}
+.br-track{height:28px;background:#f1f3f5;border-radius:6px;overflow:hidden}
+.br-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:8px;font-size:11px;color:#fff;font-weight:600}
+.br-fill.perf{background:linear-gradient(90deg,var(--ep-blue),#5DADE2)}
+.br-fill.well{background:linear-gradient(90deg,var(--ep-teal),#48D1CC)}
+.br-fill.dual{background:linear-gradient(90deg,var(--ep-green),#58D68D)}
+.br-value{font-size:13px;font-weight:700;color:var(--text-primary)}
+
+/* BRIEF */
+.brief-content{background:var(--surface-alt);border-radius:16px;padding:32px;margin-top:32px}
+.brief-content h3{font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:var(--ep-navy);margin-bottom:16px}
+.brief-content p{font-size:14px;color:var(--text-secondary);line-height:1.8;margin-bottom:16px}
+.brief-content p:last-child{margin-bottom:0}
+.highlight{background:linear-gradient(120deg,rgba(0,180,166,.12) 0%,rgba(0,180,166,.04) 100%);padding:2px 6px;border-radius:4px;font-weight:600}
+
+/* CTA */
+.cta-section{background:linear-gradient(135deg,var(--ep-navy) 0%,var(--ep-slate) 100%);padding:60px 40px;text-align:center;color:#fff}
+.cta-section h2{font-family:'Fraunces',serif;font-size:28px;font-weight:700;margin-bottom:12px;color:#fff}
+.cta-section p{font-size:16px;color:rgba(255,255,255,.7);max-width:600px;margin:0 auto 24px}
+.cta-btn{display:inline-block;background:var(--ep-teal);color:#fff;padding:14px 32px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;transition:all .2s}
+.cta-btn:hover{background:var(--ep-teal-dark);transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,180,166,.3)}
+
+/* LEGEND */
+.legend{display:flex;gap:20px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted)}
+.legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .convergence-container{grid-template-columns:1fr}
+  .convergence-center{flex-direction:row;padding:16px}
+  .layer-row{grid-template-columns:1fr}
+  .hero{padding:48px 24px 40px} .section{padding:40px 24px}
+  .quadrant-chart{aspect-ratio:auto;height:480px}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Performance Intelligence</div>
+    <h1>Where <span>feeling</span> meets <span>fact</span>.</h1>
+    <p class="hero-sub">
+      Everperform connects <strong>subjective sentiment data</strong> — how people feel — with <strong>objective performance data</strong> — what the numbers say — to give every level of management the intelligence to act before small signals become big problems.
+    </p>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="section-nav">
+  <div class="section-nav-inner">
+    <a href="#convergence" class="active">Data Convergence</a>
+    <a href="#org-metrics">Organisation Metrics</a>
+    <a href="#quadrant">Performance × Wellbeing</a>
+    <a href="#scatter">Risk Scatter</a>
+    <a href="#profiles">Individual Intelligence</a>
+    <a href="#decisions">Decision Layers</a>
+    <a href="#brief">Website Brief</a>
+  </div>
+</nav>
+
+<!-- SECTION 1: DATA CONVERGENCE -->
+<section class="section" id="convergence">
+  <div class="section-header">
+    <div class="section-label">How It Works</div>
+    <h2>Two data streams. <span>One intelligence engine.</span></h2>
+    <p class="section-intro">Traditional platforms look at performance or wellbeing in isolation. Everperform combines both at the individual level — creating a complete picture that enables genuinely proactive management.</p>
+  </div>
+
+  <div class="convergence-container">
+    <div class="data-column objective">
+      <h3>Objective Data</h3>
+      <p class="col-desc">Factual, measurable, system-generated</p>
+      <div class="data-item"><div class="data-icon">⏱</div><div class="data-item-content"><h4>Time Data</h4><p>Productive hours, downtime, client-facing vs internal. Utilisation rates by week, month, quarter.</p></div></div>
+      <div class="data-item"><div class="data-icon">💰</div><div class="data-item-content"><h4>Billing Data</h4><p>Revenue-earning hours, WIP, realization rates. Internal cost centre allocation for non-billing roles.</p></div></div>
+      <div class="data-item"><div class="data-icon">🎯</div><div class="data-item-content"><h4>Targets Data</h4><p>Expected output metrics — e.g. 1,300 of 1,700 billable hours/yr for accountants. Progress-to-target ratios.</p></div></div>
+      <div class="data-item"><div class="data-icon">👤</div><div class="data-item-content"><h4>Employee Data</h4><p>Availability, FTE status, sick leave consumed, holiday leave taken, hours worked, overtime patterns.</p></div></div>
+    </div>
+
+    <div class="convergence-center">
+      <div class="convergence-arrow">→</div>
+      <div class="convergence-engine">
+        <div class="eng-label">Powered by</div>
+        <div class="eng-name">Everperform Intelligence</div>
+        <div class="eng-sub">AI correlation engine</div>
+      </div>
+      <div class="convergence-arrow">←</div>
+    </div>
+
+    <div class="data-column subjective">
+      <h3>Subjective Data</h3>
+      <p class="col-desc">Sentiment, feeling, human-reported</p>
+      <div class="data-item"><div class="data-icon">💬</div><div class="data-item-content"><h4>Transparent Pulse Responses</h4><p>Weekly individual sentiment signals across wellbeing, workload, role clarity, team dynamics, and purpose.</p></div></div>
+      <div class="data-item"><div class="data-icon">📝</div><div class="data-item-content"><h4>Comments &amp; Notes</h4><p>Open-text responses, manager conversation notes, action item narratives. Rich qualitative context.</p></div></div>
+      <div class="data-item"><div class="data-icon">📋</div><div class="data-item-content"><h4>Performance Reviews</h4><p>Structured performance management reports, goal assessments, development conversations.</p></div></div>
+      <div class="data-item"><div class="data-icon">⚡</div><div class="data-item-content"><h4>Action Items &amp; Interventions</h4><p>Manager actions taken, escalations logged, support provided. Full audit trail of care and response.</p></div></div>
+    </div>
+  </div>
+
+  <div class="insight-box">
+    <h4>💡 The Convergence Insight</h4>
+    <p>Neither data stream tells the full story alone. An employee hitting 110% of their billing target looks like a star performer — until you see their wellbeing score has dropped 30% over 8 weeks, their sick leave is climbing, and they've flagged "workload" as a concern twice. That's not performance. That's a burnout trajectory. Everperform sees both.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SECTION 2: ORGANISATION METRICS -->
+<section class="section" id="org-metrics">
+  <div class="section-header">
+    <div class="section-label">Configurable Intelligence</div>
+    <h2>Your metrics, <span>your way.</span></h2>
+    <p class="section-intro">Every organisation has unique ways they want to see the intersection of performance and wellbeing. Everperform's Organisation Metrics Table lets you define the combinations that matter most.</p>
+  </div>
+
+  <div class="metrics-section">
+    <h3>Example Metric Combinations</h3>
+    <p class="metrics-desc">Configure any pairing of objective and subjective data to create the views your leaders need.</p>
+    <div class="metrics-grid">
+      <div class="metric-card"><div class="mc-formula">Billed Hours <span class="op">×</span> EP Score</div><p class="mc-desc">Correlate revenue productivity with individual sentiment. Identify who's producing at the cost of their wellbeing.</p><span class="mc-audience">Partners / Directors</span></div>
+      <div class="metric-card"><div class="mc-formula">% Target <span class="op">×</span> Wellbeing</div><p class="mc-desc">Map target achievement against wellbeing trends. Surface sustainable vs unsustainable performance.</p><span class="mc-audience">Team Leaders</span></div>
+      <div class="metric-card"><div class="mc-formula">Overtime <span class="op">×</span> Engagement</div><p class="mc-desc">Track whether extra hours correlate with passion or pressure. Distinguish voluntary stretch from overload.</p><span class="mc-audience">HR / People Team</span></div>
+      <div class="metric-card"><div class="mc-formula">Sick Leave <span class="op">×</span> Workload Score</div><p class="mc-desc">Early-warning system: rising absence + declining workload sentiment = intervention needed now.</p><span class="mc-audience">Managers</span></div>
+      <div class="metric-card"><div class="mc-formula">Utilisation <span class="op">×</span> Role Clarity</div><p class="mc-desc">High utilisation + low role clarity = inefficiency risk. People working hard on the wrong things.</p><span class="mc-audience">Operations</span></div>
+      <div class="metric-card"><div class="mc-formula">Revenue/FTE <span class="op">×</span> Team Health</div><p class="mc-desc">Board-level view: revenue per head mapped against team health index. Is growth sustainable?</p><span class="mc-audience">Board / CxO</span></div>
+    </div>
+  </div>
+
+  <p style="font-size:13px;color:var(--text-muted);margin-top:32px;font-weight:500;">Example: Audit &amp; Assurance Team — Live Metrics</p>
+  <div class="gauge-row">
+    <div class="gauge-item"><div class="gauge-ring"><svg viewBox="0 0 80 80"><circle class="gauge-bg" cx="40" cy="40" r="34"/><circle class="gauge-fill" cx="40" cy="40" r="34" stroke="var(--ep-blue)" stroke-dasharray="213.6" stroke-dashoffset="42.7"/></svg><span class="gauge-val" style="color:var(--ep-blue)">82%</span></div><div class="gi-label">Utilisation</div><div class="gi-sub">Target: 78%</div></div>
+    <div class="gauge-item"><div class="gauge-ring"><svg viewBox="0 0 80 80"><circle class="gauge-bg" cx="40" cy="40" r="34"/><circle class="gauge-fill" cx="40" cy="40" r="34" stroke="var(--ep-teal)" stroke-dasharray="213.6" stroke-dashoffset="64.1"/></svg><span class="gauge-val" style="color:var(--ep-teal)">7.2</span></div><div class="gi-label">EP Score</div><div class="gi-sub">↓ 0.4 this month</div></div>
+    <div class="gauge-item"><div class="gauge-ring"><svg viewBox="0 0 80 80"><circle class="gauge-bg" cx="40" cy="40" r="34"/><circle class="gauge-fill" cx="40" cy="40" r="34" stroke="var(--ep-amber)" stroke-dasharray="213.6" stroke-dashoffset="160"/></svg><span class="gauge-val" style="color:var(--ep-amber)">3</span></div><div class="gi-label">At Risk</div><div class="gi-sub">of 24 people</div></div>
+    <div class="gauge-item"><div class="gauge-ring"><svg viewBox="0 0 80 80"><circle class="gauge-bg" cx="40" cy="40" r="34"/><circle class="gauge-fill" cx="40" cy="40" r="34" stroke="var(--ep-green)" stroke-dasharray="213.6" stroke-dashoffset="32"/></svg><span class="gauge-val" style="color:var(--ep-green)">85%</span></div><div class="gi-label">Target Progress</div><div class="gi-sub">YTD billable hrs</div></div>
+    <div class="gauge-item"><div class="gauge-ring"><svg viewBox="0 0 80 80"><circle class="gauge-bg" cx="40" cy="40" r="34"/><circle class="gauge-fill" cx="40" cy="40" r="34" stroke="var(--ep-red)" stroke-dasharray="213.6" stroke-dashoffset="150"/></svg><span class="gauge-val" style="color:var(--ep-red)">4.2</span></div><div class="gi-label">Avg Sick Days</div><div class="gi-sub">Per person / qtr</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SECTION 3: QUADRANT -->
+<section class="section" id="quadrant">
+  <div class="section-header">
+    <div class="section-label">Performance × Wellbeing Matrix</div>
+    <h2>Four quadrants. <span>Four conversations.</span></h2>
+    <p class="section-intro">By plotting individual performance data against wellbeing sentiment, Everperform reveals four distinct population groups — each requiring a fundamentally different management approach.</p>
+  </div>
+
+  <div class="quadrant-chart">
+    <div class="qz qz-tl"><span class="qz-icon">⚡</span><span class="qz-label">Boredom Risk</span><span class="qz-desc">High wellbeing, low output. Underutilised, role mismatch, or coasting. Need stretch &amp; challenge.</span></div>
+    <div class="qz qz-tr"><span class="qz-icon">🔥</span><span class="qz-label">Burnout Risk</span><span class="qz-desc">High wellbeing + high output — but for how long? At-risk overperformers. Intervene before the crash.</span></div>
+    <div class="qz qz-bl"><span class="qz-icon">🚪</span><span class="qz-label">Resignation Risk</span><span class="qz-desc">Low wellbeing, low output. Disengaged, potentially job-searching. Urgent conversation needed.</span></div>
+    <div class="qz qz-br"><span class="qz-icon">🎭</span><span class="qz-label">Role Risk</span><span class="qz-desc">Low wellbeing, high output. Performing through gritted teeth. Unsustainable. Likely to crash or quit suddenly.</span></div>
+    <div class="qz-center"><span class="qc-label">Optimal</span><span class="qc-name">Performance Culture Zone</span><span class="qc-pct">38%</span></div>
+    <span class="ax ax-x">Performance Output →</span>
+    <span class="ax ax-y">Wellbeing Score →</span>
+    <span class="ax-sm" style="bottom:8px;left:12px">Low</span>
+    <span class="ax-sm" style="bottom:8px;right:12px">High</span>
+    <span class="ax-sm" style="left:12px;bottom:12px;writing-mode:vertical-lr;transform:rotate(180deg)">Low</span>
+    <span class="ax-sm" style="left:12px;top:12px;writing-mode:vertical-lr;transform:rotate(180deg)">High</span>
+
+    <!-- Burnout dots -->
+    <div class="dot" style="width:12px;height:12px;background:var(--ep-red);top:18%;left:72%"><div class="dot-tip">Sarah M. — 112% target, WB 8.1 → declining</div></div>
+    <div class="dot" style="width:10px;height:10px;background:var(--ep-red);top:12%;left:82%"><div class="dot-tip">James K. — 118% target, 52hr avg week</div></div>
+    <div class="dot" style="width:14px;height:14px;background:var(--ep-red);top:22%;left:88%"><div class="dot-tip">Priya S. — 125% target, WB dropped 2.1 pts</div></div>
+    <div class="dot" style="width:9px;height:9px;background:var(--ep-red);top:8%;left:76%"><div class="dot-tip">Tom R. — 105% target, 3 sick days this month</div></div>
+    <!-- Boredom dots -->
+    <div class="dot" style="width:10px;height:10px;background:var(--ep-amber);top:15%;left:18%"><div class="dot-tip">Alex D. — 62% target, WB 8.4, low engagement</div></div>
+    <div class="dot" style="width:11px;height:11px;background:var(--ep-amber);top:20%;left:28%"><div class="dot-tip">Lisa T. — 58% target, WB 7.9, role clarity low</div></div>
+    <div class="dot" style="width:9px;height:9px;background:var(--ep-amber);top:10%;left:14%"><div class="dot-tip">Mark W. — 55% target, WB 8.8, overqualified</div></div>
+    <!-- Resignation dots -->
+    <div class="dot" style="width:12px;height:12px;background:var(--ep-orange);top:78%;left:15%"><div class="dot-tip">Chris B. — 45% target, WB 3.2, no actions taken</div></div>
+    <div class="dot" style="width:10px;height:10px;background:var(--ep-orange);top:85%;left:22%"><div class="dot-tip">Emma L. — 52% target, WB 4.1, leave increasing</div></div>
+    <div class="dot" style="width:11px;height:11px;background:var(--ep-orange);top:72%;left:30%"><div class="dot-tip">David H. — 60% target, WB 4.8, flagged twice</div></div>
+    <!-- Role risk dots -->
+    <div class="dot" style="width:11px;height:11px;background:var(--ep-purple);top:75%;left:78%"><div class="dot-tip">Rachel N. — 98% target, WB 4.5, overtime 12hr/wk</div></div>
+    <div class="dot" style="width:13px;height:13px;background:var(--ep-purple);top:82%;left:85%"><div class="dot-tip">Jordan P. — 106% target, WB 3.8, "struggling" flag</div></div>
+    <div class="dot" style="width:10px;height:10px;background:var(--ep-purple);top:68%;left:72%"><div class="dot-tip">Nina F. — 92% target, WB 5.1, no leave taken</div></div>
+    <!-- Optimal dots -->
+    <div class="dot" style="width:10px;height:10px;background:var(--ep-green);top:42%;left:48%"><div class="dot-tip">Sam R. — 88% target, WB 7.4, stable</div></div>
+    <div class="dot" style="width:9px;height:9px;background:var(--ep-green);top:38%;left:55%"><div class="dot-tip">Kate M. — 92% target, WB 7.8, improving</div></div>
+    <div class="dot" style="width:11px;height:11px;background:var(--ep-green);top:45%;left:42%"><div class="dot-tip">Ben C. — 85% target, WB 7.1, engaged</div></div>
+    <div class="dot" style="width:10px;height:10px;background:var(--ep-green);top:48%;left:58%"><div class="dot-tip">Amy W. — 95% target, WB 7.6, thriving</div></div>
+    <div class="dot" style="width:8px;height:8px;background:var(--ep-green);top:35%;left:50%"><div class="dot-tip">Ryan J. — 82% target, WB 8.0, balanced</div></div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot" style="background:var(--ep-red)"></span> Burnout Risk</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--ep-amber)"></span> Boredom Risk</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--ep-orange)"></span> Resignation Risk</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--ep-purple)"></span> Role Risk</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--ep-green)"></span> Optimal</div>
+  </div>
+
+  <div class="insight-box" style="margin-top:24px">
+    <h4>💡 The Quadrant Insight</h4>
+    <p>The top-right quadrant is the most dangerous — and the most commonly missed. These are your highest performers who also report high wellbeing <em>right now</em>. But the trend data tells a different story: declining wellbeing scores week-on-week, increasing overtime, rising sick leave. Without Everperform's convergence of objective and subjective data, these individuals look like your best people. In reality, they're 8–12 weeks from burnout.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SECTION 4: RISK SCATTER -->
+<section class="section" id="scatter">
+  <div class="section-header">
+    <div class="section-label">Population Distribution</div>
+    <h2>Whole-of-organisation <span>risk scatter.</span></h2>
+    <p class="section-intro">This scatter plot maps every individual by their performance-to-target ratio (x-axis) against their EP wellbeing score (y-axis). Colour coding surfaces risk zones instantly.</p>
+  </div>
+
+  <div class="scatter-plot">
+    <!-- Grid -->
+    <div class="sg-h" style="top:20%"></div><div class="sg-h" style="top:40%"></div><div class="sg-h" style="top:60%"></div><div class="sg-h" style="top:80%"></div>
+    <div class="sg-v" style="left:25%"></div><div class="sg-v" style="left:50%"></div><div class="sg-v" style="left:75%"></div>
+    <!-- Y labels -->
+    <span class="sax" style="left:6px;top:18%">9.0</span><span class="sax" style="left:6px;top:38%">7.0</span><span class="sax" style="left:6px;top:58%">5.0</span><span class="sax" style="left:6px;top:78%">3.0</span>
+    <!-- X labels -->
+    <span class="sax" style="bottom:4px;left:23%">40%</span><span class="sax" style="bottom:4px;left:48%">70%</span><span class="sax" style="bottom:4px;left:73%">100%</span><span class="sax" style="bottom:4px;right:8px">130%</span>
+    <!-- Axis titles -->
+    <span class="sax" style="bottom:18px;left:50%;transform:translateX(-50%);font-weight:600;color:var(--ep-navy)">% of Target Achieved →</span>
+    <!-- Performance Culture Zone -->
+    <div class="scatter-region" style="left:35%;top:22%;width:30%;height:32%;background:rgba(0,180,166,.06);border:2px dashed rgba(0,180,166,.25)"><span class="sr-label" style="color:var(--ep-teal-dark)">Performance Culture Zone</span><span class="sr-pct" style="color:var(--ep-teal)">38.2%</span></div>
+    <!-- Burnout cluster -->
+    <div class="sd" style="width:8px;height:8px;background:var(--ep-red);left:78%;top:15%"><span class="sd-tip">J. Kim — 118%, WB 8.6 ↓</span></div>
+    <div class="sd" style="width:9px;height:9px;background:var(--ep-red);left:82%;top:22%"><span class="sd-tip">S. Martinez — 112%, WB 7.8 ↓↓</span></div>
+    <div class="sd" style="width:7px;height:7px;background:var(--ep-red);left:88%;top:18%"><span class="sd-tip">P. Shah — 125%, WB 8.2 ↓</span></div>
+    <div class="sd" style="width:10px;height:10px;background:var(--ep-red);left:75%;top:28%"><span class="sd-tip">T. Roberts — 108%, WB 7.2 ↓↓↓</span></div>
+    <div class="sd" style="width:8px;height:8px;background:var(--ep-red);left:85%;top:12%"><span class="sd-tip">A. Chen — 130%, WB 8.8 ↓</span></div>
+    <div class="sd" style="width:7px;height:7px;background:var(--ep-red);left:92%;top:25%"><span class="sd-tip">M. O'Brien — 128%, WB 7.5 ↓↓</span></div>
+    <!-- Role risk -->
+    <div class="sd" style="width:9px;height:9px;background:var(--ep-purple);left:76%;top:65%"><span class="sd-tip">R. Nguyen — 98%, WB 4.5</span></div>
+    <div class="sd" style="width:8px;height:8px;background:var(--ep-purple);left:82%;top:72%"><span class="sd-tip">J. Park — 106%, WB 3.8</span></div>
+    <div class="sd" style="width:10px;height:10px;background:var(--ep-purple);left:72%;top:60%"><span class="sd-tip">N. Foster — 92%, WB 5.1</span></div>
+    <div class="sd" style="width:7px;height:7px;background:var(--ep-purple);left:86%;top:68%"><span class="sd-tip">L. Thompson — 110%, WB 4.2</span></div>
+    <!-- Boredom risk -->
+    <div class="sd" style="width:8px;height:8px;background:var(--ep-amber);left:18%;top:15%"><span class="sd-tip">A. Davis — 42%, WB 8.4</span></div>
+    <div class="sd" style="width:9px;height:9px;background:var(--ep-amber);left:22%;top:20%"><span class="sd-tip">L. Turner — 48%, WB 7.9</span></div>
+    <div class="sd" style="width:7px;height:7px;background:var(--ep-amber);left:14%;top:10%"><span class="sd-tip">M. Walker — 35%, WB 8.8</span></div>
+    <div class="sd" style="width:8px;height:8px;background:var(--ep-amber);left:26%;top:25%"><span class="sd-tip">B. Lee — 55%, WB 7.6</span></div>
+    <!-- Resignation risk -->
+    <div class="sd" style="width:9px;height:9px;background:var(--ep-orange);left:16%;top:78%"><span class="sd-tip">C. Brown — 38%, WB 3.2</span></div>
+    <div class="sd" style="width:8px;height:8px;background:var(--ep-orange);left:22%;top:85%"><span class="sd-tip">E. Lewis — 45%, WB 2.8</span></div>
+    <div class="sd" style="width:10px;height:10px;background:var(--ep-orange);left:28%;top:72%"><span class="sd-tip">D. Harris — 52%, WB 4.1</span></div>
+    <div class="sd" style="width:7px;height:7px;background:var(--ep-orange);left:12%;top:82%"><span class="sd-tip">F. Young — 30%, WB 2.5</span></div>
+    <div class="sd" style="width:8px;height:8px;background:var(--ep-orange);left:30%;top:80%"><span class="sd-tip">G. King — 48%, WB 3.6</span></div>
+    <!-- Optimal zone -->
+    <div class="sd" style="width:7px;height:7px;background:var(--ep-green);left:48%;top:32%"><span class="sd-tip">K. Morris — 78%, WB 7.4</span></div>
+    <div class="sd" style="width:8px;height:8px;background:var(--ep-green);left:55%;top:28%"><span class="sd-tip">S. Rogers — 85%, WB 7.8</span></div>
+    <div class="sd" style="width:7px;height:7px;background:var(--ep-green);left:42%;top:35%"><span class="sd-tip">B. Cooper — 72%, WB 7.1</span></div>
+    <div class="sd" style="width:9px;height:9px;background:var(--ep-green);left:52%;top:40%"><span class="sd-tip">A. Wilson — 82%, WB 6.8</span></div>
+    <div class="sd" style="width:7px;height:7px;background:var(--ep-green);left:58%;top:30%"><span class="sd-tip">L. Phillips — 90%, WB 7.6</span></div>
+    <div class="sd" style="width:8px;height:8px;background:var(--ep-green);left:45%;top:26%"><span class="sd-tip">R. James — 75%, WB 8.0</span></div>
+    <div class="sd" style="width:7px;height:7px;background:var(--ep-green);left:62%;top:35%"><span class="sd-tip">N. Baker — 92%, WB 7.3</span></div>
+    <div class="sd" style="width:8px;height:8px;background:var(--ep-green);left:50%;top:38%"><span class="sd-tip">T. Green — 80%, WB 6.9</span></div>
+    <div class="sd" style="width:6px;height:6px;background:var(--ep-green);left:40%;top:30%"><span class="sd-tip">J. Adams — 70%, WB 7.5</span></div>
+    <div class="sd" style="width:7px;height:7px;background:var(--ep-green);left:56%;top:42%"><span class="sd-tip">M. Hall — 86%, WB 6.6</span></div>
+    <!-- Transition dots -->
+    <div class="sd" style="width:6px;height:6px;background:#adb5bd;left:35%;top:50%"><span class="sd-tip">W. Robinson — 65%, WB 5.8</span></div>
+    <div class="sd" style="width:6px;height:6px;background:#adb5bd;left:65%;top:52%"><span class="sd-tip">V. Taylor — 90%, WB 5.5</span></div>
+    <div class="sd" style="width:6px;height:6px;background:#adb5bd;left:38%;top:55%"><span class="sd-tip">U. Clark — 68%, WB 5.2</span></div>
+  </div>
+
+  <!-- Trend cards -->
+  <div class="trend-panel">
+    <div class="trend-card t-burn">
+      <div class="tc-header"><span class="tc-title">🔥 Burnout Risk</span><span class="tc-count">6</span></div>
+      <p class="tc-desc">High performers with declining wellbeing. Averaging 48+ hrs/week with 2+ pulse score drops in 8 weeks.</p>
+      <div class="tc-spark"><div class="bar" style="height:35%;background:var(--ep-red)"></div><div class="bar" style="height:42%;background:var(--ep-red)"></div><div class="bar" style="height:50%;background:var(--ep-red)"></div><div class="bar" style="height:58%;background:var(--ep-red)"></div><div class="bar" style="height:65%;background:var(--ep-red)"></div><div class="bar" style="height:72%;background:var(--ep-red)"></div><div class="bar" style="height:78%;background:var(--ep-red)"></div><div class="bar" style="height:85%;background:var(--ep-red)"></div><div class="bar" style="height:90%;background:var(--ep-red)"></div><div class="bar" style="height:95%;background:var(--ep-red)"></div><div class="bar" style="height:98%;background:var(--ep-red)"></div><div class="bar" style="height:100%;background:var(--ep-red)"></div></div>
+      <div class="tc-period"><span>12 wks ago</span><span>Today</span></div>
+    </div>
+    <div class="trend-card t-bore">
+      <div class="tc-header"><span class="tc-title">⚡ Boredom Risk</span><span class="tc-count">4</span></div>
+      <p class="tc-desc">Wellbeing stable but output significantly below target. Engagement flat or declining. Development gap likely.</p>
+      <div class="tc-spark"><div class="bar" style="height:60%;background:var(--ep-amber)"></div><div class="bar" style="height:58%;background:var(--ep-amber)"></div><div class="bar" style="height:55%;background:var(--ep-amber)"></div><div class="bar" style="height:52%;background:var(--ep-amber)"></div><div class="bar" style="height:50%;background:var(--ep-amber)"></div><div class="bar" style="height:48%;background:var(--ep-amber)"></div><div class="bar" style="height:46%;background:var(--ep-amber)"></div><div class="bar" style="height:44%;background:var(--ep-amber)"></div><div class="bar" style="height:42%;background:var(--ep-amber)"></div><div class="bar" style="height:40%;background:var(--ep-amber)"></div><div class="bar" style="height:38%;background:var(--ep-amber)"></div><div class="bar" style="height:36%;background:var(--ep-amber)"></div></div>
+      <div class="tc-period"><span>12 wks ago</span><span>Today</span></div>
+    </div>
+    <div class="trend-card t-resign">
+      <div class="tc-header"><span class="tc-title">🚪 Resignation Risk</span><span class="tc-count">5</span></div>
+      <p class="tc-desc">Both performance and wellbeing below thresholds. Disengagement pattern. Avg time in this zone before exit: 14 weeks.</p>
+      <div class="tc-spark"><div class="bar" style="height:55%;background:var(--ep-orange)"></div><div class="bar" style="height:62%;background:var(--ep-orange)"></div><div class="bar" style="height:68%;background:var(--ep-orange)"></div><div class="bar" style="height:75%;background:var(--ep-orange)"></div><div class="bar" style="height:80%;background:var(--ep-orange)"></div><div class="bar" style="height:85%;background:var(--ep-orange)"></div><div class="bar" style="height:88%;background:var(--ep-orange)"></div><div class="bar" style="height:90%;background:var(--ep-orange)"></div><div class="bar" style="height:92%;background:var(--ep-orange)"></div><div class="bar" style="height:95%;background:var(--ep-orange)"></div><div class="bar" style="height:98%;background:var(--ep-orange)"></div><div class="bar" style="height:100%;background:var(--ep-orange)"></div></div>
+      <div class="tc-period"><span>12 wks ago</span><span>Today</span></div>
+    </div>
+    <div class="trend-card t-opt">
+      <div class="tc-header"><span class="tc-title">✅ Optimal Zone</span><span class="tc-count">38%</span></div>
+      <p class="tc-desc">Sustainable performers. Target 70–100% with wellbeing above 6.5 and stable or improving trends.</p>
+      <div class="tc-spark"><div class="bar" style="height:65%;background:var(--ep-green)"></div><div class="bar" style="height:68%;background:var(--ep-green)"></div><div class="bar" style="height:72%;background:var(--ep-green)"></div><div class="bar" style="height:75%;background:var(--ep-green)"></div><div class="bar" style="height:78%;background:var(--ep-green)"></div><div class="bar" style="height:80%;background:var(--ep-green)"></div><div class="bar" style="height:82%;background:var(--ep-green)"></div><div class="bar" style="height:84%;background:var(--ep-green)"></div><div class="bar" style="height:86%;background:var(--ep-green)"></div><div class="bar" style="height:88%;background:var(--ep-green)"></div><div class="bar" style="height:90%;background:var(--ep-green)"></div><div class="bar" style="height:92%;background:var(--ep-green)"></div></div>
+      <div class="tc-period"><span>12 wks ago</span><span>Today</span></div>
+    </div>
+  </div>
+
+  <!-- Comparison bar chart -->
+  <div class="bar-chart">
+    <div class="bar-chart-title">What performance data alone tells you vs. what Everperform reveals</div>
+    <div class="bar-row"><span class="br-label">Billing data only</span><div class="br-track"><div class="br-fill perf" style="width:78%">78% rated "on track"</div></div><span class="br-value">78%</span></div>
+    <div class="bar-row"><span class="br-label">Wellbeing only</span><div class="br-track"><div class="br-fill well" style="width:65%">65% rated "healthy"</div></div><span class="br-value">65%</span></div>
+    <div class="bar-row"><span class="br-label">Combined view</span><div class="br-track"><div class="br-fill dual" style="width:38%">38% sustainably performing</div></div><span class="br-value">38%</span></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SECTION 5: INDIVIDUAL PROFILES -->
+<section class="section" id="profiles">
+  <div class="section-header">
+    <div class="section-label">Individual Intelligence</div>
+    <h2>From scatter dots to <span>real conversations.</span></h2>
+    <p class="section-intro">Every dot on the scatter plot represents a person. Behind the data is a story — and Everperform gives managers the intelligence to understand it and the guidance to act on it.</p>
+  </div>
+
+  <div class="profile-grid">
+    <!-- BURNOUT PROFILE -->
+    <div class="profile-card">
+      <div class="pc-header">
+        <div class="pc-avatar" style="background:var(--ep-red)">PS</div>
+        <div class="pc-info"><h4>Priya Shah</h4><p>Senior Accountant — Audit &amp; Assurance</p></div>
+      </div>
+      <span class="pc-status burnout">Burnout Risk</span>
+      <div class="pc-metrics">
+        <div class="pc-metric"><div class="pm-label">Target Progress</div><div class="pm-value" style="color:var(--ep-red)">125%</div><div class="pm-sub">1,625 of 1,300 hrs YTD</div></div>
+        <div class="pc-metric"><div class="pm-label">EP Score</div><div class="pm-value" style="color:var(--ep-red)">6.1 ↓</div><div class="pm-sub">Was 8.2 eight weeks ago</div></div>
+        <div class="pc-metric"><div class="pm-label">Avg Week</div><div class="pm-value">54 hrs</div><div class="pm-sub">Overtime: 14 hrs/wk</div></div>
+        <div class="pc-metric"><div class="pm-label">Sick Leave</div><div class="pm-value" style="color:var(--ep-amber)">6 days</div><div class="pm-sub">↑ 4 days vs last quarter</div></div>
+      </div>
+      <div class="pc-insight">
+        <div class="pi-label">Everperform Intelligence</div>
+        <p>Priya's billing data shows a star performer. Her pulse data tells a different story — wellbeing down 2.1 points in 8 weeks, "workload" flagged twice, sick leave doubling. Without intervention, historical patterns suggest 60% probability of medical leave within 12 weeks.</p>
+      </div>
+    </div>
+
+    <!-- ROLE RISK PROFILE -->
+    <div class="profile-card">
+      <div class="pc-header">
+        <div class="pc-avatar" style="background:var(--ep-purple)">JP</div>
+        <div class="pc-info"><h4>Jordan Park</h4><p>Manager — Tax &amp; Advisory</p></div>
+      </div>
+      <span class="pc-status at-risk">Role Risk</span>
+      <div class="pc-metrics">
+        <div class="pc-metric"><div class="pm-label">Target Progress</div><div class="pm-value">106%</div><div class="pm-sub">1,378 of 1,300 hrs YTD</div></div>
+        <div class="pc-metric"><div class="pm-label">EP Score</div><div class="pm-value" style="color:var(--ep-purple)">3.8</div><div class="pm-sub">Consistently low 12 wks</div></div>
+        <div class="pc-metric"><div class="pm-label">Leave Taken</div><div class="pm-value" style="color:var(--ep-red)">0 days</div><div class="pm-sub">No leave in 6 months</div></div>
+        <div class="pc-metric"><div class="pm-label">Role Clarity</div><div class="pm-value" style="color:var(--ep-red)">2.4</div><div class="pm-sub">Lowest in team</div></div>
+      </div>
+      <div class="pc-insight">
+        <div class="pi-label">Everperform Intelligence</div>
+        <p>Jordan is delivering results through sheer willpower — but wellbeing has been critically low for 3 months. Zero leave taken, role clarity at 2.4, and "lack of direction" noted in comments. This is a resignation event waiting to happen. A role clarity and workload conversation is urgent.</p>
+      </div>
+    </div>
+
+    <!-- THRIVING PROFILE -->
+    <div class="profile-card">
+      <div class="pc-header">
+        <div class="pc-avatar" style="background:var(--ep-green)">KM</div>
+        <div class="pc-info"><h4>Kate Morrison</h4><p>Accountant — Business Services</p></div>
+      </div>
+      <span class="pc-status thriving">Thriving</span>
+      <div class="pc-metrics">
+        <div class="pc-metric"><div class="pm-label">Target Progress</div><div class="pm-value" style="color:var(--ep-green)">92%</div><div class="pm-sub">1,196 of 1,300 hrs YTD</div></div>
+        <div class="pc-metric"><div class="pm-label">EP Score</div><div class="pm-value" style="color:var(--ep-green)">7.8 ↑</div><div class="pm-sub">Up 0.6 pts in 8 weeks</div></div>
+        <div class="pc-metric"><div class="pm-label">Avg Week</div><div class="pm-value">41 hrs</div><div class="pm-sub">Minimal overtime</div></div>
+        <div class="pc-metric"><div class="pm-label">Engagement</div><div class="pm-value" style="color:var(--ep-green)">8.2</div><div class="pm-sub">Improving steadily</div></div>
+      </div>
+      <div class="pc-insight">
+        <div class="pi-label">Everperform Intelligence</div>
+        <p>Kate is the model of sustainable performance. On track for target, wellbeing improving, reasonable hours. Her manager's consistent check-ins (8 logged conversations this quarter) correlate with this trajectory. This is what good management looks like in data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SECTION 6: DECISION LAYERS -->
+<section class="section" id="decisions">
+  <div class="section-header">
+    <div class="section-label">Actionable at Every Level</div>
+    <h2>One platform. <span>Four decision layers.</span></h2>
+    <p class="section-intro">Transparent performance and wellbeing data doesn't just inform — it enables action at every level of the organisation, from the board table to the one-on-one conversation.</p>
+  </div>
+
+  <div class="layers-stack">
+    <div class="layer-row">
+      <div class="layer-persona"><span class="lp-icon">👔</span><span class="lp-title">Board &amp; CxO</span></div>
+      <div class="layer-actions">
+        <div class="layer-action"><h5>Sustainability Index</h5><p>Is our growth sustainable? Revenue/FTE mapped against team health trends. Governance-ready reporting.</p></div>
+        <div class="layer-action"><h5>Risk Exposure</h5><p>What's our psychosocial liability? Population distribution across risk zones with audit trail evidence.</p></div>
+        <div class="layer-action"><h5>Workforce Planning</h5><p>Where do we need to invest? Capacity vs wellbeing analysis by division, function, location.</p></div>
+      </div>
+    </div>
+    <div class="layer-row">
+      <div class="layer-persona"><span class="lp-icon">🧑‍💼</span><span class="lp-title">HR &amp; People Leaders</span></div>
+      <div class="layer-actions">
+        <div class="layer-action"><h5>Early Warning System</h5><p>Who's moving into risk zones? Automated alerts when performance × wellbeing patterns indicate concern.</p></div>
+        <div class="layer-action"><h5>Compliance Evidence</h5><p>Published risk register with full audit trail of identification, action, and resolution. WHS-ready.</p></div>
+        <div class="layer-action"><h5>Manager Effectiveness</h5><p>Which managers are responding to signals? Action rates, conversation quality, team health under their care.</p></div>
+      </div>
+    </div>
+    <div class="layer-row">
+      <div class="layer-persona"><span class="lp-icon">👥</span><span class="lp-title">Managers &amp; Team Leaders</span></div>
+      <div class="layer-actions">
+        <div class="layer-action"><h5>Who Needs Help?</h5><p>My team's quadrant view: who's thriving, who's struggling, who's at risk. With guided conversation prompts.</p></div>
+        <div class="layer-action"><h5>Performance Context</h5><p>Not just "are they hitting target" but "at what cost?" Billing data enriched with wellbeing signals.</p></div>
+        <div class="layer-action"><h5>Action Logging</h5><p>Record conversations, support offered, adjustments made. Builds the audit trail and demonstrates duty of care.</p></div>
+      </div>
+    </div>
+    <div class="layer-row">
+      <div class="layer-persona"><span class="lp-icon">🙋</span><span class="lp-title">Employees</span></div>
+      <div class="layer-actions">
+        <div class="layer-action"><h5>Voice Heard</h5><p>Transparent pulse means their signals are seen and acted on — not lost in anonymous aggregate data.</p></div>
+        <div class="layer-action"><h5>Support Received</h5><p>When they flag a concern, they see response. Manager actions are visible. Trust is built through follow-through.</p></div>
+        <div class="layer-action"><h5>Own Performance</h5><p>Clarity on their targets, progress, and how their manager sees the full picture — not just the billing number.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SECTION 7: WEBSITE BRIEF -->
+<section class="section" id="brief">
+  <div class="section-header">
+    <div class="section-label">For Alan — Website Brief</div>
+    <h2>Performance intelligence: <span>the story for the site.</span></h2>
+    <p class="section-intro">Below is the narrative framework for how the 'Performance' capability should be communicated on the website — not as a product feature, but as a way of thinking about managing people.</p>
+  </div>
+
+  <div class="brief-content">
+    <h3>The core narrative</h3>
+    <p>Every organisation tracks performance. Revenue per head. Billable hours. Target achievement. Utilisation rates. These numbers are essential — but they only tell half the story.</p>
+    <p>Everperform's Performance Intelligence connects the <span class="highlight">objective</span> — time data, billing data, targets, employee availability — with the <span class="highlight">subjective</span> — how people actually feel about their work, their workload, their role, their manager, their future. At the individual level. In real time.</p>
+    <p>This convergence creates something no billing system, no engagement survey, and no HRIS can produce alone: a complete picture of whether your people's performance is <strong>sustainable</strong>.</p>
+  </div>
+
+  <div class="brief-content" style="margin-top:16px">
+    <h3>The problem we solve</h3>
+    <p>When you only see billing data, 78% of your people look "on track." When you only see wellbeing data, 65% look "healthy." But when you combine both streams, only 38% are sustainably performing — achieving targets while maintaining their wellbeing.</p>
+    <p>The other 62% are in one of four risk states: <strong>burning out</strong> (high output, declining wellbeing), <strong>bored</strong> (high wellbeing, low output), <strong>at role risk</strong> (low wellbeing, high output — performing through gritted teeth), or <strong>at resignation risk</strong> (low on both). Each requires a completely different management response.</p>
+    <p>Without the convergence of objective and subjective data, managers are flying blind. They're rewarding burnout trajectories, ignoring silent struggles, and missing the early signals that predict departures, claims, and compliance failures.</p>
+  </div>
+
+  <div class="brief-content" style="margin-top:16px">
+    <h3>What makes this different</h3>
+    <p><strong>It's transparent.</strong> Not anonymous. Every pulse signal is attributed to an individual, which means managers can actually act on it. Anonymous data tells you there's a problem somewhere. Transparent data tells you who needs help and what kind.</p>
+    <p><strong>It's configurable.</strong> Every organisation has unique ways they want to see the intersection of performance and wellbeing. Billed hours × EP score for Partners. Overtime × engagement for HR. Sick leave × workload for managers. Revenue per FTE × team health for the Board. Everperform's Organisation Metrics Table lets you define any combination.</p>
+    <p><strong>It's actionable at every level.</strong> The Board sees sustainability indices and risk exposure. HR sees early warnings and compliance evidence. Managers see who needs a conversation and what to talk about. Employees see their voice being heard and acted on.</p>
+    <p><strong>It's continuous.</strong> Not an annual snapshot. Weekly pulses combined with live operational data means the picture updates every week. You see trends forming, not just point-in-time snapshots.</p>
+  </div>
+
+  <div class="brief-content" style="margin-top:16px">
+    <h3>Suggested website sections for 'Performance'</h3>
+    <p><strong>1. Hero visual:</strong> The Performance × Wellbeing quadrant with animated dots showing real-time population movement. Interactive — hover to see individual stories behind the data points.</p>
+    <p><strong>2. Data convergence diagram:</strong> Show objective data streams (time, billing, targets, employee data) flowing into the Everperform Intelligence Engine alongside subjective data (pulses, comments, reviews, actions) — with outputs flowing to each stakeholder level.</p>
+    <p><strong>3. The "38% stat":</strong> Bold statement — "78% look on track by billing data. 65% look healthy by wellbeing data. Only 38% are sustainably performing." This is the stat that makes people lean forward.</p>
+    <p><strong>4. Individual story cards:</strong> Three profile cards showing a burnout risk, a role risk, and a thriving employee. Each with the combination of objective + subjective data that tells the real story.</p>
+    <p><strong>5. Organisation Metrics Table preview:</strong> Interactive showcase of configurable metric pairings with audience tags. Shows the platform adapts to how each organisation thinks about performance.</p>
+    <p><strong>6. Four decision layers:</strong> Visual showing how the same data serves Board, HR, Managers, and Employees — each with different views but the same underlying intelligence.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Performance without wellbeing isn't performance.<br>It's a countdown.</h2>
+  <p>Everperform gives every level of your organisation the intelligence to build truly sustainable performance — where people thrive and the business grows.</p>
+  <a href="#" class="cta-btn">See Everperform in Action →</a>
+</section>
+
+<!-- Sticky nav highlight script -->
+<script>
+document.addEventListener('scroll', function() {
+  const sections = document.querySelectorAll('.section[id]');
+  const navLinks = document.querySelectorAll('.section-nav a');
+  let current = '';
+  sections.forEach(section => {
+    const top = section.offsetTop - 80;
+    if (pageYOffset >= top) current = section.getAttribute('id');
+  });
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>

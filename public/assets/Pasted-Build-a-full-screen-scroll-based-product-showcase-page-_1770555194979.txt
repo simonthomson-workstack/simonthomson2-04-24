@@ -1,0 +1,29 @@
+Build a full-screen, scroll-based product showcase page for Everperform under the /product route.
+Use the theme/styling already provided in the project.
+Core concept:
+Create a /product page where each scroll step takes over the entire screen and showcases a different capability of the Everperform platform. The layout alternates between text-left/media-right and media-left/text-right on each section.
+Sections (each full-screen, revealed on scroll):
+
+Heatmap — Text on the left explaining why the Heatmap helps users (individual & team view). Media placeholder on the right.
+Pulse / Inbox — Media placeholder on the left, text on the right explaining the pulse selection and pulse report experience.
+Insights — Text on the left about scrolling through reports and discovering insights. Media placeholder on the right.
+Inbox & Actions — Media placeholder on the left, text on the right covering action items, adding issues, and the AI guide.
+Performance Capabilities — A standout section that paints the picture of how subjective (feeling) pulse data combines with objective (factual) data:
+
+Time data (productive time, downtime)
+Billing data (revenue-earning hours, internal cost centre allocation)
+Targets data (expected output metrics, e.g. 1300/1700 hours/yr for accountants)
+Employee data (availability, FTE, sick leave, holiday leave, hours worked, overtime)
+Organisation Metrics Table (custom combinations like Billed Hours vs EP Score, % Target vs Wellbeing, etc.)
+
+
+
+Top progress/flow bar:
+Add a sticky progress indicator bar along the top of the page that shows the user's current stage in the journey. Steps: Heatmap → Pulse → Insights → Inbox → Performance. The active step should be visually highlighted and update as the user scrolls.
+Media placeholders:
+For every image/video spot, use clearly labeled placeholder boxes (e.g. "Video: Heatmap Demo", "Image: Pulse Report") styled nicely within the layout. We will replace these with real media later.
+Scroll behavior:
+Use smooth full-screen snap scrolling so each section locks into view one at a time.
+Routing:
+This page should live at /product and be accessible from the main navigation.
+Keep the design clean, modern, and immersive.

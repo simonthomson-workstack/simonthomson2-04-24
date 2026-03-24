@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -E \"\\\\.tsx$\")",
+      "Bash(git checkout:*)",
+      "Bash(npm i:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(cp -r client/src/components .)",
+      "Bash(cp -r client/src/hooks .)",
+      "Bash(cp -r client/src/lib .)",
+      "Bash(cp -r client/src/data .)",
+      "Bash(cp -r client/src/types .)",
+      "Bash(find pages:*)",
+      "Bash(xargs sed:*)",
+      "Bash(grep -rl 'from \"\"wouter\"\"' pages/ components/ hooks/)",
+      "Bash(ln -s /Users/alancito/Documents/Dev/shadowboxer/everperform-website/attached_assets /Users/alancito/Documents/Dev/shadowboxer/everperform-website/public/assets)",
+      "Bash(npx next:*)",
+      "Bash(find app:*)",
+      "Bash(grep -v \"^$\")",
+      "Bash(npm install:*)",
+      "Bash(npm audit:*)"
+    ]
+  }
+}

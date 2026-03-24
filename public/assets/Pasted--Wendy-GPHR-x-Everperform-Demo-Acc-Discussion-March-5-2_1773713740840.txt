@@ -1,0 +1,495 @@
+# Wendy GPHR x Everperform - Demo & Acc Discussion **March 5, 2026 10:00 AM**
+
+Summary
+
+### Action Items
+
+- [ ]  Simon to prepare two separate proposals with pricing:
+    - Perth car dealership pilot/trial offer
+    - DFK network pilot strategy and pricing
+- [ ]  Wendy to send AHRI magazine article on critical thinking and AI use to Simon
+- [ ]  Team to finalize pilot program with 3-4 DFK firms: CIB Sydney, Radley's Sydney, DFK Nugent's Melbourne, DFK Gooding Partners Perth, and potentially **DFK Hirn Newey**
+- [ ]  Team to plan presentation of pilot data at DFK annual conference in late May
+
+### Platform Updates & New Capabilities
+
+Everperform has released several significant platform enhancements focused on automation and ease of use:  
+
+- Automated ticket creation and distribution to managers with clear recommendations
+- Pre-populated action items that reduce manual data entry
+- Automated insights delivered to key stakeholders (mission control/managers/leaders)
+- Scheduling capability for recurring assessments throughout the year (quarterly engagement, biannual safety assessments, etc.)
+- SMS distribution capability in addition to email for pulse surveys
+- Configurable routing of issues based on client policy (to HR, operations, or distributed to managers)
+- Ability to control visibility even when surveying entire workforce (black box option where only executives see results)
+
+### Psychosocial Safety Assessment Case Study
+
+Simon presented results from a recent 200-person organization baseline assessment:  
+
+- 75%+ response rate across blue-collar and white-collar workers in four states
+- Virtually identical engagement between blue-collar (55.3%) and white-collar (55.1%) workers
+- Rich qualitative feedback from both workforce segments
+- Seven-day turnaround from pulse launch to final report delivery
+- Assessment uses Copenhagen instrument (replacing People at Work) and maps to Comcare 17 psychosocial safety hazards
+
+Report capabilities demonstrated include:    
+
+- Top priority hazards identification
+- At-risk individuals count by risk signals
+- Cross-cutting analysis by department and location
+- Scoring distributions and benchmarking
+- Manager-specific capability gaps
+- Customizable reporting formats
+
+The insurance company partner used this data to launch workshops and roundtables within two days of receiving results  
+
+### DFK Network Pilot Strategy
+
+Wendy sees strong alignment between Everperform's platform and DFK's existing People Development Plan, which includes: 
+
+- Two-year cadet/graduate program with webinars and mid-program camp
+- Soft skills and emotional intelligence training (no technical training at camps)
+- Sessions on making mistakes, getting promoted, and mental health at senior/manager levels
+- Focus on supporting accountants transitioning from individual contributors to people managers
+
+**Key opportunities for DFK implementation:**   
+
+- Identify and retain "purple unicorn" talent (CA qualified, 3-6 year experienced accountants)
+- Centralize data and identify patterns across 200+ staff in the network
+- Leverage collective capability uplift that differentiates DFK from other networks
+- Track success of training programs and technical vs. non-technical training mix
+- Measure stickiness of international secondment programs
+- Provide scalable solutions that individual 8-80 person firms couldn't implement alone
+
+**Positioning for DFK:**   
+
+- Separate offering from existing productivity/pulse work
+- Focus on longevity, wellness, psychosocial hazards, and development
+- Not positioned as add-on module but as distinct heart and health focus
+
+Conference presentation opportunity in late May to share pilot results and propose network-wide rollout  
+
+### Car Dealership Pilot Opportunity
+
+Wendy has worked with a Perth car dealership client for 15 years and sees significant potential: 
+
+- Family-run business with 14 different brands/manufacturers
+- Strong trust relationship where Wendy is known for saving money on Fair Work issues and insurance claims
+- Proposed pilot approach: segment one brand's sales and service team, then expand to other locations/brands
+- Auto dealer network represents untapped market with significant compliance needs (14 different audits annually, tender requirements for government work)
+- Psychosocial safety documentation required for government tender documents
+
+Dealership environment has distinct microcultures across brands and functions, requiring careful change management   
+
+### Value Proposition & Commercial Approach
+
+Key selling points emphasized:    
+
+- Provides data to support difficult conversations before situations escalate
+- Seven-day turnaround from survey to actionable insights creates urgency and momentum
+- Reduces heavy lifting of survey administration and data analysis that overwhelms HR teams
+- Can import existing survey data from HRIS or other tools
+- Automation enables continuous listening vs. one-time assessments
+
+Wendy emphasized need for some commercial value (not entirely free pilot) to set appropriate expectations, while acknowledging crawl-before-walk approach     
+
+Firms can leverage costs by charging back to clients and including in proposals 
+
+### Strategic Discussion on AI & Critical Thinking
+
+Conversation touched on AHRI article about critical thinking being at risk due to ChatGPT overuse:  
+
+- Top skills for next 5-10 years include critical thinking and strategic AI use
+- Need to train people on analytical skills and not lose human-in-the-loop value
+- Strategic AI use vs. "lazy AI use" will differentiate career progression
+- AI valuable for speed and visual communication, but requires human oversight
+- Referenced Deloitte error with AI-generated report full of mistakes
+
+Notes
+
+Transcript
+
+Was Dan coming today as well?
+
+He's not on the invite. I don't know why that would be. That's probably me just getting confused.
+
+Let me know what that chord, Spits out.
+
+G'day Wendy. Hey, how are you going? Hey Wayne How's Bob's going?
+
+I was straight asleep last night, wouldn't you believe?
+
+Brilliant.
+
+So it's two hours longer than it's been for the last eight weeks. But no, he's good, to be honest. Yeah. Yeah. Anna's doing amazingly well and the boy's doing amazingly well as well. So all happy in our household.
+
+And big sisters helping lots.
+
+Oh, yeah. She did yesterday hit him with a pillow over the head because she was... Wanting attention was her response.
+
+And just keeping things straight, absolutely.
+
+She didn't even cry, so that made me feel slightly better, but I was pretty horrified watching her wheel.
+
+I'm not going to be the last.
+
+So, yeah, anyway, no, she loves him, like just very, very obsessed with how cute he is.
+
+Good, good. That's exactly how it should be. How you doing?
+
+Yeah, really good.
+
+Yeah. Yeah, pretty busy. We had our... cadet undergraduate and graduate camp in Brisbane last week so I just love hanging out with the young kids and they just... These sponges, it's fantastic. I love every part of the training that I do with these guys. Was that a DFK team? Sorry?
+
+My cadets and graduates, yeah, amazing.
+
+Yeah, so we've put together a program a couple of years ago, which we call our People Development Plan. And it was probably four years ago now. And we run a series of webinars throughout the year. And then halfway through their two-year program, we all meet together in Brisbane. and run a camp. And it was originally created to sort of compete with the big four who do graduate camps and all this sort of stuff all the time.
+
+But yeah, so we've got, we get zeros on board. So they run a couple of sessions for us. throughout the program. And then we get, we call them our little gurus across the DFK group. So, you know, one of our audit guys in Sydney just is a presenter. He does a lot of... university lecturing and that sort of stuff so he comes on and does a session on audit and makes it a bit fun and a bit more interesting considering how exciting audit is.
+
+My cousin got that for tax, I can tell you.
+
+I assume the levels of So, yeah, just ask the auditors. They think they're really fabulous. But, yeah, so, yeah, but the camp itself is all... All soft skill training, all, you know, all. So we don't do one ounce of technical training at all of the two See you guys. Hi, it's very cool.
+
+Self-care as well, Wendy? Sorry? Self-care stuff.
+
+Yeah, so we do a lot of EQ, like a little, a lot of emotional intelligence stuff. We do a session on even just things because they're between 18 and 25 in terms of their age group. So even just things on what gets you promoted, we do a whole session on making mistakes and how mistakes are sometimes... a great learning tool and they don't have to sit there at their desk and be worried about fessing up to an error.
+
+So, yeah, it's a lot about getting them ready and then we touch a little bit on mental health stuff but we leave that actually till some of the later conferences, more at senior accountant and manager level. We do a whole session which we call... heart and health.
+
+Yeah. That was at the conference we were at. They did a bit of that stuff, didn't they?
+
+Yeah. Yeah. So the manager's conference definitely. And we really try and, you know, focus on particularly at senior accountant and manager level, they're doing a lot of stuff. where they've still got their own job to do, but they're also managing all these junior staff and, you know, every three minutes they're getting interrupted and they feel like they can't get a bit of a flow on. So, yeah. Like...
+
+proper adult clients having life issues.
+
+Yeah, yeah. So they become marriage counsellors and dealing with succession issues and grandma dying. And then they've got this 18-year-old who wants to, you know, ask a question about individual tax returns. So, you know, it's actually that's a real big part, I think, of our journey for some of those accountants is they go from, you know, sitting at a cubicle and doing their thing all by themselves to all of a sudden having, you know, multiple things thrown at them.
+
+you Yeah.
+
+Mm. Life, hey, when?
+
+Absolutely. Middle management or later.
+
+I feel like at some stage not to dismiss the challenges. It's just, you know, one way, shape or form, we all end up dealing with this mixed bucket of marbles.
+
+Yep. And I think that's the trick for all of us is to go, well, everyone's got stuff. Everyone's got stuff. And your stuff's not any better or worse than someone else's stuff. But it's how we can, I guess, group together to, you know, support the journey. I think that's the, you know, lesson for everyone. So, but yeah, enough about me. Yeah, that's good.
+
+Where are you today? Are you in Melbourne or...?
+
+Yeah, in Melbourne I've, yeah, in Melbourne this week and part of next week and then I'm in Sydney for our Senior Accountants Conference conference. Three days next week. Cheers. Yeah. So I'm almost up with you, Tom, in terms of travel.
+
+Yeah, well, no, no, I think interstate-wise you'd beat me probably. I mean, especially because you go back to Perth a bit. So, yeah, I think you'd win that front. Yeah. I'm in the cruisy period. I mean, my travel starts in about two weeks, so, and then I'll be on the road. Yeah. Yeah. Simmo, do you want me to drive this bit or do you want to drive it on me? Yeah, I think we've just got to sort of pick up where we left off, I guess, Wendy, as well, and just...
+
+A bit's happened as well. Really good stuff has happened since we caught up. So there's a few things that maybe, Tom, if you want to give an update on the new platform, we've done a whole bunch of releases now as well, which are all designed to make it really much, much easier. So if you want to go through that part, Tom, and then we'll talk about... A couple of ideas we had, we wanted to run past you to see whether Whether we can get some of these, some of your network working with us.
+
+Yeah, great.
+
+What did you want to get out of this session, Wyn? I mean, we haven't caught up for a couple of months now.
+
+Yeah, and I think from what we talked about last time, Simon, you know, obviously understanding your platform and I think understanding your the I guess for me, I want to understand where we can go next. And I guess partly about what you need from me in terms of what we can do at DFK level. But also I think mentioned, Simon, last time a couple of large clients that I've got in Perth that I think around the...
+
+the benchmark sort of stuff that we can get started, that's really what I'd love to be able to sort of propose to them, particularly this client in Perth. We've had... You know last year I think we had back-to-back if it wasn't a work coming issue it was a fair work issue um i'm really quite sick of of dealing with legal documents um and and again Selfishly, I think I want to be able to go... This is our benchmark.
+
+We know anecdotally it's not a bad business. Yeah. But how can we sort of set the scene and go, okay, this is our benchmark. And what systems and programs can we start putting in place so that next time we test and next time we evaluate them, we can do some changes and show some improvements. I love it. That's what I'd love to get out.
+
+Yeah, awesome. on that so what we've done in preparation for today uh from your last conversation uh We have something to show that we've just completed with a 200-person organisation, a really famous Australian brand that we've just done a complete psychosocial safety baseline assessment for to bring them up to compliance. We've been working with a major insurance company to do that. So I've reprocessed all of that back into an anonymised report to show you to see what it would be from, and we wanted to map that out so that you can, and see what a process is and then see what the outcomes would be.
+
+And then, you know, with that, hopefully we can figure out who it might fit with, you know, and where to start. Sure. And What we would love to do to get started rather than, you know, expecting a client to take a leap of faith and for you to offer some type of free assessment baseline to a client of your choice so that you can actually go and say, hey, listen, this is a really special offer. If they need it, you might find that the organisation in Perth that you were talking to, basically what they would get out of that is it would be a moment in time, so obviously not the ongoing platform controls, but they could switch that on if they chose to.
+
+Essentially, we'd love to show you what we could generate from a... We've also evolved our... or validated our psychosocial safety baseline assessment. We've got several different versions of different lengths in line with the Copenhagen instrument, which is the one that seems to be, now that people at work's being retired, we've gone and adopted the Copenhagen. We've had a view on ISO 45003, but really I think the consensus seems to be forming that Copenhagen is.
+
+So basically we've married in with that. And so we can say, okay, we've got a validated process there that then can speak and populate that Australian, you know, Comcare 17 psychosocial safety hazards, create a priority action list, you know, all that stuff for you. So we'd love to show you that firstly. And then I can't remember where we got to. Did we show you the actual platform itself last time?
+
+Yeah, we did. So we definitely looked through that last time. Yeah.
+
+Just to jump in, Simon, to the point you made before. So I think rather than diving into the product again, I think to get to the end before we start at the start is the advancements that have been made product-wise have all been essentially the systemisation of the control, right? So things around automating the tickets or the issues that need to be dealt with, automating the distribution of those to managers with clear, and again, that doesn't need to happen at the start, just to be absolutely clear, It happens over a period of time.
+
+But automating the insights that need to be delivered into the inbox of the most important person, call that the mission control or the manager or the leader. Automating some of the recommendations around what actions should be taken, which can be accepted or otherwise. Starting to pre-populate a lot of those tickets, which will continue to evolve over time so that less of the detail needs to be filled out, more of it's already there.
+
+Those types of things to essentially get to a point where localization Bye. If you did nothing, you'd have something. Yeah, yeah. But obviously optimal is still to continue to interact, have those conversations and all of those types of things.
+
+Yeah, I'm assuming, sorry, Tom, assuming that... the actions and the determining whether it's a manager thing to deal with or a health and safety person to deal with or a HR person to deal with, we can sort of navigate through that as well.
+
+Yeah. So the way that it works is that there's sort of two sides to it. One, there's a configuration around whether they're automatically created in the first place or whether they're created by the HR lead or the operation lead. Yeah. And then the other side of it is really working closely with our clients on the policy that they want because to your point, a psychosocial safety risk wouldn't be something that we would distribute across the business as a default.
+
+But an engagement, I want to have a conversation with my manager might be. So it's just aligning where the client is at. And again, you haven't met Peter, I don't think, but Peter, our head of customer, is like if she had a catch cry that would be on her tombstone, it's partnering with our clients to deliver what they want. Yeah. both product and customer to go, what is the policy that you guys would like?
+
+And by the way, usually it starts at, we just want everything to go to the exec team or the HR operations team. And we'll work on spilling it out over time.
+
+And I think, again, depending on the client, that is a very different discussion to have, I think, for me. I think if we were launching this across the DFK firms, we could definitely send it out at any level. because we're a little bit more, They're a little bit more trained and I just think they're a little bit more aware. Certainly if this got into the wrong hands at the car dealership that I've got in Perth, it wouldn't be great.
+
+So we'd have to definitely channel it. And just even things about I think the education and learning at the car dealership I've got in Perth is probably at the manager level as opposed to launching it to the staff too soon. went upwards to the managers, it wouldn't fly very well.
+
+Yeah, so I think just to be super clear too, Wendy, there's a difference between who answers the questions, which again can be done with a small group or a big group, doesn't really matter for us. But also even if it's asked of everyone, that doesn't mean everyone gets to see. So we can basically do the black box and only goes to execs even if every staff member answers a question in a comprehensive baseline.
+
+And then the last thing I'll say is one of the other great features we've released, Thinking about going from, let's say, the assessment to, great, well, we need to work on development and manager conversations and workload or whatever the mix is. We've built an automation capability within the types of questions we ask at what time over the course of the year that can be fully automated to say, well, we're actually going to run an engagement process every quarter, so schedule that for me, generate all of the issues automatically so that I know on the 17th of March that I'm going to have all of the outstanding engagement issues to resolve.
+
+Likewise, I want to do a safety assessment twice a year, so I only want to do it every six months. I want to do a one-on-one check-in calibration with the managers and their staff members or whatever the model is. Essentially just building out the solution set and the process for the year in terms of feedback. So that's all been automated and designed to be very dynamic now. Yeah. Again, thinking about that sort of more solution mode, subsequent to an initial baseline and assessment of sorts.
+
+Cool, excellent.
+
+I reckon what we should do, so we've looked at the platform and there's a bit of stuff we'll catch up. There's some really great nuances, as Tom said, with the platform, which we can cover off on later. What I'd love to show you is the renamed version of this brand that we've just done was just under 200 people as a whole organisation. We had a response rate of over 75%. We had a mixture of blue-collar workers, which is fairly novel for us, We've got a significant cohort of blue collar workers, remote offices, people in four states.
+
+We sent out the Pulse surveys that people are able to complete on their mobile phone. We're sent out by a combination of emails and SMSs. So we've got that capability too, which we developed recently. And what we found is it was almost exactly... It was like 53 versus, sorry, 55.3 versus 55.1, the response rates between the blue-collar and white-collar workforce, which they were really surprised by.
+
+And also with most of the questions we do under the Likert 5 scale, there's also additional comments, and that's often real gold in there. And what we found from that was both the blue-collar and white-collar workforce were both really giving a lot of feedback. So I think it really was a great demonstration of capability Just so you know, we went from the pulse process, like started the pulse, so we did a preamble sort of a week or so, just getting all that sorted out, getting the comms organized.
+
+And we did a pulse that was open for four days. And we had the report back to them within seven days. Like from the time we started the pulse to when we got the report back to them was seven days overall. So it's very quick and really very efficient. But let me show you what the, can I show you what the outcome of that was? Just to give you a, this is obviously the re-name. Bringing that up, Simon, I think the other point that was really interesting, Wend, is that basically the team we're working with at this significant insurer basically took that data and used it in their sort of workshops and roundtables and their ongoing engagement around really resolving these issues.
+
+So it was very much the door opener to quite a substantial body of work for them that they were...
+
+Yeah, and I think it's really interesting from that launching it and providing the information back, particularly with the blue-collar workers, I think, if anything, they're much more used to probably not giving up the information but certainly having it... I mean, they do toolbox meetings every day. All that sort of stuff. So they're actually the prime group to have this. They're really familiar with that, which I quite like.
+
+And they have a safety lens, which is very different to what we work as well. We don't have safety lenses. We think about it very differently. So basically this is the overview that it gave us. This covers both some anonymised sections, so where we've taken away the individual details, but also some more personalised, individualised elements. I spoke about the top five hazards. It was one of the things that they wanted as a part of their report was a top five.
+
+Obviously, we have, of course, the full list that can populate the risk register for compliance. It looks at number of at-risk individuals that were inside that and from low-scoring risk signals. Not necessarily determinants. This is where the questions really need to be considered as more signals than final confirmations, which I think is really interesting. as well. We also got to go and cross cut that by department where the issues were by department.
+
+some of the detail of the reports as well, response rates, who was participating. So it really gave us a great, I mean, there's a lot of data in here. I don't think we would need necessarily that to be presented, but just to know that we can really customize these reports to reflect what you want them to look like. um gave us a bit of scoring overall average scoring obviously you know aggregate scoring is important wendy agrees with the the distribution victoria's done as nice as wa i've been telling you this for ages i don't know why you don't believe me exactly we know this for sure um So, yeah, basically it gives you the ability to go and look at...
+
+where different teams are being impacted, different locations being impacted. You can cut the information to prioritise where interventions needed The quickest, so it really helps prioritise the next steps. And what we have found, the feedback from the insurance company that we've been working with, this big insurer, is it's really helped them bring to the executive team and then to have a collaborative, consultative roundtable conversation.
+
+Actually, not the next day, but two days later from when they got this report, they were already in consultation and planning mode. really good. Um, Talked about some of the capability recommendations that came out of it. So obviously we would map that to your framework, which we can speak about a little bit more detail later. Looking at different criticality things, one of the things we applied with these guys is that there's sort of an emerging criticality tiers for the psychosocial safety risks.
+
+Yeah. and basically presented presenting that report back in that way. And I think, so I'm with everyone. So we've partnered with a few different organizations to do this type of work, Wendy. Yeah. In the examples of each of them, There is the... I'd say, Simon, there's a pretty clear consensus amongst our partners that they want all of the detail available. and then they'll go and present a subset that's a bit more digestible.
+
+That's right. They don't want to be like not sharing everything.
+
+Yeah, and I think because, I mean, I've always worked on a top three with everything I do. It's the top three performance issues I deal with, top three. It's just easier to fit on the one page, much more manageable to deal with. It's easier to tick off three things than it is 20. A hundred percent. And I think the idea as well, which I really like, performance management perspective. is also looking at what the business is doing really well.
+
+Yeah. Or what the data says. I mean, again, modern HR would suggest let's focus on the things people are doing well and the other stuff just comes along for the ride. Everything sort of increases along the way, whereas if you only focus on the real negative stuff, you almost get sidetracked about all the really cool, positive things that are going on in organisations. So, yeah, so I like the idea that you can go, look, these are our target.
+
+Obviously, we've got to work on high-risk areas and things that have highlighted absolutely that there's some sort of psychosocial hazard. But by the by, these are all the things we do really good. How do we keep doing those? How do we encourage those? How do we share that with the rest of the business that we're actually doing this stuff cool?
+
+Yeah, exactly. I think the platform does that. Really, like the ongoing management and controls is all about that. Yeah. Not as much evident in here. This again would map to recommendations that would then go to what type of work that you feel like is important for that organisation and that you want to use the frameworks. This also talks about individual people. Obviously, this is the area that would wanna be just for you and for a gradual exposure, but this really helps you run where there's poolings with particular managers, where they might need some skill, uplift and seeing what those capabilities might need to be.
+
+So yeah, I think... Admittedly, we did this with an insurance company and part of it was a response. to a scenario. So we were really trying to identify what they needed to do to try and fix that.
+
+I can guarantee I could probably put five names in an envelope and then wait till the results come out and see which of the top five, I reckon I'd already know them, but it'd be good to have the evidence to back me up.
+
+I think that's the point, isn't it? You know, funnily enough, actually, we've got some feedback from the roundtables and there was... So the orgs, a couple of orgs psychs ran the thing that worked for this insurance organization. And they said, look, you know, some of the, predictably some of the directors and some of the senior team members that were sort of a bit in disbelief about it, were the ones that they knew were the ones having trouble adopting to the new way of working with people and mitigating risk.
+
+So they were the ones that were exhibiting some of the behaviours that needed to be assessed. So, yeah, it was really good.
+
+But I think the shortfall part from this, from my perspective I look at, is that it's not just putting their name at the top of the list. It's actually identifying some of the action plans around and that's what often is the barrier to progress is people go, look, I know that person's a deal but I just don't know how to address it or I don't know how to, frame it so it's actually a positive you know message to them as opposed to a stick um and and i think that's that's what often businesses and this business i deal with all the time um Yeah, I get frustrated because the only time they contact me is when things go really bad.
+
+And I go, man, if you just had a talk to me six months ago, we wouldn't be in this situation. And having these sort of tools is where I see the benefit.
+
+Yeah. And obviously, you know, the platform upgrades that Tom was referring to earlier really... What we want to achieve from that is to Git manages to act on signals and to have conversations and to actually help map out that conversation and guide them. so that the heat doesn't build to the point where the conversation's really hard to have. And so, yeah, that ongoing platform process that gives the cues to the managers.
+
+And then, you know, if the work that HR professionals and people like yourself, Wendy, are focused on, how do we skill these people to do this and to actually enjoy it so that they actually get that sense of satisfaction rather than it always being, I've got a people problem, I've got a HR problem. Well, no, I've actually got a team member that needs my support to help them work better and, you know, I And, you know, my passion is about the training and the development and all the cool, fun stuff.
+
+It's not about going in front of the lawyers. That is way no fun at all.
+
+Well, and hopefully it just gives you more ammunition to be able to go in and say, hey, this is the training that we need and it's actually going to provide great outcomes for the business and you can, in a way, sweep people up in the positive message.
+
+I'm sure there will be some very, very quick and easy wins. And you just sort of all of a sudden people do a survey and then within seven days you get results and seven days later we're doing something. I don't know. It's not the urgency around it, but it just feels like something positive is happening from it. It was worth filling in the form.
+
+Yeah. Time to action is key. Absolutely right. I just want to show.
+
+Just picking under the hood, so we...
+
+So we work with a company called Forvus Mazars who do some HR consulting as a part of some of the work that they do. And we work with their HR consulting team that they often send out to some of their businesses. But I just wanted to show you this just between us, if that's okay, which I can imagine us doing if you wanted us to, we'd love to do something like this to explain to prospect clients. So we've done a big mail for them with some of their clients.
+
+basically wanted to be out of position to say, they own the relationship, they own the program of work, they own the interpretation and helping the organization navigate. And to be able to explain how Everperform is there to basically have data-driven insights, to give really dependable information, to take away that as well, both the heavy lifting from a surveying data collection perspective, but also the dissemination of that data, reports that every single one of these, both in the HR internal departments and the external HR teams and also the HR consultants, they're all just going, we are just drowning in every time we do one of these things.
+
+It's just a huge amount of work. So this is... This is about us building a framework that helps them deliver a program of work. explains the way that they want to implement and move through that process and timelines. You know, the data insights element, being able to talk to some assessment elements that, you know, we could obviously, we'd love to build some of those different, like obviously social safety is a big pressure for us at the moment, but there's a whole bunch of other things that we can do with you on that premise.
+
+ongoing platform related explainers. So people understand that there's sort of two different ways to engage. Ideally from our perspective, whilst we can use, we can also use external stuff. So if you've got guys that have done a people at work or if they've done an engagement survey, if they've got anything that they've done recently, they've got a HRIS that does their own stuff that they want to export out.
+
+We can also pull that in. But ideally we're, Yeah. improved employee sentiment or wellbeing or performance or whatever those parameters are, they can basically switch the platform on and then manage a whole library of pulses and activities.
+
+Yeah, that's cool.
+
+And then basically, yeah, this is some programs that they wanted to do around upskilling leaders. Mm-hmm. And Yeah, basically some overviews about what the outcomes would be and... an email off to them about what they wanted to do the program of work on or what they're looking for more information on so a bit of a call to action there i'm talking about the have your profile in there as well so anyway yeah i thought does that does that have value to you as well would having something like yeah look i think um I mean, obviously we've got to...
+
+you know, crawl before we walk sort of style. But, you know, I think there's, yeah, you know me, I'm definitely on board. It's just about how we can sort of, you know, move forward from here and how we can or how I can package it up so that it's, yeah, I don't know. I think when I think about the DFK firms particularly, you know, some of our smaller ones have eight staff. For them to try and go through this process on their own is impossible.
+
+Yeah. And they're not even... I think From a demographics perspective, we'd obviously want to understand what was happening in their little firm. But to compare what's happening in a firm with eight staff to, you know, the biggest firm, I think, Scott, 80. Yeah. It's a huge difference in terms of where the priorities are and what needs to happen. But I think there's also some of those demographics around.
+
+We know in the accounting sector, for example, that a CFO,CA qualified. three to six year experienced accountant is the purple unicorn. So how do we, How do we get them? How do we keep them? Once they've passed about seven years, they'll stay with the firm forever. So, you know, there's some certain... Yeah, demographics I would say that we'd want to hone in on and highlight and be able to recognise and work on a strategy for.
+
+Yeah, don't you think, I mean, maybe I'm jumping in, maybe I shouldn't say don't you think, maybe do you think. And again, crawl before we can run, definitely agree. But my perspective would be one of the great strengths of DFK is that you actually have, and this is not just blowing smoke, you actually have a system around collective capability. ability uplift and collective experience none of the other networks do right none of them no they do they do like a you know, depending on the size, send all of our managers down the coast and they can all have fun with each other for a couple of days.
+
+That's different to we actually have an ongoing roadmap for individuals that enter the program, get upskilled and move to the next one. Yeah. And in my mind... even if we could do two or three firms to start with, and let's say we can call the DFK overalls guys and go, yep, come do this. We'll just do it on the, like we can do it easily with them.
+
+And you can go, well, let's start to look at some of that reporting by what you're saying. Where are the unicorns and are they okay? What did you choose at the different levels, right? Because managers tend to sort of succeed or break, right, as well at different times. Yeah. Yeah. How do we, like, is that going to be valuable, do you think, for you in the initial instance? Even if we had three, I feel like we could prove it for 13, if that makes sense.
+
+Yeah, and I think, and again, I'm fast forwarding a bit too as well, in Australia, late May We have our annual conference.
+
+Yeah. So not to sort of put too much of a timeline around it, but if there was an opportunity for us to do this sample data on, you know, three or four of our firms, I can guarantee if I went out and said, you guys have just got to answer these questions, they'd all do it. So, you know, I don't think the scalability of it's the issue or getting people on board, but it almost feels like we could get to a position of, during that conference, then I could potentially say, look, this is the data that we've achieved through this pilot program.
+
+Yeah. And then there's the opportunity for me to then talk about, okay, what could it look like going forward? How often are we assessing this? What are some of the key things that are coming out that we need to do at a psychosocial health and safety employee wellness perspective? Yeah. And... and this is what we need to do going forward and this is how much it's going to cost everyone.
+
+Do you think, Wendy, to extend on that? Would it be valuable to you at some stage, let's say this goes well, we present a sample, everyone goes, great, what are we going to do about it? And there is some standardisation across the board with DFK around measurement, right? This is like green. And it includes lining up some of your key ticket items, let's say managing capability and things like prep for the conferences and so on, whatever it is, with the absolute must measures across the course of the year.
+
+So in that example, each of those DFK offices, their own instance, but would it make sense to have the Wendy Superbrain centralised what's actually happening across DFK at the moment? Would that make you feel...
+
+100%. I think that would be 100%. I think that realistically there's already a lot of work that I'm doing with the board in terms of, like you said, the capability of our junior staff coming through, how we're prepping our managers for eventually becoming partners. programs and all the rest of it. We've already started to, I mean, some of the firms already do pulse surveys and other bits and pieces.
+
+So they're already channeled into that as well. But I think the benefit And what they have appointed me for across DFK is to just centralise everything and find the patterns. Yeah. I'm being the big data nerd that I am.
+
+Just actionable, scalable solution to a...
+
+And actually going, if we're going to do it for this firm, why don't we do it?
+
+Why would we do it for a firm with 20 when we could do it for 200? Yeah. It's an absolute no-brainer. Yeah. Yeah. Yeah, and the only reason we can do our... Cadet Camps. is because we've got 25 junior staff across the country. No one firm has 25 new workers.
+
+No, exactly.
+
+Yeah, yeah. So the scalability option is something that everyone's really cool with at the moment anyway.
+
+Yeah, that's awesome. Well made. Yeah, yeah.
+
+That's exciting. I love it.
+
+Which of the officers do you think, off the top of your head, do you think would be a great starting point for three if we were to choose three from DFK?
+
+Yeah, look, and again, I'm trying to get the spread. I think...
+
+Everall's is fantastic and they're already on board. They've also had quite a lot of changeover of staff. So I think that's probably less exciting for me. I think we'd probably look at the CIB firm in Sydney. They've got a business in Parramatta and Penrith. Yeah. Radley's obviously fantastic and they've got, or they've also got a HR person, Christina who does a lot of the work across the group so and she works with me a lot so and And it would be interesting to see, I think, the big Sydney-type firms.
+
+Yeah. They've also got... a relatively consistent workforce, which is helpful. We use Gooding Partners in Perth. Absolutely. And potentially, one of the Melbourne firms It would either be, and I'm trying to think.
+
+But Gary would do it, wouldn't he?
+
+Yeah, Gary would definitely.
+
+So I think probably Nugent's in Melbourne is one. BKM is probably the largest of our firms, but they do have quite a large offshore. Okay. which is causing a whole heap of other issues as well. It was interesting talking with the guys in Brisbane when I was there last week, some of the directors at the Hernewe office, they've actually started to pull back from offshoring because of the quality of the work.
+
+So really interesting to sort of see how that works navigating as well. So that would probably be my fourth one as well would be her new in Brisbane. Yeah, awesome. If we could go to the full.
+
+Yeah, cool. So CIB, Radley's...
+
+Yeah, so CID in Sydney, Hernewee in Brisbane. Nugent's in Melbourne and Gooding Partners in Perth.
+
+One glitch day, it's kind of nice too. It's a nice ritual, hasn't it?
+
+Yeah, yeah.
+
+And yeah, I think that's great. What do you reckon it would need? Yeah, trying to build out what you reckon it would need to look like. Do you think we would need to offer like a free baseline for these guys or can we do a slight commercial? I mean, yeah.
+
+Yeah, look, again, I'm not afraid at all that we put some money around this.
+
+And how do we get money to you? Let's talk about that as well.
+
+Yeah, look, again, I'm very happy to crawl before we walk. I know there's value here.
+
+But for me, I can see the benefit in me then taking this to a whole bunch of other clients. Oh, my God, yeah. I do lots of work in the golf club industry. I do lots of work for other clients in. a whole range of you know manufacturing stuff and um so the scalability for me um again i don't want to get too ahead of myself and and lose what i know i'm really good at is getting personal with the client yeah we've been able to then go and say oh we've got this download this app and it's all on a computer and ai will generate all these cool things i get it at the background because it helps me do what i do but i don't want it to be the I still need the GP and HR to be the lead.
+
+So I think being able to grab the stuff from... From DFK. Yeah. Get some traction around that. If we can prove our point, it's a no-brainer, absolutely. Everyone's already on board with this. Everyone knows it's coming. Everyone wants to do more. Everyone has to. And it was interesting, I was talking with Rob Shelton at Everill's in Canberra and he was... He was talking about the impact that... that all the stuff in Canberra and government issues and competition for staff and all that sort of stuff is happening.
+
+It's such a bubble there. Yeah, yeah. But, you know, one of our... One of the small firms in Melbourne, Michael Port runs that one, Kidson's. Yep. He does a lot of government work. Yep. Probably more than anyone. All this sort of stuff needs to be on his tender document. Yeah, yeah, exactly.
+
+So these, you know, this...
+
+They can join the dots pretty quickly in terms of how they can use the fee that it costs them, how they can leverage it, charge it back to their clients at the end of the day anyway, add it into their proposals. So I think the... the value side of it is easier for us to put together. So, yes, while I'd be happy to take something for free from you guys, absolutely, I also know that we don't want to– I don't think we want to set the theme.
+
+Yes, true.
+
+I agree. There's no care for that.
+
+I think there needs to be some value.
+
+If it's a discounted offering, a few days. And I think what we've got is the initial... the initial scope and concept about what it could be and then you can see the ongoing benefit. The ongoing is obviously where you guys are making your money, not necessarily in the start. So, yeah, for me, I think I could then use that data across the other clients in GPHR and see it really is.
+
+Just so you understand what's going on, I think some of the things that you were talking about last time, like we've obviously got a really great you know, established business from their professional services, particularly accounting. Yeah. The other thing that probably partly my mandate, so selfishly just the idea and prospect of pushing off in a new vehicle, like we've got commercial real estate that's going at the moment.
+
+We've got some defence stuff that's happening. Early learning. Yeah, exactly. Early learning. Yeah. The idea of propagating across into, you know, sports and recs with the golf guys or with the auto guys, So what I'd love to say to you as well, in addition to set the sidebar, I think that DFK... that is just bread and butter. That should be exactly what we're doing. We need you in that and it would be great to populate that.
+
+So let's think of that as one strategy. But if there was a way for us to prove out and give for free, like just completely offer out there to the other guys and get them rolling, is there someone that, is it the golf club? Is it the auto guys? Who would you want to do that with? And when would you want to do it? And could we do that together?
+
+Yeah, and I think that in my mind if...
+
+If it's able to, there's no reason why we couldn't do both paths at once. Yeah, right. Yeah, that's good.
+
+We're ready to go. So... I think from the DFK side, I agree.
+
+You've obviously already got that... I guess pulse versus productivity angle that you're all going down to put it in a very small nutshell. I know it's much more than that, but to actually look at that piece, I think what this new sort of offering is is really around that people Leveraging off the heart and health, the mind and spirit, the wellness in the organisation, the psychosocial hazards, the...
+
+the training, the development.
+
+Absolutely. I think that for me becomes...
+
+It's separate to the other offering that you have given to the firms. Yeah. And I almost like the idea that we segment it off and go, no, this is not just an add-on module to what you're already doing for those firms that are using Everperform already. This is a completely different focus. This is about, you know, longevity and wellness in the industry and proving our point. That's what I'd love to be.
+
+Yeah. So, yeah, so if there's an option for us to package something up for the DF group in terms of a bit of a pilot, this is what we've got on offer. Love it. This is the initial cost. This is what it might look like from an ongoing basis. Happy day. And then in the background, the... I think from a leverage perspective for me, working with the car dealership, I honestly... It's an amazingly needed market for you guys to get into.
+
+Yeah. It's also full of used car salesmen who don't get to hear about this sort of stuff.
+
+And they're often untrusted and therefore they don't trust.
+
+Yeah, because they win the war.
+
+I've not been trusted, honestly. I love them. The dealership that I work with in Perth, a family-run business, I love these guys. I'd go to town for them. I've been working with them for 15 years. Now it gets to the point that I just walk into the room and they go, okay, Wendy, what do we have to do now? Because I've been able to build 15 years' worth of trust with these guys. But I think if we were able to prove a point with them, and they're the sort of guys, particularly the two dealer principals, they'll go to...
+
+events and where there's other car dealership guys and they don't talk about me as the HR consultant they talk about me getting them out of fair work issues they talk about me saving the money on insurance claims yeah that that's what I'm known now to them because I actually save the money I don't cost the money yeah how would you how would you approach that when you would so you know I'm not sure if it was the same organization we're referring to before but Do we want to select a particular segment out of those guys?
+
+Do we want to pick managers and senior leadership or do we want to pick a particular funnel?
+
+Yeah, look, it would either be... And I don't really know.
+
+We might end up doing what would be interesting, I think, for the business because obviously we've got sales, service and admin. Yeah. It would either be let's... get one of the brands, because they're all sort of segmented off with different brands and things, let's segment off the sales and service team within a particular brand or particular department and see what that data tells us. Yep. And then we'd be in the position to go, okay, well, we've got that data from this.
+
+Let's actually then launch it across the other locations as well or the other brands and see what comes out. They're all, you know, again, the dealership I deal with is not one Toyota dealership. No. There's 14 different brands, so 14 different manufacturers, different reporting requirements, 14 different audits that happen throughout the year.
+
+I've got to run to another meeting in five minutes. I'm going to let you guys go. But Wendy, it was awesome to meet you up. And I do have one other thing to chat to you about. You came up in a conversation yesterday, but I'll ring you about that separately.
+
+Yeah, okay, cool.
+
+Awesome. Thanks, guys. See you.
+
+No, that's fine.
+
+I have experience with them. I used to do a lot of work with a company called Zagami here in Zagami. Oh, yeah.
+
+And so I did all their fit-outs and I became really like, you know, for 15 years did a lot of work with them.
+
+And I sort of understand what you're saying about that because that's my experience with them. You know, I bought cars from different parts of it and friends bought different cars. Anyway, and they've got all little microcultures.
+
+Oh, my God, yes. They're frustratingly fabulous is how I describe them. So true. So, yeah, I do all the guys there. I work really well with a lot of their staff. Yeah, it's different than other corporate environments. Yeah. Yeah.
+
+Well, Wendy, we're all very excited to work with you and we're very grateful for all the support that you've given us even until now. I'd love to get back to you. If we take it into two branches, one is as a trial or a pilot with the guys in the Perth dealership. If you want to, I'll prepare up an email for you if that's okay and just a suggested offer. And then separately we'll do that DFK strategy.
+
+and map that out as well and make sure it's something really juicy. I guess what would be great to try and manage is, as you already picked out, an expectation. We want to make it attractive enough that they just can't refuse. That's just something they go, bang. And I think, as you said, with that, I think once they see that, you know, and as they start to look at that, you know, that heart and health sort of perspective on the way to drive that retention stuff that you're trying to teach them, or trying to embed with them, I think, yeah, this will provide a real lens on how that's going and it'll be really good.
+
+And again, because you're already doing the pulse surveys across the accounting, the professional sector. Yeah. You already get that we know that there are some significant issues beyond being able to do a tax return. I'd love to be able to be surveying on the... The success of training and development and the learning programs and the mix of technical training versus, you know, non-technical training.
+
+I think that's a really key area for us as well. Yeah. You know, the opportunities with some of our, the Sydney and the Melbourne firms particularly, they second people overseas to Canada, different work. You know, what's the stickiness of that in terms of longevity? So I can see so many HR and training opportunities through this. Yeah, I agree. I feel like it's a no-brainer if it's presented well.
+
+But I can imagine, you know, you designing up a website of, you know, pulse themes as well that go to the DFK cohort that talks to those things and talks to... So, yeah, we're excited by that. I think, you know, I think your lens on this, you know, is really very important. And I think that trusted... filter to promote them to try and look at all the ingredients of that stuff that we love, that we're all passionate about.
+
+But oftentimes we've got some accounting firms that just want to have the performance and the, you know, compliance. And some companies are only really focusing on the wellbeing element of it.
+
+Yeah. And again, it's hard being a small business owner.
+
+It is hard to every day just have clients, client work, client work, client work, ATO deadlines, stuff happening, to actually then... have some clear desk space to go, okay, we now need to look at all our wellness. I get why it doesn't happen and it's not because people don't care or they don't think it's important. It's just there's so many other things that are important. I think that I reckon that's 25 years of my life is exactly that.
+
+Yes. Yeah. And it's just so hard to just go, you know what, we just need to take some time out and build that into our days and our structure. But sometimes they almost need a little bit of data to prove that point. Yeah, that's right.
+
+And I think automation, you know, it's... Sometimes the starting of that creates It's a whole heap of workload that is really unhelpful, but hopefully what we've got and what you can help support and provide is the fact that it's just constantly listening to see what's going up and emerging, you know, pushing, bubbling up the things that need to be prioritized so that it should be just vastly more efficient.
+
+Yeah.
+
+Do you guys subscribe or get on to the Australian Human Resource Institute? To ARRI?
+
+No, I don't reckon. AHRI? A-H-R-I? Yeah, yeah. Yeah, we are involved with them. Is this something that's coming up though? I haven't been looking at it for a while.
+
+It was so weird.
+
+We were talking in Brisbane last week. One of the things I talk about is the top skills for the next sort of five years and five to ten years globally. And it's all about critical thinking and strategic use of AI and all this sort of stuff. And I've got back and in my... Letterbox was my RE magazine. Yeah. And I'll send you one of the articles because I clicked it out. It was on about critical thinking being at risk because everyone's using ChatGPT.
+
+Yeah, yeah. And it was a really interesting take. And, again, this is something I'd love to be able to embed in some of the surveys and some of the things that we're looking at forward because it talked about very strategic solutions. Um, training around critical thinking and around not losing your analytical skills and that you need to use AI and some of the efficiencies that it has to to leverage that strategy as opposed to, you know, absolve you from any need to focus on the data.
+
+I couldn't agree more. And I reckon, you know, the human in the loop element and teaching people about, you know, where the essential value of that is, has never been more important because otherwise it's just, you know, as they call it at the moment, AI slop, you know. It's coming from everywhere, you know.
+
+Yeah. I mean, we laugh. We laugh all the time because obviously Deloitte's had their big error with, I don't know, making up AI data and, you know, thousands of dollars for a report that ChatGPT effectively wrote full of errors. And you just go, we laugh as the smaller firms going, yeah, these people have got no idea what they're doing.
+
+Well, the talent pool is really compromised as well.
+
+Terrible. Terrible. Yeah, I don't know that I'd want to have that company name on my resume. No. But, yeah, I think there's some really... So I'll send you this article. Yeah, go ahead. Thank you. It's quite fascinating. But it almost said... strategic use of AI. Yeah. is what's going to, you know, get people better and more resilient in the workplaces and... career progressed as opposed to the people that are just lazy, lazy AI use.
+
+Totally agree. And I think like the thing that we're finding it really useful for is to be able to move quickly and demonstrate and communicate in a way that is You know, in the past, we've been so, particularly about visual things, like preparing visual documents and things, it's been so slow and so expensive, that means that we haven't been able to give people a good insight about what the experience will be like.
+
+So we've been embracing that. But yeah, definitely, it's a challenge. Yeah, it's a big challenge. Yeah, absolutely. Yeah. So, yeah. So if you, Simon, can work on those two offerings for me, let's get some dollars around so I can sort of start to plant those seeds about expectations. And yeah, let's get cracking. Thank you so much, Wendy. You'll hear from me very soon.

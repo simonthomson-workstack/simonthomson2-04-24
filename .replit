@@ -1,6 +1,6 @@
 modules = ["nodejs-20", "web", "postgresql-16"]
 run = "npm run dev"
-hidden = [".config", ".git", "generated-icon.png", "node_modules", "dist"]
+hidden = [".config", ".git", "generated-icon.png", "node_modules", ".next"]
 
 [nix]
 channel = "stable-24_05"
@@ -19,7 +19,7 @@ PORT = "5000"
 
 [deployment]
 deploymentTarget = "autoscale"
-run = ["node", "./dist/index.cjs"]
+run = ["npx", "next", "start", "-p", "5000"]
 build = ["npm", "run", "build"]
 
 [workflows]
@@ -49,17 +49,17 @@ integrations = ["javascript_mem_db:1.0.0"]
 [userenv]
 
 [userenv.shared]
-VITE_HUBSPOT_PORTAL_ID = "4294602"
-VITE_HUBSPOT_FORM_GUID = "4c7c1b54-8c0b-4ff0-af27-3649ea14ecb7"
-VITE_HUBSPOT_REGION = "ap1"
+NEXT_PUBLIC_HUBSPOT_PORTAL_ID = "4294602"
+NEXT_PUBLIC_HUBSPOT_FORM_GUID = "4c7c1b54-8c0b-4ff0-af27-3649ea14ecb7"
+NEXT_PUBLIC_HUBSPOT_REGION = "ap1"
 
 [userenv.development]
-VITE_PUBLIC_POSTHOG_KEY = "phc_7L2JhQGOy2my6E3yEsBSBXsrHsJe0jXH7DjpwvvrDS"
-VITE_PUBLIC_POSTHOG_HOST = "https://eu.i.posthog.com"
+NEXT_PUBLIC_POSTHOG_KEY = "phc_7L2JhQGOy2my6E3yEsBSBXsrHsJe0jXH7DjpwvvrDS"
+NEXT_PUBLIC_POSTHOG_HOST = "https://eu.i.posthog.com"
 
 [userenv.production]
-VITE_PUBLIC_POSTHOG_KEY = "phc_jUEq9TT9eJgPzv2ztCCnEss1fWzmUlAP1pkaUUUYj8K"
-VITE_PUBLIC_POSTHOG_HOST = "https://eu.i.posthog.com"
+NEXT_PUBLIC_POSTHOG_KEY = "phc_jUEq9TT9eJgPzv2ztCCnEss1fWzmUlAP1pkaUUUYj8K"
+NEXT_PUBLIC_POSTHOG_HOST = "https://eu.i.posthog.com"
 
 [postMerge]
 path = "scripts/post-merge.sh"
