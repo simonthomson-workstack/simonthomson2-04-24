@@ -36,9 +36,9 @@ import {
   type RiskBand,
 } from "@/data/nab-hpp-data";
 
-import nabLogo from "@assets/NAB-Symbol_1774337454201.png";
-import evedaLogo from "@assets/Eveda_HubX_Black_Logo_1774337454196.png";
-import everperformLogo from "@assets/Everperform_Logo_-_Transparent_Background_HQ_1774337454200.png";
+import nabLogo from "@assets/NAB_Logo_Trans_1774342674429.png";
+import evedaLogo from "@assets/Eveda_Logo_-_Blue_&_Trans_1774342674428.png";
+import everperformLogo from "@assets/Everperform_Logo_White_&_Trans_1774342713551.png";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -439,9 +439,9 @@ export default function PartnersNabHPPPerformer() {
           <div className="flex items-center gap-4">
             <img src={nabLogo} alt="NAB" className="h-8 w-auto" data-testid="img-nab-logo" />
             <div className="w-px h-6 bg-white/10" />
-            <img src={evedaLogo} alt="Eveda HubX" className="h-6 w-auto brightness-0 invert" data-testid="img-eveda-logo" />
+            <img src={evedaLogo} alt="Eveda HubX" className="h-6 w-auto" data-testid="img-eveda-logo" />
             <div className="w-px h-6 bg-white/10" />
-            <img src={everperformLogo} alt="Everperform" className="h-5 w-auto brightness-0 invert" data-testid="img-everperform-logo" />
+            <img src={everperformLogo} alt="Everperform" className="h-5 w-auto" data-testid="img-everperform-logo" />
           </div>
           <div className="relative">
             <button
@@ -789,9 +789,9 @@ export default function PartnersNabHPPPerformer() {
         <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="flex items-center justify-center gap-3 py-8 opacity-40">
           <img src={nabLogo} alt="NAB" className="h-6 w-auto" />
           <span className="text-xs text-white/30">×</span>
-          <img src={evedaLogo} alt="Eveda" className="h-5 w-auto brightness-0 invert" />
+          <img src={evedaLogo} alt="Eveda" className="h-5 w-auto" />
           <span className="text-xs text-white/30">×</span>
-          <img src={everperformLogo} alt="Everperform" className="h-4 w-auto brightness-0 invert" />
+          <img src={everperformLogo} alt="Everperform" className="h-4 w-auto" />
         </motion.div>
       </main>
 

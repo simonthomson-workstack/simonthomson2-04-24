@@ -33,9 +33,9 @@ import {
   TrendingDown,
 } from "lucide-react";
 
-import nabLogo from "@assets/NAB-Symbol_1774337454201.png";
-import evedaLogo from "@assets/Eveda_HubX_Black_Logo_1774337454196.png";
-import everperformLogo from "@assets/Everperform_Logo_-_Transparent_Background_HQ_1774337454200.png";
+import nabLogo from "@assets/NAB_Logo_Trans_1774342674429.png";
+import evedaLogo from "@assets/Eveda_Logo_-_Blue_&_Trans_1774342674428.png";
+import everperformLogo from "@assets/Everperform_Logo_White_&_Trans_1774342713551.png";
 
 import {
   heatmapData,
@@ -263,9 +263,9 @@ export default function PartnersNabHPPCoach() {
           <div className="flex items-center gap-3">
             <img src={nabLogo} alt="NAB" className="h-8 w-auto" data-testid="img-nab-logo" />
             <span className="text-white/20 text-lg">|</span>
-            <img src={evedaLogo} alt="Eveda" className="h-6 w-auto brightness-0 invert opacity-70" data-testid="img-eveda-logo" />
+            <img src={evedaLogo} alt="Eveda" className="h-6 w-auto opacity-70" data-testid="img-eveda-logo" />
             <span className="text-white/20 text-lg">|</span>
-            <img src={everperformLogo} alt="Everperform" className="h-5 w-auto brightness-0 invert opacity-70" data-testid="img-everperform-logo" />
+            <img src={everperformLogo} alt="Everperform" className="h-5 w-auto opacity-70" data-testid="img-everperform-logo" />
           </div>
           <div className="flex items-center gap-3">
             <span className="text-xs text-white/40 hidden md:inline">Coach View</span>

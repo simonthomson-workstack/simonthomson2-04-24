@@ -31,9 +31,9 @@ import {
   Clock,
 } from "lucide-react";
 
-import nabLogo from "@assets/NAB-Symbol_1774337454201.png";
-import evedaLogo from "@assets/Eveda_HubX_Black_Logo_1774337454196.png";
-import everperformLogo from "@assets/Everperform_Logo_-_Transparent_Background_HQ_1774337454200.png";
+import nabLogo from "@assets/NAB_Logo_Trans_1774342674429.png";
+import evedaLogo from "@assets/Eveda_Logo_-_Blue_&_Trans_1774342674428.png";
+import everperformLogo from "@assets/Everperform_Logo_White_&_Trans_1774342713551.png";
 
 
 const fadeUp = {
