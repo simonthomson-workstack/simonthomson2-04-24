@@ -130,8 +130,10 @@ function Router() {
         <Route path="/partners/NAB-HPP/performer/" component={PartnersNabHPPPerformer} />
         <Route path="/partners/nab-hpp/performer" component={PartnersNabHPPPerformer} />
         <Route path="/partners/nab-hpp/performer/" component={PartnersNabHPPPerformer} />
-        <Route path="/partners/coach" component={PartnersNabHPPCoach} />
-        <Route path="/partners/coach/" component={PartnersNabHPPCoach} />
+        <Route path="/partners/NAB-HPP/coach" component={PartnersNabHPPCoach} />
+        <Route path="/partners/NAB-HPP/coach/" component={PartnersNabHPPCoach} />
+        <Route path="/partners/nab-hpp/coach" component={PartnersNabHPPCoach} />
+        <Route path="/partners/nab-hpp/coach/" component={PartnersNabHPPCoach} />
         <Route path="/roi" component={ROI} />
         <Route path="/roi/" component={ROI} />
         <Route path="/industry" component={IndustryLanding} />
