@@ -22,11 +22,13 @@ import {
   ClipboardCheck,
   Maximize2,
   X,
+  LayoutDashboard,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import posthog from 'posthog-js';
+import { DashboardHeroGraphic } from "@/components/dashboard-hero-graphic";
 import videoTopLeft from "@assets/video_top_left_1770560098663.mp4";
 import videoTopRight from "@assets/video_top_right_1770560098663.mp4";
 import videoBottomLeft from "@assets/video_bottom_left_1770560098662.mp4";
@@ -38,6 +40,32 @@ import demoInbox from "@assets/Product_-_Inbox_1770754917662.mp4";
 import demoReview from "@assets/Product_-_Review__1770934901584.mp4";
 
 const sections = [
+  {
+    id: "dashboard",
+    label: "Dashboard",
+    icon: LayoutDashboard,
+    layout: "dashboard" as const,
+    accentColor: "text-primary",
+    accentBg: "bg-primary/10",
+    accentBorder: "border-primary/20",
+    dotColor: "bg-primary",
+    gradientLight: "from-violet-100/60 via-pink-50/40 to-transparent",
+    gradientDark: "from-primary/15 via-primary/5 to-transparent",
+    title: "Your workforce intelligence command centre",
+    description:
+      "The Everperform dashboard brings together every signal — performance, wellbeing, compliance, and risk — into a single, real-time view. See what matters at a glance and act before small issues become big problems.",
+    bullets: [
+      "Real-time EP Scores across performance, wellbeing, and compliance",
+      "Active risk signals and psychosocial hazard alerts",
+      "Pulse participation and engagement tracking",
+      "Action progress with done vs overdue visibility",
+    ],
+    mediaLabel: "",
+    mediaDescription: "",
+    backgroundVideo: undefined as string | undefined,
+    demoVideo: undefined as string | undefined,
+    demoPath: "/demo",
+  },
   {
     id: "heatmap",
     label: "Heatmap",
@@ -344,6 +372,8 @@ export default function Product() {
             <div className={`relative w-full max-w-7xl mx-auto px-4 md:px-8 lg:px-12 ${section.layout === "full" ? "h-full overflow-y-auto py-6" : "py-12 md:py-0"}`}>
               {section.layout === "full" ? (
                 <PerformanceSection section={section} />
+              ) : section.layout === "dashboard" ? (
+                <DashboardProductSection section={section} />
               ) : (
                 <StandardSection
                   section={section}
@@ -483,6 +513,70 @@ function DemoVideo({ src, testId }: { src: string; testId: string }) {
         </div>
       )}
     </>
+  );
+}
+
+function DashboardProductSection({ section }: { section: (typeof sections)[0] }) {
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center h-full" data-testid="section-dashboard-content">
+      <motion.div
+        initial={{ opacity: 0, x: -30 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="order-2 lg:order-1 flex justify-center"
+      >
+        <div className="w-full max-w-[580px] transform scale-[0.55] origin-center lg:scale-[0.62] xl:scale-[0.68]">
+          <DashboardHeroGraphic />
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, x: 30 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
+        className="order-1 lg:order-2 flex flex-col gap-5"
+      >
+        <Badge variant="secondary" className="w-fit" data-testid="badge-dashboard">
+          <LayoutDashboard className="h-3 w-3 mr-1.5" />
+          Dashboard
+        </Badge>
+
+        <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-tight" data-testid="text-dashboard-title">
+          {section.title}
+        </h2>
+
+        <p className="text-sm md:text-base text-muted-foreground leading-relaxed max-w-lg" data-testid="text-dashboard-description">
+          {section.description}
+        </p>
+
+        <ul className="space-y-2.5 mt-1" data-testid="list-dashboard-bullets">
+          {section.bullets.map((bullet, i) => (
+            <motion.li
+              key={i}
+              initial={{ opacity: 0, x: 10 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3 + i * 0.08 }}
+              className="flex items-start gap-2.5 text-sm text-muted-foreground"
+            >
+              <div className={`w-1.5 h-1.5 rounded-full ${section.dotColor} mt-1.5 flex-shrink-0`} />
+              {bullet}
+            </motion.li>
+          ))}
+        </ul>
+
+        <div className="mt-2">
+          <Button asChild size="sm" className="gap-2" data-testid="button-dashboard-demo">
+            <Link href="/demo">
+              See Dashboard in action
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </Button>
+        </div>
+      </motion.div>
+    </div>
   );
 }
 
@@ -668,7 +762,7 @@ function ProductVideoModal({
   );
 }
 
-function PerformanceSection({ section }: { section: (typeof sections)[4] }) {
+function PerformanceSection({ section }: { section: (typeof sections)[number] }) {
   return (
     <div>
       <motion.div
