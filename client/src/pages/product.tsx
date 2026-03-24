@@ -537,7 +537,7 @@ function DashboardMediaContainer({ accentBorder }: { accentBorder: string }) {
     <div
       ref={containerRef}
       className={`relative w-full rounded-xl border ${accentBorder} bg-card backdrop-blur-sm overflow-hidden shadow-lg`}
-      style={{ aspectRatio: "16 / 10" }}
+      style={{ aspectRatio: "1080 / 756" }}
       data-testid="dashboard-media-container"
     >
       <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
