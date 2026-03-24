@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "wouter";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { Button } from "@/components/ui/button";
 import {
@@ -492,7 +493,17 @@ export default function PartnersNabHPP() {
             <button onClick={() => scrollToSection("program")} className="text-xs font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-program">Program</button>
             <button onClick={() => scrollToSection("calculator")} className="text-xs font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-investment">Investment</button>
             <button onClick={() => scrollToSection("portal")} className="text-xs font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-portal">Portal</button>
-            <button onClick={() => scrollToSection("events")} className="text-xs font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-events">Events</button>
+            <button onClick={() => scrollToSection("events")} className="text-xs font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-events-section">Events</button>
+            <div className="w-px h-4 bg-white/15" />
+            <Link href="/partners/NAB-HPP/Performer/">
+              <span className="text-xs font-medium text-white/50 hover:text-white transition-colors cursor-pointer" data-testid="nav-performer-page">Performer</span>
+            </Link>
+            <Link href="/partners/NAB-HPP/coach/">
+              <span className="text-xs font-medium text-white/50 hover:text-white transition-colors cursor-pointer" data-testid="nav-coach-page">Coach</span>
+            </Link>
+            <Link href="/partners/NAB-HPP/events/">
+              <span className="text-xs font-medium text-white/50 hover:text-white transition-colors cursor-pointer" data-testid="nav-events-page">Events</span>
+            </Link>
             <Button
               size="sm"
               className="gap-1.5 bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 border-0"

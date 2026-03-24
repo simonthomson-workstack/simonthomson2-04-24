@@ -272,7 +272,20 @@ export default function PartnersNabHPPCoach() {
             <img src={everperformLogo} alt="Everperform" className="h-5 w-auto opacity-70" data-testid="img-everperform-logo" />
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-xs text-white/40 hidden md:inline">Coach View</span>
+            <div className="hidden md:flex items-center gap-1 mr-2">
+              <Link href="/partners/NAB-HPP/">
+                <span className="text-xs text-white/40 hover:text-white/70 cursor-pointer transition-colors px-2 py-1" data-testid="nav-back-hpp">← HPP</span>
+              </Link>
+              <Link href="/partners/NAB-HPP/Performer/">
+                <span className="text-xs text-white/40 hover:text-white/70 hover:bg-white/[0.06] px-3 py-1.5 rounded-lg cursor-pointer transition-colors" data-testid="nav-performer">Performer</span>
+              </Link>
+              <Link href="/partners/NAB-HPP/coach/">
+                <span className="text-xs font-medium text-white bg-white/[0.1] px-3 py-1.5 rounded-lg cursor-pointer" data-testid="nav-coach">Coach</span>
+              </Link>
+              <Link href="/partners/NAB-HPP/events/">
+                <span className="text-xs text-white/40 hover:text-white/70 hover:bg-white/[0.06] px-3 py-1.5 rounded-lg cursor-pointer transition-colors" data-testid="nav-events">Events</span>
+              </Link>
+            </div>
             {stats.criticalAlerts > 0 && (
               <span className="text-[10px] font-bold tracking-wider uppercase bg-red-500/20 text-red-400 px-2 py-1 rounded border border-red-500/30 animate-pulse" data-testid="badge-critical-count">
                 {stats.criticalAlerts} Critical
