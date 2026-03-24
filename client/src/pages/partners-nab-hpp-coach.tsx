@@ -32,7 +32,7 @@ import {
   User,
 } from "lucide-react";
 
-import nabLogo from "@assets/NAB_Logo_Trans_1774342674429.png";
+import nabLogo from "@assets/NAB-white-red-trans_logo_1774343017595.png";
 import evedaLogo from "@assets/Eveda_Logo_-_Blue_&_Trans_1774342674428.png";
 import everperformLogo from "@assets/Everperform_Logo_White_&_Trans_1774342713551.png";
 
