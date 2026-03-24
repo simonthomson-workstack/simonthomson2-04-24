@@ -543,7 +543,7 @@ export default function PartnersNabHPPEvents() {
           <div className="flex items-center gap-3">
             <img src={nabLogo} alt="NAB" className="h-7 w-auto" />
             <span className="text-white/20 text-xs">×</span>
-            <img src={evedaLogo} alt="Eveda" className="h-5 w-auto" />
+            <img src={evedaLogo} alt="Eveda" className="h-7 w-auto" />
             <span className="text-white/20 text-xs">×</span>
             <img src={everperformLogo} alt="Everperform" className="h-4 w-auto" />
           </div>
@@ -553,13 +553,13 @@ export default function PartnersNabHPPEvents() {
                 <span className="text-xs text-white/40 hover:text-white/70 cursor-pointer transition-colors px-2 py-1" data-testid="nav-back-hpp">← HPP</span>
               </Link>
               <Link href="/partners/NAB-HPP/Performer/">
-                <span className="text-xs text-white/40 hover:text-white/70 hover:bg-white/[0.06] px-3 py-1.5 rounded-lg cursor-pointer transition-colors" data-testid="nav-performer">Performer</span>
+                <span className="text-xs text-white/50 hover:text-cyan-300 hover:bg-cyan-500/10 px-3 py-1.5 rounded-lg cursor-pointer transition-colors" data-testid="nav-performer">Performer</span>
               </Link>
               <Link href="/partners/NAB-HPP/coach/">
-                <span className="text-xs text-white/40 hover:text-white/70 hover:bg-white/[0.06] px-3 py-1.5 rounded-lg cursor-pointer transition-colors" data-testid="nav-coach">Coach</span>
+                <span className="text-xs text-white/50 hover:text-cyan-300 hover:bg-cyan-500/10 px-3 py-1.5 rounded-lg cursor-pointer transition-colors" data-testid="nav-coach">Coach</span>
               </Link>
               <Link href="/partners/NAB-HPP/events/">
-                <span className="text-xs font-medium text-white bg-white/[0.1] px-3 py-1.5 rounded-lg cursor-pointer" data-testid="nav-events">Events</span>
+                <span className="text-xs font-medium text-cyan-300 bg-cyan-500/15 border border-cyan-500/30 px-3 py-1.5 rounded-lg cursor-pointer" data-testid="nav-events">Events</span>
               </Link>
             </div>
             <button
@@ -916,7 +916,7 @@ export default function PartnersNabHPPEvents() {
         <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="flex items-center justify-center gap-3 py-8 opacity-40">
           <img src={nabLogo} alt="NAB" className="h-6 w-auto" />
           <span className="text-xs text-white/30">×</span>
-          <img src={evedaLogo} alt="Eveda" className="h-5 w-auto" />
+          <img src={evedaLogo} alt="Eveda" className="h-7 w-auto" />
           <span className="text-xs text-white/30">×</span>
           <img src={everperformLogo} alt="Everperform" className="h-4 w-auto" />
         </motion.div>

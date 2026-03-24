@@ -496,13 +496,13 @@ export default function PartnersNabHPP() {
             <button onClick={() => scrollToSection("events")} className="text-xs font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-events-section">Events</button>
             <div className="w-px h-4 bg-white/15" />
             <Link href="/partners/NAB-HPP/Performer/">
-              <span className="text-xs font-medium text-white/50 hover:text-white transition-colors cursor-pointer" data-testid="nav-performer-page">Performer</span>
+              <span className="text-xs font-medium text-cyan-400/70 hover:text-cyan-300 transition-colors cursor-pointer" data-testid="nav-performer-page">Performer</span>
             </Link>
             <Link href="/partners/NAB-HPP/coach/">
-              <span className="text-xs font-medium text-white/50 hover:text-white transition-colors cursor-pointer" data-testid="nav-coach-page">Coach</span>
+              <span className="text-xs font-medium text-cyan-400/70 hover:text-cyan-300 transition-colors cursor-pointer" data-testid="nav-coach-page">Coach</span>
             </Link>
             <Link href="/partners/NAB-HPP/events/">
-              <span className="text-xs font-medium text-white/50 hover:text-white transition-colors cursor-pointer" data-testid="nav-events-page">Events</span>
+              <span className="text-xs font-medium text-cyan-400/70 hover:text-cyan-300 transition-colors cursor-pointer" data-testid="nav-events-page">Events</span>
             </Link>
             <Button
               size="sm"
