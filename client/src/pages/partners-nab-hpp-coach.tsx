@@ -207,7 +207,15 @@ export default function PartnersNabHPPCoach() {
       (p) => p.riskBand === "Moderate" || p.riskBand === "High" || p.riskBand === "Very High"
     ).length;
     const criticalAlerts = redFlagAlerts.filter((a) => a.severity === "critical").length;
-    return { total, avgScore, riskDist, atRisk, criticalAlerts };
+    const avgBodyScore = personas.reduce((s, p) => s + p.bodyScore, 0) / personas.length;
+    const avgMindScore = personas.reduce((s, p) => {
+      const dassMap: Record<string, number> = { "Normal": 90, "Mild": 72, "Moderate": 55, "Severe": 35, "Extremely Severe": 15 };
+      return s + ((dassMap[p.dassDepression] || 50) + (dassMap[p.dassAnxiety] || 50) + (dassMap[p.dassStress] || 50)) / 3;
+    }, 0) / personas.length;
+    const combinedHPP = (avgBodyScore * 0.4 + avgMindScore * 0.3 + avgScore * 0.3);
+    const activeInterventions = interventions.filter((i) => i.status === "active").length;
+    const upcomingEvents = plannedActivities.length;
+    return { total, avgScore, riskDist, atRisk, criticalAlerts, avgBodyScore, avgMindScore, combinedHPP, activeInterventions, upcomingEvents };
   }, []);
 
   const handleSort = (field: SortField) => {
@@ -311,13 +319,18 @@ export default function PartnersNabHPPCoach() {
                   <p className="text-xs text-white/40 mt-1">Total Participants</p>
                 </GlassCard>
                 <GlassCard className="p-5">
-                  <div className="flex items-center gap-3 mb-3" data-testid="stat-avg-score">
+                  <div className="flex items-center gap-3 mb-3" data-testid="stat-hpp-score">
                     <div className="w-10 h-10 rounded-xl bg-violet-500/15 flex items-center justify-center">
-                      <TrendingUp className="h-5 w-5 text-violet-400" />
+                      <Zap className="h-5 w-5 text-violet-400" />
                     </div>
                   </div>
-                  <p className="text-3xl font-bold" data-testid="text-avg-score">{stats.avgScore.toFixed(1)}</p>
-                  <p className="text-xs text-white/40 mt-1">Avg Composite Score</p>
+                  <p className="text-3xl font-bold" data-testid="text-hpp-score">{stats.combinedHPP.toFixed(1)}</p>
+                  <p className="text-xs text-white/40 mt-1">Combined HPP Score</p>
+                  <div className="flex items-center gap-3 mt-2 text-[10px]">
+                    <span className="text-cyan-400">Body {stats.avgBodyScore.toFixed(0)}</span>
+                    <span className="text-violet-400">Mind {stats.avgMindScore.toFixed(0)}</span>
+                    <span className="text-emerald-400">Comp {stats.avgScore.toFixed(0)}</span>
+                  </div>
                 </GlassCard>
                 <GlassCard className="p-5">
                   <div className="flex items-center gap-3 mb-3" data-testid="stat-at-risk">
@@ -327,6 +340,10 @@ export default function PartnersNabHPPCoach() {
                   </div>
                   <p className="text-3xl font-bold" data-testid="text-at-risk">{stats.atRisk}</p>
                   <p className="text-xs text-white/40 mt-1">At Risk (Moderate+)</p>
+                  <div className="flex items-center gap-3 mt-2 text-[10px]">
+                    <span className="text-emerald-400">{stats.activeInterventions} interventions</span>
+                    <span className="text-cyan-400">{stats.upcomingEvents} events</span>
+                  </div>
                 </GlassCard>
                 <GlassCard className="p-5">
                   <div className="flex items-center gap-3 mb-3" data-testid="stat-risk-distribution">
@@ -682,7 +699,21 @@ export default function PartnersNabHPPCoach() {
                               </div>
                             </div>
 
-                            <div className="flex items-center gap-1 mt-2">
+                            {(() => {
+                              const engLevel = hp.compositeScore >= 85 ? "High" : hp.compositeScore >= 70 ? "Moderate" : hp.compositeScore >= 55 ? "Low" : "Very Low";
+                              const engColor = engLevel === "High" ? "text-green-400" : engLevel === "Moderate" ? "text-blue-400" : engLevel === "Low" ? "text-yellow-400" : "text-red-400";
+                              const trendVal = hp.compositeScore >= 80 ? "Improving" : hp.compositeScore >= 65 ? "Stable" : "Declining";
+                              const trendColor = trendVal === "Improving" ? "text-green-400" : trendVal === "Stable" ? "text-blue-400" : "text-red-400";
+                              const trendIcon = trendVal === "Improving" ? "↑" : trendVal === "Stable" ? "→" : "↓";
+                              return (
+                                <div className="flex items-center gap-3 mt-2 text-[10px]">
+                                  <span className={`font-medium ${engColor}`}>Engagement: {engLevel}</span>
+                                  <span className={`font-medium ${trendColor}`}>{trendIcon} {trendVal}</span>
+                                </div>
+                              );
+                            })()}
+
+                            <div className="flex items-center gap-1 mt-1.5">
                               {heatmapMetricKeys.slice(0, 6).map((key) => {
                                 const val = hp[key as keyof HeatmapEntry] as string;
                                 const dotColor = val === "Optimal" ? "#22c55e" : val === "Normal" ? "#3b82f6" : val === "Borderline" ? "#eab308" : val === "Elevated" ? "#f97316" : val === "High Risk" ? "#ef4444" : "#666";
@@ -745,6 +776,26 @@ export default function PartnersNabHPPCoach() {
                                       </div>
                                     );
                                   })}
+                                </div>
+                              </div>
+
+                              <div>
+                                <p className="text-[10px] font-bold tracking-wider uppercase text-orange-400 mb-1.5">Psychosocial Safety &amp; Engagement</p>
+                                <div className="grid grid-cols-3 gap-2 text-xs">
+                                  <div className="bg-white/[0.04] rounded-lg p-2 text-center">
+                                    <p className="text-white/40 text-[10px]">Risk Profile</p>
+                                    <p className={`font-semibold ${persona.riskProfile === "Low" ? "text-green-400" : persona.riskProfile === "Moderate" ? "text-yellow-400" : "text-red-400"}`}>{persona.riskProfile}</p>
+                                  </div>
+                                  <div className="bg-white/[0.04] rounded-lg p-2 text-center">
+                                    <p className="text-white/40 text-[10px]">Risk Score</p>
+                                    <p className={`font-semibold ${persona.riskScore <= 15 ? "text-green-400" : persona.riskScore <= 30 ? "text-yellow-400" : "text-red-400"}`}>{persona.riskScore}</p>
+                                  </div>
+                                  <div className="bg-white/[0.04] rounded-lg p-2 text-center">
+                                    <p className="text-white/40 text-[10px]">Engagement</p>
+                                    <p className={`font-semibold ${hp.compositeScore >= 85 ? "text-green-400" : hp.compositeScore >= 70 ? "text-blue-400" : hp.compositeScore >= 55 ? "text-yellow-400" : "text-red-400"}`}>
+                                      {hp.compositeScore >= 85 ? "High" : hp.compositeScore >= 70 ? "Moderate" : hp.compositeScore >= 55 ? "Low" : "Very Low"}
+                                    </p>
+                                  </div>
                                 </div>
                               </div>
 
