@@ -11,15 +11,6 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "**" },
     ],
   },
-  async redirects() {
-    return [
-      {
-        source: "/partners/GPHR",
-        destination: "/partners/gphr",
-        permanent: true,
-      },
-    ];
-  },
 };
 
 export default nextConfig;

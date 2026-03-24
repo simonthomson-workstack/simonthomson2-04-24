@@ -32,7 +32,19 @@
       "Bash(done)",
       "Bash(git add:*)",
       "Bash(rsync -a /Users/alancito/Documents/Dev/shadowboxer/everperform-website/attached_assets/ /Users/alancito/Documents/Dev/shadowboxer/everperform-website/public/assets/)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(ls -la /Users/alancito/Documents/Dev/shadowboxer/everperform-website/*.ts)",
+      "Bash(grep -l \"useState\\\\|useEffect\\\\|useRef\" components/*.tsx)",
+      "Bash(while read:*)",
+      "Bash(do echo:*)",
+      "Read(//Users/alancito/Documents/Dev/shadowboxer/everperform-website/**)",
+      "Bash(head -5 /Users/alancito/Documents/Dev/shadowboxer/everperform-website/hooks/*.tsx)",
+      "Bash(grep -r \"window\\\\|document\" components/pages/*.tsx)",
+      "Bash(grep -r 'use server' /Users/alancito/Documents/Dev/shadowboxer/everperform-website/app --include=*.ts --include=*.tsx)",
+      "Bash(npm run:*)",
+      "Bash(head -5 /Users/alancito/Documents/Dev/shadowboxer/everperform-website/components/pages/*.tsx)",
+      "Bash(wc -l /Users/alancito/Documents/Dev/shadowboxer/everperform-website/app/**/*.tsx)",
+      "Bash(grep -c \"from ''next/link''\" components/ -r --include=\"*.tsx\")"
     ]
   }
 }

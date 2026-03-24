@@ -10,6 +10,15 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 301);
   }
 
+  // Redirect uppercase paths to lowercase (e.g. /partners/NAB-HPP → /partners/nab-hpp)
+  const pathname = request.nextUrl.pathname;
+  const lowered = pathname.toLowerCase();
+  if (pathname !== lowered) {
+    const url = request.nextUrl.clone();
+    url.pathname = lowered;
+    return NextResponse.redirect(url, 301);
+  }
+
   return NextResponse.next();
 }
 

@@ -1,3 +1,5 @@
+"use client";
+
 import { createContext, useContext, useState, useCallback, useEffect, useRef, ReactNode } from "react";
 import { useIsFetching } from "@tanstack/react-query";
 
