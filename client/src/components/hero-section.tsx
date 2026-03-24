@@ -182,7 +182,7 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="hidden md:block absolute z-0
-              bottom-[20px] md:left-[700px] xl:left-[780px]"
+              bottom-[-10px] md:left-[700px] xl:left-[780px]"
             style={{ scale: laptopScale, width: "clamp(650px, 91vw, 1560px)", transformOrigin: "bottom left" }}
             data-testid="demo-preview"
           >
