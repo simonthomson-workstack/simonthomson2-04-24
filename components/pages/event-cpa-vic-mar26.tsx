@@ -203,7 +203,7 @@ export default function EventCpaVicMar26() {
         <div className="hidden md:flex items-center gap-6">
           <button onClick={() => scrollTo("resources")} className="text-white/70 text-[13px] font-medium hover:text-white transition-colors bg-transparent border-none cursor-pointer" data-testid="nav-resources">Resources</button>
           <button onClick={() => scrollTo("hazards")} className="text-white/70 text-[13px] font-medium hover:text-white transition-colors bg-transparent border-none cursor-pointer" data-testid="nav-hazards">17 Hazards</button>
-          <button onClick={() => scrollTo("offer")} className="text-white/70 text-[13px] font-medium hover:text-white transition-colors bg-transparent border-none cursor-pointer" data-testid="nav-offer">Conference Offer</button>
+          <button onClick={() => scrollTo("offer")} className="text-white/70 text-[13px] font-medium hover:text-white transition-colors bg-transparent border-none cursor-pointer" data-testid="nav-offer">Attendee Offer</button>
           <button onClick={() => scrollTo("contact")} className="bg-[#0A7E8C] text-white px-5 py-2.5 rounded-lg text-[13px] font-bold hover:opacity-85 transition-opacity border-none cursor-pointer" data-testid="nav-cta">Get Started →</button>
         </div>
       </header>
@@ -217,31 +217,26 @@ export default function EventCpaVicMar26() {
           <motion.div initial="hidden" animate="visible" variants={stagger}>
             <motion.div variants={fadeUp} className="flex items-center gap-2.5 mb-5">
               <span className="w-5 h-px bg-teal-500/50" />
-              <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-teal-400">CPA Australia Eastern Suburbs Discussion Group</span>
+              <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-teal-400">CPA Australia Victorian Division</span>
             </motion.div>
 
             <motion.div variants={fadeUp} className="flex flex-wrap gap-3 mb-7">
-              {[
-                { icon: "📅", text: "Friday 27 March 2026 · 2:40pm – 4:00pm" },
-                { icon: "📍", text: "RACV Healesville, Barak Room" },
-              ].map((pill) => (
-                <div key={pill.text} className="flex items-center gap-2 bg-white/[0.08] border border-white/15 rounded-lg px-4 py-2 text-[13px] text-white/80">
-                  <span>{pill.icon}</span>
-                  <span className="font-semibold text-white">{pill.text}</span>
-                </div>
-              ))}
+              <div className="flex items-center gap-2 bg-amber-500/15 border border-amber-500/30 rounded-lg px-4 py-2 text-[13px] text-amber-300">
+                <span>🎤</span>
+                <span className="font-semibold">Post-Event Resource Hub & Exclusive Offer</span>
+              </div>
             </motion.div>
 
             <motion.h1 variants={fadeUp} className="text-3xl md:text-4xl xl:text-[48px] font-extrabold text-white leading-[1.1] tracking-[-0.02em] mb-5">
               Performance, Wellbeing<br />and <span className="text-teal-300">Psychosocial Hazards</span>
             </motion.h1>
-            <motion.p variants={fadeUp} className="text-[11px] font-bold tracking-[0.15em] uppercase text-amber-400/80 mb-4">Rod Blackburn Annual Healesville Conference 2026</motion.p>
+            <motion.p variants={fadeUp} className="text-[11px] font-bold tracking-[0.15em] uppercase text-amber-400/80 mb-4">Rod Blackburn Annual Healesville Conference 2026 · RACV Club Healesville</motion.p>
             <motion.p variants={fadeUp} className="text-[16px] text-white/70 leading-[1.75] max-w-[600px] mb-8">
-              Victorian psychosocial safety regulations took effect on 1 December 2025. This session cuts through the noise: what the law actually requires, what the risks look like in professional services, and how leading firms are turning compliance into a competitive advantage.
+              Thank you for attending Tom Boyd&rsquo;s session at the Rod Blackburn Annual Healesville Conference. Below you&rsquo;ll find all the resources referenced during the presentation, plus an exclusive post-event offer for conference attendees.
             </motion.p>
             <motion.div variants={fadeUp} className="flex flex-wrap gap-3">
-              <button onClick={() => scrollTo("contact")} className="inline-block bg-gradient-to-r from-teal-600 to-teal-500 text-white px-8 py-4 rounded-lg text-[15px] font-extrabold no-underline shadow-[0_4px_20px_rgba(10,126,140,0.35)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(10,126,140,0.45)] transition-all border-none cursor-pointer" data-testid="btn-hero-cta">
-                Register Your Interest
+              <button onClick={() => scrollTo("offer")} className="inline-block bg-gradient-to-r from-amber-600 to-amber-500 text-white px-8 py-4 rounded-lg text-[15px] font-extrabold no-underline shadow-[0_4px_20px_rgba(232,168,56,0.35)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(232,168,56,0.45)] transition-all border-none cursor-pointer" data-testid="btn-hero-cta">
+                View Conference Offer →
               </button>
               <button onClick={() => scrollTo("resources")} className="inline-block text-white/70 border border-white/20 px-6 py-4 rounded-lg text-sm font-semibold hover:border-white/50 hover:text-white transition-all bg-transparent cursor-pointer" data-testid="btn-hero-resources">
                 View Resources →
@@ -270,14 +265,14 @@ export default function EventCpaVicMar26() {
       <section className="bg-gray-50 px-6 md:px-12 py-16 md:py-20">
         <div className="max-w-4xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
-            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-teal-700 mb-3">About This Session</motion.p>
-            <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-gray-950 tracking-tight leading-[1.15] mb-6">What the Law Requires. What It Means for You.</motion.h2>
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-teal-700 mb-3">Session Recap</motion.p>
+            <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-gray-950 tracking-tight leading-[1.15] mb-6">What We Covered</motion.h2>
             <motion.div variants={fadeUp} className="bg-white border border-gray-200 rounded-2xl p-8 shadow-sm">
               <p className="text-[16px] text-gray-600 leading-[1.85] mb-4">
-                Victorian psychosocial safety regulations took effect on 1 December 2025. Every employer in this room now has a specific legal duty to identify psychosocial hazards, control associated risks, and review those controls — with the same rigour as physical safety.
+                Victorian psychosocial safety regulations took effect on 1 December 2025. Every employer now has a specific legal duty to identify psychosocial hazards, control associated risks, and review those controls — with the same rigour as physical safety.
               </p>
               <p className="text-[16px] text-gray-600 leading-[1.85]">
-                This session cuts through the noise: what the law actually requires, what the risks look like in professional services, and how leading firms are turning compliance into a competitive advantage for performance and retention.
+                Tom&rsquo;s session cut through the noise: what the law actually requires, what the risks look like in professional services, and how leading firms are turning compliance into a competitive advantage for performance and retention.
               </p>
             </motion.div>
           </motion.div>
@@ -349,7 +344,7 @@ export default function EventCpaVicMar26() {
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="mb-10">
             <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-rose-600 mb-3">Interactive Reference</motion.p>
             <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-gray-950 tracking-tight leading-[1.15] mb-3">The 17 Psychosocial Hazards</motion.h2>
-            <motion.p variants={fadeUp} className="text-base text-gray-500 leading-relaxed max-w-2xl">Tap any hazard to see how it applies specifically to accounting and professional services practices.</motion.p>
+            <motion.p variants={fadeUp} className="text-base text-gray-500 leading-relaxed max-w-2xl">As discussed in the session — tap any hazard to see how it applies specifically to accounting and professional services practices.</motion.p>
           </motion.div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {hazards.map((hazard, i) => (
@@ -539,10 +534,10 @@ export default function EventCpaVicMar26() {
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-12">
             <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-amber-500/15 border border-amber-500/30 rounded-full px-5 py-2 mb-5">
               <span className="text-amber-400 text-sm">⭐</span>
-              <span className="text-amber-300 text-[12px] font-bold tracking-wide uppercase">Exclusive Conference Offer</span>
+              <span className="text-amber-300 text-[12px] font-bold tracking-wide uppercase">Exclusive Attendee Offer</span>
             </motion.div>
             <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-white tracking-tight leading-[1.15] mb-3">25% Off Everperform Pro or Pro Plus</motion.h2>
-            <motion.p variants={fadeUp} className="text-base text-white/60 leading-relaxed max-w-2xl mx-auto">Exclusively for attendees of the Rod Blackburn Annual Healesville Conference 2026. New subscriptions only. Must be activated before 15 June 2026.</motion.p>
+            <motion.p variants={fadeUp} className="text-base text-white/60 leading-relaxed max-w-2xl mx-auto">Thank you for attending. As a conference attendee, you&rsquo;re eligible for 25% off your first year. New subscriptions only — must be activated before 15 June 2026.</motion.p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
@@ -603,7 +598,7 @@ export default function EventCpaVicMar26() {
 
           <div className="text-center">
             <button onClick={() => scrollTo("contact")} className="bg-gradient-to-r from-amber-600 to-amber-500 text-white px-8 py-4 rounded-lg text-[15px] font-extrabold shadow-[0_4px_20px_rgba(232,168,56,0.35)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(232,168,56,0.45)] transition-all border-none cursor-pointer mb-6" data-testid="btn-claim-offer">
-              Claim Your Conference Rate →
+              Claim Your Attendee Rate →
             </button>
             <div className="max-w-xl mx-auto">
               <p className="text-[11px] text-white/35 leading-relaxed">
@@ -618,9 +613,9 @@ export default function EventCpaVicMar26() {
       <section id="contact" className="bg-gray-50 px-6 md:px-12 py-16 md:py-20">
         <div className="max-w-2xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
-            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-teal-700 mb-3">Take the First Step</motion.p>
-            <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-gray-950 tracking-tight leading-[1.15] mb-3">Register Your Interest</motion.h2>
-            <motion.p variants={fadeUp} className="text-base text-gray-500 leading-relaxed">Want to understand your practice&rsquo;s psychosocial risk profile? Register your interest for a complimentary conversation with Tom and the Everperform team.</motion.p>
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-teal-700 mb-3">Next Steps</motion.p>
+            <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-gray-950 tracking-tight leading-[1.15] mb-3">Continue the Conversation</motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-gray-500 leading-relaxed">Interested in understanding your practice&rsquo;s psychosocial risk profile? Register your interest for a complimentary follow-up conversation with Tom and the Everperform team.</motion.p>
           </motion.div>
 
           {submitted ? (
@@ -630,7 +625,7 @@ export default function EventCpaVicMar26() {
               </div>
               <h3 className="text-xl font-bold text-gray-950 mb-3">Thank You!</h3>
               <p className="text-base text-gray-600 leading-relaxed" data-testid="text-success-message">
-                Tom and the Everperform team will be in touch within 48 hours to arrange your complimentary consultation.
+                Thank you! Tom and the Everperform team will be in touch within 48 hours to arrange your complimentary follow-up conversation.
               </p>
             </motion.div>
           ) : (
@@ -765,7 +760,7 @@ export default function EventCpaVicMar26() {
                   <div className={`w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0 ${formData.claimDiscount ? "border-amber-500 bg-amber-500" : "border-gray-300"}`}>
                     {formData.claimDiscount && <span className="text-white text-xs font-bold">✓</span>}
                   </div>
-                  <span className="text-sm font-semibold text-gray-800">I&rsquo;d like to claim the 25% Conference Discount</span>
+                  <span className="text-sm font-semibold text-gray-800">I&rsquo;d like to claim the 25% Attendee Discount</span>
                 </label>
               </div>
 

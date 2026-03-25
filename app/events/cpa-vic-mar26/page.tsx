@@ -3,9 +3,9 @@ import CpaVicMar26Client from "./client";
 
 export const metadata: Metadata = {
   title:
-    "Performance, Wellbeing and Psychosocial Hazards — CPA Australia Conference | Everperform",
+    "Performance, Wellbeing and Psychosocial Hazards — Post-Event Resources | Everperform × CPA Australia",
   description:
-    "Resource hub for Tom Boyd's session at the Rod Blackburn Annual Healesville Conference 2026. Victorian psychosocial safety regulations, compliance frameworks, and practical tools for accounting practices.",
+    "Post-event resource hub and exclusive attendee offer from Tom Boyd's session at the Rod Blackburn Annual Healesville Conference 2026. Victorian psychosocial safety regulations, compliance frameworks, and practical tools for accounting practices.",
   robots: { index: false, follow: false },
 };
 
