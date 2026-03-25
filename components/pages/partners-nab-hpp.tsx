@@ -290,6 +290,9 @@ function PricingCalculator() {
                         {!item.optional && (
                           <span className="text-[9px] font-bold tracking-wider uppercase bg-violet-500/20 text-violet-300 px-1.5 py-0.5 rounded">Required</span>
                         )}
+                        {item.id === "everperform-performance" && (
+                          <span className="text-[9px] font-bold tracking-wider uppercase bg-teal-500/20 text-teal-300 px-1.5 py-0.5 rounded">Recommended</span>
+                        )}
                       </div>
                       <p className="text-xs text-white/40 mt-0.5">{item.description}</p>
                     </div>
@@ -343,10 +346,8 @@ function PricingCalculator() {
                               <span>Qty: {item.qty} × ${item.price} = ${(item.price * item.qty).toLocaleString()} per person</span>
                               <span>Line total: ${(item.price * item.qty * cohortSize).toLocaleString()}</span>
                             </>
-                          ) : item.price > 0 ? (
-                            <span>{item.description}</span>
                           ) : (
-                            <span>{item.description}</span>
+                            null
                           )}
                           {item.optional && <button type="button" className="text-cyan-400 cursor-pointer hover:text-cyan-300 transition-colors" onClick={() => toggleItem(item.id)} data-testid={`button-toggle-${item.id}`}>{item.included ? "Remove" : "Add"}</button>}
                         </div>
