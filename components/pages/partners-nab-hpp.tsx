@@ -349,7 +349,7 @@ function PricingCalculator() {
                           ) : (
                             null
                           )}
-                          {item.optional && <button type="button" className="text-cyan-400 cursor-pointer hover:text-cyan-300 transition-colors" onClick={() => toggleItem(item.id)} data-testid={`button-toggle-${item.id}`}>{item.included ? "Remove" : "Add"}</button>}
+                          {item.optional && item.id !== "everperform-performance" && <button type="button" className="text-cyan-400 cursor-pointer hover:text-cyan-300 transition-colors" onClick={() => toggleItem(item.id)} data-testid={`button-toggle-${item.id}`}>{item.included ? "Remove" : "Add"}</button>}
                         </div>
                       </motion.div>
                     )}
