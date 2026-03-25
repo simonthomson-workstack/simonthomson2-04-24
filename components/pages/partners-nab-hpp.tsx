@@ -728,10 +728,10 @@ export default function PartnersNabHPP() {
                 </div>
               </div>
               <div className="p-8 pt-6 relative flex flex-col flex-1">
-                <p className="text-sm text-white/50 leading-relaxed mb-5 min-h-[3.5rem]">
+                <p className="text-sm text-white/50 leading-relaxed mb-5 pr-24 min-h-[4.5rem]">
                   Clinical-grade diagnostics from a portable device. Six organ systems analysed from only 5 drops of blood and 1 urine sample.
                 </p>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-[auto_auto] gap-x-8 gap-y-2 w-fit">
                   {[
                     "Body Composition & BMI",
                     "Cardiovascular Health",
@@ -783,7 +783,7 @@ export default function PartnersNabHPP() {
                 <MiniMacbookDashboard />
               </div>
               <div className="p-8 pt-6 relative flex flex-col flex-1">
-                <p className="text-sm text-white/50 leading-relaxed mb-5 pr-24 min-h-[3.5rem]">
+                <p className="text-sm text-white/50 leading-relaxed mb-5 pr-24 min-h-[4.5rem]">
                   AI-driven workforce intelligence measuring wellbeing, psychosocial safety, engagement, and compliance — with named, individual-level insights.
                 </p>
                 <div className="grid grid-cols-[auto_auto] gap-x-8 gap-y-2 w-fit">
