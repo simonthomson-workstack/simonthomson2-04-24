@@ -24,6 +24,9 @@ import {
   Clock,
   Shield,
   Zap,
+  Target,
+  Lightbulb,
+  Activity,
 } from "lucide-react";
 
 const nabLogo = "/assets/NAB-white-red-trans_logo_1774343017595.png";
@@ -66,6 +69,10 @@ interface HPPEvent {
   highlights: string[];
   facilitator: string;
   exclusive: boolean;
+  keyThemes: string[];
+  keyTakeaway: string;
+  hppLink: string;
+  recommendedFor: string;
 }
 
 const categoryConfig: Record<EventCategory, { label: string; color: string; bgColor: string; icon: typeof Heart }> = {
@@ -95,6 +102,10 @@ const events: HPPEvent[] = [
     highlights: ["Private onsen circuit", "Contrast therapy masterclass", "Guided breathwork session", "Recovery nutrition lunch"],
     facilitator: "Dr. Marc Bubbs — Sports Physiologist",
     exclusive: true,
+    keyThemes: ["Recovery Science", "Stress Reduction", "Physical Restoration"],
+    keyTakeaway: "Learn evidence-based recovery protocols that reduce cortisol and accelerate physical and mental restoration between high-demand periods.",
+    hppLink: "Directly supports the Body pillar — optimising recovery markers, HRV, and sleep quality tracked in your EP/Body Score.",
+    recommendedFor: "Leaders experiencing high physical stress, poor sleep, or elevated cortisol levels",
   },
   {
     id: "EVT002",
@@ -113,6 +124,10 @@ const events: HPPEvent[] = [
     highlights: ["Paddock & pit lane access", "Driver meet-and-greet", "Performance Under Pressure workshop", "Champagne hospitality suite"],
     facilitator: "Former F1 Team Strategist",
     exclusive: true,
+    keyThemes: ["Performing Under Pressure", "Strategic Decision-Making", "Team Coordination"],
+    keyTakeaway: "Discover how F1 teams execute split-second decisions under extreme pressure and translate those frameworks to high-stakes business scenarios.",
+    hppLink: "Strengthens the Mind pillar — building mental agility, composure under pressure, and strategic thinking capabilities.",
+    recommendedFor: "Senior leaders managing high-pressure portfolios or large teams",
   },
   {
     id: "EVT003",
@@ -131,6 +146,10 @@ const events: HPPEvent[] = [
     highlights: ["SAS-led navigation challenges", "Coastal summit hike", "Campfire leadership debrief", "Wild camping under stars"],
     facilitator: "Former SASR Operator & Leadership Coach",
     exclusive: false,
+    keyThemes: ["Resilience", "Team Leadership", "Physical Challenge"],
+    keyTakeaway: "Build mental toughness and team trust through shared physical adversity in a spectacular natural environment.",
+    hppLink: "Develops both Body and Mind pillars — physical endurance paired with leadership resilience and team bonding.",
+    recommendedFor: "Emerging leaders and team managers seeking to strengthen team cohesion",
   },
   {
     id: "EVT004",
@@ -149,6 +168,10 @@ const events: HPPEvent[] = [
     highlights: ["Watch live training session", "High performance facility tour", "Player & coach panel Q&A", "Sports psychology insights"],
     facilitator: "Collingwood FC Performance Department",
     exclusive: true,
+    keyThemes: ["Sustained Excellence", "Team Culture", "Sports Psychology"],
+    keyTakeaway: "Understand how elite AFL clubs sustain performance across a gruelling season and apply those principles to corporate leadership.",
+    hppLink: "Connects to the Mind pillar — elite mindset, engagement, and the psychology of sustained high performance.",
+    recommendedFor: "Team leaders and people managers interested in building high-performance cultures",
   },
   {
     id: "EVT005",
@@ -167,6 +190,10 @@ const events: HPPEvent[] = [
     highlights: ["Hands-on cooking session", "Anti-inflammatory recipes", "Brain food science talk", "Three-course dinner + wine"],
     facilitator: "Leading Australian Chef & Nutritionist",
     exclusive: false,
+    keyThemes: ["Performance Nutrition", "Brain Health", "Social Connection"],
+    keyTakeaway: "Master practical meal preparation strategies that enhance cognitive function and physical energy for busy professionals.",
+    hppLink: "Supports the Body pillar — directly impacts metabolic health, energy, and nutritional biomarkers tracked in HubX scans.",
+    recommendedFor: "All participants, particularly those with elevated metabolic or nutritional risk markers",
   },
   {
     id: "EVT006",
@@ -185,6 +212,10 @@ const events: HPPEvent[] = [
     highlights: ["Private mineral spa circuit", "Yoga & meditation sessions", "Longevity & anti-aging seminar", "Organic farm-to-table dining"],
     facilitator: "Dr. Rhonda Patrick (Virtual) + Local Wellness Team",
     exclusive: false,
+    keyThemes: ["Longevity Science", "Sleep Optimisation", "Mindfulness"],
+    keyTakeaway: "Implement evidence-based longevity and sleep protocols that measurably improve recovery, energy, and biological age markers.",
+    hppLink: "Strengthens both pillars — recovery and sleep directly impact Body Score, while mindfulness improves Mind wellbeing metrics.",
+    recommendedFor: "Participants showing elevated stress, poor sleep scores, or declining wellbeing trends",
   },
   {
     id: "EVT007",
@@ -203,6 +234,10 @@ const events: HPPEvent[] = [
     highlights: ["Coastal trail challenge", "Cliff abseiling", "Ocean swimming session", "Mental toughness debrief"],
     facilitator: "Former Navy Clearance Diver Team",
     exclusive: false,
+    keyThemes: ["Mental Toughness", "Composure Under Pressure", "Physical Endurance"],
+    keyTakeaway: "Develop the ability to maintain composure and clear thinking during physically and mentally demanding situations.",
+    hppLink: "Builds the Mind pillar — resilience, stress management, and composure under pressure directly correlate with PSH scores.",
+    recommendedFor: "High-achievers in demanding roles who need to perform under sustained pressure",
   },
   {
     id: "EVT008",
@@ -221,6 +256,10 @@ const events: HPPEvent[] = [
     highlights: ["Private corporate suite", "NRL legend hosts", "Pre-game dinner", "Post-game psychology debrief"],
     facilitator: "NRL Legends Panel",
     exclusive: true,
+    keyThemes: ["Elite Competition Psychology", "Resilience", "Networking"],
+    keyTakeaway: "Gain insights into the mental frameworks elite athletes use to perform under the highest competitive pressure.",
+    hppLink: "Supports the Mind pillar — understanding elite psychology builds personal resilience and competitive mindset.",
+    recommendedFor: "Senior executives and high-performing professionals who thrive in competitive environments",
   },
   {
     id: "EVT009",
@@ -239,6 +278,10 @@ const events: HPPEvent[] = [
     highlights: ["Peptide therapy overview", "Nootropic science panel", "Sleep & recovery protocols", "1:1 protocol consultation"],
     facilitator: "Dr. Andrew Huberman (Virtual) + Local Specialists",
     exclusive: false,
+    keyThemes: ["Cognitive Enhancement", "Biological Optimisation", "Sleep Science"],
+    keyTakeaway: "Develop a personalised supplementation and sleep protocol backed by cutting-edge longevity science.",
+    hppLink: "Directly impacts the Body pillar — optimises biomarkers, cognitive function, and biological age tracked through HubX data.",
+    recommendedFor: "Data-driven professionals interested in evidence-based health optimisation",
   },
   {
     id: "EVT010",
@@ -257,6 +300,10 @@ const events: HPPEvent[] = [
     highlights: ["Luxury safari tent accommodation", "Aboriginal heritage walk", "Sunset ridge yoga", "Stargazing with astronomer"],
     facilitator: "Indigenous Cultural Guides + Wellness Team",
     exclusive: false,
+    keyThemes: ["Mindfulness", "Cultural Connection", "Digital Detox"],
+    keyTakeaway: "Reconnect with nature and Indigenous wisdom to reset perspective, reduce chronic stress, and build reflective capacity.",
+    hppLink: "Addresses the Mind pillar — digital detox and nature immersion improve wellbeing, work-life balance, and stress levels.",
+    recommendedFor: "Participants with high screen time, elevated stress, or declining work-life balance scores",
   },
   {
     id: "EVT011",
@@ -275,6 +322,10 @@ const events: HPPEvent[] = [
     highlights: ["Swim technique clinic", "Olympic athlete panel", "Periodisation masterclass", "Recovery protocol demo"],
     facilitator: "Swimming Australia High Performance Unit",
     exclusive: true,
+    keyThemes: ["Periodisation", "Motivation", "Mental Health in Elite Sport"],
+    keyTakeaway: "Learn how Olympic athletes structure training cycles and maintain mental health under extreme performance demands.",
+    hppLink: "Bridges Body and Mind — periodisation principles apply to managing energy and workload across business cycles.",
+    recommendedFor: "Leaders managing cyclical high-demand periods like end of financial year or lending peaks",
   },
   {
     id: "EVT012",
@@ -293,6 +344,10 @@ const events: HPPEvent[] = [
     highlights: ["DEXA body composition scan", "Personalised macro plan", "Meal design workshop", "Brain-body nutrition talk"],
     facilitator: "Baker Institute Dietitians & Sports Scientists",
     exclusive: false,
+    keyThemes: ["Body Composition", "Personalised Nutrition", "Brain-Body Connection"],
+    keyTakeaway: "Receive personalised nutrition and body composition insights backed by clinical data from a leading Australian research institute.",
+    hppLink: "Core Body pillar experience — DEXA data integrates directly with HubX scan results to create a complete physical profile.",
+    recommendedFor: "All participants, especially those with body composition or metabolic health flags",
   },
   {
     id: "EVT013",
@@ -311,6 +366,10 @@ const events: HPPEvent[] = [
     highlights: ["SAS veteran keynote", "First responder panel", "Post-traumatic growth discussion", "Private Shrine access"],
     facilitator: "Commando Welfare Trust + Guest Veterans",
     exclusive: true,
+    keyThemes: ["Post-Traumatic Growth", "Purpose & Discipline", "Emotional Resilience"],
+    keyTakeaway: "Draw on lived experiences of Australia's most resilient individuals to build personal purpose, discipline, and emotional strength.",
+    hppLink: "Core Mind pillar experience — directly addresses resilience, psychological safety, and emotional wellbeing dimensions.",
+    recommendedFor: "All participants, particularly those navigating personal or professional adversity",
   },
   {
     id: "EVT014",
@@ -329,6 +388,10 @@ const events: HPPEvent[] = [
     highlights: ["Live training observation", "Team dynamics workshop", "Diamonds player Q&A", "Corporate parallels session"],
     facilitator: "Netball Australia High Performance",
     exclusive: true,
+    keyThemes: ["Team Trust", "Communication Under Pressure", "Cohesion"],
+    keyTakeaway: "Apply elite netball team dynamics frameworks to build stronger trust, communication, and cohesion in your corporate teams.",
+    hppLink: "Supports the Mind pillar — work relationships, engagement, and psychosocial safety are directly measurable outcomes.",
+    recommendedFor: "People managers and team leaders building or restructuring teams",
   },
   {
     id: "EVT015",
@@ -347,6 +410,10 @@ const events: HPPEvent[] = [
     highlights: ["Guided reef scuba diving", "Coral restoration project", "Sunset sailing experience", "Environmental leadership talks"],
     facilitator: "Reef Restoration Foundation + Marine Biologists",
     exclusive: true,
+    keyThemes: ["Environmental Stewardship", "Purpose-Driven Leadership", "Awe & Restoration"],
+    keyTakeaway: "Experience the transformative power of environmental stewardship while building purpose-driven leadership perspectives.",
+    hppLink: "Balances both pillars — physical activity improves Body metrics, while awe and purpose strengthen Mind wellbeing scores.",
+    recommendedFor: "Senior leaders seeking deeper purpose alignment and those ready for a transformative experience",
   },
   {
     id: "EVT016",
@@ -365,6 +432,10 @@ const events: HPPEvent[] = [
     highlights: ["CEO panel discussion", "Leadership Q&A", "Networking dinner", "Personal discipline insights"],
     facilitator: "Curated Panel of Australian CEOs",
     exclusive: true,
+    keyThemes: ["Decision-Making", "High-Performance Culture", "Ambition & Wellbeing"],
+    keyTakeaway: "Learn from Australia's top business leaders how to build high-performance cultures while protecting personal wellbeing.",
+    hppLink: "Addresses the Mind pillar — balancing ambition with wellbeing is critical to sustainable engagement and work-life balance.",
+    recommendedFor: "Executive-level participants and aspiring senior leaders",
   },
   {
     id: "EVT017",
@@ -383,6 +454,10 @@ const events: HPPEvent[] = [
     highlights: ["Open water swim coaching", "Cycling skills session", "Run form clinic", "Team sprint triathlon"],
     facilitator: "Professional Ironman Athletes & Coaches",
     exclusive: false,
+    keyThemes: ["Multi-Discipline Fitness", "Goal Setting", "Mental Strategy"],
+    keyTakeaway: "Build multi-discipline fitness while learning structured goal-setting and race-day mental strategies applicable to business.",
+    hppLink: "Core Body pillar experience — cardiovascular fitness, VO2 max, and activity metrics all directly tracked in your health profile.",
+    recommendedFor: "Fitness-motivated participants looking for a structured physical challenge",
   },
   {
     id: "EVT018",
@@ -401,6 +476,10 @@ const events: HPPEvent[] = [
     highlights: ["Birdcage marquee access", "Premium dining & champagne", "Celebrity connections", "Stylist consultations"],
     facilitator: "Premium Events Team",
     exclusive: true,
+    keyThemes: ["Networking", "Reward & Recognition", "Cultural Experience"],
+    keyTakeaway: "Strengthen professional networks and celebrate team achievements in one of Australia's most iconic social occasions.",
+    hppLink: "Supports the Mind pillar — social connection, recognition, and reward are key drivers of engagement and work relationships.",
+    recommendedFor: "Top performers deserving of recognition and those who benefit from expanded professional networks",
   },
   {
     id: "EVT019",
@@ -419,6 +498,10 @@ const events: HPPEvent[] = [
     highlights: ["Sunrise yin yoga", "Infrared sauna circuit", "Wim Hof cold exposure", "Breathwork & organic breakfast"],
     facilitator: "Certified Wim Hof Method Instructor",
     exclusive: false,
+    keyThemes: ["Cold Exposure", "Breathwork", "Nervous System Regulation"],
+    keyTakeaway: "Master practical breathwork and cold exposure techniques that regulate the nervous system and build daily resilience habits.",
+    hppLink: "Supports both pillars — cold exposure and breathwork improve HRV and recovery (Body) while reducing stress levels (Mind).",
+    recommendedFor: "All participants, especially those with elevated stress or low HRV readings",
   },
   {
     id: "EVT020",
@@ -437,6 +520,10 @@ const events: HPPEvent[] = [
     highlights: ["7-course tasting menu", "Rare wine pairing", "Meet the head chef", "Kitchen tour access"],
     facilitator: "Award-Winning Head Chef",
     exclusive: true,
+    keyThemes: ["Performance Nutrition", "Sensory Experience", "Exclusivity"],
+    keyTakeaway: "Experience food as performance fuel through a world-class culinary lens, reinforcing the nutrition-performance connection.",
+    hppLink: "Bridges both pillars — nutrition science supports Body metrics, while exclusive social experiences boost Mind engagement scores.",
+    recommendedFor: "Food-enthusiast professionals and those exploring the nutrition-performance connection",
   },
   {
     id: "EVT021",
@@ -455,6 +542,10 @@ const events: HPPEvent[] = [
     highlights: ["Grade 3-4 rapids adventure", "Olympic kayaker guides", "Risk & decision-making debrief", "Riverside BBQ lunch"],
     facilitator: "Former Olympic Kayaking Team",
     exclusive: false,
+    keyThemes: ["Risk Assessment", "Split-Second Decisions", "Team Trust"],
+    keyTakeaway: "Develop rapid decision-making and risk assessment skills in a high-adrenaline environment that mirrors business pressure.",
+    hppLink: "Builds the Mind pillar — decision-making under pressure, team trust, and resilience are directly measured in psychosocial assessments.",
+    recommendedFor: "Decision-makers in fast-paced roles and teams that need to build deeper trust",
   },
   {
     id: "EVT022",
@@ -473,6 +564,10 @@ const events: HPPEvent[] = [
     highlights: ["Courtside training access", "Sports science lab tour", "Player panel Q&A", "Decision-making workshop"],
     facilitator: "Melbourne United Performance Team",
     exclusive: true,
+    keyThemes: ["Fast-Paced Decision-Making", "Sports Science", "Leadership Agility"],
+    keyTakeaway: "Translate basketball's rapid decision-making and sports science innovations into practical business leadership tools.",
+    hppLink: "Connects to both pillars — sports science insights enhance Body understanding, while decision agility strengthens Mind performance.",
+    recommendedFor: "Leaders in dynamic, fast-changing business environments",
   },
   {
     id: "EVT023",
@@ -491,6 +586,10 @@ const events: HPPEvent[] = [
     highlights: ["Guided year-in-review", "2027 goal-setting workshop", "Resilience psychology session", "Black-tie celebration dinner"],
     facilitator: "Performance Psychologists & Executive Coaches",
     exclusive: true,
+    keyThemes: ["Reflection & Growth", "Goal Setting", "Resilience Psychology"],
+    keyTakeaway: "Consolidate a year of growth with guided reflection, set meaningful 2027 goals, and celebrate the cohort's collective achievements.",
+    hppLink: "Capstone Mind pillar experience — reflection, goal-setting, and psychological resilience form the foundation for sustained high performance.",
+    recommendedFor: "All participants — this is the culminating event that ties the entire HPP program together",
   },
 ];
 
@@ -764,6 +863,29 @@ export default function PartnersNabHPPEvents() {
 
                     <div className="bg-white/[0.03] p-4">
                       <p className="text-xs text-white/50 mb-3">{evt.subtitle}</p>
+
+                      <div className="flex flex-wrap gap-1.5 mb-3">
+                        {evt.keyThemes.map((theme) => (
+                          <span key={theme} className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/[0.06] border border-white/[0.08] text-white/50">
+                            {theme}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="space-y-2 mb-3">
+                        <div className="flex items-start gap-1.5 text-[11px] text-white/50">
+                          <Lightbulb className="h-3 w-3 text-amber-400/60 shrink-0 mt-0.5" />
+                          <span className="leading-snug">{evt.keyTakeaway}</span>
+                        </div>
+                        <div className="flex items-start gap-1.5 text-[11px] text-white/50">
+                          <Activity className="h-3 w-3 text-cyan-400/60 shrink-0 mt-0.5" />
+                          <span className="leading-snug">{evt.hppLink}</span>
+                        </div>
+                        <div className="flex items-start gap-1.5 text-[11px] text-white/50">
+                          <Target className="h-3 w-3 text-violet-400/60 shrink-0 mt-0.5" />
+                          <span className="leading-snug">{evt.recommendedFor}</span>
+                        </div>
+                      </div>
 
                       <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-white/40 mb-3">
                         <span className="flex items-center gap-1"><Calendar className="h-3 w-3" /> {evt.date}</span>

@@ -1,0 +1,731 @@
+<<<<<<< HEAD:components/pages/roi.tsx
+"use client";
+
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
+=======
+import { useState, useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { Link } from "wouter";
+>>>>>>> 86787a4 (Redesign the ROI page with a cinematic, Apple-inspired aesthetic):client/src/pages/roi.tsx
+import { Navigation } from "@/components/navigation";
+import { Footer } from "@/components/footer";
+import { Button } from "@/components/ui/button";
+<<<<<<< HEAD:components/pages/roi.tsx
+import { Card } from "@/components/ui/card";
+=======
+import { usePageMeta } from "@/hooks/use-page-meta";
+>>>>>>> 86787a4 (Redesign the ROI page with a cinematic, Apple-inspired aesthetic):client/src/pages/roi.tsx
+import {
+  ArrowRight,
+  TrendingUp,
+  Shield,
+  Heart,
+  Award,
+  ChevronDown,
+  ChevronUp,
+  AlertTriangle,
+  Users,
+  BarChart3,
+  UserMinus,
+  FileWarning,
+  Sparkles,
+} from "lucide-react";
+
+const pillars = [
+  {
+    id: "engagement",
+    pillarNum: "01",
+    title: "Wellbeing & Engagement",
+    roiValue: "21×",
+    roiLabel: "Return on Investment",
+    gradient: "from-[#3831FA] to-cyan-500",
+    accentColor: "#3831FA",
+    icon: Heart,
+    description:
+      "Burnout, absenteeism, presenteeism, and the domino effect of regrettable departures represent the most significant — and most preventable — drains on organisational performance.",
+    insight:
+      "Research consistently shows that when valued colleagues leave, remaining team members reassess their own commitment — creating cycles of attrition that are far harder to reverse once underway. Everperform surfaces these early warning signals before the cycle begins.",
+    insightSource: "Work Institute / Gallup",
+    stats: [
+      { value: "52%", description: "Of employees globally reported feeling burned out in 2024. Women reported even higher rates at 59%, compared to 46% for men.", source: "Gallup / Teamout, 2024" },
+      { value: "41%", description: "Of workers worldwide say they feel 'a lot of stress' each day — a foundational driver of burnout and disengagement.", source: "Gallup, State of the Global Workplace 2024" },
+      { value: "18–20%", description: "Lower productivity recorded in teams with high burnout rates, alongside markedly reduced discretionary effort and innovation.", source: "Multiple sources, 2024" },
+      { value: "63%", description: "More likely to take a sick day if an employee is experiencing burnout. They are also 23% more likely to visit an emergency room.", source: "Gallup research synthesis" },
+      { value: "$1.5T", description: "The estimated annual cost of presenteeism to the US economy alone. Proportionally, the cost to Australian productivity runs into the tens of billions.", source: "Wellhub / Multiple sources, 2024" },
+      { value: "42%", description: "Of employee turnover is preventable — meaning nearly half of all departures could be avoided with better management visibility.", source: "Gallup, 2025" },
+    ],
+    contextStats: [
+      { value: "100–150%", description: "Of annual salary: the average cost to replace a departing employee when recruitment, onboarding, and lost knowledge are fully accounted for.", source: "Scalesuite.com.au / Foremind.com.au, 2024" },
+      { value: "3–4×", description: "Total replacement cost as a salary multiple when cultural disruption, team morale decline, and time-to-productivity are included.", source: "Gallup / HR industry research" },
+      { value: "$5M+", description: "Estimated annual cost to a 1,000-person organisation from combined absenteeism, turnover, and lost productivity linked to disengagement.", source: "Industry research synthesis, 2024" },
+    ],
+    mentalHealthStats: [
+      { value: "17,600", description: "Psychological injury compensation claims in Australia in 2023–24 — representing 12% of all serious claims but 38% of total claim costs.", source: "Safe Work Australia, 2024" },
+      { value: "$288,542", description: "Average cost of a psychological injury claim in 2024–25, up from $146,000 in 2019–20 — a near-doubling in five years.", source: "Safe Work Australia / InCheq, 2025" },
+      { value: "40%", description: "Of workers with psychological injuries remain separated from their workplace after one year, vs. physical injury claimants who return within 13 weeks.", source: "Safe Work Australia" },
+    ],
+  },
+  {
+    id: "performance",
+    pillarNum: "02",
+    title: "Productivity & Performance",
+    roiValue: "19×",
+    roiLabel: "Return on Investment",
+    gradient: "from-emerald-500 to-teal-400",
+    accentColor: "#10B981",
+    icon: TrendingUp,
+    description:
+      "Better performance management is not about pressure — it is about precision. When organisations have a clear, real-time view of productivity alongside wellbeing signals, they can motivate, sustain, and deploy their people where the greatest value is created.",
+    insight:
+      "For law, accounting, consulting, and engineering firms where time is tracked to six-minute increments, Everperform's integration of productivity data, leave, availability, and wellbeing signals creates an unmatched view of sustainable productive capacity — enabling smarter allocation and protecting revenue without burning out the people who generate it.",
+    insightSource: "Professional Services Research",
+    stats: [
+      { value: "23%", description: "Higher profitability reported by organisations implementing data-driven performance strategies, compared to those that do not.", source: "Industry research synthesis, 2024" },
+      { value: "Only 45%", description: "Of organisations use consistent performance tools across their business — the majority can't benchmark, compare, or act equitably.", source: "HBR Analytic Services / Quantum Workplace, 2024" },
+      { value: "40%", description: "Of managers say they do not have access to the data they need to understand what motivates and engages their employees.", source: "HBR Analytic Services, 2024" },
+      { value: "68.9%", description: "Average billable utilisation rate in professional services firms in 2024, down from 73.2% in 2021. Each percentage point lost represents significant revenue foregone.", source: "Deltek Professional Services Benchmarks, 2025" },
+      { value: "73.4%", description: "On-time project delivery rate in 2024, down from 80.2% in 2021 — directly linked to poor visibility over resource capacity.", source: "SPI Benchmark Report, 2025" },
+      { value: "13×", description: "ROI demonstrated by workforce management software solutions, saving organisations over $14 million across a three-year period at scale.", source: "Legion.co Workforce Management ROI Research, 2024" },
+    ],
+  },
+  {
+    id: "compliance",
+    pillarNum: "03",
+    title: "Compliance & Regulatory",
+    roiValue: "Risk Mitigated",
+    roiLabel: "Proactive Duty of Care",
+    gradient: "from-violet-500 to-purple-400",
+    accentColor: "#8B5CF6",
+    icon: Shield,
+    description:
+      "The regulatory landscape for Australian employers has never been more demanding. Penalties for non-compliance have escalated sharply, criminal liability now applies, and the volume of claims is at a ten-year high.",
+    insight:
+      "Everperform's continuous monitoring of wellbeing signals — combined with structured records of management check-ins, support interventions, and workload adjustments — creates the documented evidence of proactive duty of care that regulators, insurers, and legal counsel need to see. Prevention is always cheaper than consequence.",
+    insightSource: "Safe Work Australia / Fair Work Ombudsman",
+    stats: [
+      { value: "$469,500", description: "Maximum civil penalty for underpayments and sham contracting, following a five-fold increase from 27 February 2024.", source: "Fair Work Ombudsman / Madison Marcus, 2024" },
+      { value: "$7.825M", description: "Maximum fine for intentional underpayment of wages, effective 1 January 2025. Intentional wage theft is now a criminal offence.", source: "Fair Work Ombudsman, 2025" },
+      { value: "+27%", description: "Increase in total employee claims against employers in the 2024 financial year — the highest since 2010.", source: "Fair Work Ombudsman enforcement data, 2024" },
+      { value: "17,600", description: "Psychological injury claims lodged in Australia in 2023–24 — representing 12% of all claims but 38% of total costs.", source: "Safe Work Australia, 2024" },
+      { value: "5× more", description: "Mental health claims cost up to five times more than equivalent physical injury claims — and result in significantly longer absences.", source: "Scratchie.com.au / Safe Work Australia" },
+      { value: "All States", description: "Updated psychosocial hazard WHS regulations now require all Australian employers to proactively identify and control risks.", source: "Safe Work Australia / Lexology, 2024" },
+    ],
+  },
+  {
+    id: "reputation",
+    pillarNum: "04",
+    title: "Reputation Protection",
+    roiValue: "Incalculable",
+    roiLabel: "Protect What Can't Be Recovered",
+    gradient: "from-slate-500 to-slate-400",
+    accentColor: "#64748B",
+    icon: Award,
+    description:
+      "Reputation determines which contracts an organisation wins, which investors back it, which talent chooses to join it, and which regulators treat it favourably. Everperform helps organisations protect, demonstrate, and strengthen their reputation as responsible, well-managed employers.",
+    insight:
+      "Everperform provides the structured, auditable evidence of proactive people leadership — wellbeing monitoring, performance engagement, psychosocial risk management, leadership accountability — that procurement assessors, investors, and strategic partners now look for as standard. This is not just risk avoidance. It is a competitive differentiator.",
+    insightSource: "WTW / ESG Research, 2023–2025",
+    stats: [
+      { value: "55%", description: "Of companies now rank reputation as a top-five risk. 26% consider it a top-three risk — ahead of many traditional business risks.", source: "WTW, Counting the True Cost of Reputation Risk, 2023" },
+      { value: "95%", description: "Of companies have allocated specific budget to managing reputational damage — reflecting how mainstream this risk has become.", source: "WTW, 2023" },
+      { value: "Higher CoE", description: "Research demonstrates a direct positive relationship between reputational risk from employee/governance misconduct and the cost of equity capital.", source: "ScienceDirect / British Journal of Management, 2023–24" },
+      { value: "$7.5M+", description: "Government construction contracts now require demonstrable ESG compliance, including people governance (from July 2024). ICT and professional services from July 2025.", source: "Dept of Finance, Sustainable Procurement Policy" },
+      { value: "Jan 2025", description: "Mandatory climate-related and sustainability reporting for large Australian companies commenced, with supply chain expectations flowing to smaller organisations.", source: "Guthrie Legal / K&L Gates, 2024" },
+      { value: "Defence & Gov", description: "Security clearances, government panel approvals, and large commercial tenders increasingly assess leadership conduct, workplace culture, and people governance.", source: "Felix.net / Clayton Utz, 2025" },
+    ],
+  },
+];
+
+const landscapeStats = [
+  { value: "21%", label: "Global employee engagement rate in 2024 — down year-on-year", source: "Gallup, 2024", icon: Users },
+  { value: "$1B+", label: "Mental injury claims in Australia crossed $1 billion in 2024–25 — five years ahead of projections", source: "Safe Work Australia / InCheq", icon: AlertTriangle },
+  { value: "51%", label: "Of US employees are actively watching for or seeking a new job — the highest since 2015", source: "Gallup, 2025", icon: UserMinus },
+  { value: "+27%", label: "Rise in total employee claims against Australian employers in 2024 — the highest since 2010", source: "Fair Work Ombudsman", icon: FileWarning },
+];
+
+const connections = [
+  { title: "Wellbeing drives Performance", description: "Employees who are psychologically safe and engaged consistently outperform those who aren't. Addressing wellbeing first protects productive capacity at the source.", icon: Heart },
+  { title: "Performance data flags People Risk", description: "Sustained decline in output — especially when combined with attendance and workload signals — is often the earliest detectable sign of a psychosocial hazard emerging.", icon: BarChart3 },
+  { title: "Safety compliance protects Reputation", description: "Organisations that proactively manage psychosocial risk and document their interventions are more resilient to adverse events — and more trusted by clients, partners, and regulators.", icon: Shield },
+];
+
+const researchSources = [
+  { name: "Gallup", role: "State of the Global Workplace — the definitive annual benchmark on engagement, burnout, and performance" },
+  { name: "Safe Work Australia", role: "Official data on psychological injury claims, WHS obligations, and psychosocial hazard regulation" },
+  { name: "Harvard Business Review", role: "HBR Analytic Services research on performance management ROI, data gaps, and engagement outcomes" },
+  { name: "Gartner", role: "HR technology research, workforce analytics market sizing, and people platform business value" },
+  { name: "Deltek / SPI Research", role: "Annual benchmarks on utilisation, productivity, and delivery performance in professional services" },
+  { name: "WTW", role: "Quantification of reputational risk, ESG risk management, and the financial cost of governance failures" },
+  { name: "K&L Gates / Guthrie Legal", role: "Australian ESG regulatory developments and evolving psychosocial compliance requirements" },
+  { name: "Dept of Finance (AU)", role: "Federal sustainable procurement policy, contract requirements, and government supplier standards" },
+];
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.25, 0.4, 0.25, 1] } },
+};
+
+const stagger = {
+  visible: { transition: { staggerChildren: 0.12 } },
+};
+
+function PillarSection({
+  pillar,
+  isExpanded,
+  onToggle,
+}: {
+  pillar: (typeof pillars)[0];
+  isExpanded: boolean;
+  onToggle: () => void;
+}) {
+  const Icon = pillar.icon;
+
+  return (
+    <div id={`pillar-${pillar.id}`} data-testid={`pillar-section-${pillar.id}`}>
+      <div
+        className="group cursor-pointer py-8 md:py-12 border-b border-white/[0.06] last:border-b-0"
+        onClick={onToggle}
+        data-testid={`pillar-header-${pillar.id}`}
+      >
+        <div className="flex items-start gap-6 md:gap-10">
+          <div className="hidden md:flex flex-col items-center gap-3">
+            <div
+              className="w-16 h-16 rounded-2xl flex items-center justify-center"
+              style={{ background: `linear-gradient(135deg, ${pillar.accentColor}20, ${pillar.accentColor}08)`, border: `1px solid ${pillar.accentColor}30` }}
+            >
+              <Icon className="h-7 w-7" style={{ color: pillar.accentColor }} />
+            </div>
+            <span className="text-[10px] font-bold tracking-[3px] uppercase text-white/25">{pillar.pillarNum}</span>
+          </div>
+
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-3 mb-2 md:hidden">
+              <div
+                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                style={{ background: `${pillar.accentColor}15`, border: `1px solid ${pillar.accentColor}25` }}
+              >
+                <Icon className="h-5 w-5" style={{ color: pillar.accentColor }} />
+              </div>
+              <span className="text-[10px] font-bold tracking-[3px] uppercase text-white/25">{pillar.pillarNum}</span>
+            </div>
+            <h3 className="text-2xl md:text-4xl lg:text-5xl font-bold text-white mb-3 group-hover:text-white/90 transition-colors leading-tight">
+              {pillar.title}
+            </h3>
+            <p className="text-white/40 text-base md:text-lg max-w-2xl leading-relaxed">
+              {pillar.description}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-4 shrink-0">
+            <div className="text-right">
+              <div
+                className="text-3xl md:text-5xl font-black leading-none"
+                style={{ color: pillar.accentColor }}
+              >
+                {pillar.roiValue}
+              </div>
+              <span className="text-[10px] uppercase tracking-wider text-white/30 font-semibold mt-1 block">
+                {pillar.roiLabel}
+              </span>
+            </div>
+            <div className="w-10 h-10 rounded-full bg-white/[0.06] flex items-center justify-center group-hover:bg-white/[0.1] transition-colors">
+              {isExpanded ? (
+                <ChevronUp className="h-5 w-5 text-white/50" />
+              ) : (
+                <ChevronDown className="h-5 w-5 text-white/50" />
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {isExpanded && (
+        <motion.div
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: "auto" }}
+          exit={{ opacity: 0, height: 0 }}
+          transition={{ duration: 0.5, ease: [0.25, 0.4, 0.25, 1] }}
+          className="pb-12"
+        >
+          <div className="pl-0 md:pl-[104px] space-y-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {pillar.stats.map((stat, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: i * 0.06 }}
+                  className="group/card"
+                  data-testid={`stat-card-${i}`}
+                >
+                  <div className="relative bg-white/[0.03] border border-white/[0.06] rounded-2xl p-6 h-full hover:bg-white/[0.05] hover:border-white/[0.1] transition-all">
+                    <div
+                      className="absolute top-0 left-0 w-1 h-full rounded-l-2xl"
+                      style={{ background: `linear-gradient(to bottom, ${pillar.accentColor}, transparent)` }}
+                    />
+                    <div className="text-3xl md:text-4xl font-black mb-3" style={{ color: pillar.accentColor }}>
+                      {stat.value}
+                    </div>
+                    <p className="text-sm text-white/60 leading-relaxed mb-3">{stat.description}</p>
+                    <p className="text-[11px] text-white/25 italic">{stat.source}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            {pillar.id === "engagement" && pillar.contextStats && (
+              <div className="space-y-4">
+                <h4 className="text-xs font-bold uppercase tracking-[3px] text-white/30">The True Cost of Turnover</h4>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {pillar.contextStats.map((stat, i) => (
+                    <div key={i} className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-6">
+                      <div className="text-3xl font-black mb-3" style={{ color: pillar.accentColor }}>{stat.value}</div>
+                      <p className="text-sm text-white/60 leading-relaxed mb-3">{stat.description}</p>
+                      <p className="text-[11px] text-white/25 italic">{stat.source}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {pillar.id === "engagement" && pillar.mentalHealthStats && (
+              <div className="space-y-4">
+                <h4 className="text-xs font-bold uppercase tracking-[3px] text-white/30">Australian Mental Health at Work</h4>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {pillar.mentalHealthStats.map((stat, i) => (
+                    <div key={i} className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-6">
+                      <div className="text-3xl font-black mb-3" style={{ color: pillar.accentColor }}>{stat.value}</div>
+                      <p className="text-sm text-white/60 leading-relaxed mb-3">{stat.description}</p>
+                      <p className="text-[11px] text-white/25 italic">{stat.source}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-6" style={{ borderLeftColor: `${pillar.accentColor}40`, borderLeftWidth: '3px' }}>
+              <p className="text-base text-white/60 leading-relaxed italic">
+                <strong className="text-white/80 not-italic">Key insight:</strong> {pillar.insight}{" "}
+                <span className="text-white/30 text-sm">({pillar.insightSource})</span>
+              </p>
+            </div>
+          </div>
+        </motion.div>
+      )}
+    </div>
+  );
+}
+
+export default function ROIPage() {
+<<<<<<< HEAD:components/pages/roi.tsx
+  const [expandedPillars, setExpandedPillars] = useState<Set<string>>(
+    new Set(["engagement"])
+  );
+=======
+  usePageMeta({
+    title: "ROI - The Business Case for Smarter People Performance | Everperform",
+    description: "Four dimensions of measurable ROI: Wellbeing & Engagement (21×), Performance (19×), Compliance, and Reputation Protection. Evidence-based research from Gallup, HBR, and Safe Work Australia.",
+  });
+
+  const [expandedPillars, setExpandedPillars] = useState<Set<string>>(new Set(["engagement"]));
+  const heroRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+  const heroScale = useTransform(scrollYProgress, [0, 0.5], [1, 0.95]);
+>>>>>>> 86787a4 (Redesign the ROI page with a cinematic, Apple-inspired aesthetic):client/src/pages/roi.tsx
+
+  const togglePillar = (id: string) => {
+    setExpandedPillars((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const expandAll = () => setExpandedPillars(new Set(pillars.map((p) => p.id)));
+  const collapseAll = () => setExpandedPillars(new Set());
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#0A1F33]">
+      <Navigation />
+      <main className="flex-1">
+
+        <section ref={heroRef} className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+          <div className="absolute inset-0">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full bg-[#3831FA]/[0.08] blur-[120px]" />
+            <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+          </div>
+
+          <motion.div
+            style={{ opacity: heroOpacity, scale: heroScale }}
+            className="relative z-10 text-center max-w-5xl mx-auto px-6"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.2 }}
+            >
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.08] mb-8" data-testid="badge-roi-hero">
+                <Sparkles className="h-3.5 w-3.5 text-[#3831FA]" />
+                <span className="text-xs font-medium text-white/60 tracking-wide">Evidence-Based People Performance</span>
+              </div>
+            </motion.div>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.4 }}
+              className="text-5xl sm:text-6xl md:text-7xl lg:text-[88px] font-bold text-white leading-[0.95] tracking-tight mb-8"
+              data-testid="heading-roi-hero"
+            >
+              Sustainable
+              <br />
+              Performance.
+              <br />
+              <span className="bg-gradient-to-r from-[#3831FA] to-cyan-400 bg-clip-text text-transparent">
+                Real Returns.
+              </span>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.7 }}
+              className="text-lg md:text-xl text-white/40 max-w-2xl mx-auto leading-relaxed mb-12"
+            >
+              Four interconnected dimensions, each grounded in independent research from the world's leading authorities on work, performance, and human potential.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.9 }}
+              className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 max-w-3xl mx-auto"
+            >
+              {pillars.map((pillar, i) => (
+                <a
+                  key={pillar.id}
+                  href={`#pillar-${pillar.id}`}
+                  className="group"
+                  data-testid={`pillar-nav-${pillar.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById(`pillar-${pillar.id}`)?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                >
+                  <div className="bg-white/[0.04] border border-white/[0.08] backdrop-blur-sm rounded-2xl p-5 text-center hover:bg-white/[0.07] hover:border-white/[0.15] transition-all duration-300">
+                    <div className="text-[10px] uppercase tracking-[2px] text-white/25 font-bold mb-2">
+                      Dimension {pillar.pillarNum}
+                    </div>
+                    <div className="text-3xl md:text-4xl font-black mb-2" style={{ color: pillar.accentColor }}>
+                      {pillar.roiValue}
+                    </div>
+                    <div className="text-[11px] text-white/40 font-medium leading-tight">
+                      {pillar.title}
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </motion.div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.5, duration: 1 }}
+            className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+          >
+            <span className="text-[10px] uppercase tracking-[3px] text-white/20 font-medium">Scroll</span>
+            <div className="w-5 h-8 rounded-full border border-white/15 flex items-start justify-center p-1">
+              <motion.div
+                animate={{ y: [0, 10, 0] }}
+                transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                className="w-1.5 h-1.5 rounded-full bg-white/30"
+              />
+            </div>
+          </motion.div>
+        </section>
+
+        <section className="relative py-24 md:py-32 overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A1F33] via-[#0F2B46] to-[#0A1F33]" />
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-amber-500/20 to-transparent" />
+
+          <div className="relative z-10 max-w-6xl mx-auto px-6">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-100px" }}
+              variants={stagger}
+              className="text-center mb-16"
+            >
+              <motion.div variants={fadeUp}>
+                <span className="text-xs font-bold uppercase tracking-[4px] text-amber-400/60 mb-4 block">The Landscape</span>
+                <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight" data-testid="heading-landscape">
+                  Why this matters.{" "}
+                  <span className="text-white/30">Right now.</span>
+                </h2>
+                <p className="text-white/35 max-w-xl mx-auto text-base leading-relaxed">
+                  The stakes for Australian organisations have rarely been higher.
+                </p>
+              </motion.div>
+            </motion.div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={stagger}
+              className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8"
+            >
+              {landscapeStats.map((stat, i) => {
+                const Icon = stat.icon;
+                return (
+                  <motion.div key={i} variants={fadeUp} data-testid={`landscape-stat-${i}`}>
+                    <div className="relative bg-white/[0.03] border border-white/[0.06] rounded-2xl p-8 hover:bg-white/[0.05] transition-all group">
+                      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-amber-500/30 via-transparent to-transparent rounded-t-2xl" />
+                      <div className="flex items-start gap-5">
+                        <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0">
+                          <Icon className="h-5 w-5 text-amber-400" />
+                        </div>
+                        <div>
+                          <span className="text-4xl md:text-5xl font-black text-white block mb-3">{stat.value}</span>
+                          <p className="text-sm text-white/50 leading-relaxed mb-2">{stat.label}</p>
+                          <p className="text-[11px] text-white/20 italic">{stat.source}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </motion.div>
+
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              viewport={{ once: true }}
+              className="text-center text-sm text-white/25 mt-10 max-w-2xl mx-auto leading-relaxed"
+            >
+              Against this backdrop, Everperform provides organisations with the early-warning intelligence, performance insight, and compliance confidence to stay ahead of these pressures — not react to them.
+            </motion.p>
+          </div>
+        </section>
+
+        <section className="relative py-20 md:py-28">
+          <div className="absolute inset-0 bg-[#0A1F33]" />
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+
+          <div className="relative z-10 max-w-6xl mx-auto px-6">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={stagger}
+              className="mb-10"
+            >
+              <motion.div variants={fadeUp} className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-[4px] text-[#3831FA]/60 mb-4 block">The Evidence</span>
+                  <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-tight" data-testid="heading-pillars">
+                    Four dimensions.
+                    <br />
+                    <span className="text-white/30">Measurable ROI.</span>
+                  </h2>
+                  <p className="text-white/30 mt-3 text-base">
+                    Click each dimension to explore the research and evidence.
+                  </p>
+                </div>
+                <div className="flex gap-2 shrink-0">
+                  <button
+                    onClick={expandAll}
+                    className="px-4 py-2 rounded-full text-xs font-medium text-white/40 border border-white/[0.08] hover:border-white/[0.15] hover:text-white/60 transition-colors"
+                    data-testid="button-expand-all"
+                  >
+                    Expand All
+                  </button>
+                  <button
+                    onClick={collapseAll}
+                    className="px-4 py-2 rounded-full text-xs font-medium text-white/40 border border-white/[0.08] hover:border-white/[0.15] hover:text-white/60 transition-colors"
+                    data-testid="button-collapse-all"
+                  >
+                    Collapse All
+                  </button>
+                </div>
+              </motion.div>
+            </motion.div>
+
+            <div className="divide-y divide-white/[0.06]">
+              {pillars.map((pillar) => (
+                <PillarSection
+                  key={pillar.id}
+                  pillar={pillar}
+                  isExpanded={expandedPillars.has(pillar.id)}
+                  onToggle={() => togglePillar(pillar.id)}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="relative py-24 md:py-32 overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A1F33] via-[#0F2B46] to-[#0A1F33]" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[#3831FA]/[0.04] blur-[100px]" />
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#3831FA]/20 to-transparent" />
+
+          <div className="relative z-10 max-w-5xl mx-auto px-6">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={stagger}
+              className="text-center mb-16"
+            >
+              <motion.div variants={fadeUp}>
+                <span className="text-xs font-bold uppercase tracking-[4px] text-cyan-400/60 mb-4 block">The System</span>
+                <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight" data-testid="heading-connections">
+                  They reinforce
+                  <br />
+                  <span className="bg-gradient-to-r from-[#3831FA] to-cyan-400 bg-clip-text text-transparent">
+                    each other.
+                  </span>
+                </h2>
+                <p className="text-white/30 max-w-xl mx-auto text-base leading-relaxed">
+                  The four dimensions of organisational performance are not independent — they compound and amplify each other.
+                </p>
+              </motion.div>
+            </motion.div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={stagger}
+              className="grid grid-cols-1 md:grid-cols-3 gap-6"
+            >
+              {connections.map((conn, i) => {
+                const ConnIcon = conn.icon;
+                return (
+                  <motion.div key={i} variants={fadeUp} data-testid={`connection-card-${i}`}>
+                    <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-8 h-full hover:bg-white/[0.05] hover:border-white/[0.1] transition-all">
+                      <div className="w-12 h-12 rounded-xl bg-[#3831FA]/10 border border-[#3831FA]/20 flex items-center justify-center mb-6">
+                        <ConnIcon className="h-5 w-5 text-[#3831FA]" />
+                      </div>
+                      <h3 className="text-lg font-bold text-white mb-3">{conn.title}</h3>
+                      <p className="text-sm text-white/40 leading-relaxed">{conn.description}</p>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </motion.div>
+          </div>
+        </section>
+
+        <section className="relative py-20 md:py-24 overflow-hidden">
+          <div className="absolute inset-0 bg-[#0A1F33]" />
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+
+          <div className="relative z-10 max-w-5xl mx-auto px-6">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={stagger}
+              className="text-center mb-12"
+            >
+              <motion.div variants={fadeUp}>
+                <span className="text-xs font-bold uppercase tracking-[4px] text-white/20 mb-4 block">Grounded In Research</span>
+                <h2 className="text-3xl md:text-4xl font-bold text-white mb-3" data-testid="heading-sources">
+                  Research Authorities
+                </h2>
+                <p className="text-white/30 text-sm max-w-xl mx-auto">
+                  Independent research from the world's most respected organisations on work, business, and human potential.
+                </p>
+              </motion.div>
+            </motion.div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={stagger}
+              className="grid grid-cols-2 md:grid-cols-4 gap-3"
+            >
+              {researchSources.map((source, i) => (
+                <motion.div key={i} variants={fadeUp} data-testid={`source-card-${i}`}>
+                  <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-5 h-full text-center hover:bg-white/[0.05] hover:border-white/[0.1] transition-all">
+                    <h4 className="font-bold text-sm text-white mb-2">{source.name}</h4>
+                    <p className="text-[11px] text-white/30 leading-relaxed">{source.role}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </section>
+
+        <section className="relative py-24 md:py-32 overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A1F33] to-[#0F2B46]" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#3831FA]/[0.06] blur-[120px] rounded-full" />
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#3831FA]/20 to-transparent" />
+
+          <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={stagger}
+            >
+              <motion.div variants={fadeUp}>
+                <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight" data-testid="heading-cta">
+                  The organisations that lead
+                  <br />
+                  don't just work their people harder.
+                  <br />
+                  <span className="bg-gradient-to-r from-[#3831FA] to-cyan-400 bg-clip-text text-transparent">
+                    They understand them better.
+                  </span>
+                </h2>
+              </motion.div>
+
+              <motion.p variants={fadeUp} className="text-white/35 max-w-2xl mx-auto text-base leading-relaxed mb-10">
+                Everperform provides the intelligence, the evidence, and the integrated platform to sustainably optimise performance, protect wellbeing, manage psychosocial risk, and strengthen organisational reputation — all in one place.
+              </motion.p>
+
+              <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <Button
+                  asChild
+                  size="lg"
+                  className="bg-[#3831FA] hover:bg-[#2D27D4] text-white font-bold rounded-full px-8 h-12 text-base"
+                >
+                  <Link href="/demo" data-testid="link-roi-demo">
+                    Get a Demo
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="border-white/15 text-white hover:bg-white/[0.05] rounded-full px-8 h-12 text-base bg-transparent"
+                >
+                  <Link href="/discover" data-testid="link-roi-discover">
+                    Explore the Platform
+                  </Link>
+                </Button>
+              </motion.div>
+            </motion.div>
+          </div>
+        </section>
+
+        <div className="bg-[#0A1F33] px-6 pb-16">
+          <p className="text-center text-[11px] text-white/15 max-w-3xl mx-auto">
+            Research sourced from: Gallup (2024–25) · Safe Work Australia (2024–25) · Harvard Business Review Analytic Services (2024) · Deltek / SPI Research (2025) · WTW (2023) · K&L Gates / Guthrie Legal (2024) · Australian Department of Finance (2024) · InCheq (2025) · Wellhub (2024) · Teamout (2025)
+          </p>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+}

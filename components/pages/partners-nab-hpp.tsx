@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -36,6 +36,10 @@ import {
 const nabLogo = "/assets/NAB-white-red-trans_logo_1774343017595.png";
 const evedaLogo = "/assets/Eveda_Logo_-_Blue_&_Trans_1774342674428.png";
 const everperformLogo = "/assets/Everperform_Logo_White_&_Trans_1774342713551.png";
+const hubxDeviceImg = "/assets/image_1774418512224.png";
+const brainNetworkImg = "/assets/image_1774418560869.png";
+const macbookFrame = "/assets/Macbook_Pro_Max_14_with_transparent_background_1773610459899.png";
+import { DashboardHeroGraphic } from "@/components/dashboard-hero-graphic";
 
 
 const fadeUp = {
@@ -150,9 +154,9 @@ interface PricingItem {
   id: string;
   name: string;
   description: string;
-  unitPrice: number;
-  discountedPrice: number;
+  price: number;
   unit: string;
+  qty: number;
   frequency: string;
   included: boolean;
   optional: boolean;
@@ -160,18 +164,18 @@ interface PricingItem {
 }
 
 const defaultPricingItems: PricingItem[] = [
-  { id: "hubx-scan", name: "Eveda HubX Diagnostic Scan", description: "Full 300+ clinical parameter scan — 2x per pilot", unitPrice: 499, discountedPrice: 280, unit: "per person", frequency: "×2 scans", included: true, optional: false, category: "core" },
-  { id: "everperform", name: "Everperform Platform", description: "Wellbeing, psychosocial safety & engagement intelligence", unitPrice: 240, discountedPrice: 120, unit: "per person", frequency: "annual", included: true, optional: false, category: "core" },
-  { id: "gp-consult", name: "GP Consultation", description: "Results review and health planning with qualified physician", unitPrice: 400, discountedPrice: 400, unit: "per session", frequency: "as needed", included: true, optional: true, category: "addon" },
-  { id: "nutritionist", name: "Nutritionist Consultation", description: "Personalised dietary review and meal planning", unitPrice: 50, discountedPrice: 50, unit: "per session", frequency: "as needed", included: true, optional: true, category: "addon" },
-  { id: "fitness", name: "Fitness Specialist", description: "On-demand fitness coaching and exercise programming", unitPrice: 50, discountedPrice: 50, unit: "per session", frequency: "as needed", included: true, optional: true, category: "addon" },
-  { id: "retreat", name: "Half-Yearly Wellness Retreat", description: "2-day immersive retreat — Golden Door / Gwinganna style", unitPrice: 2500, discountedPrice: 2500, unit: "per person", frequency: "×1 per pilot", included: false, optional: true, category: "event" },
-  { id: "speaker-event", name: "Quarterly Speaker Events", description: "High-profile guest speakers and networking", unitPrice: 150, discountedPrice: 150, unit: "per person", frequency: "×2 events", included: false, optional: true, category: "event" },
+  { id: "hubx-scan", name: "Eveda HubX Diagnostic Scan", description: "Full 300+ clinical parameter scan — 2 scans per pilot to measure improvement (ROI)", price: 499, unit: "per scan", qty: 2, frequency: "×2 scans per pilot", included: true, optional: false, category: "core" },
+  { id: "everperform", name: "Everperform Platform", description: "Wellbeing, psychosocial safety & engagement intelligence (6 month pilot subscription)", price: 120, unit: "per person", qty: 1, frequency: "6 month pilot", included: true, optional: false, category: "core" },
+  { id: "gp-consult", name: "GP Consultation", description: "Results review and health planning — 2 × $200 sessions per 6 month period", price: 200, unit: "per session", qty: 2, frequency: "×2 per 6 months", included: true, optional: true, category: "addon" },
+  { id: "nutritionist", name: "Nutrition & Supplementation Consultation", description: "Personalised dietary review, supplementation advice and meal planning", price: 70, unit: "per session", qty: 2, frequency: "×2 per pilot", included: true, optional: true, category: "addon" },
+  { id: "fitness", name: "Fitness Consultation", description: "Personalised fitness coaching and exercise programming", price: 70, unit: "per session", qty: 2, frequency: "×2 per pilot", included: true, optional: true, category: "addon" },
+  { id: "retreat", name: "Half-Yearly Wellness Retreat", description: "2-day immersive retreat — Golden Door / Gwinganna style", price: 2500, unit: "per person", qty: 1, frequency: "×1 per pilot", included: false, optional: true, category: "event" },
+  { id: "speaker-event", name: "Quarterly Speaker Events", description: "High-profile guest speakers and networking", price: 150, unit: "per person", qty: 2, frequency: "×2 events", included: false, optional: true, category: "event" },
 ];
 
 
 function PricingCalculator() {
-  const [cohortSize, setCohortSize] = useState(100);
+  const [cohortSize, setCohortSize] = useState(500);
   const [items, setItems] = useState<PricingItem[]>(defaultPricingItems);
   const [expanded, setExpanded] = useState<string | null>(null);
 
@@ -181,19 +185,21 @@ function PricingCalculator() {
     ));
   };
 
-  const getMultiplier = (item: PricingItem) => {
-    if (item.id === "hubx-scan") return 2;
-    if (item.id === "speaker-event") return 2;
-    return 1;
+  const updateQty = (id: string, newQty: number) => {
+    setItems(items.map(item =>
+      item.id === id ? { ...item, qty: Math.max(1, newQty) } : item
+    ));
   };
 
   const totalPerPerson = items
     .filter(i => i.included)
-    .reduce((sum, item) => sum + (item.discountedPrice * getMultiplier(item)), 0);
+    .reduce((sum, item) => sum + (item.price * item.qty), 0);
 
   const totalProgram = totalPerPerson * cohortSize;
 
   const getVolumeDiscount = (size: number) => {
+    if (size >= 1000) return 25;
+    if (size >= 750) return 20;
     if (size >= 500) return 15;
     if (size >= 200) return 10;
     if (size >= 100) return 5;
@@ -289,12 +295,30 @@ function PricingCalculator() {
                       </div>
                       <p className="text-xs text-white/40 mt-0.5">{item.description}</p>
                     </div>
-                    <div className="text-right shrink-0">
-                      {item.unitPrice !== item.discountedPrice && (
-                        <span className="text-xs text-white/30 line-through mr-2">${item.unitPrice}</span>
-                      )}
-                      <span className="text-lg font-bold text-white">${item.discountedPrice}</span>
-                      <span className="text-xs text-white/40 ml-1">{item.unit}</span>
+                    <div className="flex items-center gap-3 shrink-0">
+                      <div className="flex items-center gap-1.5 bg-white/[0.04] rounded-lg border border-white/[0.08] px-2 py-1">
+                        <button
+                          type="button"
+                          onClick={(e) => { e.stopPropagation(); updateQty(item.id, item.qty - 1); }}
+                          className="w-5 h-5 rounded flex items-center justify-center text-white/40 hover:text-white hover:bg-white/[0.1] transition-colors"
+                          data-testid={`qty-decrease-${item.id}`}
+                        >
+                          <Minus className="h-3 w-3" />
+                        </button>
+                        <span className="text-xs font-bold text-white w-5 text-center" data-testid={`qty-value-${item.id}`}>{item.qty}</span>
+                        <button
+                          type="button"
+                          onClick={(e) => { e.stopPropagation(); updateQty(item.id, item.qty + 1); }}
+                          className="w-5 h-5 rounded flex items-center justify-center text-white/40 hover:text-white hover:bg-white/[0.1] transition-colors"
+                          data-testid={`qty-increase-${item.id}`}
+                        >
+                          <Plus className="h-3 w-3" />
+                        </button>
+                      </div>
+                      <div className="text-right min-w-[7.5rem] flex items-baseline justify-end whitespace-nowrap">
+                        <span className="text-lg font-bold text-white">${item.price}</span>
+                        <span className="text-xs text-white/40 ml-1">{item.unit}</span>
+                      </div>
                     </div>
                     <div className="shrink-0 text-white/30">
                       {expanded === item.id ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
@@ -310,8 +334,8 @@ function PricingCalculator() {
                         className="overflow-hidden"
                       >
                         <div className="px-4 pb-4 pt-0 flex items-center gap-6 text-xs text-white/50">
-                          <span>Frequency: {item.frequency}</span>
-                          <span>Line total: ${(item.discountedPrice * getMultiplier(item) * cohortSize).toLocaleString()}</span>
+                          <span>Qty: {item.qty} × ${item.price} = ${(item.price * item.qty).toLocaleString()} per person</span>
+                          <span>Line total: ${(item.price * item.qty * cohortSize).toLocaleString()}</span>
                           {item.optional && <button type="button" className="text-cyan-400 cursor-pointer hover:text-cyan-300 transition-colors" onClick={() => toggleItem(item.id)} data-testid={`button-toggle-${item.id}`}>{item.included ? "Remove" : "Add"}</button>}
                         </div>
                       </motion.div>
@@ -345,6 +369,61 @@ function PricingCalculator() {
           {volumeDiscount > 0 && (
             <p className="text-xs text-emerald-400/60 mt-4">Volume discount of {volumeDiscount}% applied for {cohortSize}+ participants. Pilot pricing includes co-marketing rights.</p>
           )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MiniMacbookDashboard() {
+  const screenRef = useRef<HTMLDivElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = screenRef.current;
+    const inner = innerRef.current;
+    if (!container || !inner) return;
+    const sync = () => {
+      const s = container.offsetWidth / 1080;
+      inner.style.transform = `scale(${s})`;
+    };
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="absolute -right-12 top-2 bottom-2 w-[256px] z-20 hidden md:block pointer-events-none">
+      <div className="relative w-full h-full flex items-center">
+        <div className="relative w-full">
+          <div className="absolute -inset-6 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.35)_0%,rgba(139,92,246,0.15)_40%,transparent_75%)] z-[-1] rounded-3xl" />
+          <img
+            src={macbookFrame}
+            alt="MacBook Pro"
+            className="relative z-0 w-full h-auto pointer-events-none select-none drop-shadow-2xl"
+            draggable={false}
+          />
+          <div
+            ref={screenRef}
+            className="absolute z-10 overflow-hidden"
+            style={{
+              top: "4.87%",
+              left: "15.58%",
+              width: "68.84%",
+              height: "80.44%",
+              borderRadius: "2% / 3.1%",
+              background: "#ffffff",
+            }}
+          >
+            <div ref={innerRef} style={{
+              width: 1080,
+              height: 756,
+              transformOrigin: "top left",
+            }}>
+              <DashboardHeroGraphic />
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -471,6 +550,7 @@ function scrollToSection(id: string) {
 }
 
 export default function PartnersNabHPP() {
+
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white overflow-x-hidden">
       <nav className="sticky top-0 z-50 bg-[#0a0e17]/80 backdrop-blur-xl border-b border-white/[0.06]" data-testid="nav-nab-hpp">
@@ -508,7 +588,6 @@ export default function PartnersNabHPP() {
           </div>
         </div>
       </nav>
-
       <section className="relative overflow-hidden" data-testid="section-nab-hero">
         <div className="absolute inset-0">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[600px] bg-[radial-gradient(ellipse_at_center,rgba(99,91,255,0.15)_0%,transparent_70%)]" />
@@ -539,7 +618,7 @@ export default function PartnersNabHPP() {
               <img src={everperformLogo} alt="Everperform" className="h-7 md:h-9 w-auto" data-testid="img-ep-logo-hero" />
             </motion.div>
 
-            <motion.h1 variants={fadeUp} className="text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight mb-6" data-testid="text-hero-headline">
+            <motion.h1 variants={fadeUp} className="text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight mt-[0px] mb-[33px] pt-[12px] pb-[12px]" data-testid="text-hero-headline">
               High Performance{" "}
               <span className="bg-gradient-to-r from-violet-400 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">
                 Professionals
@@ -576,7 +655,6 @@ export default function PartnersNabHPP() {
           </motion.div>
         </div>
       </section>
-
       <section className="border-y border-white/[0.06] bg-white/[0.02]" data-testid="section-nab-stats">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 py-8">
           <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
@@ -598,7 +676,6 @@ export default function PartnersNabHPP() {
           </div>
         </div>
       </section>
-
       <section className="relative py-20 md:py-28" data-testid="section-body-mind">
         <div className="absolute inset-0">
           <div className="absolute top-1/3 right-0 w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(99,91,255,0.08)_0%,transparent_70%)]" />
@@ -626,35 +703,52 @@ export default function PartnersNabHPP() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-8"
+              className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl overflow-hidden flex flex-col"
               data-testid="card-body"
             >
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-500/20 flex items-center justify-center">
-                  <Activity className="h-6 w-6 text-cyan-400" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-white">Body</h3>
-                  <p className="text-xs text-cyan-400">Powered by Eveda HubX</p>
+              <div className="relative h-48 overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 to-blue-600/10" />
+                <img src={hubxDeviceImg} alt="Eveda HubX Device" className="absolute right-4 top-1/2 -translate-y-1/2 h-40 w-auto object-contain drop-shadow-2xl" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#0a0e17] via-[#0a0e17]/60 to-transparent" />
+                <div className="relative z-10 p-8 flex flex-col justify-center h-full">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-500/20 flex items-center justify-center">
+                      <Activity className="h-6 w-6 text-cyan-400" />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold text-white">Body</h3>
+                      <p className="text-xs text-cyan-400">Powered by Eveda HubX</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-4 text-[11px]">
+                    <span className="flex items-center gap-1.5 text-cyan-300/80"><span className="text-lg font-bold text-cyan-400">300+</span> Parameters</span>
+                    <span className="text-white/20">|</span>
+                    <span className="flex items-center gap-1.5 text-cyan-300/80"><span className="text-lg font-bold text-cyan-400">15</span> Minutes</span>
+                    <span className="text-white/20">|</span>
+                    <span className="flex items-center gap-1.5 text-cyan-300/80"><span className="text-lg font-bold text-cyan-400">5.6</span> kg</span>
+                  </div>
                 </div>
               </div>
-              <p className="text-sm text-white/50 leading-relaxed mb-6">
-                Clinical-grade diagnostics from a 5.6kg portable device. 300+ clinical parameters across six organ systems in under 15 minutes. Only 5 drops of blood and 1 urine sample.
-              </p>
-              <div className="grid grid-cols-2 gap-3">
-                {[
-                  "Body Composition & BMI",
-                  "Cardiovascular Health",
-                  "Metabolic Function",
-                  "Blood & Iron Studies",
-                  "Respiratory Function",
-                  "Nutritional Status",
-                ].map((item) => (
-                  <div key={item} className="flex items-center gap-2 text-xs text-white/60">
-                    <CheckCircle className="h-3.5 w-3.5 text-cyan-400 shrink-0" />
-                    {item}
-                  </div>
-                ))}
+              <div className="p-8 pt-6 relative flex flex-col flex-1">
+                <p className="text-sm text-white/50 leading-relaxed mb-5 min-h-[3.5rem]">
+                  Clinical-grade diagnostics from a portable device. Six organ systems analysed from only 5 drops of blood and 1 urine sample.
+                </p>
+                <div className="grid grid-cols-2 gap-3">
+                  {[
+                    "Body Composition & BMI",
+                    "Cardiovascular Health",
+                    "Metabolic Function",
+                    "Blood & Iron Studies",
+                    "Respiratory Function",
+                    "Nutritional Status",
+                  ].map((item) => (
+                    <div key={item} className="flex items-center gap-2 text-xs text-white/60">
+                      <CheckCircle className="h-3.5 w-3.5 text-cyan-400 shrink-0" />
+                      {item}
+                    </div>
+                  ))}
+                </div>
+                <img src={evedaLogo} alt="Eveda" className="absolute bottom-6 right-8 h-10 w-auto object-contain opacity-80 z-10" />
               </div>
             </motion.div>
 
@@ -663,41 +757,58 @@ export default function PartnersNabHPP() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-8"
+              className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl overflow-hidden flex flex-col"
               data-testid="card-mind"
             >
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/20 to-purple-500/20 border border-violet-500/20 flex items-center justify-center">
-                  <Brain className="h-6 w-6 text-violet-400" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-white">Mind</h3>
-                  <p className="text-xs text-violet-400">Powered by Everperform</p>
-                </div>
-              </div>
-              <p className="text-sm text-white/50 leading-relaxed mb-6">
-                AI-driven workforce intelligence platform measuring wellbeing, psychosocial safety, engagement, and compliance across your team — with named, individual-level insights.
-              </p>
-              <div className="grid grid-cols-2 gap-3">
-                {[
-                  "Wellbeing Scoring",
-                  "Psychosocial Safety",
-                  "Engagement Tracking",
-                  "Stress & Recovery",
-                  "Work-Life Balance",
-                  "Early Warning Signals",
-                ].map((item) => (
-                  <div key={item} className="flex items-center gap-2 text-xs text-white/60">
-                    <CheckCircle className="h-3.5 w-3.5 text-violet-400 shrink-0" />
-                    {item}
+              <div className="relative h-48 overflow-hidden">
+                <img src={brainNetworkImg} alt="AI Intelligence" className="absolute inset-0 w-full h-full object-cover opacity-40" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#0a0e17] via-[#0a0e17]/70 to-[#0a0e17]/40" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e17] via-transparent to-transparent" />
+                <div className="relative z-10 p-8 flex flex-col justify-center h-full">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/20 to-purple-500/20 border border-violet-500/20 flex items-center justify-center">
+                      <Brain className="h-6 w-6 text-violet-400" />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold text-white">Mind</h3>
+                      <p className="text-xs text-violet-400">Powered by Everperform</p>
+                    </div>
                   </div>
-                ))}
+                  <div className="flex items-center gap-4 text-[11px]">
+                    <span className="flex items-center gap-1.5 text-violet-300/80"><span className="text-lg font-bold text-violet-400">8</span> Dimensions</span>
+                    <span className="text-white/20">|</span>
+                    <span className="flex items-center gap-1.5 text-violet-300/80"><span className="text-lg font-bold text-violet-400">AI</span> Driven</span>
+                    <span className="text-white/20">|</span>
+                    <span className="flex items-center gap-1.5 text-violet-300/80"><span className="text-lg font-bold text-violet-400">Named</span> Insights</span>
+                  </div>
+                </div>
+                <MiniMacbookDashboard />
+              </div>
+              <div className="p-8 pt-6 relative flex flex-col flex-1">
+                <p className="text-sm text-white/50 leading-relaxed mb-5 pr-24 min-h-[3.5rem]">
+                  AI-driven workforce intelligence measuring wellbeing, psychosocial safety, engagement, and compliance — with named, individual-level insights.
+                </p>
+                <div className="grid grid-cols-[auto_auto] gap-x-8 gap-y-2 w-fit">
+                  {[
+                    "Wellbeing Scoring",
+                    "Psychosocial Safety",
+                    "Engagement Tracking",
+                    "Stress & Recovery",
+                    "Work-Life Balance",
+                    "Early Warning Signals",
+                  ].map((item) => (
+                    <div key={item} className="flex items-center gap-2 text-xs text-white/60">
+                      <CheckCircle className="h-3.5 w-3.5 text-violet-400 shrink-0" />
+                      {item}
+                    </div>
+                  ))}
+                </div>
+                <img src={everperformLogo} alt="Everperform" className="absolute bottom-6 right-8 h-7 w-auto object-contain opacity-80 z-10" />
               </div>
             </motion.div>
           </div>
         </div>
       </section>
-
       <section id="program" className="relative py-20 md:py-28" data-testid="section-pilot-timeline">
         <div className="absolute inset-0">
           <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(6,182,212,0.06)_0%,transparent_70%)]" />
@@ -759,7 +870,6 @@ export default function PartnersNabHPP() {
           </div>
         </div>
       </section>
-
       <section id="calculator" className="relative py-20 md:py-28" data-testid="section-calculator">
         <div className="max-w-[1000px] mx-auto px-6 md:px-12">
           <motion.div
@@ -788,7 +898,6 @@ export default function PartnersNabHPP() {
           </motion.div>
         </div>
       </section>
-
       <section id="portal" className="relative py-20 md:py-28" data-testid="section-portal">
         <div className="absolute inset-0">
           <div className="absolute bottom-0 left-0 w-[800px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(99,91,255,0.08)_0%,transparent_70%)]" />
@@ -836,7 +945,6 @@ export default function PartnersNabHPP() {
           </div>
         </div>
       </section>
-
       <section id="events" className="relative py-20 md:py-28" data-testid="section-events">
         <div className="absolute inset-0">
           <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(245,158,11,0.06)_0%,transparent_70%)]" />
@@ -877,7 +985,6 @@ export default function PartnersNabHPP() {
           </div>
         </div>
       </section>
-
       <section className="relative py-20 md:py-28" data-testid="section-privacy">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <motion.div
@@ -939,7 +1046,6 @@ export default function PartnersNabHPP() {
           </motion.div>
         </div>
       </section>
-
       <section className="relative py-20 md:py-28" data-testid="section-competitive">
         <div className="max-w-[1000px] mx-auto px-6 md:px-12">
           <motion.div
@@ -987,7 +1093,6 @@ export default function PartnersNabHPP() {
           </motion.div>
         </div>
       </section>
-
       <section id="contact" className="relative py-20 md:py-28" data-testid="section-contact">
         <div className="absolute inset-0">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(99,91,255,0.1)_0%,transparent_70%)]" />
@@ -1032,20 +1137,17 @@ export default function PartnersNabHPP() {
                   <p className="text-sm text-white font-semibold">Matt Von der Muhll</p>
                   <p className="text-xs text-white/40">matt.vondermuhll@everperform.com</p>
                   <p className="text-xs text-white/40">+61 409 133 561</p>
-                  <p className="text-xs text-white/30 mt-2">Simon Thomson</p>
-                  <p className="text-xs text-white/30">simon.thomson@everperform.com</p>
                 </div>
                 <div className="text-left">
                   <p className="text-[10px] font-bold tracking-[0.15em] uppercase text-cyan-400 mb-3">Eveda</p>
                   <p className="text-sm text-white font-semibold">Lindsey Warner</p>
                   <p className="text-xs text-white/40">lindsey.warner@eveda.com.au</p>
                   <p className="text-xs text-white/40">+61 408 613 173</p>
-                  <p className="text-xs text-white/30 mt-2">Zack Baala</p>
                 </div>
               </div>
             </motion.div>
 
-            <motion.div variants={fadeUp} className="mt-8 flex items-center justify-center gap-6">
+            <motion.div variants={fadeUp} className="mt-8 flex items-center justify-center gap-6 relative z-10">
               <img src={nabLogo} alt="NAB" className="h-10 w-auto opacity-40" />
               <img src={evedaLogo} alt="Eveda" className="h-8 w-auto opacity-40" />
               <img src={everperformLogo} alt="Everperform" className="h-5 w-auto opacity-40" />

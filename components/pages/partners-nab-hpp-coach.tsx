@@ -40,6 +40,7 @@ const everperformLogo = "/assets/Everperform_Logo_White_&_Trans_1774342713551.pn
 import {
   heatmapData,
   heatmapMetricKeys,
+  heatmapMindMetricKeys,
   heatmapMetricLabels,
   riskColors,
   personas,
@@ -173,6 +174,7 @@ function GlassCard({ children, className = "" }: { children: React.ReactNode; cl
 }
 
 export default function PartnersNabHPPCoach() {
+
   const [searchQuery, setSearchQuery] = useState("");
   const [genderFilter, setGenderFilter] = useState<"All" | "M" | "F">("All");
   const [riskFilter, setRiskFilter] = useState<string>("All");
@@ -181,8 +183,13 @@ export default function PartnersNabHPPCoach() {
   const [activeTab, setActiveTab] = useState<"overview" | "alerts" | "activities" | "report">("overview");
   const [expandedParticipant, setExpandedParticipant] = useState<string | null>(null);
   const [expandedHeatmapRow, setExpandedHeatmapRow] = useState<string | null>(null);
+  const [showAllBodyMetrics, setShowAllBodyMetrics] = useState(false);
   const [cardPage, setCardPage] = useState(0);
   const CARDS_PER_PAGE = 12;
+
+  const majorBodyKeys = ["bmi", "bodyFat", "sbp", "spo2", "hemoglobin", "ldlC", "tg", "egfr"] as const;
+  const minorBodyKeys = ["hdlC", "alt", "rbs", "fev1Fvc"] as const;
+  const visibleBodyKeys = showAllBodyMetrics ? heatmapMetricKeys : majorBodyKeys;
 
   useEffect(() => { setCardPage(0); }, [searchQuery, genderFilter, riskFilter, sortField, sortDirection]);
 
@@ -219,12 +226,9 @@ export default function PartnersNabHPPCoach() {
       (p) => p.riskBand === "Moderate" || p.riskBand === "High" || p.riskBand === "Very High"
     ).length;
     const criticalAlerts = redFlagAlerts.filter((a) => a.severity === "critical").length;
-    const avgBodyScore = personas.reduce((s, p) => s + p.bodyScore, 0) / personas.length;
-    const avgMindScore = personas.reduce((s, p) => {
-      const dassMap: Record<string, number> = { "Normal": 90, "Mild": 72, "Moderate": 55, "Severe": 35, "Extremely Severe": 15 };
-      return s + ((dassMap[p.dassDepression] || 50) + (dassMap[p.dassAnxiety] || 50) + (dassMap[p.dassStress] || 50)) / 3;
-    }, 0) / personas.length;
-    const combinedHPP = (avgBodyScore * 0.4 + avgMindScore * 0.3 + avgScore * 0.3);
+    const avgBodyScore = heatmapData.reduce((s, p) => s + p.compositeScore, 0) / total;
+    const avgMindScore = heatmapData.reduce((s, p) => s + p.mindScore, 0) / total;
+    const combinedHPP = (avgBodyScore + avgMindScore) / 2;
     const activeInterventions = interventions.filter((i) => i.status === "active").length;
     const upcomingEvents = plannedActivities.length;
     return { total, avgScore, riskDist, atRisk, criticalAlerts, avgBodyScore, avgMindScore, combinedHPP, activeInterventions, upcomingEvents };
@@ -376,7 +380,9 @@ export default function PartnersNabHPPCoach() {
                       <Activity className="h-5 w-5 text-emerald-400" />
                     </div>
                   </div>
-                  <div className="flex flex-wrap gap-1.5 mt-1">
+                  <p className="text-3xl font-bold" data-testid="text-risk-bands">{uniqueRiskBands.length}</p>
+                  <p className="text-xs text-white/40 mt-1">Risk Distribution</p>
+                  <div className="flex flex-wrap gap-1.5 mt-2">
                     {Object.entries(stats.riskDist)
                       .sort(([a], [b]) => (riskBandOrder[a] ?? 99) - (riskBandOrder[b] ?? 99))
                       .map(([band, count]) => (
@@ -385,11 +391,10 @@ export default function PartnersNabHPPCoach() {
                           className={`text-[10px] px-1.5 py-0.5 rounded border ${getRiskBandColors(band)}`}
                           data-testid={`badge-risk-${band.replace(/\s+/g, "-").toLowerCase()}`}
                         >
-                          {count}
+                          {count} {band.split(" ")[0]}
                         </span>
                       ))}
                   </div>
-                  <p className="text-xs text-white/40 mt-2">Risk Distribution</p>
                 </GlassCard>
               </motion.div>
             </motion.section>
@@ -560,8 +565,28 @@ export default function PartnersNabHPPCoach() {
                   </div>
 
                   <div className="overflow-x-auto -mx-5 px-5">
-                    <table className="w-full min-w-[1100px] text-xs" data-testid="table-heatmap">
+                    <table className={`w-full text-xs ${showAllBodyMetrics ? "min-w-[1800px]" : "min-w-[1500px]"}`} data-testid="table-heatmap">
                       <thead>
+                        <tr className="border-b border-white/[0.06]">
+                          <th colSpan={4} className="py-1.5"></th>
+                          <th colSpan={visibleBodyKeys.length + 1} className="py-1.5 text-center text-[10px] font-bold tracking-[0.12em] uppercase text-cyan-400 border-b border-cyan-500/20 bg-cyan-500/[0.04]">
+                            <span className="flex items-center justify-center gap-1.5">
+                              <Activity className="h-3 w-3" /> Body
+                              <button
+                                onClick={(e) => { e.stopPropagation(); setShowAllBodyMetrics(!showAllBodyMetrics); }}
+                                className="ml-1 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[9px] font-medium hover:bg-cyan-500/30 transition-colors"
+                                data-testid="button-toggle-body-metrics"
+                              >
+                                {showAllBodyMetrics ? "Collapse" : `+${minorBodyKeys.length} more`}
+                                <ChevronDown className={`h-2.5 w-2.5 transition-transform ${showAllBodyMetrics ? "rotate-180" : ""}`} />
+                              </button>
+                            </span>
+                          </th>
+                          <th colSpan={heatmapMindMetricKeys.length + 1} className="py-1.5 text-center text-[10px] font-bold tracking-[0.12em] uppercase text-violet-400 border-b border-violet-500/20 bg-violet-500/[0.04]">
+                            <span className="flex items-center justify-center gap-1.5"><Brain className="h-3 w-3" /> Mind</span>
+                          </th>
+                          <th colSpan={3} className="py-1.5"></th>
+                        </tr>
                         <tr className="border-b border-white/[0.08]">
                           <th className="text-left py-3 px-2 text-white/40 font-medium w-10">#</th>
                           <th
@@ -593,18 +618,25 @@ export default function PartnersNabHPPCoach() {
                             </span>
                           </th>
                           <th className="text-center py-3 px-1 text-white/40 font-medium">G</th>
-                          {heatmapMetricKeys.map((key) => (
-                            <th key={key} className="text-center py-3 px-1 text-white/40 font-medium whitespace-nowrap">
+                          {visibleBodyKeys.map((key) => (
+                            <th key={key} className="text-center py-3 px-1 text-white/40 font-medium whitespace-nowrap bg-cyan-500/[0.02]">
                               {heatmapMetricLabels[key]}
                             </th>
                           ))}
+                          <th className="text-center py-3 px-2 text-cyan-400 font-bold whitespace-nowrap bg-cyan-500/[0.04]">Body</th>
+                          {heatmapMindMetricKeys.map((key) => (
+                            <th key={key} className="text-center py-3 px-1 text-white/40 font-medium whitespace-nowrap bg-violet-500/[0.02]">
+                              {heatmapMetricLabels[key]}
+                            </th>
+                          ))}
+                          <th className="text-center py-3 px-2 text-violet-400 font-bold whitespace-nowrap bg-violet-500/[0.04]">Mind</th>
                           <th
                             className="text-center py-3 px-2 text-white/40 font-medium cursor-pointer select-none whitespace-nowrap"
                             onClick={() => handleSort("compositeScore")}
                             data-testid="th-sort-score"
                           >
                             <span className="inline-flex items-center gap-1">
-                              Score
+                              Overall
                               {sortField === "compositeScore" ? (
                                 sortDirection === "asc" ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />
                               ) : (
@@ -620,6 +652,7 @@ export default function PartnersNabHPPCoach() {
                         {filteredData.map((person, idx) => {
                           const isRowExpanded = expandedHeatmapRow === person.id;
                           const rowPersona = personas.find((p) => p.id === person.id);
+                          const overallScore = ((person.compositeScore + person.mindScore) / 2);
                           return (
                             <Fragment key={person.id}>
                               <tr
@@ -636,11 +669,11 @@ export default function PartnersNabHPPCoach() {
                                 </td>
                                 <td className="py-2.5 px-2 text-center text-white/60">{person.age}</td>
                                 <td className="py-2.5 px-1 text-center text-white/50">{person.gender}</td>
-                                {heatmapMetricKeys.map((key) => {
+                                {visibleBodyKeys.map((key) => {
                                   const value = person[key as keyof HeatmapEntry] as string;
                                   const colorClass = cellColors[value] || "bg-white/[0.04] text-white/40";
                                   return (
-                                    <td key={key} className="py-2.5 px-1 text-center">
+                                    <td key={key} className="py-2.5 px-1 text-center bg-cyan-500/[0.01]">
                                       <span
                                         className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-medium ${colorClass}`}
                                         data-testid={`cell-${person.id}-${key}`}
@@ -650,9 +683,33 @@ export default function PartnersNabHPPCoach() {
                                     </td>
                                   );
                                 })}
+                                <td className="py-2.5 px-2 text-center bg-cyan-500/[0.04]">
+                                  <span className="font-bold text-cyan-400" data-testid={`text-body-score-${person.id}`}>
+                                    {person.compositeScore.toFixed(1)}
+                                  </span>
+                                </td>
+                                {heatmapMindMetricKeys.map((key) => {
+                                  const value = person[key as keyof HeatmapEntry] as string;
+                                  const colorClass = cellColors[value] || "bg-white/[0.04] text-white/40";
+                                  return (
+                                    <td key={key} className="py-2.5 px-1 text-center bg-violet-500/[0.01]">
+                                      <span
+                                        className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-medium ${colorClass}`}
+                                        data-testid={`cell-${person.id}-${key}`}
+                                      >
+                                        {value === "Optimal" ? "OPT" : value === "Normal" ? "NRM" : value === "Borderline" ? "BDR" : value === "Elevated" ? "ELV" : value === "High Risk" ? "HGH" : value?.substring(0, 3) || "-"}
+                                      </span>
+                                    </td>
+                                  );
+                                })}
+                                <td className="py-2.5 px-2 text-center bg-violet-500/[0.04]">
+                                  <span className="font-bold text-violet-400" data-testid={`text-mind-score-${person.id}`}>
+                                    {person.mindScore.toFixed(1)}
+                                  </span>
+                                </td>
                                 <td className="py-2.5 px-2 text-center">
                                   <span className="font-bold text-white" data-testid={`text-score-${person.id}`}>
-                                    {person.compositeScore.toFixed(1)}
+                                    {overallScore.toFixed(1)}
                                   </span>
                                 </td>
                                 <td className="py-2.5 px-2 text-center">
@@ -676,38 +733,46 @@ export default function PartnersNabHPPCoach() {
                               </tr>
                               {isRowExpanded && rowPersona && (
                                 <tr className="border-b border-white/[0.06] bg-white/[0.02]" data-testid={`row-expanded-${person.id}`}>
-                                  <td colSpan={heatmapMetricKeys.length + 6} className="py-3 px-4">
-                                    <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3 text-xs">
-                                      <div className="bg-white/[0.04] rounded-lg p-2 text-center">
-                                        <p className="text-white/40 text-[10px]">BMI</p>
+                                  <td colSpan={visibleBodyKeys.length + heatmapMindMetricKeys.length + 9} className="py-3 px-4">
+                                    <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3 text-xs">
+                                      <div className="bg-cyan-500/[0.06] rounded-lg p-2 text-center border border-cyan-500/10">
+                                        <p className="text-cyan-400/60 text-[10px]">BMI</p>
                                         <p className="font-semibold text-white">{rowPersona.bmi}</p>
                                       </div>
-                                      <div className="bg-white/[0.04] rounded-lg p-2 text-center">
-                                        <p className="text-white/40 text-[10px]">Blood Pressure</p>
+                                      <div className="bg-cyan-500/[0.06] rounded-lg p-2 text-center border border-cyan-500/10">
+                                        <p className="text-cyan-400/60 text-[10px]">Blood Pressure</p>
                                         <p className="font-semibold text-white">{rowPersona.sbp}/{rowPersona.dbp}</p>
                                       </div>
-                                      <div className="bg-white/[0.04] rounded-lg p-2 text-center">
-                                        <p className="text-white/40 text-[10px]">Depression</p>
+                                      <div className="bg-cyan-500/[0.06] rounded-lg p-2 text-center border border-cyan-500/10">
+                                        <p className="text-cyan-400/60 text-[10px]">Body Score</p>
+                                        <p className="font-semibold text-cyan-400">{rowPersona.bodyScore}</p>
+                                      </div>
+                                      <div className="bg-cyan-500/[0.06] rounded-lg p-2 text-center border border-cyan-500/10">
+                                        <p className="text-cyan-400/60 text-[10px]">Body Fat</p>
+                                        <p className="font-semibold text-white">{rowPersona.bodyFatPct}%</p>
+                                      </div>
+                                      <div className="bg-violet-500/[0.06] rounded-lg p-2 text-center border border-violet-500/10">
+                                        <p className="text-violet-400/60 text-[10px]">Depression</p>
                                         <p className={`font-semibold ${rowPersona.dassDepression === "Normal" ? "text-green-400" : rowPersona.dassDepression === "Mild" ? "text-blue-400" : "text-yellow-400"}`}>{rowPersona.dassDepression}</p>
                                       </div>
-                                      <div className="bg-white/[0.04] rounded-lg p-2 text-center">
-                                        <p className="text-white/40 text-[10px]">Anxiety</p>
+                                      <div className="bg-violet-500/[0.06] rounded-lg p-2 text-center border border-violet-500/10">
+                                        <p className="text-violet-400/60 text-[10px]">Anxiety</p>
                                         <p className={`font-semibold ${rowPersona.dassAnxiety === "Normal" ? "text-green-400" : rowPersona.dassAnxiety === "Mild" ? "text-blue-400" : "text-yellow-400"}`}>{rowPersona.dassAnxiety}</p>
                                       </div>
-                                      <div className="bg-white/[0.04] rounded-lg p-2 text-center">
+                                      <div className="bg-violet-500/[0.06] rounded-lg p-2 text-center border border-violet-500/10">
+                                        <p className="text-violet-400/60 text-[10px]">Stress</p>
+                                        <p className={`font-semibold ${rowPersona.dassStress === "Normal" ? "text-green-400" : rowPersona.dassStress === "Mild" ? "text-blue-400" : "text-yellow-400"}`}>{rowPersona.dassStress}</p>
+                                      </div>
+                                      <div className="bg-white/[0.04] rounded-lg p-2 text-center border border-white/[0.08]">
                                         <p className="text-white/40 text-[10px]">Risk Profile</p>
                                         <p className={`font-semibold ${rowPersona.riskProfile === "Low" ? "text-green-400" : rowPersona.riskProfile === "Moderate" ? "text-yellow-400" : "text-red-400"}`}>{rowPersona.riskProfile}</p>
-                                      </div>
-                                      <div className="bg-white/[0.04] rounded-lg p-2 text-center">
-                                        <p className="text-white/40 text-[10px]">Body Score</p>
-                                        <p className="font-semibold text-white">{rowPersona.bodyScore}</p>
                                       </div>
                                     </div>
                                     <div className="flex items-center gap-4 mt-2 text-[10px] text-white/40">
                                       <span>Risk Score: {rowPersona.riskScore}</span>
                                       <span>SpO₂: {rowPersona.spo2}%</span>
-                                      <span>Body Fat: {rowPersona.bodyFatPct}%</span>
-                                      <span>Stress: {rowPersona.dassStress}</span>
+                                      <span>Mind Score: <span className="text-violet-400">{person.mindScore.toFixed(1)}</span></span>
+                                      <span>Body Score: <span className="text-cyan-400">{person.compositeScore.toFixed(1)}</span></span>
                                       <Link href={`/partners/nab-hpp/performer?id=${person.id}`}>
                                         <span className="text-cyan-400 hover:text-cyan-300 cursor-pointer">View Full Dashboard →</span>
                                       </Link>

@@ -16,7 +16,6 @@ import {
   FlaskConical,
   User,
   ChevronDown,
-  Watch,
   Moon,
   Zap,
   Target,
@@ -27,6 +26,12 @@ import {
   TrendingUp,
   Flame,
   Footprints,
+  AlertTriangle,
+  CheckCircle2,
+  Trophy,
+  Star,
+  ArrowUpRight,
+  Sparkles,
 } from "lucide-react";
 import {
   personas,
@@ -41,6 +46,7 @@ import {
 const nabLogo = "/assets/NAB-white-red-trans_logo_1774343017595.png";
 const evedaLogo = "/assets/Eveda_Logo_-_Blue_&_Trans_1774342674428.png";
 const everperformLogo = "/assets/Everperform_Logo_White_&_Trans_1774342713551.png";
+const jamesSmithPhoto = "/assets/james_smith_profile.png";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -294,6 +300,107 @@ function generateGoals(p: PersonaProfile) {
   return goals.slice(0, 4);
 }
 
+function BodyIcon({ className = "w-6 h-6" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className}>
+      <circle cx="12" cy="4.5" r="2.5" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M8 9.5h8M12 9.5v5M12 14.5l-3 6M12 14.5l3 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M6.5 12.5l2-3M17.5 12.5l-2-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M9 10c-1 .5-2.5 1.5-2.5 3" stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity="0.4" />
+      <path d="M15 10c1 .5 2.5 1.5 2.5 3" stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity="0.4" />
+    </svg>
+  );
+}
+
+function MindIcon({ className = "w-6 h-6" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className}>
+      <path d="M12 2C8 2 5 5.5 5 9c0 2 .8 3.8 2 5l.5 1v2.5a1.5 1.5 0 001.5 1.5h6a1.5 1.5 0 001.5-1.5V15l.5-1c1.2-1.2 2-3 2-5 0-3.5-3-7-7-7z" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M9.5 19v1.5a1.5 1.5 0 001.5 1.5h2a1.5 1.5 0 001.5-1.5V19" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M12 6v4M10 8h4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
+      <path d="M8.5 11c.5.8 1.5 1.5 3.5 1.5s3-.7 3.5-1.5" stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity="0.4" />
+    </svg>
+  );
+}
+
+function OuraRingIcon({ className = "w-5 h-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className}>
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="12" cy="12" r="5.5" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="12" cy="5" r="1" fill="currentColor" />
+      <circle cx="12" cy="19" r="1" fill="currentColor" />
+      <circle cx="5" cy="12" r="1" fill="currentColor" />
+      <circle cx="19" cy="12" r="1" fill="currentColor" />
+    </svg>
+  );
+}
+
+function AppleWatchIcon({ className = "w-5 h-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className}>
+      <rect x="5" y="3" width="14" height="18" rx="4" stroke="currentColor" strokeWidth="1.5" />
+      <rect x="7.5" y="6" width="9" height="9" rx="2" stroke="currentColor" strokeWidth="1" />
+      <path d="M9 2V4M15 2V4M9 20V22M15 20V22" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="12" cy="10.5" r="3" stroke="currentColor" strokeWidth="0.8" />
+      <path d="M12 8.5V10.5L13.5 11.5" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function Sparkline({ data, color, height = 32, width = 120 }: { data: number[]; color: string; height?: number; width?: number }) {
+  if (data.length < 2) return null;
+  const min = Math.min(...data);
+  const max = Math.max(...data);
+  const range = max - min || 1;
+  const padding = 2;
+  const points = data.map((v, i) => {
+    const x = padding + (i / (data.length - 1)) * (width - padding * 2);
+    const y = height - padding - ((v - min) / range) * (height - padding * 2);
+    return `${x},${y}`;
+  });
+  const linePath = `M ${points.join(" L ")}`;
+  const areaPath = `${linePath} L ${width - padding},${height - padding} L ${padding},${height - padding} Z`;
+  return (
+    <svg width={width} height={height} className="overflow-visible">
+      <defs>
+        <linearGradient id={`spark-fill-${color.replace("#", "")}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={color} stopOpacity="0.3" />
+          <stop offset="100%" stopColor={color} stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path d={areaPath} fill={`url(#spark-fill-${color.replace("#", "")})`} />
+      <path d={linePath} fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx={parseFloat(points[points.length - 1].split(",")[0])} cy={parseFloat(points[points.length - 1].split(",")[1])} r="3" fill={color} />
+    </svg>
+  );
+}
+
+function generateWeeklyGoalData(p: PersonaProfile) {
+  const rng = seededRandom(hashStr(p.id + "weekly"));
+  const weeks = ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8"];
+  return {
+    bmiWeekly: weeks.map((_, i) => +(p.bmi - (i * 0.15) + (rng() - 0.5) * 0.3).toFixed(1)),
+    sleepWeekly: weeks.map((_, i) => +(6.5 + i * 0.12 + rng() * 0.8).toFixed(1)),
+    stepsWeekly: weeks.map((_, i) => Math.round(6000 + i * 400 + (rng() - 0.3) * 1500)),
+    nutritionWeekly: weeks.map((_, i) => Math.min(3, Math.round(i * 0.4 + rng() * 0.5))),
+    ldlWeekly: weeks.map((_, i) => +(p.ldlC - (i * 0.04) + (rng() - 0.5) * 0.15).toFixed(2)),
+    wellbeingWeekly: weeks.map((_, i) => Math.round(Math.min(98, 65 + i * 2.5 + (rng() - 0.3) * 8))),
+  };
+}
+
+function getMindRiskSignals(mind: { wellbeing: number; psychosocialSafety: number; engagement: number; stressLevel: number; workLifeBalance: number; resilience: number }) {
+  const signals: { factor: string; score: number; isRisk: boolean }[] = [
+    { factor: "Wellbeing", score: mind.wellbeing, isRisk: mind.wellbeing < 65 },
+    { factor: "Psychosocial Safety", score: mind.psychosocialSafety, isRisk: mind.psychosocialSafety < 65 },
+    { factor: "Engagement", score: mind.engagement, isRisk: mind.engagement < 65 },
+    { factor: "Stress Level", score: mind.stressLevel, isRisk: mind.stressLevel > 65 },
+    { factor: "Work-Life Balance", score: mind.workLifeBalance, isRisk: mind.workLifeBalance < 65 },
+    { factor: "Resilience", score: mind.resilience, isRisk: mind.resilience < 65 },
+  ];
+  return signals;
+}
+
 function RiskBadge({ band }: { band: RiskBand }) {
   const cls = riskBgColors[band] || riskBgColors["Normal"];
   return (
@@ -410,6 +517,10 @@ export default function PartnersNabHPPPerformer() {
   const trends = useMemo(() => generateTrendData(persona), [persona]);
   const goals = useMemo(() => generateGoals(persona), [persona]);
 
+  const weeklyGoalData = useMemo(() => generateWeeklyGoalData(persona), [persona]);
+  const mindRiskSignals = useMemo(() => getMindRiskSignals(mind), [mind]);
+  const riskSignalCount = useMemo(() => mindRiskSignals.filter(s => s.isRisk).length, [mindRiskSignals]);
+
   const bodyScore = useMemo(() => {
     const keys = ["bmi", "bodyFatPct", "sbp", "spo2", "hemoglobin", "ldlC", "hdlC", "tg", "alt", "egfr", "rbs", "fev1FvcPct"] as const;
     const scores = keys.map(k => {
@@ -438,11 +549,11 @@ export default function PartnersNabHPPPerformer() {
       <header className="relative z-10 border-b border-white/[0.06]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4 flex-wrap">
           <div className="flex items-center gap-4">
-            <img src={nabLogo} alt="NAB" className="h-8 w-auto" data-testid="img-nab-logo" />
-            <div className="w-px h-6 bg-white/10" />
-            <img src={evedaLogo} alt="Eveda HubX" className="h-8 w-auto" data-testid="img-eveda-logo" />
-            <div className="w-px h-6 bg-white/10" />
-            <img src={everperformLogo} alt="Everperform" className="h-5 w-auto" data-testid="img-everperform-logo" />
+            <img src={nabLogo} alt="NAB" className="h-11 w-auto" data-testid="img-nab-logo" />
+            <div className="w-px h-8 bg-white/10" />
+            <img src={evedaLogo} alt="Eveda HubX" className="h-12 w-auto" data-testid="img-eveda-logo" />
+            <div className="w-px h-8 bg-white/10" />
+            <img src={everperformLogo} alt="Everperform" className="h-7 w-auto" data-testid="img-everperform-logo" />
           </div>
           <div className="flex items-center gap-3">
             <div className="hidden md:flex items-center gap-1 mr-3">
@@ -493,8 +604,17 @@ export default function PartnersNabHPPPerformer() {
         <motion.section variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true }} className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           <motion.div variants={fadeUp} className="lg:col-span-2 bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6 md:p-8">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-500 to-cyan-500 flex items-center justify-center text-2xl font-bold text-white shrink-0">
-                {persona.name.split(" ").map(n => n[0]).join("")}
+              <div className="relative shrink-0">
+                {persona.id === "P001" ? (
+                  <img src={jamesSmithPhoto} alt={persona.name} className="w-16 h-16 rounded-2xl object-cover ring-2 ring-cyan-500/30" data-testid="img-profile-photo" />
+                ) : (
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-500 to-cyan-500 flex items-center justify-center text-2xl font-bold text-white">
+                    {persona.name.split(" ").map(n => n[0]).join("")}
+                  </div>
+                )}
+                <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-green-500 border-2 border-[#0a0e17] flex items-center justify-center">
+                  <CheckCircle2 className="w-3 h-3 text-white" />
+                </div>
               </div>
               <div className="flex-1 min-w-0">
                 <h1 className="text-2xl font-bold text-white" data-testid="text-persona-name">Welcome back, {persona.name}</h1>
@@ -534,95 +654,217 @@ export default function PartnersNabHPPPerformer() {
             </div>
           </motion.div>
 
-          <motion.div variants={fadeUp} className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-5 flex flex-col items-center justify-center">
-            <CompositeGauge score={bodyScore} label="Body" />
-            <CompositeGauge score={mindScore} label="Mind" size={120} />
-          </motion.div>
+          <motion.div variants={fadeUp} className="lg:col-span-2 bg-gradient-to-br from-cyan-500/[0.08] via-violet-500/[0.06] to-emerald-500/[0.08] backdrop-blur-xl border border-white/[0.1] rounded-2xl p-6 overflow-hidden relative">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/5 rounded-full blur-2xl" />
+            <div className="absolute bottom-0 left-0 w-28 h-28 bg-violet-500/5 rounded-full blur-2xl" />
+            <div className="relative z-10">
+              <div className="grid grid-cols-3 gap-4">
+                <div className="flex flex-col items-center text-center">
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-500/20 flex items-center justify-center mb-3">
+                    <Activity className="w-7 h-7 text-cyan-400" />
+                  </div>
+                  <div className="flex-1 flex items-center justify-center">
+                    <div className="relative inline-flex items-center justify-center">
+                      <CircleRing pct={bodyScore} color={bodyScore >= 80 ? "#22c55e" : bodyScore >= 60 ? "#3b82f6" : "#eab308"} size={88} strokeWidth={6} />
+                      <div className="absolute inset-0 flex flex-col items-center justify-center">
+                        <span className="text-2xl font-bold text-white">{bodyScore}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p className="text-sm font-semibold text-white mt-2">Body</p>
+                  <p className="text-[10px] text-white/40 mt-0.5">Physical Health</p>
+                </div>
 
-          <motion.div variants={fadeUp} className="bg-gradient-to-br from-violet-500/10 to-cyan-500/10 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-5 flex flex-col items-center justify-center">
-            <div className="text-center">
-              <p className="text-xs text-white/40 mb-2 uppercase tracking-wider">Combined Score</p>
-              <div className="relative w-28 h-28 mx-auto">
-                <CircleRing pct={combinedScore} color={combinedScore >= 80 ? "#22c55e" : combinedScore >= 60 ? "#3b82f6" : "#eab308"} size={112} strokeWidth={6} />
-                <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-3xl font-bold text-white" data-testid="text-combined-score">{combinedScore}</span>
-                  <span className="text-[10px] text-white/40">Body & Mind</span>
+                <div className="flex flex-col items-center text-center">
+                  <p className="text-[10px] text-white/30 uppercase tracking-widest mb-3">Combined</p>
+                  <div className="flex-1 flex items-center justify-center">
+                    <div className="relative inline-flex items-center justify-center">
+                      <CircleRing pct={combinedScore} color={combinedScore >= 80 ? "#22c55e" : combinedScore >= 60 ? "#3b82f6" : "#eab308"} size={110} strokeWidth={8} />
+                      <div className="absolute inset-0 flex flex-col items-center justify-center">
+                        <span className="text-4xl font-bold bg-gradient-to-br from-cyan-300 to-violet-300 bg-clip-text text-transparent" data-testid="text-combined-score">{combinedScore}</span>
+                        <span className="text-[10px] text-white/40">/ 100</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p className="text-sm font-semibold text-white mt-2">Overall</p>
+                  <p className="text-[10px] text-white/40 mt-0.5">Wellbeing Score</p>
+                </div>
+
+                <div className="flex flex-col items-center text-center">
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500/20 to-purple-500/20 border border-violet-500/20 flex items-center justify-center mb-3">
+                    <Brain className="w-7 h-7 text-violet-400" />
+                  </div>
+                  <div className="flex-1 flex items-center justify-center">
+                    <div className="relative inline-flex items-center justify-center">
+                      <CircleRing pct={mindScore} color={mindScore >= 80 ? "#22c55e" : mindScore >= 60 ? "#3b82f6" : "#eab308"} size={88} strokeWidth={6} />
+                      <div className="absolute inset-0 flex flex-col items-center justify-center">
+                        <span className="text-2xl font-bold text-white">{mindScore}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p className="text-sm font-semibold text-white mt-2">Mind</p>
+                  <p className="text-[10px] text-white/40 mt-0.5">Mental Wellbeing</p>
                 </div>
               </div>
-              <p className="text-xs text-white/30 mt-3">Blended health & wellbeing</p>
             </div>
           </motion.div>
         </motion.section>
 
-        <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl overflow-hidden">
-          <div className="flex items-center gap-3 px-6 py-4 border-b border-white/[0.06]">
-            <div className="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center"><Brain className="w-4 h-4 text-white" /></div>
-            <h3 className="text-base font-semibold text-white">Mind — Everperform Wellbeing</h3>
-            <span className="text-[10px] text-white/30 ml-auto">Powered by Everperform</span>
+        <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="bg-gradient-to-br from-purple-500/[0.08] to-indigo-500/[0.08] backdrop-blur-xl border border-purple-500/20 rounded-2xl overflow-hidden">
+          <div className="flex items-center gap-3 px-6 py-5 border-b border-white/[0.06]">
+            <div className="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center"><Brain className="w-5 h-5 text-purple-400" /></div>
+            <div className="flex-1">
+              <h3 className="text-lg font-bold text-white">Mind — Everperform Wellbeing</h3>
+              <p className="text-xs text-white/40 mt-0.5">Powered by Everperform</p>
+            </div>
+            <div className="flex items-center gap-3">
+              {riskSignalCount > 0 ? (
+                <div className="flex items-center gap-2 bg-red-500/15 border border-red-500/30 rounded-lg px-3 py-1.5" data-testid="badge-risk-signals">
+                  <AlertTriangle className="w-4 h-4 text-red-400" />
+                  <span className="text-sm font-semibold text-red-400">{riskSignalCount} Risk Signal{riskSignalCount !== 1 ? "s" : ""}</span>
+                </div>
+              ) : (
+                <div className="flex items-center gap-2 bg-green-500/15 border border-green-500/30 rounded-lg px-3 py-1.5" data-testid="badge-no-risk-signals">
+                  <CheckCircle2 className="w-4 h-4 text-green-400" />
+                  <span className="text-sm font-semibold text-green-400">All Clear</span>
+                </div>
+              )}
+              <div className="text-center bg-white/[0.06] rounded-xl px-4 py-2">
+                <span className="text-2xl font-bold text-white">{mindScore}</span>
+                <p className="text-[10px] text-white/40">Mind Score</p>
+              </div>
+            </div>
           </div>
           <div className="p-6">
             <motion.div variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true }} className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-              <MindScoreCard label="Wellbeing" value={mind.wellbeing} icon={Heart} color="bg-pink-500/20" />
-              <MindScoreCard label="Psychosocial Safety" value={mind.psychosocialSafety} icon={Shield} color="bg-blue-500/20" />
-              <MindScoreCard label="Engagement" value={mind.engagement} icon={Zap} color="bg-amber-500/20" />
-              <MindScoreCard label="Stress Level" value={mind.stressLevel} icon={Activity} color="bg-red-500/20" />
-              <MindScoreCard label="Work-Life Balance" value={mind.workLifeBalance} icon={Moon} color="bg-indigo-500/20" />
-              <MindScoreCard label="Resilience" value={mind.resilience} icon={TrendingUp} color="bg-emerald-500/20" />
+              {mindRiskSignals.map(signal => {
+                const iconMap: Record<string, typeof Brain> = { "Wellbeing": Heart, "Psychosocial Safety": Shield, "Engagement": Zap, "Stress Level": Activity, "Work-Life Balance": Moon, "Resilience": TrendingUp };
+                const colorMap: Record<string, string> = { "Wellbeing": "bg-pink-500/20", "Psychosocial Safety": "bg-blue-500/20", "Engagement": "bg-amber-500/20", "Stress Level": "bg-red-500/20", "Work-Life Balance": "bg-indigo-500/20", "Resilience": "bg-emerald-500/20" };
+                const Icon = iconMap[signal.factor] || Brain;
+                const bgColor = colorMap[signal.factor] || "bg-purple-500/20";
+                const displayValue = signal.factor === "Stress Level" ? signal.score : signal.score;
+                const barColor = signal.isRisk ? "bg-red-500" : signal.score >= 80 ? "bg-green-500" : signal.score >= 60 ? "bg-blue-500" : "bg-yellow-500";
+                return (
+                  <motion.div key={signal.factor} variants={fadeUp} className={`backdrop-blur-xl border rounded-xl p-4 ${signal.isRisk ? "bg-red-500/[0.06] border-red-500/20" : "bg-white/[0.04] border-white/[0.08]"}`}>
+                    <div className="flex items-center gap-2 mb-3">
+                      <div className={`w-7 h-7 rounded-lg ${bgColor} flex items-center justify-center`}>
+                        <Icon className="w-3.5 h-3.5 text-white" />
+                      </div>
+                      <span className="text-xs text-white/50">{signal.factor}</span>
+                      {signal.isRisk && <AlertTriangle className="w-3 h-3 text-red-400 ml-auto" />}
+                    </div>
+                    <div className="flex items-baseline gap-1 mb-2">
+                      <span className={`text-2xl font-bold ${signal.isRisk ? "text-red-400" : "text-white"}`}>{displayValue}</span>
+                      <span className="text-xs text-white/40">/100</span>
+                    </div>
+                    <div className="h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
+                      <div className={`h-full ${barColor} rounded-full transition-all duration-700`} style={{ width: `${signal.factor === "Stress Level" ? 100 - displayValue : displayValue}%` }} />
+                    </div>
+                    {signal.isRisk && (
+                      <p className="text-[10px] text-red-400/70 mt-2">Below threshold (&lt;65)</p>
+                    )}
+                  </motion.div>
+                );
+              })}
             </motion.div>
           </div>
         </motion.div>
 
         <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl overflow-hidden">
-            <div className="flex items-center gap-3 px-6 py-4 border-b border-white/[0.06]">
-              <div className="w-8 h-8 rounded-lg bg-violet-500/20 flex items-center justify-center"><Moon className="w-4 h-4 text-white" /></div>
-              <h3 className="text-base font-semibold text-white">Oura Ring</h3>
+          <div className="bg-gradient-to-br from-violet-500/[0.08] to-purple-500/[0.04] backdrop-blur-xl border border-violet-500/20 rounded-2xl overflow-hidden flex flex-col">
+            <div className="flex items-center gap-3 px-6 py-5 border-b border-white/[0.06]">
+              <div className="w-12 h-12 rounded-xl bg-violet-500/20 flex items-center justify-center"><OuraRingIcon className="w-8 h-8 text-violet-400" /></div>
+              <div>
+                <h3 className="text-lg font-bold text-white">Oura Ring</h3>
+                <p className="text-xs text-white/40">Sleep & Recovery</p>
+              </div>
             </div>
-            <div className="p-6 grid grid-cols-2 gap-4">
-              <div className="text-center">
-                <CircleRing pct={device.oura.sleepScore} color="#8b5cf6" />
-                <p className="text-lg font-bold text-white mt-2" data-testid="text-oura-sleep">{device.oura.sleepScore}</p>
-                <p className="text-[10px] text-white/40">Sleep Score</p>
+            <div className="p-6 flex-1 flex flex-col">
+              <div className="flex items-center justify-center gap-8 mb-6 flex-1">
+                <div className="text-center">
+                  <div className="relative inline-flex items-center justify-center">
+                    <CircleRing pct={device.oura.sleepScore} color="#8b5cf6" size={80} strokeWidth={6} />
+                    <div className="absolute inset-0 flex flex-col items-center justify-center">
+                      <span className="text-xl font-bold text-white" data-testid="text-oura-sleep">{device.oura.sleepScore}</span>
+                    </div>
+                  </div>
+                  <p className="text-xs text-white/50 mt-2 font-medium">Sleep Score</p>
+                </div>
+                <div className="text-center">
+                  <div className="relative inline-flex items-center justify-center">
+                    <CircleRing pct={device.oura.readiness} color="#06b6d4" size={80} strokeWidth={6} />
+                    <div className="absolute inset-0 flex flex-col items-center justify-center">
+                      <span className="text-xl font-bold text-white" data-testid="text-oura-readiness">{device.oura.readiness}</span>
+                    </div>
+                  </div>
+                  <p className="text-xs text-white/50 mt-2 font-medium">Readiness</p>
+                </div>
               </div>
-              <div className="text-center">
-                <CircleRing pct={device.oura.readiness} color="#06b6d4" />
-                <p className="text-lg font-bold text-white mt-2" data-testid="text-oura-readiness">{device.oura.readiness}</p>
-                <p className="text-[10px] text-white/40">Readiness</p>
-              </div>
-              <div className="text-center">
-                <p className="text-2xl font-bold text-white" data-testid="text-oura-hrv">{device.oura.hrv}</p>
-                <p className="text-[10px] text-white/40">HRV (ms)</p>
-              </div>
-              <div className="text-center">
-                <p className="text-2xl font-bold text-white">{device.oura.sleepDuration}</p>
-                <p className="text-[10px] text-white/40">Avg Sleep (hrs)</p>
+              <div className="grid grid-cols-3 gap-3">
+                <div className="bg-white/[0.04] border border-white/[0.06] rounded-xl p-3 text-center">
+                  <p className="text-xl font-bold text-violet-300" data-testid="text-oura-hrv">{device.oura.hrv}</p>
+                  <p className="text-[10px] text-white/50 mt-1">HRV (ms)</p>
+                </div>
+                <div className="bg-white/[0.04] border border-white/[0.06] rounded-xl p-3 text-center">
+                  <p className="text-xl font-bold text-cyan-300">{device.oura.sleepDuration}</p>
+                  <p className="text-[10px] text-white/50 mt-1">Avg Sleep (hrs)</p>
+                </div>
+                <div className="bg-white/[0.04] border border-white/[0.06] rounded-xl p-3 text-center">
+                  <p className="text-xl font-bold text-violet-200">92</p>
+                  <p className="text-[10px] text-white/50 mt-1">Deep Sleep %</p>
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl overflow-hidden">
-            <div className="flex items-center gap-3 px-6 py-4 border-b border-white/[0.06]">
-              <div className="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center"><Watch className="w-4 h-4 text-white" /></div>
-              <h3 className="text-base font-semibold text-white">Apple Watch</h3>
-            </div>
-            <div className="p-6">
-              <div className="flex items-center justify-center gap-3 mb-5">
-                <div className="relative"><CircleRing pct={device.apple.moveRing} color="#ef4444" size={60} strokeWidth={5} /><Flame className="absolute inset-0 m-auto w-4 h-4 text-red-400" /></div>
-                <div className="relative"><CircleRing pct={device.apple.exerciseRing} color="#22c55e" size={52} strokeWidth={5} /><Zap className="absolute inset-0 m-auto w-3.5 h-3.5 text-green-400" /></div>
-                <div className="relative"><CircleRing pct={device.apple.standRing} color="#06b6d4" size={44} strokeWidth={5} /><Footprints className="absolute inset-0 m-auto w-3 h-3 text-cyan-400" /></div>
+          <div className="bg-gradient-to-br from-green-500/[0.08] to-emerald-500/[0.04] backdrop-blur-xl border border-green-500/20 rounded-2xl overflow-hidden flex flex-col">
+            <div className="flex items-center gap-3 px-6 py-5 border-b border-white/[0.06]">
+              <div className="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center"><AppleWatchIcon className="w-8 h-8 text-green-400" /></div>
+              <div>
+                <h3 className="text-lg font-bold text-white">Apple Watch</h3>
+                <p className="text-xs text-white/40">Activity & Fitness</p>
               </div>
-              <div className="grid grid-cols-3 gap-3 text-center">
-                <div>
-                  <p className="text-lg font-bold text-white" data-testid="text-apple-rhr">{device.apple.restingHR}</p>
-                  <p className="text-[10px] text-white/40">Resting HR</p>
+            </div>
+            <div className="p-6 flex-1 flex flex-col">
+              <div className="flex items-center justify-center gap-8 mb-6 flex-1">
+                <div className="text-center">
+                  <div className="relative inline-flex items-center justify-center" style={{ width: 80, height: 80 }}>
+                    <div className="absolute inset-0 flex items-center justify-center"><CircleRing pct={device.apple.moveRing} color="#ef4444" size={80} strokeWidth={6} /></div>
+                    <div className="absolute inset-0 flex items-center justify-center"><CircleRing pct={device.apple.exerciseRing} color="#22c55e" size={62} strokeWidth={6} /></div>
+                    <div className="absolute inset-0 flex items-center justify-center"><CircleRing pct={device.apple.standRing} color="#06b6d4" size={44} strokeWidth={6} /></div>
+                  </div>
+                  <p className="text-xs text-white/50 mt-2 font-medium">Activity Rings</p>
                 </div>
-                <div>
-                  <p className="text-lg font-bold text-white" data-testid="text-apple-vo2">{device.apple.vo2Max}</p>
-                  <p className="text-[10px] text-white/40">VO₂ Max</p>
+                <div className="space-y-2.5">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0" />
+                    <span className="text-xs text-white/60 w-14">Move</span>
+                    <span className="text-sm font-bold text-white">{device.apple.moveRing}%</span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-2.5 h-2.5 rounded-full bg-green-500 shrink-0" />
+                    <span className="text-xs text-white/60 w-14">Exercise</span>
+                    <span className="text-sm font-bold text-white">{device.apple.exerciseRing}%</span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-2.5 h-2.5 rounded-full bg-cyan-500 shrink-0" />
+                    <span className="text-xs text-white/60 w-14">Stand</span>
+                    <span className="text-sm font-bold text-white">{device.apple.standRing}%</span>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-lg font-bold text-white" data-testid="text-apple-steps">{device.apple.steps.toLocaleString()}</p>
-                  <p className="text-[10px] text-white/40">Avg Steps</p>
+              </div>
+              <div className="grid grid-cols-3 gap-3">
+                <div className="bg-white/[0.04] border border-white/[0.06] rounded-xl p-3 text-center">
+                  <p className="text-xl font-bold text-green-300" data-testid="text-apple-rhr">{device.apple.restingHR}</p>
+                  <p className="text-[10px] text-white/50 mt-1">Resting HR</p>
+                </div>
+                <div className="bg-white/[0.04] border border-white/[0.06] rounded-xl p-3 text-center">
+                  <p className="text-xl font-bold text-emerald-300" data-testid="text-apple-vo2">{device.apple.vo2Max}</p>
+                  <p className="text-[10px] text-white/50 mt-1">VO₂ Max</p>
+                </div>
+                <div className="bg-white/[0.04] border border-white/[0.06] rounded-xl p-3 text-center">
+                  <p className="text-xl font-bold text-white" data-testid="text-apple-steps">{device.apple.steps.toLocaleString()}</p>
+                  <p className="text-[10px] text-white/50 mt-1">Avg Steps</p>
                 </div>
               </div>
             </div>
@@ -723,23 +965,65 @@ export default function PartnersNabHPPPerformer() {
           <MetricCard label="Urine Nitrite" value={persona.urineNitrite} unit="" band={getRiskBand("urineNitrite", persona.urineNitrite, persona.gender)} />
         </PanelSection>
 
-        <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl overflow-hidden">
-          <div className="flex items-center gap-3 px-6 py-4 border-b border-white/[0.06]">
-            <div className="w-8 h-8 rounded-lg bg-amber-500/20 flex items-center justify-center"><Target className="w-4 h-4 text-white" /></div>
-            <h3 className="text-base font-semibold text-white">Active Goals</h3>
+        <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="bg-gradient-to-br from-amber-500/[0.06] to-emerald-500/[0.06] backdrop-blur-xl border border-amber-500/20 rounded-2xl overflow-hidden">
+          <div className="flex items-center gap-3 px-6 py-5 border-b border-white/[0.06]">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center"><Target className="w-5 h-5 text-amber-400" /></div>
+            <div className="flex-1">
+              <h3 className="text-lg font-bold text-white">Personal Goals & Progress</h3>
+              <p className="text-xs text-white/40 mt-0.5">8-week tracking · Keep pushing, you're making great progress!</p>
+            </div>
+            <div className="flex items-center gap-2 bg-emerald-500/15 border border-emerald-500/30 rounded-lg px-3 py-1.5">
+              <Trophy className="w-4 h-4 text-emerald-400" />
+              <span className="text-sm font-semibold text-emerald-400">{goals.filter(g => g.progress >= 75).length}/{goals.length} On Track</span>
+            </div>
           </div>
           <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-            {goals.map((g, i) => (
-              <motion.div key={i} variants={fadeUp} className="bg-white/[0.03] border border-white/[0.06] rounded-xl p-4" data-testid={`card-goal-${i}`}>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-sm text-white/80">{g.label}</span>
-                  <span className="text-xs font-semibold text-white/50">{g.progress}%</span>
-                </div>
-                <div className="h-2 bg-white/[0.06] rounded-full overflow-hidden">
-                  <div className={`h-full bg-gradient-to-r ${g.color} rounded-full transition-all duration-1000`} style={{ width: `${g.progress}%` }} />
-                </div>
-              </motion.div>
-            ))}
+            {goals.map((g, i) => {
+              const sparklineColors = ["#06b6d4", "#22c55e", "#8b5cf6", "#f59e0b", "#ef4444"];
+              const sparkColor = sparklineColors[i % sparklineColors.length];
+              const weeklyDataSets = [weeklyGoalData.bmiWeekly, weeklyGoalData.sleepWeekly, weeklyGoalData.wellbeingWeekly, weeklyGoalData.nutritionWeekly, weeklyGoalData.ldlWeekly];
+              const sparkData = weeklyDataSets[i % weeklyDataSets.length];
+              const isOnTrack = g.progress >= 75;
+              const isStruggling = g.progress < 40;
+              return (
+                <motion.div key={i} variants={fadeUp} className={`border rounded-xl p-5 transition-all ${isOnTrack ? "bg-emerald-500/[0.04] border-emerald-500/20" : isStruggling ? "bg-amber-500/[0.04] border-amber-500/20" : "bg-white/[0.03] border-white/[0.06]"}`} data-testid={`card-goal-${i}`}>
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 mb-1">
+                        {isOnTrack ? (
+                          <Star className="w-4 h-4 text-emerald-400 shrink-0" />
+                        ) : (
+                          <ArrowUpRight className="w-4 h-4 text-amber-400 shrink-0" />
+                        )}
+                        <span className="text-sm font-semibold text-white truncate">{g.label}</span>
+                      </div>
+                      <p className="text-xs text-white/40 ml-6">
+                        {isOnTrack ? "Excellent progress — keep it up!" : isStruggling ? "Let's pick up the pace — you've got this!" : "Making steady progress"}
+                      </p>
+                    </div>
+                    <div className="text-right shrink-0 ml-3">
+                      <span className={`text-2xl font-bold ${isOnTrack ? "text-emerald-400" : isStruggling ? "text-amber-400" : "text-white"}`}>{g.progress}%</span>
+                    </div>
+                  </div>
+                  <div className="flex items-end justify-between gap-4 mb-3">
+                    <Sparkline data={sparkData} color={sparkColor} width={160} height={36} />
+                    <div className="text-[10px] text-white/30 shrink-0">8 weeks</div>
+                  </div>
+                  <div className="h-2 bg-white/[0.06] rounded-full overflow-hidden">
+                    <div className={`h-full bg-gradient-to-r ${g.color} rounded-full transition-all duration-1000`} style={{ width: `${g.progress}%` }} />
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+          <div className="px-6 pb-5">
+            <div className="flex items-center gap-3 bg-white/[0.03] border border-white/[0.06] rounded-xl p-4">
+              <Sparkles className="w-5 h-5 text-cyan-400 shrink-0" />
+              <div className="flex-1">
+                <p className="text-sm text-white/80">Your dedication is paying off. Consistency is the key to lasting results.</p>
+                <p className="text-xs text-white/40 mt-1">Next check-in with your coach: Monday</p>
+              </div>
+            </div>
           </div>
         </motion.div>
 

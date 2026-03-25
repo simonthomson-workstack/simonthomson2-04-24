@@ -581,6 +581,7 @@ function PillarSection({
 }
 
 export default function ROIPage() {
+
   const [expandedPillars, setExpandedPillars] = useState<Set<string>>(
     new Set(["engagement"])
   );
