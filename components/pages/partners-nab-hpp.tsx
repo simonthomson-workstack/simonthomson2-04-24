@@ -338,11 +338,13 @@ function PricingCalculator() {
                         className="overflow-hidden"
                       >
                         <div className="px-4 pb-4 pt-0 flex items-center gap-6 text-xs text-white/50">
-                          {item.price > 0 ? (
+                          {item.price > 0 && item.qty > 1 ? (
                             <>
                               <span>Qty: {item.qty} × ${item.price} = ${(item.price * item.qty).toLocaleString()} per person</span>
                               <span>Line total: ${(item.price * item.qty * cohortSize).toLocaleString()}</span>
                             </>
+                          ) : item.price > 0 ? (
+                            <span>{item.description}</span>
                           ) : (
                             <span>{item.description}</span>
                           )}
