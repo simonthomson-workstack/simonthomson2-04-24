@@ -16,7 +16,9 @@ import {
   type EliAccessLogEntry,
   type InsertEliAccessLog,
   type PshLead,
-  type InsertPshLead
+  type InsertPshLead,
+  type CpaEventLead,
+  type InsertCpaEventLead
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -49,6 +51,9 @@ export interface IStorage {
 
   createPshLead(lead: InsertPshLead): Promise<PshLead>;
   getPshLeads(): Promise<PshLead[]>;
+
+  createCpaEventLead(lead: InsertCpaEventLead): Promise<CpaEventLead>;
+  getCpaEventLeads(): Promise<CpaEventLead[]>;
 }
 
 export class MemStorage implements IStorage {
@@ -61,6 +66,7 @@ export class MemStorage implements IStorage {
   private eliAccessCodes: Map<string, EliAccessCode>;
   private eliAccessLogs: Map<string, EliAccessLogEntry>;
   private pshLeads: Map<string, PshLead>;
+  private cpaEventLeads: Map<string, CpaEventLead>;
 
   constructor() {
     this.users = new Map();
@@ -72,6 +78,7 @@ export class MemStorage implements IStorage {
     this.eliAccessCodes = new Map();
     this.eliAccessLogs = new Map();
     this.pshLeads = new Map();
+    this.cpaEventLeads = new Map();
 
     const rollsId = randomUUID();
     this.eliAccessCodes.set(rollsId, {
@@ -281,6 +288,26 @@ export class MemStorage implements IStorage {
 
   async getPshLeads(): Promise<PshLead[]> {
     return Array.from(this.pshLeads.values()).sort(
+      (a, b) => (b.createdAt?.getTime() || 0) - (a.createdAt?.getTime() || 0)
+    );
+  }
+  async createCpaEventLead(lead: InsertCpaEventLead): Promise<CpaEventLead> {
+    const id = randomUUID();
+    const cpaLead: CpaEventLead = {
+      ...lead,
+      id,
+      roleTitle: lead.roleTitle ?? null,
+      message: lead.message ?? null,
+      claimDiscount: lead.claimDiscount ?? false,
+      source: lead.source ?? "CPA-Vic-MAR26",
+      createdAt: new Date(),
+    };
+    this.cpaEventLeads.set(id, cpaLead);
+    return cpaLead;
+  }
+
+  async getCpaEventLeads(): Promise<CpaEventLead[]> {
+    return Array.from(this.cpaEventLeads.values()).sort(
       (a, b) => (b.createdAt?.getTime() || 0) - (a.createdAt?.getTime() || 0)
     );
   }

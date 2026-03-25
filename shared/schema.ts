@@ -189,3 +189,31 @@ export const insertUserSchema = createInsertSchema(users).pick({
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+
+export const cpaEventLeads = pgTable("cpa_event_leads", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  fullName: text("full_name").notNull(),
+  email: text("email").notNull(),
+  organisation: text("organisation").notNull(),
+  roleTitle: text("role_title"),
+  teamSize: text("team_size").notNull(),
+  primaryInterest: text("primary_interest").array().notNull(),
+  message: text("message"),
+  claimDiscount: boolean("claim_discount").default(false),
+  source: text("source").default("CPA-Vic-MAR26"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertCpaEventLeadSchema = createInsertSchema(cpaEventLeads).omit({
+  id: true,
+  createdAt: true,
+}).extend({
+  email: z.string().email("Please enter a valid email address"),
+  fullName: z.string().min(1, "Full name is required"),
+  organisation: z.string().min(1, "Organisation is required"),
+  teamSize: z.string().min(1, "Team size is required"),
+  primaryInterest: z.array(z.string()).min(1, "Please select at least one area of interest"),
+});
+
+export type InsertCpaEventLead = z.infer<typeof insertCpaEventLeadSchema>;
+export type CpaEventLead = typeof cpaEventLeads.$inferSelect;
