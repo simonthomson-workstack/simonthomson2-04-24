@@ -164,7 +164,7 @@ interface PricingItem {
 
 const defaultPricingItems: PricingItem[] = [
   { id: "everperform", name: "Everperform Platform", description: "Wellbeing, psychosocial safety & engagement intelligence (6 month pilot subscription)", price: 120, unit: "per person", qty: 1, frequency: "6 month pilot", included: true, optional: false, category: "core" },
-  { id: "hubx-scan", name: "Eveda HubX Diagnostic Scan", description: "Full 300+ clinical parameter scan — we recommend 2 scans per year to measure improvement (ROI)", price: 499, unit: "per scan", qty: 2, frequency: "Recommended 2 scans per year", included: true, optional: false, category: "core" },
+  { id: "hubx-scan", name: "Eveda HubX Diagnostic Scan", description: "Full 300+ clinical parameter scan — we recommend 2 scans per year to measure improvement (ROI)", price: 499, unit: "per scan", qty: 1, frequency: "Recommended 2 scans per year", included: true, optional: false, category: "core" },
   { id: "gp-consult", name: "GP Consultation", description: "Results review and health planning", price: 0, unit: "per session", qty: 2, frequency: "×2 per 6 months", included: false, optional: true, category: "addon" },
   { id: "nutritionist", name: "Nutrition & Supplementation Consultation", description: "Personalised dietary review, supplementation advice and meal planning", price: 0, unit: "per session", qty: 2, frequency: "×2 per pilot", included: false, optional: true, category: "addon" },
   { id: "fitness", name: "Fitness Consultation", description: "Personalised fitness coaching and exercise programming", price: 0, unit: "per session", qty: 2, frequency: "×2 per pilot", included: false, optional: true, category: "addon" },
