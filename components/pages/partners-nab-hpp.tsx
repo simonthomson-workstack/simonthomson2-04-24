@@ -174,6 +174,7 @@ const defaultPricingItems: PricingItem[] = [
 
 function PricingCalculator() {
   const [cohortSize, setCohortSize] = useState(500);
+  const [cohortInput, setCohortInput] = useState("500");
   const [items, setItems] = useState<PricingItem[]>(defaultPricingItems);
   const [expanded, setExpanded] = useState<string | null>(null);
 
@@ -222,7 +223,7 @@ function PricingCalculator() {
             <label className="text-sm text-white/60">Cohort Size</label>
             <div className="flex items-center gap-2 bg-white/[0.06] rounded-xl border border-white/[0.1] px-3 py-2">
               <button
-                onClick={() => setCohortSize(Math.max(10, cohortSize - 10))}
+                onClick={() => { const v = Math.max(10, cohortSize - 10); setCohortSize(v); setCohortInput(String(v)); }}
                 className="w-7 h-7 rounded-lg bg-white/[0.08] flex items-center justify-center text-white/60 hover:text-white hover:bg-white/[0.15] transition-colors"
                 data-testid="button-cohort-decrease"
               >
@@ -230,13 +231,25 @@ function PricingCalculator() {
               </button>
               <input
                 type="number"
-                value={cohortSize}
-                onChange={(e) => setCohortSize(Math.max(10, Math.min(5000, parseInt(e.target.value) || 10)))}
-                className="w-16 text-center bg-transparent text-white text-lg font-bold outline-none"
+                value={cohortInput}
+                onChange={(e) => {
+                  setCohortInput(e.target.value);
+                  const parsed = parseInt(e.target.value);
+                  if (!isNaN(parsed) && parsed >= 1) {
+                    setCohortSize(Math.min(5000, parsed));
+                  }
+                }}
+                onBlur={() => {
+                  const parsed = parseInt(cohortInput);
+                  const v = isNaN(parsed) || parsed < 10 ? 10 : Math.min(5000, parsed);
+                  setCohortSize(v);
+                  setCohortInput(String(v));
+                }}
+                className="w-16 text-center bg-transparent text-white text-lg font-bold outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [-moz-appearance:textfield]"
                 data-testid="input-cohort-size"
               />
               <button
-                onClick={() => setCohortSize(Math.min(5000, cohortSize + 10))}
+                onClick={() => { const v = Math.min(5000, cohortSize + 10); setCohortSize(v); setCohortInput(String(v)); }}
                 className="w-7 h-7 rounded-lg bg-white/[0.08] flex items-center justify-center text-white/60 hover:text-white hover:bg-white/[0.15] transition-colors"
                 data-testid="button-cohort-increase"
               >
