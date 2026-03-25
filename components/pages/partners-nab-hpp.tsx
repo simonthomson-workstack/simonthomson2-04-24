@@ -163,13 +163,11 @@ interface PricingItem {
 }
 
 const defaultPricingItems: PricingItem[] = [
-  { id: "hubx-scan", name: "Eveda HubX Diagnostic Scan", description: "Full 300+ clinical parameter scan — 2 scans per pilot to measure improvement (ROI)", price: 499, unit: "per scan", qty: 2, frequency: "×2 scans per pilot", included: true, optional: false, category: "core" },
   { id: "everperform", name: "Everperform Platform", description: "Wellbeing, psychosocial safety & engagement intelligence (6 month pilot subscription)", price: 120, unit: "per person", qty: 1, frequency: "6 month pilot", included: true, optional: false, category: "core" },
-  { id: "gp-consult", name: "GP Consultation", description: "Results review and health planning — 2 × $200 sessions per 6 month period", price: 200, unit: "per session", qty: 2, frequency: "×2 per 6 months", included: true, optional: true, category: "addon" },
-  { id: "nutritionist", name: "Nutrition & Supplementation Consultation", description: "Personalised dietary review, supplementation advice and meal planning", price: 70, unit: "per session", qty: 2, frequency: "×2 per pilot", included: true, optional: true, category: "addon" },
-  { id: "fitness", name: "Fitness Consultation", description: "Personalised fitness coaching and exercise programming", price: 70, unit: "per session", qty: 2, frequency: "×2 per pilot", included: true, optional: true, category: "addon" },
-  { id: "retreat", name: "Half-Yearly Wellness Retreat", description: "2-day immersive retreat — Golden Door / Gwinganna style", price: 2500, unit: "per person", qty: 1, frequency: "×1 per pilot", included: false, optional: true, category: "event" },
-  { id: "speaker-event", name: "Quarterly Speaker Events", description: "High-profile guest speakers and networking", price: 150, unit: "per person", qty: 2, frequency: "×2 events", included: false, optional: true, category: "event" },
+  { id: "hubx-scan", name: "Eveda HubX Diagnostic Scan", description: "Full 300+ clinical parameter scan — we recommend 2 scans per year to measure improvement (ROI)", price: 499, unit: "per scan", qty: 2, frequency: "Recommended 2 scans per year", included: true, optional: false, category: "core" },
+  { id: "gp-consult", name: "GP Consultation", description: "Results review and health planning", price: 0, unit: "per session", qty: 2, frequency: "×2 per 6 months", included: false, optional: true, category: "addon" },
+  { id: "nutritionist", name: "Nutrition & Supplementation Consultation", description: "Personalised dietary review, supplementation advice and meal planning", price: 0, unit: "per session", qty: 2, frequency: "×2 per pilot", included: false, optional: true, category: "addon" },
+  { id: "fitness", name: "Fitness Consultation", description: "Personalised fitness coaching and exercise programming", price: 0, unit: "per session", qty: 2, frequency: "×2 per pilot", included: false, optional: true, category: "addon" },
 ];
 
 
@@ -248,7 +246,7 @@ function PricingCalculator() {
         </div>
 
         <div className="space-y-3 mb-8">
-          {["core", "addon", "event"].map((category) => (
+          {["core", "addon"].map((category) => (
             <div key={category}>
               <p className="text-[10px] font-bold tracking-[0.15em] uppercase text-white/30 mb-3 mt-6 first:mt-0">
                 {category === "core" ? "Core Platform" : category === "addon" ? "Allied Health Add-ons" : "Exclusive Events"}
@@ -315,8 +313,14 @@ function PricingCalculator() {
                         </button>
                       </div>
                       <div className="text-right min-w-[7.5rem] flex items-baseline justify-end whitespace-nowrap">
-                        <span className="text-lg font-bold text-white">${item.price}</span>
-                        <span className="text-xs text-white/40 ml-1">{item.unit}</span>
+                        {item.price > 0 ? (
+                          <>
+                            <span className="text-lg font-bold text-white">${item.price}</span>
+                            <span className="text-xs text-white/40 ml-1">{item.unit}</span>
+                          </>
+                        ) : (
+                          <span className="text-xs text-white/40 italic">Price on request</span>
+                        )}
                       </div>
                     </div>
                     <div className="shrink-0 text-white/30">
@@ -333,8 +337,14 @@ function PricingCalculator() {
                         className="overflow-hidden"
                       >
                         <div className="px-4 pb-4 pt-0 flex items-center gap-6 text-xs text-white/50">
-                          <span>Qty: {item.qty} × ${item.price} = ${(item.price * item.qty).toLocaleString()} per person</span>
-                          <span>Line total: ${(item.price * item.qty * cohortSize).toLocaleString()}</span>
+                          {item.price > 0 ? (
+                            <>
+                              <span>Qty: {item.qty} × ${item.price} = ${(item.price * item.qty).toLocaleString()} per person</span>
+                              <span>Line total: ${(item.price * item.qty * cohortSize).toLocaleString()}</span>
+                            </>
+                          ) : (
+                            <span>{item.description}</span>
+                          )}
                           {item.optional && <button type="button" className="text-cyan-400 cursor-pointer hover:text-cyan-300 transition-colors" onClick={() => toggleItem(item.id)} data-testid={`button-toggle-${item.id}`}>{item.included ? "Remove" : "Add"}</button>}
                         </div>
                       </motion.div>
@@ -565,7 +575,6 @@ export default function PartnersNabHPP() {
             <button onClick={() => scrollToSection("program")} className="text-xs font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-program">Program</button>
             <button onClick={() => scrollToSection("calculator")} className="text-xs font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-investment">Investment</button>
             <button onClick={() => scrollToSection("portal")} className="text-xs font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-portal">Portal</button>
-            <button onClick={() => scrollToSection("events")} className="text-xs font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-events-section">Events</button>
             <Button
               size="sm"
               className="gap-1.5 bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 border-0"
@@ -934,46 +943,7 @@ export default function PartnersNabHPP() {
           </div>
         </div>
       </section>
-      <section id="events" className="relative py-20 md:py-28" data-testid="section-events">
-        <div className="absolute inset-0">
-          <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(245,158,11,0.06)_0%,transparent_70%)]" />
-        </div>
-        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="max-w-3xl mx-auto text-center mb-16"
-          >
-            <motion.p variants={fadeUp} className="text-xs font-bold tracking-[0.15em] uppercase text-amber-400 mb-3">Exclusive Experiences</motion.p>
-            <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-4" data-testid="text-events-heading">
-              Money Can't Buy
-            </motion.h2>
-            <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed">
-              Build loyalty and engagement through exclusive experiences designed for NAB's highest-value people. Retain your best by investing in what matters most — their wellbeing.
-            </motion.p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {exclusiveEvents.map((event, i) => (
-              <motion.div
-                key={event.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-8 hover:bg-white/[0.06] transition-all duration-300"
-                data-testid={`card-event-${i}`}
-              >
-                <event.icon className={`h-8 w-8 ${event.color} mb-4`} />
-                <h3 className="text-lg font-bold text-white mb-2">{event.title}</h3>
-                <p className="text-sm text-white/45 leading-relaxed">{event.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Exclusive Events section hidden */}
       <section className="relative py-20 md:py-28" data-testid="section-privacy">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <motion.div
