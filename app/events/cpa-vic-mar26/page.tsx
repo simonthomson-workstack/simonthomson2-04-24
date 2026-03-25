@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import EventCpaVicMar26 from "@/components/pages/event-cpa-vic-mar26";
+import CpaVicMar26Client from "./client";
 
 export const metadata: Metadata = {
   title:
@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <EventCpaVicMar26 />;
+  return <CpaVicMar26Client />;
 }
