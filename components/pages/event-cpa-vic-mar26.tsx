@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { Navigation } from "@/components/navigation";
 
 const logoIcon = "/assets/image_1770743595788.png";
 const tomBoydPhoto = "/assets/tom-boyd-cpa-event.jpg";
@@ -190,23 +191,7 @@ export default function EventCpaVicMar26() {
 
   return (
     <div className="min-h-screen bg-white font-sans antialiased">
-      {/* STICKY NAV */}
-      <header className="sticky top-0 z-50 h-[68px] flex items-center justify-between px-6 md:px-12 border-b border-white/10" style={{ background: "rgba(15,43,70,0.97)", backdropFilter: "blur(10px)" }}>
-        <div className="flex items-center gap-4">
-          <a href="/" className="flex items-center gap-2 no-underline">
-            <img src={logoIcon} alt="Everperform" className="h-7 w-7" />
-            <span className="text-[13px] font-bold tracking-[0.15em] uppercase text-teal-300">Everperform</span>
-          </a>
-          <div className="w-px h-5 bg-white/20" />
-          <img src={cpaLogo} alt="CPA Australia" className="h-8 object-contain" />
-        </div>
-        <div className="hidden md:flex items-center gap-6">
-          <button onClick={() => scrollTo("resources")} className="text-white/70 text-[13px] font-medium hover:text-white transition-colors bg-transparent border-none cursor-pointer" data-testid="nav-resources">Resources</button>
-          <button onClick={() => scrollTo("hazards")} className="text-white/70 text-[13px] font-medium hover:text-white transition-colors bg-transparent border-none cursor-pointer" data-testid="nav-hazards">17 Hazards</button>
-          <button onClick={() => scrollTo("offer")} className="text-white/70 text-[13px] font-medium hover:text-white transition-colors bg-transparent border-none cursor-pointer" data-testid="nav-offer">Attendee Offer</button>
-          <button onClick={() => scrollTo("contact")} className="bg-[#0A7E8C] text-white px-5 py-2.5 rounded-lg text-[13px] font-bold hover:opacity-85 transition-opacity border-none cursor-pointer" data-testid="nav-cta">Get Started →</button>
-        </div>
-      </header>
+      <Navigation />
 
       {/* HERO */}
       <section className="relative overflow-hidden px-6 md:px-12 py-20 md:py-28" style={{ background: "linear-gradient(140deg, #0A1628 0%, #0F2B46 40%, #1A3A5A 70%, #0F2B46 100%)" }}>
