@@ -594,54 +594,79 @@ export default function OfferPSHCompliance() {
       </section>
 
       {/* STRONG CTA — LET'S GET COMPLIANT */}
-      <section className="px-6 md:px-12 py-16 md:py-20 relative overflow-hidden" style={{ background: "linear-gradient(135deg, #261952, #1E1444 40%, #2B1D63)" }}>
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500 rounded-full blur-[120px]" />
-          <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-indigo-400 rounded-full blur-[100px]" />
+      <section className="px-6 md:px-12 py-20 md:py-28 relative overflow-hidden" style={{ background: "linear-gradient(135deg, #261952, #1E1444 40%, #2B1D63)" }}>
+        <div className="absolute inset-0">
+          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600 rounded-full blur-[160px] opacity-15 animate-pulse" />
+          <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-indigo-500 rounded-full blur-[140px] opacity-12" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-400 rounded-full blur-[200px] opacity-[0.06]" />
         </div>
-        <div className="max-w-3xl mx-auto relative z-10">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center">
-            <motion.div variants={fadeUp} className="mb-4">
+        <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 1px)", backgroundSize: "32px 32px" }} />
+        <div className="max-w-4xl mx-auto relative z-10">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+            <motion.div variants={fadeUp} className="text-center mb-6">
               <span className="inline-flex items-center gap-2 bg-blue-500/15 border border-blue-400/25 rounded-full px-4 py-1.5 text-[11px] font-bold tracking-[0.15em] uppercase text-blue-300">
-                <Shield className="w-3.5 h-3.5" /> Psychosocial Safety Compliance
+                <Shield className="w-3.5 h-3.5" /> Limited Time Offer
               </span>
             </motion.div>
-            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl xl:text-5xl font-extrabold text-white tracking-tight leading-[1.1] mb-4">
-              Let&rsquo;s get compliant!
+            <motion.h2 variants={fadeUp} className="text-4xl md:text-5xl xl:text-6xl font-extrabold text-white tracking-tight leading-[1.05] mb-5 text-center">
+              Let&rsquo;s get{" "}
+              <span className="animate-[shimmer_3s_ease-in-out_infinite] bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-400 bg-[length:200%_100%] bg-clip-text text-transparent">compliant</span>
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-base md:text-lg text-white/55 leading-relaxed max-w-xl mx-auto mb-4">
-              Your obligations are live. The clock is ticking. Everperform can have your PSH baseline assessment completed and your compliance evidence ready — fast.
+            <motion.p variants={fadeUp} className="text-lg md:text-xl text-white/60 leading-relaxed max-w-2xl mx-auto mb-10 text-center">
+              Your obligations are live. The clock is ticking. Everperform can have your PSH baseline assessment completed and your compliance evidence ready — <span className="text-white font-semibold">fast</span>.
             </motion.p>
-            <motion.div variants={fadeUp} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10 max-w-2xl mx-auto text-left">
+
+            <motion.div variants={fadeUp} className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12 max-w-3xl mx-auto">
               {[
-                { text: "Full 17-hazard assessment", done: true },
-                { text: "Psychosocial risk register", done: true },
-                { text: "Compliance-ready report", done: true },
-                { text: "Results in as little as 2 weeks", done: true },
-                { text: "Gap analysis & recommendations", done: true },
-                { text: "Board-ready summary", done: true },
-              ].map((item, i) => (
-                <div key={i} className="flex items-start gap-3 bg-white/[0.06] border border-white/10 rounded-xl px-4 py-3">
-                  <div className={`mt-0.5 w-5 h-5 rounded flex items-center justify-center flex-shrink-0 ${item.done ? 'bg-blue-500' : 'border-2 border-white/25'}`}>
-                    {item.done && (
-                      <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                    )}
-                  </div>
-                  <span className="text-sm text-white/80 leading-snug">{item.text}</span>
-                </div>
-              ))}
+                { text: "Full 17-hazard assessment", icon: ClipboardList, highlight: false },
+                { text: "Psychosocial risk register", icon: FileText, highlight: false },
+                { text: "Compliance-ready report", icon: ShieldCheck, highlight: false },
+                { text: "Gap analysis & recommendations", icon: TrendingUp, highlight: false },
+                { text: "Board-ready summary", icon: Users, highlight: false },
+                { text: "Results in as little as 2 weeks", icon: Clock, highlight: true },
+              ].map((item, i) => {
+                const ItemIcon = item.icon;
+                return (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, x: i % 2 === 0 ? -20 : 20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.08, duration: 0.4 }}
+                    className={`flex items-center gap-4 rounded-xl px-5 py-4 transition-all ${item.highlight ? 'bg-gradient-to-r from-blue-600/20 to-indigo-600/20 border border-blue-400/30' : 'bg-white/[0.06] border border-white/10 hover:bg-white/[0.1] hover:border-white/20'}`}
+                  >
+                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${item.highlight ? 'bg-blue-500 shadow-lg shadow-blue-500/30' : 'bg-white/10'}`}>
+                      <ItemIcon className={`w-5 h-5 ${item.highlight ? 'text-white' : 'text-blue-300'}`} />
+                    </div>
+                    <div className="flex-1">
+                      <span className={`text-sm font-semibold leading-snug ${item.highlight ? 'text-white' : 'text-white/80'}`}>{item.text}</span>
+                    </div>
+                    <svg className={`w-5 h-5 flex-shrink-0 ${item.highlight ? 'text-blue-300' : 'text-white/25'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </motion.div>
+                );
+              })}
             </motion.div>
-            <motion.div variants={fadeUp} className="flex flex-col items-center gap-3">
-              <button
+
+            <motion.div variants={fadeUp} className="flex flex-col items-center gap-4">
+              <motion.button
                 onClick={() => scrollTo("contact")}
-                className="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-10 py-4 rounded-xl text-base font-extrabold shadow-[0_4px_24px_rgba(59,91,219,0.35)] hover:-translate-y-1 hover:shadow-[0_10px_32px_rgba(59,91,219,0.5)] transition-all border-none cursor-pointer flex items-center gap-2"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.98 }}
+                className="group relative bg-gradient-to-r from-blue-500 to-blue-600 text-white px-12 py-5 rounded-2xl text-lg font-extrabold shadow-[0_8px_32px_rgba(59,91,219,0.4)] hover:shadow-[0_12px_48px_rgba(59,91,219,0.55)] transition-all border-none cursor-pointer flex items-center gap-3 overflow-hidden"
                 data-testid="btn-get-assessment"
               >
-                Get your Compliance Assessment special offer <ArrowRight className="w-5 h-5" />
-              </button>
-              <p className="text-[11px] text-white/35">No obligation — we&rsquo;ll walk you through what&rsquo;s involved</p>
+                <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+                <span className="relative z-10 flex items-center gap-3">
+                  Get your Compliance Assessment special offer
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </motion.button>
+              <p className="text-sm text-white/40 flex items-center gap-2">
+                <Shield className="w-3.5 h-3.5" />
+                No obligation — we&rsquo;ll walk you through what&rsquo;s involved
+              </p>
             </motion.div>
           </motion.div>
         </div>
