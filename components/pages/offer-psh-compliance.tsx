@@ -339,39 +339,16 @@ export default function OfferPSHCompliance() {
 
       {/* EVENT RECAP */}
       <section id="event-recap" className="bg-white px-6 md:px-12 py-16 md:py-20">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-14 items-start mb-12">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="lg:col-span-2"
-            >
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-                <img
-                  src="/assets/panel-event-photo.png"
-                  alt="Everperform Sustainable Performance Review panel discussion"
-                  className="w-full h-auto object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-4">
-                  <p className="text-white text-xs font-semibold">November 2025 — Melbourne</p>
-                  <p className="text-white/70 text-[11px]">Sustainable Performance Review Panel</p>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="lg:col-span-3">
-              <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-blue-700 mb-3">Event Recap — 26 November 2025</motion.p>
-              <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-gray-950 tracking-tight leading-[1.15] mb-3">
-                Sustainable Performance: Achieving business growth in the context of new Victorian psychosocial safety laws
-              </motion.h2>
-              <motion.p variants={fadeUp} className="text-base text-gray-500 leading-relaxed max-w-2xl">
-                In November 2025, Everperform brought together industry leaders, psychologists, and business executives to prepare organisations for the new Victorian Psychosocial Safety Regulations. Here&rsquo;s what we covered and what&rsquo;s changed since.
-              </motion.p>
-            </motion.div>
-          </div>
+        <div className="max-w-5xl mx-auto">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-blue-700 mb-3">Event Recap — 26 November 2025</motion.p>
+            <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-gray-950 tracking-tight leading-[1.15] mb-3">
+              Sustainable Performance: Achieving business growth in the context of new Victorian psychosocial safety laws
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-gray-500 leading-relaxed mb-10 max-w-3xl">
+              In November 2025, Everperform brought together industry leaders, psychologists, and business executives to prepare organisations for the new Victorian Psychosocial Safety Regulations. Here&rsquo;s what we covered and what&rsquo;s changed since.
+            </motion.p>
+          </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
             {[
@@ -569,7 +546,8 @@ export default function OfferPSHCompliance() {
           </div>
 
           <AnimatePresence mode="wait">
-            {selectedHazard !== null && hazards.filter(hz => hz.num === selectedHazard).map(h => {
+            {selectedHazard !== null && (() => {
+              const h = hazards.find(hz => hz.num === selectedHazard)!;
               const Icon = h.icon;
               return (
                 <motion.div
@@ -609,7 +587,7 @@ export default function OfferPSHCompliance() {
                   </div>
                 </motion.div>
               );
-            })}
+            })()}
           </AnimatePresence>
 
         </div>
