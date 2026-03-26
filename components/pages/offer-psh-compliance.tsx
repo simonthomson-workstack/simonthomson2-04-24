@@ -416,7 +416,7 @@ export default function OfferPSHCompliance() {
             <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-gray-950 tracking-tight leading-[1.15] mb-8">
               What we learned and shared in November has gone from
               <br />
-              &lsquo;Need to know&rsquo;... to &lsquo;Need to <span className="animate-[shimmer_3s_ease-in-out_infinite] bg-gradient-to-r from-blue-700 via-white to-blue-700 bg-[length:200%_100%] bg-clip-text text-transparent">act</span>&rsquo;.
+              &lsquo;Need to know&rsquo;... to &lsquo;Need to <span className="animate-[shimmer_3s_ease-in-out_infinite] bg-gradient-to-r from-gray-950 via-blue-600 to-gray-950 bg-[length:200%_100%] bg-clip-text text-transparent">act</span>&rsquo;.
             </motion.h2>
           </motion.div>
 
