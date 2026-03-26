@@ -351,27 +351,41 @@ export default function OfferPSHCompliance() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
             {[
-              { icon: ShieldCheck, title: "Understanding Psychosocial Hazards", desc: "The regulations identify 17 specific hazards including poor change management, excessive job demands, remote work, lack of role clarity, and inadequate reward and recognition. Organisations must identify, assess and control these hazards." },
-              { icon: AlertTriangle, title: "The Perfect Storm of 2026", desc: "AI transformation, flexible working arrangements, middle management pressure, rising expectations, and cost of living impacts are compounding the complexity of managing psychosocial risks effectively." },
-              { icon: TrendingUp, title: "'Quiet Cracking': High Performers at Risk", desc: "Top performers are often most vulnerable to burnout. The 'leave them alone' culture of continuously increasing workload without support can lead to catastrophic outcomes for individuals and businesses." },
-              { icon: Heart, title: "The Role of Trust and Connection", desc: "Building trust through consistent feedback loops, transparent communication and genuine investment in relationships is fundamental to effective psychosocial risk management and better engagement." },
-            ].map((theme, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                className="bg-gray-50 border border-gray-200 rounded-2xl p-6"
-                data-testid={`theme-card-${i}`}
-              >
-                <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-3">
-                  <theme.icon className="w-5 h-5" />
-                </div>
-                <h3 className="text-[15px] font-extrabold text-gray-950 mb-2">{theme.title}</h3>
-                <p className="text-[13px] text-gray-600 leading-relaxed">{theme.desc}</p>
-              </motion.div>
-            ))}
+              { icon: ShieldCheck, title: "Understanding Psychosocial Hazards", desc: "The regulations identify 17 specific hazards including poor change management, excessive job demands, remote work, lack of role clarity, and inadequate reward and recognition. Organisations must identify, assess and control these hazards.", accent: "from-blue-500 to-indigo-600", bgGlow: "bg-blue-500/10", iconBg: "bg-blue-500", stat: "17", statLabel: "Identified Hazards" },
+              { icon: AlertTriangle, title: "The Perfect Storm of 2026", desc: "AI transformation, flexible working arrangements, middle management pressure, rising expectations, and cost of living impacts are compounding the complexity of managing psychosocial risks effectively.", accent: "from-amber-500 to-orange-600", bgGlow: "bg-amber-500/10", iconBg: "bg-amber-500", stat: "5×", statLabel: "Compounding Factors" },
+              { icon: TrendingUp, title: "'Quiet Cracking': High Performers at Risk", desc: "Top performers are often most vulnerable to burnout. The 'leave them alone' culture of continuously increasing workload without support can lead to catastrophic outcomes for individuals and businesses.", accent: "from-rose-500 to-pink-600", bgGlow: "bg-rose-500/10", iconBg: "bg-rose-500", stat: "#1", statLabel: "Hidden Risk" },
+              { icon: Heart, title: "The Role of Trust and Connection", desc: "Building trust through consistent feedback loops, transparent communication and genuine investment in relationships is fundamental to effective psychosocial risk management and better engagement.", accent: "from-emerald-500 to-teal-600", bgGlow: "bg-emerald-500/10", iconBg: "bg-emerald-500", stat: "3×", statLabel: "Better Engagement" },
+            ].map((theme, i) => {
+              const Icon = theme.icon;
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1, duration: 0.5 }}
+                  whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                  className="group relative bg-white border border-gray-200/80 rounded-2xl p-6 overflow-hidden shadow-sm hover:shadow-xl hover:border-gray-300 transition-all duration-300"
+                  data-testid={`theme-card-${i}`}
+                >
+                  <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${theme.accent}`} />
+                  <div className={`absolute -top-12 -right-12 w-32 h-32 rounded-full ${theme.bgGlow} blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
+                  <div className="relative z-10">
+                    <div className="flex items-start justify-between mb-4">
+                      <div className={`w-11 h-11 rounded-xl ${theme.iconBg} text-white flex items-center justify-center shadow-lg`}>
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <div className="text-right">
+                        <div className={`text-2xl font-black bg-gradient-to-r ${theme.accent} bg-clip-text text-transparent leading-none`}>{theme.stat}</div>
+                        <div className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mt-0.5">{theme.statLabel}</div>
+                      </div>
+                    </div>
+                    <h3 className="text-[15px] font-extrabold text-gray-950 mb-2 group-hover:text-gray-800 transition-colors">{theme.title}</h3>
+                    <p className="text-[13px] text-gray-500 leading-relaxed">{theme.desc}</p>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
 
           <div className="bg-blue-50 border border-blue-200 rounded-2xl p-8 mb-12">
