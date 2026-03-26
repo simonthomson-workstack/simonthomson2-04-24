@@ -563,7 +563,7 @@ export default function EventCpaVicMar26() {
                 icon: "⚖️",
                 stats: [
                   { value: "3.6×", label: "depression rate vs general population" },
-                  { value: "$502,000", label: "total cost impact per mental health claim to legal firms" },
+                  { value: "$502,000", label: "cost impact per claim (legal)" },
                 ],
                 points: [
                   "Billable hour pressure and psychosocial risk",
