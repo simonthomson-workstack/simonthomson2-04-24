@@ -394,8 +394,8 @@ export default function OfferPSHCompliance() {
                 className="bg-white border border-gray-200 rounded-2xl p-5 text-center"
                 data-testid={`speaker-card-${i}`}
               >
-                <div className="w-28 h-28 rounded-full mx-auto mb-3 overflow-hidden bg-transparent">
-                  <img src={speaker.photo} alt={speaker.name} className="w-full h-full object-cover object-center" />
+                <div className="w-28 h-28 mx-auto mb-3">
+                  <img src={speaker.photo} alt={speaker.name} className="w-full h-full rounded-full" />
                 </div>
                 <h4 className="text-sm font-extrabold text-gray-950">{speaker.name}</h4>
                 <p className="text-[11px] text-blue-600 font-semibold mb-1">{speaker.title}</p>
