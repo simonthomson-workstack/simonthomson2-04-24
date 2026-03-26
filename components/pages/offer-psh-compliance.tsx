@@ -317,7 +317,7 @@ export default function OfferPSHCompliance() {
       {/* LATEST STATS */}
       <section className="px-6 md:px-12 py-14" style={{ background: "#1E1444" }}>
         <div className="max-w-6xl mx-auto">
-          <p className="text-xs font-semibold tracking-[0.12em] uppercase text-blue-500 text-center mb-8">The Latest Data — Updated March 2026</p>
+          <p className="text-xs font-semibold tracking-[0.12em] uppercase text-blue-500 text-center mb-8">The Latest Data — Updated <span className="inline-block bg-gradient-to-r from-blue-400 via-white to-blue-400 bg-[length:200%_100%] bg-clip-text text-transparent animate-[shimmer_3s_ease-in-out_infinite]">MARCH 2026</span></p>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {latestStats.map((stat, i) => (
               <motion.div
