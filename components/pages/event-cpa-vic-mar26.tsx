@@ -243,11 +243,6 @@ export default function EventCpaVicMar26() {
                 <p className="text-white/75 text-sm">Head of Performance, Everperform</p>
               </div>
             </div>
-            <div className="flex items-center gap-3 bg-white/[0.06] border border-white/10 rounded-xl px-5 py-3">
-              <img src={logoIcon} alt="Everperform" className="h-6 w-6" />
-              <span className="text-white/60 text-xs">×</span>
-              <img src={cpaLogo} alt="CPA Australia" className="h-6 object-contain" />
-            </div>
           </motion.div>
         </div>
       </section>
