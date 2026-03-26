@@ -41,31 +41,31 @@ const PRO_PLUS_DISCOUNT_PRICE = 26.25;
 const speakers = [
   {
     name: "Tom Boyd",
-    title: "Head of Performance, Everperform",
+    title: "Everperform Head of Performance",
     role: "WorkSafe Ambassador",
     bio: "Leads client performance programs and champions workplace wellbeing through partnerships with WorkSafe Victoria, Movember and community foundations.",
     photo: tomBoydPhoto,
   },
   {
     name: "Kate Mannix",
-    title: "CEO, AFS & Associates",
+    title: "CEO AFS & Associates",
     role: "Panel Speaker",
     bio: "Built her organisation on feedback and trust, demonstrating that listening, acting, and investing in people drives sustainable performance.",
-    photo: null,
+    photo: "/assets/kate-mannix-panel.png",
   },
   {
     name: "Peta Sitcheff",
-    title: "Beyond Blue Speaker & Author",
-    role: "Everperform Customer Lead",
+    title: "Beyond Blue Speaker, Author, Everperform Customer Lead",
+    role: "Panel Speaker",
     bio: "Sales and partnerships executive with 25 years in health and med-tech, recognised for values-led growth and wellbeing advocacy.",
-    photo: null,
+    photo: "/assets/peta-sitcheff-panel.png",
   },
   {
     name: "Shehan Peiris",
-    title: "Partner — People Risk, Howden",
+    title: "Partner — People Risk @ Howden",
     role: "Psychologist (MAPS)",
     bio: "Specialist in psychosocial risk management, helping organisations navigate the intersection of compliance, culture, and psychological safety.",
-    photo: null,
+    photo: "/assets/shehan-peiris-panel.png",
   },
 ];
 
@@ -375,13 +375,7 @@ export default function OfferPSHCompliance() {
                 className="bg-white border border-gray-200 rounded-2xl p-5 text-center"
                 data-testid={`speaker-card-${i}`}
               >
-                {speaker.photo ? (
-                  <img src={speaker.photo} alt={speaker.name} className="w-20 h-24 object-cover object-top rounded-xl mx-auto mb-3" />
-                ) : (
-                  <div className="w-20 h-24 rounded-xl bg-gradient-to-br from-teal-100 to-teal-50 flex items-center justify-center mx-auto mb-3">
-                    <span className="text-2xl font-extrabold text-teal-400">{speaker.name.split(" ").map(n => n[0]).join("")}</span>
-                  </div>
-                )}
+                <img src={speaker.photo} alt={speaker.name} className="w-24 h-24 object-cover object-top rounded-full mx-auto mb-3 border-2 border-gray-100" />
                 <h4 className="text-sm font-extrabold text-gray-950">{speaker.name}</h4>
                 <p className="text-[11px] text-teal-600 font-semibold mb-1">{speaker.title}</p>
                 <p className="text-[10px] text-gray-400 font-semibold uppercase tracking-wide mb-2">{speaker.role}</p>
