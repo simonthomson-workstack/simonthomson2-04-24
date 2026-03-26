@@ -280,11 +280,7 @@ export default function OfferPSHCompliance() {
               </motion.h1>
 
               <motion.p variants={fadeUp} className="text-base md:text-lg text-white/60 leading-relaxed mb-4">
-                Victoria&rsquo;s Psychosocial Safety Regulations commenced on 1 December 2025 — with no transitional provisions. Half a year later, the question every leader must answer: are you meeting your obligations, or are you exposed?
-              </motion.p>
-
-              <motion.p variants={fadeUp} className="text-base md:text-lg font-semibold text-blue-300/90 leading-relaxed mb-8">
-                2 weeks and we can go from hiding to thriving.
+                Thank you to the business leaders who participated in our November event &lsquo;Sustaining High Performance&rsquo; under the new Victorian PSH laws. As we approach 6&nbsp;months, we have a limited offer for participants to lead through compliance.
               </motion.p>
 
               <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
