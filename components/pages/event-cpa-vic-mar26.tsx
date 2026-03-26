@@ -3,6 +3,12 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Navigation } from "@/components/navigation";
+import {
+  Flame, Battery, Lock, LifeBuoy, HelpCircle, RefreshCw,
+  ThumbsDown, Scale, AlertTriangle, Wifi, Building, Sword,
+  ShieldAlert, Ban, Users, Swords, Clock,
+  CheckCircle, FileText, ClipboardList, Zap, ArrowRight,
+} from "lucide-react";
 
 const logoIcon = "/assets/image_1770743595788.png";
 const tomBoydPhoto = "/assets/tom-boyd-cpa-event.jpg";
@@ -40,23 +46,23 @@ const PRO_PLUS_PRICE = 35;
 const PRO_PLUS_DISCOUNT_PRICE = 26.25;
 
 const hazards = [
-  { num: 1, title: "High job demands", desc: "Excessive workload, time pressure, emotional demands", overlay: "Tax season peaks, audit deadlines, client emergencies creating sustained 60+ hour weeks" },
-  { num: 2, title: "Low job demands", desc: "Underutilisation, lack of challenge or meaningful work", overlay: "Junior staff in quiet periods with insufficient client work allocation" },
-  { num: 3, title: "Low job control", desc: "Little autonomy over how or when work is done", overlay: "Rigid timesheet requirements, billable hour targets dictating daily activity" },
-  { num: 4, title: "Poor support", desc: "Inadequate guidance, resources, or emotional support", overlay: "Partners too busy for meaningful supervision; sink-or-swim culture" },
-  { num: 5, title: "Lack of role clarity", desc: "Unclear responsibilities, conflicting expectations", overlay: "Blurred lines between advisory, compliance, and client management duties" },
-  { num: 6, title: "Poor change management", desc: "Poorly communicated or managed change", overlay: "Sudden technology changes, merger integration, new practice management systems" },
-  { num: 7, title: "Low recognition", desc: "Effort not acknowledged, unfair compensation", overlay: "Contribution invisible beyond billable hours; non-revenue work unvalued" },
-  { num: 8, title: "Poor organisational justice", desc: "Unfair processes, inconsistent decision-making", overlay: "Opaque partnership pathways; inconsistent performance review standards" },
-  { num: 9, title: "Traumatic events", desc: "Exposure to distressing material or situations", overlay: "Exposure to client financial distress, business failures, family disputes in estate work" },
-  { num: 10, title: "Remote or isolated work", desc: "Physical or social isolation, working alone", overlay: "WFH staff disconnected from team; sole practitioners without peer support" },
-  { num: 11, title: "Poor physical environment", desc: "Noise, temperature, poor ergonomics", overlay: "Open plan noise during concentration-heavy work; poor home office setups" },
-  { num: 12, title: "Violence and aggression", desc: "Threats, intimidation, physical aggression", overlay: "Aggressive clients during disputes; threatening behaviour over financial losses" },
-  { num: 13, title: "Bullying", desc: "Repeated unreasonable behaviour creating risk", overlay: "Senior-to-junior pressure; competitive cultures normalising unreasonable demands" },
-  { num: 14, title: "Harassment", desc: "Unwelcome conduct based on protected attributes", overlay: "Power imbalances in hierarchical partnership structures" },
-  { num: 15, title: "Gendered violence", desc: "Behaviour directed at a person because of gender", overlay: "Disproportionate impact on women in male-dominated leadership structures" },
-  { num: 16, title: "Conflict or poor relationships", desc: "Interpersonal tension, dysfunctional team dynamics", overlay: "Inter-team rivalry for clients; partner disagreements flowing down" },
-  { num: 17, title: "Harmful work scheduling", desc: "Unpredictable shifts, excessive hours", overlay: "Unpredictable client demands; expectation of constant availability; seasonal burnout cycles" },
+  { num: 1, title: "High job demands", desc: "Excessive workload, time pressure, emotional demands", overlay: "Tax season peaks, audit deadlines, client emergencies creating sustained 60+ hour weeks", icon: Flame, color: "text-red-500", bg: "bg-red-50" },
+  { num: 2, title: "Low job demands", desc: "Underutilisation, lack of challenge or meaningful work", overlay: "Junior staff in quiet periods with insufficient client work allocation", icon: Battery, color: "text-slate-500", bg: "bg-slate-50" },
+  { num: 3, title: "Low job control", desc: "Little autonomy over how or when work is done", overlay: "Rigid timesheet requirements, billable hour targets dictating daily activity", icon: Lock, color: "text-orange-500", bg: "bg-orange-50" },
+  { num: 4, title: "Poor support", desc: "Inadequate guidance, resources, or emotional support", overlay: "Partners too busy for meaningful supervision; sink-or-swim culture", icon: LifeBuoy, color: "text-blue-500", bg: "bg-blue-50" },
+  { num: 5, title: "Lack of role clarity", desc: "Unclear responsibilities, conflicting expectations", overlay: "Blurred lines between advisory, compliance, and client management duties", icon: HelpCircle, color: "text-purple-500", bg: "bg-purple-50" },
+  { num: 6, title: "Poor change management", desc: "Poorly communicated or managed change", overlay: "Sudden technology changes, merger integration, new practice management systems", icon: RefreshCw, color: "text-amber-500", bg: "bg-amber-50" },
+  { num: 7, title: "Low recognition", desc: "Effort not acknowledged, unfair compensation", overlay: "Contribution invisible beyond billable hours; non-revenue work unvalued", icon: ThumbsDown, color: "text-rose-500", bg: "bg-rose-50" },
+  { num: 8, title: "Poor organisational justice", desc: "Unfair processes, inconsistent decision-making", overlay: "Opaque partnership pathways; inconsistent performance review standards", icon: Scale, color: "text-indigo-500", bg: "bg-indigo-50" },
+  { num: 9, title: "Traumatic events", desc: "Exposure to distressing material or situations", overlay: "Exposure to client financial distress, business failures, family disputes in estate work", icon: AlertTriangle, color: "text-yellow-600", bg: "bg-yellow-50" },
+  { num: 10, title: "Remote or isolated work", desc: "Physical or social isolation, working alone", overlay: "WFH staff disconnected from team; sole practitioners without peer support", icon: Wifi, color: "text-cyan-500", bg: "bg-cyan-50" },
+  { num: 11, title: "Poor physical environment", desc: "Noise, temperature, poor ergonomics", overlay: "Open plan noise during concentration-heavy work; poor home office setups", icon: Building, color: "text-stone-500", bg: "bg-stone-50" },
+  { num: 12, title: "Violence and aggression", desc: "Threats, intimidation, physical aggression", overlay: "Aggressive clients during disputes; threatening behaviour over financial losses", icon: Sword, color: "text-red-600", bg: "bg-red-50" },
+  { num: 13, title: "Bullying", desc: "Repeated unreasonable behaviour creating risk", overlay: "Senior-to-junior pressure; competitive cultures normalising unreasonable demands", icon: ShieldAlert, color: "text-rose-600", bg: "bg-rose-50" },
+  { num: 14, title: "Harassment", desc: "Unwelcome conduct based on protected attributes", overlay: "Power imbalances in hierarchical partnership structures", icon: Ban, color: "text-fuchsia-500", bg: "bg-fuchsia-50" },
+  { num: 15, title: "Gendered violence", desc: "Behaviour directed at a person because of gender", overlay: "Disproportionate impact on women in male-dominated leadership structures", icon: Users, color: "text-pink-500", bg: "bg-pink-50" },
+  { num: 16, title: "Conflict or poor relationships", desc: "Interpersonal tension, dysfunctional team dynamics", overlay: "Inter-team rivalry for clients; partner disagreements flowing down", icon: Swords, color: "text-emerald-600", bg: "bg-emerald-50" },
+  { num: 17, title: "Harmful work scheduling", desc: "Unpredictable shifts, excessive hours", overlay: "Unpredictable client demands; expectation of constant availability; seasonal burnout cycles", icon: Clock, color: "text-violet-500", bg: "bg-violet-50" },
 ];
 
 const stats = [
@@ -332,37 +338,99 @@ export default function EventCpaVicMar26() {
             <motion.p variants={fadeUp} className="text-base text-gray-500 leading-relaxed max-w-2xl">As discussed in the session — tap any hazard to see how it applies specifically to accounting and professional services practices.</motion.p>
           </motion.div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {hazards.map((hazard, i) => (
-              <motion.button
-                key={hazard.num}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.03 }}
-                onClick={() => setExpandedHazard(expandedHazard === hazard.num ? null : hazard.num)}
-                className={`text-left w-full bg-white border rounded-xl p-5 transition-all cursor-pointer ${expandedHazard === hazard.num ? "border-teal-400 shadow-lg ring-1 ring-teal-200" : "border-gray-200 hover:border-gray-300 hover:shadow-sm"}`}
-                data-testid={`hazard-card-${hazard.num}`}
-              >
-                <div className="flex items-start gap-3">
-                  <span className="flex-shrink-0 w-8 h-8 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-[13px] font-bold">{hazard.num}</span>
-                  <div className="flex-1 min-w-0">
-                    <h4 className="text-[14px] font-bold text-gray-900 mb-1">{hazard.title}</h4>
-                    <p className="text-[12px] text-gray-500 leading-relaxed">{hazard.desc}</p>
-                    {expandedHazard === hazard.num && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        className="mt-3 pt-3 border-t border-teal-100"
-                      >
-                        <p className="text-[12px] font-semibold text-teal-700 mb-1">In Professional Services:</p>
-                        <p className="text-[12px] text-teal-600 leading-relaxed italic">{hazard.overlay}</p>
-                      </motion.div>
-                    )}
+            {hazards.map((hazard, i) => {
+              const Icon = hazard.icon;
+              const isOpen = expandedHazard === hazard.num;
+              return (
+                <motion.button
+                  key={hazard.num}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.03 }}
+                  onClick={() => setExpandedHazard(isOpen ? null : hazard.num)}
+                  className={`text-left w-full border rounded-2xl p-5 transition-all cursor-pointer group ${isOpen ? "border-teal-400 shadow-lg ring-1 ring-teal-200 bg-white" : "border-gray-200 bg-white hover:border-teal-200 hover:shadow-md hover:-translate-y-0.5"}`}
+                  data-testid={`hazard-card-${hazard.num}`}
+                >
+                  <div className="flex items-start gap-3.5">
+                    <div className={`flex-shrink-0 w-10 h-10 rounded-xl ${hazard.bg} ${hazard.color} flex items-center justify-center transition-colors ${isOpen ? "!bg-teal-100 !text-teal-600" : ""}`}>
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="text-[10px] font-bold text-gray-400 bg-gray-100 rounded px-1.5 py-0.5">{hazard.num}</span>
+                        <h4 className="text-[14px] font-bold text-gray-900">{hazard.title}</h4>
+                      </div>
+                      <p className="text-[12px] text-gray-500 leading-relaxed">{hazard.desc}</p>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          className="mt-3 pt-3 border-t border-teal-100"
+                        >
+                          <p className="text-[11px] font-bold tracking-wide uppercase text-teal-700 mb-1.5">In Professional Services:</p>
+                          <p className="text-[12px] text-teal-600 leading-relaxed italic">{hazard.overlay}</p>
+                        </motion.div>
+                      )}
+                    </div>
                   </div>
-                </div>
-              </motion.button>
-            ))}
+                </motion.button>
+              );
+            })}
           </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mt-14 relative overflow-hidden rounded-2xl border-2 border-teal-200 bg-gradient-to-br from-teal-50 via-white to-teal-50 p-8 md:p-10"
+          >
+            <div className="absolute top-0 right-0 w-64 h-64 bg-[radial-gradient(circle,rgba(10,126,140,0.08)_0%,transparent_70%)] pointer-events-none" />
+            <div className="relative z-10 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 items-center">
+              <div>
+                <div className="flex items-center gap-2 mb-4">
+                  <span className="inline-flex items-center gap-1.5 bg-teal-100 text-teal-700 text-[11px] font-bold tracking-wide uppercase px-3 py-1 rounded-full">
+                    <Zap className="h-3.5 w-3.5" />
+                    Compliance-Ready in 2 Weeks
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 bg-amber-100 text-amber-700 text-[11px] font-bold tracking-wide uppercase px-3 py-1 rounded-full">
+                    25% Off for Attendees
+                  </span>
+                </div>
+                <h3 className="text-xl md:text-2xl font-extrabold text-gray-950 tracking-tight leading-tight mb-3">
+                  Psychosocial Safety Hazard (PSH) Baseline Assessment
+                </h3>
+                <p className="text-[15px] text-gray-600 leading-[1.75] mb-5 max-w-xl">
+                  Everperform&rsquo;s PSH Baseline Assessment identifies your practice&rsquo;s exposure across all 17 hazards — fast and efficiently. You&rsquo;ll receive a full report with action items, recommendations, and an automated risk register to demonstrate compliance readiness.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                  {[
+                    { icon: ClipboardList, title: "Full PSH Assessment", desc: "All 17 hazards measured across your workforce" },
+                    { icon: FileText, title: "Report & Action Items", desc: "Detailed findings with prioritised recommendations" },
+                    { icon: CheckCircle, title: "Automated Risk Register", desc: "WorkSafe-ready documentation for regulatory defence" },
+                  ].map((item) => (
+                    <div key={item.title} className="flex items-start gap-3 bg-white/80 border border-teal-100 rounded-xl p-4">
+                      <item.icon className="h-5 w-5 text-teal-600 flex-shrink-0 mt-0.5" />
+                      <div>
+                        <p className="text-[13px] font-bold text-gray-900 mb-0.5">{item.title}</p>
+                        <p className="text-[11px] text-gray-500 leading-relaxed">{item.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="flex flex-col items-center gap-3">
+                <button
+                  onClick={() => scrollTo("contact")}
+                  className="bg-gradient-to-r from-teal-600 to-teal-500 text-white px-8 py-4 rounded-xl text-[15px] font-extrabold shadow-[0_4px_20px_rgba(10,126,140,0.3)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(10,126,140,0.4)] transition-all border-none cursor-pointer flex items-center gap-2 whitespace-nowrap"
+                  data-testid="btn-psh-cta"
+                >
+                  Get Your Assessment <ArrowRight className="h-4 w-4" />
+                </button>
+                <p className="text-[11px] text-gray-400 text-center">Time to value in as little as 2 weeks</p>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 
