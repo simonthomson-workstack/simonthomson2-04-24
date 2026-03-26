@@ -258,7 +258,6 @@ export default function OfferPSHCompliance() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <motion.div initial="hidden" animate="visible" variants={stagger} className="text-center lg:text-left">
               <motion.div variants={fadeUp} className="mb-5">
-                <img src={logoIcon} alt="Everperform" className="h-10 w-10 mx-auto lg:mx-0 mb-4" />
                 <div className="flex items-center justify-center lg:justify-start gap-2.5">
                   <span className="w-5 h-px bg-blue-500/50" />
                   <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-blue-400">Sustainable Performance Event — November 2025</span>
