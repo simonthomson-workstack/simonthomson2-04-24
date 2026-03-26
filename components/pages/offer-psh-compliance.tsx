@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 const logoIcon = "/assets/image_1770743595788.png";
-const tomBoydPhoto = "/assets/tom-boyd-cpa-event.jpg";
+const tomBoydPhoto = "/assets/tom-boyd-panel.png";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -375,7 +375,7 @@ export default function OfferPSHCompliance() {
                 className="bg-white border border-gray-200 rounded-2xl p-5 text-center"
                 data-testid={`speaker-card-${i}`}
               >
-                <img src={speaker.photo} alt={speaker.name} className="w-24 h-24 object-cover object-top rounded-full mx-auto mb-3 border-2 border-gray-100" />
+                <img src={speaker.photo} alt={speaker.name} className="w-24 h-24 object-cover object-center rounded-full mx-auto mb-3 border-2 border-gray-100" />
                 <h4 className="text-sm font-extrabold text-gray-950">{speaker.name}</h4>
                 <p className="text-[11px] text-teal-600 font-semibold mb-1">{speaker.title}</p>
                 <p className="text-[10px] text-gray-400 font-semibold uppercase tracking-wide mb-2">{speaker.role}</p>
