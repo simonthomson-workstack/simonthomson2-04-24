@@ -260,7 +260,7 @@ export default function OfferPSHCompliance() {
               <motion.div variants={fadeUp} className="mb-5">
                 <div className="flex items-center justify-center lg:justify-start gap-2.5">
                   <span className="w-5 h-px bg-blue-500/50" />
-                  <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-blue-400">Sustainable Performance Review — November 2025</span>
+                  <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-blue-400">Sustainable Performance Review</span>
                   <span className="w-5 h-px bg-blue-500/50" />
                 </div>
               </motion.div>
@@ -305,7 +305,7 @@ export default function OfferPSHCompliance() {
                 <div className="absolute -inset-3 bg-gradient-to-br from-blue-500/20 to-purple-500/10 rounded-2xl blur-xl" />
                 <img
                   src="/assets/event-room-photo.png"
-                  alt="Everperform Sustainable Performance Review — November 2025"
+                  alt="Everperform Sustainable Performance Review"
                   className="relative rounded-2xl shadow-2xl w-full object-cover border border-white/10"
                 />
               </div>
