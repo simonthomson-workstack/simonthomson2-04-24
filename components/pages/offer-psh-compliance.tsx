@@ -413,7 +413,11 @@ export default function OfferPSHCompliance() {
         <div className="max-w-5xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
             <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-blue-700 mb-3">Summary of Insights</motion.p>
-            <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-gray-950 tracking-tight leading-[1.15] mb-8">What we learned and shared in November has gone from &lsquo;Need to know&rsquo;... to &lsquo;Need to act&rsquo;.</motion.h2>
+            <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-gray-950 tracking-tight leading-[1.15] mb-8">
+              What we learned and shared in November has gone from
+              <br />
+              &lsquo;Need to know&rsquo;... to &lsquo;Need to <span className="animate-[shimmer_3s_ease-in-out_infinite] bg-gradient-to-r from-blue-700 via-white to-blue-700 bg-[length:200%_100%] bg-clip-text text-transparent">act</span>&rsquo;.
+            </motion.h2>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
