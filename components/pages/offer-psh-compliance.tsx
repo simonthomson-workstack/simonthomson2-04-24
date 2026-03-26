@@ -260,7 +260,7 @@ export default function OfferPSHCompliance() {
               <motion.div variants={fadeUp} className="mb-5">
                 <div className="flex items-center justify-center lg:justify-start gap-2.5">
                   <span className="w-5 h-px bg-blue-500/50" />
-                  <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-blue-400">Sustainable Performance Event — November 2025</span>
+                  <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-blue-400">Sustainable Performance Review — November 2025</span>
                   <span className="w-5 h-px bg-blue-500/50" />
                 </div>
               </motion.div>
@@ -305,7 +305,7 @@ export default function OfferPSHCompliance() {
                 <div className="absolute -inset-3 bg-gradient-to-br from-blue-500/20 to-purple-500/10 rounded-2xl blur-xl" />
                 <img
                   src="/assets/event-room-photo.png"
-                  alt="Everperform Sustainable Performance Event — November 2025"
+                  alt="Everperform Sustainable Performance Review — November 2025"
                   className="relative rounded-2xl shadow-2xl w-full object-cover border border-white/10"
                 />
               </div>
@@ -634,7 +634,7 @@ export default function OfferPSHCompliance() {
             </motion.div>
             <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-white tracking-tight leading-[1.15] mb-3">25% Off Core, Pro or Pro Plus</motion.h2>
             <motion.p variants={fadeUp} className="text-base text-white/60 leading-relaxed max-w-2xl mx-auto">
-              As a valued attendee of our Sustainable Performance event, you&rsquo;re eligible for 25% off your first year on any Everperform plan. We&rsquo;re on a mission to help every organisation become compliant and proactively manage wellbeing for their people.
+              As a valued attendee of our Sustainable Performance Review, you&rsquo;re eligible for 25% off your first year on any Everperform plan. We&rsquo;re on a mission to help every organisation become compliant and proactively manage wellbeing for their people.
             </motion.p>
           </motion.div>
 
