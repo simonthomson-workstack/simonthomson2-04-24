@@ -567,7 +567,7 @@ export default function OfferPSHCompliance() {
                 { text: "Compliance-ready report", done: true },
                 { text: "Results in as little as 2 weeks", done: true },
                 { text: "Gap analysis & recommendations", done: true },
-                { text: "Board-ready summary", done: false },
+                { text: "Board-ready summary", done: true },
               ].map((item, i) => (
                 <div key={i} className="flex items-start gap-3 bg-white/[0.06] border border-white/10 rounded-xl px-4 py-3">
                   <div className={`mt-0.5 w-5 h-5 rounded flex items-center justify-center flex-shrink-0 ${item.done ? 'bg-blue-500' : 'border-2 border-white/25'}`}>
