@@ -439,13 +439,13 @@ export default function EventCpaVicMar26() {
         <div className="max-w-5xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-14">
             <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-teal-400 mb-3">The Framework</motion.p>
-            <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-white tracking-tight leading-[1.15] mb-3">Safety → Wellbeing → Performance</motion.h2>
+            <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-white tracking-tight leading-[1.15] mb-3">Compliance → Wellbeing → Performance</motion.h2>
             <motion.p variants={fadeUp} className="text-base text-white/60 leading-relaxed max-w-2xl mx-auto">High performance requires systematic support and environment, not just individual drive.</motion.p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             {[
-              { icon: "🛡️", title: "Safety", subtitle: "The Foundation", items: ["Compliance", "Protection", "Risk Management"], color: "from-rose-500/20 to-rose-600/10", border: "border-rose-500/30", accent: "text-rose-300" },
+              { icon: "🛡️", title: "Compliance", subtitle: "The Foundation", items: ["Safety", "Protection", "Risk Management"], color: "from-rose-500/20 to-rose-600/10", border: "border-rose-500/30", accent: "text-rose-300" },
               { icon: "💚", title: "Wellbeing", subtitle: "The Enabler", items: ["Engagement", "Culture", "Support"], color: "from-teal-500/20 to-teal-600/10", border: "border-teal-500/30", accent: "text-teal-300" },
               { icon: "🚀", title: "Performance", subtitle: "The Outcome", items: ["Growth", "Profit", "Retention"], color: "from-amber-500/20 to-amber-600/10", border: "border-amber-500/30", accent: "text-amber-300" },
             ].map((stage, i) => (
