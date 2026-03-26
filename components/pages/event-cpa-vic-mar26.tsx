@@ -525,31 +525,105 @@ export default function EventCpaVicMar26() {
         </div>
       </section>
 
-      {/* WHY THIS MATTERS FOR YOUR PRACTICE */}
+      {/* INDUSTRY DEEP DIVES */}
       <section className="bg-gray-50 px-6 md:px-12 py-16 md:py-20">
-        <div className="max-w-4xl mx-auto">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+        <div className="max-w-6xl mx-auto">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-12">
             <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-teal-700 mb-3">Why This Matters</motion.p>
-            <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-gray-950 tracking-tight leading-[1.15] mb-8">For Your Accounting Practice</motion.h2>
+            <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-gray-950 tracking-tight leading-[1.15] mb-3">For Your Practice</motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-gray-500 leading-relaxed max-w-2xl mx-auto">Explore how Everperform addresses the unique psychosocial safety and performance challenges in your industry.</motion.p>
           </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {[
-              { title: "WorkCover Premium Risk", desc: "Psychological injury claims have the longest duration and highest cost. Proactive management directly reduces your premium exposure." },
-              { title: "Talent Retention", desc: "Firms that actively manage psychosocial risk see measurably lower turnover — particularly in the 2–5 year cohort where recruitment costs are highest." },
-              { title: "Decommissioning Risk", desc: "The People at Work survey (Safe Work Australia's free tool) will be decommissioned on 2 October 2026 — firms relying on this need a replacement now." },
-              { title: "System of Record Defence", desc: "Everperform provides an auditable trail of hazard identification, interventions, and outcomes — critical for Fair Work Commission proceedings and WorkCover claims defence." },
-            ].map((item, i) => (
+              {
+                title: "Accounting Practice",
+                image: "/assets/jakub-zerdzicki-LNnmSumlwO4-unsplash_1774159478961.jpg",
+                href: "/industry/accounting",
+                gradient: "from-[#1B073C] to-[#0F0A2A]",
+                gradientCss: "linear-gradient(135deg, #1B073C, #0F0A2A)",
+                icon: "📊",
+                stats: [
+                  { value: "90%+", label: "of firms struggling to recruit" },
+                  { value: "68%", label: "cite unsustainable workloads" },
+                ],
+                points: [
+                  "Peak season burnout detection and prevention",
+                  "Partnership track pressure and workload management",
+                  "Graduate retention and engagement intelligence",
+                  "WorkCover premium risk reduction",
+                ],
+              },
+              {
+                title: "Legal Practice",
+                image: "/assets/tim-gouw-bwki71ap-y8-unsplash_1774080201333.jpg",
+                href: "/industry/legal",
+                gradient: "from-[#1B2A4A] to-[#1B073C]",
+                gradientCss: "linear-gradient(135deg, #1B2A4A, #1B073C)",
+                icon: "⚖️",
+                stats: [
+                  { value: "3.6×", label: "depression rate vs general population" },
+                  { value: "$58,615", label: "median cost per mental health claim" },
+                ],
+                points: [
+                  "Billable hour pressure and psychosocial risk",
+                  "Partnership governance and duty of care compliance",
+                  "Associate retention and career path wellbeing",
+                  "System of record for Fair Work Commission defence",
+                ],
+              },
+            ].map((industry, i) => (
               <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 16 }}
+                key={industry.title}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="bg-white border border-gray-200 rounded-xl p-6"
-                data-testid={`practice-card-${i}`}
+                transition={{ duration: 0.5, delay: i * 0.15 }}
+                className="group relative bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all"
+                data-testid={`industry-card-${i}`}
               >
-                <h4 className="text-[15px] font-bold text-gray-900 mb-2">{item.title}</h4>
-                <p className="text-[13px] text-gray-500 leading-relaxed">{item.desc}</p>
+                <div className="relative h-48 overflow-hidden">
+                  <img
+                    src={industry.image}
+                    alt={industry.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0" style={{ background: industry.gradientCss, opacity: 0.75 }} />
+                  <div className="absolute inset-0 flex items-end p-6">
+                    <div>
+                      <span className="text-3xl mb-2 block">{industry.icon}</span>
+                      <h3 className="text-xl font-extrabold text-white">{industry.title}</h3>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6">
+                  <div className="grid grid-cols-2 gap-3 mb-5">
+                    {industry.stats.map((stat) => (
+                      <div key={stat.label} className="bg-gray-50 rounded-lg p-3 text-center">
+                        <p className="text-lg font-extrabold text-gray-950">{stat.value}</p>
+                        <p className="text-[11px] text-gray-500 leading-snug">{stat.label}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <ul className="list-none p-0 m-0 flex flex-col gap-2.5 mb-6">
+                    {industry.points.map((point) => (
+                      <li key={point} className="flex items-start gap-2 text-[13px] text-gray-600 leading-relaxed">
+                        <CheckCircle className="h-4 w-4 text-teal-500 flex-shrink-0 mt-0.5" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <a
+                    href={industry.href}
+                    className="inline-flex items-center gap-2 text-[14px] font-bold text-teal-600 hover:text-teal-700 transition-colors no-underline group/link"
+                    data-testid={`link-industry-${i}`}
+                  >
+                    Explore {industry.title} <ArrowRight className="h-4 w-4 group-hover/link:translate-x-1 transition-transform" />
+                  </a>
+                </div>
               </motion.div>
             ))}
           </div>
