@@ -767,113 +767,94 @@ export default function OfferPSHCompliance() {
       </section>
 
       {/* SPECIAL OFFER */}
-      <section id="offer" className="relative px-6 md:px-12 py-16 md:py-20 overflow-hidden" style={{ background: "linear-gradient(135deg, #1E1444 0%, #261952 50%, #1E1444 100%)" }}>
+      <section id="offer" className="relative px-6 md:px-12 py-20 md:py-28 overflow-hidden" style={{ background: "linear-gradient(135deg, #1E1444 0%, #261952 50%, #1E1444 100%)" }}>
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500" />
-        <div className="max-w-6xl mx-auto">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-12">
-            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-amber-500/15 border border-amber-500/30 rounded-full px-5 py-2 mb-5">
-              <span className="text-amber-400 text-sm">⭐</span>
-              <span className="text-amber-300 text-[12px] font-bold tracking-wide uppercase">Exclusive Attendee Offer — 25% Off</span>
-            </motion.div>
-            <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-white tracking-tight leading-[1.15] mb-3">25% Off Core, Pro or Pro Plus</motion.h2>
-            <motion.p variants={fadeUp} className="text-base text-white/60 leading-relaxed max-w-2xl mx-auto">
-              As a valued attendee of our Sustainable Performance Review, you&rsquo;re eligible for 25% off your first year on any Everperform plan. We&rsquo;re on a mission to help every organisation become compliant and proactively manage wellbeing for their people.
+        <div className="absolute inset-0">
+          <div className="absolute top-1/4 left-0 w-[400px] h-[400px] bg-amber-500 rounded-full blur-[180px] opacity-[0.07]" />
+          <div className="absolute bottom-1/4 right-0 w-[350px] h-[350px] bg-blue-500 rounded-full blur-[160px] opacity-[0.06]" />
+        </div>
+        <div className="max-w-4xl mx-auto relative z-10">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+            <motion.p variants={fadeUp} className="text-center text-sm md:text-base text-white/50 font-medium mb-4">
+              Ongoing, proactive management made easy. Compliance, wellbeing and performance.
             </motion.p>
-          </motion.div>
+            <motion.div variants={fadeUp} className="flex justify-center mb-6">
+              <span className="inline-flex items-center gap-2 bg-amber-500/15 border border-amber-500/30 rounded-full px-5 py-2">
+                <span className="text-amber-400 text-sm">⭐</span>
+                <span className="text-amber-300 text-[12px] font-bold tracking-wide uppercase">Exclusive Attendee Offer</span>
+              </span>
+            </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="bg-white/[0.06] border border-white/15 rounded-2xl p-7"
-              data-testid="pricing-card-core"
-            >
-              <h3 className="text-lg font-extrabold text-white mb-1">Everperform Core</h3>
-              <div className="flex items-baseline gap-3 mb-5">
-                <span className="text-3xl font-extrabold text-emerald-300">${CORE_DISCOUNT_PRICE.toFixed(2)}</span>
-                <span className="text-white/40 line-through text-lg">${CORE_PRICE}</span>
-                <span className="text-[12px] text-white/50">per user / month</span>
-              </div>
-              <ul className="list-none p-0 m-0 flex flex-col gap-2.5 mb-5">
-                {coreFeatures.map(f => (
-                  <li key={f} className="flex items-start gap-2.5 text-[12px] text-white/75 leading-relaxed">
-                    <span className="text-emerald-400 mt-0.5 flex-shrink-0">✓</span>{f}
-                  </li>
-                ))}
-              </ul>
-              <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-lg px-4 py-3">
-                <p className="text-[12px] text-emerald-300 font-semibold">20-person team = $3,600/year</p>
-                <p className="text-[11px] text-white/50">Save $1,200 in the first year</p>
+            <motion.div variants={fadeUp} className="text-center mb-6">
+              <div className="inline-flex items-center gap-4 mb-3">
+                <span className="text-6xl md:text-8xl font-black animate-[shimmer_3s_ease-in-out_infinite] bg-gradient-to-r from-amber-400 via-yellow-200 to-amber-400 bg-[length:200%_100%] bg-clip-text text-transparent leading-none">25%</span>
+                <div className="text-left">
+                  <span className="block text-2xl md:text-3xl font-extrabold text-white leading-tight">OFF</span>
+                  <span className="block text-sm md:text-base text-white/50 font-medium">your first year</span>
+                </div>
               </div>
             </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.08 }}
-              className="bg-white/[0.06] border border-white/15 rounded-2xl p-7"
-              data-testid="pricing-card-pro"
-            >
-              <h3 className="text-lg font-extrabold text-white mb-1">Everperform Pro</h3>
-              <div className="flex items-baseline gap-3 mb-5">
-                <span className="text-3xl font-extrabold text-blue-300">${PRO_DISCOUNT_PRICE.toFixed(2)}</span>
-                <span className="text-white/40 line-through text-lg">${PRO_PRICE}</span>
-                <span className="text-[12px] text-white/50">per user / month</span>
-              </div>
-              <ul className="list-none p-0 m-0 flex flex-col gap-2.5 mb-5">
-                {proFeatures.map(f => (
-                  <li key={f} className="flex items-start gap-2.5 text-[12px] text-white/75 leading-relaxed">
-                    <span className="text-blue-400 mt-0.5 flex-shrink-0">{f.startsWith("Everything") ? "★" : "✓"}</span>{f}
-                  </li>
-                ))}
-              </ul>
-              <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg px-4 py-3">
-                <p className="text-[12px] text-blue-300 font-semibold">20-person team = $5,400/year</p>
-                <p className="text-[11px] text-white/50">Save $1,800 in the first year</p>
-              </div>
+            <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-white tracking-tight leading-[1.15] mb-4 text-center">
+              Get a tailored solution for your organisation
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base md:text-lg text-white/55 leading-relaxed max-w-2xl mx-auto mb-10 text-center">
+              Every organisation is different. Tell us about your team and we&rsquo;ll recommend the right Everperform plan — with your exclusive 25% discount applied automatically.
+            </motion.p>
+
+            <motion.div variants={fadeUp} className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-12">
+              {[
+                { step: "1", title: "Tell us about your team", desc: "Complete the short form below with your organisation details", icon: ClipboardList, color: "text-blue-400", borderColor: "border-blue-500/25" },
+                { step: "2", title: "Get a tailored recommendation", desc: "We\u2019ll match you with the right plan — Core, Pro, or Pro Plus", icon: Users, color: "text-emerald-400", borderColor: "border-emerald-500/25" },
+                { step: "3", title: "Start with 25% off", desc: "Lock in your exclusive attendee discount before 30 June 2026", icon: CheckCircle, color: "text-amber-400", borderColor: "border-amber-500/25" },
+              ].map((item, i) => {
+                const StepIcon = item.icon;
+                return (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.1 }}
+                    className={`relative bg-white/[0.05] border ${item.borderColor} rounded-2xl p-6 text-center`}
+                  >
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-white/10 border border-white/20 flex items-center justify-center">
+                      <span className="text-xs font-bold text-white">{item.step}</span>
+                    </div>
+                    <StepIcon className={`w-8 h-8 ${item.color} mx-auto mb-3 mt-2`} />
+                    <h3 className="text-sm font-extrabold text-white mb-2">{item.title}</h3>
+                    <p className="text-xs text-white/50 leading-relaxed">{item.desc}</p>
+                  </motion.div>
+                );
+              })}
             </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.16 }}
-              className="bg-white/[0.06] border border-amber-500/30 rounded-2xl p-7 relative"
-              data-testid="pricing-card-pro-plus"
-            >
-              <div className="absolute -top-3 right-6 bg-amber-500 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wide">Recommended</div>
-              <h3 className="text-lg font-extrabold text-white mb-1">Everperform Pro Plus</h3>
-              <div className="flex items-baseline gap-3 mb-5">
-                <span className="text-3xl font-extrabold text-amber-300">${PRO_PLUS_DISCOUNT_PRICE.toFixed(2)}</span>
-                <span className="text-white/40 line-through text-lg">${PRO_PLUS_PRICE}</span>
-                <span className="text-[12px] text-white/50">per user / month</span>
-              </div>
-              <ul className="list-none p-0 m-0 flex flex-col gap-2.5 mb-5">
-                {proPlusFeatures.map(f => (
-                  <li key={f} className="flex items-start gap-2.5 text-[12px] text-white/75 leading-relaxed">
-                    <span className="text-amber-400 mt-0.5 flex-shrink-0">{f.startsWith("Everything") ? "★" : "✓"}</span>{f}
-                  </li>
-                ))}
-              </ul>
-              <div className="bg-amber-500/10 border border-amber-500/20 rounded-lg px-4 py-3">
-                <p className="text-[12px] text-amber-300 font-semibold">20-person team = $6,300/year</p>
-                <p className="text-[11px] text-white/50">Save $2,100 in the first year</p>
-              </div>
+            <motion.div variants={fadeUp} className="flex flex-col items-center gap-4">
+              <motion.button
+                onClick={() => scrollTo("contact")}
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.98 }}
+                className="group relative bg-gradient-to-r from-amber-500 to-amber-600 text-white px-12 py-5 rounded-2xl text-lg font-extrabold shadow-[0_8px_32px_rgba(232,168,56,0.35)] hover:shadow-[0_12px_48px_rgba(232,168,56,0.5)] transition-all border-none cursor-pointer flex items-center gap-3 overflow-hidden"
+                data-testid="btn-claim-offer"
+              >
+                <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/15 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+                <span className="relative z-10 flex items-center gap-3">
+                  Get My Tailored Solution — 25% Off
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </motion.button>
+              <p className="text-sm text-white/35 flex items-center gap-2">
+                <Clock className="w-3.5 h-3.5" />
+                Offer expires 30 June 2026
+              </p>
             </motion.div>
-          </div>
 
-          <div className="text-center">
-            <button onClick={() => scrollTo("contact")} className="bg-gradient-to-r from-amber-600 to-amber-500 text-white px-8 py-4 rounded-lg text-[15px] font-extrabold shadow-[0_4px_20px_rgba(232,168,56,0.35)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(232,168,56,0.45)] transition-all border-none cursor-pointer mb-6" data-testid="btn-claim-offer">
-              Claim Your 25% Attendee Discount →
-            </button>
-            <div className="max-w-xl mx-auto">
-              <p className="text-[11px] text-white/35 leading-relaxed">
+            <motion.div variants={fadeUp} className="mt-8">
+              <p className="text-[11px] text-white/25 leading-relaxed text-center max-w-xl mx-auto">
                 Offer valid for new Everperform subscriptions only. 25% discount applies to the first 12 months of subscription fees. Must be activated before 30 June 2026. Minimum 12-month commitment. Standard pricing applies from month 13. Not combinable with other offers. Prices shown in AUD, exclusive of GST.
               </p>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
