@@ -113,7 +113,8 @@ export default function IndustryPageTemplate({ content }: { content: IndustryCon
       <main className="flex-1 pt-16">
         <section
           ref={heroRef}
-          className={`relative overflow-hidden bg-gradient-to-br ${content.accentGradient} py-24 md:py-32`}
+          className="relative overflow-hidden py-24 md:py-32"
+          style={{ background: content.heroGradientCss || `linear-gradient(to bottom right, ${content.accentColor}, ${content.accentColorLight || content.accentColor}, ${content.accentColor})` }}
         >
           <DataVisualisationBg color={content.accentColor} />
           <motion.div style={{ opacity: heroOpacity, y: heroY }} className="container relative px-4 md:px-6">

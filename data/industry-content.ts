@@ -42,6 +42,7 @@ export interface IndustryContent {
   accentColor: string;
   accentColorLight: string;
   accentGradient: string;
+  heroGradientCss?: string;
   heroIcon: LucideIcon;
   heroImage?: string;
   heroImageAspect?: string;
@@ -90,6 +91,7 @@ export const industries: Record<string, IndustryContent> = {
     accentColor: "#1B2A4A",
     accentColorLight: "#8144EC",
     accentGradient: "from-[#1B2A4A] via-[#1B073C] to-[#1B2A4A]",
+    heroGradientCss: "linear-gradient(to bottom right, #1B2A4A, #1B073C, #1B2A4A)",
     heroIcon: Scale,
     heroImage: legalImage,
 
@@ -200,6 +202,7 @@ export const industries: Record<string, IndustryContent> = {
     accentColor: "#2866D6",
     accentColorLight: "#23C197",
     accentGradient: "from-[#1B2A4A] via-[#0F1B33] to-[#1B2A4A]",
+    heroGradientCss: "linear-gradient(to bottom right, #1B2A4A, #0F1B33, #1B2A4A)",
     heroIcon: Compass,
     heroImage: engineeringImage,
     heroImageAspect: "4/5",
@@ -311,6 +314,7 @@ export const industries: Record<string, IndustryContent> = {
     accentColor: "#23C197",
     accentColorLight: "#8144EC",
     accentGradient: "from-[#0F2B2B] via-[#1B073C] to-[#0F2B2B]",
+    heroGradientCss: "linear-gradient(to bottom right, #0F2B2B, #1B073C, #0F2B2B)",
     heroIcon: Stethoscope,
     heroImage: healthImage,
     heroImageAspect: "1/1",
@@ -422,6 +426,7 @@ export const industries: Record<string, IndustryContent> = {
     accentColor: "#1B2A4A",
     accentColorLight: "#23C197",
     accentGradient: "from-[#1B2A4A] via-[#0A1520] to-[#1B2A4A]",
+    heroGradientCss: "linear-gradient(to bottom right, #1B2A4A, #0A1520, #1B2A4A)",
     heroIcon: HardHat,
     heroImage: constructionImage,
 
@@ -531,6 +536,7 @@ export const industries: Record<string, IndustryContent> = {
     accentColor: "#8144EC",
     accentColorLight: "#2866D6",
     accentGradient: "from-[#1B073C] via-[#0F0A2A] to-[#1B073C]",
+    heroGradientCss: "linear-gradient(to bottom right, #1B073C, #0F0A2A, #1B073C)",
     heroIcon: Calculator,
     heroImage: accountingImage,
 
