@@ -573,7 +573,7 @@ export default function OfferPSHCompliance() {
                 className="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-10 py-4 rounded-xl text-base font-extrabold shadow-[0_4px_24px_rgba(59,91,219,0.35)] hover:-translate-y-1 hover:shadow-[0_10px_32px_rgba(59,91,219,0.5)] transition-all border-none cursor-pointer flex items-center gap-2"
                 data-testid="btn-get-assessment"
               >
-                Get Your Free Compliance Assessment <ArrowRight className="w-5 h-5" />
+                Get your Compliance Assessment special offer <ArrowRight className="w-5 h-5" />
               </button>
               <p className="text-[11px] text-white/35">No obligation — we&rsquo;ll walk you through what&rsquo;s involved</p>
             </motion.div>
