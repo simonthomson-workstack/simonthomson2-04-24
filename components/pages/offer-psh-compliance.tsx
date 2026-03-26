@@ -254,42 +254,64 @@ export default function OfferPSHCompliance() {
         <div className="absolute -top-[20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,rgba(10,126,140,0.15)_0%,transparent_70%)] pointer-events-none" />
         <div className="absolute bottom-[-30%] left-[30%] w-[800px] h-[800px] rounded-full bg-[radial-gradient(circle,rgba(91,58,153,0.2)_0%,transparent_70%)] pointer-events-none" />
 
-        <div className="max-w-5xl mx-auto text-center relative z-10">
-          <motion.div initial="hidden" animate="visible" variants={stagger}>
-            <motion.div variants={fadeUp} className="mb-5">
-              <img src={logoIcon} alt="Everperform" className="h-10 w-10 mx-auto mb-4" />
-              <div className="flex items-center justify-center gap-2.5">
-                <span className="w-5 h-px bg-teal-500/50" />
-                <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-teal-400">Sustainable Performance Event — November 2025</span>
-                <span className="w-5 h-px bg-teal-500/50" />
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+            <motion.div initial="hidden" animate="visible" variants={stagger} className="text-center lg:text-left">
+              <motion.div variants={fadeUp} className="mb-5">
+                <img src={logoIcon} alt="Everperform" className="h-10 w-10 mx-auto lg:mx-0 mb-4" />
+                <div className="flex items-center justify-center lg:justify-start gap-2.5">
+                  <span className="w-5 h-px bg-teal-500/50" />
+                  <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-teal-400">Sustainable Performance Event — November 2025</span>
+                  <span className="w-5 h-px bg-teal-500/50" />
+                </div>
+              </motion.div>
+
+              <motion.div variants={fadeUp} className="flex flex-wrap justify-center lg:justify-start gap-3 mb-7">
+                <div className="flex items-center gap-2 bg-amber-500/15 border border-amber-500/30 rounded-lg px-4 py-2 text-[13px] text-amber-300">
+                  <span>📋</span>
+                  <span className="font-semibold">6-Month Compliance Check & Exclusive Offer</span>
+                </div>
+              </motion.div>
+
+              <motion.h1 variants={fadeUp} className="text-3xl md:text-4xl xl:text-[44px] font-extrabold text-white leading-[1.1] tracking-[-0.02em] mb-5" data-testid="hero-headline">
+                What can you prove you&rsquo;ve done to proactively manage{" "}
+                <span className="text-teal-300">psychosocial safety risk?</span>
+              </motion.h1>
+
+              <motion.p variants={fadeUp} className="text-base md:text-lg text-white/60 leading-relaxed mb-4">
+                Victoria&rsquo;s Psychosocial Safety Regulations commenced on 1 December 2025 — with no transitional provisions. Half a year later, the question every leader must answer: are you meeting your obligations, or are you exposed?
+              </motion.p>
+
+              <motion.p variants={fadeUp} className="text-base md:text-lg font-semibold text-teal-300/90 leading-relaxed mb-8">
+                2 weeks and we can go from hiding to thriving.
+              </motion.p>
+
+              <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                <button onClick={() => scrollTo("offer")} className="bg-gradient-to-r from-teal-600 to-teal-500 text-white px-8 py-4 rounded-lg text-[15px] font-extrabold shadow-[0_4px_20px_rgba(10,126,140,0.3)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(10,126,140,0.4)] transition-all border-none cursor-pointer" data-testid="btn-hero-offer">
+                  Get Your Compliance Assessment <ArrowRight className="inline w-4 h-4 ml-1" />
+                </button>
+                <button onClick={() => scrollTo("event-recap")} className="text-white/60 hover:text-white transition-colors text-sm font-semibold cursor-pointer bg-transparent border-none" data-testid="btn-hero-recap">
+                  See Event Recap ↓
+                </button>
+              </motion.div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, x: 30 }}
+              animate={{ opacity: 1, scale: 1, x: 0 }}
+              transition={{ duration: 0.7, delay: 0.3, ease: "easeOut" }}
+              className="hidden lg:block"
+            >
+              <div className="relative">
+                <div className="absolute -inset-3 bg-gradient-to-br from-teal-500/20 to-purple-500/10 rounded-2xl blur-xl" />
+                <img
+                  src="/assets/event-room-photo.png"
+                  alt="Everperform Sustainable Performance Event — November 2025"
+                  className="relative rounded-2xl shadow-2xl w-full object-cover border border-white/10"
+                />
               </div>
             </motion.div>
-
-            <motion.div variants={fadeUp} className="flex flex-wrap justify-center gap-3 mb-7">
-              <div className="flex items-center gap-2 bg-amber-500/15 border border-amber-500/30 rounded-lg px-4 py-2 text-[13px] text-amber-300">
-                <span>📋</span>
-                <span className="font-semibold">6-Month Compliance Check & Exclusive Offer</span>
-              </div>
-            </motion.div>
-
-            <motion.h1 variants={fadeUp} className="text-3xl md:text-4xl xl:text-[52px] font-extrabold text-white leading-[1.1] tracking-[-0.02em] mb-5" data-testid="hero-headline">
-              6 months on.<br />
-              <span className="text-teal-300">How compliant is your business?</span>
-            </motion.h1>
-
-            <motion.p variants={fadeUp} className="text-base md:text-lg text-white/60 max-w-3xl mx-auto leading-relaxed mb-8">
-              Victoria&rsquo;s Psychosocial Safety Regulations commenced on 1 December 2025 — with no transitional provisions. Half a year later, the question every leader must answer: are you meeting your obligations, or are you exposed?
-            </motion.p>
-
-            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <button onClick={() => scrollTo("offer")} className="bg-gradient-to-r from-teal-600 to-teal-500 text-white px-8 py-4 rounded-lg text-[15px] font-extrabold shadow-[0_4px_20px_rgba(10,126,140,0.3)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(10,126,140,0.4)] transition-all border-none cursor-pointer" data-testid="btn-hero-offer">
-                Get Your Compliance Assessment <ArrowRight className="inline w-4 h-4 ml-1" />
-              </button>
-              <button onClick={() => scrollTo("event-recap")} className="text-white/60 hover:text-white transition-colors text-sm font-semibold cursor-pointer bg-transparent border-none" data-testid="btn-hero-recap">
-                See Event Recap ↓
-              </button>
-            </motion.div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
