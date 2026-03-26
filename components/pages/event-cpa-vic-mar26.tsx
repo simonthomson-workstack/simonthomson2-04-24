@@ -563,7 +563,7 @@ export default function EventCpaVicMar26() {
                 icon: "⚖️",
                 stats: [
                   { value: "3.6×", label: "depression rate vs general population" },
-                  { value: "$58,615", label: "median cost per mental health claim" },
+                  { value: "$502,000", label: "average total cost per mental health claim" },
                 ],
                 points: [
                   "Billable hour pressure and psychosocial risk",
