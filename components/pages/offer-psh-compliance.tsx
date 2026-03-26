@@ -276,7 +276,7 @@ export default function OfferPSHCompliance() {
                 Got compliance proof for{" "}
                 <span className="text-blue-300">psychosocial safety risks?</span>
                 <br />
-                <span className="text-xl md:text-2xl xl:text-[28px] font-semibold text-white/80 whitespace-nowrap">We can help in as little as 2&nbsp;weeks.</span>
+                <span className="text-xl md:text-2xl xl:text-[28px] font-semibold text-white/80 whitespace-nowrap">We can help in as little as <span className="inline-block bg-gradient-to-r from-white via-blue-300 to-white bg-[length:200%_100%] bg-clip-text text-transparent animate-[shimmer_3s_ease-in-out_infinite]">2&nbsp;weeks</span>.</span>
               </motion.h1>
 
               <motion.p variants={fadeUp} className="text-base md:text-lg text-white/60 leading-relaxed mb-4">
