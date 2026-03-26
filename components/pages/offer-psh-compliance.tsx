@@ -569,8 +569,7 @@ export default function OfferPSHCompliance() {
           </div>
 
           <AnimatePresence mode="wait">
-            {selectedHazard !== null && (() => {
-              const h = hazards.find(hz => hz.num === selectedHazard)!;
+            {selectedHazard !== null && hazards.filter(hz => hz.num === selectedHazard).map(h => {
               const Icon = h.icon;
               return (
                 <motion.div
@@ -610,7 +609,7 @@ export default function OfferPSHCompliance() {
                   </div>
                 </motion.div>
               );
-            })()}
+            })}
           </AnimatePresence>
 
         </div>
