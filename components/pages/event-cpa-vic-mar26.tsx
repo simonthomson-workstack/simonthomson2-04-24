@@ -206,9 +206,12 @@ export default function EventCpaVicMar26() {
 
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-12 lg:gap-16 items-center relative z-10">
           <motion.div initial="hidden" animate="visible" variants={stagger}>
-            <motion.div variants={fadeUp} className="flex items-center gap-2.5 mb-5">
-              <span className="w-5 h-px bg-teal-500/50" />
-              <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-teal-400">CPA Australia Victorian Division</span>
+            <motion.div variants={fadeUp} className="mb-5">
+              <img src={cpaLogo} alt="CPA Australia" className="h-10 object-contain mb-4" />
+              <div className="flex items-center gap-2.5">
+                <span className="w-5 h-px bg-teal-500/50" />
+                <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-teal-400">CPA Australia Victorian Division</span>
+              </div>
             </motion.div>
 
             <motion.div variants={fadeUp} className="flex flex-wrap gap-3 mb-7">
