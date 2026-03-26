@@ -10,6 +10,49 @@ export async function POST(request: NextRequest) {
     const validatedData = insertCpaEventLeadSchema.parse(body);
     const lead = await storage.createCpaEventLead(validatedData);
 
+    const portalId = process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID;
+    const formGuid = process.env.NEXT_PUBLIC_HUBSPOT_FORM_GUID;
+
+    if (portalId && formGuid) {
+      const nameParts = validatedData.fullName.trim().split(/\s+/);
+      const firstName = nameParts[0] || "";
+      const lastName = nameParts.slice(1).join(" ") || "";
+      const interestList = validatedData.primaryInterest.join(", ");
+
+      const hubspotFields = [
+        { name: "firstname", value: firstName },
+        { name: "lastname", value: lastName },
+        { name: "email", value: validatedData.email },
+        { name: "company", value: validatedData.organisation },
+        { name: "jobtitle", value: validatedData.roleTitle || "" },
+        { name: "message", value: `[CPA Event] Interest: ${interestList}. Team size: ${validatedData.teamSize}. Discount: ${validatedData.claimDiscount ? "Yes" : "No"}. ${validatedData.message || ""}`.trim() },
+        { name: "enquiry_type", value: "contact_enquiry" },
+      ];
+
+      const hubspotUrl = `https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${formGuid}`;
+
+      try {
+        const hsRes = await fetch(hubspotUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            fields: hubspotFields,
+            context: {
+              pageUri: request.headers.get("referer") || "https://everperform.com/events/CPA-Vic-MAR26",
+              pageName: "CPA Vic MAR26 Event Lead",
+            },
+          }),
+        });
+
+        if (!hsRes.ok) {
+          const hsBody = await hsRes.text();
+          console.error("HubSpot submission failed:", hsRes.status, hsBody);
+        }
+      } catch (hsErr) {
+        console.error("HubSpot submission error:", hsErr);
+      }
+    }
+
     if (canSendEmail()) {
       try {
         const transporter = createEmailTransporter();

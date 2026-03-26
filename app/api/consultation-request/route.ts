@@ -35,6 +35,44 @@ export async function POST(request: NextRequest) {
     timestamps.push(now);
     consultationRateLimit.set(ip, timestamps);
 
+    const portalId = process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID;
+    const formGuid = process.env.NEXT_PUBLIC_HUBSPOT_FORM_GUID;
+
+    if (portalId && formGuid) {
+      const hubspotFields = [
+        { name: "firstname", value: data.firstName },
+        { name: "lastname", value: data.lastName },
+        { name: "email", value: data.email },
+        { name: "company", value: data.organisation },
+        { name: "jobtitle", value: data.role },
+        { name: "message", value: `[${data.focusArea}] ${data.message || ""}`.trim() },
+        { name: "enquiry_type", value: "partner_enquiry" },
+      ];
+
+      const hubspotUrl = `https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${formGuid}`;
+
+      try {
+        const hsRes = await fetch(hubspotUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            fields: hubspotFields,
+            context: {
+              pageUri: request.headers.get("referer") || "https://everperform.com/partners/gphr",
+              pageName: `Consultation Request — ${data.source || "Partner page"}`,
+            },
+          }),
+        });
+
+        if (!hsRes.ok) {
+          const hsBody = await hsRes.text();
+          console.error("HubSpot submission failed:", hsRes.status, hsBody);
+        }
+      } catch (hsErr) {
+        console.error("HubSpot submission error:", hsErr);
+      }
+    }
+
     if (canSendEmail()) {
       try {
         const transporter = createEmailTransporter();
