@@ -250,9 +250,9 @@ export default function OfferPSHCompliance() {
       <Navigation />
 
       {/* HERO */}
-      <section className="relative overflow-hidden px-6 md:px-12 py-20 md:py-28" style={{ background: "linear-gradient(140deg, #0A1628 0%, #0F2B46 40%, #1A3A5A 70%, #0F2B46 100%)" }}>
-        <div className="absolute -top-[20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,rgba(10,126,140,0.15)_0%,transparent_70%)] pointer-events-none" />
-        <div className="absolute bottom-[-30%] left-[30%] w-[800px] h-[800px] rounded-full bg-[radial-gradient(circle,rgba(91,58,153,0.2)_0%,transparent_70%)] pointer-events-none" />
+      <section className="relative overflow-hidden px-6 md:px-12 py-20 md:py-28" style={{ background: "linear-gradient(140deg, #1E1444 0%, #261952 40%, #2B1D63 70%, #261952 100%)" }}>
+        <div className="absolute -top-[20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,rgba(59,91,219,0.15)_0%,transparent_70%)] pointer-events-none" />
+        <div className="absolute bottom-[-30%] left-[30%] w-[800px] h-[800px] rounded-full bg-[radial-gradient(circle,rgba(67,97,238,0.12)_0%,transparent_70%)] pointer-events-none" />
 
         <div className="max-w-6xl mx-auto relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
@@ -260,9 +260,9 @@ export default function OfferPSHCompliance() {
               <motion.div variants={fadeUp} className="mb-5">
                 <img src={logoIcon} alt="Everperform" className="h-10 w-10 mx-auto lg:mx-0 mb-4" />
                 <div className="flex items-center justify-center lg:justify-start gap-2.5">
-                  <span className="w-5 h-px bg-teal-500/50" />
-                  <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-teal-400">Sustainable Performance Event — November 2025</span>
-                  <span className="w-5 h-px bg-teal-500/50" />
+                  <span className="w-5 h-px bg-blue-500/50" />
+                  <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-blue-400">Sustainable Performance Event — November 2025</span>
+                  <span className="w-5 h-px bg-blue-500/50" />
                 </div>
               </motion.div>
 
@@ -275,19 +275,19 @@ export default function OfferPSHCompliance() {
 
               <motion.h1 variants={fadeUp} className="text-3xl md:text-4xl xl:text-[44px] font-extrabold text-white leading-[1.1] tracking-[-0.02em] mb-5" data-testid="hero-headline">
                 What can you prove you&rsquo;ve done to proactively manage{" "}
-                <span className="text-teal-300">psychosocial safety risk?</span>
+                <span className="text-blue-300">psychosocial safety risk?</span>
               </motion.h1>
 
               <motion.p variants={fadeUp} className="text-base md:text-lg text-white/60 leading-relaxed mb-4">
                 Victoria&rsquo;s Psychosocial Safety Regulations commenced on 1 December 2025 — with no transitional provisions. Half a year later, the question every leader must answer: are you meeting your obligations, or are you exposed?
               </motion.p>
 
-              <motion.p variants={fadeUp} className="text-base md:text-lg font-semibold text-teal-300/90 leading-relaxed mb-8">
+              <motion.p variants={fadeUp} className="text-base md:text-lg font-semibold text-blue-300/90 leading-relaxed mb-8">
                 2 weeks and we can go from hiding to thriving.
               </motion.p>
 
               <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                <button onClick={() => scrollTo("offer")} className="bg-gradient-to-r from-teal-600 to-teal-500 text-white px-8 py-4 rounded-lg text-[15px] font-extrabold shadow-[0_4px_20px_rgba(10,126,140,0.3)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(10,126,140,0.4)] transition-all border-none cursor-pointer" data-testid="btn-hero-offer">
+                <button onClick={() => scrollTo("offer")} className="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-8 py-4 rounded-lg text-[15px] font-extrabold shadow-[0_4px_20px_rgba(59,91,219,0.3)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(59,91,219,0.4)] transition-all border-none cursor-pointer" data-testid="btn-hero-offer">
                   Get Your Compliance Assessment <ArrowRight className="inline w-4 h-4 ml-1" />
                 </button>
                 <button onClick={() => scrollTo("event-recap")} className="text-white/60 hover:text-white transition-colors text-sm font-semibold cursor-pointer bg-transparent border-none" data-testid="btn-hero-recap">
@@ -303,7 +303,7 @@ export default function OfferPSHCompliance() {
               className="hidden lg:block"
             >
               <div className="relative">
-                <div className="absolute -inset-3 bg-gradient-to-br from-teal-500/20 to-purple-500/10 rounded-2xl blur-xl" />
+                <div className="absolute -inset-3 bg-gradient-to-br from-blue-500/20 to-purple-500/10 rounded-2xl blur-xl" />
                 <img
                   src="/assets/event-room-photo.png"
                   alt="Everperform Sustainable Performance Event — November 2025"
@@ -316,9 +316,9 @@ export default function OfferPSHCompliance() {
       </section>
 
       {/* LATEST STATS */}
-      <section className="bg-gray-950 px-6 md:px-12 py-14">
+      <section className="px-6 md:px-12 py-14" style={{ background: "#1E1444" }}>
         <div className="max-w-6xl mx-auto">
-          <p className="text-xs font-semibold tracking-[0.12em] uppercase text-teal-500 text-center mb-8">The Latest Data — Updated March 2026</p>
+          <p className="text-xs font-semibold tracking-[0.12em] uppercase text-blue-500 text-center mb-8">The Latest Data — Updated March 2026</p>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {latestStats.map((stat, i) => (
               <motion.div
@@ -329,7 +329,7 @@ export default function OfferPSHCompliance() {
                 transition={{ duration: 0.5, delay: i * 0.08 }}
                 className="text-center p-4"
               >
-                <p className="text-2xl md:text-3xl font-extrabold text-teal-300 mb-2" data-testid={`stat-value-${i}`}>{stat.value}</p>
+                <p className="text-2xl md:text-3xl font-extrabold text-blue-300 mb-2" data-testid={`stat-value-${i}`}>{stat.value}</p>
                 <p className="text-[11px] text-white/70 leading-relaxed mb-1">{stat.label}</p>
                 <p className="text-[10px] text-white/30 italic">{stat.source}</p>
               </motion.div>
@@ -342,7 +342,7 @@ export default function OfferPSHCompliance() {
       <section id="event-recap" className="bg-white px-6 md:px-12 py-16 md:py-20">
         <div className="max-w-5xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
-            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-teal-700 mb-3">Event Recap — 26 November 2025</motion.p>
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-blue-700 mb-3">Event Recap — 26 November 2025</motion.p>
             <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-gray-950 tracking-tight leading-[1.15] mb-3">
               Sustainable Performance: Achieving business growth in the context of new Victorian psychosocial safety laws
             </motion.h2>
@@ -367,7 +367,7 @@ export default function OfferPSHCompliance() {
                 className="bg-gray-50 border border-gray-200 rounded-2xl p-6"
                 data-testid={`theme-card-${i}`}
               >
-                <div className="w-10 h-10 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center mb-3">
+                <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-3">
                   <theme.icon className="w-5 h-5" />
                 </div>
                 <h3 className="text-[15px] font-extrabold text-gray-950 mb-2">{theme.title}</h3>
@@ -376,16 +376,16 @@ export default function OfferPSHCompliance() {
             ))}
           </div>
 
-          <div className="bg-teal-50 border border-teal-200 rounded-2xl p-8 mb-12">
+          <div className="bg-blue-50 border border-blue-200 rounded-2xl p-8 mb-12">
             <p className="text-lg font-extrabold text-gray-950 mb-2 text-center">&ldquo;The goal is not perfection, but progress.&rdquo;</p>
-            <p className="text-sm text-teal-700 text-center font-semibold">Shehan Peiris MAPS, Howden</p>
+            <p className="text-sm text-blue-700 text-center font-semibold">Shehan Peiris MAPS, Howden</p>
             <p className="text-[13px] text-gray-600 text-center mt-3 max-w-2xl mx-auto leading-relaxed">
               Starting the journey toward better psychosocial safety is more important than having all the answers immediately. Organisations that view this as an opportunity to genuinely improve how work gets done — rather than just a compliance burden — will see the greatest benefits.
             </p>
           </div>
 
           {/* SPEAKERS */}
-          <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-xs font-semibold tracking-[0.12em] uppercase text-teal-700 mb-4">Our Speakers & Panelists</motion.p>
+          <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-xs font-semibold tracking-[0.12em] uppercase text-blue-700 mb-4">Our Speakers & Panelists</motion.p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {speakers.map((speaker, i) => (
               <motion.div
@@ -399,7 +399,7 @@ export default function OfferPSHCompliance() {
               >
                 <img src={speaker.photo} alt={speaker.name} className="w-24 h-24 object-cover object-center rounded-full mx-auto mb-3 border-2 border-gray-100" />
                 <h4 className="text-sm font-extrabold text-gray-950">{speaker.name}</h4>
-                <p className="text-[11px] text-teal-600 font-semibold mb-1">{speaker.title}</p>
+                <p className="text-[11px] text-blue-600 font-semibold mb-1">{speaker.title}</p>
                 <p className="text-[10px] text-gray-400 font-semibold uppercase tracking-wide mb-2">{speaker.role}</p>
                 <p className="text-[11px] text-gray-500 leading-relaxed">{speaker.bio}</p>
               </motion.div>
@@ -412,7 +412,7 @@ export default function OfferPSHCompliance() {
       <section className="bg-gray-50 px-6 md:px-12 py-16 md:py-20">
         <div className="max-w-5xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
-            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-teal-700 mb-3">Summary of Insights</motion.p>
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-blue-700 mb-3">Summary of Insights</motion.p>
             <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-gray-950 tracking-tight leading-[1.15] mb-8">What we learned and shared has gone from 'need to know' to 'need to act'</motion.h2>
           </motion.div>
 
@@ -421,9 +421,9 @@ export default function OfferPSHCompliance() {
               {
                 icon: ShieldCheck,
                 title: "Compliance & Safety",
-                color: "text-teal-600",
-                bg: "bg-teal-100",
-                borderColor: "border-t-teal-500",
+                color: "text-blue-600",
+                bg: "bg-blue-100",
+                borderColor: "border-t-blue-500",
                 points: [
                   "Compliance is an opportunity, not just an obligation",
                   "Assign clear ownership — accountability is required under legislation",
@@ -474,7 +474,7 @@ export default function OfferPSHCompliance() {
                 <ul className="list-none p-0 m-0 flex flex-col gap-3">
                   {pillar.points.map((point, j) => (
                     <li key={j} className="flex items-start gap-2.5 text-[13px] text-gray-600 leading-relaxed">
-                      <CheckCircle className="w-4 h-4 mt-0.5 flex-shrink-0 text-teal-500" />
+                      <CheckCircle className="w-4 h-4 mt-0.5 flex-shrink-0 text-blue-500" />
                       {point}
                     </li>
                   ))}
@@ -485,7 +485,7 @@ export default function OfferPSHCompliance() {
 
           <div className="bg-white border border-gray-200 rounded-2xl p-8 mt-8 text-center">
             <p className="text-lg font-extrabold text-gray-950 mb-2">&ldquo;We built our organisation on feedback and trust. We listen and act, and our people perform.&rdquo;</p>
-            <p className="text-sm text-teal-700 font-semibold">Kate Mannix, CEO — AFS & Associates</p>
+            <p className="text-sm text-blue-700 font-semibold">Kate Mannix, CEO — AFS & Associates</p>
           </div>
         </div>
       </section>
@@ -494,7 +494,7 @@ export default function OfferPSHCompliance() {
       <section className="bg-white px-6 md:px-12 py-16 md:py-20">
         <div className="max-w-5xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
-            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-teal-700 mb-3">Psychosocial Safety Assessment</motion.p>
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-blue-700 mb-3">Psychosocial Safety Assessment</motion.p>
             <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-gray-950 tracking-tight leading-[1.15] mb-3">The 17 Psychosocial Hazards Your Business Must Address</motion.h2>
             <motion.p variants={fadeUp} className="text-base text-gray-500 leading-relaxed max-w-2xl mx-auto">
               Victorian regulations require organisations to identify, assess, and control all 17 psychosocial hazards. How many has your business addressed?
@@ -509,7 +509,7 @@ export default function OfferPSHCompliance() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.03 }}
-                className="bg-gray-50 border border-gray-200 rounded-xl p-3 text-center hover:border-teal-300 hover:shadow-md transition-all"
+                className="bg-gray-50 border border-gray-200 rounded-xl p-3 text-center hover:border-blue-300 hover:shadow-md transition-all"
                 data-testid={`hazard-${hazard.num}`}
               >
                 <div className={`w-8 h-8 rounded-lg ${hazard.bg} ${hazard.color} flex items-center justify-center mx-auto mb-2`}>
@@ -521,7 +521,7 @@ export default function OfferPSHCompliance() {
           </div>
 
           <div className="text-center mt-8">
-            <button onClick={() => scrollTo("contact")} className="bg-gradient-to-r from-teal-600 to-teal-500 text-white px-8 py-4 rounded-lg text-[15px] font-extrabold shadow-[0_4px_20px_rgba(10,126,140,0.3)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(10,126,140,0.4)] transition-all border-none cursor-pointer" data-testid="btn-get-assessment">
+            <button onClick={() => scrollTo("contact")} className="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-8 py-4 rounded-lg text-[15px] font-extrabold shadow-[0_4px_20px_rgba(59,91,219,0.3)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(59,91,219,0.4)] transition-all border-none cursor-pointer" data-testid="btn-get-assessment">
               Get Your Free Compliance Assessment <ArrowRight className="inline w-4 h-4 ml-1" />
             </button>
           </div>
@@ -529,10 +529,10 @@ export default function OfferPSHCompliance() {
       </section>
 
       {/* AUTHORITY CAROUSEL */}
-      <section className="bg-gray-950 px-6 md:px-12 py-16 md:py-20">
+      <section className="px-6 md:px-12 py-16 md:py-20" style={{ background: "#1E1444" }}>
         <div className="max-w-4xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
-            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-teal-500 mb-3">Regulatory Landscape</motion.p>
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-blue-500 mb-3">Regulatory Landscape</motion.p>
             <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-white tracking-tight leading-[1.15] mb-3">Growing Requirements From Industry Authorities</motion.h2>
             <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed max-w-2xl mx-auto">
               Regulators, insurers, and governance bodies are rapidly increasing expectations around proactive psychosocial risk management.
@@ -549,7 +549,7 @@ export default function OfferPSHCompliance() {
               className="bg-white/[0.06] border border-white/15 rounded-2xl p-8 md:p-10"
             >
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center">
                   <Scale className="w-5 h-5" />
                 </div>
                 <h3 className="text-lg font-extrabold text-white">{authorities[carouselIdx].name}</h3>
@@ -558,7 +558,7 @@ export default function OfferPSHCompliance() {
               <div className="bg-amber-500/10 border border-amber-500/20 rounded-lg px-4 py-3 mb-4">
                 <p className="text-[13px] text-amber-300 font-semibold">{authorities[carouselIdx].highlight}</p>
               </div>
-              <a href={authorities[carouselIdx].link} target="_blank" rel="noopener noreferrer" className="text-sm text-teal-400 font-semibold hover:text-teal-300 transition-colors no-underline" data-testid={`link-authority-${carouselIdx}`}>
+              <a href={authorities[carouselIdx].link} target="_blank" rel="noopener noreferrer" className="text-sm text-blue-400 font-semibold hover:text-blue-300 transition-colors no-underline" data-testid={`link-authority-${carouselIdx}`}>
                 Learn More →
               </a>
             </motion.div>
@@ -573,7 +573,7 @@ export default function OfferPSHCompliance() {
                     key={i}
                     onClick={() => setCarouselIdx(i)}
                     aria-label={`Go to ${auth.name}`}
-                    className={`w-2 h-2 rounded-full transition-all cursor-pointer border-none ${i === carouselIdx ? "bg-teal-400 w-6" : "bg-white/20 hover:bg-white/40"}`}
+                    className={`w-2 h-2 rounded-full transition-all cursor-pointer border-none ${i === carouselIdx ? "bg-blue-400 w-6" : "bg-white/20 hover:bg-white/40"}`}
                     data-testid={`carousel-dot-${i}`}
                   />
                 ))}
@@ -590,7 +590,7 @@ export default function OfferPSHCompliance() {
       <section className="bg-white px-6 md:px-12 py-16 md:py-20">
         <div className="max-w-5xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
-            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-teal-700 mb-3">The Business Case</motion.p>
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-blue-700 mb-3">The Business Case</motion.p>
             <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-gray-950 tracking-tight leading-[1.15] mb-3">Wellbeing Drives Performance. The Data Proves It.</motion.h2>
             <motion.p variants={fadeUp} className="text-base text-gray-500 leading-relaxed max-w-3xl mb-10">
               Organisations that prioritise psychosocial safety, wellbeing, and better manager-employee relationships don&rsquo;t just reduce risk — they unlock significant performance uplifts. Here&rsquo;s what the research shows.
@@ -608,22 +608,22 @@ export default function OfferPSHCompliance() {
                 className="bg-gray-50 border border-gray-200 rounded-2xl p-6 text-center"
                 data-testid={`perf-stat-${i}`}
               >
-                <p className="text-2xl md:text-3xl font-extrabold text-teal-600 mb-2">{stat.value}</p>
+                <p className="text-2xl md:text-3xl font-extrabold text-blue-600 mb-2">{stat.value}</p>
                 <p className="text-[12px] text-gray-700 leading-snug mb-2">{stat.label}</p>
                 <p className="text-[10px] text-gray-400 italic">{stat.source}</p>
               </motion.div>
             ))}
           </div>
 
-          <div className="bg-teal-50 border border-teal-200 rounded-2xl p-8 text-center">
+          <div className="bg-blue-50 border border-blue-200 rounded-2xl p-8 text-center">
             <p className="text-lg font-extrabold text-gray-950 mb-2">&ldquo;The data shows, organisations who prioritise wellbeing and connection for their people, are also rewarded with significantly increased performance.&rdquo;</p>
-            <p className="text-sm text-teal-700 font-semibold">Tom Boyd, Head of Performance — Everperform</p>
+            <p className="text-sm text-blue-700 font-semibold">Tom Boyd, Head of Performance — Everperform</p>
           </div>
         </div>
       </section>
 
       {/* SPECIAL OFFER */}
-      <section id="offer" className="relative px-6 md:px-12 py-16 md:py-20 overflow-hidden" style={{ background: "linear-gradient(135deg, #0F2B46 0%, #1A3A5A 50%, #0F2B46 100%)" }}>
+      <section id="offer" className="relative px-6 md:px-12 py-16 md:py-20 overflow-hidden" style={{ background: "linear-gradient(135deg, #1E1444 0%, #261952 50%, #1E1444 100%)" }}>
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500" />
         <div className="max-w-6xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-12">
@@ -674,19 +674,19 @@ export default function OfferPSHCompliance() {
             >
               <h3 className="text-lg font-extrabold text-white mb-1">Everperform Pro</h3>
               <div className="flex items-baseline gap-3 mb-5">
-                <span className="text-3xl font-extrabold text-teal-300">${PRO_DISCOUNT_PRICE.toFixed(2)}</span>
+                <span className="text-3xl font-extrabold text-blue-300">${PRO_DISCOUNT_PRICE.toFixed(2)}</span>
                 <span className="text-white/40 line-through text-lg">${PRO_PRICE}</span>
                 <span className="text-[12px] text-white/50">per user / month</span>
               </div>
               <ul className="list-none p-0 m-0 flex flex-col gap-2.5 mb-5">
                 {proFeatures.map(f => (
                   <li key={f} className="flex items-start gap-2.5 text-[12px] text-white/75 leading-relaxed">
-                    <span className="text-teal-400 mt-0.5 flex-shrink-0">{f.startsWith("Everything") ? "★" : "✓"}</span>{f}
+                    <span className="text-blue-400 mt-0.5 flex-shrink-0">{f.startsWith("Everything") ? "★" : "✓"}</span>{f}
                   </li>
                 ))}
               </ul>
-              <div className="bg-teal-500/10 border border-teal-500/20 rounded-lg px-4 py-3">
-                <p className="text-[12px] text-teal-300 font-semibold">20-person team = $5,400/year</p>
+              <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg px-4 py-3">
+                <p className="text-[12px] text-blue-300 font-semibold">20-person team = $5,400/year</p>
                 <p className="text-[11px] text-white/50">Save $1,800 in the first year</p>
               </div>
             </motion.div>
@@ -737,7 +737,7 @@ export default function OfferPSHCompliance() {
       <section className="bg-white px-6 md:px-12 py-16 md:py-20">
         <div className="max-w-4xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
-            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-teal-700 mb-3">What Now?</motion.p>
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-blue-700 mb-3">What Now?</motion.p>
             <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-gray-950 tracking-tight leading-[1.15] mb-3">Recommended Action Plan</motion.h2>
           </motion.div>
 
@@ -756,7 +756,7 @@ export default function OfferPSHCompliance() {
                 className="flex gap-5 bg-gray-50 border border-gray-200 rounded-2xl p-6"
                 data-testid={`action-step-${i}`}
               >
-                <div className="w-12 h-12 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center flex-shrink-0 text-xl font-extrabold">
+                <div className="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0 text-xl font-extrabold">
                   {step.num}
                 </div>
                 <div>
@@ -773,7 +773,7 @@ export default function OfferPSHCompliance() {
       <section id="contact" className="bg-gray-50 px-6 md:px-12 py-16 md:py-20">
         <div className="max-w-2xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
-            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-teal-700 mb-3">Book a Time</motion.p>
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-blue-700 mb-3">Book a Time</motion.p>
             <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold text-gray-950 tracking-tight leading-[1.15] mb-3">Help Your People Thrive</motion.h2>
             <motion.p variants={fadeUp} className="text-base text-gray-500 leading-relaxed">
               Everperform is on a mission to enable as many organisations as possible to become compliant and proactively manage wellbeing for their people. Book a time to discuss how we can help your team.
@@ -781,8 +781,8 @@ export default function OfferPSHCompliance() {
           </motion.div>
 
           {submitted ? (
-            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-white border border-teal-200 rounded-2xl p-10 text-center">
-              <div className="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-5">
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-white border border-blue-200 rounded-2xl p-10 text-center">
+              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-5">
                 <span className="text-3xl">✓</span>
               </div>
               <h3 className="text-xl font-bold text-gray-950 mb-3">Thank You!</h3>
@@ -807,7 +807,7 @@ export default function OfferPSHCompliance() {
                     required
                     value={formData.fullName}
                     onChange={e => setFormData(p => ({ ...p, fullName: e.target.value }))}
-                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     data-testid="input-full-name"
                   />
                 </div>
@@ -819,7 +819,7 @@ export default function OfferPSHCompliance() {
                     required
                     value={formData.email}
                     onChange={e => setFormData(p => ({ ...p, email: e.target.value }))}
-                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     data-testid="input-email"
                   />
                 </div>
@@ -834,7 +834,7 @@ export default function OfferPSHCompliance() {
                     required
                     value={formData.organisation}
                     onChange={e => setFormData(p => ({ ...p, organisation: e.target.value }))}
-                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     data-testid="input-organisation"
                   />
                 </div>
@@ -845,7 +845,7 @@ export default function OfferPSHCompliance() {
                     type="text"
                     value={formData.roleTitle}
                     onChange={e => setFormData(p => ({ ...p, roleTitle: e.target.value }))}
-                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     data-testid="input-role"
                   />
                 </div>
@@ -858,7 +858,7 @@ export default function OfferPSHCompliance() {
                   required
                   value={formData.teamSize}
                   onChange={e => setFormData(p => ({ ...p, teamSize: e.target.value }))}
-                  className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent bg-white"
+                  className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
                   data-testid="select-team-size"
                 >
                   <option value="">Select team size</option>
@@ -874,7 +874,7 @@ export default function OfferPSHCompliance() {
                   {INTEREST_OPTIONS.map(interest => (
                     <label
                       key={interest}
-                      className={`flex items-center gap-3 border rounded-lg px-4 py-3 cursor-pointer transition-all text-sm ${formData.primaryInterest.includes(interest) ? "border-teal-400 bg-teal-50 text-teal-800" : "border-gray-200 bg-white text-gray-700 hover:border-gray-300"}`}
+                      className={`flex items-center gap-3 border rounded-lg px-4 py-3 cursor-pointer transition-all text-sm ${formData.primaryInterest.includes(interest) ? "border-blue-400 bg-blue-50 text-blue-800" : "border-gray-200 bg-white text-gray-700 hover:border-gray-300"}`}
                       data-testid={`checkbox-interest-${interest.replace(/\s/g, "-").toLowerCase()}`}
                     >
                       <input
@@ -883,7 +883,7 @@ export default function OfferPSHCompliance() {
                         onChange={() => handleInterestToggle(interest)}
                         className="sr-only"
                       />
-                      <div className={`w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0 ${formData.primaryInterest.includes(interest) ? "border-teal-500 bg-teal-500" : "border-gray-300"}`}>
+                      <div className={`w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0 ${formData.primaryInterest.includes(interest) ? "border-blue-500 bg-blue-500" : "border-gray-300"}`}>
                         {formData.primaryInterest.includes(interest) && <span className="text-white text-xs font-bold">✓</span>}
                       </div>
                       {interest}
@@ -900,7 +900,7 @@ export default function OfferPSHCompliance() {
                   onChange={e => setFormData(p => ({ ...p, message: e.target.value }))}
                   placeholder="Any specific challenges or questions about compliance?"
                   rows={3}
-                  className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent resize-vertical"
+                  className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-vertical"
                   data-testid="textarea-message"
                 />
               </div>
@@ -926,7 +926,7 @@ export default function OfferPSHCompliance() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full bg-gradient-to-r from-teal-600 to-teal-500 text-white py-4 rounded-lg text-[15px] font-extrabold shadow-[0_4px_20px_rgba(10,126,140,0.3)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(10,126,140,0.4)] transition-all disabled:opacity-60 disabled:cursor-not-allowed border-none cursor-pointer"
+                className="w-full bg-gradient-to-r from-blue-600 to-blue-500 text-white py-4 rounded-lg text-[15px] font-extrabold shadow-[0_4px_20px_rgba(59,91,219,0.3)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(59,91,219,0.4)] transition-all disabled:opacity-60 disabled:cursor-not-allowed border-none cursor-pointer"
                 data-testid="btn-submit-form"
               >
                 {submitting ? "Submitting..." : "Book a Time — Let's Help Your People Thrive"}
@@ -939,7 +939,7 @@ export default function OfferPSHCompliance() {
       {/* RESOURCES */}
       <section className="bg-white px-6 md:px-12 py-12 border-t border-gray-100">
         <div className="max-w-4xl mx-auto">
-          <p className="text-xs font-semibold tracking-[0.12em] uppercase text-teal-700 mb-6 text-center">Helpful Resources</p>
+          <p className="text-xs font-semibold tracking-[0.12em] uppercase text-blue-700 mb-6 text-center">Helpful Resources</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {[
               { title: "WorkSafe Victoria", desc: "Templates, codes of practice, and guidance on psychosocial hazards", link: "https://www.worksafe.vic.gov.au/psychological-health" },
@@ -947,8 +947,8 @@ export default function OfferPSHCompliance() {
               { title: "Safe Work Australia", desc: "National legislation overview, penalties and infringement categories", link: "https://www.safeworkaustralia.gov.au" },
               { title: "Everperform Platform", desc: "Performance, engagement, and wellbeing data to identify risks early", link: "https://www.everperform.com" },
             ].map((resource, i) => (
-              <a key={i} href={resource.link} target="_blank" rel="noopener noreferrer" className="bg-gray-50 border border-gray-200 rounded-xl p-5 hover:border-teal-300 hover:shadow-md transition-all no-underline group" data-testid={`resource-link-${i}`}>
-                <h4 className="text-sm font-extrabold text-gray-950 group-hover:text-teal-700 transition-colors mb-1">{resource.title}</h4>
+              <a key={i} href={resource.link} target="_blank" rel="noopener noreferrer" className="bg-gray-50 border border-gray-200 rounded-xl p-5 hover:border-blue-300 hover:shadow-md transition-all no-underline group" data-testid={`resource-link-${i}`}>
+                <h4 className="text-sm font-extrabold text-gray-950 group-hover:text-blue-700 transition-colors mb-1">{resource.title}</h4>
                 <p className="text-[12px] text-gray-500 leading-relaxed">{resource.desc}</p>
               </a>
             ))}
@@ -963,14 +963,14 @@ export default function OfferPSHCompliance() {
           <p className="text-[15px] text-gray-600 leading-[1.8] max-w-2xl mx-auto mb-4">
             Everperform tracks wellbeing, engagement and performance in real time — giving the right support to the right person, at the right moment. Our platform combines compliance, insights and automation to solve every company&rsquo;s biggest challenge: safe, sustainable people performance.
           </p>
-          <a href="https://www.everperform.com" target="_blank" rel="noopener noreferrer" className="text-sm text-teal-600 font-semibold hover:text-teal-700 transition-colors" data-testid="link-everperform">
+          <a href="https://www.everperform.com" target="_blank" rel="noopener noreferrer" className="text-sm text-blue-600 font-semibold hover:text-blue-700 transition-colors" data-testid="link-everperform">
             www.everperform.com →
           </a>
         </div>
       </section>
 
       {/* FOOTER */}
-      <footer className="px-6 md:px-12 py-8" style={{ background: "#0A1628" }}>
+      <footer className="px-6 md:px-12 py-8" style={{ background: "#1E1444" }}>
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <img src={logoIcon} alt="Everperform" className="h-6 w-6 opacity-60" />
