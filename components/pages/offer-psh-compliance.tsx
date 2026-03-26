@@ -547,12 +547,15 @@ export default function OfferPSHCompliance() {
                 { icon: ClipboardList, text: "Full 17-hazard assessment" },
                 { icon: Clock, text: "Results in as little as 2 weeks" },
                 { icon: FileText, text: "Compliance-ready report" },
-              ].map((item, i) => (
-                <div key={i} className="flex items-center gap-2 text-white/70 text-sm">
-                  <item.icon className="w-4 h-4 text-blue-400" />
-                  <span>{item.text}</span>
-                </div>
-              ))}
+              ].map((item, i) => {
+                const Icon = item.icon;
+                return (
+                  <div key={i} className="flex items-center gap-2 text-white/70 text-sm">
+                    <Icon className="w-4 h-4 text-blue-400" />
+                    <span>{item.text}</span>
+                  </div>
+                );
+              })}
             </motion.div>
             <motion.div variants={fadeUp} className="flex flex-col items-center gap-3">
               <button
