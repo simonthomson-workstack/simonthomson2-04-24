@@ -546,20 +546,26 @@ export default function OfferPSHCompliance() {
             <motion.p variants={fadeUp} className="text-base md:text-lg text-white/55 leading-relaxed max-w-xl mx-auto mb-4">
               Your obligations are live. The clock is ticking. Everperform can have your PSH baseline assessment completed and your compliance evidence ready — fast.
             </motion.p>
-            <motion.div variants={fadeUp} className="flex flex-wrap justify-center gap-x-8 gap-y-3 mb-8">
+            <motion.div variants={fadeUp} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10 max-w-2xl mx-auto text-left">
               {[
-                { icon: ClipboardList, text: "Full 17-hazard assessment" },
-                { icon: Clock, text: "Results in as little as 2 weeks" },
-                { icon: FileText, text: "Compliance-ready report" },
-              ].map((item, i) => {
-                const Icon = item.icon;
-                return (
-                  <div key={i} className="flex items-center gap-2 text-white/70 text-sm">
-                    <Icon className="w-4 h-4 text-blue-400" />
-                    <span>{item.text}</span>
+                { text: "Full 17-hazard assessment", done: true },
+                { text: "Psychosocial risk register", done: true },
+                { text: "Compliance-ready report", done: true },
+                { text: "Results in as little as 2 weeks", done: true },
+                { text: "Gap analysis & recommendations", done: true },
+                { text: "Board-ready summary", done: false },
+              ].map((item, i) => (
+                <div key={i} className="flex items-start gap-3 bg-white/[0.06] border border-white/10 rounded-xl px-4 py-3">
+                  <div className={`mt-0.5 w-5 h-5 rounded flex items-center justify-center flex-shrink-0 ${item.done ? 'bg-blue-500' : 'border-2 border-white/25'}`}>
+                    {item.done && (
+                      <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    )}
                   </div>
-                );
-              })}
+                  <span className="text-sm text-white/80 leading-snug">{item.text}</span>
+                </div>
+              ))}
             </motion.div>
             <motion.div variants={fadeUp} className="flex flex-col items-center gap-3">
               <button
