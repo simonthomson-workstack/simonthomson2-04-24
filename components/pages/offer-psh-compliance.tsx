@@ -8,6 +8,7 @@ import {
   CheckCircle, ArrowRight, ChevronLeft, ChevronRight,
   Flame, Battery, Lock, LifeBuoy, HelpCircle, RefreshCw,
   ThumbsDown, Wifi, Building, Sword, ShieldAlert, Ban, Swords, Clock,
+  ClipboardList, FileText, Shield,
 } from "lucide-react";
 
 const logoIcon = "/assets/image_1770743595788.png";
@@ -519,11 +520,51 @@ export default function OfferPSHCompliance() {
             ))}
           </div>
 
-          <div className="text-center mt-8">
-            <button onClick={() => scrollTo("contact")} className="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-8 py-4 rounded-lg text-[15px] font-extrabold shadow-[0_4px_20px_rgba(59,91,219,0.3)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(59,91,219,0.4)] transition-all border-none cursor-pointer" data-testid="btn-get-assessment">
-              Get Your Free Compliance Assessment <ArrowRight className="inline w-4 h-4 ml-1" />
-            </button>
-          </div>
+        </div>
+      </section>
+
+      {/* STRONG CTA — LET'S GET COMPLIANT */}
+      <section className="px-6 md:px-12 py-16 md:py-20 relative overflow-hidden" style={{ background: "linear-gradient(135deg, #261952, #1E1444 40%, #2B1D63)" }}>
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500 rounded-full blur-[120px]" />
+          <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-indigo-400 rounded-full blur-[100px]" />
+        </div>
+        <div className="max-w-3xl mx-auto relative z-10">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center">
+            <motion.div variants={fadeUp} className="mb-4">
+              <span className="inline-flex items-center gap-2 bg-blue-500/15 border border-blue-400/25 rounded-full px-4 py-1.5 text-[11px] font-bold tracking-[0.15em] uppercase text-blue-300">
+                <Shield className="w-3.5 h-3.5" /> Psychosocial Safety Compliance
+              </span>
+            </motion.div>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl xl:text-5xl font-extrabold text-white tracking-tight leading-[1.1] mb-4">
+              Let&rsquo;s get compliant!
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base md:text-lg text-white/55 leading-relaxed max-w-xl mx-auto mb-4">
+              Your obligations are live. The clock is ticking. Everperform can have your PSH baseline assessment completed and your compliance evidence ready — fast.
+            </motion.p>
+            <motion.div variants={fadeUp} className="flex flex-wrap justify-center gap-x-8 gap-y-3 mb-8">
+              {[
+                { icon: ClipboardList, text: "Full 17-hazard assessment" },
+                { icon: Clock, text: "Results in as little as 2 weeks" },
+                { icon: FileText, text: "Compliance-ready report" },
+              ].map((item, i) => (
+                <div key={i} className="flex items-center gap-2 text-white/70 text-sm">
+                  <item.icon className="w-4 h-4 text-blue-400" />
+                  <span>{item.text}</span>
+                </div>
+              ))}
+            </motion.div>
+            <motion.div variants={fadeUp} className="flex flex-col items-center gap-3">
+              <button
+                onClick={() => scrollTo("contact")}
+                className="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-10 py-4 rounded-xl text-base font-extrabold shadow-[0_4px_24px_rgba(59,91,219,0.35)] hover:-translate-y-1 hover:shadow-[0_10px_32px_rgba(59,91,219,0.5)] transition-all border-none cursor-pointer flex items-center gap-2"
+                data-testid="btn-get-assessment"
+              >
+                Get Your Free Compliance Assessment <ArrowRight className="w-5 h-5" />
+              </button>
+              <p className="text-[11px] text-white/35">No obligation — we&rsquo;ll walk you through what&rsquo;s involved</p>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
