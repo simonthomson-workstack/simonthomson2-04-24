@@ -60,6 +60,7 @@ Preferred communication style: Simple, everyday language.
 - **EP Score**: Core metric unifying performance, wellbeing, and compliance data.
 - **AI Studio**: No-code platform for custom automation and AI agents.
 - **Product Page Dashboard Section**: Snap-scroll product tour with Dashboard (DashboardHeroGraphic), Heatmap, Pulse, Insights, Inbox, Review, and Performance sections.
+- **PSH Compliance Offer Page**: Post-event offer page at `/offer/psh-compliance-mar26` for the November 2025 "Sustainable Performance" event. Includes event recap, speakers, 17 hazards grid, authority carousel, performance uplift stats, 3-tier pricing (Core $15/Pro $22.50/Pro Plus $26.25 at 25% off), lead capture form. Uses `/api/cpa-event-lead` with `source: "PSH-Compliance-Offer"`. Offer deadline 30 June 2026.
 
 ## External Dependencies
 
