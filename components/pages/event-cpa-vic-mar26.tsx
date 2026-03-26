@@ -600,7 +600,7 @@ export default function EventCpaVicMar26() {
                 <div className="p-6">
                   <div className="grid grid-cols-2 gap-3 mb-5">
                     {industry.stats.map((stat) => (
-                      <div key={stat.label} className="bg-gray-50 rounded-lg p-3 text-center">
+                      <div key={stat.label} className="bg-gray-50 rounded-lg p-3 text-center flex flex-col items-center justify-center min-h-[80px]">
                         <p className="text-lg font-extrabold text-gray-950">{stat.value}</p>
                         <p className="text-[11px] text-gray-500 leading-snug">{stat.label}</p>
                       </div>
