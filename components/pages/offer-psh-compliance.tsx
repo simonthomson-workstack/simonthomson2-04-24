@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Navigation } from "@/components/navigation";
 import {
   ShieldCheck, TrendingUp, Users, Heart, AlertTriangle, Scale,
@@ -80,23 +80,23 @@ const latestStats = [
 ];
 
 const hazards = [
-  { num: 1, title: "High job demands", icon: Flame, color: "text-red-500", bg: "bg-red-50" },
-  { num: 2, title: "Low job demands", icon: Battery, color: "text-slate-500", bg: "bg-slate-50" },
-  { num: 3, title: "Low job control", icon: Lock, color: "text-orange-500", bg: "bg-orange-50" },
-  { num: 4, title: "Poor support", icon: LifeBuoy, color: "text-blue-500", bg: "bg-blue-50" },
-  { num: 5, title: "Lack of role clarity", icon: HelpCircle, color: "text-purple-500", bg: "bg-purple-50" },
-  { num: 6, title: "Poor change management", icon: RefreshCw, color: "text-amber-500", bg: "bg-amber-50" },
-  { num: 7, title: "Low recognition", icon: ThumbsDown, color: "text-rose-500", bg: "bg-rose-50" },
-  { num: 8, title: "Poor organisational justice", icon: Scale, color: "text-indigo-500", bg: "bg-indigo-50" },
-  { num: 9, title: "Traumatic events", icon: AlertTriangle, color: "text-yellow-600", bg: "bg-yellow-50" },
-  { num: 10, title: "Remote or isolated work", icon: Wifi, color: "text-cyan-500", bg: "bg-cyan-50" },
-  { num: 11, title: "Poor physical environment", icon: Building, color: "text-stone-500", bg: "bg-stone-50" },
-  { num: 12, title: "Violence and aggression", icon: Sword, color: "text-red-600", bg: "bg-red-50" },
-  { num: 13, title: "Bullying", icon: ShieldAlert, color: "text-rose-600", bg: "bg-rose-50" },
-  { num: 14, title: "Harassment", icon: Ban, color: "text-fuchsia-500", bg: "bg-fuchsia-50" },
-  { num: 15, title: "Gendered violence", icon: Users, color: "text-pink-500", bg: "bg-pink-50" },
-  { num: 16, title: "Conflict or poor relationships", icon: Swords, color: "text-emerald-600", bg: "bg-emerald-50" },
-  { num: 17, title: "Harmful work scheduling", icon: Clock, color: "text-violet-500", bg: "bg-violet-50" },
+  { num: 1, title: "High job demands", icon: Flame, color: "text-red-500", bg: "bg-red-50", desc: "Unreasonable time pressures, excessive workloads, or emotionally demanding tasks that exceed an employee's capacity. Chronic high demands without adequate recovery lead to burnout, anxiety, and reduced performance.", example: "Consistently working overtime, unrealistic deadlines, high-stakes emotional labour" },
+  { num: 2, title: "Low job demands", icon: Battery, color: "text-slate-500", bg: "bg-slate-50", desc: "Tasks that are monotonous, repetitive, or too simple, leaving employees disengaged. Underutilisation of skills can cause boredom, frustration, and a decline in mental wellbeing.", example: "Repetitive data entry with no variety, being overqualified for tasks assigned" },
+  { num: 3, title: "Low job control", icon: Lock, color: "text-orange-500", bg: "bg-orange-50", desc: "Limited ability to influence how, when, or where work is done. When employees have no say over their schedule, methods, or pace, stress and disengagement increase significantly.", example: "No input on workflow, rigid micromanagement, inability to take breaks" },
+  { num: 4, title: "Poor support", icon: LifeBuoy, color: "text-blue-500", bg: "bg-blue-50", desc: "Inadequate emotional, informational, or practical support from supervisors and colleagues. Employees who feel unsupported are more vulnerable to stress and less likely to seek help.", example: "No regular check-ins, lack of mentoring, no access to EAP or wellbeing resources" },
+  { num: 5, title: "Lack of role clarity", icon: HelpCircle, color: "text-purple-500", bg: "bg-purple-50", desc: "Unclear expectations about responsibilities, authority, or performance standards. Role ambiguity creates anxiety, conflict, and reduced productivity as employees struggle to understand priorities.", example: "Overlapping responsibilities, contradictory instructions from managers, undefined KPIs" },
+  { num: 6, title: "Poor change management", icon: RefreshCw, color: "text-amber-500", bg: "bg-amber-50", desc: "Organisational changes implemented without adequate communication, consultation, or support. Poorly managed change erodes trust, increases uncertainty, and raises psychosocial risk.", example: "Restructures announced without warning, technology changes without training, job insecurity" },
+  { num: 7, title: "Low recognition", icon: ThumbsDown, color: "text-rose-500", bg: "bg-rose-50", desc: "Insufficient acknowledgment of effort, skill, or achievement. When employees feel their contributions go unnoticed, motivation drops and resentment builds, impacting team dynamics.", example: "No feedback on performance, others taking credit, lack of career progression" },
+  { num: 8, title: "Poor organisational justice", icon: Scale, color: "text-indigo-500", bg: "bg-indigo-50", desc: "Perceived unfairness in decisions, processes, or distribution of resources. Inequitable treatment damages trust in leadership and creates a toxic cultural environment.", example: "Favouritism in promotions, inconsistent policy enforcement, opaque decision-making" },
+  { num: 9, title: "Traumatic events", icon: AlertTriangle, color: "text-yellow-600", bg: "bg-yellow-50", desc: "Exposure to or involvement in distressing events such as workplace accidents, aggression, death, or emergency situations. Without proper support, trauma can have lasting psychological effects.", example: "Witnessing a serious injury, exposure to threatening behaviour, first responder roles" },
+  { num: 10, title: "Remote or isolated work", icon: Wifi, color: "text-cyan-500", bg: "bg-cyan-50", desc: "Working alone, in remote locations, or in isolation from colleagues and supervisors. Isolation can amplify stress, delay access to help, and erode social connections critical to wellbeing.", example: "Solo field workers, fly-in fly-out arrangements, permanent work-from-home without team contact" },
+  { num: 11, title: "Poor physical environment", icon: Building, color: "text-stone-500", bg: "bg-stone-50", desc: "Uncomfortable, unsafe, or inadequate physical working conditions. Noise, poor lighting, extreme temperatures, and cramped spaces contribute to both physical and psychological stress.", example: "Open-plan noise, inadequate ventilation, broken equipment, overcrowded workspaces" },
+  { num: 12, title: "Violence and aggression", icon: Sword, color: "text-red-600", bg: "bg-red-50", desc: "Threats, physical assault, or intimidation from clients, customers, or coworkers. Workplaces with exposure to aggression must have robust prevention and response plans.", example: "Customer abuse in retail, threatening behaviour, physical confrontation" },
+  { num: 13, title: "Bullying", icon: ShieldAlert, color: "text-rose-600", bg: "bg-rose-50", desc: "Repeated unreasonable behaviour directed at an employee that creates a risk to health and safety. Bullying can be overt or subtle and has severe impacts on mental health.", example: "Public humiliation, deliberate exclusion, sabotaging someone's work, spreading rumours" },
+  { num: 14, title: "Harassment", icon: Ban, color: "text-fuchsia-500", bg: "bg-fuchsia-50", desc: "Unwelcome conduct that offends, humiliates, or intimidates based on protected attributes such as gender, race, or disability. Harassment creates hostile work environments and legal liability.", example: "Inappropriate comments, unwanted advances, offensive jokes, discriminatory behaviour" },
+  { num: 15, title: "Gendered violence", icon: Users, color: "text-pink-500", bg: "bg-pink-50", desc: "Violence, harassment, or coercive behaviour linked to gender norms and power imbalances. This includes sexual harassment, domestic violence impacts at work, and gender-based discrimination.", example: "Sexual harassment, coercive control affecting work, gender pay gap frustration" },
+  { num: 16, title: "Conflict or poor relationships", icon: Swords, color: "text-emerald-600", bg: "bg-emerald-50", desc: "Persistent interpersonal tension, unresolved disputes, or toxic team dynamics. Poor workplace relationships are one of the strongest predictors of psychological distress at work.", example: "Ongoing team conflicts, passive-aggressive behaviour, cliques and exclusion" },
+  { num: 17, title: "Harmful work scheduling", icon: Clock, color: "text-violet-500", bg: "bg-violet-50", desc: "Shift patterns, long hours, or unpredictable schedules that disrupt work-life balance and recovery time. Poor scheduling is linked to fatigue, reduced safety, and chronic health issues.", example: "Rotating night shifts, on-call without notice, excessive overtime, no rest days" },
 ];
 
 const authorities = [
@@ -187,6 +187,7 @@ export default function OfferPSHCompliance() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [formError, setFormError] = useState("");
+  const [selectedHazard, setSelectedHazard] = useState<number | null>(null);
   const [carouselIdx, setCarouselIdx] = useState(0);
 
   const handleInterestToggle = (interest: string) => {
@@ -520,23 +521,74 @@ export default function OfferPSHCompliance() {
           </motion.div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-            {hazards.map((hazard, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.03 }}
-                className="bg-gray-50 border border-gray-200 rounded-xl p-3 text-center hover:border-blue-300 hover:shadow-md transition-all"
-                data-testid={`hazard-${hazard.num}`}
-              >
-                <div className={`w-8 h-8 rounded-lg ${hazard.bg} ${hazard.color} flex items-center justify-center mx-auto mb-2`}>
-                  <hazard.icon className="w-4 h-4" />
-                </div>
-                <p className="text-[11px] font-semibold text-gray-800 leading-snug">{hazard.title}</p>
-              </motion.div>
-            ))}
+            {hazards.map((hazard, i) => {
+              const Icon = hazard.icon;
+              const isSelected = selectedHazard === hazard.num;
+              return (
+                <motion.button
+                  key={i}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.03 }}
+                  onClick={() => setSelectedHazard(isSelected ? null : hazard.num)}
+                  className={`relative bg-white border rounded-xl p-3 text-center transition-all duration-200 cursor-pointer ${isSelected ? 'border-blue-400 shadow-lg ring-2 ring-blue-400/30 scale-[1.03]' : 'border-gray-200 hover:border-blue-300 hover:shadow-md'}`}
+                  data-testid={`hazard-${hazard.num}`}
+                >
+                  <div className={`w-8 h-8 rounded-lg ${hazard.bg} ${hazard.color} flex items-center justify-center mx-auto mb-2`}>
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <p className="text-[11px] font-semibold text-gray-800 leading-snug">{hazard.title}</p>
+                  {isSelected && <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-b border-r border-blue-400 rotate-45" />}
+                </motion.button>
+              );
+            })}
           </div>
+
+          <AnimatePresence mode="wait">
+            {selectedHazard !== null && (() => {
+              const h = hazards.find(hz => hz.num === selectedHazard)!;
+              const Icon = h.icon;
+              return (
+                <motion.div
+                  key={h.num}
+                  initial={{ opacity: 0, y: -8, height: 0 }}
+                  animate={{ opacity: 1, y: 0, height: "auto" }}
+                  exit={{ opacity: 0, y: -8, height: 0 }}
+                  transition={{ duration: 0.25 }}
+                  className="mt-6 overflow-hidden"
+                >
+                  <div className="bg-white border border-blue-200 rounded-2xl p-6 md:p-8 shadow-lg">
+                    <div className="flex items-start gap-4 md:gap-6">
+                      <div className={`w-14 h-14 rounded-xl ${h.bg} ${h.color} flex items-center justify-center flex-shrink-0`}>
+                        <Icon className="w-7 h-7" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start justify-between gap-4 mb-3">
+                          <div>
+                            <span className="text-[10px] font-bold tracking-widest uppercase text-blue-600 mb-1 block">Hazard {h.num} of 17</span>
+                            <h3 className="text-lg md:text-xl font-extrabold text-gray-950">{h.title}</h3>
+                          </div>
+                          <button
+                            onClick={() => setSelectedHazard(null)}
+                            className="text-gray-400 hover:text-gray-600 transition-colors p-1 flex-shrink-0"
+                            data-testid="hazard-detail-close"
+                          >
+                            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                          </button>
+                        </div>
+                        <p className="text-sm text-gray-600 leading-relaxed mb-4">{h.desc}</p>
+                        <div className="bg-gray-50 border border-gray-100 rounded-xl px-4 py-3">
+                          <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">Common examples</p>
+                          <p className="text-sm text-gray-700 leading-relaxed">{h.example}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })()}
+          </AnimatePresence>
 
         </div>
       </section>
