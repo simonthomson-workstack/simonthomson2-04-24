@@ -273,8 +273,10 @@ export default function OfferPSHCompliance() {
               </motion.div>
 
               <motion.h1 variants={fadeUp} className="text-3xl md:text-4xl xl:text-[44px] font-extrabold text-white leading-[1.1] tracking-[-0.02em] mb-5" data-testid="hero-headline">
-                What can you prove you&rsquo;ve done to proactively manage{" "}
-                <span className="text-blue-300">psychosocial safety risk?</span>
+                Got compliance proof for{" "}
+                <span className="text-blue-300">psychosocial safety risks?</span>
+                <br />
+                We can help in as little as 2&nbsp;weeks.
               </motion.h1>
 
               <motion.p variants={fadeUp} className="text-base md:text-lg text-white/60 leading-relaxed mb-4">
