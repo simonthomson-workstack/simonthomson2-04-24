@@ -1011,13 +1011,6 @@ function PulseWalkthroughSection() {
           </span>
         </div>
 
-        <div className="bg-muted/50 border border-border/40 rounded-xl p-4">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Step {activeScreen + 1} of {pulseScreens.length}</span>
-            <span className="text-xs font-bold text-foreground">{pulseScreens[activeScreen].step}</span>
-          </div>
-          <p className="text-sm text-muted-foreground leading-relaxed">{pulseScreens[activeScreen].caption}</p>
-        </div>
       </div>
 
       <div className="order-1 lg:order-2 flex flex-col items-center" data-testid="pulse-phone-carousel">
