@@ -1021,17 +1021,17 @@ function PulseWalkthroughSection() {
       </div>
 
       <div className="order-1 lg:order-2 flex flex-col items-center" data-testid="pulse-phone-carousel">
-        <div className="relative w-[240px] md:w-[280px]">
-          <AnimatePresence mode="wait">
+        <div className="relative w-[240px] md:w-[280px] aspect-[9/19.5]">
+          <AnimatePresence initial={false}>
             <motion.img
               key={activeScreen}
               src={pulseScreens[activeScreen].src}
               alt={pulseScreens[activeScreen].caption}
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -30 }}
-              transition={{ duration: 0.25 }}
-              className="w-full rounded-[2rem] shadow-2xl"
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 1.03 }}
+              transition={{ duration: 0.35, ease: "easeInOut" }}
+              className="absolute inset-0 w-full h-full object-cover rounded-[2rem] shadow-2xl"
               data-testid={`pulse-screen-${activeScreen}`}
             />
           </AnimatePresence>
