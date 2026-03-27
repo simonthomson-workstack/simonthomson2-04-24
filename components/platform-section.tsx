@@ -19,7 +19,7 @@ import {
   PieChart,
 } from "lucide-react";
 import Link from "next/link";
-const pillarPerformanceImg = "/assets/pillar-performance.jpg";
+const pillarPerformanceImg = "/assets/image_1770694391913.png";
 const pillarWellbeingImg = "/assets/pillar-wellbeing.webp";
 const pillarComplianceImg = "/assets/pillar-compliance.webp";
 const pillarAiImg = "/assets/pillar-ai.webp";
