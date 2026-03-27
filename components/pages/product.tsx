@@ -436,7 +436,7 @@ export default function Product() {
       {/* Sticky Progress Bar */}
       <div className="fixed top-16 left-0 right-0 z-40 glass-nav border-b border-border" data-testid="product-progress-bar">
         <div className="max-w-5xl mx-auto px-4 md:px-6">
-          <div className="flex items-center gap-1 md:gap-2 py-2.5 overflow-x-auto scrollbar-hide">
+          <div className="flex items-center gap-0.5 py-2.5">
             {sections.map((section, index) => {
               const isActive = activeSection === index;
               const isPast = activeSection > index;
@@ -444,11 +444,11 @@ export default function Product() {
                 <button
                   key={section.id}
                   onClick={() => scrollToSection(index)}
-                  className="flex items-center gap-1.5 md:gap-2 flex-shrink-0 group"
+                  className="flex items-center gap-0.5 group min-w-0"
                   data-testid={`progress-step-${section.id}`}
                 >
                   <div
-                    className={`flex items-center gap-1.5 px-2.5 md:px-3.5 py-1.5 md:py-2 rounded-full text-xs md:text-sm font-medium transition-all duration-300 ${
+                    className={`flex items-center gap-1 px-2 py-1.5 rounded-full text-[11px] font-medium transition-all duration-300 whitespace-nowrap ${
                       isActive
                         ? `${section.accentBg} ${section.accentColor} ${section.accentBorder} border`
                         : isPast
@@ -456,11 +456,11 @@ export default function Product() {
                           : "text-muted-foreground/50 bg-transparent"
                     }`}
                   >
-                    <section.icon className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">{section.label}</span>
+                    <section.icon className="h-3 w-3 flex-shrink-0" />
+                    <span className="hidden md:inline">{section.label}</span>
                   </div>
                   {index < sections.length - 1 && (
-                    <ChevronRight className={`h-3 w-3 flex-shrink-0 ${isPast ? "text-muted-foreground/50" : "text-border"}`} />
+                    <ChevronRight className={`h-2.5 w-2.5 flex-shrink-0 ${isPast ? "text-muted-foreground/50" : "text-border"}`} />
                   )}
                 </button>
               );
