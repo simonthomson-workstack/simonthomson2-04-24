@@ -95,7 +95,7 @@ const sections = [
   },
   {
     id: "pulse",
-    label: "Pulse",
+    label: "Pulse Report",
     icon: HeartPulse,
     layout: "text-right" as const,
     accentColor: "text-primary",
