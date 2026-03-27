@@ -985,7 +985,8 @@ function PulseWalkthroughSection() {
   const prev = () => setActiveScreen((p) => Math.max(p - 1, 0));
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center py-8">
+    <div className="bg-card border border-border/60 rounded-3xl p-8 md:p-10 shadow-sm">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
       <div className="order-2 lg:order-1">
         <Badge variant="secondary" className="mb-4" data-testid="badge-pulse-walkthrough">
           <HeartPulse className="w-3.5 h-3.5 mr-1.5" /> Pulse
@@ -1057,6 +1058,7 @@ function PulseWalkthroughSection() {
             <ChevronRight className="w-4 h-4 text-muted-foreground" />
           </button>
         </div>
+      </div>
       </div>
     </div>
   );
