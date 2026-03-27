@@ -25,6 +25,8 @@ import {
   Maximize2,
   X,
   LayoutDashboard,
+  Smartphone,
+  MessageCircle,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
@@ -92,6 +94,29 @@ const sections = [
     backgroundVideo: videoTopLeft,
     demoVideo: demoHeatmap,
     demoPath: "/demo?view=reports/heatmap",
+  },
+  {
+    id: "pulse-experience",
+    label: "Pulse",
+    icon: Smartphone,
+    layout: "pulse-experience" as const,
+    accentColor: "text-primary",
+    accentBg: "bg-primary/10",
+    accentBorder: "border-primary/20",
+    dotColor: "bg-primary",
+    gradientLight: "from-primary/15 via-primary/8 to-transparent",
+    gradientDark: "from-primary/12 via-primary/5 to-transparent",
+    title: "Quick, unobtrusive check-ins that surface what matters",
+    description:
+      "Pulses are designed to be lightweight and conversational — taking just 2–3 minutes on any device. They surface subtle signals in wellbeing, engagement, and sentiment, bringing awareness to changes before they become problems.",
+    bullets: [
+      "Designed to be unobtrusive — fits into any workday",
+      "Surfaces subtle shifts in wellbeing and sentiment",
+      "Works on any device — phone, tablet, or desktop",
+      "Builds rich longitudinal data over time",
+    ],
+    mediaLabel: "Interactive: Pulse Experience",
+    mediaDescription: "Experience completing a pulse survey on iPhone",
   },
   {
     id: "pulse",
@@ -267,6 +292,102 @@ const orgMetrics = [
   { left: "Sick Leave Days", right: "Compliance Score", trend: "+5%", positive: true, icon: Users },
 ];
 
+const pulseScreens = [
+  {
+    type: "welcome" as const,
+    title: "James Smith, it's time to complete your pulse",
+    subtitle: "These questions have been specifically designed to improve your awareness. Over time they will build insights to help you improve as you progress.",
+    step: 1,
+    total: 11,
+  },
+  {
+    type: "likert" as const,
+    question: "I feel the effort I am putting in is having an impact this year",
+    selected: 3,
+    comment: "Starting to get momentum - still bouncing from task to task t",
+    step: 2,
+    total: 11,
+  },
+  {
+    type: "likert" as const,
+    question: "I have clear personal goals and I am on track to achieve them",
+    selected: 2,
+    comment: "On some areas yes - others are a work in progress (eg mark",
+    step: 3,
+    total: 11,
+  },
+  {
+    type: "freetext" as const,
+    question: "The proudest achievement I have had recently is...",
+    answer: "Getting a raft of proposals out and getting the website and partner sites looking good",
+    step: 4,
+    total: 11,
+  },
+  {
+    type: "likert" as const,
+    question: "I have great relationships with the clients I am working with now",
+    selected: 3,
+    comment: "I need more direct personal activities rather than sitting alon",
+    step: 5,
+    total: 11,
+  },
+  {
+    type: "likert" as const,
+    question: "It is clear what is expected of me in my role",
+    selected: 3,
+    comment: "",
+    step: 7,
+    total: 11,
+  },
+  {
+    type: "likert" as const,
+    question: "I have received valuable feedback from someone recently",
+    selected: 4,
+    comment: "Always clear feedback from Matt. Learning a lot working on t",
+    step: 8,
+    total: 11,
+  },
+  {
+    type: "likert" as const,
+    question: "I am feeling good and energised",
+    selected: 3,
+    comment: "Yes - energy is up. Sleep isn't great though",
+    step: 9,
+    total: 11,
+  },
+  {
+    type: "likert" as const,
+    question: "My current workload is manageable",
+    selected: 3,
+    comment: "Yes - but there is endless discretionary important work to do",
+    step: 10,
+    total: 11,
+  },
+  {
+    type: "likert" as const,
+    question: "I have a good work life balance right now",
+    selected: 2,
+    comment: "I could definitely do better in this regard.",
+    step: 11,
+    total: 11,
+  },
+  {
+    type: "complete" as const,
+    title: "Thanks, your pulse has been submitted",
+    subtitle: "You may close this window.",
+    step: 11,
+    total: 11,
+  },
+];
+
+const likertOptions = [
+  { label: "Strongly Disagree", emoji: "😣", color: "text-gray-400", selectedBg: "bg-gray-100 dark:bg-gray-800" },
+  { label: "Disagree", emoji: "😕", color: "text-gray-400", selectedBg: "bg-gray-100 dark:bg-gray-800" },
+  { label: "Neutral", emoji: "😐", color: "text-blue-500", selectedBg: "bg-blue-50 dark:bg-blue-950" },
+  { label: "Agree", emoji: "😊", color: "text-green-500", selectedBg: "bg-green-50 dark:bg-green-950" },
+  { label: "Strongly Agree", emoji: "😄", color: "text-green-600", selectedBg: "bg-green-50 dark:bg-green-950" },
+];
+
 export default function Product() {
   const [activeSection, setActiveSection] = useState(0);
   const [expandedVideoSectionId, setExpandedVideoSectionId] = useState<string | null>(null);
@@ -368,6 +489,8 @@ export default function Product() {
                 <PerformanceSection section={section} />
               ) : section.layout === "dashboard" ? (
                 <DashboardProductSection section={section} />
+              ) : section.layout === "pulse-experience" ? (
+                <PulseExperienceSection section={section} />
               ) : (
                 <StandardSection
                   section={section}
@@ -923,6 +1046,241 @@ function PerformanceSection({ section }: { section: (typeof sections)[number] })
               <span className="text-[10px] text-muted-foreground">Live data</span>
             </div>
           </div>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+function PulseExperienceSection({ section }: { section: (typeof sections)[0] }) {
+  const [currentScreen, setCurrentScreen] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+
+  useEffect(() => {
+    if (!isAutoPlaying) return;
+    const timer = setInterval(() => {
+      setDirection(1);
+      setCurrentScreen(prev => (prev + 1) % pulseScreens.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [isAutoPlaying]);
+
+  const goTo = (idx: number) => {
+    setIsAutoPlaying(false);
+    setDirection(idx > currentScreen ? 1 : -1);
+    setCurrentScreen(idx);
+  };
+
+  const goNext = () => {
+    setIsAutoPlaying(false);
+    setDirection(1);
+    setCurrentScreen(prev => (prev + 1) % pulseScreens.length);
+  };
+
+  const goPrev = () => {
+    setIsAutoPlaying(false);
+    setDirection(-1);
+    setCurrentScreen(prev => (prev - 1 + pulseScreens.length) % pulseScreens.length);
+  };
+
+  const screen = pulseScreens[currentScreen];
+
+  const slideVariants = {
+    enter: (dir: number) => ({ x: dir > 0 ? 300 : -300, opacity: 0 }),
+    center: { x: 0, opacity: 1 },
+    exit: (dir: number) => ({ x: dir > 0 ? -300 : 300, opacity: 0 }),
+  };
+
+  return (
+    <div className="flex flex-col lg:flex-row gap-6 lg:gap-12 items-center h-full py-8 lg:py-12" data-testid="section-pulse-experience-content">
+      <motion.div
+        initial={{ opacity: 0, x: -30 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.6 }}
+        className="lg:w-[38%] flex-shrink-0"
+      >
+        <div className="space-y-4">
+          <Card className="p-5 md:p-6 backdrop-blur-sm bg-card/80">
+            <div className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-background/90 backdrop-blur-sm ${section.accentBorder} border-2 mb-4 shadow-sm`}>
+              <Smartphone className={`h-4 w-4 ${section.accentColor}`} />
+              <span className={`text-sm font-semibold ${section.accentColor}`}>{section.label}</span>
+            </div>
+
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2 leading-[1.1]" data-testid="text-pulse-experience-title">
+              {section.title}
+            </h2>
+
+            <p className="text-sm text-muted-foreground leading-relaxed" data-testid="text-pulse-experience-description">
+              {section.description}
+            </p>
+          </Card>
+
+          <Card className="p-5 md:p-6 backdrop-blur-sm bg-card/80">
+            <ul className="space-y-2.5" data-testid="list-pulse-experience-bullets">
+              {section.bullets.map((bullet, i) => (
+                <motion.li
+                  key={i}
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.3, delay: 0.1 * i }}
+                  className="flex items-start gap-2.5"
+                >
+                  <div className={`mt-1.5 w-1.5 h-1.5 rounded-full ${section.dotColor} flex-shrink-0`} />
+                  <span className="text-sm text-foreground/70">{bullet}</span>
+                </motion.li>
+              ))}
+            </ul>
+          </Card>
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, x: 30 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.6, delay: 0.15 }}
+        className="flex-1 flex items-center justify-center"
+      >
+        <div className="relative w-[280px] md:w-[300px]" data-testid="pulse-iphone-mockup">
+          <img
+            src="/assets/iphone-hand.jpg"
+            alt="Hand holding iPhone"
+            className="w-full h-auto relative z-10 pointer-events-none select-none"
+          />
+          <div
+            className="absolute z-20 overflow-hidden bg-white dark:bg-gray-950"
+            style={{
+              top: "5.5%",
+              left: "13%",
+              width: "74%",
+              height: "80%",
+              borderRadius: "6%",
+            }}
+          >
+            <AnimatePresence mode="wait" custom={direction}>
+              <motion.div
+                key={currentScreen}
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.35, ease: "easeInOut" }}
+                className="absolute inset-0 flex flex-col"
+              >
+                <div className="flex items-center justify-between px-3 py-2 border-b border-gray-100 dark:border-gray-800 flex-shrink-0">
+                  <div className="flex items-center gap-1.5">
+                    <div className="w-5 h-5 rounded-full bg-[#635BFF]/10 flex items-center justify-center">
+                      <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#635BFF" strokeWidth="2"/><path d="M12 6v12" stroke="#635BFF" strokeWidth="2" strokeLinecap="round"/></svg>
+                    </div>
+                    <span className="text-[8px] font-semibold text-[#635BFF] tracking-wide uppercase">Everperform</span>
+                  </div>
+                  <span className="text-[7px] text-gray-400">go.everperform.com</span>
+                </div>
+
+                <div className="flex-1 overflow-hidden px-3 py-2 flex flex-col">
+                  {screen.type === "welcome" && (
+                    <div className="flex-1 flex flex-col items-center justify-center text-center px-2">
+                      <div className="w-12 h-12 rounded-full bg-[#635BFF]/10 flex items-center justify-center mb-3">
+                        <MessageCircle className="w-6 h-6 text-[#635BFF]" />
+                      </div>
+                      <p className="text-[11px] font-bold text-gray-900 dark:text-gray-100 mb-2 leading-tight">{screen.title}</p>
+                      <p className="text-[8px] text-gray-500 leading-relaxed">{screen.subtitle}</p>
+                    </div>
+                  )}
+
+                  {screen.type === "likert" && (
+                    <div className="flex-1 flex flex-col">
+                      <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-2.5 mb-2">
+                        <p className="text-[10px] font-bold text-gray-900 dark:text-gray-100 leading-tight text-center">{screen.question}</p>
+                      </div>
+                      <div className="flex flex-col gap-1.5 flex-1">
+                        {likertOptions.map((opt, oi) => {
+                          const isSelected = screen.selected === oi;
+                          return (
+                            <div key={oi} className={`flex items-center gap-2 px-2 py-1.5 rounded-lg transition-all ${isSelected ? opt.selectedBg + ' ring-1 ring-[#635BFF]/30' : ''}`}>
+                              <span className={`text-sm ${isSelected ? '' : 'grayscale opacity-50'}`}>{opt.emoji}</span>
+                              <span className={`text-[9px] font-medium ${isSelected ? 'text-gray-900 dark:text-gray-100' : 'text-gray-500'}`}>{opt.label}</span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                      {screen.comment && (
+                        <div className="mt-1.5 px-2 py-1.5 bg-gray-50 dark:bg-gray-900 rounded text-[8px] text-gray-500 italic truncate border border-gray-100 dark:border-gray-800">
+                          {screen.comment}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {screen.type === "freetext" && (
+                    <div className="flex-1 flex flex-col">
+                      <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-2.5 mb-3">
+                        <p className="text-[10px] font-bold text-gray-900 dark:text-gray-100 leading-tight text-center">{screen.question}</p>
+                      </div>
+                      <div className="flex-1 bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/50 dark:border-amber-800/30 rounded-lg p-2.5">
+                        <p className="text-[9px] text-gray-700 dark:text-gray-300 leading-relaxed">{screen.answer}</p>
+                      </div>
+                    </div>
+                  )}
+
+                  {screen.type === "complete" && (
+                    <div className="flex-1 flex flex-col items-center justify-center text-center px-2">
+                      <div className="w-12 h-12 rounded-full bg-[#635BFF]/10 flex items-center justify-center mb-3">
+                        <svg className="w-6 h-6 text-[#635BFF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                      </div>
+                      <p className="text-[11px] font-bold text-gray-900 dark:text-gray-100 mb-2 leading-tight">{screen.title}</p>
+                      <p className="text-[8px] text-gray-500">{screen.subtitle}</p>
+                      <div className="mt-3 px-4 py-1.5 border border-gray-200 dark:border-gray-700 rounded-full">
+                        <span className="text-[8px] font-semibold text-gray-700 dark:text-gray-300">Go to Everperform</span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex items-center justify-between px-3 py-2 border-t border-gray-100 dark:border-gray-800 flex-shrink-0">
+                  {screen.type !== "welcome" && screen.type !== "complete" ? (
+                    <>
+                      <span className="text-[8px] text-gray-400 font-medium">← Back</span>
+                      <span className="text-[8px] text-gray-400">{screen.step} / {screen.total}</span>
+                      <span className="text-[8px] font-bold text-white bg-[#635BFF] rounded-full px-3 py-1">
+                        {screen.step === screen.total ? "Submit" : "Next →"}
+                      </span>
+                    </>
+                  ) : screen.type === "welcome" ? (
+                    <>
+                      <span />
+                      <span className="text-[8px] text-gray-400">{screen.step} / {screen.total}</span>
+                      <span className="text-[8px] font-bold text-white bg-[#635BFF] rounded-full px-3 py-1">Next →</span>
+                    </>
+                  ) : (
+                    <span className="text-[8px] text-gray-400 mx-auto">Pulse complete</span>
+                  )}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1 z-30">
+            {pulseScreens.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => goTo(i)}
+                className={`rounded-full transition-all ${currentScreen === i ? 'w-4 h-1.5 bg-[#635BFF]' : 'w-1.5 h-1.5 bg-gray-300 dark:bg-gray-600 hover:bg-gray-400'}`}
+                data-testid={`pulse-dot-${i}`}
+              />
+            ))}
+          </div>
+
+          <button onClick={goPrev} className="absolute left-[-36px] top-1/2 -translate-y-1/2 z-30 w-7 h-7 rounded-full bg-background/80 backdrop-blur border border-border shadow flex items-center justify-center hover:bg-background transition-colors" data-testid="pulse-prev">
+            <ChevronRight className="w-3.5 h-3.5 text-muted-foreground rotate-180" />
+          </button>
+          <button onClick={goNext} className="absolute right-[-36px] top-1/2 -translate-y-1/2 z-30 w-7 h-7 rounded-full bg-background/80 backdrop-blur border border-border shadow flex items-center justify-center hover:bg-background transition-colors" data-testid="pulse-next">
+            <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />
+          </button>
         </div>
       </motion.div>
     </div>
