@@ -99,6 +99,26 @@ const sections = [
     demoPath: "/demo?view=reports/heatmap",
   },
   {
+    id: "pulse-experience",
+    label: "Pulse",
+    icon: Smartphone,
+    layout: "pulse-walkthrough" as const,
+    accentColor: "text-primary",
+    accentBg: "bg-primary/10",
+    accentBorder: "border-primary/20",
+    dotColor: "bg-primary",
+    gradientLight: "from-primary/20 via-primary/10 to-transparent",
+    gradientDark: "from-primary/15 via-primary/5 to-transparent",
+    title: "Quick, meaningful check-ins from any device",
+    description: "Pulse surveys typically take just 1\u20133 minutes depending on the theme. Designed to cover many different topics \u2014 or a mixture.",
+    bullets: [],
+    mediaLabel: "",
+    mediaDescription: "",
+    backgroundVideo: "",
+    demoVideo: "",
+    demoPath: "",
+  },
+  {
     id: "pulse",
     label: "Pulse Report",
     icon: HeartPulse,
@@ -123,26 +143,6 @@ const sections = [
     backgroundVideo: videoTopRight,
     demoVideo: demoPulses,
     demoPath: "/demo?view=reports/pulses",
-  },
-  {
-    id: "pulse-experience",
-    label: "Pulse",
-    icon: Smartphone,
-    layout: "pulse-walkthrough" as const,
-    accentColor: "text-primary",
-    accentBg: "bg-primary/10",
-    accentBorder: "border-primary/20",
-    dotColor: "bg-primary",
-    gradientLight: "from-primary/20 via-primary/10 to-transparent",
-    gradientDark: "from-primary/15 via-primary/5 to-transparent",
-    title: "Quick, meaningful check-ins from any device",
-    description: "Pulse surveys typically take just 1\u20133 minutes depending on the theme. Designed to cover many different topics \u2014 or a mixture.",
-    bullets: [],
-    mediaLabel: "",
-    mediaDescription: "",
-    backgroundVideo: "",
-    demoVideo: "",
-    demoPath: "",
   },
   {
     id: "insights",
@@ -340,7 +340,7 @@ export default function Product() {
       {/* Sticky Progress Bar */}
       <div className="fixed top-16 left-0 right-0 z-40 glass-nav border-b border-border" data-testid="product-progress-bar">
         <div className="max-w-5xl mx-auto px-4 md:px-6">
-          <div className="flex items-center gap-1 md:gap-2 py-2.5 overflow-x-auto scrollbar-hide">
+          <div className="flex items-center gap-0.5 md:gap-1 py-2 justify-center flex-wrap">
             {sections.map((section, index) => {
               const isActive = activeSection === index;
               const isPast = activeSection > index;
@@ -348,11 +348,11 @@ export default function Product() {
                 <button
                   key={section.id}
                   onClick={() => scrollToSection(index)}
-                  className="flex items-center gap-1.5 md:gap-2 flex-shrink-0 group"
+                  className="flex items-center gap-0.5 md:gap-1 group"
                   data-testid={`progress-step-${section.id}`}
                 >
                   <div
-                    className={`flex items-center gap-1.5 px-2.5 md:px-3.5 py-1.5 md:py-2 rounded-full text-xs md:text-sm font-medium transition-all duration-300 ${
+                    className={`flex items-center gap-1 px-2 md:px-2.5 py-1 md:py-1.5 rounded-full text-[11px] md:text-xs font-medium transition-all duration-300 whitespace-nowrap ${
                       isActive
                         ? `${section.accentBg} ${section.accentColor} ${section.accentBorder} border`
                         : isPast
@@ -360,11 +360,11 @@ export default function Product() {
                           : "text-muted-foreground/50 bg-transparent"
                     }`}
                   >
-                    <section.icon className="h-3.5 w-3.5" />
+                    <section.icon className="h-3 w-3" />
                     <span className="hidden sm:inline">{section.label}</span>
                   </div>
                   {index < sections.length - 1 && (
-                    <ChevronRight className={`h-3 w-3 flex-shrink-0 ${isPast ? "text-muted-foreground/50" : "text-border"}`} />
+                    <ChevronRight className={`h-2.5 w-2.5 flex-shrink-0 ${isPast ? "text-muted-foreground/50" : "text-border"}`} />
                   )}
                 </button>
               );
@@ -985,81 +985,103 @@ function PulseWalkthroughSection() {
   const prev = () => setActiveScreen((p) => Math.max(p - 1, 0));
 
   return (
-    <div className="bg-card border border-border/60 rounded-3xl p-8 md:p-10 shadow-sm">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-      <div className="order-2 lg:order-1">
-        <Badge variant="secondary" className="mb-4" data-testid="badge-pulse-walkthrough">
-          <HeartPulse className="w-3.5 h-3.5 mr-1.5" /> Pulse
-        </Badge>
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3 leading-[1.1]" data-testid="text-pulse-title">
-          Quick, meaningful check-ins from any device
-        </h2>
-        <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-5">
-          Pulse surveys typically take just 1&ndash;3 minutes depending on the theme. They can be designed to cover many different topics, or a mixture. Easily completed on a mobile device, checking-in is accessible no matter where you work.
-        </p>
+    <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 items-center h-full py-8 lg:py-12">
+      <motion.div
+        initial={{ opacity: 0, x: 30 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{ duration: 0.6 }}
+        className="lg:w-[30%] flex-shrink-0 lg:order-2"
+      >
+        <div className="space-y-4">
+          <Card className="p-5 md:p-6 backdrop-blur-sm bg-card/80">
+            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-background/90 backdrop-blur-sm border-primary/20 border-2 mb-4 shadow-sm">
+              <Smartphone className="h-4 w-4 text-primary" />
+              <span className="text-sm font-semibold text-primary">Pulse</span>
+            </div>
 
-        <div className="flex flex-wrap gap-2 mb-6">
-          {pulseThemes.map((theme, i) => {
-            const Icon = theme.icon;
-            return (
-              <span key={i} className="inline-flex items-center gap-1.5 bg-muted border border-border/50 rounded-full px-3 py-1.5 text-xs font-medium text-muted-foreground" data-testid={`pulse-theme-${i}`}>
-                <Icon className="w-3 h-3" /> {theme.label}
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2 leading-[1.1]" data-testid="text-pulse-title">
+              Quick, meaningful check-ins from any device
+            </h2>
+
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Pulse surveys typically take just 1&ndash;3 minutes depending on the theme. They can be designed to cover many different topics, or a mixture. Easily completed on a mobile device, checking-in is accessible no matter where you work.
+            </p>
+          </Card>
+
+          <Card className="p-5 md:p-6 backdrop-blur-sm bg-card/80">
+            <div className="flex flex-wrap gap-2">
+              {pulseThemes.map((theme, i) => {
+                const Icon = theme.icon;
+                return (
+                  <span key={i} className="inline-flex items-center gap-1.5 bg-muted border border-border/50 rounded-full px-3 py-1.5 text-xs font-medium text-muted-foreground" data-testid={`pulse-theme-${i}`}>
+                    <Icon className="w-3 h-3" /> {theme.label}
+                  </span>
+                );
+              })}
+              <span className="inline-flex items-center gap-1.5 bg-muted border border-border/50 rounded-full px-3 py-1.5 text-xs font-medium text-muted-foreground">
+                + many more
               </span>
-            );
-          })}
-          <span className="inline-flex items-center gap-1.5 bg-muted border border-border/50 rounded-full px-3 py-1.5 text-xs font-medium text-muted-foreground">
-            + many more
-          </span>
+            </div>
+          </Card>
         </div>
+      </motion.div>
 
-      </div>
-
-      <div className="order-1 lg:order-2 flex flex-col items-center" data-testid="pulse-phone-carousel">
-        <div className="relative w-[240px] md:w-[280px] h-[340px] md:h-[400px]">
-          <AnimatePresence initial={false}>
-            <motion.img
-              key={activeScreen}
-              src={pulseScreens[activeScreen].src}
-              alt={pulseScreens[activeScreen].caption}
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 1.03 }}
-              transition={{ duration: 0.35, ease: "easeInOut" }}
-              className="absolute inset-0 w-full h-full object-contain rounded-[2rem] drop-shadow-2xl"
-              data-testid={`pulse-screen-${activeScreen}`}
-            />
-          </AnimatePresence>
-        </div>
-        <div className="flex items-center gap-4 mt-5">
-          <button
-            onClick={prev}
-            disabled={activeScreen === 0}
-            className="w-9 h-9 rounded-full bg-muted border border-border/50 flex items-center justify-center disabled:opacity-30 hover:bg-muted/80 transition-colors"
-            data-testid="pulse-prev"
-          >
-            <ChevronLeft className="w-4 h-4 text-muted-foreground" />
-          </button>
-          <div className="flex gap-1.5">
-            {pulseScreens.map((_, i) => (
+      <motion.div
+        initial={{ opacity: 0, x: -30 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.6, delay: 0.15 }}
+        className="lg:order-1 flex-1 min-w-0 flex items-center justify-center"
+      >
+        <div className="relative w-full rounded-xl border border-primary/20 bg-card backdrop-blur-sm overflow-hidden shadow-lg" style={{ aspectRatio: "16 / 10" }}>
+          <div className="absolute inset-0 flex flex-col items-center justify-center p-4" data-testid="pulse-phone-carousel">
+            <div className="relative w-[180px] md:w-[220px] h-[260px] md:h-[320px]">
+              <AnimatePresence initial={false}>
+                <motion.img
+                  key={activeScreen}
+                  src={pulseScreens[activeScreen].src}
+                  alt={pulseScreens[activeScreen].caption}
+                  initial={{ opacity: 0, scale: 0.97 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 1.03 }}
+                  transition={{ duration: 0.35, ease: "easeInOut" }}
+                  className="absolute inset-0 w-full h-full object-contain drop-shadow-2xl"
+                  data-testid={`pulse-screen-${activeScreen}`}
+                />
+              </AnimatePresence>
+            </div>
+            <div className="flex items-center gap-3 mt-4">
               <button
-                key={i}
-                onClick={() => setActiveScreen(i)}
-                className={`w-2 h-2 rounded-full transition-all ${i === activeScreen ? "bg-[hsl(var(--primary))] w-5" : "bg-muted-foreground/25 hover:bg-muted-foreground/40"}`}
-                data-testid={`pulse-dot-${i}`}
-              />
-            ))}
+                onClick={prev}
+                disabled={activeScreen === 0}
+                className="w-8 h-8 rounded-full bg-muted border border-border/50 flex items-center justify-center disabled:opacity-30 hover:bg-muted/80 transition-colors"
+                data-testid="pulse-prev"
+              >
+                <ChevronLeft className="w-4 h-4 text-muted-foreground" />
+              </button>
+              <div className="flex gap-1.5">
+                {pulseScreens.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActiveScreen(i)}
+                    className={`w-2 h-2 rounded-full transition-all ${i === activeScreen ? "bg-[hsl(var(--primary))] w-5" : "bg-muted-foreground/25 hover:bg-muted-foreground/40"}`}
+                    data-testid={`pulse-dot-${i}`}
+                  />
+                ))}
+              </div>
+              <button
+                onClick={next}
+                disabled={activeScreen === pulseScreens.length - 1}
+                className="w-8 h-8 rounded-full bg-muted border border-border/50 flex items-center justify-center disabled:opacity-30 hover:bg-muted/80 transition-colors"
+                data-testid="pulse-next"
+              >
+                <ChevronRight className="w-4 h-4 text-muted-foreground" />
+              </button>
+            </div>
           </div>
-          <button
-            onClick={next}
-            disabled={activeScreen === pulseScreens.length - 1}
-            className="w-9 h-9 rounded-full bg-muted border border-border/50 flex items-center justify-center disabled:opacity-30 hover:bg-muted/80 transition-colors"
-            data-testid="pulse-next"
-          >
-            <ChevronRight className="w-4 h-4 text-muted-foreground" />
-          </button>
         </div>
-      </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
