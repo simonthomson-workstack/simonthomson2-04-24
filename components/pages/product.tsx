@@ -1093,13 +1093,13 @@ function PulseExperienceSection({ section }: { section: (typeof sections)[0] }) 
   };
 
   return (
-    <div className="flex flex-col lg:flex-row gap-6 lg:gap-12 items-stretch h-full py-8 lg:py-12" data-testid="section-pulse-experience-content">
+    <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 items-stretch h-full py-6 lg:py-8" data-testid="section-pulse-experience-content">
       <motion.div
         initial={{ opacity: 0, x: -30 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.6 }}
-        className="lg:w-[38%] flex-shrink-0 flex flex-col"
+        className="lg:w-[40%] flex-shrink-0 flex flex-col"
       >
         <div className="space-y-4 flex-1 flex flex-col">
           <Card className="p-5 md:p-6 backdrop-blur-sm bg-card/80">
@@ -1142,141 +1142,143 @@ function PulseExperienceSection({ section }: { section: (typeof sections)[0] }) 
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.6, delay: 0.15 }}
-        className="flex-1 flex items-center justify-center"
+        className="flex-1 flex items-center justify-center self-stretch"
       >
-        <div className="relative w-[340px] md:w-[380px] lg:w-[420px]" data-testid="pulse-iphone-mockup">
-          <img
-            src="/assets/iphone-hand.jpg"
-            alt="Hand holding iPhone"
-            className="w-full h-auto relative z-10 pointer-events-none select-none"
-          />
-          <div
-            className="absolute z-20 overflow-hidden bg-white dark:bg-gray-950"
-            style={{
-              top: "5.5%",
-              left: "13%",
-              width: "74%",
-              height: "80%",
-              borderRadius: "24px",
-            }}
-          >
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 z-30 bg-black rounded-b-[14px]" style={{ width: "35%", height: "24px" }}>
-              <div className="absolute right-[18%] top-[7px] w-[6px] h-[6px] rounded-full bg-gray-800 ring-1 ring-gray-700" />
-            </div>
+        <div className="relative h-full flex items-center justify-center" data-testid="pulse-iphone-mockup">
+          <div className="relative h-[95%] aspect-[390/844]">
+            <img
+              src="/assets/iphone-hand.jpg"
+              alt="Hand holding iPhone"
+              className="h-full w-full object-contain relative z-10 pointer-events-none select-none"
+            />
+            <div
+              className="absolute z-20 overflow-hidden bg-white dark:bg-gray-950"
+              style={{
+                top: "3.8%",
+                left: "11.5%",
+                width: "77%",
+                height: "82%",
+                borderRadius: "28px",
+              }}
+            >
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 z-30 bg-black rounded-b-[16px]" style={{ width: "36%", height: "28px" }}>
+                <div className="absolute right-[16%] top-[8px] w-[7px] h-[7px] rounded-full bg-[#1a1a2e] ring-[1.5px] ring-gray-700/60" />
+              </div>
 
-            <AnimatePresence mode="wait" custom={direction}>
-              <motion.div
-                key={currentScreen}
-                custom={direction}
-                variants={slideVariants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.35, ease: "easeInOut" }}
-                className="absolute inset-0 flex flex-col"
-              >
-                <div className="flex items-center justify-between px-4 pt-8 pb-2 flex-shrink-0">
-                  <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full bg-[#635BFF]/10 flex items-center justify-center">
-                      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#635BFF" strokeWidth="2"/><path d="M12 6v12" stroke="#635BFF" strokeWidth="2" strokeLinecap="round"/></svg>
+              <AnimatePresence mode="wait" custom={direction}>
+                <motion.div
+                  key={currentScreen}
+                  custom={direction}
+                  variants={slideVariants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  transition={{ duration: 0.35, ease: "easeInOut" }}
+                  className="absolute inset-0 flex flex-col"
+                >
+                  <div className="flex items-center justify-between px-4 pt-9 pb-1.5 flex-shrink-0">
+                    <div className="flex items-center gap-2">
+                      <div className="w-5 h-5 rounded-full bg-[#635BFF]/10 flex items-center justify-center">
+                        <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#635BFF" strokeWidth="2"/><path d="M12 6v12" stroke="#635BFF" strokeWidth="2" strokeLinecap="round"/></svg>
+                      </div>
+                      <span className="text-[9px] font-bold text-[#635BFF] tracking-wider uppercase">Everperform</span>
                     </div>
-                    <span className="text-[10px] font-bold text-[#635BFF] tracking-wider uppercase">Everperform</span>
+                    <span className="text-[8px] text-gray-400">go.everperform.com</span>
                   </div>
-                  <span className="text-[9px] text-gray-400">go.everperform.com</span>
-                </div>
 
-                <div className="flex-1 overflow-hidden px-4 py-2 flex flex-col">
-                  {screen.type === "welcome" && (
-                    <div className="flex-1 flex flex-col items-center justify-center text-center px-3">
-                      <div className="w-14 h-14 rounded-full bg-[#635BFF]/10 flex items-center justify-center mb-4">
-                        <MessageCircle className="w-7 h-7 text-[#635BFF]" />
-                      </div>
-                      <p className="text-[13px] font-bold text-gray-900 dark:text-gray-100 mb-3 leading-snug">{screen.title}</p>
-                      <p className="text-[10px] text-gray-500 leading-relaxed">{screen.subtitle}</p>
-                    </div>
-                  )}
-
-                  {screen.type === "likert" && (
-                    <div className="flex-1 flex flex-col">
-                      <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-3.5 mb-3">
-                        <p className="text-[12px] font-bold text-gray-900 dark:text-gray-100 leading-snug text-center">{screen.question}</p>
-                      </div>
-                      <div className="flex flex-col gap-1 flex-1">
-                        {likertOptions.map((opt, oi) => {
-                          const isSelected = screen.selected === oi;
-                          return (
-                            <div key={oi} className={`flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all ${isSelected ? opt.selectedBg + ' ring-1.5 ring-[#635BFF]/40 shadow-sm' : 'hover:bg-gray-50 dark:hover:bg-gray-900/50'}`}>
-                              <span className={`text-base ${isSelected ? '' : 'grayscale opacity-40'}`}>{opt.emoji}</span>
-                              <span className={`text-[11px] font-medium ${isSelected ? 'text-gray-900 dark:text-gray-100' : 'text-gray-400'}`}>{opt.label}</span>
-                            </div>
-                          );
-                        })}
-                      </div>
-                      <div className="mt-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50/80 dark:bg-gray-900/50 overflow-hidden">
-                        <div className="px-3 py-1.5 border-b border-gray-100 dark:border-gray-800">
-                          <span className="text-[8px] uppercase tracking-wider text-gray-400 font-semibold">Additional comments</span>
+                  <div className="flex-1 overflow-hidden px-3 py-1.5 flex flex-col min-h-0">
+                    {screen.type === "welcome" && (
+                      <div className="flex-1 flex flex-col items-center justify-center text-center px-3">
+                        <div className="w-12 h-12 rounded-full bg-[#635BFF]/10 flex items-center justify-center mb-3">
+                          <MessageCircle className="w-6 h-6 text-[#635BFF]" />
                         </div>
-                        <div className="px-3 py-2 min-h-[28px]">
-                          {screen.comment ? (
-                            <p className="text-[10px] text-gray-600 dark:text-gray-400 italic leading-relaxed">{screen.comment}</p>
-                          ) : (
-                            <p className="text-[10px] text-gray-300 dark:text-gray-600 italic">Type your thoughts here...</p>
-                          )}
+                        <p className="text-[12px] font-bold text-gray-900 dark:text-gray-100 mb-2 leading-snug">{screen.title}</p>
+                        <p className="text-[9px] text-gray-500 leading-relaxed">{screen.subtitle}</p>
+                      </div>
+                    )}
+
+                    {screen.type === "likert" && (
+                      <div className="flex-1 flex flex-col min-h-0">
+                        <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-2.5 mb-2 flex-shrink-0">
+                          <p className="text-[11px] font-bold text-gray-900 dark:text-gray-100 leading-snug text-center">{screen.question}</p>
+                        </div>
+                        <div className="flex flex-col gap-[3px] flex-shrink-0">
+                          {likertOptions.map((opt, oi) => {
+                            const isSelected = screen.selected === oi;
+                            return (
+                              <div key={oi} className={`flex items-center gap-2 px-2.5 py-[6px] rounded-lg transition-all ${isSelected ? opt.selectedBg + ' ring-1 ring-[#635BFF]/30 shadow-sm' : ''}`}>
+                                <span className={`text-[14px] leading-none ${isSelected ? '' : 'grayscale opacity-40'}`}>{opt.emoji}</span>
+                                <span className={`text-[10px] font-medium ${isSelected ? 'text-gray-900 dark:text-gray-100' : 'text-gray-400'}`}>{opt.label}</span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                        <div className="mt-1.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50/80 dark:bg-gray-900/50 overflow-hidden flex-shrink-0">
+                          <div className="px-2.5 py-1 border-b border-gray-100 dark:border-gray-800">
+                            <span className="text-[7px] uppercase tracking-wider text-gray-400 font-semibold">Additional comments</span>
+                          </div>
+                          <div className="px-2.5 py-1.5">
+                            {screen.comment ? (
+                              <p className="text-[9px] text-gray-600 dark:text-gray-400 italic leading-relaxed line-clamp-2">{screen.comment}</p>
+                            ) : (
+                              <p className="text-[9px] text-gray-300 dark:text-gray-600 italic">Type your thoughts here...</p>
+                            )}
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  )}
+                    )}
 
-                  {screen.type === "freetext" && (
-                    <div className="flex-1 flex flex-col">
-                      <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-3.5 mb-3">
-                        <p className="text-[12px] font-bold text-gray-900 dark:text-gray-100 leading-snug text-center">{screen.question}</p>
+                    {screen.type === "freetext" && (
+                      <div className="flex-1 flex flex-col">
+                        <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-2.5 mb-2">
+                          <p className="text-[11px] font-bold text-gray-900 dark:text-gray-100 leading-snug text-center">{screen.question}</p>
+                        </div>
+                        <div className="flex-1 bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/50 dark:border-amber-800/30 rounded-lg p-2.5">
+                          <p className="text-[10px] text-gray-700 dark:text-gray-300 leading-relaxed">{screen.answer}</p>
+                        </div>
                       </div>
-                      <div className="flex-1 bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/50 dark:border-amber-800/30 rounded-xl p-3.5">
-                        <p className="text-[11px] text-gray-700 dark:text-gray-300 leading-relaxed">{screen.answer}</p>
-                      </div>
-                    </div>
-                  )}
+                    )}
 
-                  {screen.type === "complete" && (
-                    <div className="flex-1 flex flex-col items-center justify-center text-center px-3">
-                      <div className="w-14 h-14 rounded-full bg-green-50 dark:bg-green-950/30 flex items-center justify-center mb-4">
-                        <svg className="w-7 h-7 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    {screen.type === "complete" && (
+                      <div className="flex-1 flex flex-col items-center justify-center text-center px-3">
+                        <div className="w-12 h-12 rounded-full bg-green-50 dark:bg-green-950/30 flex items-center justify-center mb-3">
+                          <svg className="w-6 h-6 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                        </div>
+                        <p className="text-[12px] font-bold text-gray-900 dark:text-gray-100 mb-2 leading-snug">{screen.title}</p>
+                        <p className="text-[9px] text-gray-500">{screen.subtitle}</p>
+                        <div className="mt-3 px-4 py-1.5 border border-gray-200 dark:border-gray-700 rounded-full">
+                          <span className="text-[9px] font-semibold text-gray-700 dark:text-gray-300">Go to Everperform</span>
+                        </div>
                       </div>
-                      <p className="text-[13px] font-bold text-gray-900 dark:text-gray-100 mb-3 leading-snug">{screen.title}</p>
-                      <p className="text-[10px] text-gray-500">{screen.subtitle}</p>
-                      <div className="mt-4 px-5 py-2 border border-gray-200 dark:border-gray-700 rounded-full">
-                        <span className="text-[10px] font-semibold text-gray-700 dark:text-gray-300">Go to Everperform</span>
-                      </div>
-                    </div>
-                  )}
-                </div>
+                    )}
+                  </div>
 
-                <div className="flex items-center justify-between px-4 py-2.5 border-t border-gray-100 dark:border-gray-800 flex-shrink-0">
-                  {screen.type !== "welcome" && screen.type !== "complete" ? (
-                    <>
-                      <span className="text-[10px] text-[#635BFF] font-medium cursor-pointer">← Back</span>
-                      <span className="text-[10px] text-gray-400 font-medium">{screen.step} / {screen.total}</span>
-                      <span className="text-[10px] font-bold text-white bg-[#635BFF] rounded-full px-4 py-1.5 shadow-sm cursor-pointer">
-                        {screen.step === screen.total ? "Submit" : "Next →"}
-                      </span>
-                    </>
-                  ) : screen.type === "welcome" ? (
-                    <>
-                      <span />
-                      <span className="text-[10px] text-gray-400 font-medium">{screen.step} / {screen.total}</span>
-                      <span className="text-[10px] font-bold text-white bg-[#635BFF] rounded-full px-4 py-1.5 shadow-sm cursor-pointer">Next →</span>
-                    </>
-                  ) : (
-                    <span className="text-[10px] text-gray-400 mx-auto font-medium">Pulse complete</span>
-                  )}
-                </div>
+                  <div className="flex items-center justify-between px-3 py-2 border-t border-gray-100 dark:border-gray-800 flex-shrink-0">
+                    {screen.type !== "welcome" && screen.type !== "complete" ? (
+                      <>
+                        <span className="text-[9px] text-[#635BFF] font-medium">← Back</span>
+                        <span className="text-[9px] text-gray-400 font-medium">{screen.step} / {screen.total}</span>
+                        <span className="text-[9px] font-bold text-white bg-[#635BFF] rounded-full px-3 py-1 shadow-sm">
+                          {screen.step === screen.total ? "Submit" : "Next →"}
+                        </span>
+                      </>
+                    ) : screen.type === "welcome" ? (
+                      <>
+                        <span />
+                        <span className="text-[9px] text-gray-400 font-medium">{screen.step} / {screen.total}</span>
+                        <span className="text-[9px] font-bold text-white bg-[#635BFF] rounded-full px-3 py-1 shadow-sm">Next →</span>
+                      </>
+                    ) : (
+                      <span className="text-[9px] text-gray-400 mx-auto font-medium">Pulse complete</span>
+                    )}
+                  </div>
 
-                <div className="h-1 flex-shrink-0 flex items-center justify-center pb-1">
-                  <div className="w-24 h-1 rounded-full bg-gray-900/20 dark:bg-gray-100/20" />
-                </div>
-              </motion.div>
-            </AnimatePresence>
+                  <div className="h-[6px] flex-shrink-0 flex items-center justify-center">
+                    <div className="w-20 h-[3px] rounded-full bg-gray-900/20 dark:bg-gray-100/20" />
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
 
           <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-30">
