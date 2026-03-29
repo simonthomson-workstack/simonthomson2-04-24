@@ -1006,144 +1006,6 @@ function StepResults({
         </p>
       </div>
 
-      <Card className="p-6 border-emerald-200 dark:border-emerald-800 bg-gradient-to-br from-emerald-50 to-emerald-50/50 dark:from-emerald-950/20 dark:to-emerald-950/10">
-        {reportSubmitted ? (
-          <div className="text-center py-4">
-            <CheckCircle2 className="h-10 w-10 text-emerald-500 mx-auto mb-3" />
-            <h3 className="text-lg font-bold mb-1">Report sent!</h3>
-            <p className="text-sm text-muted-foreground">
-              Check your inbox at <strong>{reportForm.email}</strong> — your PDF report will arrive shortly.
-            </p>
-          </div>
-        ) : (
-          <div className="space-y-5">
-            <div className="flex items-start gap-3">
-              <div className="rounded-full bg-emerald-500/10 p-2.5 shrink-0">
-                <Mail className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
-              </div>
-              <div>
-                <h3 className="text-lg font-bold">Save a copy of your results</h3>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Get a professionally formatted PDF of your full report — including your score, industry impact data, personal risk profile, and recommended next steps — sent straight to your inbox.
-                </p>
-              </div>
-            </div>
-
-            <div className="grid gap-3 sm:grid-cols-3">
-              <input
-                type="text"
-                value={reportForm.firstName}
-                onChange={(e) => setReportForm((p) => ({ ...p, firstName: e.target.value }))}
-                className="px-3 py-2.5 rounded-lg border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500"
-                placeholder="First name *"
-                data-testid="input-report-firstname"
-              />
-              <input
-                type="text"
-                value={reportForm.lastName}
-                onChange={(e) => setReportForm((p) => ({ ...p, lastName: e.target.value }))}
-                className="px-3 py-2.5 rounded-lg border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500"
-                placeholder="Last name (optional)"
-                data-testid="input-report-lastname"
-              />
-              <input
-                type="email"
-                value={reportForm.email}
-                onChange={(e) => setReportForm((p) => ({ ...p, email: e.target.value }))}
-                className="px-3 py-2.5 rounded-lg border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500"
-                placeholder="Email address *"
-                data-testid="input-report-email"
-              />
-            </div>
-
-            <div className="flex flex-col sm:flex-row sm:items-start gap-4">
-              <div className="flex-1 space-y-2.5">
-                <label className="flex items-start gap-2.5 cursor-pointer" data-testid="checkbox-newsletter">
-                  <input
-                    type="checkbox"
-                    checked={reportForm.newsletter}
-                    onChange={(e) => setReportForm((p) => ({ ...p, newsletter: e.target.checked }))}
-                    className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-emerald-500"
-                  />
-                  <span className="text-sm text-muted-foreground">Keep me updated on psychosocial safety insights</span>
-                </label>
-                <label className="flex items-start gap-2.5 cursor-pointer" data-testid="checkbox-contact">
-                  <input
-                    type="checkbox"
-                    checked={reportForm.contactMe}
-                    onChange={(e) => setReportForm((p) => ({ ...p, contactMe: e.target.checked }))}
-                    className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-emerald-500"
-                  />
-                  <span className="text-sm text-muted-foreground">I&apos;d like someone from the team to reach out — no obligation</span>
-                </label>
-              </div>
-              <Button
-                onClick={onSendReport}
-                disabled={reportSubmitting || !reportForm.email || !reportForm.firstName}
-                className="bg-emerald-500 hover:bg-emerald-600 shrink-0"
-                data-testid="button-send-report"
-              >
-                {reportSubmitting ? (
-                  <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Sending...</>
-                ) : (
-                  <><Download className="mr-2 h-4 w-4" /> Email me my report</>
-                )}
-              </Button>
-            </div>
-
-            {reportForm.contactMe && (
-              <div className="bg-background/60 rounded-lg p-4 space-y-3 border">
-                <p className="text-sm font-semibold">How would you prefer to be contacted?</p>
-                <div className="flex gap-4">
-                  <label className="flex items-center gap-2 cursor-pointer" data-testid="radio-contact-email">
-                    <input
-                      type="radio"
-                      name="contactMethod"
-                      checked={reportForm.contactMethod === "email"}
-                      onChange={() => setReportForm((p) => ({ ...p, contactMethod: "email", contactDetail: p.contactMethod === "email" ? p.contactDetail : p.email }))}
-                      className="accent-emerald-500"
-                    />
-                    <Mail className="h-4 w-4 text-muted-foreground" />
-                    <span className="text-sm">Email</span>
-                  </label>
-                  <label className="flex items-center gap-2 cursor-pointer" data-testid="radio-contact-phone">
-                    <input
-                      type="radio"
-                      name="contactMethod"
-                      checked={reportForm.contactMethod === "phone"}
-                      onChange={() => setReportForm((p) => ({ ...p, contactMethod: "phone", contactDetail: "" }))}
-                      className="accent-emerald-500"
-                    />
-                    <Phone className="h-4 w-4 text-muted-foreground" />
-                    <span className="text-sm">Phone</span>
-                  </label>
-                </div>
-                {reportForm.contactMethod === "phone" && (
-                  <input
-                    type="tel"
-                    value={reportForm.contactDetail}
-                    onChange={(e) => setReportForm((p) => ({ ...p, contactDetail: e.target.value }))}
-                    className="w-full px-3 py-2.5 rounded-lg border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500"
-                    placeholder="Your phone number"
-                    data-testid="input-contact-phone"
-                  />
-                )}
-              </div>
-            )}
-
-            {reportError && (
-              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-3 text-sm text-red-600 dark:text-red-400" data-testid="report-error">
-                {reportError}
-              </div>
-            )}
-
-            <p className="text-xs text-muted-foreground text-center">
-              We respect your privacy. Your details will only be used to send your report and for the preferences you select above.
-            </p>
-          </div>
-        )}
-      </Card>
-
       <Card className="p-6">
         <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
           <TrendingUp className="h-5 w-5 text-[#6B8DD6]" />
@@ -1459,6 +1321,144 @@ function StepResults({
             </div>
           ))}
         </div>
+      </Card>
+
+      <Card className="p-6 border-emerald-200 dark:border-emerald-800 bg-gradient-to-br from-emerald-50 to-emerald-50/50 dark:from-emerald-950/20 dark:to-emerald-950/10">
+        {reportSubmitted ? (
+          <div className="text-center py-4">
+            <CheckCircle2 className="h-10 w-10 text-emerald-500 mx-auto mb-3" />
+            <h3 className="text-lg font-bold mb-1">Report sent!</h3>
+            <p className="text-sm text-muted-foreground">
+              Check your inbox at <strong>{reportForm.email}</strong> — your PDF report will arrive shortly.
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-5">
+            <div className="flex items-start gap-3">
+              <div className="rounded-full bg-emerald-500/10 p-2.5 shrink-0">
+                <Mail className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
+              </div>
+              <div>
+                <h3 className="text-lg font-bold">Save a copy of your results</h3>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Get a professionally formatted PDF of your full report — including your score, industry impact data, personal risk profile, and recommended next steps — sent straight to your inbox.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-3">
+              <input
+                type="text"
+                value={reportForm.firstName}
+                onChange={(e) => setReportForm((p) => ({ ...p, firstName: e.target.value }))}
+                className="px-3 py-2.5 rounded-lg border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500"
+                placeholder="First name *"
+                data-testid="input-report-firstname"
+              />
+              <input
+                type="text"
+                value={reportForm.lastName}
+                onChange={(e) => setReportForm((p) => ({ ...p, lastName: e.target.value }))}
+                className="px-3 py-2.5 rounded-lg border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500"
+                placeholder="Last name (optional)"
+                data-testid="input-report-lastname"
+              />
+              <input
+                type="email"
+                value={reportForm.email}
+                onChange={(e) => setReportForm((p) => ({ ...p, email: e.target.value }))}
+                className="px-3 py-2.5 rounded-lg border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500"
+                placeholder="Email address *"
+                data-testid="input-report-email"
+              />
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-start gap-4">
+              <div className="flex-1 space-y-2.5">
+                <label className="flex items-start gap-2.5 cursor-pointer" data-testid="checkbox-newsletter">
+                  <input
+                    type="checkbox"
+                    checked={reportForm.newsletter}
+                    onChange={(e) => setReportForm((p) => ({ ...p, newsletter: e.target.checked }))}
+                    className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-emerald-500"
+                  />
+                  <span className="text-sm text-muted-foreground">Keep me updated on psychosocial safety insights</span>
+                </label>
+                <label className="flex items-start gap-2.5 cursor-pointer" data-testid="checkbox-contact">
+                  <input
+                    type="checkbox"
+                    checked={reportForm.contactMe}
+                    onChange={(e) => setReportForm((p) => ({ ...p, contactMe: e.target.checked }))}
+                    className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-emerald-500"
+                  />
+                  <span className="text-sm text-muted-foreground">I&apos;d like someone from the team to reach out — no obligation</span>
+                </label>
+              </div>
+              <Button
+                onClick={onSendReport}
+                disabled={reportSubmitting || !reportForm.email || !reportForm.firstName}
+                className="bg-emerald-500 hover:bg-emerald-600 shrink-0"
+                data-testid="button-send-report"
+              >
+                {reportSubmitting ? (
+                  <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Sending...</>
+                ) : (
+                  <><Download className="mr-2 h-4 w-4" /> Email me my report</>
+                )}
+              </Button>
+            </div>
+
+            {reportForm.contactMe && (
+              <div className="bg-background/60 rounded-lg p-4 space-y-3 border">
+                <p className="text-sm font-semibold">How would you prefer to be contacted?</p>
+                <div className="flex gap-4">
+                  <label className="flex items-center gap-2 cursor-pointer" data-testid="radio-contact-email">
+                    <input
+                      type="radio"
+                      name="contactMethod"
+                      checked={reportForm.contactMethod === "email"}
+                      onChange={() => setReportForm((p) => ({ ...p, contactMethod: "email", contactDetail: p.contactMethod === "email" ? p.contactDetail : p.email }))}
+                      className="accent-emerald-500"
+                    />
+                    <Mail className="h-4 w-4 text-muted-foreground" />
+                    <span className="text-sm">Email</span>
+                  </label>
+                  <label className="flex items-center gap-2 cursor-pointer" data-testid="radio-contact-phone">
+                    <input
+                      type="radio"
+                      name="contactMethod"
+                      checked={reportForm.contactMethod === "phone"}
+                      onChange={() => setReportForm((p) => ({ ...p, contactMethod: "phone", contactDetail: "" }))}
+                      className="accent-emerald-500"
+                    />
+                    <Phone className="h-4 w-4 text-muted-foreground" />
+                    <span className="text-sm">Phone</span>
+                  </label>
+                </div>
+                {reportForm.contactMethod === "phone" && (
+                  <input
+                    type="tel"
+                    value={reportForm.contactDetail}
+                    onChange={(e) => setReportForm((p) => ({ ...p, contactDetail: e.target.value }))}
+                    className="w-full px-3 py-2.5 rounded-lg border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500"
+                    placeholder="Your phone number"
+                    data-testid="input-contact-phone"
+                  />
+                )}
+              </div>
+            )}
+
+            {reportError && (
+              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-3 text-sm text-red-600 dark:text-red-400" data-testid="report-error">
+                {reportError}
+              </div>
+            )}
+
+            <p className="text-xs text-muted-foreground text-center">
+              We respect your privacy. Your details will only be used to send your report and for the preferences you select above.
+            </p>
+          </div>
+        )}
       </Card>
 
       <Card className="p-8 border-[#6B8DD6]/30 bg-gradient-to-br from-[#6B8DD6]/5 to-[#635BFF]/5">
