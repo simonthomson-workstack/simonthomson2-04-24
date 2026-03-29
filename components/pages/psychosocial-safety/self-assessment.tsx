@@ -467,7 +467,7 @@ export default function SelfAssessment() {
             <Button
               onClick={next}
               disabled={!canProceed}
-              className="bg-[#6B8DD6] hover:bg-[#5a7bc4]"
+              className="bg-emerald-500 hover:bg-emerald-600"
               data-testid="button-next-step"
             >
               Next <ArrowRight className="ml-2 h-4 w-4" />
@@ -476,7 +476,7 @@ export default function SelfAssessment() {
             <Button
               onClick={next}
               disabled={!canProceed}
-              className="bg-[#6B8DD6] hover:bg-[#5a7bc4]"
+              className="bg-emerald-500 hover:bg-emerald-600"
               data-testid="button-view-results"
             >
               Send me my report <Mail className="ml-2 h-4 w-4" />
@@ -518,7 +518,7 @@ function StepIntro({ onStart }: { onStart: () => void }) {
       <Button
         onClick={onStart}
         size="lg"
-        className="bg-[#6B8DD6] hover:bg-[#5a7bc4]"
+        className="bg-emerald-500 hover:bg-emerald-600"
         data-testid="button-start-assessment"
       >
         Start Your Assessment <ArrowRight className="ml-2 h-4 w-4" />
@@ -941,7 +941,7 @@ function StepReportForm({
             <Button
               onClick={onSubmit}
               disabled={reportSubmitting || !reportForm.email || !reportForm.firstName}
-              className="w-full bg-[#6B8DD6] hover:bg-[#5a7bc4] py-6 text-base"
+              className="w-full bg-emerald-500 hover:bg-emerald-600 py-6 text-base"
               data-testid="button-send-report"
             >
               {reportSubmitting ? (
