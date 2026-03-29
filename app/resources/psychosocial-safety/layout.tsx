@@ -168,12 +168,18 @@ export default function PsychosocialSafetyLayout({
                       href={link.href}
                       data-testid={`sidebar-link-${link.href.split("/").pop()}`}
                       className={cn(
-                        "group flex flex-col rounded-lg px-3 py-2.5 text-sm transition-all",
+                        "group relative flex flex-col rounded-lg px-3 py-2.5 text-sm transition-all overflow-visible",
                         isActive
                           ? "bg-primary/10 border border-primary/20"
-                          : "hover:bg-muted"
+                          : "hover:bg-muted",
+                        link.isNew && "mt-2"
                       )}
                     >
+                      {link.isNew && (
+                        <span className="absolute -top-2.5 left-3 inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500 text-white leading-none shadow-sm">
+                          NEW
+                        </span>
+                      )}
                       <span className="flex items-center gap-2.5">
                         <link.icon
                           className={cn(
@@ -183,17 +189,12 @@ export default function PsychosocialSafetyLayout({
                         />
                         <span
                           className={cn(
-                            "font-medium transition-colors",
+                            "font-medium transition-colors whitespace-nowrap",
                             isActive ? "text-primary" : "text-foreground"
                           )}
                         >
                           {link.title}
                         </span>
-                        {link.isNew && (
-                          <span className="ml-auto text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500 text-white leading-none shadow-sm">
-                            NEW
-                          </span>
-                        )}
                       </span>
                       <span className="text-xs text-muted-foreground mt-0.5 ml-[26px] leading-tight">
                         {link.description}
