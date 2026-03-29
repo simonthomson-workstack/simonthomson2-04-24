@@ -343,9 +343,9 @@ export default function SelfAssessment() {
         >
           <ArrowLeft className="mr-1 h-3 w-3" /> Back to Assessment Tools
         </Link>
-        <Badge className="mb-4 bg-[#6B8DD6]/10 text-[#6B8DD6] hover:bg-[#6B8DD6]/20 block w-fit">
-          <Shield className="mr-1 h-3 w-3" /> Free Self-Assessment
-        </Badge>
+        <span className="mb-4 inline-flex items-center gap-1.5 bg-emerald-500 text-white text-[12px] font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-sm w-fit">
+          <Shield className="h-4 w-4" /> Free Self-Assessment
+        </span>
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl mb-2">
           Psychosocial Safety Compliance Readiness
         </h1>
