@@ -63,7 +63,7 @@ Preferred communication style: Simple, everyday language.
 - **PSH Compliance Offer Page**: Post-event offer page at `/offer/psh-compliance-mar26` for the November 2025 "Sustainable Performance" event. Includes event recap, speakers, 17 hazards grid, authority carousel, performance uplift stats, 3-tier pricing (Core $15/Pro $22.50/Pro Plus $26.25 at 25% off), lead capture form. Uses `/api/cpa-event-lead` with `source: "PSH-Compliance-Offer"`. Offer deadline 30 June 2026.
 - **Psychosocial Safety Centre**: Comprehensive resource section at `/resources/psychosocial-safety/` with sidebar navigation layout. Sub-pages:
   - `/resources/psychosocial-safety/` — Hub/landing page with key stats and topic navigation
-  - `/resources/psychosocial-safety/overview/` — Definition, 15 hazards, regulatory context (AU & global)
+  - `/resources/psychosocial-safety/overview/` — Definition, 17 hazards (per Comcare / Managing Psychosocial Hazards at Work Code of Practice 2024), regulatory context (AU & global)
   - `/resources/psychosocial-safety/australian-regulators/` — WorkSafe VIC, Comcare, SWA, SafeWork NSW, WHSQ, WSWA profiles
   - `/resources/psychosocial-safety/global-landscape/` — UK (HSE), Canada (CSA Z1003), EU, Japan, Asia-Pacific
   - `/resources/psychosocial-safety/physical-vs-psychological/` — Data comparison with authoritative sources

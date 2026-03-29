@@ -91,7 +91,7 @@ const downloadableResources = [
     title: "Exposure to common psychosocial hazards at work poster",
     source: "WorkSafe Victoria",
     type: "Poster (PDF)",
-    description: "A visual poster identifying the 15 common psychosocial hazards in the workplace. Ideal for display in workplaces to raise awareness among managers and employees.",
+    description: "A visual poster identifying the 17 psychosocial hazards in the workplace. Ideal for display in workplaces to raise awareness among managers and employees.",
     url: "https://www.worksafe.vic.gov.au/resources/exposure-common-psychosocial-hazards-work-poster",
     date: "February 2025",
   },
@@ -160,7 +160,7 @@ const regulatoryUpdates = [
   {
     date: "2025",
     title: "WorkSafe Victoria releases updated psychosocial hazards poster",
-    description: "New awareness materials published for workplace display, covering all 15 common psychosocial hazards with practical guidance for managers and workers.",
+    description: "New awareness materials published for workplace display, covering all 17 psychosocial hazards with practical guidance for managers and workers.",
     category: "Guidance",
   },
   {

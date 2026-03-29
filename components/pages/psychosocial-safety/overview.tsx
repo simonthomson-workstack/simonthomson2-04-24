@@ -18,21 +18,23 @@ import {
 import { motion } from "framer-motion";
 
 const hazards = [
-  { name: "High job demands", description: "Unreasonable workloads, time pressure, or emotional demands" },
+  { name: "Job demands", description: "Unreasonable workloads, time pressure, emotional demands, or insufficient tasks and monotony" },
+  { name: "Fatigue", description: "Physical or mental exhaustion from sustained periods of work, shift work, or inadequate rest" },
   { name: "Low job control", description: "Lack of autonomy over how, when, or where work is done" },
-  { name: "Poor support", description: "Insufficient support from supervisors, colleagues, or the organisation" },
-  { name: "Low role clarity", description: "Unclear expectations, conflicting demands, or ambiguous responsibilities" },
+  { name: "Job insecurity", description: "Lack of assurance that employment will remain stable from day to day, week to week, or year to year" },
+  { name: "Poor support", description: "Insufficient practical assistance and emotional support from managers and colleagues" },
+  { name: "Lack of role clarity", description: "Unclear, inconsistent, or frequently changing roles, responsibilities, or expectations" },
   { name: "Poor organisational change management", description: "Poorly communicated or managed workplace changes" },
-  { name: "Low recognition and reward", description: "Effort not matched by acknowledgement, pay, or development" },
-  { name: "Poor organisational justice", description: "Unfair decision-making, favouritism, or inconsistent application of policies" },
-  { name: "Poor workplace relationships", description: "Conflict, exclusion, or lack of trust between colleagues" },
-  { name: "Remote or isolated work", description: "Working alone, at home, or in geographically isolated locations" },
-  { name: "Bullying", description: "Repeated, unreasonable behaviour directed at a worker" },
-  { name: "Harassment (including sexual harassment)", description: "Unwelcome conduct that humiliates, offends, or intimidates" },
-  { name: "Aggression or violence", description: "Physical or verbal abuse from colleagues, clients, or the public" },
-  { name: "Exposure to traumatic events or content", description: "Witnessing or being involved in distressing incidents" },
-  { name: "Poor environmental conditions", description: "Noise, temperature extremes, poor lighting, or hazardous substances" },
-  { name: "Low job demands", description: "Insufficient tasks, monotony, or lack of meaningful work" },
+  { name: "Inadequate reward and recognition", description: "Imbalance between workers' effort and formal or informal recognition or rewards" },
+  { name: "Poor organisational justice", description: "Lack of procedural justice, informational fairness, or interpersonal fairness" },
+  { name: "Traumatic events or materials", description: "Witnessing, investigating, or being exposed to traumatic events or distressing material" },
+  { name: "Remote or isolated work", description: "Working alone, remotely, or in geographically isolated locations" },
+  { name: "Intrusive surveillance", description: "Use of unreasonable surveillance methods or tools to monitor and collect information about workers" },
+  { name: "Poor physical environment", description: "Exposure to unpleasant, poor quality, or hazardous working environments or conditions" },
+  { name: "Violence and aggression", description: "Any incident where a person is abused, threatened, or assaulted in connection with their work" },
+  { name: "Bullying", description: "Repeated, unreasonable behaviour directed at a worker, creating a risk to health and safety" },
+  { name: "Harassment including sexual harassment", description: "Unwelcome conduct that humiliates, offends, intimidates, or creates a hostile environment" },
+  { name: "Conflict or poor workplace relationships or interactions", description: "Breakdown of individual and team relationships, conflict, violence, and incivility" },
 ];
 
 export default function PsychosocialOverview() {
@@ -77,10 +79,10 @@ export default function PsychosocialOverview() {
       <section>
         <div className="flex items-center gap-2 mb-4">
           <AlertTriangle className="h-5 w-5 text-amber-600 dark:text-amber-400" />
-          <h2 className="text-2xl font-semibold" data-testid="heading-hazards-list">The 15 Common Psychosocial Hazards</h2>
+          <h2 className="text-2xl font-semibold" data-testid="heading-hazards-list">The 17 Psychosocial Hazards</h2>
         </div>
         <p className="text-muted-foreground mb-6">
-          Safe Work Australia and WorkSafe Victoria identify the following as common psychosocial hazards that employers must assess and manage:
+          The <em>Managing Psychosocial Hazards at Work Code of Practice 2024</em> identifies the following 17 psychosocial hazards that employers must assess and manage:
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           {hazards.map((hazard, i) => (
@@ -105,7 +107,7 @@ export default function PsychosocialOverview() {
           ))}
         </div>
         <p className="text-xs text-muted-foreground mt-4 italic">
-          Source: Safe Work Australia & WorkSafe Victoria — "Exposure to common psychosocial hazards at work" poster (2025)
+          Source: Comcare — <em>Managing Psychosocial Hazards at Work Code of Practice 2024</em>
         </p>
       </section>
 
