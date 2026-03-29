@@ -22,7 +22,7 @@ import {
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 
-const sidebarLinks = [
+const sidebarLinks: Array<{ title: string; href: string; icon: any; description: string; isNew?: boolean }> = [
   {
     title: "Hub",
     href: "/resources/psychosocial-safety",
@@ -58,6 +58,7 @@ const sidebarLinks = [
     href: "/resources/psychosocial-safety/assessment",
     icon: ClipboardCheck,
     description: "Global assessment instruments compared",
+    isNew: true,
   },
   {
     title: "Resources & Updates",
@@ -137,6 +138,11 @@ export default function PsychosocialSafetyLayout({
                     >
                       <link.icon className="h-4 w-4 shrink-0" />
                       {link.title}
+                      {link.isNew && (
+                        <span className="ml-auto text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-gradient-to-r from-violet-500 to-blue-500 text-white leading-none">
+                          NEW
+                        </span>
+                      )}
                     </Link>
                   );
                 })}
@@ -183,6 +189,11 @@ export default function PsychosocialSafetyLayout({
                         >
                           {link.title}
                         </span>
+                        {link.isNew && (
+                          <span className="ml-auto text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-gradient-to-r from-violet-500 to-blue-500 text-white leading-none">
+                            NEW
+                          </span>
+                        )}
                       </span>
                       <span className="text-xs text-muted-foreground mt-0.5 ml-[26px] leading-tight">
                         {link.description}
