@@ -265,6 +265,43 @@ function generateReportHTML(data: ReportPayload): string {
       ${data.personalRisk.mitigations.map(m => `<div class="risk-item"><span style="color: #16a34a;">\u2713</span><span>${escapeHtml(m)}</span></div>`).join("")}
     </div>
 
+    ${["executive", "director", "hr", "manager"].includes(data.answers.role) ? `
+    <div class="section">
+      <div style="background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 12px; padding: 20px;">
+        <div style="font-size: 14px; font-weight: 700; color: #4338ca; margin-bottom: 12px;">\u2139\uFE0F You Should Know \u2014 PCBU Duties</div>
+        <p style="font-size: 12px; color: #6b7280; line-height: 1.6; margin-bottom: 12px;">
+          A <strong>Person Conducting a Business or Undertaking (PCBU)</strong> is the primary duty holder under WHS law. The PCBU has a non-delegable duty to ensure, so far as is reasonably practicable, the health and safety of workers \u2014 including their <strong>psychological health</strong>. Penalties for PCBU breaches can reach up to <strong>$3.46 million</strong> for a body corporate.
+        </p>
+        <p style="font-size: 12px; color: #6b7280; line-height: 1.6;">
+          ${data.answers.role === "executive" ? "As a C-suite executive or managing partner, you are typically classified as an &ldquo;officer&rdquo; of the PCBU. This means you hold a personal, concurrent duty of due diligence under WHS law."
+            : data.answers.role === "director" ? "As a director, board member, or business owner, you are an &ldquo;officer&rdquo; of the PCBU and carry personal liability. For smaller businesses, you may simultaneously be the PCBU and officer."
+            : data.answers.role === "hr" ? "While you may not personally be an &ldquo;officer&rdquo; under WHS law, you are typically the person responsible for implementing the PCBU&rsquo;s psychosocial safety systems. If the PCBU is found to have failed, the systems you designed will be central to any investigation."
+            : "As a manager, you have a duty to take reasonable care and cooperate with the PCBU&rsquo;s safety policies. If you observe risks and do not report or act on them, this creates exposure for both you and the PCBU."
+          }
+        </p>
+      </div>
+    </div>
+    ` : ""}
+
+    ${["executive", "director"].includes(data.answers.role) ? `
+    <div class="section">
+      <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 20px;">
+        <div style="font-size: 14px; font-weight: 700; color: #b91c1c; margin-bottom: 12px;">\u26A0\uFE0F You Should Know \u2014 Director &amp; Officer Duties</div>
+        <p style="font-size: 12px; color: #6b7280; line-height: 1.6; margin-bottom: 12px;">
+          Under <strong>Section 27 of the WHS Act 2011</strong>, an &ldquo;officer&rdquo; of a PCBU must exercise <strong>due diligence</strong> to ensure the PCBU complies with its WHS duties. This duty is <strong>personal and non-delegable</strong>.
+        </p>
+        <p style="font-size: 12px; color: #6b7280; line-height: 1.6; margin-bottom: 8px;"><strong>Personal penalties for officers:</strong></p>
+        <div class="risk-item"><span style="color: #dc2626;">\u26A0</span><span><strong>Category 1</strong> (reckless conduct): Up to $693,000 and/or 5 years imprisonment</span></div>
+        <div class="risk-item"><span style="color: #dc2626;">\u26A0</span><span><strong>Category 2</strong> (failure exposing to risk): Up to $346,500</span></div>
+        <div class="risk-item"><span style="color: #dc2626;">\u26A0</span><span><strong>Category 3</strong> (failure to comply): Up to $173,250</span></div>
+        <div class="risk-item"><span style="color: #dc2626;">\u26A0</span><span>D&amp;O insurance policies typically <strong>exclude</strong> fines for WHS offences arising from wilful neglect</span></div>
+        <p style="font-size: 12px; color: #6b7280; line-height: 1.6; margin-top: 12px;">
+          Regulators across Australia have signalled that psychosocial safety is now an <strong>enforcement priority</strong>. The updated Managing Psychosocial Hazards at Work Code of Practice 2024 makes expectations explicit.
+        </p>
+      </div>
+    </div>
+    ` : ""}
+
     <div class="section">
       <div class="section-title">Recommended Next Steps</div>
       ${data.recommendations.map((rec, i) => `

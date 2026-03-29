@@ -1121,6 +1121,172 @@ function StepResults({
         </div>
       </Card>
 
+      {["executive", "director", "hr", "manager"].includes(answers.role) && (
+        <Card className="p-6 border-indigo-200 dark:border-indigo-800 bg-indigo-50/50 dark:bg-indigo-950/20">
+          <div className="flex items-start gap-3 mb-4">
+            <div className="rounded-full bg-indigo-100 dark:bg-indigo-900/40 p-2 shrink-0">
+              <Info className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
+            </div>
+            <div>
+              <h3 className="text-lg font-bold">You Should Know — PCBU Duties</h3>
+              <p className="text-xs text-indigo-600 dark:text-indigo-400 font-medium mt-0.5">
+                This applies to your role as {roleLabel === "Employee" ? "an" : "a"} {roleLabel.toLowerCase()}
+              </p>
+            </div>
+          </div>
+          <div className="space-y-4 text-sm">
+            <div className="rounded-lg bg-white/80 dark:bg-background/60 border border-indigo-100 dark:border-indigo-800 p-4">
+              <h4 className="font-bold text-indigo-700 dark:text-indigo-300 mb-2">What is a PCBU?</h4>
+              <p className="text-muted-foreground leading-relaxed">
+                A <strong>Person Conducting a Business or Undertaking (PCBU)</strong> is the primary duty holder under Work Health and Safety (WHS) law.
+                This includes companies, partnerships, sole traders, and unincorporated associations that conduct a business or undertaking.
+                The PCBU has a non-delegable duty to ensure, so far as is reasonably practicable, the health and safety of workers — including their <strong>psychological health</strong>.
+              </p>
+            </div>
+            <div className="rounded-lg bg-white/80 dark:bg-background/60 border border-indigo-100 dark:border-indigo-800 p-4">
+              <h4 className="font-bold text-indigo-700 dark:text-indigo-300 mb-2">What this means for you</h4>
+              <div className="space-y-2 text-muted-foreground">
+                <div className="flex items-start gap-2">
+                  <AlertTriangle className="h-4 w-4 text-indigo-500 mt-0.5 shrink-0" />
+                  <span>Under the <strong>WHS Act 2011</strong> and its state equivalents, the PCBU must proactively identify, assess, and control psychosocial hazards — not just respond when harm occurs</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <AlertTriangle className="h-4 w-4 text-indigo-500 mt-0.5 shrink-0" />
+                  <span>The duty is <strong>non-delegable</strong> — engaging an external consultant or running a survey does not discharge the PCBU&apos;s obligation. The PCBU remains responsible for ensuring hazards are actually controlled</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <AlertTriangle className="h-4 w-4 text-indigo-500 mt-0.5 shrink-0" />
+                  <span>Penalties for PCBU breaches: up to <strong>$3.46 million</strong> for a body corporate (Category 1 — reckless conduct causing serious risk), or up to $1.73 million for Category 2 offences</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <AlertTriangle className="h-4 w-4 text-indigo-500 mt-0.5 shrink-0" />
+                  <span>Recent amendments across Australian jurisdictions have <strong>explicitly included psychosocial risks</strong> alongside physical hazards — regulators are now actively enforcing compliance</span>
+                </div>
+              </div>
+            </div>
+            {["executive", "director"].includes(answers.role) && (
+              <div className="rounded-lg bg-white/80 dark:bg-background/60 border border-indigo-100 dark:border-indigo-800 p-4">
+                <h4 className="font-bold text-indigo-700 dark:text-indigo-300 mb-2">
+                  {answers.role === "executive" ? "Your PCBU exposure as an executive" : "Your PCBU exposure as a director or owner"}
+                </h4>
+                <p className="text-muted-foreground leading-relaxed">
+                  {answers.role === "executive"
+                    ? "As a C-suite executive or managing partner, you are typically classified as an \"officer\" of the PCBU. This means you hold a personal, concurrent duty of due diligence under WHS law. You must actively verify that the PCBU is meeting its psychosocial safety obligations — including ensuring adequate resources, systems, and oversight are in place."
+                    : "As a director, board member, or business owner, you are an \"officer\" of the PCBU and carry personal liability. For smaller businesses, you may simultaneously be the PCBU and officer — meaning the legal obligations are concentrated in you personally. Ignorance of psychosocial hazards is explicitly not a defence."
+                  }
+                </p>
+              </div>
+            )}
+            {answers.role === "hr" && (
+              <div className="rounded-lg bg-white/80 dark:bg-background/60 border border-indigo-100 dark:border-indigo-800 p-4">
+                <h4 className="font-bold text-indigo-700 dark:text-indigo-300 mb-2">Your PCBU exposure as an HR leader</h4>
+                <p className="text-muted-foreground leading-relaxed">
+                  While you may not personally be an &ldquo;officer&rdquo; under WHS law, you are typically the person responsible for implementing the PCBU&apos;s psychosocial safety systems.
+                  If the PCBU is found to have failed in its duties, the systems you designed (or failed to implement) will be central to any investigation. Demonstrating that you advocated for
+                  and implemented effective, continuous monitoring is your strongest protection.
+                </p>
+              </div>
+            )}
+            {answers.role === "manager" && (
+              <div className="rounded-lg bg-white/80 dark:bg-background/60 border border-indigo-100 dark:border-indigo-800 p-4">
+                <h4 className="font-bold text-indigo-700 dark:text-indigo-300 mb-2">Your PCBU exposure as a manager</h4>
+                <p className="text-muted-foreground leading-relaxed">
+                  As a &ldquo;worker&rdquo; under WHS law, you have a duty to take reasonable care and cooperate with the PCBU&apos;s safety policies.
+                  However, as a manager you are often the person closest to psychosocial hazards in practice. If you observe or are made aware of risks and do not report or act on them,
+                  this creates exposure for both you and the PCBU. Escalating concerns in writing — and documenting your actions — protects you.
+                </p>
+              </div>
+            )}
+          </div>
+        </Card>
+      )}
+
+      {["executive", "director"].includes(answers.role) && (
+        <Card className="p-6 border-red-200 dark:border-red-800 bg-red-50/50 dark:bg-red-950/20">
+          <div className="flex items-start gap-3 mb-4">
+            <div className="rounded-full bg-red-100 dark:bg-red-900/40 p-2 shrink-0">
+              <Shield className="h-5 w-5 text-red-600 dark:text-red-400" />
+            </div>
+            <div>
+              <h3 className="text-lg font-bold">You Should Know — Director &amp; Officer Duties</h3>
+              <p className="text-xs text-red-600 dark:text-red-400 font-medium mt-0.5">
+                Personal liability under WHS law
+              </p>
+            </div>
+          </div>
+          <div className="space-y-4 text-sm">
+            <div className="rounded-lg bg-white/80 dark:bg-background/60 border border-red-100 dark:border-red-800 p-4">
+              <h4 className="font-bold text-red-700 dark:text-red-300 mb-2">What is &ldquo;Officer Due Diligence&rdquo;?</h4>
+              <p className="text-muted-foreground leading-relaxed">
+                Under <strong>Section 27 of the WHS Act 2011</strong>, an &ldquo;officer&rdquo; of a PCBU must exercise <strong>due diligence</strong> to ensure the PCBU complies with its WHS duties.
+                An officer includes directors, company secretaries, and anyone who makes or participates in making decisions that affect the whole or a substantial part of the business.
+                This duty is <strong>personal</strong> — it cannot be delegated to another person or committee.
+              </p>
+            </div>
+            <div className="rounded-lg bg-white/80 dark:bg-background/60 border border-red-100 dark:border-red-800 p-4">
+              <h4 className="font-bold text-red-700 dark:text-red-300 mb-2">The six elements of due diligence</h4>
+              <div className="space-y-2 text-muted-foreground">
+                <div className="flex items-start gap-2">
+                  <span className="flex items-center justify-center h-5 w-5 rounded-full bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400 text-[10px] font-bold shrink-0 mt-0.5">1</span>
+                  <span><strong>Acquire and keep up to date</strong> knowledge of WHS matters — including psychosocial hazards and the new Codes of Practice</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="flex items-center justify-center h-5 w-5 rounded-full bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400 text-[10px] font-bold shrink-0 mt-0.5">2</span>
+                  <span><strong>Understand the nature of operations</strong> and the psychosocial hazards and risks associated with them</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="flex items-center justify-center h-5 w-5 rounded-full bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400 text-[10px] font-bold shrink-0 mt-0.5">3</span>
+                  <span><strong>Ensure appropriate resources and processes</strong> exist to identify, eliminate, or minimise psychosocial risks</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="flex items-center justify-center h-5 w-5 rounded-full bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400 text-[10px] font-bold shrink-0 mt-0.5">4</span>
+                  <span><strong>Ensure processes for receiving and responding</strong> to information about incidents, hazards, and risks — including psychosocial ones</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="flex items-center justify-center h-5 w-5 rounded-full bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400 text-[10px] font-bold shrink-0 mt-0.5">5</span>
+                  <span><strong>Ensure compliance with WHS duties</strong> — that the PCBU is actually doing what is required, not just having policies on paper</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="flex items-center justify-center h-5 w-5 rounded-full bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400 text-[10px] font-bold shrink-0 mt-0.5">6</span>
+                  <span><strong>Verify the provision and use of resources and processes</strong> — actively check that systems are working, not just that they exist</span>
+                </div>
+              </div>
+            </div>
+            <div className="rounded-lg bg-white/80 dark:bg-background/60 border border-red-100 dark:border-red-800 p-4">
+              <h4 className="font-bold text-red-700 dark:text-red-300 mb-2">Personal penalties for officers</h4>
+              <div className="space-y-2 text-muted-foreground">
+                <div className="flex items-start gap-2">
+                  <AlertTriangle className="h-4 w-4 text-red-500 mt-0.5 shrink-0" />
+                  <span><strong>Category 1</strong> (reckless conduct): Up to <strong>$693,000 and/or 5 years imprisonment</strong> for an individual officer</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <AlertTriangle className="h-4 w-4 text-red-500 mt-0.5 shrink-0" />
+                  <span><strong>Category 2</strong> (failure to comply with duty exposing to risk): Up to <strong>$346,500</strong> for an individual officer</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <AlertTriangle className="h-4 w-4 text-red-500 mt-0.5 shrink-0" />
+                  <span><strong>Category 3</strong> (failure to comply with duty): Up to <strong>$173,250</strong> for an individual officer</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <AlertTriangle className="h-4 w-4 text-red-500 mt-0.5 shrink-0" />
+                  <span>D&amp;O insurance policies <strong>typically exclude</strong> fines and penalties for WHS offences arising from wilful neglect or failure to act on known risks</span>
+                </div>
+              </div>
+            </div>
+            <div className="rounded-lg bg-white/80 dark:bg-background/60 border border-red-100 dark:border-red-800 p-4">
+              <h4 className="font-bold text-red-700 dark:text-red-300 mb-2">Why this matters now</h4>
+              <p className="text-muted-foreground leading-relaxed">
+                Regulators across Australia have signalled that psychosocial safety is now an <strong>enforcement priority</strong>.
+                WorkSafe Victoria, Comcare, SafeWork NSW, and other regulators are actively investigating psychosocial hazard management.
+                The updated <strong>Managing Psychosocial Hazards at Work Code of Practice 2024</strong> makes expectations explicit — and
+                &ldquo;we didn&apos;t know&rdquo; is no longer an acceptable response. As an officer, your personal due diligence obligation
+                means you must actively inform yourself about these requirements and verify your organisation is meeting them.
+              </p>
+            </div>
+          </div>
+        </Card>
+      )}
+
       <Card className="p-6">
         <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
           <Target className="h-5 w-5 text-[#6B8DD6]" />
