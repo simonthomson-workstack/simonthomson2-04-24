@@ -149,6 +149,7 @@ const resourcesItems = [
     href: "/resources/psychosocial-safety",
     description: "Comprehensive psychosocial hazard guidance and regulatory resources",
     icon: Shield,
+    isNew: true,
   },
   {
     title: "Industry Benchmarks",
@@ -260,6 +261,11 @@ export function Navigation() {
                           <div className="text-sm font-medium leading-none">
                             {item.title}
                           </div>
+                          {"isNew" in item && item.isNew && (
+                            <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-emerald-500 text-white leading-none">
+                              NEW
+                            </span>
+                          )}
                         </div>
                         <p className="line-clamp-2 text-sm leading-snug text-muted-foreground mt-1">
                           {item.description}
@@ -433,6 +439,11 @@ export function Navigation() {
                     >
                       <item.icon className="h-4 w-4 text-primary" />
                       {item.title}
+                      {"isNew" in item && item.isNew && (
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-emerald-500 text-white leading-none">
+                          NEW
+                        </span>
+                      )}
                     </button>
                   ))}
                 </div>
