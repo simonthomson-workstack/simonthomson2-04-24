@@ -34,7 +34,7 @@ export default function PeopleAtWork() {
           <ArrowLeft className="mr-1 h-3 w-3" /> Back to Assessment Tools
         </Link>
         <div className="flex items-center gap-3 mb-4">
-          <Badge className="bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400">Retired (2024)</Badge>
+          <Badge className="bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400">Retired (2026)</Badge>
           <Badge variant="outline">Australia</Badge>
         </div>
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">

@@ -35,7 +35,7 @@ const instruments = [
     name: "People at Work",
     slug: "people-at-work",
     origin: "Australia",
-    status: "Retired (2024)",
+    status: "Retired (2026)",
     statusColor: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400",
     description:
       "Safe Work Australia's free psychosocial risk assessment survey. Widely adopted but retired in 2024, leaving a gap in Australia's assessment landscape.",
