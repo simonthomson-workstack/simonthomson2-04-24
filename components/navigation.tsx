@@ -257,17 +257,17 @@ export function Navigation() {
                         data-testid={`link-resources-${item.title.toLowerCase().replace(/\s+/g, "-")}`}
                       >
                         <div className="flex items-center gap-2">
-                          <item.icon className="h-4 w-4 text-primary" />
+                          <item.icon className="h-5 w-5 text-primary shrink-0" />
                           <div className="text-sm font-medium leading-none">
                             {item.title}
                           </div>
                           {"isNew" in item && item.isNew && (
-                            <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-lime-400 text-emerald-950 leading-none shadow-[0_0_8px_rgba(132,204,22,0.5)]">
+                            <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500 text-white leading-none shadow-sm">
                               NEW
                             </span>
                           )}
                         </div>
-                        <p className="line-clamp-2 text-sm leading-snug text-muted-foreground mt-1 pl-6">
+                        <p className="line-clamp-2 text-sm leading-snug text-muted-foreground mt-1 pl-7">
                           {item.description}
                         </p>
                       </button>
@@ -437,10 +437,10 @@ export function Navigation() {
                       className="flex items-center gap-3 py-2 text-sm w-full text-left"
                       data-testid={`link-mobile-${item.title.toLowerCase().replace(/\s+/g, "-")}`}
                     >
-                      <item.icon className="h-4 w-4 text-primary" />
+                      <item.icon className="h-5 w-5 text-primary shrink-0" />
                       {item.title}
                       {"isNew" in item && item.isNew && (
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-lime-400 text-emerald-950 leading-none shadow-[0_0_8px_rgba(132,204,22,0.5)]">
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500 text-white leading-none shadow-sm">
                           NEW
                         </span>
                       )}

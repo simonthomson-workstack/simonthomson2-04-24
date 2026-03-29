@@ -139,7 +139,7 @@ export default function PsychosocialSafetyLayout({
                       <link.icon className="h-4 w-4 shrink-0" />
                       {link.title}
                       {link.isNew && (
-                        <span className="ml-auto text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-gradient-to-r from-violet-500 to-blue-500 text-white leading-none">
+                        <span className="ml-auto text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500 text-white leading-none shadow-sm">
                           NEW
                         </span>
                       )}
@@ -190,7 +190,7 @@ export default function PsychosocialSafetyLayout({
                           {link.title}
                         </span>
                         {link.isNew && (
-                          <span className="ml-auto text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-gradient-to-r from-violet-500 to-blue-500 text-white leading-none">
+                          <span className="ml-auto text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500 text-white leading-none shadow-sm">
                             NEW
                           </span>
                         )}
