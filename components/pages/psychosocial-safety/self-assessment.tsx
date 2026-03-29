@@ -31,7 +31,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const TOTAL_STEPS = 8;
+const TOTAL_STEPS = 7;
 
 const roles = [
   { id: "executive", label: "Executive or Partner", icon: Briefcase, description: "C-suite, managing partner, or equivalent" },
@@ -297,8 +297,7 @@ export default function SelfAssessment() {
       case 3: return answers.claims !== "";
       case 4: return answers.concern !== "";
       case 5: return Object.keys(answers.awareness).length === awarenessQuestions.length;
-      case 6: return reportForm.email !== "" && reportForm.firstName !== "";
-      case 7: return true;
+      case 6: return true;
       default: return false;
     }
   }, [step, answers, reportForm]);
@@ -365,7 +364,7 @@ export default function SelfAssessment() {
             <div
               key={i}
               className={`h-1.5 flex-1 rounded-full transition-colors ${
-                i < step ? "bg-[#6B8DD6]" : i === step ? "bg-[#6B8DD6]/60" : "bg-muted"
+                i < step ? "bg-emerald-500" : i === step ? "bg-emerald-500/60" : "bg-muted"
               }`}
             />
           ))}
@@ -403,13 +402,19 @@ export default function SelfAssessment() {
               <StepAwareness answers={answers} setAnswers={setAnswers} />
             )}
             {step === 6 && (
-              <StepReportForm
+              <StepResults
+                answers={answers}
+                complianceScore={complianceScore}
+                riskLevel={riskLevel}
+                industryProfile={industryProfile}
+                adjustedClaimsPerHundred={adjustedClaimsPerHundred}
+                personalRisk={personalRisk}
                 reportForm={reportForm}
                 setReportForm={setReportForm}
                 reportSubmitting={reportSubmitting}
                 reportSubmitted={reportSubmitted}
                 reportError={reportError}
-                onSubmit={async () => {
+                onSendReport={async () => {
                   setReportSubmitting(true);
                   setReportError("");
                   try {
@@ -432,10 +437,6 @@ export default function SelfAssessment() {
                       throw new Error(data.error || "Failed to send report");
                     }
                     setReportSubmitted(true);
-                    setTimeout(() => {
-                      setDirection(1);
-                      setStep(7);
-                    }, 1500);
                   } catch (err: any) {
                     setReportError(err.message || "Something went wrong. Please try again.");
                   } finally {
@@ -444,21 +445,11 @@ export default function SelfAssessment() {
                 }}
               />
             )}
-            {step === 7 && (
-              <StepResults
-                answers={answers}
-                complianceScore={complianceScore}
-                riskLevel={riskLevel}
-                industryProfile={industryProfile}
-                adjustedClaimsPerHundred={adjustedClaimsPerHundred}
-                personalRisk={personalRisk}
-              />
-            )}
           </motion.div>
         </AnimatePresence>
       </div>
 
-      {step > 0 && step < TOTAL_STEPS && step !== 7 && (
+      {step > 0 && step < TOTAL_STEPS && step !== 6 && (
         <div className="flex items-center justify-between pt-4 border-t">
           <Button variant="ghost" onClick={prev} data-testid="button-prev-step">
             <ArrowLeft className="mr-2 h-4 w-4" /> Previous
@@ -479,7 +470,7 @@ export default function SelfAssessment() {
               className="bg-emerald-500 hover:bg-emerald-600"
               data-testid="button-view-results"
             >
-              Send me my report <Mail className="ml-2 h-4 w-4" />
+              View My Results <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
           ) : null}
         </div>
@@ -969,6 +960,12 @@ function StepResults({
   industryProfile,
   adjustedClaimsPerHundred,
   personalRisk,
+  reportForm,
+  setReportForm,
+  reportSubmitting,
+  reportSubmitted,
+  reportError,
+  onSendReport,
 }: {
   answers: Answers;
   complianceScore: number;
@@ -976,6 +973,12 @@ function StepResults({
   industryProfile: IndustryRiskProfile;
   adjustedClaimsPerHundred: number;
   personalRisk: { title: string; risks: string[]; mitigations: string[] };
+  reportForm: ReportFormData;
+  setReportForm: React.Dispatch<React.SetStateAction<ReportFormData>>;
+  reportSubmitting: boolean;
+  reportSubmitted: boolean;
+  reportError: string;
+  onSendReport: () => void;
 }) {
   const roleLabel = roles.find((r) => r.id === answers.role)?.label || "your role";
   const flowOnMultiplier = 4.8;
@@ -1002,6 +1005,144 @@ function StepResults({
             "Your organisation has critical gaps in psychosocial safety compliance. This represents both significant regulatory risk and, more importantly, real risk of harm to your people. Immediate action is needed."}
         </p>
       </div>
+
+      <Card className="p-6 border-emerald-200 dark:border-emerald-800 bg-gradient-to-br from-emerald-50 to-emerald-50/50 dark:from-emerald-950/20 dark:to-emerald-950/10">
+        {reportSubmitted ? (
+          <div className="text-center py-4">
+            <CheckCircle2 className="h-10 w-10 text-emerald-500 mx-auto mb-3" />
+            <h3 className="text-lg font-bold mb-1">Report sent!</h3>
+            <p className="text-sm text-muted-foreground">
+              Check your inbox at <strong>{reportForm.email}</strong> — your PDF report will arrive shortly.
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-5">
+            <div className="flex items-start gap-3">
+              <div className="rounded-full bg-emerald-500/10 p-2.5 shrink-0">
+                <Mail className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
+              </div>
+              <div>
+                <h3 className="text-lg font-bold">Save a copy of your results</h3>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Get a professionally formatted PDF of your full report — including your score, industry impact data, personal risk profile, and recommended next steps — sent straight to your inbox.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-3">
+              <input
+                type="text"
+                value={reportForm.firstName}
+                onChange={(e) => setReportForm((p) => ({ ...p, firstName: e.target.value }))}
+                className="px-3 py-2.5 rounded-lg border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500"
+                placeholder="First name *"
+                data-testid="input-report-firstname"
+              />
+              <input
+                type="text"
+                value={reportForm.lastName}
+                onChange={(e) => setReportForm((p) => ({ ...p, lastName: e.target.value }))}
+                className="px-3 py-2.5 rounded-lg border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500"
+                placeholder="Last name (optional)"
+                data-testid="input-report-lastname"
+              />
+              <input
+                type="email"
+                value={reportForm.email}
+                onChange={(e) => setReportForm((p) => ({ ...p, email: e.target.value }))}
+                className="px-3 py-2.5 rounded-lg border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500"
+                placeholder="Email address *"
+                data-testid="input-report-email"
+              />
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-start gap-4">
+              <div className="flex-1 space-y-2.5">
+                <label className="flex items-start gap-2.5 cursor-pointer" data-testid="checkbox-newsletter">
+                  <input
+                    type="checkbox"
+                    checked={reportForm.newsletter}
+                    onChange={(e) => setReportForm((p) => ({ ...p, newsletter: e.target.checked }))}
+                    className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-emerald-500"
+                  />
+                  <span className="text-sm text-muted-foreground">Keep me updated on psychosocial safety insights</span>
+                </label>
+                <label className="flex items-start gap-2.5 cursor-pointer" data-testid="checkbox-contact">
+                  <input
+                    type="checkbox"
+                    checked={reportForm.contactMe}
+                    onChange={(e) => setReportForm((p) => ({ ...p, contactMe: e.target.checked }))}
+                    className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-emerald-500"
+                  />
+                  <span className="text-sm text-muted-foreground">I&apos;d like someone from the team to reach out — no obligation</span>
+                </label>
+              </div>
+              <Button
+                onClick={onSendReport}
+                disabled={reportSubmitting || !reportForm.email || !reportForm.firstName}
+                className="bg-emerald-500 hover:bg-emerald-600 shrink-0"
+                data-testid="button-send-report"
+              >
+                {reportSubmitting ? (
+                  <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Sending...</>
+                ) : (
+                  <><Download className="mr-2 h-4 w-4" /> Email me my report</>
+                )}
+              </Button>
+            </div>
+
+            {reportForm.contactMe && (
+              <div className="bg-background/60 rounded-lg p-4 space-y-3 border">
+                <p className="text-sm font-semibold">How would you prefer to be contacted?</p>
+                <div className="flex gap-4">
+                  <label className="flex items-center gap-2 cursor-pointer" data-testid="radio-contact-email">
+                    <input
+                      type="radio"
+                      name="contactMethod"
+                      checked={reportForm.contactMethod === "email"}
+                      onChange={() => setReportForm((p) => ({ ...p, contactMethod: "email", contactDetail: p.contactMethod === "email" ? p.contactDetail : p.email }))}
+                      className="accent-emerald-500"
+                    />
+                    <Mail className="h-4 w-4 text-muted-foreground" />
+                    <span className="text-sm">Email</span>
+                  </label>
+                  <label className="flex items-center gap-2 cursor-pointer" data-testid="radio-contact-phone">
+                    <input
+                      type="radio"
+                      name="contactMethod"
+                      checked={reportForm.contactMethod === "phone"}
+                      onChange={() => setReportForm((p) => ({ ...p, contactMethod: "phone", contactDetail: "" }))}
+                      className="accent-emerald-500"
+                    />
+                    <Phone className="h-4 w-4 text-muted-foreground" />
+                    <span className="text-sm">Phone</span>
+                  </label>
+                </div>
+                {reportForm.contactMethod === "phone" && (
+                  <input
+                    type="tel"
+                    value={reportForm.contactDetail}
+                    onChange={(e) => setReportForm((p) => ({ ...p, contactDetail: e.target.value }))}
+                    className="w-full px-3 py-2.5 rounded-lg border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500"
+                    placeholder="Your phone number"
+                    data-testid="input-contact-phone"
+                  />
+                )}
+              </div>
+            )}
+
+            {reportError && (
+              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-3 text-sm text-red-600 dark:text-red-400" data-testid="report-error">
+                {reportError}
+              </div>
+            )}
+
+            <p className="text-xs text-muted-foreground text-center">
+              We respect your privacy. Your details will only be used to send your report and for the preferences you select above.
+            </p>
+          </div>
+        )}
+      </Card>
 
       <Card className="p-6">
         <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
