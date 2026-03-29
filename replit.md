@@ -61,6 +61,17 @@ Preferred communication style: Simple, everyday language.
 - **AI Studio**: No-code platform for custom automation and AI agents.
 - **Product Page Dashboard Section**: Snap-scroll product tour with Dashboard (DashboardHeroGraphic), Heatmap, Pulse, Insights, Inbox, Review, and Performance sections.
 - **PSH Compliance Offer Page**: Post-event offer page at `/offer/psh-compliance-mar26` for the November 2025 "Sustainable Performance" event. Includes event recap, speakers, 17 hazards grid, authority carousel, performance uplift stats, 3-tier pricing (Core $15/Pro $22.50/Pro Plus $26.25 at 25% off), lead capture form. Uses `/api/cpa-event-lead` with `source: "PSH-Compliance-Offer"`. Offer deadline 30 June 2026.
+- **Psychosocial Safety Centre**: Comprehensive resource section at `/resources/psychosocial-safety/` with sidebar navigation layout. Sub-pages:
+  - `/resources/psychosocial-safety/` — Hub/landing page with key stats and topic navigation
+  - `/resources/psychosocial-safety/overview/` — Definition, 15 hazards, regulatory context (AU & global)
+  - `/resources/psychosocial-safety/australian-regulators/` — WorkSafe VIC, Comcare, SWA, SafeWork NSW, WHSQ, WSWA profiles
+  - `/resources/psychosocial-safety/global-landscape/` — UK (HSE), Canada (CSA Z1003), EU, Japan, Asia-Pacific
+  - `/resources/psychosocial-safety/physical-vs-psychological/` — Data comparison with authoritative sources
+  - `/resources/psychosocial-safety/resources-updates/` — Regulator links, downloadable resources, timeline, case studies
+  - `/resources/psychosocial-safety/stakeholders/` — Tabbed guides for employees, managers, senior mgmt, HR, executives/directors, board
+  - `/resources/psychosocial-safety/everperform-solution/` — EP Score, early detection, conversation facilitation, integrated data
+  - Layout: `app/resources/psychosocial-safety/layout.tsx` (client, sidebar nav), components in `components/pages/psychosocial-safety/`
+  - Navigation: Added to Resources dropdown in main nav. Featured banner on `/resources` page.
 
 ## External Dependencies
 

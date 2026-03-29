@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { Button } from "@/components/ui/button";
@@ -2125,6 +2126,30 @@ export default function Resources() {
                 on performance, wellbeing, compliance, and policy from leading authoritative sources.
               </p>
             </motion.div>
+          </div>
+        </section>
+
+        <section className="py-6 md:py-8">
+          <div className="container px-4 md:px-6">
+            <Link href="/resources/psychosocial-safety" data-testid="link-psh-banner">
+              <Card className="p-6 md:p-8 bg-gradient-to-r from-primary/5 via-accent/5 to-destructive/5 border-primary/20 hover:shadow-md transition-all group cursor-pointer">
+                <div className="flex flex-col md:flex-row items-start md:items-center gap-4">
+                  <div className="p-3 rounded-xl bg-primary/10 shrink-0">
+                    <Shield className="h-6 w-6 text-primary" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-1">
+                      <h3 className="font-bold text-lg">Psychosocial Safety Centre</h3>
+                      <Badge variant="secondary" className="text-xs">New</Badge>
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      Comprehensive resource centre on psychosocial hazards — regulatory guidance, stakeholder guides, global landscape, and how Everperform helps detect and mitigate risks.
+                    </p>
+                  </div>
+                  <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
+                </div>
+              </Card>
+            </Link>
           </div>
         </section>
 

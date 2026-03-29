@@ -145,6 +145,12 @@ const resourcesItems = [
     icon: BookOpen,
   },
   {
+    title: "Psychosocial Safety",
+    href: "/resources/psychosocial-safety",
+    description: "Comprehensive psychosocial hazard guidance and regulatory resources",
+    icon: Shield,
+  },
+  {
     title: "Industry Benchmarks",
     href: "/industry-benchmarks",
     description: "Australian workforce statistics and analytics",
