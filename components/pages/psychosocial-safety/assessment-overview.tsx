@@ -257,6 +257,29 @@ export default function AssessmentOverview() {
       </motion.section>
 
       <motion.section variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+        <Link href="/resources/psychosocial-safety/assessment/self-assessment">
+          <Card className="p-6 border-[#6B8DD6]/30 bg-gradient-to-r from-[#6B8DD6]/5 to-[#635BFF]/5 hover:shadow-md transition-shadow cursor-pointer group mb-8" data-testid="card-self-assessment-cta">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <div className="rounded-full bg-[#6B8DD6]/10 p-3 shrink-0">
+                  <Shield className="h-6 w-6 text-[#6B8DD6]" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <h3 className="font-bold text-lg">Take the Free Compliance Readiness Self-Assessment</h3>
+                    <Badge className="bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-xs">5 min</Badge>
+                  </div>
+                  <p className="text-sm text-muted-foreground">
+                    Discover where your organisation stands, identify your gaps, and get personalised
+                    recommendations based on your role, industry, and current situation.
+                  </p>
+                </div>
+              </div>
+              <ArrowRight className="h-5 w-5 text-[#6B8DD6] group-hover:translate-x-1 transition-transform shrink-0 ml-4" />
+            </div>
+          </Card>
+        </Link>
+
         <div className="rounded-xl border bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20 p-6 mb-8">
           <div className="flex items-start gap-3">
             <AlertTriangle className="h-5 w-5 text-amber-600 dark:text-amber-400 mt-1 shrink-0" />

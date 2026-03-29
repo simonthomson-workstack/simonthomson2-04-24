@@ -79,7 +79,8 @@ Preferred communication style: Simple, everyday language.
     - `/assessment/guarding-minds/` — Guarding Minds at Work (Canada, CAN/CSA-Z1003)
     - `/assessment/wpai/` — Work Positive Audit & Improvement (Scotland/Ireland)
     - `/assessment/everperform-approach/` — Everperform transparent continuous listening approach (episodic vs continuous comparison, 17-hazard coverage, detect-direct-act-monitor cycle, compliance argument)
-    - Components in `components/pages/psychosocial-safety/assessment-*.tsx`
+    - `/assessment/self-assessment/` — Interactive multi-step compliance readiness self-assessment (ScoreApp-style wizard with role selection, industry profiling, initiative check, claims awareness, personal concern, compliance awareness quiz, then personalised results with industry-specific risk stats, cost impacts, personal liability warnings, and prioritised recommendations)
+    - Components in `components/pages/psychosocial-safety/assessment-*.tsx` and `self-assessment.tsx`
   - Layout: `app/resources/psychosocial-safety/layout.tsx` (client, sidebar nav), components in `components/pages/psychosocial-safety/`
   - Navigation: Added to Resources dropdown in main nav. Featured banner on `/resources` page.
 
