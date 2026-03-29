@@ -338,12 +338,12 @@ export default function SelfAssessment() {
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
         <Link
           href="/resources/psychosocial-safety/assessment"
-          className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-4"
+          className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-3 block"
           data-testid="link-back-assessment"
         >
           <ArrowLeft className="mr-1 h-3 w-3" /> Back to Assessment Tools
         </Link>
-        <span className="mb-4 inline-flex items-center gap-1.5 bg-emerald-500 text-white text-[12px] font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-sm w-fit">
+        <span className="mb-4 inline-flex items-center gap-1.5 bg-emerald-500 text-white text-[12px] font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-sm">
           <Shield className="h-4 w-4" /> Free Self-Assessment
         </span>
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl mb-2">
