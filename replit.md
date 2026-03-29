@@ -70,6 +70,16 @@ Preferred communication style: Simple, everyday language.
   - `/resources/psychosocial-safety/resources-updates/` — Regulator links, downloadable resources, timeline, case studies
   - `/resources/psychosocial-safety/stakeholders/` — Tabbed guides for employees, managers, senior mgmt, HR, executives/directors, board
   - `/resources/psychosocial-safety/everperform-solution/` — EP Score, early detection, conversation facilitation, integrated data
+  - `/resources/psychosocial-safety/assessment/` — Assessment Tools section (global instrument comparison):
+    - Main overview page with hazard coverage comparison table (17 Comcare hazards vs 7 instruments), operational comparison table (speed, anonymity, frequency, manager visibility, compliance evidence), and "Why We Strenuously Recommend Everperform" section
+    - `/assessment/people-at-work/` — People at Work survey (Australia, retired 2024)
+    - `/assessment/copsoq-iii/` — Copenhagen Psychosocial Questionnaire III (Europe/Denmark)
+    - `/assessment/iso-45003/` — ISO 45003:2021 international standard (framework)
+    - `/assessment/hse-management-standards/` — UK HSE Management Standards Indicator Tool (35 items, 6 domains)
+    - `/assessment/guarding-minds/` — Guarding Minds at Work (Canada, CAN/CSA-Z1003)
+    - `/assessment/wpai/` — Work Positive Audit & Improvement (Scotland/Ireland)
+    - `/assessment/everperform-approach/` — Everperform transparent continuous listening approach (episodic vs continuous comparison, 17-hazard coverage, detect-direct-act-monitor cycle, compliance argument)
+    - Components in `components/pages/psychosocial-safety/assessment-*.tsx`
   - Layout: `app/resources/psychosocial-safety/layout.tsx` (client, sidebar nav), components in `components/pages/psychosocial-safety/`
   - Navigation: Added to Resources dropdown in main nav. Featured banner on `/resources` page.
 

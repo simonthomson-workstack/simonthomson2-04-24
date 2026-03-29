@@ -17,6 +17,7 @@ import {
   Home,
   Menu,
   X,
+  ClipboardCheck,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
@@ -51,6 +52,12 @@ const sidebarLinks = [
     href: "/resources/psychosocial-safety/physical-vs-psychological",
     icon: Scale,
     description: "Comparing workplace injury types",
+  },
+  {
+    title: "Assessment Tools",
+    href: "/resources/psychosocial-safety/assessment",
+    icon: ClipboardCheck,
+    description: "Global assessment instruments compared",
   },
   {
     title: "Resources & Updates",
