@@ -250,7 +250,12 @@ export function Navigation() {
               <NavigationMenuContent>
                 <ul className="grid w-[450px] gap-3 p-4 md:grid-cols-2">
                   {resourcesItems.map((item) => (
-                    <li key={item.title}>
+                    <li key={item.title} className={"isNew" in item && item.isNew ? "relative overflow-visible" : ""}>
+                      {"isNew" in item && item.isNew && (
+                        <span className="absolute -top-2.5 right-3 z-10 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500 text-white leading-none shadow-sm">
+                          NEW
+                        </span>
+                      )}
                       <button
                         onClick={() => handleNavClick(item.href)}
                         className="block w-full text-left select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover-elevate"
@@ -258,14 +263,9 @@ export function Navigation() {
                       >
                         <div className="flex items-center gap-2">
                           <item.icon className="h-5 w-5 text-primary shrink-0" />
-                          <div className="text-sm font-medium leading-none">
+                          <div className="text-sm font-medium leading-none whitespace-nowrap">
                             {item.title}
                           </div>
-                          {"isNew" in item && item.isNew && (
-                            <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500 text-white leading-none shadow-sm">
-                              NEW
-                            </span>
-                          )}
                         </div>
                         <p className="line-clamp-2 text-sm leading-snug text-muted-foreground mt-1 pl-7">
                           {item.description}
