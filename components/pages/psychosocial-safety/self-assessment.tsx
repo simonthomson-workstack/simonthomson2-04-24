@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef } from "react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -24,10 +24,14 @@ import {
   Scale,
   UserCheck,
   Info,
+  Mail,
+  Phone,
+  Loader2,
+  Download,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const TOTAL_STEPS = 7;
+const TOTAL_STEPS = 8;
 
 const roles = [
   { id: "executive", label: "Executive or Partner", icon: Briefcase, description: "C-suite, managing partner, or equivalent" },
@@ -250,6 +254,16 @@ const slideVariants = {
   exit: (direction: number) => ({ x: direction > 0 ? -300 : 300, opacity: 0 }),
 };
 
+interface ReportFormData {
+  email: string;
+  firstName: string;
+  lastName: string;
+  newsletter: boolean;
+  contactMe: boolean;
+  contactMethod: "email" | "phone";
+  contactDetail: string;
+}
+
 export default function SelfAssessment() {
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState(1);
@@ -262,6 +276,18 @@ export default function SelfAssessment() {
     concern: "",
     awareness: {},
   });
+  const [reportForm, setReportForm] = useState<ReportFormData>({
+    email: "",
+    firstName: "",
+    lastName: "",
+    newsletter: false,
+    contactMe: false,
+    contactMethod: "email",
+    contactDetail: "",
+  });
+  const [reportSubmitting, setReportSubmitting] = useState(false);
+  const [reportSubmitted, setReportSubmitted] = useState(false);
+  const [reportError, setReportError] = useState("");
 
   const canProceed = useMemo(() => {
     switch (step) {
@@ -271,10 +297,11 @@ export default function SelfAssessment() {
       case 3: return answers.claims !== "";
       case 4: return answers.concern !== "";
       case 5: return Object.keys(answers.awareness).length === awarenessQuestions.length;
-      case 6: return true;
+      case 6: return reportForm.email !== "" && reportForm.firstName !== "";
+      case 7: return true;
       default: return false;
     }
-  }, [step, answers]);
+  }, [step, answers, reportForm]);
 
   function next() {
     if (canProceed && step < TOTAL_STEPS) {
@@ -372,6 +399,48 @@ export default function SelfAssessment() {
               <StepAwareness answers={answers} setAnswers={setAnswers} />
             )}
             {step === 6 && (
+              <StepReportForm
+                reportForm={reportForm}
+                setReportForm={setReportForm}
+                reportSubmitting={reportSubmitting}
+                reportSubmitted={reportSubmitted}
+                reportError={reportError}
+                onSubmit={async () => {
+                  setReportSubmitting(true);
+                  setReportError("");
+                  try {
+                    const res = await fetch("/api/self-assessment-report", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({
+                        reportForm,
+                        answers,
+                        complianceScore,
+                        riskLevel: riskLevel.level,
+                        industryProfile,
+                        adjustedClaimsPerHundred,
+                        personalRisk,
+                        recommendations: getRecommendations(answers, complianceScore),
+                      }),
+                    });
+                    if (!res.ok) {
+                      const data = await res.json().catch(() => ({}));
+                      throw new Error(data.error || "Failed to send report");
+                    }
+                    setReportSubmitted(true);
+                    setTimeout(() => {
+                      setDirection(1);
+                      setStep(7);
+                    }, 1500);
+                  } catch (err: any) {
+                    setReportError(err.message || "Something went wrong. Please try again.");
+                  } finally {
+                    setReportSubmitting(false);
+                  }
+                }}
+              />
+            )}
+            {step === 7 && (
               <StepResults
                 answers={answers}
                 complianceScore={complianceScore}
@@ -385,12 +454,12 @@ export default function SelfAssessment() {
         </AnimatePresence>
       </div>
 
-      {step > 0 && step < TOTAL_STEPS && (
+      {step > 0 && step < TOTAL_STEPS && step !== 7 && (
         <div className="flex items-center justify-between pt-4 border-t">
           <Button variant="ghost" onClick={prev} data-testid="button-prev-step">
             <ArrowLeft className="mr-2 h-4 w-4" /> Previous
           </Button>
-          {step < TOTAL_STEPS - 1 ? (
+          {step < 5 ? (
             <Button
               onClick={next}
               disabled={!canProceed}
@@ -399,16 +468,16 @@ export default function SelfAssessment() {
             >
               Next <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
-          ) : (
+          ) : step === 5 ? (
             <Button
               onClick={next}
               disabled={!canProceed}
               className="bg-[#6B8DD6] hover:bg-[#5a7bc4]"
               data-testid="button-view-results"
             >
-              View Your Results <ArrowRight className="ml-2 h-4 w-4" />
+              Send me my report <Mail className="ml-2 h-4 w-4" />
             </Button>
-          )}
+          ) : null}
         </div>
       )}
     </div>
@@ -706,6 +775,185 @@ function StepAwareness({
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+function StepReportForm({
+  reportForm,
+  setReportForm,
+  reportSubmitting,
+  reportSubmitted,
+  reportError,
+  onSubmit,
+}: {
+  reportForm: ReportFormData;
+  setReportForm: React.Dispatch<React.SetStateAction<ReportFormData>>;
+  reportSubmitting: boolean;
+  reportSubmitted: boolean;
+  reportError: string;
+  onSubmit: () => void;
+}) {
+  return (
+    <div className="space-y-6">
+      <div className="text-center mb-6">
+        <div className="rounded-full bg-[#6B8DD6]/10 p-3 w-fit mx-auto mb-4">
+          <Mail className="h-8 w-8 text-[#6B8DD6]" />
+        </div>
+        <h2 className="text-2xl font-bold mb-2">Send me my report</h2>
+        <p className="text-sm text-muted-foreground max-w-md mx-auto">
+          We&apos;ll email you a professionally formatted PDF of your compliance readiness results,
+          including a summary of your responses and personalised recommendations.
+        </p>
+      </div>
+
+      {reportSubmitted ? (
+        <Card className="p-8 text-center border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/10">
+          <CheckCircle2 className="h-12 w-12 text-green-500 mx-auto mb-4" />
+          <h3 className="text-lg font-bold mb-2">Report on its way!</h3>
+          <p className="text-sm text-muted-foreground">
+            Check your inbox at <strong>{reportForm.email}</strong> — your report will arrive shortly.
+          </p>
+          <p className="text-xs text-muted-foreground mt-2">Loading your results now...</p>
+        </Card>
+      ) : (
+        <Card className="p-6">
+          <div className="space-y-5">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="block text-sm font-semibold mb-1.5">
+                  First name <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  value={reportForm.firstName}
+                  onChange={(e) => setReportForm((p) => ({ ...p, firstName: e.target.value }))}
+                  className="w-full px-3 py-2.5 rounded-lg border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-[#6B8DD6]/50 focus:border-[#6B8DD6]"
+                  placeholder="First name"
+                  data-testid="input-report-firstname"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold mb-1.5">
+                  Last name <span className="text-muted-foreground text-xs">(optional)</span>
+                </label>
+                <input
+                  type="text"
+                  value={reportForm.lastName}
+                  onChange={(e) => setReportForm((p) => ({ ...p, lastName: e.target.value }))}
+                  className="w-full px-3 py-2.5 rounded-lg border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-[#6B8DD6]/50 focus:border-[#6B8DD6]"
+                  placeholder="Last name"
+                  data-testid="input-report-lastname"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-sm font-semibold mb-1.5">
+                Email address <span className="text-red-500">*</span>
+              </label>
+              <input
+                type="email"
+                value={reportForm.email}
+                onChange={(e) => setReportForm((p) => ({ ...p, email: e.target.value }))}
+                className="w-full px-3 py-2.5 rounded-lg border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-[#6B8DD6]/50 focus:border-[#6B8DD6]"
+                placeholder="you@company.com"
+                data-testid="input-report-email"
+              />
+            </div>
+
+            <div className="border-t pt-5">
+              <p className="text-sm font-semibold mb-3">Stay informed</p>
+              <label className="flex items-start gap-3 cursor-pointer mb-3" data-testid="checkbox-newsletter">
+                <input
+                  type="checkbox"
+                  checked={reportForm.newsletter}
+                  onChange={(e) => setReportForm((p) => ({ ...p, newsletter: e.target.checked }))}
+                  className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-[#6B8DD6]"
+                />
+                <span className="text-sm text-muted-foreground">
+                  Add me to the Psychosocial Safety updates newsletter
+                </span>
+              </label>
+              <label className="flex items-start gap-3 cursor-pointer" data-testid="checkbox-contact">
+                <input
+                  type="checkbox"
+                  checked={reportForm.contactMe}
+                  onChange={(e) => setReportForm((p) => ({ ...p, contactMe: e.target.checked }))}
+                  className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-[#6B8DD6]"
+                />
+                <span className="text-sm text-muted-foreground">
+                  I&apos;d like a member of the team to contact me with further no-obligation information
+                </span>
+              </label>
+            </div>
+
+            {reportForm.contactMe && (
+              <div className="bg-muted/50 rounded-lg p-4 space-y-3">
+                <p className="text-sm font-semibold">How would you prefer to be contacted?</p>
+                <div className="flex gap-4">
+                  <label className="flex items-center gap-2 cursor-pointer" data-testid="radio-contact-email">
+                    <input
+                      type="radio"
+                      name="contactMethod"
+                      checked={reportForm.contactMethod === "email"}
+                      onChange={() => setReportForm((p) => ({ ...p, contactMethod: "email", contactDetail: p.contactMethod === "email" ? p.contactDetail : p.email }))}
+                      className="accent-[#6B8DD6]"
+                    />
+                    <Mail className="h-4 w-4 text-muted-foreground" />
+                    <span className="text-sm">Email</span>
+                  </label>
+                  <label className="flex items-center gap-2 cursor-pointer" data-testid="radio-contact-phone">
+                    <input
+                      type="radio"
+                      name="contactMethod"
+                      checked={reportForm.contactMethod === "phone"}
+                      onChange={() => setReportForm((p) => ({ ...p, contactMethod: "phone", contactDetail: "" }))}
+                      className="accent-[#6B8DD6]"
+                    />
+                    <Phone className="h-4 w-4 text-muted-foreground" />
+                    <span className="text-sm">Phone</span>
+                  </label>
+                </div>
+                {reportForm.contactMethod === "phone" && (
+                  <input
+                    type="tel"
+                    value={reportForm.contactDetail}
+                    onChange={(e) => setReportForm((p) => ({ ...p, contactDetail: e.target.value }))}
+                    className="w-full px-3 py-2.5 rounded-lg border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-[#6B8DD6]/50 focus:border-[#6B8DD6]"
+                    placeholder="Your phone number"
+                    data-testid="input-contact-phone"
+                  />
+                )}
+              </div>
+            )}
+
+            {reportError && (
+              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-3 text-sm text-red-600 dark:text-red-400" data-testid="report-error">
+                {reportError}
+              </div>
+            )}
+
+            <Button
+              onClick={onSubmit}
+              disabled={reportSubmitting || !reportForm.email || !reportForm.firstName}
+              className="w-full bg-[#6B8DD6] hover:bg-[#5a7bc4] py-6 text-base"
+              data-testid="button-send-report"
+            >
+              {reportSubmitting ? (
+                <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Sending your report...</>
+              ) : (
+                <><Download className="mr-2 h-4 w-4" /> Send me my report</>
+              )}
+            </Button>
+
+            <p className="text-xs text-muted-foreground text-center">
+              We respect your privacy. Your details will only be used to send your report
+              and for the preferences you select above.
+            </p>
+          </div>
+        </Card>
+      )}
     </div>
   );
 }
