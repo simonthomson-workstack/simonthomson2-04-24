@@ -258,7 +258,10 @@ export default function AssessmentOverview() {
 
       <motion.section variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
         <Link href="/resources/psychosocial-safety/assessment/self-assessment">
-          <Card className="p-6 border-[#6B8DD6]/30 bg-gradient-to-r from-[#6B8DD6]/5 to-[#635BFF]/5 hover:shadow-md transition-shadow cursor-pointer group mb-8" data-testid="card-self-assessment-cta">
+          <Card className="relative p-6 border-[#6B8DD6]/30 bg-gradient-to-r from-[#6B8DD6]/5 to-[#635BFF]/5 hover:shadow-md transition-shadow cursor-pointer group mb-8 overflow-visible" data-testid="card-self-assessment-cta">
+            <div className="absolute -top-3 left-6">
+              <span className="inline-block bg-emerald-500 text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">Highly Recommended</span>
+            </div>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
                 <div className="rounded-full bg-[#6B8DD6]/10 p-3 shrink-0">
