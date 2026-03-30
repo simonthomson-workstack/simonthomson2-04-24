@@ -40,11 +40,12 @@ const pillars = [
     title: "Wellbeing & Engagement",
     roiValue: "21×",
     roiLabel: "Return on Investment",
-    color: "from-blue-600 to-cyan-500",
-    bgLight: "bg-blue-50 dark:bg-blue-950/30",
-    borderColor: "border-blue-500",
-    textColor: "text-blue-600 dark:text-blue-400",
-    badgeColor: "bg-blue-600",
+    color: "from-violet-600 to-blue-500",
+    bgLight: "bg-violet-50 dark:bg-violet-950/30",
+    borderColor: "border-violet-500",
+    textColor: "text-violet-600 dark:text-violet-400",
+    badgeColor: "bg-violet-600",
+    statColor: "text-violet-600 dark:text-violet-400",
     icon: Heart,
     description:
       "Burnout, absenteeism, presenteeism, and the domino effect of regrettable departures represent the most significant — and most preventable — drains on organisational performance.",
@@ -141,6 +142,7 @@ const pillars = [
     borderColor: "border-emerald-500",
     textColor: "text-emerald-600 dark:text-emerald-400",
     badgeColor: "bg-emerald-600",
+    statColor: "text-emerald-600 dark:text-emerald-400",
     icon: TrendingUp,
     description:
       "Better performance management is not about pressure — it is about precision. When organisations have a clear, real-time view of productivity alongside wellbeing signals, they can motivate, sustain, and deploy their people where the greatest value is created.",
@@ -192,11 +194,12 @@ const pillars = [
     title: "Compliance & Regulatory",
     roiValue: "Risk Mitigated",
     roiLabel: "Proactive Duty of Care",
-    color: "from-purple-600 to-violet-500",
-    bgLight: "bg-purple-50 dark:bg-purple-950/30",
-    borderColor: "border-purple-500",
-    textColor: "text-purple-600 dark:text-purple-400",
-    badgeColor: "bg-purple-600",
+    color: "from-amber-500 to-orange-500",
+    bgLight: "bg-amber-50 dark:bg-amber-950/30",
+    borderColor: "border-amber-500",
+    textColor: "text-amber-600 dark:text-amber-400",
+    badgeColor: "bg-amber-600",
+    statColor: "text-amber-600 dark:text-amber-400",
     icon: Shield,
     description:
       "The regulatory landscape for Australian employers has never been more demanding. Penalties for non-compliance have escalated sharply, criminal liability now applies, and the volume of claims is at a ten-year high.",
@@ -248,11 +251,12 @@ const pillars = [
     title: "Reputation Protection",
     roiValue: "Incalculable",
     roiLabel: "Protect What Can't Be Recovered",
-    color: "from-slate-700 to-slate-900",
-    bgLight: "bg-slate-50 dark:bg-slate-950/30",
-    borderColor: "border-slate-600",
-    textColor: "text-slate-700 dark:text-slate-300",
-    badgeColor: "bg-slate-700",
+    color: "from-blue-600 to-indigo-600",
+    bgLight: "bg-blue-50 dark:bg-blue-950/30",
+    borderColor: "border-blue-500",
+    textColor: "text-blue-600 dark:text-blue-400",
+    badgeColor: "bg-blue-600",
+    statColor: "text-blue-600 dark:text-blue-400",
     icon: Award,
     description:
       "Reputation determines which contracts an organisation wins, which investors back it, which talent chooses to join it, and which regulators treat it favourably. Everperform helps organisations protect, demonstrate, and strengthen their reputation as responsible, well-managed employers.",
@@ -386,22 +390,16 @@ const researchSources = [
   },
 ];
 
-function AnimatedCounter({ value, suffix = "" }: { value: string; suffix?: string }) {
-  const numericMatch = value.match(/^([\d,.]+)/);
-  if (!numericMatch) {
-    return <span>{value}</span>;
-  }
-  return <span>{value}{suffix}</span>;
-}
-
 function StatCard({
   stat,
   index,
   accentColor,
+  statColor,
 }: {
   stat: { value: string; description: string; source: string };
   index: number;
   accentColor: string;
+  statColor: string;
 }) {
   return (
     <motion.div
@@ -412,15 +410,15 @@ function StatCard({
       className="group"
       data-testid={`stat-card-${index}`}
     >
-      <Card className="relative overflow-hidden h-full p-6 hover:shadow-lg transition-all duration-300 border-border/50 hover:border-border">
-        <div className={`absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b ${accentColor} opacity-60 group-hover:opacity-100 transition-opacity`} />
-        <div className={`text-3xl md:text-4xl font-black mb-3 ${accentColor.includes("blue") ? "text-blue-600 dark:text-blue-400" : accentColor.includes("emerald") ? "text-emerald-600 dark:text-emerald-400" : accentColor.includes("purple") ? "text-purple-600 dark:text-purple-400" : "text-slate-700 dark:text-slate-300"}`}>
+      <Card className="relative overflow-hidden h-full p-6 hover-elevate transition-all duration-300 border-border/50 hover:border-border">
+        <div className={`absolute top-0 left-0 w-1 h-full bg-gradient-to-b ${accentColor} opacity-40 group-hover:opacity-100 transition-opacity`} />
+        <div className={`text-3xl md:text-4xl font-black mb-3 tracking-tight ${statColor}`}>
           {stat.value}
         </div>
-        <p className="text-base text-foreground/80 leading-relaxed mb-3">
+        <p className="text-sm text-foreground/80 leading-relaxed mb-3">
           {stat.description}
         </p>
-        <p className="text-xs text-muted-foreground/60 italic">
+        <p className="text-xs text-muted-foreground/50 italic">
           {stat.source}
         </p>
       </Card>
@@ -440,13 +438,6 @@ function PillarSection({
   onToggle: () => void;
 }) {
   const Icon = pillar.icon;
-  const colorMap: Record<string, string> = {
-    engagement: "text-blue-600 dark:text-blue-400",
-    performance: "text-emerald-600 dark:text-emerald-400",
-    compliance: "text-purple-600 dark:text-purple-400",
-    reputation: "text-slate-700 dark:text-slate-300",
-  };
-  const statTextColor = colorMap[pillar.id] || "";
 
   return (
     <motion.div
@@ -457,13 +448,13 @@ function PillarSection({
       id={`pillar-${pillar.id}`}
       data-testid={`pillar-section-${pillar.id}`}
     >
-      <Card className="overflow-hidden border-border/50">
+      <Card className="overflow-hidden border-border/50 hover:border-border/80 transition-colors">
         <div
           className={`relative bg-gradient-to-r ${pillar.color} p-5 sm:p-8 md:p-10 cursor-pointer`}
           onClick={onToggle}
           data-testid={`pillar-header-${pillar.id}`}
         >
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.1),transparent_70%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.12),transparent_70%)]" />
           <div className="relative z-10">
             <div className="flex items-start gap-4 sm:gap-5 mb-4 sm:mb-0">
               <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center flex-shrink-0">
@@ -473,7 +464,7 @@ function PillarSection({
                 <span className="text-xs font-bold uppercase tracking-[3px] text-white/50 block mb-1.5">
                   Dimension {pillar.pillarNum}
                 </span>
-                <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-2">
+                <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-2 tracking-tight">
                   {pillar.title}
                 </h3>
                 <p className="text-white/70 text-sm sm:text-base max-w-xl leading-relaxed hidden md:block">
@@ -490,7 +481,7 @@ function PillarSection({
                   {pillar.roiLabel}
                 </span>
               </div>
-              <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0">
+              <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center flex-shrink-0">
                 {isExpanded ? (
                   <ChevronUp className="h-6 w-6 md:h-7 md:w-7 text-white" />
                 ) : (
@@ -509,7 +500,7 @@ function PillarSection({
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.4, ease: "easeInOut" }}
             >
-              <div className="p-8 md:p-10 space-y-8">
+              <div className="p-6 sm:p-8 md:p-10 space-y-8">
                 <p className="text-base text-muted-foreground leading-relaxed md:hidden">
                   {pillar.description}
                 </p>
@@ -521,13 +512,14 @@ function PillarSection({
                       stat={stat}
                       index={i}
                       accentColor={pillar.color}
+                      statColor={pillar.statColor}
                     />
                   ))}
                 </div>
 
                 {pillar.id === "engagement" && pillar.contextStats && (
                   <div className="space-y-4">
-                    <h4 className="text-base font-bold uppercase tracking-wider text-muted-foreground">
+                    <h4 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
                       The True Cost of Turnover
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -537,6 +529,7 @@ function PillarSection({
                           stat={stat}
                           index={i}
                           accentColor={pillar.color}
+                          statColor={pillar.statColor}
                         />
                       ))}
                     </div>
@@ -545,7 +538,7 @@ function PillarSection({
 
                 {pillar.id === "engagement" && pillar.mentalHealthStats && (
                   <div className="space-y-4">
-                    <h4 className="text-base font-bold uppercase tracking-wider text-muted-foreground">
+                    <h4 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
                       Australian Mental Health at Work
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -555,6 +548,7 @@ function PillarSection({
                           stat={stat}
                           index={i}
                           accentColor={pillar.color}
+                          statColor={pillar.statColor}
                         />
                       ))}
                     </div>
@@ -564,9 +558,9 @@ function PillarSection({
                 <div
                   className={`${pillar.bgLight} rounded-xl p-6 border-l-4 ${pillar.borderColor}`}
                 >
-                  <p className="text-base italic leading-relaxed text-foreground/80">
+                  <p className="text-sm italic leading-relaxed text-foreground/80">
                     <strong>Key insight:</strong> {pillar.insight}{" "}
-                    <span className="text-muted-foreground text-sm">
+                    <span className="text-muted-foreground text-xs">
                       ({pillar.insightSource})
                     </span>
                   </p>
@@ -610,11 +604,12 @@ export default function ROIPage() {
     <div className="min-h-screen flex flex-col bg-background">
       <Navigation />
       <main className="flex-1">
-        <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 py-20 md:py-28">
+        <section className="relative overflow-hidden py-20 md:py-28" style={{ background: "linear-gradient(135deg, hsl(243 40% 12%) 0%, hsl(220 30% 8%) 50%, hsl(187 30% 10%) 100%)" }}>
           <div className="absolute inset-0">
-            <div className="absolute top-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full bg-blue-500/10 blur-3xl" />
-            <div className="absolute bottom-[-20%] left-[-5%] w-[400px] h-[400px] rounded-full bg-purple-500/8 blur-3xl" />
-            <div className="absolute top-[40%] left-[30%] w-[300px] h-[300px] rounded-full bg-teal-500/6 blur-3xl" />
+            <div className="absolute top-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full blur-3xl" style={{ background: "rgba(56,49,250,0.12)" }} />
+            <div className="absolute bottom-[-20%] left-[-5%] w-[400px] h-[400px] rounded-full blur-3xl" style={{ background: "rgba(62,168,174,0.08)" }} />
+            <div className="absolute top-[40%] left-[30%] w-[300px] h-[300px] rounded-full blur-3xl" style={{ background: "rgba(108,71,255,0.06)" }} />
+            <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px)", backgroundSize: "32px 32px" }} />
           </div>
 
           <div className="container px-4 md:px-6 relative z-10">
@@ -626,24 +621,24 @@ export default function ROIPage() {
             >
               <Badge
                 variant="secondary"
-                className="mb-6 bg-white/10 text-white/90 border-white/20 backdrop-blur-sm"
+                className="mb-6 glass-button text-white/90 border-white/15"
                 data-testid="badge-roi-hero"
               >
                 <Sparkles className="h-3 w-3 mr-1" />
                 Evidence-Based People Performance
               </Badge>
               <h1
-                className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
+                className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6 leading-tight tracking-tight"
                 data-testid="heading-roi-hero"
               >
                 Sustainable Performance.{" "}
-                <span className="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+                <span className="gradient-text">
                   Real, Measurable Returns.
                 </span>
               </h1>
-              <p className="text-lg md:text-xl text-white/60 max-w-3xl mx-auto leading-relaxed mb-10">
-                Everperform's framework is built around four interconnected
-                dimensions, each grounded in independent research from the world's
+              <p className="text-lg md:text-xl text-white/50 max-w-3xl mx-auto leading-relaxed mb-10">
+                Everperform&apos;s framework is built around four interconnected
+                dimensions, each grounded in independent research from the world&apos;s
                 leading authorities on work, performance, and human potential.
               </p>
 
@@ -662,7 +657,7 @@ export default function ROIPage() {
                       document.getElementById(`pillar-${pillar.id}`)?.scrollIntoView({ behavior: "smooth" });
                     }}
                   >
-                    <div className={`bg-gradient-to-br ${pillar.color} rounded-xl p-4 text-center hover:scale-105 transition-transform duration-300 h-full flex flex-col justify-between`}>
+                    <div className={`bg-gradient-to-br ${pillar.color} rounded-xl p-4 text-center hover:scale-[1.03] transition-all duration-300 h-full flex flex-col justify-between backdrop-blur-sm border border-white/10`}>
                       <div>
                         <div className="text-[10px] uppercase tracking-[2px] text-white/40 font-bold mb-1">
                           Dimension {pillar.pillarNum}
@@ -682,23 +677,24 @@ export default function ROIPage() {
           </div>
         </section>
 
-        <section className="py-12 md:py-16 bg-muted/30">
+        <section className="py-14 md:py-20 bg-muted/30">
           <div className="container px-4 md:px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
-              className="text-center mb-8"
+              className="text-center mb-10"
             >
               <Badge variant="outline" className="mb-4" data-testid="badge-landscape">
                 <AlertTriangle className="h-3 w-3 mr-1" />
                 The Australian Workplace Landscape
               </Badge>
-              <h2 className="text-2xl md:text-3xl font-bold mb-3" data-testid="heading-landscape">
-                Why This Matters Now
+              <h2 className="text-2xl md:text-3xl font-bold mb-3 tracking-tight" data-testid="heading-landscape">
+                Why This Matters{" "}
+                <span className="gradient-text">Now</span>
               </h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
+              <p className="text-muted-foreground max-w-2xl mx-auto text-sm">
                 The stakes for Australian organisations have rarely been higher.
                 Understanding the current environment is the first step to
                 protecting your people and your organisation.
@@ -717,12 +713,12 @@ export default function ROIPage() {
                     viewport={{ once: true }}
                     data-testid={`landscape-stat-${i}`}
                   >
-                    <Card className="p-5 h-full border-t-4 border-t-amber-500/80 hover:shadow-md transition-shadow">
+                    <Card className="p-5 h-full hover-elevate transition-all duration-300 border-border/50">
                       <div className="flex items-center gap-3 mb-3">
                         <div className="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center flex-shrink-0">
                           <Icon className="h-5 w-5 text-amber-600 dark:text-amber-400" />
                         </div>
-                        <span className="text-2xl font-black text-foreground">
+                        <span className="text-2xl font-black text-foreground tracking-tight">
                           {stat.value}
                         </span>
                       </div>
@@ -743,7 +739,7 @@ export default function ROIPage() {
               whileInView={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.4 }}
               viewport={{ once: true }}
-              className="text-center text-sm text-muted-foreground mt-6 max-w-2xl mx-auto"
+              className="text-center text-sm text-muted-foreground mt-8 max-w-2xl mx-auto"
             >
               Against this backdrop, Everperform provides organisations with the
               early-warning intelligence, performance insight, and compliance
@@ -752,19 +748,20 @@ export default function ROIPage() {
           </div>
         </section>
 
-        <section className="py-12 md:py-16">
+        <section className="py-14 md:py-20">
           <div className="container px-4 md:px-6">
-            <div className="flex items-center justify-between mb-8">
+            <div className="flex items-center justify-between mb-10">
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5 }}
                 viewport={{ once: true }}
               >
-                <h2 className="text-2xl md:text-3xl font-bold" data-testid="heading-pillars">
-                  Four Dimensions of Measurable ROI
+                <h2 className="text-2xl md:text-3xl font-bold tracking-tight" data-testid="heading-pillars">
+                  Four Dimensions of{" "}
+                  <span className="gradient-text">Measurable ROI</span>
                 </h2>
-                <p className="text-muted-foreground mt-1 text-sm">
+                <p className="text-muted-foreground mt-2 text-sm">
                   Click each dimension to explore the research and evidence
                 </p>
               </motion.div>
@@ -773,6 +770,7 @@ export default function ROIPage() {
                   variant="outline"
                   size="sm"
                   onClick={expandAll}
+                  className="hover-elevate"
                   data-testid="button-expand-all"
                 >
                   Expand All
@@ -781,6 +779,7 @@ export default function ROIPage() {
                   variant="outline"
                   size="sm"
                   onClick={collapseAll}
+                  className="hover-elevate"
                   data-testid="button-collapse-all"
                 >
                   Collapse All
@@ -802,8 +801,12 @@ export default function ROIPage() {
           </div>
         </section>
 
-        <section className="py-12 md:py-16 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-          <div className="container px-4 md:px-6">
+        <section className="relative py-14 md:py-20 overflow-hidden" style={{ background: "linear-gradient(135deg, hsl(243 40% 12%) 0%, hsl(220 30% 8%) 50%, hsl(187 30% 10%) 100%)" }}>
+          <div className="absolute inset-0">
+            <div className="absolute top-[-10%] left-[20%] w-[400px] h-[400px] rounded-full blur-3xl" style={{ background: "rgba(56,49,250,0.08)" }} />
+            <div className="absolute bottom-[-10%] right-[10%] w-[300px] h-[300px] rounded-full blur-3xl" style={{ background: "rgba(62,168,174,0.06)" }} />
+          </div>
+          <div className="container px-4 md:px-6 relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -811,13 +814,13 @@ export default function ROIPage() {
               viewport={{ once: true }}
               className="text-center mb-10"
             >
-              <h2 className="text-2xl md:text-3xl font-bold text-white mb-3" data-testid="heading-connections">
+              <h2 className="text-2xl md:text-3xl font-bold text-white mb-3 tracking-tight" data-testid="heading-connections">
                 How the Dimensions{" "}
-                <span className="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+                <span className="gradient-text">
                   Reinforce Each Other
                 </span>
               </h2>
-              <p className="text-white/50 max-w-xl mx-auto text-sm">
+              <p className="text-white/40 max-w-xl mx-auto text-sm">
                 The four dimensions of organisational performance are not
                 independent — they compound and amplify each other.
               </p>
@@ -835,14 +838,14 @@ export default function ROIPage() {
                     viewport={{ once: true }}
                     data-testid={`connection-card-${i}`}
                   >
-                    <div className="bg-white/5 border border-white/10 rounded-xl p-6 h-full hover:bg-white/8 transition-colors">
+                    <div className="glass-card rounded-xl p-6 h-full border border-white/10">
                       <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center mb-4">
-                        <ConnIcon className="h-5 w-5 text-cyan-400" />
+                        <ConnIcon className="h-5 w-5 text-[#3EA8AE]" />
                       </div>
                       <h3 className="text-white font-bold text-sm mb-2">
                         {conn.title}
                       </h3>
-                      <p className="text-white/60 text-sm leading-relaxed">
+                      <p className="text-white/50 text-sm leading-relaxed">
                         {conn.description}
                       </p>
                     </div>
@@ -853,20 +856,20 @@ export default function ROIPage() {
           </div>
         </section>
 
-        <section className="py-12 md:py-16 bg-muted/20">
+        <section className="py-14 md:py-20 bg-muted/20">
           <div className="container px-4 md:px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
-              className="text-center mb-8"
+              className="text-center mb-10"
             >
-              <h2 className="text-2xl md:text-3xl font-bold mb-3" data-testid="heading-sources">
+              <h2 className="text-2xl md:text-3xl font-bold mb-3 tracking-tight" data-testid="heading-sources">
                 Research Authorities
               </h2>
               <p className="text-muted-foreground text-sm max-w-xl mx-auto">
-                Grounded in independent research from the world's most respected
+                Grounded in independent research from the world&apos;s most respected
                 organisations on work, business, and human potential.
               </p>
             </motion.div>
@@ -881,7 +884,7 @@ export default function ROIPage() {
                   viewport={{ once: true }}
                   data-testid={`source-card-${i}`}
                 >
-                  <Card className="p-4 h-full text-center hover:shadow-md transition-shadow border-t-2 border-t-muted-foreground/20">
+                  <Card className="p-4 h-full text-center hover-elevate transition-all duration-300 border-border/50">
                     <h4 className="font-bold text-sm mb-1">{source.name}</h4>
                     <p className="text-[11px] text-muted-foreground leading-relaxed">
                       {source.role}
@@ -893,7 +896,7 @@ export default function ROIPage() {
           </div>
         </section>
 
-        <section className="py-12 md:py-16">
+        <section className="py-14 md:py-20">
           <div className="container px-4 md:px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -902,17 +905,18 @@ export default function ROIPage() {
               viewport={{ once: true }}
             >
               <Card className="overflow-hidden border-0 shadow-xl">
-                <div className="bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-500 p-8 md:p-12">
-                  <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div className="relative p-8 md:p-12 overflow-hidden" style={{ background: "linear-gradient(135deg, hsl(243 95% 59%) 0%, hsl(187 92% 42%) 100%)" }}>
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.1),transparent_60%)]" />
+                  <div className="flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
                     <div className="text-center md:text-left">
-                      <h2 className="text-2xl md:text-3xl font-bold text-white mb-3" data-testid="heading-cta">
-                        The organisations that lead don't just work their people
+                      <h2 className="text-2xl md:text-3xl font-bold text-white mb-3 tracking-tight" data-testid="heading-cta">
+                        The organisations that lead don&apos;t just work their people
                         harder.{" "}
                         <span className="text-white/80">
                           They understand them better.
                         </span>
                       </h2>
-                      <p className="text-white/70 max-w-xl leading-relaxed text-sm">
+                      <p className="text-white/60 max-w-xl leading-relaxed text-sm">
                         Everperform provides the intelligence, the evidence, and
                         the integrated platform to sustainably optimise
                         performance, protect wellbeing, manage psychosocial risk,
@@ -924,7 +928,7 @@ export default function ROIPage() {
                       <Button
                         asChild
                         size="lg"
-                        className="bg-white text-blue-700 hover:bg-white/90 font-bold"
+                        className="bg-white text-[#3831FA] hover:bg-white/90 font-bold"
                       >
                         <Link href="/demo" data-testid="link-roi-demo">
                           Get a Demo
