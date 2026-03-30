@@ -684,8 +684,8 @@ export default function PartnersNabHPP() {
                 data-testid={`stat-${stat.value.replace(/[^a-zA-Z0-9]/g, '')}`}
               >
                 <p className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">{stat.value}</p>
-                <p className="text-xs text-white/40 mt-1 leading-tight">{stat.label}</p>
-                <p className="text-[9px] text-white/20 mt-0.5">{stat.source}</p>
+                <p className="text-xs text-white/60 mt-1 leading-tight">{stat.label}</p>
+                <p className="text-[9px] text-white/40 mt-0.5">{stat.source}</p>
               </motion.div>
             ))}
           </div>
