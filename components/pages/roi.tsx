@@ -606,9 +606,9 @@ export default function ROIPage() {
       <main className="flex-1">
         <section className="relative overflow-hidden py-20 md:py-28" style={{ background: "linear-gradient(135deg, hsl(243 40% 12%) 0%, hsl(220 30% 8%) 50%, hsl(187 30% 10%) 100%)" }}>
           <div className="absolute inset-0">
-            <div className="absolute top-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full blur-3xl" style={{ background: "rgba(56,49,250,0.12)" }} />
-            <div className="absolute bottom-[-20%] left-[-5%] w-[400px] h-[400px] rounded-full blur-3xl" style={{ background: "rgba(62,168,174,0.08)" }} />
-            <div className="absolute top-[40%] left-[30%] w-[300px] h-[300px] rounded-full blur-3xl" style={{ background: "rgba(108,71,255,0.06)" }} />
+            <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px]" style={{ background: "radial-gradient(circle, rgba(56,49,250,0.15) 0%, rgba(56,49,250,0) 70%)" }} />
+            <div className="absolute bottom-[-20%] left-[-5%] w-[500px] h-[500px]" style={{ background: "radial-gradient(circle, rgba(62,168,174,0.1) 0%, rgba(62,168,174,0) 70%)" }} />
+            <div className="absolute top-[40%] left-[30%] w-[400px] h-[400px]" style={{ background: "radial-gradient(circle, rgba(108,71,255,0.08) 0%, rgba(108,71,255,0) 70%)" }} />
             <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px)", backgroundSize: "32px 32px" }} />
           </div>
 
@@ -803,8 +803,8 @@ export default function ROIPage() {
 
         <section className="relative py-14 md:py-20 overflow-hidden" style={{ background: "linear-gradient(135deg, hsl(243 40% 12%) 0%, hsl(220 30% 8%) 50%, hsl(187 30% 10%) 100%)" }}>
           <div className="absolute inset-0">
-            <div className="absolute top-[-10%] left-[20%] w-[400px] h-[400px] rounded-full blur-3xl" style={{ background: "rgba(56,49,250,0.08)" }} />
-            <div className="absolute bottom-[-10%] right-[10%] w-[300px] h-[300px] rounded-full blur-3xl" style={{ background: "rgba(62,168,174,0.06)" }} />
+            <div className="absolute top-[-10%] left-[20%] w-[500px] h-[500px]" style={{ background: "radial-gradient(circle, rgba(56,49,250,0.1) 0%, rgba(56,49,250,0) 70%)" }} />
+            <div className="absolute bottom-[-10%] right-[10%] w-[400px] h-[400px]" style={{ background: "radial-gradient(circle, rgba(62,168,174,0.08) 0%, rgba(62,168,174,0) 70%)" }} />
           </div>
           <div className="container px-4 md:px-6 relative z-10">
             <motion.div
