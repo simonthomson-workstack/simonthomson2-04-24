@@ -838,14 +838,14 @@ export default function ROIPage() {
                     viewport={{ once: true }}
                     data-testid={`connection-card-${i}`}
                   >
-                    <div className="glass-card rounded-xl p-6 h-full border border-white/10">
-                      <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center mb-4">
+                    <div className="rounded-xl p-6 h-full border border-white/10 bg-white/[0.06] backdrop-blur-md">
+                      <div className="w-10 h-10 rounded-lg bg-[#3EA8AE]/15 flex items-center justify-center mb-4">
                         <ConnIcon className="h-5 w-5 text-[#3EA8AE]" />
                       </div>
                       <h3 className="text-white font-bold text-sm mb-2">
                         {conn.title}
                       </h3>
-                      <p className="text-white/70 text-sm leading-relaxed">
+                      <p className="text-white/80 text-sm leading-relaxed">
                         {conn.description}
                       </p>
                     </div>
