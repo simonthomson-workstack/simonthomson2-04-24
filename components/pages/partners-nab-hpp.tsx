@@ -116,9 +116,9 @@ const competitorComparison = [
 const certifications = [
   { icon: ShieldCheck, title: "ISO 13485", desc: "Medical device quality management" },
   { icon: Shield, title: "ISO 27001", desc: "Information security & data protection" },
+  { icon: FileCheck, title: "ISO 9001", desc: "Quality & operational standards" },
   { icon: Globe, title: "ARTG Listed", desc: "TGA Class IIb medical device (Australia)" },
   { icon: Lock, title: "HIPAA Compliant", desc: "Health data privacy standards" },
-  { icon: FileCheck, title: "ISO 9001", desc: "Quality & operational standards" },
   { icon: ShieldCheck, title: "CE Mark", desc: "EU health & safety compliance" },
 ];
 
