@@ -119,7 +119,7 @@ const certifications = [
   { icon: FileCheck, title: "ISO 9001", desc: "Quality & operational standards" },
   { icon: Globe, title: "ARTG Listed", desc: "TGA Class IIb medical device (Australia)" },
   { icon: Lock, title: "HIPAA Compliant", desc: "Health data privacy standards" },
-  { icon: ShieldCheck, title: "CE Mark", desc: "EU health & safety compliance" },
+  { icon: ShieldCheck, title: "BDA Registration", desc: "European market access" },
 ];
 
 const exclusiveEvents = [
