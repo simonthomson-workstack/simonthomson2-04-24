@@ -411,14 +411,14 @@ function StatCard({
       data-testid={`stat-card-${index}`}
     >
       <Card className="relative overflow-hidden h-full p-6 hover-elevate transition-all duration-300 border-border/50 hover:border-border">
-        <div className={`absolute top-0 left-0 w-1 h-full bg-gradient-to-b ${accentColor} opacity-40 group-hover:opacity-100 transition-opacity`} />
+        <div className={`absolute top-0 left-0 w-1 h-full bg-gradient-to-b ${accentColor} opacity-70 group-hover:opacity-100 transition-opacity`} />
         <div className={`text-3xl md:text-4xl font-black mb-3 tracking-tight ${statColor}`}>
           {stat.value}
         </div>
-        <p className="text-sm text-foreground/80 leading-relaxed mb-3">
+        <p className="text-sm text-foreground/90 leading-relaxed mb-3">
           {stat.description}
         </p>
-        <p className="text-xs text-muted-foreground/50 italic">
+        <p className="text-xs text-muted-foreground/70 italic">
           {stat.source}
         </p>
       </Card>
@@ -461,7 +461,7 @@ function PillarSection({
                 <Icon className="h-6 w-6 sm:h-7 sm:w-7 text-white" />
               </div>
               <div className="flex-1 min-w-0">
-                <span className="text-xs font-bold uppercase tracking-[3px] text-white/50 block mb-1.5">
+                <span className="text-xs font-bold uppercase tracking-[3px] text-white/60 block mb-1.5">
                   Dimension {pillar.pillarNum}
                 </span>
                 <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-2 tracking-tight">
@@ -477,7 +477,7 @@ function PillarSection({
                 <span className="text-2xl sm:text-3xl md:text-4xl font-black text-white block leading-tight">
                   {pillar.roiValue}
                 </span>
-                <span className="text-[10px] uppercase tracking-wider text-white/60 font-semibold">
+                <span className="text-[10px] uppercase tracking-wider text-white/70 font-semibold">
                   {pillar.roiLabel}
                 </span>
               </div>
@@ -636,7 +636,7 @@ export default function ROIPage() {
                   Real, Measurable Returns.
                 </span>
               </h1>
-              <p className="text-lg md:text-xl text-white/50 max-w-3xl mx-auto leading-relaxed mb-10">
+              <p className="text-lg md:text-xl text-white/70 max-w-3xl mx-auto leading-relaxed mb-10">
                 Everperform&apos;s framework is built around four interconnected
                 dimensions, each grounded in independent research from the world&apos;s
                 leading authorities on work, performance, and human potential.
@@ -659,14 +659,14 @@ export default function ROIPage() {
                   >
                     <div className={`bg-gradient-to-br ${pillar.color} rounded-xl p-4 text-center hover:scale-[1.03] transition-all duration-300 h-full flex flex-col justify-between backdrop-blur-sm border border-white/10`}>
                       <div>
-                        <div className="text-[10px] uppercase tracking-[2px] text-white/40 font-bold mb-1">
+                        <div className="text-[10px] uppercase tracking-[2px] text-white/60 font-bold mb-1">
                           Dimension {pillar.pillarNum}
                         </div>
                         <div className="text-xl md:text-2xl font-black text-white mb-1">
                           {pillar.roiValue}
                         </div>
                       </div>
-                      <div className="text-[11px] text-white/70 font-medium leading-tight mt-auto">
+                      <div className="text-[11px] text-white/80 font-medium leading-tight mt-auto">
                         {pillar.title}
                       </div>
                     </div>
@@ -725,7 +725,7 @@ export default function ROIPage() {
                       <p className="text-sm text-muted-foreground leading-relaxed">
                         {stat.label}
                       </p>
-                      <p className="text-[10px] text-muted-foreground/50 mt-2 italic">
+                      <p className="text-[10px] text-muted-foreground/70 mt-2 italic">
                         {stat.source}
                       </p>
                     </Card>
@@ -820,7 +820,7 @@ export default function ROIPage() {
                   Reinforce Each Other
                 </span>
               </h2>
-              <p className="text-white/40 max-w-xl mx-auto text-sm">
+              <p className="text-white/60 max-w-xl mx-auto text-sm">
                 The four dimensions of organisational performance are not
                 independent — they compound and amplify each other.
               </p>
@@ -845,7 +845,7 @@ export default function ROIPage() {
                       <h3 className="text-white font-bold text-sm mb-2">
                         {conn.title}
                       </h3>
-                      <p className="text-white/50 text-sm leading-relaxed">
+                      <p className="text-white/70 text-sm leading-relaxed">
                         {conn.description}
                       </p>
                     </div>
@@ -916,7 +916,7 @@ export default function ROIPage() {
                           They understand them better.
                         </span>
                       </h2>
-                      <p className="text-white/60 max-w-xl leading-relaxed text-sm">
+                      <p className="text-white/70 max-w-xl leading-relaxed text-sm">
                         Everperform provides the intelligence, the evidence, and
                         the integrated platform to sustainably optimise
                         performance, protect wellbeing, manage psychosocial risk,
@@ -954,7 +954,7 @@ export default function ROIPage() {
         </section>
 
         <div className="container px-4 md:px-6 pb-12">
-          <p className="text-center text-[11px] text-muted-foreground/50">
+          <p className="text-center text-[11px] text-muted-foreground/70">
             Research sourced from: Gallup (2024–25) · Safe Work Australia
             (2024–25) · Harvard Business Review Analytic Services (2024) ·
             Deltek / SPI Research (2025) · WTW (2023) · K&L Gates / Guthrie
