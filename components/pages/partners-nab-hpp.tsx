@@ -750,10 +750,10 @@ export default function PartnersNabHPP() {
                 </p>
                 <div className="grid grid-cols-[auto_auto] gap-x-8 gap-y-2 w-fit">
                   {[
-                    "Body Composition & BMI",
+                    "Body Composition  (BMI)",
                     "Cardiovascular Health",
                     "Metabolic Function",
-                    "Blood & Iron Studies",
+                    "Blood Gas & Electrolyte Panel",
                     "Respiratory Function",
                     "Nutritional Status",
                   ].map((item) => (
