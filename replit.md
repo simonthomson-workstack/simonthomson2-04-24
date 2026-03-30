@@ -57,6 +57,16 @@ Preferred communication style: Simple, everyday language.
   - `/partners/NAB-HPP/Performer/` — Full individual health & wellbeing dashboard
   - `/partners/coach/` — Team coach monitoring dashboard
   - Shared data: `data/nab-hpp-data.ts` contains 50 persona profiles
+- **Pricing Page**: Comprehensive pricing page at `/pricing/` with:
+  - Dark gradient hero with billing toggle (monthly/annual, 20% save)
+  - 4-tier plan cards: Core ($20/$24), Pro ($30/$36), Pro Plus ($35/$42), Enterprise ($45/$54)
+  - User Role Pricing table (Admin $80, Member $40-80, User $2-30 by tier)
+  - Collapsible feature comparison table (7 categories, 35+ features)
+  - Add-ons section: PPU (Custom Feedback $5k, Templates, Custom Targets, T&B Integration) and PPS (Implementation, History Load, Insight Sessions, Manager Inbox, Auto Actions, Managed Services)
+  - Interactive Price Builder with tier selection, user count slider, add-on checkboxes, and live estimate
+  - Email quotation via `/api/pricing-quote` (server-side price computation, HTML-sanitized, BCC to simon.thomson@everperform.com)
+  - FAQ accordion, bottom CTA card
+  - Added to main navigation (desktop + mobile)
 - **EP Score**: Core metric unifying performance, wellbeing, and compliance data.
 - **AI Studio**: No-code platform for custom automation and AI agents.
 - **Product Page Dashboard Section**: Snap-scroll product tour with Dashboard (DashboardHeroGraphic), Heatmap, Pulse, Insights, Inbox, Review, and Performance sections.
