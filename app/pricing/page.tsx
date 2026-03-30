@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Pricing — Plans & Packages | Everperform",
   description:
     "Simple, transparent pricing for Everperform. Core, Pro, Pro Plus, and Enterprise plans with AI-powered workforce intelligence, psychosocial compliance, and performance analytics.",
+  robots: { index: false, follow: false },
   alternates: { canonical: "https://everperform.com/pricing" },
   openGraph: {
     title: "Pricing — Plans & Packages | Everperform",
