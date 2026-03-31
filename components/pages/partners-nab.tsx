@@ -693,8 +693,8 @@ export default function PartnersNab() {
             viewport={{ once: true }}
             className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-8"
           >
-            <h3 className="text-lg font-bold text-white mb-6">Strategic Reporting for NAB</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <h3 className="text-2xl font-bold text-white mb-8">Strategic Reporting for NAB</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {[
                 { icon: BarChart3, title: "Executive Risk Reports", desc: "Division-level psychosocial risk trends, hazard priority rankings, and compliance status for NAB leadership and the board.", color: "text-violet-400" },
                 { icon: Sparkles, title: "Early Warning Alerts", desc: "Proactive notification when teams or individuals show escalating risk signals — enabling intervention before claims or incidents.", color: "text-red-400" },
@@ -702,11 +702,13 @@ export default function PartnersNab() {
               ].map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.title} className="flex gap-3">
-                    <Icon className={`h-5 w-5 ${item.color} shrink-0 mt-0.5`} />
+                  <div key={item.title} className="flex gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-white/[0.06] flex items-center justify-center shrink-0">
+                      <Icon className={`h-5 w-5 ${item.color}`} />
+                    </div>
                     <div>
-                      <p className="text-sm font-semibold text-white mb-1">{item.title}</p>
-                      <p className="text-xs text-white/40 leading-relaxed">{item.desc}</p>
+                      <p className="text-base font-semibold text-white mb-1.5">{item.title}</p>
+                      <p className="text-sm text-white/50 leading-relaxed">{item.desc}</p>
                     </div>
                   </div>
                 );
