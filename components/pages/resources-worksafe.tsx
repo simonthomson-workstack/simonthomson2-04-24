@@ -362,16 +362,16 @@ export default function ResourcesWorksafe() {
             className="text-center mb-16"
           >
             <motion.p variants={fadeUp} className="text-xs font-bold tracking-[0.15em] uppercase text-amber-400 mb-3">WorkSafe Victoria Framework</motion.p>
-            <motion.div variants={fadeUp} className="flex items-start gap-6 mb-4">
+            <motion.div variants={fadeUp} className="flex items-start mb-6">
               <img
                 src="/assets/worksafe-logo.png"
                 alt="WorkSafe Victoria"
                 className="w-44 md:w-56 h-auto drop-shadow-lg shrink-0"
               />
-              <h2 className="text-3xl md:text-5xl font-bold text-left" data-testid="text-framework-heading">
-                From Hazard to Harm
-              </h2>
             </motion.div>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-4" data-testid="text-framework-heading">
+              From Hazard to Harm
+            </motion.h2>
             <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed max-w-3xl mx-auto">
               WorkSafe Victoria identifies 16 psychosocial hazards that, left unmanaged, lead to declining workforce health and ultimately result in injuries, claims, and business loss. This is the pathway Everperform interrupts.
             </motion.p>
