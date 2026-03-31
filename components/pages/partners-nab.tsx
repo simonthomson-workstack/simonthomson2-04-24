@@ -797,14 +797,16 @@ export default function PartnersNab() {
                 <div className="text-left">
                   <p className="text-[10px] font-bold tracking-[0.15em] uppercase text-red-400 mb-3">Primary Contact</p>
                   <p className="text-sm text-white font-semibold">Matt Von der Muhll</p>
+                  <p className="text-xs text-white/40">Co-CEO, Commercial & Operations</p>
                   <p className="text-xs text-white/40">matt.vondermuhll@everperform.com</p>
                   <p className="text-xs text-white/40">+61 409 133 561</p>
                 </div>
                 <div className="text-left">
                   <p className="text-[10px] font-bold tracking-[0.15em] uppercase text-violet-400 mb-3">Everperform</p>
                   <p className="text-sm text-white font-semibold">Simon Thomson</p>
-                  <p className="text-xs text-white/40">simon.thomson@everperform.com</p>
                   <p className="text-xs text-white/40">Head of Commercial</p>
+                  <p className="text-xs text-white/40">simon.thomson@everperform.com</p>
+                  <p className="text-xs text-white/40">+61 409 355 508</p>
                 </div>
               </div>
             </motion.div>
