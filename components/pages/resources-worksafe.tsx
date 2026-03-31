@@ -376,10 +376,15 @@ export default function ResourcesWorksafe() {
                 initial={{ opacity: 0, x: -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="rounded-2xl overflow-hidden border-2 border-amber-400/60 bg-white/[0.95] dark:bg-white/[0.95]"
+                className="relative mt-6 rounded-2xl border-2 border-amber-400/60 bg-white/[0.95] dark:bg-white/[0.95]"
               >
-                <div className="bg-amber-400 px-5 py-3">
-                  <p className="text-xs font-extrabold tracking-[0.15em] uppercase text-amber-900">Exposure to Psychosocial Hazards</p>
+                <img
+                  src="/assets/worksafe-logo.png"
+                  alt="WorkSafe Victoria"
+                  className="absolute -top-5 left-3 w-24 h-auto z-10 drop-shadow-md"
+                />
+                <div className="bg-amber-400 px-5 py-3 rounded-t-[14px]">
+                  <p className="text-xs font-extrabold tracking-[0.15em] uppercase text-amber-900 pl-24">Exposure to Psychosocial Hazards</p>
                 </div>
                 <div className="grid grid-cols-2 gap-1.5 p-3">
                   {hazards.map((h) => {
