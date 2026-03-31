@@ -34,6 +34,7 @@ import {
   HardHat,
   Calculator,
   TrendingUp,
+  AlertTriangle,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -150,6 +151,12 @@ const resourcesItems = [
     description: "Comprehensive psychosocial hazard guidance and regulatory resources",
     icon: Shield,
     isNew: true,
+  },
+  {
+    title: "WorkSafe Framework",
+    href: "/resources/worksafe",
+    description: "Interactive psychosocial hazards model and Everperform response",
+    icon: AlertTriangle,
   },
   {
     title: "Industry Benchmarks",
