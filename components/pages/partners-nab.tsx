@@ -691,8 +691,15 @@ export default function PartnersNab() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-8"
+            className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-8 pt-0 overflow-visible relative"
           >
+            <div className="flex justify-center -mt-24 mb-6 relative z-10">
+              <img
+                src="/assets/Pulse_Slider_for_Website_(1)_1774936691649.png"
+                alt="Everperform Pulse Survey on Mobile"
+                className="h-48 md:h-64 w-auto object-contain drop-shadow-2xl"
+              />
+            </div>
             <h3 className="text-2xl font-bold text-white mb-8">Strategic Reporting for NAB</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {[
