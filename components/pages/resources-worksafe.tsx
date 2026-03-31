@@ -362,28 +362,29 @@ export default function ResourcesWorksafe() {
             className="text-center mb-16"
           >
             <motion.p variants={fadeUp} className="text-xs font-bold tracking-[0.15em] uppercase text-amber-400 mb-3">WorkSafe Victoria Framework</motion.p>
-            <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-4" data-testid="text-framework-heading">
-              From Hazard to Harm
-            </motion.h2>
+            <motion.div variants={fadeUp} className="flex items-center justify-center gap-5 mb-4">
+              <img
+                src="/assets/worksafe-logo.png"
+                alt="WorkSafe Victoria"
+                className="w-28 md:w-36 h-auto drop-shadow-lg"
+              />
+              <h2 className="text-3xl md:text-5xl font-bold" data-testid="text-framework-heading">
+                From Hazard to Harm
+              </h2>
+            </motion.div>
             <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed max-w-3xl mx-auto">
               WorkSafe Victoria identifies 16 psychosocial hazards that, left unmanaged, lead to declining workforce health and ultimately result in injuries, claims, and business loss. This is the pathway Everperform interrupts.
             </motion.p>
           </motion.div>
 
           <div className="relative">
-            <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_auto_1fr_auto_1fr] gap-4 lg:gap-3 items-end">
-              <div className="relative">
-                <img
-                  src="/assets/worksafe-logo.png"
-                  alt="WorkSafe Victoria"
-                  className="w-40 h-auto mb-4 drop-shadow-lg"
-                />
-                <motion.div
-                  initial={{ opacity: 0, x: -30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  className="rounded-2xl border-2 border-amber-400/60 bg-white/[0.95] dark:bg-white/[0.95]"
-                >
+            <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_auto_1fr_auto_1fr] gap-4 lg:gap-3 items-stretch">
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                className="rounded-2xl border-2 border-amber-400/60 bg-white/[0.95] dark:bg-white/[0.95]"
+              >
                 <div className="bg-amber-400 px-5 py-3 rounded-t-[14px]">
                   <p className="text-xs font-extrabold tracking-[0.15em] uppercase text-amber-900">Exposure to Psychosocial Hazards</p>
                 </div>
@@ -406,7 +407,6 @@ export default function ResourcesWorksafe() {
                   })}
                 </div>
               </motion.div>
-              </div>
 
               <div className="hidden lg:flex flex-col items-center justify-center gap-1 py-8">
                 <motion.div
