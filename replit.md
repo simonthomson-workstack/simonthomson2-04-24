@@ -52,6 +52,7 @@ Preferred communication style: Simple, everyday language.
 - **Interactive Tools**: Includes a "Manager's Signal Toolkit" for guided conversations and an "ROI Calculator".
 - **Dynamic Content**: Industry-specific pages (`/industry/*`) use a shared template with tailored content.
 - **Access Control**: Specific pages (e.g., `/eli`, `/partners/forvismazars`) are hidden or token-gated.
+- **NAB Psychosocial Safety Proposal**: Hidden direct Everperform→NAB proposal page at `/partners/nab/` (noindex). Three service pillars: ASSESS (hazard assessment & threat analysis, 1–2 weeks), CONTROL (ongoing platform management & continuous listening), ANALYSE (people data ingestion & risk intelligence, 2–4 weeks). Contacts: Matt Von der Muhll and Simon Thomson. Dark theme, animated journey timeline, MacBook dashboard preview, certifications grid. Component: `components/pages/partners-nab.tsx`.
 - **NAB HPP Partnership**: Hidden partnership proposal pages for NAB × Eveda × Everperform "High Performance Professionals" program:
   - `/partners/NAB-HPP/` (alias `/partners/eveda/`) — Premium dark landing page
   - `/partners/NAB-HPP/Performer/` — Full individual health & wellbeing dashboard
