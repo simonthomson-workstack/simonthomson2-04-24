@@ -765,6 +765,7 @@ export default function PartnersNab() {
                   <p className="text-xs text-white/40">+61 409 133 561</p>
                 </div>
                 <div className="text-left">
+                  <p className="text-[10px] font-bold tracking-[0.15em] uppercase text-violet-400 mb-3">Commercial</p>
                   <p className="text-sm text-white font-semibold">Simon Thomson</p>
                   <p className="text-xs text-white/40">Head of Commercial</p>
                   <p className="text-xs text-white/40">simon.thomson@everperform.com</p>
