@@ -136,7 +136,7 @@ function MiniMacbookDashboard() {
   }, []);
 
   return (
-    <div className="relative w-full max-w-[500px] mx-auto">
+    <div className="relative w-full max-w-[700px] mx-auto">
       <div className="absolute -inset-8 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.2)_0%,rgba(139,92,246,0.08)_40%,transparent_75%)] z-[-1] rounded-3xl" />
       <img
         src={macbookFrame}
