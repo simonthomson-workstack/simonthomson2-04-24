@@ -31,7 +31,7 @@ import {
 } from "lucide-react";
 import { DashboardHeroGraphic } from "@/components/dashboard-hero-graphic";
 
-const nabLogo = "/assets/NAB-white_red_translogo_1774931145033.jpg";
+const nabLogo = "/assets/NAB_Logo_-_Red_White_on_Trans_1774932281309.png";
 const everperformLogo = "/assets/Everperform_Logo_White_&_Trans_1774342713551.png";
 const macbookFrame = "/assets/Macbook_Pro_Max_14_with_transparent_background_1773610459899.png";
 
