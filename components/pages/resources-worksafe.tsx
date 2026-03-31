@@ -39,6 +39,7 @@ import {
   CheckCircle,
 } from "lucide-react";
 import Link from "next/link";
+import { Navigation } from "@/components/navigation";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -291,29 +292,7 @@ export default function ResourcesWorksafe() {
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white overflow-x-hidden">
-      <nav className="sticky top-0 z-50 bg-[#0a0e17]/80 backdrop-blur-xl border-b border-white/[0.06]" data-testid="nav-worksafe">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Link href="/" className="flex items-center gap-2">
-              <img src="/assets/Everperform_Logo_White_&_Trans_1774342713551.png" alt="Everperform" className="h-5 md:h-6 w-auto" data-testid="img-ep-logo" />
-            </Link>
-            <div className="w-px h-8 bg-white/15" />
-            <span className="text-xs text-white/40 hidden sm:block">Resources</span>
-            <ChevronRight className="h-3 w-3 text-white/20 hidden sm:block" />
-            <span className="text-xs text-white/60 hidden sm:block">WorkSafe Framework</span>
-          </div>
-          <div className="hidden md:flex items-center gap-6">
-            <button onClick={() => document.getElementById("framework")?.scrollIntoView({ behavior: "smooth" })} className="text-sm font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-framework">Framework</button>
-            <button onClick={() => document.getElementById("hazards")?.scrollIntoView({ behavior: "smooth" })} className="text-sm font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-hazards">Hazards</button>
-            <button onClick={() => document.getElementById("everperform")?.scrollIntoView({ behavior: "smooth" })} className="text-sm font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-everperform">Everperform</button>
-            <Link href="/demo">
-              <Button size="sm" className="gap-1.5 bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 border-0" data-testid="button-nav-demo">
-                Book a Demo <ArrowRight className="h-3.5 w-3.5" />
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </nav>
+      <Navigation />
 
       <section className="relative overflow-hidden py-20 md:py-28" data-testid="section-hero">
         <div className="absolute inset-0">
