@@ -687,22 +687,11 @@ export default function PartnersNab() {
 
       <section className="relative py-20 md:py-28" data-testid="section-reporting">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <div className="flex justify-center mb-[-2rem] relative z-10">
-            <motion.img
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              src="/assets/Pulse_Slider_for_Website_(1)_1774936691649.png"
-              alt="Everperform Pulse Survey on Mobile"
-              className="h-56 md:h-72 w-auto object-contain drop-shadow-2xl"
-            />
-          </div>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-8 relative"
+            className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-8"
           >
             <h3 className="text-2xl font-bold text-white mb-8">Strategic Reporting for NAB</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
