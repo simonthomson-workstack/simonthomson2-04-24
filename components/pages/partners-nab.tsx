@@ -337,9 +337,9 @@ export default function PartnersNab() {
               viewport={{ once: true }}
               variants={stagger}
             >
-              <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/20 rounded-full px-4 py-1.5 mb-6">
-                <Search className="h-3.5 w-3.5 text-red-400" />
-                <span className="text-[11px] font-bold tracking-[0.1em] uppercase text-red-400">Assess</span>
+              <motion.div variants={fadeUp} className="inline-flex items-center gap-3 bg-red-500/10 border border-red-500/20 rounded-full px-6 py-2.5 mb-6">
+                <Search className="h-5 w-5 text-red-400" />
+                <span className="text-sm font-bold tracking-[0.1em] uppercase text-red-400">Assess</span>
               </motion.div>
               <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-2" data-testid="text-assess-heading">
                 Psychosocial Safety
@@ -451,9 +451,9 @@ export default function PartnersNab() {
               variants={stagger}
               className="order-1 lg:order-2"
             >
-              <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-violet-500/10 border border-violet-500/20 rounded-full px-4 py-1.5 mb-6">
-                <Shield className="h-3.5 w-3.5 text-violet-400" />
-                <span className="text-[11px] font-bold tracking-[0.1em] uppercase text-violet-400">Control</span>
+              <motion.div variants={fadeUp} className="inline-flex items-center gap-3 bg-violet-500/10 border border-violet-500/20 rounded-full px-6 py-2.5 mb-6">
+                <Shield className="h-5 w-5 text-violet-400" />
+                <span className="text-sm font-bold tracking-[0.1em] uppercase text-violet-400">Control</span>
               </motion.div>
               <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-2" data-testid="text-control-heading">
                 Ongoing Controls
@@ -502,9 +502,9 @@ export default function PartnersNab() {
               viewport={{ once: true }}
               variants={stagger}
             >
-              <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-4 py-1.5 mb-6">
-                <Database className="h-3.5 w-3.5 text-emerald-400" />
-                <span className="text-[11px] font-bold tracking-[0.1em] uppercase text-emerald-400">Analyse</span>
+              <motion.div variants={fadeUp} className="inline-flex items-center gap-3 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-6 py-2.5 mb-6">
+                <Database className="h-5 w-5 text-emerald-400" />
+                <span className="text-sm font-bold tracking-[0.1em] uppercase text-emerald-400">Analyse</span>
               </motion.div>
               <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-2" data-testid="text-analyse-heading">
                 People Data Ingestion
