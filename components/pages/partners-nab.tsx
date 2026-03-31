@@ -179,10 +179,10 @@ export default function PartnersNab() {
             <img src={everperformLogo} alt="Everperform" className="h-5 md:h-6 w-auto" data-testid="img-ep-logo-nav" />
           </div>
           <div className="hidden md:flex items-center gap-6">
-            <button onClick={() => scrollToSection("assess")} className="text-xs font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-assess">Assess</button>
-            <button onClick={() => scrollToSection("control")} className="text-xs font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-control">Control</button>
-            <button onClick={() => scrollToSection("analyse")} className="text-xs font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-analyse">Analyse</button>
-            <button onClick={() => scrollToSection("platform")} className="text-xs font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-platform">Platform</button>
+            <button onClick={() => scrollToSection("assess")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-assess">Assess</button>
+            <button onClick={() => scrollToSection("control")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-control">Control</button>
+            <button onClick={() => scrollToSection("analyse")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-analyse">Analyse</button>
+            <button onClick={() => scrollToSection("platform")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-platform">Platform</button>
             <Button
               size="sm"
               className="gap-1.5 bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 border-0"
