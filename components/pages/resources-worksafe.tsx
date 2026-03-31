@@ -590,7 +590,7 @@ export default function ResourcesWorksafe() {
                     <div className="flex items-center gap-5">
                       <img src="/assets/Everperform_Logo_-_White_on_Trans_1774948721482.png" alt="Everperform" className="h-8 md:h-10 w-auto shrink-0" />
                       <div>
-                        <p className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Detect. Direct. Act.</p>
+                        <p className="text-3xl md:text-5xl font-extrabold text-white tracking-tight">Detect. Direct. Act.</p>
                         <p className="text-xs text-white/40 mt-1">Building signals and defence against harm — before hazards become injury</p>
                       </div>
                     </div>
