@@ -524,129 +524,244 @@ export default function ResourcesWorksafe() {
               </motion.div>
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.6 }}
-              className="mt-10 relative overflow-hidden rounded-2xl border border-white/[0.08]"
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-violet-950 via-[#0c1a3a] to-emerald-950" />
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_0%_50%,rgba(139,92,246,0.15),transparent_50%),radial-gradient(ellipse_at_50%_50%,rgba(6,182,212,0.12),transparent_50%),radial-gradient(ellipse_at_100%_50%,rgba(16,185,129,0.15),transparent_50%)]" />
-
-              <div className="relative z-10 p-6 md:p-8">
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 flex items-center justify-center shrink-0">
-                    <img src="/assets/Everperform_Logo_White_&_Trans_1774342713551.png" alt="Everperform" className="h-6 w-auto" />
-                  </div>
-                  <div>
-                    <p className="text-base font-bold text-white">Everperform Interrupts This Pathway</p>
-                    <p className="text-xs text-white/40">Continuous intelligence that detects, directs, and enables action — before hazards become harm</p>
-                  </div>
+            <div className="mt-8 relative">
+              <motion.div
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.4, duration: 0.8 }}
+                className="flex flex-col items-center gap-2 mb-2"
+              >
+                <div className="flex items-center gap-3 w-full max-w-2xl mx-auto">
+                  <div className="flex-1 h-px bg-gradient-to-r from-transparent via-red-500/40 to-red-500/60" />
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.6, type: "spring", stiffness: 200 }}
+                    className="flex items-center gap-2 bg-red-500/10 border border-red-500/30 rounded-full px-4 py-1.5"
+                  >
+                    <AlertTriangle className="h-3.5 w-3.5 text-red-400" />
+                    <span className="text-[11px] font-bold text-red-400 uppercase tracking-wider">Without intervention, harm follows</span>
+                    <AlertTriangle className="h-3.5 w-3.5 text-red-400" />
+                  </motion.div>
+                  <div className="flex-1 h-px bg-gradient-to-r from-red-500/60 via-red-500/40 to-transparent" />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr] gap-4 md:gap-0 items-stretch">
-                  {[
-                    {
-                      phase: "Detect",
-                      icon: Eye,
-                      color: "violet",
-                      gradient: "from-violet-500/20 to-violet-600/10",
-                      borderColor: "border-violet-500/30",
-                      iconBg: "bg-violet-500/20",
-                      iconColor: "text-violet-400",
-                      accentBar: "bg-gradient-to-r from-violet-500 to-violet-400",
-                      tagline: "Surface Early Warning Signals",
-                      description: "Continuous listening across all 16 psychosocial hazard dimensions. AI-driven analysis identifies risk at the individual and team level — replacing annual surveys with real-time intelligence.",
-                      fromLabel: "Hazard Exposure",
-                      toLabel: "Signal Identified",
-                      delay: 0,
-                    },
-                    {
-                      phase: "Direct",
-                      icon: MessageSquare,
-                      color: "cyan",
-                      gradient: "from-cyan-500/20 to-cyan-600/10",
-                      borderColor: "border-cyan-500/30",
-                      iconBg: "bg-cyan-500/20",
-                      iconColor: "text-cyan-400",
-                      accentBar: "bg-gradient-to-r from-cyan-500 to-cyan-400",
-                      tagline: "Alert & Guide Managers",
-                      description: "The right people are informed at the right time with guided conversation prompts. Managers receive specific, actionable guidance — not just data. Escalation workflows ensure nothing falls through the cracks.",
-                      fromLabel: "Signal Identified",
-                      toLabel: "Manager Informed",
-                      delay: 0.15,
-                    },
-                    {
-                      phase: "Act",
-                      icon: Shield,
-                      color: "emerald",
-                      gradient: "from-emerald-500/20 to-emerald-600/10",
-                      borderColor: "border-emerald-500/30",
-                      iconBg: "bg-emerald-500/20",
-                      iconColor: "text-emerald-400",
-                      accentBar: "bg-gradient-to-r from-emerald-500 to-emerald-400",
-                      tagline: "Enable Action & Evidence",
-                      description: "Every action is documented in a defensible system of record. From signal to conversation to resolution — fully traceable, auditable, and regulator-ready for WorkSafe compliance.",
-                      fromLabel: "Action Taken",
-                      toLabel: "Risk Mitigated",
-                      delay: 0.3,
-                    },
-                  ].map((step, idx) => {
-                    const StepIcon = step.icon;
-                    return (
-                      <Fragment key={step.phase}>
-                        {idx > 0 && (
-                          <div className="hidden md:flex items-center justify-center px-2">
-                            <motion.div
-                              initial={{ opacity: 0, scaleX: 0 }}
-                              whileInView={{ opacity: 1, scaleX: 1 }}
-                              viewport={{ once: true }}
-                              transition={{ delay: step.delay, duration: 0.5 }}
-                              className="flex items-center"
-                            >
-                              <div className="w-6 h-[2px] bg-gradient-to-r from-white/20 to-white/10 rounded-full" />
-                              <div className="w-0 h-0 border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent border-l-[6px] border-l-white/20" />
-                            </motion.div>
-                          </div>
-                        )}
-                        {idx > 0 && (
-                          <div className="md:hidden flex justify-center py-1">
-                            <div className="w-[2px] h-6 bg-gradient-to-b from-white/20 to-white/10 rounded-full" />
-                          </div>
-                        )}
+                <motion.div
+                  initial={{ scaleY: 0 }}
+                  whileInView={{ scaleY: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.8, duration: 0.4 }}
+                  className="w-px h-8 bg-gradient-to-b from-red-500/40 to-emerald-500/40 origin-top"
+                />
+
+                <motion.div
+                  initial={{ scale: 0, rotate: -10 }}
+                  whileInView={{ scale: 1, rotate: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 1.0, type: "spring", stiffness: 150, damping: 12 }}
+                  className="flex items-center gap-3 bg-gradient-to-r from-violet-600/20 via-cyan-500/20 to-emerald-500/20 border border-emerald-500/30 rounded-full px-5 py-2"
+                >
+                  <Shield className="h-4 w-4 text-emerald-400" />
+                  <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">Everperform Intervenes Here</span>
+                  <Shield className="h-4 w-4 text-emerald-400" />
+                </motion.div>
+
+                <motion.div
+                  initial={{ scaleY: 0 }}
+                  whileInView={{ scaleY: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 1.2, duration: 0.3 }}
+                  className="w-px h-6 bg-gradient-to-b from-emerald-500/40 to-violet-500/20 origin-top"
+                />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.8 }}
+                className="relative overflow-hidden rounded-2xl border border-white/[0.08]"
+              >
+                <div className="absolute inset-0 bg-gradient-to-r from-violet-950 via-[#0c1a3a] to-emerald-950" />
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_0%_50%,rgba(139,92,246,0.15),transparent_50%),radial-gradient(ellipse_at_50%_50%,rgba(6,182,212,0.12),transparent_50%),radial-gradient(ellipse_at_100%_50%,rgba(16,185,129,0.15),transparent_50%)]" />
+                <motion.div
+                  className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(16,185,129,0.08),transparent_60%)]"
+                  animate={{ opacity: [0.5, 1, 0.5] }}
+                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                />
+
+                <div className="relative z-10 p-6 md:p-8">
+                  <div className="flex flex-col md:flex-row md:items-center gap-4 mb-8">
+                    <div className="flex items-center gap-4">
+                      <motion.div
+                        animate={{ boxShadow: ["0 0 0 0 rgba(139,92,246,0.4)", "0 0 0 8px rgba(139,92,246,0)", "0 0 0 0 rgba(139,92,246,0.4)"] }}
+                        transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+                        className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 flex items-center justify-center shrink-0"
+                      >
+                        <img src="/assets/Everperform_Logo_White_&_Trans_1774342713551.png" alt="Everperform" className="h-6 w-auto" />
+                      </motion.div>
+                      <div>
+                        <p className="text-base font-bold text-white">Detect. Direct. Act.</p>
+                        <p className="text-xs text-white/40">Building signals and defence against harm — before hazards become injury</p>
+                      </div>
+                    </div>
+                    <div className="md:ml-auto flex items-center gap-2">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: "100%" }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 1.4, duration: 1.2, ease: "easeOut" }}
+                        className="h-1.5 rounded-full bg-gradient-to-r from-violet-500 via-cyan-400 to-emerald-400 max-w-[200px] overflow-hidden"
+                      />
+                      <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider whitespace-nowrap">Risk Mitigated</span>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+                    {[
+                      {
+                        phase: "Detect",
+                        num: "01",
+                        icon: Eye,
+                        gradient: "from-violet-500/20 to-violet-600/5",
+                        borderColor: "border-violet-500/30",
+                        iconBg: "bg-violet-500/20",
+                        iconColor: "text-violet-400",
+                        accentBar: "bg-gradient-to-r from-violet-500 to-violet-400",
+                        glowColor: "rgba(139,92,246,0.3)",
+                        tagline: "Surface Early Warning Signals",
+                        description: "Continuous listening across all 16 psychosocial hazard dimensions. AI-driven analysis identifies individual and team-level risk in real-time — replacing periodic surveys with always-on intelligence.",
+                        connects: "Hazard exposure is identified before it escalates",
+                        delay: 0,
+                      },
+                      {
+                        phase: "Direct",
+                        num: "02",
+                        icon: MessageSquare,
+                        gradient: "from-cyan-500/20 to-cyan-600/5",
+                        borderColor: "border-cyan-500/30",
+                        iconBg: "bg-cyan-500/20",
+                        iconColor: "text-cyan-400",
+                        accentBar: "bg-gradient-to-r from-cyan-500 to-cyan-400",
+                        glowColor: "rgba(6,182,212,0.3)",
+                        tagline: "Alert & Guide Managers",
+                        description: "The right people are informed at the right time with guided conversation prompts. Managers receive specific, actionable guidance — not just data. Escalation workflows ensure nothing is missed.",
+                        connects: "Managers intervene with confidence and context",
+                        delay: 0.2,
+                      },
+                      {
+                        phase: "Act",
+                        num: "03",
+                        icon: Shield,
+                        gradient: "from-emerald-500/20 to-emerald-600/5",
+                        borderColor: "border-emerald-500/30",
+                        iconBg: "bg-emerald-500/20",
+                        iconColor: "text-emerald-400",
+                        accentBar: "bg-gradient-to-r from-emerald-500 to-emerald-400",
+                        glowColor: "rgba(16,185,129,0.3)",
+                        tagline: "Enable Action & Evidence",
+                        description: "Every action is documented in a defensible system of record. From signal to conversation to resolution — fully traceable, auditable, and regulator-ready for WorkSafe compliance.",
+                        connects: "Harm is mitigated with a full audit trail",
+                        delay: 0.4,
+                      },
+                    ].map((step, idx) => {
+                      const StepIcon = step.icon;
+                      return (
                         <motion.div
-                          initial={{ opacity: 0, x: -20 }}
-                          whileInView={{ opacity: 1, x: 0 }}
+                          key={step.phase}
+                          initial={{ opacity: 0, y: 20 }}
+                          whileInView={{ opacity: 1, y: 0 }}
                           viewport={{ once: true }}
-                          transition={{ delay: step.delay + 0.1, duration: 0.5 }}
-                          className={`relative rounded-xl border ${step.borderColor} bg-gradient-to-br ${step.gradient} backdrop-blur-sm overflow-hidden`}
+                          transition={{ delay: step.delay + 0.9, duration: 0.5 }}
+                          className={`relative rounded-xl border ${step.borderColor} bg-gradient-to-br ${step.gradient} backdrop-blur-sm overflow-hidden group`}
                         >
                           <div className={`h-1 ${step.accentBar}`} />
                           <div className="p-5">
-                            <div className="flex items-center gap-3 mb-3">
-                              <div className={`w-9 h-9 rounded-lg ${step.iconBg} flex items-center justify-center`}>
-                                <StepIcon className={`h-4.5 w-4.5 ${step.iconColor}`} />
-                              </div>
+                            <div className="flex items-start gap-3 mb-4">
+                              <motion.div
+                                animate={{ boxShadow: [`0 0 0 0 ${step.glowColor}`, `0 0 12px 2px ${step.glowColor}`, `0 0 0 0 ${step.glowColor}`] }}
+                                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: step.delay }}
+                                className={`w-10 h-10 rounded-lg ${step.iconBg} flex items-center justify-center shrink-0`}
+                              >
+                                <StepIcon className={`h-5 w-5 ${step.iconColor}`} />
+                              </motion.div>
                               <div>
-                                <p className={`text-xs font-bold uppercase tracking-[0.12em] ${step.iconColor}`}>{step.phase}</p>
+                                <div className="flex items-center gap-2 mb-0.5">
+                                  <span className={`text-[10px] font-mono font-bold ${step.iconColor} opacity-60`}>{step.num}</span>
+                                  <span className={`text-xs font-bold uppercase tracking-[0.12em] ${step.iconColor}`}>{step.phase}</span>
+                                </div>
                                 <p className="text-sm font-semibold text-white">{step.tagline}</p>
                               </div>
                             </div>
                             <p className="text-[12px] text-white/50 leading-relaxed mb-4">{step.description}</p>
-                            <div className="flex items-center gap-2 text-[10px]">
-                              <span className="px-2 py-1 rounded bg-white/[0.06] text-white/40 font-medium">{step.fromLabel}</span>
-                              <ArrowRight className="h-3 w-3 text-white/20" />
-                              <span className={`px-2 py-1 rounded ${step.iconBg} ${step.iconColor} font-bold`}>{step.toLabel}</span>
+                            <div className="flex items-center gap-2 pt-3 border-t border-white/[0.06]">
+                              <CheckCircle className={`h-3.5 w-3.5 ${step.iconColor} shrink-0`} />
+                              <span className="text-[11px] text-white/60 font-medium">{step.connects}</span>
                             </div>
                           </div>
+                          {idx < 2 && (
+                            <div className="hidden md:block absolute top-1/2 -right-3 -translate-y-1/2 z-20">
+                              <motion.div
+                                initial={{ opacity: 0 }}
+                                whileInView={{ opacity: 1 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: step.delay + 1.2 }}
+                                className="flex items-center"
+                              >
+                                <div className="w-3 h-[2px] bg-white/15 rounded-full" />
+                                <div className="w-0 h-0 border-t-[3px] border-t-transparent border-b-[3px] border-b-transparent border-l-[5px] border-l-white/15" />
+                              </motion.div>
+                            </div>
+                          )}
                         </motion.div>
-                      </Fragment>
-                    );
-                  })}
+                      );
+                    })}
+                  </div>
+
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 1.8 }}
+                    className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 border-t border-white/[0.06]"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-1">
+                        <div className="w-2 h-2 rounded-full bg-amber-400" />
+                        <span className="text-[10px] text-white/30">Hazards</span>
+                      </div>
+                      <ArrowRight className="h-3 w-3 text-white/15" />
+                      <div className="flex items-center gap-1">
+                        <div className="w-2 h-2 rounded-full bg-violet-400" />
+                        <span className="text-[10px] text-white/30">Detected</span>
+                      </div>
+                      <ArrowRight className="h-3 w-3 text-white/15" />
+                      <div className="flex items-center gap-1">
+                        <div className="w-2 h-2 rounded-full bg-cyan-400" />
+                        <span className="text-[10px] text-white/30">Directed</span>
+                      </div>
+                      <ArrowRight className="h-3 w-3 text-white/15" />
+                      <div className="flex items-center gap-1">
+                        <div className="w-2 h-2 rounded-full bg-emerald-400" />
+                        <span className="text-[10px] text-white/30">Acted</span>
+                      </div>
+                      <ArrowRight className="h-3 w-3 text-white/15" />
+                      <div className="flex items-center gap-1">
+                        <motion.div
+                          animate={{ scale: [1, 1.3, 1] }}
+                          transition={{ duration: 2, repeat: Infinity }}
+                          className="w-2 h-2 rounded-full bg-emerald-400"
+                        />
+                        <span className="text-[10px] text-emerald-400 font-bold">Mitigated</span>
+                      </div>
+                    </div>
+                    <p className="text-[10px] text-white/25 italic">A defensible, regulator-ready system of record at every step</p>
+                  </motion.div>
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
+            </div>
           </div>
         </div>
       </section>
