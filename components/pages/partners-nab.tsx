@@ -585,7 +585,7 @@ export default function PartnersNab() {
           >
             <motion.p variants={fadeUp} className="text-xs font-bold tracking-[0.15em] uppercase text-cyan-400 mb-3">Engagement Roadmap</motion.p>
             <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-4" data-testid="text-journey-heading">
-              Your Engagement Journey
+              Your Workforce Intelligence Journey
             </motion.h2>
             <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed">
               From initial assessment through continuous monitoring, with existing data analysis running in parallel. A structured pathway to proactive psychosocial safety management.
