@@ -535,13 +535,13 @@ export default function ResourcesWorksafe() {
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_0%_50%,rgba(139,92,246,0.15),transparent_50%),radial-gradient(ellipse_at_50%_50%,rgba(6,182,212,0.12),transparent_50%),radial-gradient(ellipse_at_100%_50%,rgba(16,185,129,0.15),transparent_50%)]" />
 
               <div className="relative z-10 p-6 md:p-8">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-violet-600 to-cyan-500 flex items-center justify-center shrink-0">
-                    <img src="/assets/Everperform_Logo_White_&_Trans_1774342713551.png" alt="Everperform" className="h-3.5 w-auto" />
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 flex items-center justify-center shrink-0">
+                    <img src="/assets/Everperform_Logo_White_&_Trans_1774342713551.png" alt="Everperform" className="h-6 w-auto" />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-white">Everperform Interrupts This Pathway</p>
-                    <p className="text-[11px] text-white/40">Continuous intelligence that detects, directs, and enables action — before hazards become harm</p>
+                    <p className="text-base font-bold text-white">Everperform Interrupts This Pathway</p>
+                    <p className="text-xs text-white/40">Continuous intelligence that detects, directs, and enables action — before hazards become harm</p>
                   </div>
                 </div>
 
