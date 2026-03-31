@@ -716,47 +716,6 @@ export default function PartnersNab() {
         </div>
       </section>
 
-      <section className="relative py-20 md:py-28" data-testid="section-privacy">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="max-w-3xl mx-auto text-center mb-16"
-          >
-            <motion.p variants={fadeUp} className="text-xs font-bold tracking-[0.15em] uppercase text-emerald-400 mb-3">Trust & Security</motion.p>
-            <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-4" data-testid="text-privacy-heading">
-              Australian Sovereign Data
-            </motion.h2>
-            <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed">
-              All data is securely hosted in Australia. Strict access controls, full audit trails, and compliance with financial services regulatory expectations.
-            </motion.p>
-          </motion.div>
-
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {certifications.map((cert, i) => {
-              const Icon = cert.icon;
-              return (
-                <motion.div
-                  key={cert.title}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.08 }}
-                  className="bg-white/[0.04] border border-white/[0.08] rounded-xl p-5 text-center hover:bg-white/[0.06] transition-all"
-                  data-testid={`cert-${cert.title.replace(/\s+/g, '-')}`}
-                >
-                  <Icon className="h-6 w-6 text-emerald-400 mx-auto mb-3" />
-                  <p className="text-sm font-semibold text-white mb-1">{cert.title}</p>
-                  <p className="text-[10px] text-white/40 leading-tight">{cert.desc}</p>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       <section id="contact" className="relative py-20 md:py-28" data-testid="section-contact">
         <div className="absolute inset-0">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(220,38,38,0.08)_0%,transparent_70%)]" />
