@@ -362,13 +362,13 @@ export default function ResourcesWorksafe() {
             className="text-center mb-16"
           >
             <motion.p variants={fadeUp} className="text-xs font-bold tracking-[0.15em] uppercase text-amber-400 mb-3">WorkSafe Victoria Framework</motion.p>
-            <motion.div variants={fadeUp} className="flex items-center justify-center gap-5 mb-4">
+            <motion.div variants={fadeUp} className="flex items-start gap-6 mb-4">
               <img
                 src="/assets/worksafe-logo.png"
                 alt="WorkSafe Victoria"
-                className="w-28 md:w-36 h-auto drop-shadow-lg"
+                className="w-44 md:w-56 h-auto drop-shadow-lg shrink-0"
               />
-              <h2 className="text-3xl md:text-5xl font-bold" data-testid="text-framework-heading">
+              <h2 className="text-3xl md:text-5xl font-bold text-left" data-testid="text-framework-heading">
                 From Hazard to Harm
               </h2>
             </motion.div>
