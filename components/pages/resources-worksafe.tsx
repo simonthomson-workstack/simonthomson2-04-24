@@ -361,7 +361,7 @@ export default function ResourcesWorksafe() {
             variants={stagger}
             className="text-center mb-16"
           >
-            <motion.p variants={fadeUp} className="text-xs font-bold tracking-[0.15em] uppercase text-amber-400 mb-3">The Flow of Risk</motion.p>
+            <motion.p variants={fadeUp} className="text-xs font-bold tracking-[0.15em] uppercase text-amber-400 mb-3">WorkSafe Victoria Framework</motion.p>
             <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-4" data-testid="text-framework-heading">
               From Hazard to Harm
             </motion.h2>
@@ -371,54 +371,52 @@ export default function ResourcesWorksafe() {
           </motion.div>
 
           <div className="relative">
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr_auto_1fr] gap-6 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_auto_1fr_auto_1fr] gap-4 lg:gap-3 items-stretch">
               <motion.div
                 initial={{ opacity: 0, x: -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-white/[0.04] border border-amber-500/20 rounded-2xl p-6"
+                className="rounded-2xl overflow-hidden border-2 border-amber-400/60 bg-white/[0.95] dark:bg-white/[0.95]"
               >
-                <p className="text-xs font-bold tracking-[0.15em] uppercase text-amber-400 mb-4">Exposure to Psychosocial Hazards</p>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="bg-amber-400 px-5 py-3">
+                  <p className="text-xs font-extrabold tracking-[0.15em] uppercase text-amber-900">Exposure to Psychosocial Hazards</p>
+                </div>
+                <div className="grid grid-cols-2 gap-1.5 p-3">
                   {hazards.map((h) => {
                     const Icon = h.icon;
                     return (
                       <button
                         key={h.id}
                         onClick={() => setSelectedHazard(h)}
-                        className="flex items-center gap-2 text-left p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.06] hover:bg-amber-500/10 hover:border-amber-500/20 transition-all group cursor-pointer"
+                        className="flex items-center gap-2 text-left px-2.5 py-2 rounded-lg hover:bg-amber-50 border border-transparent hover:border-amber-300 transition-all group cursor-pointer"
                         data-testid={`hazard-${h.id}`}
                       >
-                        <Icon className="h-3.5 w-3.5 text-amber-400/60 group-hover:text-amber-400 shrink-0 transition-colors" />
-                        <span className="text-[11px] text-white/60 group-hover:text-white/80 leading-tight transition-colors">{h.name}</span>
+                        <div className="w-6 h-6 rounded-md bg-amber-100 flex items-center justify-center shrink-0 group-hover:bg-amber-200 transition-colors">
+                          <Icon className="h-3.5 w-3.5 text-amber-600 shrink-0" />
+                        </div>
+                        <span className="text-[11px] font-medium text-slate-700 group-hover:text-amber-800 leading-tight transition-colors">{h.name}</span>
                       </button>
                     );
                   })}
                 </div>
               </motion.div>
 
-              <div className="hidden lg:flex flex-col items-center justify-center gap-2 py-8">
+              <div className="hidden lg:flex flex-col items-center justify-center gap-1 py-8">
                 <motion.div
                   initial={{ opacity: 0, scaleX: 0 }}
                   whileInView={{ opacity: 1, scaleX: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.3, duration: 0.6 }}
-                  className="w-16 h-[2px] bg-gradient-to-r from-amber-400 to-red-400"
-                />
-                <p className="text-[10px] font-bold tracking-[0.15em] uppercase text-white/30">Leading to</p>
-                <motion.div
-                  initial={{ opacity: 0, scaleX: 0 }}
-                  whileInView={{ opacity: 1, scaleX: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.3, duration: 0.6 }}
-                  className="w-16 h-[2px] bg-gradient-to-r from-amber-400 to-red-400"
-                />
+                  className="flex items-center"
+                >
+                  <div className="w-8 h-[3px] bg-gradient-to-r from-amber-400 to-red-400 rounded-full" />
+                  <div className="w-0 h-0 border-t-[5px] border-t-transparent border-b-[5px] border-b-transparent border-l-[8px] border-l-red-400" />
+                </motion.div>
               </div>
-              <div className="lg:hidden flex items-center justify-center py-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-[2px] bg-gradient-to-r from-amber-400 to-red-400" />
-                  <p className="text-[10px] font-bold tracking-[0.15em] uppercase text-white/30">Leading to</p>
-                  <div className="w-12 h-[2px] bg-gradient-to-r from-amber-400 to-red-400" />
+              <div className="lg:hidden flex items-center justify-center py-3">
+                <div className="flex items-center gap-2">
+                  <div className="w-10 h-[3px] bg-gradient-to-r from-amber-400 to-red-400 rounded-full" />
+                  <div className="w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-t-[8px] border-t-red-400" />
                 </div>
               </div>
 
@@ -427,30 +425,34 @@ export default function ResourcesWorksafe() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 }}
-                className="bg-white/[0.04] border border-red-500/20 rounded-2xl p-6"
+                className="rounded-2xl overflow-hidden border-2 border-red-400/60 bg-white/[0.95] dark:bg-white/[0.95]"
               >
-                <p className="text-xs font-bold tracking-[0.15em] uppercase text-red-400 mb-4">Leading To</p>
-                <div className="space-y-2">
+                <div className="bg-red-400 px-5 py-3">
+                  <p className="text-xs font-extrabold tracking-[0.15em] uppercase text-white">Leading To</p>
+                </div>
+                <div className="p-3 space-y-1.5">
                   {leadingTo.map((outcome) => {
                     const Icon = outcome.icon;
                     return (
                       <div
                         key={outcome.id}
-                        className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:bg-red-500/10 hover:border-red-500/20 transition-all cursor-default"
+                        className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-red-50 transition-all cursor-default group"
                         onMouseEnter={() => setHoveredOutcome(outcome.id)}
                         onMouseLeave={() => setHoveredOutcome(null)}
                         data-testid={`outcome-${outcome.id}`}
                       >
-                        <Icon className={`h-4 w-4 ${outcome.color} shrink-0`} />
-                        <div>
-                          <p className="text-sm font-medium text-white/80">{outcome.name}</p>
+                        <div className="w-7 h-7 rounded-md bg-red-100 flex items-center justify-center shrink-0 group-hover:bg-red-200 transition-colors">
+                          <Icon className="h-4 w-4 text-red-500 shrink-0" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold text-slate-700">{outcome.name}</p>
                           <AnimatePresence>
                             {hoveredOutcome === outcome.id && (
                               <motion.p
                                 initial={{ opacity: 0, height: 0 }}
                                 animate={{ opacity: 1, height: "auto" }}
                                 exit={{ opacity: 0, height: 0 }}
-                                className="text-[11px] text-white/40 mt-0.5"
+                                className="text-[11px] text-slate-500 mt-0.5 leading-relaxed"
                               >
                                 {outcome.description}
                               </motion.p>
@@ -463,28 +465,22 @@ export default function ResourcesWorksafe() {
                 </div>
               </motion.div>
 
-              <div className="hidden lg:flex flex-col items-center justify-center gap-2 py-8">
+              <div className="hidden lg:flex flex-col items-center justify-center gap-1 py-8">
                 <motion.div
                   initial={{ opacity: 0, scaleX: 0 }}
                   whileInView={{ opacity: 1, scaleX: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.5, duration: 0.6 }}
-                  className="w-16 h-[2px] bg-gradient-to-r from-red-400 to-rose-500"
-                />
-                <p className="text-[10px] font-bold tracking-[0.15em] uppercase text-white/30">Resulting in</p>
-                <motion.div
-                  initial={{ opacity: 0, scaleX: 0 }}
-                  whileInView={{ opacity: 1, scaleX: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.5, duration: 0.6 }}
-                  className="w-16 h-[2px] bg-gradient-to-r from-red-400 to-rose-500"
-                />
+                  className="flex items-center"
+                >
+                  <div className="w-8 h-[3px] bg-gradient-to-r from-red-400 to-rose-500 rounded-full" />
+                  <div className="w-0 h-0 border-t-[5px] border-t-transparent border-b-[5px] border-b-transparent border-l-[8px] border-l-rose-500" />
+                </motion.div>
               </div>
-              <div className="lg:hidden flex items-center justify-center py-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-[2px] bg-gradient-to-r from-red-400 to-rose-500" />
-                  <p className="text-[10px] font-bold tracking-[0.15em] uppercase text-white/30">Resulting in</p>
-                  <div className="w-12 h-[2px] bg-gradient-to-r from-red-400 to-rose-500" />
+              <div className="lg:hidden flex items-center justify-center py-3">
+                <div className="flex items-center gap-2">
+                  <div className="w-10 h-[3px] bg-gradient-to-r from-red-400 to-rose-500 rounded-full" />
+                  <div className="w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-t-[8px] border-t-rose-500" />
                 </div>
               </div>
 
@@ -493,22 +489,26 @@ export default function ResourcesWorksafe() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.4 }}
-                className="bg-white/[0.04] border border-rose-500/20 rounded-2xl p-6"
+                className="rounded-2xl overflow-hidden border-2 border-rose-500/60 bg-white/[0.95] dark:bg-white/[0.95]"
               >
-                <p className="text-xs font-bold tracking-[0.15em] uppercase text-rose-400 mb-4">Resulting In</p>
-                <div className="space-y-3">
+                <div className="bg-rose-500 px-5 py-3">
+                  <p className="text-xs font-extrabold tracking-[0.15em] uppercase text-white">Resulting In</p>
+                </div>
+                <div className="p-3 space-y-1.5">
                   {resultingIn.map((result) => {
                     const Icon = result.icon;
                     return (
                       <div
                         key={result.id}
-                        className="flex items-start gap-3 p-4 rounded-xl bg-white/[0.03] border border-white/[0.06]"
+                        className="flex items-start gap-3 px-3 py-3 rounded-lg hover:bg-rose-50 transition-all group"
                         data-testid={`result-${result.id}`}
                       >
-                        <Icon className={`h-5 w-5 ${result.color} shrink-0 mt-0.5`} />
-                        <div>
-                          <p className="text-sm font-semibold text-white/80 mb-1">{result.name}</p>
-                          <p className="text-[11px] text-white/40 leading-relaxed">{result.description}</p>
+                        <div className="w-7 h-7 rounded-md bg-rose-100 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-rose-200 transition-colors">
+                          <Icon className="h-4 w-4 text-rose-500 shrink-0" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold text-slate-700">{result.name}</p>
+                          <p className="text-[11px] text-slate-500 leading-relaxed mt-0.5">{result.description}</p>
                         </div>
                       </div>
                     );
@@ -522,7 +522,7 @@ export default function ResourcesWorksafe() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.6 }}
-              className="mt-10 bg-gradient-to-r from-violet-600/10 via-cyan-500/10 to-emerald-500/10 border border-violet-500/20 rounded-2xl p-6 md:p-8"
+              className="mt-8 bg-gradient-to-r from-violet-600/10 via-cyan-500/10 to-emerald-500/10 border border-violet-500/20 rounded-2xl p-6 md:p-8"
             >
               <div className="flex flex-col md:flex-row items-center gap-6">
                 <div className="flex items-center gap-4">
