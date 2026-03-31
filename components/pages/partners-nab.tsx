@@ -310,11 +310,13 @@ export default function PartnersNab() {
                   <motion.div
                     key={item.title}
                     variants={fadeUp}
-                    className={`bg-white/[0.04] border ${item.border} rounded-2xl p-6 text-left`}
+                    className={`bg-white/[0.04] border ${item.border} rounded-2xl p-8 text-left`}
                   >
-                    <Icon className={`h-6 w-6 ${item.color} mb-3`} />
-                    <h3 className="text-sm font-bold text-white mb-2">{item.title}</h3>
-                    <p className="text-xs text-white/40 leading-relaxed">{item.desc}</p>
+                    <div className={`w-12 h-12 rounded-xl bg-white/[0.06] flex items-center justify-center mb-4`}>
+                      <Icon className={`h-6 w-6 ${item.color}`} />
+                    </div>
+                    <h3 className="text-lg font-bold text-white mb-3">{item.title}</h3>
+                    <p className="text-sm text-white/40 leading-relaxed">{item.desc}</p>
                   </motion.div>
                 );
               })}
