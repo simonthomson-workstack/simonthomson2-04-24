@@ -584,27 +584,14 @@ export default function ResourcesWorksafe() {
                 transition={{ delay: 0.8 }}
                 className="relative overflow-hidden rounded-2xl border border-white/[0.08]"
               >
-                <div className="absolute inset-0 bg-gradient-to-r from-violet-950 via-[#0c1a3a] to-emerald-950" />
-                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_0%_50%,rgba(139,92,246,0.15),transparent_50%),radial-gradient(ellipse_at_50%_50%,rgba(6,182,212,0.12),transparent_50%),radial-gradient(ellipse_at_100%_50%,rgba(16,185,129,0.15),transparent_50%)]" />
-                <motion.div
-                  className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(16,185,129,0.08),transparent_60%)]"
-                  animate={{ opacity: [0.5, 1, 0.5] }}
-                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                />
 
                 <div className="relative z-10 p-6 md:p-8">
                   <div className="flex flex-col md:flex-row md:items-center gap-4 mb-8">
-                    <div className="flex items-center gap-4">
-                      <motion.div
-                        animate={{ boxShadow: ["0 0 0 0 rgba(139,92,246,0.4)", "0 0 0 8px rgba(139,92,246,0)", "0 0 0 0 rgba(139,92,246,0.4)"] }}
-                        transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-                        className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 flex items-center justify-center shrink-0"
-                      >
-                        <img src="/assets/Everperform_Logo_White_&_Trans_1774342713551.png" alt="Everperform" className="h-6 w-auto" />
-                      </motion.div>
+                    <div className="flex items-center gap-5">
+                      <img src="/assets/Everperform_Logo_-_White_on_Trans_1774948721482.png" alt="Everperform" className="h-8 md:h-10 w-auto shrink-0" />
                       <div>
-                        <p className="text-base font-bold text-white">Detect. Direct. Act.</p>
-                        <p className="text-xs text-white/40">Building signals and defence against harm — before hazards become injury</p>
+                        <p className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Detect. Direct. Act.</p>
+                        <p className="text-xs text-white/40 mt-1">Building signals and defence against harm — before hazards become injury</p>
                       </div>
                     </div>
                     <div className="md:ml-auto flex items-center gap-2">
