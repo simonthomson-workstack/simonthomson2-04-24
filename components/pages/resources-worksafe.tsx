@@ -714,37 +714,37 @@ export default function ResourcesWorksafe() {
                     transition={{ delay: 1.8 }}
                     className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 border-t border-white/[0.06]"
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="flex items-center gap-1">
-                        <div className="w-2 h-2 rounded-full bg-amber-400" />
-                        <span className="text-[10px] text-white/30">Hazards</span>
+                    <div className="flex items-center gap-4 flex-wrap">
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 rounded-full bg-amber-400" />
+                        <span className="text-sm font-medium text-white/50">Hazards</span>
                       </div>
-                      <ArrowRight className="h-3 w-3 text-white/15" />
-                      <div className="flex items-center gap-1">
-                        <div className="w-2 h-2 rounded-full bg-violet-400" />
-                        <span className="text-[10px] text-white/30">Detected</span>
+                      <ArrowRight className="h-4 w-4 text-white/25" />
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 rounded-full bg-violet-400" />
+                        <span className="text-sm font-medium text-white/50">Detected</span>
                       </div>
-                      <ArrowRight className="h-3 w-3 text-white/15" />
-                      <div className="flex items-center gap-1">
-                        <div className="w-2 h-2 rounded-full bg-cyan-400" />
-                        <span className="text-[10px] text-white/30">Directed</span>
+                      <ArrowRight className="h-4 w-4 text-white/25" />
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 rounded-full bg-cyan-400" />
+                        <span className="text-sm font-medium text-white/50">Directed</span>
                       </div>
-                      <ArrowRight className="h-3 w-3 text-white/15" />
-                      <div className="flex items-center gap-1">
-                        <div className="w-2 h-2 rounded-full bg-emerald-400" />
-                        <span className="text-[10px] text-white/30">Acted</span>
+                      <ArrowRight className="h-4 w-4 text-white/25" />
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 rounded-full bg-emerald-400" />
+                        <span className="text-sm font-medium text-white/50">Acted</span>
                       </div>
-                      <ArrowRight className="h-3 w-3 text-white/15" />
-                      <div className="flex items-center gap-1">
+                      <ArrowRight className="h-4 w-4 text-white/25" />
+                      <div className="flex items-center gap-2">
                         <motion.div
                           animate={{ scale: [1, 1.3, 1] }}
                           transition={{ duration: 2, repeat: Infinity }}
-                          className="w-2 h-2 rounded-full bg-emerald-400"
+                          className="w-3 h-3 rounded-full bg-emerald-400"
                         />
-                        <span className="text-[10px] text-emerald-400 font-bold">Mitigated</span>
+                        <span className="text-sm font-bold text-emerald-400">Mitigated</span>
                       </div>
                     </div>
-                    <p className="text-[10px] text-white/25 italic">A defensible, regulator-ready system of record at every step</p>
+                    <p className="text-sm text-white/30 italic">A defensible, regulator-ready system of record at every step</p>
                   </motion.div>
                 </div>
               </motion.div>
