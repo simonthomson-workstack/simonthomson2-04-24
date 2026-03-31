@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
-const heroImage = "/assets/hulki-okan-tabak-PaoG427w_As-unsplash_1770618611764.webp";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { motion } from "framer-motion";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
@@ -239,6 +238,89 @@ function ScatterDot({ color, top, left, size, tip }: { color: string; top: strin
   );
 }
 
+function HeroCanvas() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let animId: number;
+    let time = 0;
+
+    function resize() {
+      if (!canvas) return;
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+
+    function draw() {
+      if (!canvas || !ctx) return;
+      const w = canvas.width;
+      const h = canvas.height;
+      time += 0.01;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const gradient = ctx.createRadialGradient(w / 2, h / 2, 100, w / 2, h / 2, w / 1.2);
+      gradient.addColorStop(0, "#1b073c");
+      gradient.addColorStop(1, "#0b0f1a");
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = "rgba(40,102,214,0.15)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 80) {
+        ctx.beginPath();
+        ctx.moveTo(x + Math.sin(time + x * 0.01) * 10, 0);
+        ctx.lineTo(x, h);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = "rgba(129,68,236,0.15)";
+      for (let y = 0; y < h; y += 60) {
+        ctx.beginPath();
+        for (let x = 0; x < w; x += 2) {
+          const wave = Math.sin(x * 0.01 + time + y * 0.02) * 20;
+          ctx.lineTo(x, y + wave);
+        }
+        ctx.stroke();
+      }
+
+      const glow = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, 250);
+      glow.addColorStop(0, "rgba(255,255,255,0.08)");
+      glow.addColorStop(1, "transparent");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, 250, 0, Math.PI * 2);
+      ctx.fill();
+
+      animId = requestAnimationFrame(draw);
+    }
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prefersReduced) {
+      draw();
+    } else {
+      time = 0;
+      draw();
+      cancelAnimationFrame(animId!);
+    }
+
+    return () => {
+      window.removeEventListener("resize", resize);
+      cancelAnimationFrame(animId);
+    };
+  }, []);
+
+  return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />;
+}
+
 export default function PerformanceIntelligence() {
   const [activeSection, setActiveSection] = useState("quadrant");
   const [activeMetric, setActiveMetric] = useState<number | null>(null);
@@ -274,13 +356,8 @@ export default function PerformanceIntelligence() {
       <Navigation />
       <main className="flex-1 pt-16">
         {/* Hero */}
-        <section className="relative overflow-hidden">
-          <img
-            src={heroImage}
-            alt=""
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40" />
+        <section className="relative overflow-hidden bg-[#0b0f1a]">
+          <HeroCanvas />
           <div className="relative z-10 py-24 md:py-36">
             <div className="container mx-auto px-4 md:px-6">
               <motion.div
