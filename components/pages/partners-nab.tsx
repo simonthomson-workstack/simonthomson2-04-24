@@ -53,54 +53,31 @@ const valueStats = [
 
 const engagementTimeline = [
   {
-    week: "Pre-engagement",
-    phase: "ANALYSE",
-    title: "Data Ingestion & Modelling",
-    desc: "Ingest NAB's existing people data — survey history, leave patterns, workforce signals — to build forward-looking risk intelligence.",
-    icon: Database,
-    color: "from-emerald-500 to-green-400",
-    accent: "text-emerald-400",
-    prePhase: true,
-  },
-  {
     week: "Week 1–2",
-    phase: "ANALYSE",
-    title: "Predictive Risk Intelligence",
-    desc: "Cohort-level risk profiles, predictive indicators for claims and attrition, and evidence-based business case for enterprise-wide deployment.",
-    icon: TrendingUp,
-    color: "from-teal-500 to-cyan-400",
-    accent: "text-teal-400",
-    prePhase: true,
-  },
-  {
-    week: "Week 2–3",
     phase: "ASSESS",
     title: "Hazard Assessment Deployment",
     desc: "Deploy targeted psychosocial pulse surveys to selected NAB divisions. 17 hazard dimensions analysed with individual-level risk identification.",
     icon: Search,
     color: "from-red-500 to-rose-400",
     accent: "text-red-400",
-    prePhase: false,
   },
   {
-    week: "Week 3–4",
+    week: "Week 2–3",
     phase: "ASSESS",
     title: "Analysis & Reporting",
     desc: "Deliver division-level and team-level risk heat maps, priority hazard rankings, and regulator-ready evidence packs.",
     icon: BarChart3,
     color: "from-amber-500 to-orange-400",
     accent: "text-amber-400",
-    prePhase: false,
   },
   {
-    week: "Month 2–3",
+    week: "Month 1–2",
     phase: "CONTROL",
     title: "Platform Activation",
     desc: "Implement Everperform as NAB's system of record for psychosocial safety. Configure early warning signals, manager enablement, and compliance workflows.",
     icon: Shield,
     color: "from-violet-500 to-purple-400",
     accent: "text-violet-400",
-    prePhase: false,
   },
   {
     week: "Ongoing",
@@ -110,7 +87,24 @@ const engagementTimeline = [
     icon: Eye,
     color: "from-blue-500 to-cyan-400",
     accent: "text-blue-400",
-    prePhase: false,
+  },
+  {
+    week: "Week 2–4",
+    phase: "ANALYSE",
+    title: "Data Ingestion & Modelling",
+    desc: "Ingest NAB's existing people data — survey history, leave patterns, workforce signals — to build forward-looking risk intelligence.",
+    icon: Database,
+    color: "from-emerald-500 to-green-400",
+    accent: "text-emerald-400",
+  },
+  {
+    week: "Month 2+",
+    phase: "ANALYSE",
+    title: "Predictive Risk Intelligence",
+    desc: "Cohort-level risk profiles, predictive indicators for claims and attrition, and evidence-based business case for enterprise-wide deployment.",
+    icon: TrendingUp,
+    color: "from-teal-500 to-cyan-400",
+    accent: "text-teal-400",
   },
 ];
 
@@ -185,9 +179,9 @@ export default function PartnersNab() {
             <img src={everperformLogo} alt="Everperform" className="h-5 md:h-6 w-auto" data-testid="img-ep-logo-nav" />
           </div>
           <div className="hidden md:flex items-center gap-6">
-            <button onClick={() => scrollToSection("analyse")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-analyse">Analyse</button>
             <button onClick={() => scrollToSection("assess")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-assess">Assess</button>
             <button onClick={() => scrollToSection("control")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-control">Control</button>
+            <button onClick={() => scrollToSection("analyse")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-analyse">Analyse</button>
             <button onClick={() => scrollToSection("platform")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-platform">Platform</button>
             <Button
               size="sm"
@@ -599,18 +593,14 @@ export default function PartnersNab() {
           </motion.div>
 
           <div className="relative">
-            <div className="hidden lg:block absolute top-[40px] left-[8%] h-[2px] bg-white/[0.06]" style={{ right: "8%" }} />
-            <div
-              className="hidden lg:block absolute top-[40px] left-[8%] h-[2px]"
-              style={{ width: "30.66%", borderTop: "2px dashed rgba(255,255,255,0.15)" }}
-            />
+            <div className="hidden lg:block absolute top-[40px] left-[8%] right-[8%] h-[2px] bg-white/[0.06]" />
             <motion.div
-              className="hidden lg:block absolute top-[40px] h-[2px] origin-left"
-              style={{ left: "38.66%", right: "8%", background: "linear-gradient(to right, #ef4444, #f59e0b, #8b5cf6, #3b82f6)" }}
+              className="hidden lg:block absolute top-[40px] left-[8%] right-[8%] h-[2px] origin-left"
+              style={{ background: "linear-gradient(to right, #ef4444, #f59e0b, #8b5cf6, #3b82f6, #10b981, #14b8a6)" }}
               initial={{ scaleX: 0 }}
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 2, ease: "easeInOut", delay: 0.5 }}
+              transition={{ duration: 2.5, ease: "easeInOut" }}
             />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6 relative z-10">
@@ -623,11 +613,11 @@ export default function PartnersNab() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: i * 0.15 }}
-                    className={`flex flex-col items-center text-center ${step.prePhase ? "opacity-80" : ""}`}
+                    className="flex flex-col items-center text-center"
                     data-testid={`timeline-step-${i}`}
                   >
                     <motion.div
-                      className={`w-[56px] h-[56px] rounded-2xl bg-gradient-to-br ${step.color} flex items-center justify-center mb-4 shadow-lg ${step.prePhase ? "border-2 border-dashed border-white/20" : ""}`}
+                      className={`w-[56px] h-[56px] rounded-2xl bg-gradient-to-br ${step.color} flex items-center justify-center mb-4 shadow-lg`}
                       whileHover={{ scale: 1.1 }}
                     >
                       <Icon className="h-6 w-6 text-white" />
