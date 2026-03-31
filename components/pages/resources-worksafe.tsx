@@ -369,7 +369,7 @@ export default function ResourcesWorksafe() {
                 className="w-44 md:w-56 h-auto drop-shadow-lg shrink-0"
               />
             </motion.div>
-            <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-4" data-testid="text-framework-heading">
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-4 mt-[-118px]" data-testid="text-framework-heading">
               From Hazard to Harm
             </motion.h2>
             <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed max-w-3xl mx-auto">
