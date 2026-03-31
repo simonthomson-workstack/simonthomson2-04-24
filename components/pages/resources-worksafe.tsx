@@ -585,7 +585,7 @@ export default function ResourcesWorksafe() {
                 className="relative overflow-hidden rounded-2xl border border-white/[0.08]"
               >
 
-                <div className="relative z-10 p-6 md:p-8">
+                <div className="relative z-10 p-6 md:p-8 pt-[0px] pb-[0px] mt-[-5px] mb-[-5px]">
                   <div className="flex flex-col md:flex-row md:items-center gap-4 mb-8">
                     <div className="flex items-center gap-5">
                       <img src="/assets/Everperform_Logo_-_White_on_Trans_1774948721482.png" alt="Everperform" className="h-8 md:h-10 w-auto shrink-0" />
