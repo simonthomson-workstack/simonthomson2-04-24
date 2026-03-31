@@ -273,7 +273,7 @@ function HeroCanvas() {
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, w, h);
 
-      ctx.strokeStyle = "rgba(40,102,214,0.15)";
+      ctx.strokeStyle = "rgba(40,102,214,0.35)";
       ctx.lineWidth = 1;
       for (let x = 0; x < w; x += 80) {
         ctx.beginPath();
@@ -282,7 +282,7 @@ function HeroCanvas() {
         ctx.stroke();
       }
 
-      ctx.strokeStyle = "rgba(129,68,236,0.15)";
+      ctx.strokeStyle = "rgba(129,68,236,0.3)";
       for (let y = 0; y < h; y += 60) {
         ctx.beginPath();
         for (let x = 0; x < w; x += 2) {
