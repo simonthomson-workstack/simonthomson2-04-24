@@ -548,6 +548,166 @@ function scrollToSection(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 }
 
+function LeadCaptureForm() {
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    organisation: "",
+    preferredContact: "email" as "email" | "phone" | "either",
+    message: "",
+  });
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("submitting");
+    try {
+      const res = await fetch("/api/cnx2-hpp-lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      if (res.ok) {
+        setStatus("success");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
+  };
+
+  if (status === "success") {
+    return (
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="bg-white/[0.04] backdrop-blur-xl border border-emerald-500/20 rounded-2xl p-10 text-center"
+      >
+        <div className="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 flex items-center justify-center mb-5">
+          <CheckCircle className="h-8 w-8 text-emerald-400" />
+        </div>
+        <h3 className="text-xl font-bold text-white mb-2">You're In.</h3>
+        <p className="text-sm text-white/50">We'll be in touch shortly to discuss your High Performance journey. Body and mind — let's go.</p>
+      </motion.div>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-8 md:p-10 space-y-5" data-testid="form-hpp-lead">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div>
+          <label className="block text-xs font-semibold text-white/60 mb-2">Full Name *</label>
+          <input
+            type="text"
+            required
+            value={formData.fullName}
+            onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+            className="w-full bg-white/[0.06] border border-white/[0.1] rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-violet-500/50 transition-colors"
+            placeholder="Your full name"
+            data-testid="input-full-name"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-semibold text-white/60 mb-2">Email *</label>
+          <input
+            type="email"
+            required
+            value={formData.email}
+            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            className="w-full bg-white/[0.06] border border-white/[0.1] rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-violet-500/50 transition-colors"
+            placeholder="you@example.com"
+            data-testid="input-email"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-semibold text-white/60 mb-2">Phone</label>
+          <input
+            type="tel"
+            value={formData.phone}
+            onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+            className="w-full bg-white/[0.06] border border-white/[0.1] rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-violet-500/50 transition-colors"
+            placeholder="+61 4XX XXX XXX"
+            data-testid="input-phone"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-semibold text-white/60 mb-2">Organisation</label>
+          <input
+            type="text"
+            value={formData.organisation}
+            onChange={(e) => setFormData({ ...formData, organisation: e.target.value })}
+            className="w-full bg-white/[0.06] border border-white/[0.1] rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-violet-500/50 transition-colors"
+            placeholder="Company or team name"
+            data-testid="input-organisation"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label className="block text-xs font-semibold text-white/60 mb-3">Preferred Contact Method *</label>
+        <div className="flex gap-3 flex-wrap">
+          {([
+            { value: "email" as const, label: "Email" },
+            { value: "phone" as const, label: "Phone" },
+            { value: "either" as const, label: "Either" },
+          ]).map((opt) => (
+            <button
+              key={opt.value}
+              type="button"
+              onClick={() => setFormData({ ...formData, preferredContact: opt.value })}
+              className={`px-5 py-2.5 rounded-xl text-sm font-medium transition-all border ${
+                formData.preferredContact === opt.value
+                  ? "bg-violet-500/20 border-violet-500/40 text-violet-300"
+                  : "bg-white/[0.04] border-white/[0.08] text-white/40 hover:text-white/60 hover:bg-white/[0.06]"
+              }`}
+              data-testid={`button-contact-${opt.value}`}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <label className="block text-xs font-semibold text-white/60 mb-2">Message (optional)</label>
+        <textarea
+          value={formData.message}
+          onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+          rows={3}
+          className="w-full bg-white/[0.06] border border-white/[0.1] rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-violet-500/50 transition-colors resize-none"
+          placeholder="Tell us about your goals or any questions..."
+          data-testid="input-message"
+        />
+      </div>
+
+      {status === "error" && (
+        <p className="text-sm text-red-400">Something went wrong. Please try again or contact us directly.</p>
+      )}
+
+      <Button
+        type="submit"
+        disabled={status === "submitting"}
+        className="w-full gap-2 bg-gradient-to-r from-amber-500 via-violet-600 to-cyan-500 hover:from-amber-400 hover:via-violet-500 hover:to-cyan-400 border-0 text-white py-6 text-base font-semibold rounded-xl"
+        data-testid="button-submit-hpp-lead"
+      >
+        {status === "submitting" ? (
+          "Submitting..."
+        ) : (
+          <>
+            I Want High Performance <ArrowRight className="h-4 w-4" />
+          </>
+        )}
+      </Button>
+
+      <p className="text-[10px] text-white/20 text-center">
+        Your information is secure and will only be used to connect you with the Eveda and Everperform team.
+      </p>
+    </form>
+  );
+}
+
 export default function PartnersCnx2HPP() {
 
   return (
@@ -1199,6 +1359,43 @@ export default function PartnersCnx2HPP() {
             <motion.p variants={fadeUp} className="text-[10px] text-white/20 mt-8">
               This document is confidential and intended solely for the use of Lachlan Firmstone and authorised CNX2 representatives. © 2026 Everperform & Eveda.
             </motion.p>
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="relative py-20 md:py-28 border-t border-white/[0.06]" data-testid="section-hpp-cta">
+        <div className="absolute inset-0">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-[radial-gradient(ellipse_at_center,rgba(245,158,11,0.08)_0%,transparent_70%)]" />
+          <div className="absolute bottom-0 right-1/3 w-[600px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(99,91,255,0.06)_0%,transparent_70%)]" />
+        </div>
+        <div className="relative max-w-[700px] mx-auto px-6 md:px-12">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="text-center mb-10"
+          >
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-full px-5 py-2 mb-6">
+              <Flame className="h-4 w-4 text-amber-400" />
+              <span className="text-xs font-bold tracking-[0.1em] uppercase text-amber-400">I Want High Performance</span>
+            </motion.div>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold mb-4">
+              Ready to{" "}
+              <span className="bg-gradient-to-r from-amber-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent">Perform at Your Best</span>?
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed">
+              Leave your details below and we'll connect you for a deep dive into High Performance partnering with Eveda and Everperform. Body and mind — let's unlock your potential.
+            </motion.p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+          >
+            <LeadCaptureForm />
           </motion.div>
         </div>
       </section>
