@@ -459,7 +459,7 @@ export default function PartnersMBV() {
               <img
                 src="/assets/mbv-logo.png"
                 alt="Master Builders Victoria"
-                className="w-[220px] md:w-[300px] lg:w-[400px] h-auto lg:-ml-4"
+                className="w-[280px] md:w-[380px] lg:w-[500px] h-auto lg:-ml-4"
               />
             </motion.div>
 
