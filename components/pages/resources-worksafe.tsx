@@ -850,10 +850,10 @@ export default function ResourcesWorksafe() {
       </section>
 
       <section id="everperform" className="relative py-20 md:py-28" data-testid="section-everperform">
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(99,91,255,0.1)_0%,transparent_70%)]" />
         </div>
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
           <motion.div
             initial="hidden"
             whileInView="visible"
