@@ -1169,12 +1169,16 @@ export default function PartnersMBV() {
             viewport={{ once: true }}
             className="bg-gradient-to-r from-white/[0.03] to-white/[0.06] border border-white/[0.08] rounded-2xl p-8 md:p-12"
           >
-            <p className="text-lg md:text-xl text-white/70 italic leading-relaxed mb-6">
-              "Every construction worker who walks onto a site deserves to walk off it safely — not just physically, but mentally. We can't keep losing people to a crisis we have the tools to detect."
+
+            <p className="text-2xl md:text-3xl font-bold text-white/80 leading-snug mb-6">
+              Protecting the future of those<br />who build <span className="bg-gradient-to-r from-amber-400 to-yellow-400 bg-clip-text text-transparent">our</span> future.
+            </p>
+            <p className="text-base md:text-lg text-white/40 italic leading-relaxed mb-6">
+              Every construction worker who walks onto a site deserves to walk off it safely — not just physically, but mentally. We can't keep losing people to a crisis we have the tools to detect.
             </p>
             <div className="flex items-center justify-center gap-2">
               <div className="h-px w-8 bg-amber-500/30" />
-              <p className="text-xs text-amber-400/60 font-medium tracking-wider uppercase">Protecting Those Who Build</p>
+              <p className="text-xs text-amber-400/60 font-medium tracking-wider uppercase">Master Builders Victoria × Everperform</p>
               <div className="h-px w-8 bg-amber-500/30" />
             </div>
           </motion.div>
