@@ -454,12 +454,12 @@ export default function PartnersMBV() {
               initial={{ opacity: 0, x: -40 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
-              className="flex items-center justify-center lg:justify-start"
+              className="flex items-center justify-center lg:justify-start lg:pl-0"
             >
               <img
                 src="/assets/mbv-logo.png"
                 alt="Master Builders Victoria"
-                className="w-[220px] md:w-[300px] lg:w-[360px] h-auto"
+                className="w-[220px] md:w-[300px] lg:w-[400px] h-auto lg:-ml-4"
               />
             </motion.div>
 
