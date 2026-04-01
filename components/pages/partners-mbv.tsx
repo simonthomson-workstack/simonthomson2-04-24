@@ -533,7 +533,7 @@ export default function PartnersMBV() {
           <div className="absolute top-1/3 right-0 w-[600px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(239,68,68,0.06)_0%,transparent_70%)]" />
         </div>
         <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-10 md:gap-16 items-center mb-16">
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -559,7 +559,7 @@ export default function PartnersMBV() {
               transition={{ duration: 0.7, ease: "easeOut" }}
               className="relative"
             >
-              <div className="relative rounded-2xl overflow-hidden border border-white/[0.08] shadow-2xl">
+              <div className="relative rounded-2xl overflow-hidden border border-white/[0.08] shadow-2xl max-w-[320px]">
                 <img
                   src="/assets/construction-hardhat.jpg"
                   alt="Red construction hard hat on a building site"
