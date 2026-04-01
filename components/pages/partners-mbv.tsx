@@ -1,0 +1,1253 @@
+"use client";
+
+import { useState, useRef, useEffect } from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import {
+  ArrowRight,
+  Shield,
+  Heart,
+  Brain,
+  Activity,
+  Target,
+  Users,
+  TrendingUp,
+  CheckCircle,
+  Calendar,
+  Lock,
+  BarChart3,
+  Sparkles,
+  Clock,
+  AlertTriangle,
+  Eye,
+  MessageSquare,
+  ShieldCheck,
+  FileCheck,
+  Globe,
+  Zap,
+  Award,
+  HardHat,
+  Building2,
+  Phone,
+  Smartphone,
+  FileText,
+  Layers,
+  ChevronDown,
+  ChevronUp,
+} from "lucide-react";
+import { DashboardHeroGraphic } from "@/components/dashboard-hero-graphic";
+
+const everperformLogo = "/assets/Everperform_Logo_White_&_Trans_1774342713551.png";
+const macbookFrame = "/assets/Macbook_Pro_Max_14_with_transparent_background_1773610459899.png";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
+
+const stagger = {
+  visible: { transition: { staggerChildren: 0.12 } },
+};
+
+const industryStats = [
+  { value: "190", label: "Construction workers lost to suicide annually in Australia", source: "MATES in Construction" },
+  { value: "$502K", label: "Average cost per mental health claim", source: "DHS 2023" },
+  { value: "6×", label: "More likely to die from suicide than a workplace accident", source: "MATES in Construction" },
+  { value: "32 wks", label: "Average paid time off per MH claim", source: "Safe Work Australia" },
+];
+
+const pilotTimeline = [
+  {
+    week: "Week 1–2",
+    phase: "DEPLOY",
+    title: "Onboarding & Baseline",
+    desc: "Automated setup across 20 pilot businesses. SMS-first pulse deployment calibrated for site-based workers. Baseline psychosocial risk assessment across all 17 hazard dimensions.",
+    icon: HardHat,
+    color: "from-amber-500 to-yellow-400",
+    accent: "text-amber-400",
+  },
+  {
+    week: "Month 1",
+    phase: "DETECT",
+    title: "Early Warning Signals",
+    desc: "Continuous listening via simplified, construction-specific pulse surveys. Early warning signals for mental health crisis, substance use, DV exposure, and coercive management identified at individual and cohort level.",
+    icon: AlertTriangle,
+    color: "from-red-500 to-rose-400",
+    accent: "text-red-400",
+  },
+  {
+    week: "Month 2–3",
+    phase: "DIRECT",
+    title: "Manager Enablement",
+    desc: "Business owners receive monthly risk reports and guided conversation frameworks. System of record captures every consultation, intervention, and follow-up action for compliance defensibility.",
+    icon: MessageSquare,
+    color: "from-violet-500 to-purple-400",
+    accent: "text-violet-400",
+  },
+  {
+    week: "Month 3–6",
+    phase: "ACT",
+    title: "Intervention & Support",
+    desc: "Targeted support pathways activated for at-risk individuals. Connection to EAP, mental health services, and community programs. Evidence-based escalation protocols for high-risk signals.",
+    icon: Heart,
+    color: "from-emerald-500 to-green-400",
+    accent: "text-emerald-400",
+  },
+  {
+    week: "Month 6",
+    phase: "REPORT",
+    title: "MBV Industry Intelligence",
+    desc: "Deidentified, aggregate industry insights delivered to MBV. Threat pattern analysis across trades, regions, and site conditions. Evidence of program effectiveness for members and regulators.",
+    icon: BarChart3,
+    color: "from-blue-500 to-cyan-400",
+    accent: "text-blue-400",
+  },
+  {
+    week: "Month 7–12",
+    phase: "SCALE",
+    title: "Expansion & Optimisation",
+    desc: "Business co-investment phase begins. Pilot learnings inform broader rollout strategy. Construction-sector benchmarking established for 6,000+ MBV member businesses.",
+    icon: TrendingUp,
+    color: "from-teal-500 to-cyan-400",
+    accent: "text-teal-400",
+  },
+];
+
+const mbvPriorities = [
+  {
+    icon: Users,
+    title: "Workforce Capacity",
+    desc: "Understand the capacity of the workforce to deliver on Victorian construction needs at a macro level.",
+    color: "text-blue-400",
+    bg: "bg-blue-500/10",
+  },
+  {
+    icon: Heart,
+    title: "Wellbeing & Retention",
+    desc: "Support and where necessary intervene with the wellbeing and retention of the Victorian construction workforce.",
+    color: "text-rose-400",
+    bg: "bg-rose-500/10",
+  },
+  {
+    icon: AlertTriangle,
+    title: "Suicide Prevention",
+    desc: "Prevent suicide, substance abuse, domestic violence, and other critical risks prevalent in construction.",
+    color: "text-red-400",
+    bg: "bg-red-500/10",
+  },
+  {
+    icon: BarChart3,
+    title: "Workforce Intelligence",
+    desc: "Capture data about how people work, where they work, what issues they face, and the risks they present.",
+    color: "text-violet-400",
+    bg: "bg-violet-500/10",
+  },
+  {
+    icon: FileCheck,
+    title: "Program Effectiveness",
+    desc: "Evidence how programs have improved circumstances, mitigated psychosocial risks, and improved wellbeing.",
+    color: "text-emerald-400",
+    bg: "bg-emerald-500/10",
+  },
+  {
+    icon: Shield,
+    title: "PCBU & Director Risk",
+    desc: "Support members to reduce PCBU and director liability under the new WorkSafe psychosocial safety regulations.",
+    color: "text-amber-400",
+    bg: "bg-amber-500/10",
+  },
+];
+
+const reportingTiers = [
+  {
+    title: "Business Owners",
+    icon: Building2,
+    color: "from-amber-500 to-yellow-400",
+    accent: "text-amber-400",
+    borderColor: "border-amber-500/20",
+    features: [
+      "Monthly workforce risk reports",
+      "Actionable insights per team or site",
+      "System of record for manager consultations",
+      "Claims resilience documentation",
+      "WorkSafe compliance evidence pack",
+    ],
+  },
+  {
+    title: "MBV (Aggregate)",
+    icon: Layers,
+    color: "from-violet-500 to-purple-400",
+    accent: "text-violet-400",
+    borderColor: "border-violet-500/20",
+    features: [
+      "Deidentified cross-cohort analytics",
+      "Industry-wide threat pattern analysis",
+      "Regional and trade-specific benchmarks",
+      "Program effectiveness evidence",
+      "Policy and advocacy data support",
+    ],
+  },
+  {
+    title: "Insurance Partners",
+    icon: ShieldCheck,
+    color: "from-cyan-500 to-blue-400",
+    accent: "text-cyan-400",
+    borderColor: "border-cyan-500/20",
+    features: [
+      "Deidentified risk assessment lens",
+      "Claims frequency trend analysis",
+      "Proactive risk mitigation evidence",
+      "Industry benchmarking data",
+      "Premium reduction justification",
+    ],
+  },
+];
+
+const certifications = [
+  { icon: ShieldCheck, title: "ISO 27001", desc: "Information security" },
+  { icon: Shield, title: "SOC 2 Type II", desc: "Security controls" },
+  { icon: FileCheck, title: "ISO 9001", desc: "Quality standards" },
+  { icon: Globe, title: "GDPR", desc: "Privacy compliant" },
+  { icon: Lock, title: "Australian Data", desc: "Sovereign hosting" },
+  { icon: ShieldCheck, title: "WorkSafe Aligned", desc: "Regulatory mapping" },
+];
+
+function MiniMacbookDashboard() {
+  const screenRef = useRef<HTMLDivElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = screenRef.current;
+    const inner = innerRef.current;
+    if (!container || !inner) return;
+    const sync = () => {
+      const s = container.offsetWidth / 1080;
+      inner.style.transform = `scale(${s})`;
+    };
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="relative w-full max-w-[700px] mx-auto">
+      <div className="absolute -inset-8 bg-[radial-gradient(ellipse_at_center,rgba(245,158,11,0.15)_0%,rgba(245,158,11,0.05)_40%,transparent_75%)] z-[-1] rounded-3xl" />
+      <img
+        src={macbookFrame}
+        alt="Everperform Dashboard"
+        className="relative z-0 w-full h-auto pointer-events-none select-none drop-shadow-2xl"
+        draggable={false}
+      />
+      <div
+        ref={screenRef}
+        className="absolute z-10 overflow-hidden"
+        style={{
+          top: "4.87%",
+          left: "15.58%",
+          width: "68.84%",
+          height: "80.44%",
+          borderRadius: "2% / 3.1%",
+          background: "#ffffff",
+        }}
+      >
+        <div ref={innerRef} style={{ width: 1080, height: 756, transformOrigin: "top left" }}>
+          <DashboardHeroGraphic />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function scrollToSection(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+}
+
+function LeadCaptureForm() {
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    organisation: "",
+    role: "",
+    message: "",
+  });
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("submitting");
+    try {
+      const res = await fetch("/api/mbv-lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      if (res.ok) {
+        setStatus("success");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
+  };
+
+  if (status === "success") {
+    return (
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="bg-white/[0.04] backdrop-blur-xl border border-emerald-500/20 rounded-2xl p-10 text-center"
+      >
+        <div className="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 flex items-center justify-center mb-5">
+          <CheckCircle className="h-8 w-8 text-emerald-400" />
+        </div>
+        <h3 className="text-xl font-bold text-white mb-2">Thank You</h3>
+        <p className="text-sm text-white/50">We'll be in touch shortly to discuss the partnership opportunity.</p>
+      </motion.div>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-8 md:p-10 space-y-5" data-testid="form-mbv-lead">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div>
+          <label className="block text-xs font-semibold text-white/60 mb-2">Full Name *</label>
+          <input
+            type="text"
+            required
+            value={formData.fullName}
+            onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+            className="w-full bg-white/[0.06] border border-white/[0.1] rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-amber-500/50 transition-colors"
+            placeholder="Your full name"
+            data-testid="input-full-name"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-semibold text-white/60 mb-2">Email *</label>
+          <input
+            type="email"
+            required
+            value={formData.email}
+            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            className="w-full bg-white/[0.06] border border-white/[0.1] rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-amber-500/50 transition-colors"
+            placeholder="you@example.com"
+            data-testid="input-email"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-semibold text-white/60 mb-2">Phone</label>
+          <input
+            type="tel"
+            value={formData.phone}
+            onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+            className="w-full bg-white/[0.06] border border-white/[0.1] rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-amber-500/50 transition-colors"
+            placeholder="+61 4XX XXX XXX"
+            data-testid="input-phone"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-semibold text-white/60 mb-2">Organisation</label>
+          <input
+            type="text"
+            value={formData.organisation}
+            onChange={(e) => setFormData({ ...formData, organisation: e.target.value })}
+            className="w-full bg-white/[0.06] border border-white/[0.1] rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-amber-500/50 transition-colors"
+            placeholder="Company name"
+            data-testid="input-organisation"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label className="block text-xs font-semibold text-white/60 mb-2">Your Role</label>
+        <input
+          type="text"
+          value={formData.role}
+          onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+          className="w-full bg-white/[0.06] border border-white/[0.1] rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-amber-500/50 transition-colors"
+          placeholder="e.g. Business Owner, Safety Manager, HR"
+          data-testid="input-role"
+        />
+      </div>
+
+      <div>
+        <label className="block text-xs font-semibold text-white/60 mb-2">Message (optional)</label>
+        <textarea
+          value={formData.message}
+          onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+          rows={3}
+          className="w-full bg-white/[0.06] border border-white/[0.1] rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-amber-500/50 transition-colors resize-none"
+          placeholder="Tell us about your business or any questions..."
+          data-testid="input-message"
+        />
+      </div>
+
+      {status === "error" && (
+        <p className="text-sm text-red-400">Something went wrong. Please try again or contact us directly.</p>
+      )}
+
+      <Button
+        type="submit"
+        disabled={status === "submitting"}
+        className="w-full gap-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 border-0 text-white py-6 text-base font-semibold rounded-xl"
+        data-testid="button-submit-mbv-lead"
+      >
+        {status === "submitting" ? (
+          "Submitting..."
+        ) : (
+          <>
+            Request a Conversation <ArrowRight className="h-4 w-4" />
+          </>
+        )}
+      </Button>
+
+      <p className="text-[10px] text-white/20 text-center">
+        Your information is secure and will only be used to connect you with the Everperform team.
+      </p>
+    </form>
+  );
+}
+
+export default function PartnersMBV() {
+  const [expandedPhase, setExpandedPhase] = useState<number | null>(null);
+
+  return (
+    <div className="min-h-screen bg-[#0a0e17] text-white overflow-x-hidden">
+      <nav className="sticky top-0 z-50 bg-[#0a0e17]/80 backdrop-blur-xl border-b border-white/[0.06]" data-testid="nav-mbv">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-3 md:gap-5">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center">
+                <Building2 className="h-4 w-4 text-white" />
+              </div>
+              <span className="text-sm font-bold text-white tracking-tight hidden sm:block">Master Builders<br /><span className="text-amber-400 text-[10px] font-semibold tracking-wider uppercase">Victoria</span></span>
+            </div>
+            <div className="w-px h-8 bg-white/15" />
+            <img src={everperformLogo} alt="Everperform" className="h-5 md:h-6 w-auto" data-testid="img-ep-logo-nav" />
+          </div>
+          <div className="hidden md:flex items-center gap-6">
+            <button onClick={() => scrollToSection("crisis")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-crisis">The Crisis</button>
+            <button onClick={() => scrollToSection("solution")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-solution">Solution</button>
+            <button onClick={() => scrollToSection("pilot")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-pilot">Pilot</button>
+            <button onClick={() => scrollToSection("platform")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-platform">Platform</button>
+            <Button
+              size="sm"
+              className="gap-1.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 border-0"
+              onClick={() => scrollToSection("contact")}
+              data-testid="button-nav-contact"
+            >
+              Start a Conversation <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </div>
+        </div>
+      </nav>
+
+      <section className="relative overflow-hidden" data-testid="section-mbv-hero">
+        <div className="absolute inset-0">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1400px] h-[700px] bg-[radial-gradient(ellipse_at_center,rgba(245,158,11,0.12)_0%,transparent_60%)]" />
+          <div className="absolute bottom-0 right-1/4 w-[800px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(99,91,255,0.06)_0%,transparent_70%)]" />
+          <div className="absolute top-20 left-0 w-full h-px bg-gradient-to-r from-transparent via-amber-500/20 to-transparent" />
+        </div>
+
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12 pt-20 pb-16 md:pt-28 md:pb-24">
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={stagger}
+            className="max-w-4xl mx-auto text-center"
+          >
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-full px-5 py-2 mb-8">
+              <Shield className="h-4 w-4 text-amber-400" />
+              <span className="text-xs font-bold tracking-[0.1em] uppercase text-amber-400">Workforce Intelligence for Construction</span>
+            </motion.div>
+
+            <motion.h1 variants={fadeUp} className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-[1.1]" data-testid="text-mbv-hero-heading">
+              Protecting the People<br />
+              <span className="bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-400 bg-clip-text text-transparent">Who Build Our State</span>
+            </motion.h1>
+
+            <motion.p variants={fadeUp} className="text-lg md:text-xl text-white/50 max-w-2xl mx-auto mb-6 leading-relaxed">
+              Extending physical safety to individual wellbeing — body and mind. Everperform surfaces early warning signals for the people who need support, before it's too late.
+            </motion.p>
+
+            <motion.p variants={fadeUp} className="text-sm text-white/30 max-w-xl mx-auto mb-10">
+              A partnership proposal for Master Builders Victoria to deploy workforce intelligence technology across the Victorian construction sector.
+            </motion.p>
+
+            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Button
+                size="lg"
+                className="gap-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 border-0 text-white px-8 py-6 text-base"
+                onClick={() => scrollToSection("contact")}
+                data-testid="button-hero-cta"
+              >
+                Start a Conversation <ArrowRight className="h-4 w-4" />
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="gap-2 border-white/[0.12] text-white/70 hover:text-white hover:bg-white/[0.06] px-8 py-6 text-base"
+                onClick={() => scrollToSection("crisis")}
+                data-testid="button-hero-learn"
+              >
+                Understand the Crisis
+              </Button>
+            </motion.div>
+          </motion.div>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
+          className="max-w-[1400px] mx-auto px-6 md:px-12 pb-16"
+        >
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {industryStats.map((stat) => (
+              <div key={stat.label} className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-5 text-center backdrop-blur-sm">
+                <p className="text-3xl md:text-4xl font-bold bg-gradient-to-b from-amber-300 to-amber-500 bg-clip-text text-transparent mb-2">{stat.value}</p>
+                <p className="text-xs text-white/50 leading-relaxed mb-1">{stat.label}</p>
+                <p className="text-[9px] text-white/25">{stat.source}</p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+      </section>
+
+      <section id="crisis" className="relative py-20 md:py-28 border-t border-white/[0.06]" data-testid="section-crisis">
+        <div className="absolute inset-0">
+          <div className="absolute top-1/3 right-0 w-[600px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(239,68,68,0.06)_0%,transparent_70%)]" />
+        </div>
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="max-w-3xl mx-auto text-center mb-16"
+          >
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/20 rounded-full px-5 py-2 mb-6">
+              <AlertTriangle className="h-4 w-4 text-red-400" />
+              <span className="text-xs font-bold tracking-[0.1em] uppercase text-red-400">The Crisis Facing Construction</span>
+            </motion.div>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-5" data-testid="text-crisis-heading">
+              An Industry in{" "}
+              <span className="bg-gradient-to-r from-red-400 to-amber-400 bg-clip-text text-transparent">Silent Crisis</span>
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base md:text-lg text-white/50 leading-relaxed">
+              Construction workers are six times more likely to die from suicide than a workplace accident. The industry faces systemic challenges with mental health, substance abuse, gambling, domestic violence, and coercive work cultures — yet most interventions come too late.
+            </motion.p>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+          >
+            {[
+              {
+                icon: AlertTriangle,
+                title: "Suicide & Mental Health",
+                desc: "190 construction workers lost to suicide every year in Australia. The industry's masculine culture often prevents workers from seeking help until crisis point.",
+                color: "text-red-400",
+                bg: "bg-red-500/10",
+                border: "border-red-500/15",
+              },
+              {
+                icon: Activity,
+                title: "Substance Abuse",
+                desc: "Alcohol and drug misuse is significantly higher in construction. Long hours, physical pain, isolation from family, and job insecurity create compounding risk factors.",
+                color: "text-amber-400",
+                bg: "bg-amber-500/10",
+                border: "border-amber-500/15",
+              },
+              {
+                icon: Users,
+                title: "Coercive Work Culture",
+                desc: "Hierarchical, 'instructive' management styles can create psychologically unsafe environments. Workers often fear retaliation for reporting concerns.",
+                color: "text-violet-400",
+                bg: "bg-violet-500/10",
+                border: "border-violet-500/15",
+              },
+              {
+                icon: Brain,
+                title: "Domestic Violence",
+                desc: "High rates of relationship stress and family disruption from shift work, FIFO rosters, and financial pressure. Many workers carry invisible burdens to site every day.",
+                color: "text-rose-400",
+                bg: "bg-rose-500/10",
+                border: "border-rose-500/15",
+              },
+              {
+                icon: Shield,
+                title: "Regulatory Pressure",
+                desc: "WorkSafe Victoria's psychosocial safety regulations require employers to identify and control psychosocial hazards — but most small builders lack the tools to comply.",
+                color: "text-cyan-400",
+                bg: "bg-cyan-500/10",
+                border: "border-cyan-500/15",
+              },
+              {
+                icon: Building2,
+                title: "Industry Reputation",
+                desc: "The CFMEU crisis has damaged industry-wide trust. MBV members need visible, evidence-based action that demonstrates genuine care for workforce wellbeing.",
+                color: "text-emerald-400",
+                bg: "bg-emerald-500/10",
+                border: "border-emerald-500/15",
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <motion.div key={item.title} variants={fadeUp} className={`${item.bg} ${item.border} border rounded-2xl p-6`}>
+                  <Icon className={`h-6 w-6 ${item.color} mb-4`} />
+                  <h3 className="text-base font-bold text-white mb-2">{item.title}</h3>
+                  <p className="text-sm text-white/50 leading-relaxed">{item.desc}</p>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="relative py-20 md:py-28 border-t border-white/[0.06]" data-testid="section-mbv-priorities">
+        <div className="absolute inset-0">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(245,158,11,0.06)_0%,transparent_70%)]" />
+        </div>
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="max-w-3xl mx-auto text-center mb-16"
+          >
+            <motion.p variants={fadeUp} className="text-xs font-bold tracking-[0.15em] uppercase text-amber-400 mb-3">MBV Strategic Priorities</motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-5">
+              What MBV{" "}
+              <span className="bg-gradient-to-r from-amber-400 to-yellow-400 bg-clip-text text-transparent">Needs to Achieve</span>
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed">
+              Everperform is purpose-built to address every strategic priority MBV has identified — from individual wellbeing to industry-wide workforce intelligence.
+            </motion.p>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+          >
+            {mbvPriorities.map((item) => {
+              const Icon = item.icon;
+              return (
+                <motion.div key={item.title} variants={fadeUp} className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6 hover:bg-white/[0.06] transition-colors">
+                  <div className={`w-10 h-10 rounded-xl ${item.bg} flex items-center justify-center mb-4`}>
+                    <Icon className={`h-5 w-5 ${item.color}`} />
+                  </div>
+                  <h3 className="text-sm font-bold text-white mb-2">{item.title}</h3>
+                  <p className="text-xs text-white/50 leading-relaxed">{item.desc}</p>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        </div>
+      </section>
+
+      <section id="solution" className="relative py-20 md:py-28 border-t border-white/[0.06]" data-testid="section-solution">
+        <div className="absolute inset-0">
+          <div className="absolute bottom-0 left-0 w-[800px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(99,91,255,0.06)_0%,transparent_70%)]" />
+        </div>
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={stagger}
+            >
+              <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-violet-500/10 border border-violet-500/20 rounded-full px-5 py-2 mb-6">
+                <Sparkles className="h-4 w-4 text-violet-400" />
+                <span className="text-xs font-bold tracking-[0.1em] uppercase text-violet-400">How Everperform Works</span>
+              </motion.div>
+              <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold mb-5" data-testid="text-solution-heading">
+                From Physical Safety to{" "}
+                <span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">Total Wellbeing</span>
+              </motion.h2>
+              <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed mb-8">
+                Construction has always prioritised physical safety. Everperform extends that duty of care to psychological safety — giving every worker a voice, every manager an early warning, and every business a defensible system of record.
+              </motion.p>
+
+              <motion.div variants={stagger} className="space-y-4">
+                {[
+                  {
+                    icon: Smartphone,
+                    title: "SMS-First Pulse Surveys",
+                    desc: "Designed for site-based workers. Simple, construction-specific questions delivered via SMS — no app download, no login barrier. Multilingual support available.",
+                    color: "text-amber-400",
+                  },
+                  {
+                    icon: AlertTriangle,
+                    title: "Early Warning Signals",
+                    desc: "AI-powered detection of high-risk signals — mental health crisis, substance use indicators, DV exposure, and coercive management patterns. Actionable before crisis.",
+                    color: "text-red-400",
+                  },
+                  {
+                    icon: MessageSquare,
+                    title: "Manager Enablement",
+                    desc: "Guided conversation frameworks help business owners respond effectively. Every consultation and action is timestamped as compliance evidence.",
+                    color: "text-violet-400",
+                  },
+                  {
+                    icon: FileText,
+                    title: "System of Record",
+                    desc: "Captures the feedback loop between pulse data, manager response, and intervention — building the defensible evidence trail WorkSafe requires.",
+                    color: "text-cyan-400",
+                  },
+                  {
+                    icon: BarChart3,
+                    title: "Industry Intelligence",
+                    desc: "Deidentified aggregate data gives MBV visibility of workforce-wide trends, threat patterns, and program effectiveness across the sector.",
+                    color: "text-emerald-400",
+                  },
+                ].map((feature) => {
+                  const Icon = feature.icon;
+                  return (
+                    <motion.div key={feature.title} variants={fadeUp} className="flex items-start gap-4">
+                      <div className="w-9 h-9 rounded-lg bg-white/[0.06] flex items-center justify-center shrink-0 mt-0.5">
+                        <Icon className={`h-4.5 w-4.5 ${feature.color}`} />
+                      </div>
+                      <div>
+                        <h4 className="text-sm font-semibold text-white mb-1">{feature.title}</h4>
+                        <p className="text-xs text-white/45 leading-relaxed">{feature.desc}</p>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </motion.div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
+              <MiniMacbookDashboard />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      <section className="relative py-20 md:py-28 border-t border-white/[0.06]" data-testid="section-construction-specific">
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="max-w-3xl mx-auto text-center mb-16"
+          >
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-full px-5 py-2 mb-6">
+              <HardHat className="h-4 w-4 text-amber-400" />
+              <span className="text-xs font-bold tracking-[0.1em] uppercase text-amber-400">Built for Construction</span>
+            </motion.div>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-5">
+              Not a Corporate Tool.{" "}
+              <span className="bg-gradient-to-r from-amber-400 to-emerald-400 bg-clip-text text-transparent">A Site-Ready Platform.</span>
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed">
+              Standard knowledge-worker surveys don't work on construction sites. We've calibrated everything — language, delivery, content — for the realities of the building industry.
+            </motion.p>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="grid grid-cols-1 md:grid-cols-2 gap-6"
+          >
+            <motion.div variants={fadeUp} className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6 md:p-8">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="w-10 h-10 rounded-xl bg-amber-500/15 flex items-center justify-center">
+                  <Smartphone className="h-5 w-5 text-amber-400" />
+                </div>
+                <h3 className="text-base font-bold text-white">SMS Delivery</h3>
+              </div>
+              <ul className="space-y-3">
+                {[
+                  "No app download required — works on any phone",
+                  "30-second pulse surveys via text message",
+                  "Reaches workers on site, in transit, or on break",
+                  "Proven scalable to 300+ respondents across multiple businesses",
+                  "Response rates 3× higher than email-based surveys",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <CheckCircle className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+                    <span className="text-sm text-white/60">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+
+            <motion.div variants={fadeUp} className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6 md:p-8">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="w-10 h-10 rounded-xl bg-violet-500/15 flex items-center justify-center">
+                  <FileText className="h-5 w-5 text-violet-400" />
+                </div>
+                <h3 className="text-base font-bold text-white">Construction-Specific Content</h3>
+              </div>
+              <ul className="space-y-3">
+                {[
+                  "Physical demand and workload sustainability questions",
+                  "Simplified language for varied literacy levels",
+                  "Multilingual support for diverse workforce backgrounds",
+                  "Culture-specific questions for coercive management detection",
+                  "Early warning signal questions for high-risk social issues",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <CheckCircle className="h-4 w-4 text-violet-400 shrink-0 mt-0.5" />
+                    <span className="text-sm text-white/60">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="relative py-20 md:py-28 border-t border-white/[0.06]" data-testid="section-reporting">
+        <div className="absolute inset-0">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.06)_0%,transparent_70%)]" />
+        </div>
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="max-w-3xl mx-auto text-center mb-16"
+          >
+            <motion.p variants={fadeUp} className="text-xs font-bold tracking-[0.15em] uppercase text-violet-400 mb-3">Three-Tier Intelligence</motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-5">
+              Reporting That Serves{" "}
+              <span className="bg-gradient-to-r from-amber-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent">Every Stakeholder</span>
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed">
+              Individual businesses get actionable risk insights. MBV gets industry-wide intelligence. Insurance partners get deidentified risk data. One platform, three perspectives.
+            </motion.p>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+          >
+            {reportingTiers.map((tier) => {
+              const Icon = tier.icon;
+              return (
+                <motion.div key={tier.title} variants={fadeUp} className={`bg-white/[0.04] ${tier.borderColor} border rounded-2xl p-6 md:p-8`}>
+                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${tier.color} flex items-center justify-center mb-4`}>
+                    <Icon className="h-6 w-6 text-white" />
+                  </div>
+                  <h3 className={`text-lg font-bold ${tier.accent} mb-4`}>{tier.title}</h3>
+                  <ul className="space-y-3">
+                    {tier.features.map((f) => (
+                      <li key={f} className="flex items-start gap-2">
+                        <CheckCircle className={`h-4 w-4 ${tier.accent} shrink-0 mt-0.5`} />
+                        <span className="text-sm text-white/50">{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        </div>
+      </section>
+
+      <section id="pilot" className="relative py-20 md:py-28 border-t border-white/[0.06]" data-testid="section-pilot">
+        <div className="absolute inset-0">
+          <div className="absolute top-0 left-1/3 w-[600px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(245,158,11,0.06)_0%,transparent_70%)]" />
+        </div>
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="max-w-3xl mx-auto text-center mb-16"
+          >
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-full px-5 py-2 mb-6">
+              <Calendar className="h-4 w-4 text-amber-400" />
+              <span className="text-xs font-bold tracking-[0.1em] uppercase text-amber-400">12-Month Pilot Program</span>
+            </motion.div>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-5" data-testid="text-pilot-heading">
+              Pilot to Proof.{" "}
+              <span className="bg-gradient-to-r from-amber-400 to-emerald-400 bg-clip-text text-transparent">Proof to Scale.</span>
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed">
+              20 member businesses. ~300 workers. 12 months. MBV funds the first 6 months, then business owners co-invest — demonstrating value that pays for itself.
+            </motion.p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
+            {[
+              { value: "20", label: "Pilot Businesses", sub: "Small-medium construction firms" },
+              { value: "~300", label: "Workers Covered", sub: "~15 employees per business" },
+              { value: "6,000+", label: "Scale Opportunity", sub: "MBV member businesses Victoria-wide" },
+            ].map((stat) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6 text-center"
+              >
+                <p className="text-3xl font-bold bg-gradient-to-b from-amber-300 to-amber-500 bg-clip-text text-transparent mb-1">{stat.value}</p>
+                <p className="text-sm font-semibold text-white mb-0.5">{stat.label}</p>
+                <p className="text-[10px] text-white/35">{stat.sub}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="relative">
+            <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-amber-500/40 via-violet-500/30 to-cyan-500/40 hidden md:block" />
+
+            <div className="space-y-6">
+              {pilotTimeline.map((item, i) => {
+                const Icon = item.icon;
+                const isExpanded = expandedPhase === i;
+                return (
+                  <motion.div
+                    key={item.title}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.1 }}
+                    className="relative"
+                  >
+                    <div className={`md:grid md:grid-cols-2 md:gap-12 ${i % 2 === 0 ? "" : "md:direction-rtl"}`}>
+                      <div className={`${i % 2 === 0 ? "md:text-right md:pr-12" : "md:col-start-2 md:pl-12"}`}>
+                        <button
+                          onClick={() => setExpandedPhase(isExpanded ? null : i)}
+                          className="w-full text-left md:text-inherit"
+                        >
+                          <div className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-5 hover:bg-white/[0.06] transition-colors">
+                            <div className="flex items-center gap-3 mb-2 md:justify-start">
+                              <div className={`w-9 h-9 rounded-lg bg-gradient-to-br ${item.color} flex items-center justify-center shrink-0`}>
+                                <Icon className="h-4 w-4 text-white" />
+                              </div>
+                              <div className="flex-1">
+                                <div className="flex items-center justify-between">
+                                  <span className={`text-[10px] font-bold tracking-wider uppercase ${item.accent}`}>{item.phase} · {item.week}</span>
+                                  {isExpanded ? <ChevronUp className="h-4 w-4 text-white/30" /> : <ChevronDown className="h-4 w-4 text-white/30" />}
+                                </div>
+                                <h3 className="text-sm font-bold text-white">{item.title}</h3>
+                              </div>
+                            </div>
+                            {isExpanded && (
+                              <motion.p
+                                initial={{ opacity: 0, height: 0 }}
+                                animate={{ opacity: 1, height: "auto" }}
+                                className="text-xs text-white/45 leading-relaxed mt-2 pl-12"
+                              >
+                                {item.desc}
+                              </motion.p>
+                            )}
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="relative py-20 md:py-28 border-t border-white/[0.06]" data-testid="section-compliance">
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={stagger}
+            >
+              <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-5 py-2 mb-6">
+                <Shield className="h-4 w-4 text-emerald-400" />
+                <span className="text-xs font-bold tracking-[0.1em] uppercase text-emerald-400">Compliance & Defence</span>
+              </motion.div>
+              <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold mb-5">
+                From Obligation to{" "}
+                <span className="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">Defensible Evidence</span>
+              </motion.h2>
+              <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed mb-8">
+                WorkSafe Victoria requires employers to identify, assess, and control psychosocial hazards. Most small builders don't have the tools, time, or expertise to comply. Everperform builds the defensible system of record that protects business owners and their people.
+              </motion.p>
+
+              <motion.div variants={stagger} className="space-y-4">
+                {[
+                  { title: "17 Hazard Coverage", desc: "All 17 Comcare psychosocial hazards assessed through construction-calibrated pulse surveys", icon: Target },
+                  { title: "Timestamped Evidence", desc: "Every pulse response, manager action, and intervention recorded with audit-ready timestamps", icon: Clock },
+                  { title: "Consultation Trail", desc: "Documented proof of employer-worker consultation — the key defence in any PSH claim", icon: FileCheck },
+                  { title: "Director Protection", desc: "Reduces PCBU and director personal liability through proactive, documented risk management", icon: ShieldCheck },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <motion.div key={item.title} variants={fadeUp} className="flex items-start gap-4 bg-white/[0.03] border border-white/[0.06] rounded-xl p-4">
+                      <div className="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center shrink-0 mt-0.5">
+                        <Icon className="h-4 w-4 text-emerald-400" />
+                      </div>
+                      <div>
+                        <h4 className="text-sm font-semibold text-white mb-1">{item.title}</h4>
+                        <p className="text-xs text-white/40 leading-relaxed">{item.desc}</p>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </motion.div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="bg-gradient-to-br from-emerald-500/10 via-white/[0.03] to-cyan-500/10 border border-white/[0.08] rounded-3xl p-8 md:p-10"
+            >
+              <h3 className="text-lg font-bold text-white mb-6">The Compliance Loop</h3>
+              <div className="space-y-6">
+                {[
+                  { step: "01", title: "Identify", desc: "Continuous pulse surveys detect psychosocial hazards across the workforce", color: "text-amber-400", line: "bg-amber-400" },
+                  { step: "02", title: "Assess", desc: "AI-powered risk scoring prioritises hazards by severity and urgency", color: "text-red-400", line: "bg-red-400" },
+                  { step: "03", title: "Control", desc: "Manager-guided interventions and support pathways activated", color: "text-violet-400", line: "bg-violet-400" },
+                  { step: "04", title: "Record", desc: "Every action timestamped and stored as compliance evidence", color: "text-emerald-400", line: "bg-emerald-400" },
+                ].map((item, i) => (
+                  <div key={item.step} className="flex items-start gap-4">
+                    <div className="flex flex-col items-center">
+                      <div className={`w-10 h-10 rounded-full border-2 border-current ${item.color} flex items-center justify-center text-sm font-bold`}>
+                        {item.step}
+                      </div>
+                      {i < 3 && <div className={`w-0.5 h-6 ${item.line} opacity-30 mt-1`} />}
+                    </div>
+                    <div className="pt-1.5">
+                      <h4 className={`text-sm font-bold ${item.color} mb-1`}>{item.title}</h4>
+                      <p className="text-xs text-white/45 leading-relaxed">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      <section id="platform" className="relative py-20 md:py-28 border-t border-white/[0.06]" data-testid="section-platform">
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="max-w-3xl mx-auto text-center mb-12"
+          >
+            <motion.p variants={fadeUp} className="text-xs font-bold tracking-[0.15em] uppercase text-cyan-400 mb-3">Trust & Security</motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-5">
+              Enterprise-Grade.{" "}
+              <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">Australian Sovereign.</span>
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-white/50">
+              Worker data stays in Australia, protected by the highest global security standards. Privacy-first architecture with full individual consent controls.
+            </motion.p>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4"
+          >
+            {certifications.map((cert) => {
+              const Icon = cert.icon;
+              return (
+                <motion.div key={cert.title} variants={fadeUp} className="bg-white/[0.04] border border-white/[0.08] rounded-xl p-4 text-center">
+                  <Icon className="h-6 w-6 text-cyan-400 mx-auto mb-2" />
+                  <p className="text-xs font-bold text-white mb-0.5">{cert.title}</p>
+                  <p className="text-[10px] text-white/35">{cert.desc}</p>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="relative py-20 md:py-28 border-t border-white/[0.06]" data-testid="section-scale">
+        <div className="absolute inset-0">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[600px] bg-[radial-gradient(ellipse_at_center,rgba(245,158,11,0.06)_0%,transparent_70%)]" />
+        </div>
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="max-w-3xl mx-auto text-center mb-16"
+          >
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-5 py-2 mb-6">
+              <TrendingUp className="h-4 w-4 text-emerald-400" />
+              <span className="text-xs font-bold tracking-[0.1em] uppercase text-emerald-400">Strategic Value Beyond the Pilot</span>
+            </motion.div>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-5">
+              20 Businesses Today.{" "}
+              <span className="bg-gradient-to-r from-amber-400 to-emerald-400 bg-clip-text text-transparent">6,000 Tomorrow.</span>
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed">
+              This pilot isn't just about compliance — it's the foundation for industry-wide workforce intelligence that positions MBV as the national leader in construction wellbeing.
+            </motion.p>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="grid grid-cols-1 md:grid-cols-2 gap-6"
+          >
+            {[
+              {
+                icon: BarChart3,
+                title: "Industry Intelligence Platform",
+                desc: "Aggregate, deidentified data across the pilot creates industry-wide threat pattern intelligence. This is Everperform as a business intelligence platform for the entire construction sector — not just an HR tool.",
+                color: "text-amber-400",
+                bg: "bg-amber-500/10",
+              },
+              {
+                icon: Award,
+                title: "National Construction Reference",
+                desc: "A validated MBV pilot becomes the credible national reference for workforce wellbeing across the entire Australian construction industry. First-mover advantage that establishes the standard.",
+                color: "text-violet-400",
+                bg: "bg-violet-500/10",
+              },
+              {
+                icon: Users,
+                title: "Union & Industry Alignment",
+                desc: "As the industry landscape shifts post-CFMEU, there's an emerging window where employers, unions, and industry bodies can align on worker wellbeing. Everperform sits at that intersection.",
+                color: "text-cyan-400",
+                bg: "bg-cyan-500/10",
+              },
+              {
+                icon: Shield,
+                title: "Insurance Channel",
+                desc: "Strengthens the insurance referral relationship and creates evidence-based pathways for premium reduction based on proactive risk management and compliance posture.",
+                color: "text-emerald-400",
+                bg: "bg-emerald-500/10",
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <motion.div key={item.title} variants={fadeUp} className={`${item.bg} border border-white/[0.08] rounded-2xl p-6 md:p-8`}>
+                  <Icon className={`h-7 w-7 ${item.color} mb-4`} />
+                  <h3 className="text-base font-bold text-white mb-3">{item.title}</h3>
+                  <p className="text-sm text-white/50 leading-relaxed">{item.desc}</p>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="relative py-16 border-t border-white/[0.06]" data-testid="section-quote">
+        <div className="relative max-w-3xl mx-auto px-6 md:px-12 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="bg-gradient-to-r from-white/[0.03] to-white/[0.06] border border-white/[0.08] rounded-2xl p-8 md:p-12"
+          >
+            <p className="text-lg md:text-xl text-white/70 italic leading-relaxed mb-6">
+              "Every construction worker who walks onto a site deserves to walk off it safely — not just physically, but mentally. We can't keep losing people to a crisis we have the tools to detect."
+            </p>
+            <div className="flex items-center justify-center gap-2">
+              <div className="h-px w-8 bg-amber-500/30" />
+              <p className="text-xs text-amber-400/60 font-medium tracking-wider uppercase">Protecting Those Who Build</p>
+              <div className="h-px w-8 bg-amber-500/30" />
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <section id="contact" className="relative py-20 md:py-28 border-t border-white/[0.06]" data-testid="section-contact">
+        <div className="absolute inset-0">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-[radial-gradient(ellipse_at_center,rgba(245,158,11,0.08)_0%,transparent_70%)]" />
+        </div>
+        <div className="relative max-w-[700px] mx-auto px-6 md:px-12">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="text-center mb-10"
+          >
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-full px-5 py-2 mb-6">
+              <Heart className="h-4 w-4 text-amber-400" />
+              <span className="text-xs font-bold tracking-[0.1em] uppercase text-amber-400">Start the Conversation</span>
+            </motion.div>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold mb-4">
+              Let's Protect{" "}
+              <span className="bg-gradient-to-r from-amber-400 to-emerald-400 bg-clip-text text-transparent">Victoria's Builders</span>
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed">
+              Interested in learning more about how Everperform can support your workforce? Leave your details and we'll connect you with our team.
+            </motion.p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+          >
+            <LeadCaptureForm />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.5 }}
+            className="mt-10 bg-gradient-to-r from-amber-600/15 via-violet-500/10 to-amber-600/15 border border-white/[0.1] rounded-2xl p-8 backdrop-blur-sm"
+          >
+            <div className="text-center">
+              <p className="text-[10px] font-bold tracking-[0.15em] uppercase text-amber-400 mb-3">Everperform</p>
+              <p className="text-sm text-white font-semibold">Simon Thomson</p>
+              <p className="text-xs text-white/50">simon.thomson@everperform.com</p>
+              <p className="text-xs text-white/50">+61 409 355 508</p>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="mt-8 flex items-center justify-center gap-6"
+          >
+            <img src={everperformLogo} alt="Everperform" className="h-5 w-auto opacity-50" />
+          </motion.div>
+
+          <p className="text-[10px] text-white/20 mt-8 text-center">
+            This document is confidential and intended for authorised Master Builders Victoria representatives. © 2026 Everperform.
+          </p>
+        </div>
+      </section>
+    </div>
+  );
+}

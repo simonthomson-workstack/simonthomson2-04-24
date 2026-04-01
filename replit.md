@@ -64,6 +64,12 @@ Preferred communication style: Simple, everyday language.
   - Features: Philosophy section ("On the field. Off the field. What gets measured gets done."), Body+Mind cards, 6-month pilot timeline, investment calculator, personal health portal mockup, competitive comparison, certifications, contact section
   - Logos: CNX2 (`/assets/cnx2-logo.png`), Eveda blue+white (`/assets/eveda-logo-blue-white.png`)
   - Component: `components/pages/partners-cnx2-hpp.tsx`
+- **Master Builders Victoria Partnership**: Hidden partnership proposal page for MBV × Everperform workforce intelligence:
+  - `/partners/masterbuilders-vic/` — Premium dark landing page (noindex)
+  - Theme: "Protecting the People Who Build Our State" — extending physical safety to psychological wellbeing
+  - Sections: Industry crisis stats, MBV strategic priorities, solution overview (SMS-first, early warning, system of record), construction-specific features, three-tier reporting architecture, 12-month pilot timeline (20 businesses, ~300 workers), compliance loop, certifications, strategic scale value, lead capture form
+  - Lead API: `/api/mbv-lead` → simon.thomson@everperform.com (BCC matt.vondermuhll@everperform.com)
+  - Component: `components/pages/partners-mbv.tsx`
 - **Pricing Page**: Comprehensive pricing page at `/pricing/` with:
   - Dark gradient hero with billing toggle (monthly/annual, 20% save)
   - 4-tier plan cards: Core ($20/$24), Pro ($30/$36), Pro Plus ($35/$42), Enterprise ($45/$54)
