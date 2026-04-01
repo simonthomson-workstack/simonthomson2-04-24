@@ -413,6 +413,7 @@ function LeadCaptureForm() {
 
 export default function PartnersMBV() {
   const [expandedPhase, setExpandedPhase] = useState<number | null>(null);
+  const [activeLoop, setActiveLoop] = useState<number | null>(null);
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white overflow-x-hidden">
@@ -1091,111 +1092,149 @@ export default function PartnersMBV() {
               className="bg-gradient-to-br from-emerald-500/10 via-white/[0.03] to-cyan-500/10 border border-white/[0.08] rounded-3xl p-8 md:p-10"
             >
               <h3 className="text-lg font-bold text-white mb-8 text-center">The Compliance Loop</h3>
-              <div className="relative w-[280px] h-[280px] md:w-[340px] md:h-[340px] mx-auto">
-                <svg className="absolute inset-0 w-full h-full" viewBox="0 0 340 340">
-                  <motion.circle
-                    cx="170"
-                    cy="170"
-                    r="130"
-                    fill="none"
-                    stroke="url(#loopGradient)"
-                    strokeWidth="2"
-                    strokeDasharray="8 6"
-                    initial={{ pathLength: 0, opacity: 0 }}
-                    whileInView={{ pathLength: 1, opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 2, ease: "easeOut" }}
-                  />
-                  <motion.circle
-                    cx="170"
-                    cy="170"
-                    r="130"
-                    fill="none"
-                    stroke="url(#loopGradient)"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeDasharray="40 777"
-                    initial={{ rotate: 0 }}
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-                    style={{ transformOrigin: "170px 170px" }}
-                    opacity={0.6}
-                  />
-                  <defs>
-                    <linearGradient id="loopGradient" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#f59e0b" />
-                      <stop offset="33%" stopColor="#ef4444" />
-                      <stop offset="66%" stopColor="#8b5cf6" />
-                      <stop offset="100%" stopColor="#10b981" />
-                    </linearGradient>
-                  </defs>
-                  <motion.path
-                    d="M 175 41 L 182 48 L 175 44 L 168 48 Z"
-                    fill="#f59e0b"
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 1.8 }}
-                  />
-                </svg>
+              {(() => {
+                const loopItems = [
+                  { step: "01", title: "Identify", desc: "Continuous pulse surveys detect psychosocial hazards across the workforce", color: "border-amber-400", bg: "bg-amber-400/10", text: "text-amber-400", glow: "rgba(245,158,11,0.3)", angle: 270 },
+                  { step: "02", title: "Assess", desc: "AI-powered risk scoring prioritises hazards by severity and urgency", color: "border-red-400", bg: "bg-red-400/10", text: "text-red-400", glow: "rgba(239,68,68,0.3)", angle: 0 },
+                  { step: "03", title: "Control", desc: "Manager-guided interventions and support pathways activated", color: "border-violet-400", bg: "bg-violet-400/10", text: "text-violet-400", glow: "rgba(139,92,246,0.3)", angle: 90 },
+                  { step: "04", title: "Record", desc: "Every action timestamped and stored as compliance evidence", color: "border-emerald-400", bg: "bg-emerald-400/10", text: "text-emerald-400", glow: "rgba(16,185,129,0.3)", angle: 180 },
+                ];
+                return (
+                  <div className="relative w-[300px] h-[300px] md:w-[360px] md:h-[360px] mx-auto">
+                    <svg className="absolute inset-0 w-full h-full" viewBox="0 0 360 360">
+                      <motion.circle
+                        cx="180"
+                        cy="180"
+                        r="130"
+                        fill="none"
+                        stroke="url(#loopGradient)"
+                        strokeWidth="2"
+                        strokeDasharray="8 6"
+                        initial={{ pathLength: 0, opacity: 0 }}
+                        whileInView={{ pathLength: 1, opacity: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 2, ease: "easeOut" }}
+                      />
+                      <motion.circle
+                        cx="180"
+                        cy="180"
+                        r="130"
+                        fill="none"
+                        stroke="url(#loopGradient)"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeDasharray="40 777"
+                        initial={{ rotate: 0 }}
+                        animate={{ rotate: 360 }}
+                        transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+                        style={{ transformOrigin: "180px 180px" }}
+                        opacity={0.6}
+                      />
+                      <defs>
+                        <linearGradient id="loopGradient" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stopColor="#f59e0b" />
+                          <stop offset="33%" stopColor="#ef4444" />
+                          <stop offset="66%" stopColor="#8b5cf6" />
+                          <stop offset="100%" stopColor="#10b981" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
 
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <motion.div
-                    className="text-center"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.5, type: "spring" }}
-                  >
-                    <div className="relative flex h-3 w-3 mx-auto mb-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                      <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500" />
-                    </div>
-                    <p className="text-[9px] font-bold tracking-widest uppercase text-white/30">Continuous</p>
-                    <p className="text-[9px] font-bold tracking-widest uppercase text-white/30">Compliance</p>
-                  </motion.div>
-                </div>
-
-                {[
-                  { step: "01", title: "Identify", desc: "Pulse surveys detect hazards", color: "border-amber-400", bg: "bg-amber-400/10", text: "text-amber-400", angle: 270 },
-                  { step: "02", title: "Assess", desc: "AI risk scoring prioritises", color: "border-red-400", bg: "bg-red-400/10", text: "text-red-400", angle: 0 },
-                  { step: "03", title: "Control", desc: "Interventions activated", color: "border-violet-400", bg: "bg-violet-400/10", text: "text-violet-400", angle: 90 },
-                  { step: "04", title: "Record", desc: "Compliance evidence stored", color: "border-emerald-400", bg: "bg-emerald-400/10", text: "text-emerald-400", angle: 180 },
-                ].map((item, i) => {
-                  const r = 130;
-                  const rad = (item.angle * Math.PI) / 180;
-                  const cx = 50 + (r / 170) * 50 * Math.cos(rad);
-                  const cy = 50 + (r / 170) * 50 * Math.sin(rad);
-                  return (
-                    <motion.div
-                      key={item.step}
-                      className="absolute"
-                      style={{
-                        left: `${cx}%`,
-                        top: `${cy}%`,
-                        transform: "translate(-50%, -50%)",
-                      }}
-                      initial={{ opacity: 0, scale: 0 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.3 + i * 0.2, type: "spring", stiffness: 200 }}
-                    >
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                       <motion.div
-                        whileHover={{ scale: 1.15 }}
-                        className={`group relative w-[72px] h-[72px] md:w-[80px] md:h-[80px] rounded-full ${item.bg} border-2 ${item.color} flex flex-col items-center justify-center cursor-default backdrop-blur-sm`}
+                        className="text-center"
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.5, type: "spring" }}
                       >
-                        <span className={`text-[10px] font-bold ${item.text}`}>{item.step}</span>
-                        <span className={`text-[10px] font-bold ${item.text}`}>{item.title}</span>
-                        <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
-                          <div className="bg-black/90 border border-white/10 rounded-lg px-3 py-1.5 whitespace-nowrap">
-                            <p className="text-[9px] text-white/70">{item.desc}</p>
-                          </div>
+                        <div className="relative flex h-3 w-3 mx-auto mb-2">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                          <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500" />
                         </div>
+                        <p className="text-[9px] font-bold tracking-widest uppercase text-white/30">Continuous</p>
+                        <p className="text-[9px] font-bold tracking-widest uppercase text-white/30">Compliance</p>
                       </motion.div>
-                    </motion.div>
-                  );
-                })}
-              </div>
+                    </div>
+
+                    {loopItems.map((item, i) => {
+                      const r = 130;
+                      const rad = (item.angle * Math.PI) / 180;
+                      const cx = 50 + (r / 180) * 50 * Math.cos(rad);
+                      const cy = 50 + (r / 180) * 50 * Math.sin(rad);
+                      const isActive = activeLoop === i;
+                      const hasActive = activeLoop !== null;
+                      const isCondensed = hasActive && !isActive;
+                      return (
+                        <motion.div
+                          key={item.step}
+                          className="absolute z-10"
+                          style={{
+                            left: `${cx}%`,
+                            top: `${cy}%`,
+                          }}
+                          initial={{ opacity: 0, scale: 0, x: "-50%", y: "-50%" }}
+                          whileInView={{ opacity: 1, scale: 1, x: "-50%", y: "-50%" }}
+                          viewport={{ once: true }}
+                          transition={{ delay: 0.3 + i * 0.2, type: "spring", stiffness: 200 }}
+                        >
+                          <motion.button
+                            onClick={() => setActiveLoop(isActive ? null : i)}
+                            animate={{
+                              scale: isActive ? 1.25 : isCondensed ? 0.7 : 1,
+                              opacity: isCondensed ? 0.5 : 1,
+                            }}
+                            whileHover={{ scale: isActive ? 1.3 : isCondensed ? 0.8 : 1.1 }}
+                            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                            className={`relative rounded-full ${item.bg} border-2 ${item.color} flex flex-col items-center justify-center backdrop-blur-sm cursor-pointer`}
+                            style={{
+                              width: isActive ? 90 : 72,
+                              height: isActive ? 90 : 72,
+                              boxShadow: isActive ? `0 0 30px ${item.glow}, 0 0 60px ${item.glow}` : "none",
+                              transition: "width 0.3s, height 0.3s, box-shadow 0.3s",
+                            }}
+                          >
+                            <span className={`text-[10px] font-bold ${item.text}`}>{item.step}</span>
+                            <span className={`font-bold ${item.text} ${isActive ? "text-[12px]" : "text-[10px]"}`}>{item.title}</span>
+                            {isCondensed && (
+                              <motion.div
+                                className="absolute inset-0 rounded-full bg-black/30"
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ duration: 0.2 }}
+                              />
+                            )}
+                          </motion.button>
+
+                          <motion.div
+                            initial={false}
+                            animate={{
+                              opacity: isActive ? 1 : 0,
+                              scale: isActive ? 1 : 0.8,
+                              y: isActive ? 0 : -5,
+                            }}
+                            transition={{ duration: 0.25, ease: "easeOut" }}
+                            className="absolute left-1/2 -translate-x-1/2 pointer-events-none"
+                            style={{
+                              top: item.angle === 180 || item.angle === 90 || item.angle === 0 ? undefined : "calc(100% + 12px)",
+                              bottom: item.angle === 180 ? "calc(100% + 12px)" : undefined,
+                              ...(item.angle === 90 ? { top: "calc(100% + 12px)" } : {}),
+                              ...(item.angle === 0 ? { top: "50%", left: "calc(100% + 16px)", transform: "translateY(-50%)" } : {}),
+                            }}
+                          >
+                            {isActive && (
+                              <div className="bg-black/90 border border-white/10 rounded-xl px-4 py-3 w-[180px] md:w-[200px]">
+                                <p className={`text-[10px] font-bold ${item.text} mb-1`}>{item.title}</p>
+                                <p className="text-[10px] text-white/60 leading-relaxed">{item.desc}</p>
+                              </div>
+                            )}
+                          </motion.div>
+                        </motion.div>
+                      );
+                    })}
+                  </div>
+                );
+              })()}
             </motion.div>
           </div>
         </div>
