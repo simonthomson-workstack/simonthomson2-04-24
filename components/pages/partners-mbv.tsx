@@ -533,25 +533,42 @@ export default function PartnersMBV() {
           <div className="absolute top-1/3 right-0 w-[600px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(239,68,68,0.06)_0%,transparent_70%)]" />
         </div>
         <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="max-w-3xl mx-auto text-center mb-16"
-          >
-            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/20 rounded-full px-5 py-2 mb-6">
-              <AlertTriangle className="h-4 w-4 text-red-400" />
-              <span className="text-xs font-bold tracking-[0.1em] uppercase text-red-400">The Crisis Facing Construction</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center mb-16">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={stagger}
+            >
+              <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/20 rounded-full px-5 py-2 mb-6">
+                <AlertTriangle className="h-4 w-4 text-red-400" />
+                <span className="text-xs font-bold tracking-[0.1em] uppercase text-red-400">The Crisis Facing Construction</span>
+              </motion.div>
+              <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-5" data-testid="text-crisis-heading">
+                An Industry in{" "}
+                <span className="bg-gradient-to-r from-red-400 to-amber-400 bg-clip-text text-transparent">Silent Crisis</span>
+              </motion.h2>
+              <motion.p variants={fadeUp} className="text-base md:text-lg text-white/50 leading-relaxed">
+                Construction workers are six times more likely to die from suicide than a workplace accident. The industry faces systemic challenges with mental health, substance abuse, gambling, domestic violence, and coercive work cultures — yet most interventions come too late.
+              </motion.p>
             </motion.div>
-            <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-5" data-testid="text-crisis-heading">
-              An Industry in{" "}
-              <span className="bg-gradient-to-r from-red-400 to-amber-400 bg-clip-text text-transparent">Silent Crisis</span>
-            </motion.h2>
-            <motion.p variants={fadeUp} className="text-base md:text-lg text-white/50 leading-relaxed">
-              Construction workers are six times more likely to die from suicide than a workplace accident. The industry faces systemic challenges with mental health, substance abuse, gambling, domestic violence, and coercive work cultures — yet most interventions come too late.
-            </motion.p>
-          </motion.div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, ease: "easeOut" }}
+              className="relative"
+            >
+              <div className="relative rounded-2xl overflow-hidden border border-white/[0.08] shadow-2xl">
+                <img
+                  src="/assets/construction-hardhat.jpg"
+                  alt="Red construction hard hat on a building site"
+                  className="w-full h-auto object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e17]/60 via-transparent to-transparent" />
+              </div>
+            </motion.div>
+          </div>
 
           <motion.div
             initial="hidden"
