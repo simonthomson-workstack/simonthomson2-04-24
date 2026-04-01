@@ -1548,47 +1548,53 @@ export default function PartnersCnx2HPP() {
             </motion.p>
 
             <motion.div variants={fadeUp} className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-              <div className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6 text-center">
-                <Calendar className="h-6 w-6 text-violet-400 mx-auto mb-3" />
+              <div className="bg-white/[0.06] border border-white/[0.12] rounded-2xl p-6 text-center backdrop-blur-sm">
+                <div className="w-12 h-12 rounded-xl bg-violet-500/15 flex items-center justify-center mx-auto mb-3">
+                  <Calendar className="h-6 w-6 text-violet-400" />
+                </div>
                 <p className="text-sm font-semibold text-white mb-1">Meeting</p>
-                <p className="text-xs text-white/40">In-person or virtual — at your convenience</p>
+                <p className="text-xs text-white/50">In-person or virtual — at your convenience</p>
               </div>
-              <div className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6 text-center">
-                <Users className="h-6 w-6 text-cyan-400 mx-auto mb-3" />
+              <div className="bg-white/[0.06] border border-white/[0.12] rounded-2xl p-6 text-center backdrop-blur-sm">
+                <div className="w-12 h-12 rounded-xl bg-cyan-500/15 flex items-center justify-center mx-auto mb-3">
+                  <Users className="h-6 w-6 text-cyan-400" />
+                </div>
                 <p className="text-sm font-semibold text-white mb-1">Your Team</p>
-                <p className="text-xs text-white/40">Lachlan Firmstone + key stakeholders</p>
+                <p className="text-xs text-white/50">Lachlan Firmstone + key stakeholders</p>
               </div>
-              <div className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6 text-center">
-                <Clock className="h-6 w-6 text-emerald-400 mx-auto mb-3" />
+              <div className="bg-white/[0.06] border border-white/[0.12] rounded-2xl p-6 text-center backdrop-blur-sm">
+                <div className="w-12 h-12 rounded-xl bg-emerald-500/15 flex items-center justify-center mx-auto mb-3">
+                  <Clock className="h-6 w-6 text-emerald-400" />
+                </div>
                 <p className="text-sm font-semibold text-white mb-1">Ready to Launch</p>
-                <p className="text-xs text-white/40">Pilot can begin within 2 weeks</p>
+                <p className="text-xs text-white/50">Pilot can begin within 2 weeks</p>
               </div>
             </motion.div>
 
-            <motion.div variants={fadeUp} className="bg-gradient-to-r from-violet-600/20 via-cyan-500/10 to-violet-600/20 border border-white/[0.1] rounded-2xl p-8">
+            <motion.div variants={fadeUp} className="bg-gradient-to-r from-violet-600/20 via-cyan-500/15 to-violet-600/20 border border-white/[0.12] rounded-2xl p-8 backdrop-blur-sm">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="text-left">
                   <p className="text-[10px] font-bold tracking-[0.15em] uppercase text-violet-400 mb-3">Everperform</p>
                   <p className="text-sm text-white font-semibold">Matt Von der Muhll</p>
-                  <p className="text-xs text-white/40">matt.vondermuhll@everperform.com</p>
-                  <p className="text-xs text-white/40">+61 409 133 561</p>
+                  <p className="text-xs text-white/50">matt.vondermuhll@everperform.com</p>
+                  <p className="text-xs text-white/50">+61 409 133 561</p>
                 </div>
                 <div className="text-left">
                   <p className="text-[10px] font-bold tracking-[0.15em] uppercase text-cyan-400 mb-3">Eveda</p>
                   <p className="text-sm text-white font-semibold">Lindsey Warner</p>
-                  <p className="text-xs text-white/40">lindsey.warner@eveda.com.au</p>
-                  <p className="text-xs text-white/40">+61 408 613 173</p>
+                  <p className="text-xs text-white/50">lindsey.warner@eveda.com.au</p>
+                  <p className="text-xs text-white/50">+61 408 613 173</p>
                 </div>
               </div>
             </motion.div>
 
             <motion.div variants={fadeUp} className="mt-8 flex items-center justify-center gap-6 relative z-10">
-              <img src={cnx2Logo} alt="CNX2 Sports" className="h-12 w-auto opacity-40" />
-              <img src={evedaLogo} alt="Eveda" className="h-8 w-auto opacity-40" />
-              <img src={everperformLogo} alt="Everperform" className="h-5 w-auto opacity-40" />
+              <img src={cnx2Logo} alt="CNX2 Sports" className="h-12 w-auto opacity-50" />
+              <img src={evedaLogo} alt="Eveda" className="h-8 w-auto opacity-50" />
+              <img src={everperformLogo} alt="Everperform" className="h-5 w-auto opacity-50" />
             </motion.div>
 
-            <motion.p variants={fadeUp} className="text-[10px] text-white/20 mt-8">
+            <motion.p variants={fadeUp} className="text-[10px] text-white/25 mt-8">
               This document is confidential and intended solely for the use of Lachlan Firmstone and authorised CNX2 representatives. © 2026 Everperform & Eveda.
             </motion.p>
           </motion.div>
