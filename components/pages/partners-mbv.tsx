@@ -37,6 +37,7 @@ import {
 } from "lucide-react";
 import { DashboardHeroGraphic } from "@/components/dashboard-hero-graphic";
 
+const mbvLogo = "/assets/mbv-logo.png";
 const everperformLogo = "/assets/Everperform_Logo_White_&_Trans_1774342713551.png";
 const macbookFrame = "/assets/Macbook_Pro_Max_14_with_transparent_background_1773610459899.png";
 
@@ -418,12 +419,7 @@ export default function PartnersMBV() {
       <nav className="sticky top-0 z-50 bg-[#0a0e17]/80 backdrop-blur-xl border-b border-white/[0.06]" data-testid="nav-mbv">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3 md:gap-5">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center">
-                <Building2 className="h-4 w-4 text-white" />
-              </div>
-              <span className="text-sm font-bold text-white tracking-tight hidden sm:block">Master Builders<br /><span className="text-amber-400 text-[10px] font-semibold tracking-wider uppercase">Victoria</span></span>
-            </div>
+            <img src={mbvLogo} alt="Master Builders Victoria" className="h-10 md:h-12 w-auto" data-testid="img-mbv-logo-nav" />
             <div className="w-px h-8 bg-white/15" />
             <img src={everperformLogo} alt="Everperform" className="h-5 md:h-6 w-auto" data-testid="img-ep-logo-nav" />
           </div>
@@ -1240,6 +1236,7 @@ export default function PartnersMBV() {
             viewport={{ once: true }}
             className="mt-8 flex items-center justify-center gap-6"
           >
+            <img src={mbvLogo} alt="Master Builders Victoria" className="h-10 w-auto opacity-50" />
             <img src={everperformLogo} alt="Everperform" className="h-5 w-auto opacity-50" />
           </motion.div>
 
