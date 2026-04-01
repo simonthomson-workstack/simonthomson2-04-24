@@ -37,6 +37,14 @@ import {
   Briefcase,
   ShieldAlert,
   CheckCircle,
+  ClipboardCheck,
+  Search,
+  BookOpen,
+  Building2,
+  ExternalLink,
+  ChevronDown,
+  ShieldCheck,
+  ListChecks,
 } from "lucide-react";
 import Link from "next/link";
 import { Navigation } from "@/components/navigation";
@@ -288,6 +296,8 @@ const epPhases = [
 export default function ResourcesWorksafe() {
   const [selectedHazard, setSelectedHazard] = useState<Hazard | null>(null);
   const [activePhase, setActivePhase] = useState<string>("detect");
+  const [activeHub, setActiveHub] = useState<string>("controls");
+  const [expandedControl, setExpandedControl] = useState<string | null>(null);
   const [hoveredOutcome, setHoveredOutcome] = useState<string | null>(null);
 
   return (
@@ -846,6 +856,573 @@ export default function ResourcesWorksafe() {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      <section id="hub" className="relative py-20 md:py-28 border-t border-white/[0.06]" data-testid="section-hub">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 right-1/4 w-[600px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.06)_0%,transparent_70%)]" />
+        </div>
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="text-center mb-12"
+          >
+            <motion.p variants={fadeUp} className="text-xs font-bold tracking-[0.15em] uppercase text-cyan-400 mb-3">WorkSafe Resource Directory</motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-4" data-testid="text-hub-heading">
+              Psychosocial Safety Hub
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed max-w-3xl mx-auto">
+              Practical tools, risk controls, and compliance resources drawn from WorkSafe Victoria's guidance — organised by topic for quick reference.
+            </motion.p>
+          </motion.div>
+
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-12" role="tablist" aria-label="Psychosocial Safety Hub topics">
+            {[
+              { id: "controls", label: "Risk Controls", icon: ShieldCheck },
+              { id: "identification", label: "Hazard Identification", icon: Search },
+              { id: "assessment", label: "Assessment Tools", icon: ClipboardCheck },
+              { id: "obligations", label: "Employer Obligations", icon: ListChecks },
+              { id: "guides", label: "Industry Guides", icon: Building2 },
+            ].map((tab) => {
+              const Icon = tab.icon;
+              return (
+                <button
+                  key={tab.id}
+                  role="tab"
+                  id={`hub-tab-${tab.id}`}
+                  aria-selected={activeHub === tab.id}
+                  aria-controls={`hub-panel-${tab.id}`}
+                  onClick={() => { setActiveHub(tab.id); setExpandedControl(null); }}
+                  className={`flex items-center gap-2 px-5 py-2.5 rounded-full border text-sm font-semibold transition-all ${
+                    activeHub === tab.id
+                      ? "bg-cyan-500/15 border-cyan-500/30 text-cyan-300"
+                      : "bg-white/[0.03] border-white/[0.06] text-white/40 hover:bg-white/[0.06] hover:text-white/60"
+                  }`}
+                  data-testid={`hub-tab-${tab.id}`}
+                >
+                  <Icon className="h-4 w-4" />
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <AnimatePresence mode="wait">
+            {activeHub === "controls" && (
+              <motion.div
+                key="controls"
+                role="tabpanel"
+                id="hub-panel-controls"
+                aria-labelledby="hub-tab-controls"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.3 }}
+                className="max-w-[1100px] mx-auto"
+              >
+                <p className="text-sm text-white/40 mb-6 text-center">
+                  Example risk controls for each psychosocial hazard, from WorkSafe Victoria's Compliance Code Appendix C.
+                </p>
+                <div className="space-y-2">
+                  {[
+                    {
+                      id: "ctrl-high-demands",
+                      hazard: "High Job Demands",
+                      icon: Flame,
+                      color: "text-red-400",
+                      borderColor: "border-red-400/20",
+                      controls: [
+                        "Design or re-design roles to identify and reduce sources of high job demands",
+                        "Regular workforce planning to identify gaps in workload, skill mix, and resourcing",
+                        "Provide adequate time to complete tasks within allocated hours; consult on timing and pace",
+                        "Design rosters to reduce fatigue risk with adequate breaks between shifts",
+                        "Monitor actual hours worked and overtime; intervene to prevent burnout",
+                        "Distribute tasks equitably — avoid repeatedly assigning high-demand work to the same people",
+                        "Support regular breaks for emotionally demanding or high-concentration roles",
+                        "Provide clinical supervision for employees exposed to high emotional demands",
+                      ],
+                    },
+                    {
+                      id: "ctrl-aggression",
+                      hazard: "Aggression or Violence",
+                      icon: Siren,
+                      color: "text-orange-400",
+                      borderColor: "border-orange-400/20",
+                      controls: [
+                        "Eliminate high-risk tasks using technology where possible (e.g., online complaint lodgement)",
+                        "Design workplace to separate employees from public — barriers, screens, secure areas",
+                        "Design work to avoid employees working alone, particularly for higher-risk shifts",
+                        "Clearly communicate zero-tolerance policies to clients and customers",
+                        "Install and test duress alarm systems and communication devices",
+                        "Develop incident reporting systems; encourage reporting, not acceptance as 'normal'",
+                        "Provide post-incident support — psychological first aid, EAP referrals",
+                        "Train employees in de-escalation, situational risk assessment, and emotional regulation",
+                      ],
+                    },
+                    {
+                      id: "ctrl-support",
+                      hazard: "Poor Support",
+                      icon: Users,
+                      color: "text-blue-400",
+                      borderColor: "border-blue-400/20",
+                      controls: [
+                        "Ensure supervisors are accessible and equipped to provide practical and emotional support",
+                        "Implement structured processes for onboarding new, young, and migrant employees",
+                        "Provide adequate tools, equipment, and resources for employees to do their job",
+                        "Train supervisors on recognising signs of distress and responding appropriately",
+                        "Regular one-on-one check-ins between managers and direct reports",
+                        "Create peer support networks and mentoring programs",
+                      ],
+                    },
+                    {
+                      id: "ctrl-change",
+                      hazard: "Poor Organisational Change Management",
+                      icon: Activity,
+                      color: "text-violet-400",
+                      borderColor: "border-violet-400/20",
+                      controls: [
+                        "Consult employees before implementing major workplace changes",
+                        "Communicate changes clearly — purpose, timeline, and impact on roles",
+                        "Allow adequate time and training for employees to adjust to new tasks or roles",
+                        "Monitor employee wellbeing during and after change periods",
+                        "Provide clear expectations and responsibilities following any restructure",
+                        "Use change-readiness assessments before rolling out significant changes",
+                      ],
+                    },
+                    {
+                      id: "ctrl-justice",
+                      hazard: "Poor Organisational Justice",
+                      icon: Scale,
+                      color: "text-emerald-400",
+                      borderColor: "border-emerald-400/20",
+                      controls: [
+                        "Apply policies and procedures consistently across all employees",
+                        "Ensure decisions about work and resources are fair and transparent",
+                        "Share information openly — avoid withholding key information from employees",
+                        "Manage underperformance and harmful behaviours effectively and in a timely manner",
+                        "Treat all employees with dignity and respect in every interaction",
+                        "Provide clear and accessible grievance and appeals mechanisms",
+                      ],
+                    },
+                    {
+                      id: "ctrl-clarity",
+                      hazard: "Low Role Clarity",
+                      icon: HelpCircle,
+                      color: "text-amber-400",
+                      borderColor: "border-amber-400/20",
+                      controls: [
+                        "Provide clear, written position descriptions with defined responsibilities",
+                        "Ensure task allocation doesn't create conflicting expectations between managers",
+                        "Regularly communicate priorities and performance standards",
+                        "When roles change, clearly outline new expectations and provide transition support",
+                        "Ensure employees know who to go to for information and decisions",
+                      ],
+                    },
+                  ].map((ctrl) => {
+                    const Icon = ctrl.icon;
+                    const isOpen = expandedControl === ctrl.id;
+                    return (
+                      <motion.div key={ctrl.id} layout>
+                        <button
+                          aria-expanded={isOpen}
+                          aria-controls={`ctrl-panel-${ctrl.id}`}
+                          onClick={() => setExpandedControl(isOpen ? null : ctrl.id)}
+                          className={`w-full flex items-center gap-4 px-5 py-4 rounded-xl border transition-all text-left ${
+                            isOpen
+                              ? `bg-white/[0.06] ${ctrl.borderColor}`
+                              : "bg-white/[0.03] border-white/[0.06] hover:bg-white/[0.05]"
+                          }`}
+                        >
+                          <div className={`w-9 h-9 rounded-lg bg-white/[0.06] flex items-center justify-center shrink-0`}>
+                            <Icon className={`h-4 w-4 ${ctrl.color}`} />
+                          </div>
+                          <span className={`text-sm font-semibold flex-1 ${isOpen ? "text-white" : "text-white/70"}`}>{ctrl.hazard}</span>
+                          <motion.div animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.2 }}>
+                            <ChevronDown className="h-4 w-4 text-white/30" />
+                          </motion.div>
+                        </button>
+                        <AnimatePresence>
+                          {isOpen && (
+                            <motion.div
+                              id={`ctrl-panel-${ctrl.id}`}
+                              role="region"
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.3, ease: "easeInOut" }}
+                              className="overflow-hidden"
+                            >
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-2 px-5 py-4">
+                                {ctrl.controls.map((c, ci) => (
+                                  <div key={ci} className="flex items-start gap-2.5 bg-white/[0.02] border border-white/[0.04] rounded-lg p-3">
+                                    <CheckCircle className={`h-4 w-4 ${ctrl.color} shrink-0 mt-0.5`} />
+                                    <span className="text-xs text-white/55 leading-relaxed">{c}</span>
+                                  </div>
+                                ))}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+                <div className="mt-6 text-center">
+                  <a
+                    href="https://www.worksafe.vic.gov.au/compliance-code-psychological-health-appendix-c-examples-psychosocial-hazards-and-risk-controls"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-xs text-cyan-400/70 hover:text-cyan-300 transition-colors"
+                  >
+                    View full Compliance Code Appendix C on WorkSafe Victoria <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+              </motion.div>
+            )}
+
+            {activeHub === "identification" && (
+              <motion.div
+                key="identification"
+                role="tabpanel"
+                id="hub-panel-identification"
+                aria-labelledby="hub-tab-identification"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.3 }}
+                className="max-w-[1100px] mx-auto"
+              >
+                <p className="text-sm text-white/40 mb-6 text-center">
+                  A two-step process for identifying psychosocial hazards in your workplace, from WorkSafe Victoria's Hazard Identification Tool.
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                  <div className="bg-white/[0.04] border border-cyan-500/15 rounded-2xl p-6">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center">
+                        <FileText className="h-5 w-5 text-cyan-400" />
+                      </div>
+                      <div>
+                        <p className="text-[10px] font-bold tracking-widest uppercase text-cyan-400">Step 1</p>
+                        <h4 className="text-sm font-bold text-white">Review Internal Information</h4>
+                      </div>
+                    </div>
+                    <ul className="space-y-2">
+                      {[
+                        "Sick leave and unplanned absence trends",
+                        "Hazard, incident and injury report patterns",
+                        "Records of hours worked (excessive/unusual)",
+                        "Workers' compensation claims for psychological injuries",
+                        "Employee complaints and investigation reports",
+                        "Exit interview trends and turnover data",
+                        "Employee Assistance Program usage reports",
+                        "Productivity changes or declining KPIs",
+                        "Previous survey or assessment results",
+                      ].map((item, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <CheckCircle className="h-3.5 w-3.5 text-cyan-400/60 shrink-0 mt-0.5" />
+                          <span className="text-xs text-white/50 leading-relaxed">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="bg-white/[0.04] border border-violet-500/15 rounded-2xl p-6">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-10 h-10 rounded-xl bg-violet-500/10 flex items-center justify-center">
+                        <Search className="h-5 w-5 text-violet-400" />
+                      </div>
+                      <div>
+                        <p className="text-[10px] font-bold tracking-widest uppercase text-violet-400">Step 2</p>
+                        <h4 className="text-sm font-bold text-white">Observe & Consult Employees</h4>
+                      </div>
+                    </div>
+                    <ul className="space-y-2">
+                      {[
+                        "Are employees working under significant time pressure?",
+                        "Do employees skip breaks to complete work?",
+                        "Do employees have little say over how work is done?",
+                        "Are there conflicting roles or unclear expectations?",
+                        "Are supervisors unavailable for practical support?",
+                        "Is important information withheld or not shared openly?",
+                        "Do employees face aggression, threats, or violence?",
+                        "Do employees work in remote or isolated conditions?",
+                        "Are there concerns about environmental safety?",
+                      ].map((item, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <Search className="h-3.5 w-3.5 text-violet-400/60 shrink-0 mt-0.5" />
+                          <span className="text-xs text-white/50 leading-relaxed">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+                <div className="bg-gradient-to-r from-amber-500/10 via-red-500/5 to-violet-500/10 border border-white/[0.08] rounded-2xl p-6">
+                  <div className="flex items-start gap-3">
+                    <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
+                    <div>
+                      <h4 className="text-sm font-bold text-white mb-1">If a Hazard is Identified</h4>
+                      <p className="text-xs text-white/50 leading-relaxed">
+                        A "Yes" response to any question indicates a psychosocial hazard may be present. You must assess the associated risks, implement controls to eliminate or reduce the risk (so far as is reasonably practicable), and document the steps taken using a Prevention Plan.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div className="mt-6 text-center">
+                  <a
+                    href="https://www.worksafe.vic.gov.au/psychosocial-hazard-identification-tool"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-xs text-cyan-400/70 hover:text-cyan-300 transition-colors"
+                  >
+                    Download the full Hazard Identification Tool from WorkSafe Victoria <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+              </motion.div>
+            )}
+
+            {activeHub === "assessment" && (
+              <motion.div
+                key="assessment"
+                role="tabpanel"
+                id="hub-panel-assessment"
+                aria-labelledby="hub-tab-assessment"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.3 }}
+                className="max-w-[1100px] mx-auto"
+              >
+                <p className="text-sm text-white/40 mb-6 text-center">
+                  Comparing validated psychosocial risk assessment tools available in Australia and internationally.
+                </p>
+                <div className="overflow-x-auto -mx-6 px-6">
+                  <table className="w-full min-w-[700px] text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-white/[0.08]">
+                        <th className="py-3 px-4 text-[10px] font-bold tracking-widest uppercase text-white/30"></th>
+                        {["People at Work", "APHIRM Toolkit", "ADDRESS", "COPSOQ III"].map((t) => (
+                          <th key={t} className="py-3 px-3 text-[10px] font-bold tracking-wider uppercase text-cyan-400 text-center">{t}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="text-xs text-white/50">
+                      {[
+                        { label: "Who uses it", vals: ["HR / OHS managers", "HR / OHS managers", "APS HR / OHS", "HR / OHS managers"] },
+                        { label: "Methodology", vals: ["15-20 min survey", "15-20 min survey", "APS Census tool", "Short/medium/long versions"] },
+                        { label: "Suitability", vals: ["All industries, 20+ employees", "All industries, 20+ employees", "APS organisations", "Any size organisation"] },
+                        { label: "Benchmarking", vals: ["Yes", "Yes", "No", "Yes"], highlight: true },
+                        { label: "Validated", vals: ["Yes", "Yes", "No", "Yes"], highlight: true },
+                        { label: "Anonymous", vals: ["Yes", "Yes", "Configurable", "Yes"] },
+                        { label: "Cost", vals: ["Free", "Free", "Free", "Free"] },
+                      ].map((row) => (
+                        <tr key={row.label} className="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors">
+                          <td className="py-3 px-4 text-xs font-semibold text-white/60">{row.label}</td>
+                          {row.vals.map((v, vi) => (
+                            <td key={vi} className={`py-3 px-3 text-center ${row.highlight && v === "Yes" ? "text-emerald-400 font-semibold" : row.highlight && v === "No" ? "text-red-400/60" : ""}`}>{v}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <div className="mt-6 text-center">
+                  <a
+                    href="https://www.worksafe.vic.gov.au/psychosocial-risk-assessment-tools"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-xs text-cyan-400/70 hover:text-cyan-300 transition-colors"
+                  >
+                    View full comparison on WorkSafe Victoria <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+              </motion.div>
+            )}
+
+            {activeHub === "obligations" && (
+              <motion.div
+                key="obligations"
+                role="tabpanel"
+                id="hub-panel-obligations"
+                aria-labelledby="hub-tab-obligations"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.3 }}
+                className="max-w-[1100px] mx-auto"
+              >
+                <p className="text-sm text-white/40 mb-6 text-center">
+                  Key employer obligations under WorkSafe Victoria's Occupational Health and Safety Act and the Compliance Code: Psychological Health.
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {[
+                    {
+                      title: "Identify Hazards",
+                      desc: "You must identify psychosocial hazards that may create a risk to health and safety. Use the Hazard Identification Tool, review internal data, and consult with employees and HSRs.",
+                      icon: Search,
+                      color: "text-amber-400",
+                      bg: "bg-amber-400/10",
+                    },
+                    {
+                      title: "Assess Risks",
+                      desc: "Assess the risks associated with identified hazards, considering how they combine and interact. Multiple hazards together create a greater risk of harm.",
+                      icon: ClipboardCheck,
+                      color: "text-red-400",
+                      bg: "bg-red-400/10",
+                    },
+                    {
+                      title: "Control Risks",
+                      desc: "Implement controls to eliminate or reduce risk so far as is reasonably practicable. Use the hierarchy of controls — eliminate, substitute, isolate, engineer, then administrative.",
+                      icon: ShieldCheck,
+                      color: "text-violet-400",
+                      bg: "bg-violet-400/10",
+                    },
+                    {
+                      title: "Review Controls",
+                      desc: "Review and revise controls regularly or after incidents, complaints, or significant workplace changes. Document the risk management process in a Prevention Plan.",
+                      icon: ListChecks,
+                      color: "text-emerald-400",
+                      bg: "bg-emerald-400/10",
+                    },
+                    {
+                      title: "Consult Employees",
+                      desc: "You must consult with employees and Health and Safety Representatives (HSRs) when identifying hazards, assessing risks, and making decisions about controls.",
+                      icon: Users,
+                      color: "text-cyan-400",
+                      bg: "bg-cyan-400/10",
+                    },
+                    {
+                      title: "Document Everything",
+                      desc: "Prevention Plans document identified hazards, risk assessments, and controls. This creates an evidence trail that demonstrates compliance with your PCBU and director obligations.",
+                      icon: FileText,
+                      color: "text-blue-400",
+                      bg: "bg-blue-400/10",
+                    },
+                  ].map((ob) => {
+                    const Icon = ob.icon;
+                    return (
+                      <motion.div
+                        key={ob.title}
+                        initial={{ opacity: 0, y: 15 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className="bg-white/[0.04] border border-white/[0.08] rounded-xl p-5"
+                      >
+                        <div className="flex items-start gap-3">
+                          <div className={`w-10 h-10 rounded-lg ${ob.bg} flex items-center justify-center shrink-0`}>
+                            <Icon className={`h-5 w-5 ${ob.color}`} />
+                          </div>
+                          <div>
+                            <h4 className="text-sm font-bold text-white mb-1">{ob.title}</h4>
+                            <p className="text-xs text-white/45 leading-relaxed">{ob.desc}</p>
+                          </div>
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+                <div className="mt-6 text-center">
+                  <a
+                    href="https://www.worksafe.vic.gov.au/compliance-code-psychological-health"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-xs text-cyan-400/70 hover:text-cyan-300 transition-colors"
+                  >
+                    View the full Compliance Code: Psychological Health <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+              </motion.div>
+            )}
+
+            {activeHub === "guides" && (
+              <motion.div
+                key="guides"
+                role="tabpanel"
+                id="hub-panel-guides"
+                aria-labelledby="hub-tab-guides"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.3 }}
+                className="max-w-[1100px] mx-auto"
+              >
+                <p className="text-sm text-white/40 mb-6 text-center">
+                  WorkSafe Victoria provides industry-specific guidance and resources for managing psychosocial hazards.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {[
+                    {
+                      title: "Construction",
+                      desc: "High-risk for job demands, remote work, aggression, and traumatic events. Workers are 6× more likely to die by suicide than a workplace accident.",
+                      link: "https://www.worksafe.vic.gov.au/psychological-health-construction",
+                      icon: Building2,
+                      stat: "190 suicides/yr",
+                    },
+                    {
+                      title: "Healthcare & Social Assistance",
+                      desc: "High exposure to traumatic events, emotional demands, aggression from patients/clients, and shift work creating fatigue risks.",
+                      link: "https://www.worksafe.vic.gov.au/psychological-health-healthcare",
+                      icon: Heart,
+                      stat: "Highest claims",
+                    },
+                    {
+                      title: "Education & Training",
+                      desc: "Workload pressures, student aggression, emotional demands, poor organisational change management, and role ambiguity.",
+                      link: "https://www.worksafe.vic.gov.au/psychological-health-education",
+                      icon: BookOpen,
+                      stat: "Rising risk",
+                    },
+                    {
+                      title: "Emergency Services",
+                      desc: "Repeated exposure to traumatic events, high emotional demands, shift work fatigue, and cumulative stress from critical incidents.",
+                      link: "https://www.worksafe.vic.gov.au/psychological-health-emergency-services",
+                      icon: Siren,
+                      stat: "High exposure",
+                    },
+                    {
+                      title: "Retail & Hospitality",
+                      desc: "Customer aggression, low job control, unpredictable hours, young worker vulnerability, and high emotional labour demands.",
+                      link: "https://www.worksafe.vic.gov.au/psychological-health-retail",
+                      icon: Users,
+                      stat: "Young workers",
+                    },
+                    {
+                      title: "Transport & Logistics",
+                      desc: "Remote and isolated work, long hours, fatigue risk, job demands, and limited access to support and communication.",
+                      link: "https://www.worksafe.vic.gov.au/psychological-health-transport",
+                      icon: Target,
+                      stat: "Isolation risk",
+                    },
+                  ].map((guide) => {
+                    const Icon = guide.icon;
+                    return (
+                      <a
+                        key={guide.title}
+                        href={guide.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group bg-white/[0.04] border border-white/[0.08] rounded-xl p-5 hover:bg-cyan-500/5 hover:border-cyan-500/15 transition-all block"
+                      >
+                        <div className="flex items-center justify-between mb-3">
+                          <div className="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center">
+                            <Icon className="h-5 w-5 text-cyan-400" />
+                          </div>
+                          <span className="text-[10px] font-bold tracking-wider text-cyan-400/50 uppercase">{guide.stat}</span>
+                        </div>
+                        <h4 className="text-sm font-bold text-white mb-1.5 group-hover:text-cyan-200 transition-colors">{guide.title}</h4>
+                        <p className="text-[11px] text-white/40 leading-relaxed mb-3">{guide.desc}</p>
+                        <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-cyan-400/60 group-hover:text-cyan-300 transition-colors">
+                          View WorkSafe guide <ExternalLink className="h-3 w-3" />
+                        </span>
+                      </a>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </section>
 
