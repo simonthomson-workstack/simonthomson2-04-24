@@ -59,6 +59,11 @@ Preferred communication style: Simple, everyday language.
   - `/partners/NAB-HPP/Performer/` — Full individual health & wellbeing dashboard
   - `/partners/coach/` — Team coach monitoring dashboard
   - Shared data: `data/nab-hpp-data.ts` contains 50 persona profiles
+- **CNX2 HPP Partnership**: Hidden partnership proposal page for CNX2 Sports × Eveda × Everperform "High Performance Professionals" program:
+  - `/partners/cnx2-hpp/` — Premium dark landing page for Lachlan Firmstone (CNX2 Sports)
+  - Features: Philosophy section ("On the field. Off the field. What gets measured gets done."), Body+Mind cards, 6-month pilot timeline, investment calculator, personal health portal mockup, competitive comparison, certifications, contact section
+  - Logos: CNX2 (`/assets/cnx2-logo.png`), Eveda blue+white (`/assets/eveda-logo-blue-white.png`)
+  - Component: `components/pages/partners-cnx2-hpp.tsx`
 - **Pricing Page**: Comprehensive pricing page at `/pricing/` with:
   - Dark gradient hero with billing toggle (monthly/annual, 20% save)
   - 4-tier plan cards: Core ($20/$24), Pro ($30/$36), Pro Plus ($35/$42), Enterprise ($45/$54)
