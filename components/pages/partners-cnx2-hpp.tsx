@@ -1239,6 +1239,185 @@ export default function PartnersCnx2HPP() {
         </div>
       </section>
 
+      <section className="relative py-20 md:py-28 border-t border-white/[0.06] overflow-hidden" data-testid="section-longitudinal">
+        <div className="absolute inset-0">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[600px] bg-[radial-gradient(ellipse_at_center,rgba(62,168,174,0.06)_0%,transparent_70%)]" />
+        </div>
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="max-w-3xl mx-auto text-center mb-16"
+          >
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-cyan-500/10 border border-cyan-500/20 rounded-full px-5 py-2 mb-6">
+              <TrendingUp className="h-4 w-4 text-cyan-400" />
+              <span className="text-xs font-bold tracking-[0.1em] uppercase text-cyan-400">Longitudinal Improvement</span>
+            </motion.div>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-5">
+              It's Not Where You Start.{" "}
+              <span className="bg-gradient-to-r from-cyan-400 via-violet-400 to-amber-400 bg-clip-text text-transparent">It's How You Grow.</span>
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base md:text-lg text-white/50 leading-relaxed">
+              No judgement. No comparison. Just your personal trajectory — body and mind — tracked over time, with the insights and agency to improve at your own pace toward your own goals.
+            </motion.p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start mb-16">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={stagger}
+              className="space-y-6"
+            >
+              <motion.div variants={fadeUp} className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6 md:p-8">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-cyan-500/15 flex items-center justify-center">
+                    <Activity className="h-5 w-5 text-cyan-400" />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-bold text-white">Body Metrics Over Time</h3>
+                    <p className="text-xs text-white/40">HubX scans + wearable data</p>
+                  </div>
+                </div>
+                <p className="text-sm text-white/50 leading-relaxed mb-5">
+                  Every scan, every wearable reading, every biomarker becomes a data point in your personal improvement story. We track cardiovascular health, metabolic function, body composition, sleep quality, and recovery — not against anyone else, but against your own baseline.
+                </p>
+                <div className="bg-white/[0.03] rounded-xl p-4 border border-white/[0.06]">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-[10px] text-white/40 font-semibold uppercase tracking-wider">Sample: Cardiovascular Trend</span>
+                    <span className="text-[10px] text-emerald-400 font-medium">↑ 18% over 6 months</span>
+                  </div>
+                  <div className="flex items-end gap-1.5 h-16">
+                    {[42, 45, 48, 52, 50, 55, 58, 62, 60, 65, 68, 72, 70, 75, 78, 80, 82, 85, 84, 88].map((v, i) => (
+                      <div key={i} className="flex-1 rounded-sm bg-gradient-to-t from-cyan-500/40 to-cyan-400/80 transition-all" style={{ height: `${(v / 90) * 100}%` }} />
+                    ))}
+                  </div>
+                  <div className="flex justify-between mt-2">
+                    <span className="text-[9px] text-white/25">Month 1</span>
+                    <span className="text-[9px] text-white/25">Month 6</span>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div variants={fadeUp} className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6 md:p-8">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-violet-500/15 flex items-center justify-center">
+                    <Brain className="h-5 w-5 text-violet-400" />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-bold text-white">Mind Metrics Over Time</h3>
+                    <p className="text-xs text-white/40">Wellbeing + performance signals</p>
+                  </div>
+                </div>
+                <p className="text-sm text-white/50 leading-relaxed mb-5">
+                  Resilience, engagement, stress management, work-life integration — these aren't fixed traits. They're skills that improve with awareness and support. We give you the feedback loop to see your progress and the context to understand what's working.
+                </p>
+                <div className="bg-white/[0.03] rounded-xl p-4 border border-white/[0.06]">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-[10px] text-white/40 font-semibold uppercase tracking-wider">Sample: Resilience Score</span>
+                    <span className="text-[10px] text-emerald-400 font-medium">↑ 22% over 6 months</span>
+                  </div>
+                  <div className="flex items-end gap-1.5 h-16">
+                    {[38, 40, 42, 44, 48, 46, 50, 54, 56, 58, 55, 60, 62, 65, 68, 70, 72, 74, 76, 78].map((v, i) => (
+                      <div key={i} className="flex-1 rounded-sm bg-gradient-to-t from-violet-500/40 to-violet-400/80 transition-all" style={{ height: `${(v / 85) * 100}%` }} />
+                    ))}
+                  </div>
+                  <div className="flex justify-between mt-2">
+                    <span className="text-[9px] text-white/25">Month 1</span>
+                    <span className="text-[9px] text-white/25">Month 6</span>
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={stagger}
+              className="space-y-6"
+            >
+              <motion.div variants={fadeUp} className="bg-gradient-to-br from-violet-500/10 via-cyan-500/5 to-amber-500/10 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6 md:p-8">
+                <Sparkles className="h-6 w-6 text-amber-400 mb-4" />
+                <h3 className="text-xl font-bold text-white mb-3">Our Philosophy</h3>
+                <p className="text-sm text-white/60 leading-relaxed mb-4">
+                  Performance isn't about where you rank. It's about striving to be better than you were yesterday. We believe every individual deserves the agency and the feedback to make the best decisions for their own health, their own career, and their own life.
+                </p>
+                <p className="text-sm text-white/60 leading-relaxed">
+                  That's why our model is longitudinal — we measure your growth over time, celebrate your wins, surface what's working, and gently highlight where attention could make a difference. Setting goals, achieving them, and continuously improving — <span className="text-white/90 font-medium">that</span> is the performance we support.
+                </p>
+              </motion.div>
+
+              <motion.div variants={fadeUp} className="space-y-4">
+                {[
+                  {
+                    icon: Target,
+                    title: "Your Goals, Your Journey",
+                    desc: "Set personal targets for body and mind. Track progress against your own baseline — not someone else's standard.",
+                    color: "text-emerald-400",
+                    bg: "bg-emerald-500/10",
+                  },
+                  {
+                    icon: TrendingUp,
+                    title: "Continuous Improvement Feedback",
+                    desc: "Real-time insights on what's trending up, what needs attention, and practical steps to keep improving.",
+                    color: "text-cyan-400",
+                    bg: "bg-cyan-500/10",
+                  },
+                  {
+                    icon: Heart,
+                    title: "No Judgement, Just Support",
+                    desc: "We don't grade you. We give you context, clarity, and coaching to help you make the decisions that matter to you.",
+                    color: "text-rose-400",
+                    bg: "bg-rose-500/10",
+                  },
+                  {
+                    icon: Zap,
+                    title: "Agency Over Your Own Data",
+                    desc: "You own your data. You decide what to share. You choose the goals. We just help you get there faster.",
+                    color: "text-amber-400",
+                    bg: "bg-amber-500/10",
+                  },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={item.title} className="flex items-start gap-4 bg-white/[0.03] border border-white/[0.06] rounded-xl p-4">
+                      <div className={`w-9 h-9 rounded-lg ${item.bg} flex items-center justify-center shrink-0 mt-0.5`}>
+                        <Icon className={`h-4 w-4 ${item.color}`} />
+                      </div>
+                      <div>
+                        <h4 className="text-sm font-semibold text-white mb-1">{item.title}</h4>
+                        <p className="text-xs text-white/40 leading-relaxed">{item.desc}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </motion.div>
+            </motion.div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="max-w-3xl mx-auto text-center bg-gradient-to-r from-white/[0.03] to-white/[0.06] border border-white/[0.08] rounded-2xl p-8 md:p-10"
+          >
+            <p className="text-lg md:text-xl text-white/70 italic leading-relaxed">
+              "The goal isn't to be perfect. The goal is to be <span className="text-white font-semibold">better</span> — and to have the clarity, the data, and the support to keep getting there."
+            </p>
+            <div className="flex items-center justify-center gap-2 mt-5">
+              <div className="h-px w-8 bg-white/20" />
+              <p className="text-xs text-white/30 font-medium tracking-wider uppercase">The HPP Approach</p>
+              <div className="h-px w-8 bg-white/20" />
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       <section className="relative py-20 md:py-28" data-testid="section-privacy">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <motion.div
