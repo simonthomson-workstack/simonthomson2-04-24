@@ -449,12 +449,12 @@ export default function PartnersMBV() {
         </div>
 
         <div className="relative max-w-[1400px] mx-auto px-6 md:px-12 pt-20 pb-16 md:pt-28 md:pb-24">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-8 lg:gap-12 items-center max-w-6xl mx-auto">
+          <div className="flex flex-col items-center max-w-4xl mx-auto">
             <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              animate={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              className="flex items-center justify-center"
+              className="mb-10"
             >
               <img
                 src="/assets/mbv-logo.png"
