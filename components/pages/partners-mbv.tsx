@@ -449,50 +449,65 @@ export default function PartnersMBV() {
         </div>
 
         <div className="relative max-w-[1400px] mx-auto px-6 md:px-12 pt-20 pb-16 md:pt-28 md:pb-24">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={stagger}
-            className="max-w-4xl mx-auto text-center"
-          >
-            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-full px-5 py-2 mb-8">
-              <Shield className="h-4 w-4 text-amber-400" />
-              <span className="text-xs font-bold tracking-[0.1em] uppercase text-amber-400">Workforce Intelligence for Construction</span>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              className="flex items-center justify-center lg:justify-start"
+            >
+              <img
+                src="/assets/mbv-logo.png"
+                alt="Master Builders Victoria"
+                className="w-[220px] md:w-[300px] lg:w-[360px] h-auto"
+              />
             </motion.div>
 
-            <motion.h1 variants={fadeUp} className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-[1.1]" data-testid="text-mbv-hero-heading">
-              Protecting the People<br />
-              <span className="bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-400 bg-clip-text text-transparent">Who Build Our State</span>
-            </motion.h1>
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              variants={stagger}
+              className="text-center lg:text-left"
+            >
+              <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-full px-5 py-2 mb-8">
+                <Shield className="h-4 w-4 text-amber-400" />
+                <span className="text-xs font-bold tracking-[0.1em] uppercase text-amber-400">Workforce Intelligence for Construction</span>
+              </motion.div>
 
-            <motion.p variants={fadeUp} className="text-lg md:text-xl text-white/50 max-w-2xl mx-auto mb-6 leading-relaxed">
-              Extending physical safety to individual wellbeing — body and mind. Everperform surfaces early warning signals for the people who need support, before it's too late.
-            </motion.p>
+              <motion.h1 variants={fadeUp} className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-[1.1]" data-testid="text-mbv-hero-heading">
+                Protecting the People<br />
+                <span className="bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-400 bg-clip-text text-transparent">Who Build Our State</span>
+              </motion.h1>
 
-            <motion.p variants={fadeUp} className="text-sm text-white/30 max-w-xl mx-auto mb-10">
-              A partnership proposal for Master Builders Victoria to deploy workforce intelligence technology across the Victorian construction sector.
-            </motion.p>
+              <motion.p variants={fadeUp} className="text-lg md:text-xl text-white/50 max-w-2xl mb-6 leading-relaxed">
+                Extending physical safety to individual wellbeing — body and mind. Everperform surfaces early warning signals for the people who need support, before it's too late.
+              </motion.p>
 
-            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button
-                size="lg"
-                className="gap-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 border-0 text-white px-8 py-6 text-base"
-                onClick={() => scrollToSection("contact")}
-                data-testid="button-hero-cta"
-              >
-                Start a Conversation <ArrowRight className="h-4 w-4" />
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="gap-2 border-white/[0.12] text-white/70 hover:text-white hover:bg-white/[0.06] px-8 py-6 text-base"
-                onClick={() => scrollToSection("crisis")}
-                data-testid="button-hero-learn"
-              >
-                Understand the Crisis
-              </Button>
+              <motion.p variants={fadeUp} className="text-sm text-white/30 max-w-xl mb-10">
+                A partnership proposal for Master Builders Victoria to deploy workforce intelligence technology across the Victorian construction sector.
+              </motion.p>
+
+              <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center lg:justify-start justify-center gap-4">
+                <Button
+                  size="lg"
+                  className="gap-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 border-0 text-white px-8 py-6 text-base"
+                  onClick={() => scrollToSection("contact")}
+                  data-testid="button-hero-cta"
+                >
+                  Start a Conversation <ArrowRight className="h-4 w-4" />
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="gap-2 border-white/[0.12] text-white/70 hover:text-white hover:bg-white/[0.06] px-8 py-6 text-base"
+                  onClick={() => scrollToSection("crisis")}
+                  data-testid="button-hero-learn"
+                >
+                  Understand the Crisis
+                </Button>
+              </motion.div>
             </motion.div>
-          </motion.div>
+          </div>
         </div>
 
         <motion.div
