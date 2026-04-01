@@ -870,6 +870,7 @@ export default function PartnersMBV() {
       <section id="pilot" className="relative py-20 md:py-28 border-t border-white/[0.06]" data-testid="section-pilot">
         <div className="absolute inset-0">
           <div className="absolute top-0 left-1/3 w-[600px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(245,158,11,0.06)_0%,transparent_70%)]" />
+          <div className="absolute bottom-0 right-1/4 w-[500px] h-[300px] bg-[radial-gradient(ellipse_at_center,rgba(99,91,255,0.05)_0%,transparent_70%)]" />
         </div>
         <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
           <motion.div
@@ -892,78 +893,148 @@ export default function PartnersMBV() {
             </motion.p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-16">
             {[
-              { value: "20", label: "Pilot Businesses", sub: "Small-medium construction firms" },
-              { value: "~300", label: "Workers Covered", sub: "~15 employees per business" },
-              { value: "6,000+", label: "Scale Opportunity", sub: "MBV member businesses Victoria-wide" },
+              { value: "20", label: "Pilot Businesses", sub: "Small-medium construction firms", delay: 0 },
+              { value: "~300", label: "Workers Covered", sub: "~15 employees per business", delay: 0.15 },
+              { value: "6,000+", label: "Scale Opportunity", sub: "MBV member businesses Victoria-wide", delay: 0.3 },
             ].map((stat) => (
               <motion.div
                 key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true }}
-                className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6 text-center"
+                transition={{ duration: 0.5, delay: stat.delay }}
+                whileHover={{ scale: 1.03, y: -4 }}
+                className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6 text-center cursor-default group"
               >
-                <p className="text-3xl font-bold bg-gradient-to-b from-amber-300 to-amber-500 bg-clip-text text-transparent mb-1">{stat.value}</p>
-                <p className="text-sm font-semibold text-white mb-0.5">{stat.label}</p>
+                <motion.p
+                  className="text-4xl md:text-5xl font-bold bg-gradient-to-b from-amber-300 to-amber-500 bg-clip-text text-transparent mb-2"
+                  initial={{ opacity: 0, scale: 0.5 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: stat.delay + 0.2, type: "spring", stiffness: 200 }}
+                >
+                  {stat.value}
+                </motion.p>
+                <p className="text-sm font-semibold text-white mb-0.5 group-hover:text-amber-200 transition-colors">{stat.label}</p>
                 <p className="text-[10px] text-white/35">{stat.sub}</p>
               </motion.div>
             ))}
           </div>
 
-          <div className="relative">
-            <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-amber-500/40 via-violet-500/30 to-cyan-500/40 hidden md:block" />
+          <div className="relative max-w-4xl mx-auto">
+            <div className="absolute left-[23px] md:left-1/2 md:-translate-x-px top-0 bottom-0 w-[2px]">
+              <motion.div
+                className="w-full h-full bg-gradient-to-b from-amber-500/60 via-violet-500/40 via-emerald-500/40 to-cyan-500/60"
+                initial={{ scaleY: 0 }}
+                whileInView={{ scaleY: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.2, ease: "easeOut" }}
+                style={{ transformOrigin: "top" }}
+              />
+            </div>
 
-            <div className="space-y-6">
+            <div className="space-y-8 md:space-y-12">
               {pilotTimeline.map((item, i) => {
                 const Icon = item.icon;
-                const isExpanded = expandedPhase === i;
+                const isActive = expandedPhase === i;
+                const isLeft = i % 2 === 0;
                 return (
-                  <motion.div
-                    key={item.title}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1 }}
-                    className="relative"
-                  >
-                    <div className={`md:grid md:grid-cols-2 md:gap-12 ${i % 2 === 0 ? "" : "md:direction-rtl"}`}>
-                      <div className={`${i % 2 === 0 ? "md:text-right md:pr-12" : "md:col-start-2 md:pl-12"}`}>
-                        <button
-                          onClick={() => setExpandedPhase(isExpanded ? null : i)}
-                          className="w-full text-left md:text-inherit"
+                  <div key={item.title} className="relative">
+                    <motion.div
+                      className={`absolute left-[15px] md:left-1/2 md:-translate-x-1/2 z-10 w-[18px] h-[18px] rounded-full border-2 ${isActive ? "border-white bg-gradient-to-br " + item.color : "border-white/30 bg-[#0a0e17]"} transition-all duration-300`}
+                      initial={{ scale: 0 }}
+                      whileInView={{ scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.4, delay: i * 0.1 + 0.3, type: "spring", stiffness: 300 }}
+                      style={{ top: "24px" }}
+                    />
+
+                    <motion.div
+                      initial={{ opacity: 0, x: isLeft ? -40 : 40, y: 10 }}
+                      whileInView={{ opacity: 1, x: 0, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: i * 0.12 }}
+                      className={`pl-12 md:pl-0 md:grid md:grid-cols-2 md:gap-16`}
+                    >
+                      <div className={`${isLeft ? "md:pr-12" : "md:col-start-2 md:pl-12"}`}>
+                        <motion.button
+                          onClick={() => setExpandedPhase(isActive ? null : i)}
+                          whileHover={{ scale: 1.02, y: -2 }}
+                          whileTap={{ scale: 0.98 }}
+                          className={`w-full text-left rounded-2xl p-5 md:p-6 transition-all duration-300 border ${
+                            isActive
+                              ? `bg-gradient-to-br ${item.color.replace("from-", "from-").replace("to-", "to-")}/10 border-white/[0.15] shadow-lg shadow-black/20`
+                              : "bg-white/[0.04] border-white/[0.08] hover:bg-white/[0.07] hover:border-white/[0.12]"
+                          }`}
                         >
-                          <div className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-5 hover:bg-white/[0.06] transition-colors">
-                            <div className="flex items-center gap-3 mb-2 md:justify-start">
-                              <div className={`w-9 h-9 rounded-lg bg-gradient-to-br ${item.color} flex items-center justify-center shrink-0`}>
-                                <Icon className="h-4 w-4 text-white" />
+                          <div className="flex items-center gap-3 mb-2">
+                            <motion.div
+                              className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center shrink-0`}
+                              animate={isActive ? { rotate: [0, -5, 5, 0] } : {}}
+                              transition={{ duration: 0.5 }}
+                            >
+                              <Icon className="h-5 w-5 text-white" />
+                            </motion.div>
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center justify-between gap-2">
+                                <span className={`text-[10px] font-bold tracking-wider uppercase ${item.accent}`}>{item.phase} · {item.week}</span>
+                                <motion.div animate={{ rotate: isActive ? 180 : 0 }} transition={{ duration: 0.3 }}>
+                                  <ChevronDown className="h-4 w-4 text-white/30" />
+                                </motion.div>
                               </div>
-                              <div className="flex-1">
-                                <div className="flex items-center justify-between">
-                                  <span className={`text-[10px] font-bold tracking-wider uppercase ${item.accent}`}>{item.phase} · {item.week}</span>
-                                  {isExpanded ? <ChevronUp className="h-4 w-4 text-white/30" /> : <ChevronDown className="h-4 w-4 text-white/30" />}
-                                </div>
-                                <h3 className="text-sm font-bold text-white">{item.title}</h3>
-                              </div>
+                              <h3 className="text-sm font-bold text-white">{item.title}</h3>
                             </div>
-                            {isExpanded && (
-                              <motion.p
-                                initial={{ opacity: 0, height: 0 }}
-                                animate={{ opacity: 1, height: "auto" }}
-                                className="text-xs text-white/45 leading-relaxed mt-2 pl-12"
-                              >
-                                {item.desc}
-                              </motion.p>
-                            )}
                           </div>
-                        </button>
+
+                          <motion.div
+                            initial={false}
+                            animate={{
+                              height: isActive ? "auto" : 0,
+                              opacity: isActive ? 1 : 0,
+                            }}
+                            transition={{ duration: 0.3, ease: "easeInOut" }}
+                            className="overflow-hidden"
+                          >
+                            <p className="text-xs text-white/50 leading-relaxed pt-2 pl-[52px]">
+                              {item.desc}
+                            </p>
+                            <div className="flex items-center gap-2 mt-3 pl-[52px]">
+                              <div className={`h-1 rounded-full bg-gradient-to-r ${item.color} flex-1 max-w-[100px]`}>
+                                <motion.div
+                                  className="h-full rounded-full bg-white/30"
+                                  initial={{ width: "0%" }}
+                                  animate={{ width: isActive ? "100%" : "0%" }}
+                                  transition={{ duration: 1, delay: 0.2 }}
+                                />
+                              </div>
+                              <span className="text-[9px] text-white/25 font-medium">{item.week}</span>
+                            </div>
+                          </motion.div>
+                        </motion.button>
                       </div>
-                    </div>
-                  </motion.div>
+                    </motion.div>
+                  </div>
                 );
               })}
             </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.8 }}
+              className="mt-12 text-center"
+            >
+              <div className="inline-flex items-center gap-3 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-6 py-3">
+                <div className="relative flex h-3 w-3">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500" />
+                </div>
+                <span className="text-xs font-semibold text-emerald-400">Pilot can begin within 2 weeks of agreement</span>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
