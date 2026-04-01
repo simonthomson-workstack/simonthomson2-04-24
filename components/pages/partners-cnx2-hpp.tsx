@@ -449,16 +449,31 @@ function PortalMockup() {
         <div className="p-6 md:p-8">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-violet-500 to-cyan-500 flex items-center justify-center text-white font-bold text-sm">JR</div>
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face"
+                alt="James Reynolds"
+                className="w-11 h-11 rounded-full object-cover border-2 border-violet-500/40"
+              />
               <div>
-                <p className="text-sm font-semibold text-white">Welcome back, James R.</p>
-                <p className="text-xs text-white/40">CNX2 Sports — Business & Performance</p>
+                <p className="text-sm font-semibold text-white">Welcome back, James</p>
+                <p className="text-xs text-white/40">CNX2 Sports · Former VFL · Business Advisory</p>
               </div>
             </div>
-            <span className="text-[10px] font-bold tracking-wider uppercase bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded">Active</span>
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1 bg-amber-500/15 rounded-lg px-2 py-1">
+                <Flame className="h-3 w-3 text-amber-400" />
+                <span className="text-[10px] font-bold text-amber-400">14 day streak</span>
+              </div>
+              <span className="text-[10px] font-bold tracking-wider uppercase bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded">Active</span>
+            </div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+          <div className="bg-gradient-to-r from-violet-500/10 via-cyan-500/10 to-emerald-500/10 rounded-xl p-3 mb-5 border border-white/[0.06]">
+            <p className="text-[10px] text-white/50 mb-1">Your coach says:</p>
+            <p className="text-xs text-white/70 italic">"Great progress on your cardiovascular recovery this week, James. Keep the consistency going — you're trending above your peer group."</p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
             {[
               { label: "Body Score", value: "82", change: "+4", color: "text-cyan-400", bg: "bg-cyan-500/10" },
               { label: "Mind Score", value: "76", change: "+2", color: "text-violet-400", bg: "bg-violet-500/10" },
@@ -473,7 +488,7 @@ function PortalMockup() {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
             <div className="bg-white/[0.04] rounded-xl p-4 border border-white/[0.06]">
               <p className="text-xs font-semibold text-white/60 mb-3 flex items-center gap-2">
                 <Activity className="h-3.5 w-3.5 text-cyan-400" /> HubX Health Summary
@@ -521,7 +536,7 @@ function PortalMockup() {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 mt-4">
+          <div className="grid grid-cols-3 gap-3 mb-4">
             <div className="bg-white/[0.04] rounded-xl p-3 border border-white/[0.06] text-center">
               <Watch className="h-4 w-4 text-cyan-400 mx-auto mb-1" />
               <p className="text-[10px] text-white/40">Oura Ring</p>
@@ -536,6 +551,44 @@ function PortalMockup() {
               <Target className="h-4 w-4 text-emerald-400 mx-auto mb-1" />
               <p className="text-[10px] text-white/40">Active Goals</p>
               <p className="text-sm font-bold text-white">3 of 5</p>
+            </div>
+          </div>
+
+          <div className="bg-white/[0.04] rounded-xl p-4 border border-white/[0.06]">
+            <p className="text-xs font-semibold text-white/60 mb-3 flex items-center gap-2">
+              <Calendar className="h-3.5 w-3.5 text-amber-400" /> Upcoming
+            </p>
+            <div className="space-y-2.5">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="w-1.5 h-6 rounded-full bg-cyan-400" />
+                  <div>
+                    <p className="text-xs text-white/80">2nd HubX Scan</p>
+                    <p className="text-[10px] text-white/30">Thu 15 May · 9:00am</p>
+                  </div>
+                </div>
+                <span className="text-[9px] bg-cyan-500/15 text-cyan-400 px-2 py-0.5 rounded font-medium">In 12 days</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="w-1.5 h-6 rounded-full bg-violet-400" />
+                  <div>
+                    <p className="text-xs text-white/80">Nutrition Consult — Dr Sarah Chen</p>
+                    <p className="text-[10px] text-white/30">Mon 19 May · 2:30pm</p>
+                  </div>
+                </div>
+                <span className="text-[9px] bg-violet-500/15 text-violet-400 px-2 py-0.5 rounded font-medium">Booked</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="w-1.5 h-6 rounded-full bg-amber-400" />
+                  <div>
+                    <p className="text-xs text-white/80">CNX2 Networking Event</p>
+                    <p className="text-[10px] text-white/30">Fri 30 May · 6:00pm · Melbourne CBD</p>
+                  </div>
+                </div>
+                <span className="text-[9px] bg-amber-500/15 text-amber-400 px-2 py-0.5 rounded font-medium">RSVP'd</span>
+              </div>
             </div>
           </div>
         </div>
