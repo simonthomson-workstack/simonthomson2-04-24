@@ -939,10 +939,10 @@ export default function PartnersMBV() {
             ))}
           </div>
 
-          <div className="relative max-w-4xl mx-auto">
-            <div className="absolute left-[23px] md:left-1/2 md:-translate-x-px top-0 bottom-0 w-[2px]">
+          <div className="relative max-w-2xl mx-auto">
+            <div className="absolute left-[19px] md:left-[19px] top-0 bottom-0 w-[2px]">
               <motion.div
-                className="w-full h-full bg-gradient-to-b from-amber-500/60 via-violet-500/40 via-emerald-500/40 to-cyan-500/60"
+                className="w-full h-full bg-gradient-to-b from-amber-500/60 via-red-500/40 via-violet-500/40 via-emerald-500/40 to-cyan-500/60"
                 initial={{ scaleY: 0 }}
                 whileInView={{ scaleY: 1 }}
                 viewport={{ once: true }}
@@ -951,93 +951,124 @@ export default function PartnersMBV() {
               />
             </div>
 
-            <div className="space-y-2 md:space-y-3">
+            <div className="flex flex-col gap-0">
               {pilotTimeline.map((item, i) => {
                 const Icon = item.icon;
                 const isActive = expandedPhase === i;
                 const hasActive = expandedPhase !== null;
                 const isCondensed = hasActive && !isActive;
-                const isLeft = i % 2 === 0;
                 return (
                   <motion.div
                     key={item.title}
-                    className="relative"
-                    animate={{ opacity: isCondensed ? 0.6 : 1 }}
-                    transition={{ duration: 0.3 }}
+                    className="relative flex items-start gap-0"
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: i * 0.08 }}
                   >
-                    <motion.div
-                      className={`absolute left-[15px] md:left-1/2 md:-translate-x-1/2 z-10 rounded-full border-2 transition-all duration-300 ${isActive ? "border-white bg-gradient-to-br " + item.color : "border-white/30 bg-[#0a0e17]"}`}
-                      initial={{ scale: 0 }}
-                      whileInView={{ scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: i * 0.1 + 0.3, type: "spring", stiffness: 300 }}
-                      style={{ top: isActive ? "28px" : "16px", width: isActive ? 18 : 12, height: isActive ? 18 : 12 }}
-                    />
+                    <div className="relative z-10 flex flex-col items-center shrink-0" style={{ width: 40 }}>
+                      <motion.div
+                        className={`rounded-full flex items-center justify-center ${
+                          isActive
+                            ? `bg-gradient-to-br ${item.color} border-2 border-white/40`
+                            : `bg-[#0a0e17] border-2 ${isCondensed ? "border-white/15" : "border-white/30"}`
+                        }`}
+                        animate={{
+                          width: isActive ? 40 : isCondensed ? 10 : 14,
+                          height: isActive ? 40 : isCondensed ? 10 : 14,
+                          marginTop: isActive ? 16 : isCondensed ? 14 : 12,
+                        }}
+                        transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                      >
+                        {isActive && <Icon className="h-4 w-4 text-white" />}
+                      </motion.div>
+                    </div>
 
                     <motion.div
-                      initial={{ opacity: 0, x: isLeft ? -40 : 40, y: 10 }}
-                      whileInView={{ opacity: 1, x: 0, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.5, delay: i * 0.12 }}
-                      className={`pl-10 md:pl-0 md:grid md:grid-cols-2 md:gap-12`}
+                      className="flex-1 min-w-0"
+                      animate={{
+                        paddingTop: isActive ? 8 : isCondensed ? 4 : 4,
+                        paddingBottom: isActive ? 12 : isCondensed ? 4 : 4,
+                      }}
+                      transition={{ type: "spring", stiffness: 300, damping: 30 }}
                     >
-                      <div className={`${isLeft ? "md:pr-10" : "md:col-start-2 md:pl-10"}`}>
-                        <motion.button
-                          onClick={() => setExpandedPhase(isActive ? null : i)}
-                          whileHover={{ scale: 1.02 }}
-                          whileTap={{ scale: 0.98 }}
-                          layout
-                          className={`w-full text-left transition-all duration-300 border ${
-                            isActive
-                              ? `rounded-2xl p-5 bg-gradient-to-br ${item.color.replace("from-", "from-").replace("to-", "to-")}/10 border-white/[0.15] shadow-lg shadow-black/20`
-                              : "rounded-xl p-3 bg-white/[0.04] border-white/[0.08] hover:bg-white/[0.07] hover:border-white/[0.12]"
-                          }`}
-                        >
-                          <div className="flex items-center gap-3">
+                      <motion.button
+                        onClick={() => setExpandedPhase(isActive ? null : i)}
+                        whileHover={{ x: 4 }}
+                        whileTap={{ scale: 0.99 }}
+                        className={`w-full text-left transition-all duration-300 border ${
+                          isActive
+                            ? `rounded-2xl p-5 bg-gradient-to-r from-white/[0.06] to-white/[0.02] border-white/[0.15] shadow-lg shadow-black/20`
+                            : isCondensed
+                            ? "rounded-lg px-4 py-2 bg-transparent border-transparent hover:bg-white/[0.03]"
+                            : "rounded-xl px-4 py-3 bg-white/[0.03] border-white/[0.06] hover:bg-white/[0.06] hover:border-white/[0.1]"
+                        }`}
+                      >
+                        <div className="flex items-center gap-3">
+                          {!isActive && (
                             <motion.div
                               className={`rounded-lg bg-gradient-to-br ${item.color} flex items-center justify-center shrink-0`}
-                              animate={isActive ? { rotate: [0, -5, 5, 0], width: 40, height: 40 } : { width: 32, height: 32 }}
-                              transition={{ duration: 0.3 }}
+                              animate={{
+                                width: isCondensed ? 24 : 32,
+                                height: isCondensed ? 24 : 32,
+                                opacity: isCondensed ? 0.5 : 1,
+                              }}
+                              transition={{ duration: 0.25 }}
                             >
-                              <Icon className={`text-white ${isActive ? "h-5 w-5" : "h-4 w-4"}`} />
+                              <Icon className={`text-white ${isCondensed ? "h-3 w-3" : "h-4 w-4"}`} />
                             </motion.div>
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center justify-between gap-2">
-                                <span className={`text-[10px] font-bold tracking-wider uppercase ${item.accent}`}>{item.phase} · {item.week}</span>
-                                <motion.div animate={{ rotate: isActive ? 180 : 0 }} transition={{ duration: 0.3 }}>
-                                  <ChevronDown className="h-4 w-4 text-white/30" />
-                                </motion.div>
-                              </div>
-                              <h3 className={`font-bold text-white ${isActive ? "text-sm" : "text-xs"}`}>{item.title}</h3>
+                          )}
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center justify-between gap-2">
+                              <motion.span
+                                className={`font-bold tracking-wider uppercase ${item.accent}`}
+                                animate={{ fontSize: isActive ? "11px" : isCondensed ? "9px" : "10px" }}
+                                transition={{ duration: 0.2 }}
+                              >
+                                {item.phase} · {item.week}
+                              </motion.span>
+                              <motion.div animate={{ rotate: isActive ? 180 : 0, opacity: isCondensed ? 0.3 : 0.5 }} transition={{ duration: 0.3 }}>
+                                <ChevronDown className={`text-white/30 ${isCondensed ? "h-3 w-3" : "h-4 w-4"}`} />
+                              </motion.div>
                             </div>
+                            <motion.h3
+                              className="font-bold text-white"
+                              animate={{
+                                fontSize: isActive ? "15px" : isCondensed ? "11px" : "13px",
+                                opacity: isCondensed ? 0.5 : 1,
+                              }}
+                              transition={{ duration: 0.2 }}
+                            >
+                              {item.title}
+                            </motion.h3>
                           </div>
+                        </div>
 
-                          <motion.div
-                            initial={false}
-                            animate={{
-                              height: isActive ? "auto" : 0,
-                              opacity: isActive ? 1 : 0,
-                            }}
-                            transition={{ duration: 0.3, ease: "easeInOut" }}
-                            className="overflow-hidden"
-                          >
-                            <p className="text-xs text-white/50 leading-relaxed pt-3 pl-[52px]">
-                              {item.desc}
-                            </p>
-                            <div className="flex items-center gap-2 mt-3 pl-[52px]">
-                              <div className={`h-1 rounded-full bg-gradient-to-r ${item.color} flex-1 max-w-[100px]`}>
-                                <motion.div
-                                  className="h-full rounded-full bg-white/30"
-                                  initial={{ width: "0%" }}
-                                  animate={{ width: isActive ? "100%" : "0%" }}
-                                  transition={{ duration: 1, delay: 0.2 }}
-                                />
-                              </div>
-                              <span className="text-[9px] text-white/25 font-medium">{item.week}</span>
+                        <motion.div
+                          initial={false}
+                          animate={{
+                            height: isActive ? "auto" : 0,
+                            opacity: isActive ? 1 : 0,
+                          }}
+                          transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <p className="text-xs text-white/50 leading-relaxed pt-3">
+                            {item.desc}
+                          </p>
+                          <div className="flex items-center gap-3 mt-4">
+                            <div className={`h-1.5 rounded-full bg-gradient-to-r ${item.color} flex-1 max-w-[140px] overflow-hidden`}>
+                              <motion.div
+                                className="h-full rounded-full bg-white/25"
+                                initial={{ width: "0%" }}
+                                animate={{ width: isActive ? "100%" : "0%" }}
+                                transition={{ duration: 1.2, delay: 0.15, ease: "easeOut" }}
+                              />
                             </div>
-                          </motion.div>
-                        </motion.button>
-                      </div>
+                            <span className="text-[10px] text-white/30 font-medium">{item.week}</span>
+                          </div>
+                        </motion.div>
+                      </motion.button>
                     </motion.div>
                   </motion.div>
                 );
