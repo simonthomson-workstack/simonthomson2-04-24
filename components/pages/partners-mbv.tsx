@@ -1224,13 +1224,21 @@ export default function PartnersMBV() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.5 }}
-            className="mt-10 bg-gradient-to-r from-amber-600/15 via-violet-500/10 to-amber-600/15 border border-white/[0.1] rounded-2xl p-8 backdrop-blur-sm"
+            className="mt-10 bg-gradient-to-r from-amber-600/15 via-violet-500/10 to-amber-600/15 border border-white/[0.12] rounded-2xl p-8 backdrop-blur-sm"
           >
-            <div className="text-center">
-              <p className="text-[10px] font-bold tracking-[0.15em] uppercase text-amber-400 mb-3">Everperform</p>
-              <p className="text-sm text-white font-semibold">Simon Thomson</p>
-              <p className="text-xs text-white/50">simon.thomson@everperform.com</p>
-              <p className="text-xs text-white/50">+61 409 355 508</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="text-center md:text-left">
+                <p className="text-[10px] font-bold tracking-[0.15em] uppercase text-amber-400 mb-3">Everperform</p>
+                <p className="text-sm text-white font-semibold">Matt Von der Muhll</p>
+                <p className="text-xs text-white/50">matt.vondermuhll@everperform.com</p>
+                <p className="text-xs text-white/50">+61 409 133 561</p>
+              </div>
+              <div className="text-center md:text-left">
+                <p className="text-[10px] font-bold tracking-[0.15em] uppercase text-amber-400 mb-3">Everperform</p>
+                <p className="text-sm text-white font-semibold">Simon Thomson</p>
+                <p className="text-xs text-white/50">simon.thomson@everperform.com</p>
+                <p className="text-xs text-white/50">+61 409 355 508</p>
+              </div>
             </div>
           </motion.div>
 
