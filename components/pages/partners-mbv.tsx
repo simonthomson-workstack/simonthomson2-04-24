@@ -1090,27 +1090,111 @@ export default function PartnersMBV() {
               transition={{ duration: 0.6 }}
               className="bg-gradient-to-br from-emerald-500/10 via-white/[0.03] to-cyan-500/10 border border-white/[0.08] rounded-3xl p-8 md:p-10"
             >
-              <h3 className="text-lg font-bold text-white mb-6">The Compliance Loop</h3>
-              <div className="space-y-6">
+              <h3 className="text-lg font-bold text-white mb-8 text-center">The Compliance Loop</h3>
+              <div className="relative w-[280px] h-[280px] md:w-[340px] md:h-[340px] mx-auto">
+                <svg className="absolute inset-0 w-full h-full" viewBox="0 0 340 340">
+                  <motion.circle
+                    cx="170"
+                    cy="170"
+                    r="130"
+                    fill="none"
+                    stroke="url(#loopGradient)"
+                    strokeWidth="2"
+                    strokeDasharray="8 6"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    whileInView={{ pathLength: 1, opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 2, ease: "easeOut" }}
+                  />
+                  <motion.circle
+                    cx="170"
+                    cy="170"
+                    r="130"
+                    fill="none"
+                    stroke="url(#loopGradient)"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeDasharray="40 777"
+                    initial={{ rotate: 0 }}
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+                    style={{ transformOrigin: "170px 170px" }}
+                    opacity={0.6}
+                  />
+                  <defs>
+                    <linearGradient id="loopGradient" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stopColor="#f59e0b" />
+                      <stop offset="33%" stopColor="#ef4444" />
+                      <stop offset="66%" stopColor="#8b5cf6" />
+                      <stop offset="100%" stopColor="#10b981" />
+                    </linearGradient>
+                  </defs>
+                  <motion.path
+                    d="M 175 41 L 182 48 L 175 44 L 168 48 Z"
+                    fill="#f59e0b"
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 1.8 }}
+                  />
+                </svg>
+
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <motion.div
+                    className="text-center"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.5, type: "spring" }}
+                  >
+                    <div className="relative flex h-3 w-3 mx-auto mb-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                      <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500" />
+                    </div>
+                    <p className="text-[9px] font-bold tracking-widest uppercase text-white/30">Continuous</p>
+                    <p className="text-[9px] font-bold tracking-widest uppercase text-white/30">Compliance</p>
+                  </motion.div>
+                </div>
+
                 {[
-                  { step: "01", title: "Identify", desc: "Continuous pulse surveys detect psychosocial hazards across the workforce", color: "text-amber-400", line: "bg-amber-400" },
-                  { step: "02", title: "Assess", desc: "AI-powered risk scoring prioritises hazards by severity and urgency", color: "text-red-400", line: "bg-red-400" },
-                  { step: "03", title: "Control", desc: "Manager-guided interventions and support pathways activated", color: "text-violet-400", line: "bg-violet-400" },
-                  { step: "04", title: "Record", desc: "Every action timestamped and stored as compliance evidence", color: "text-emerald-400", line: "bg-emerald-400" },
-                ].map((item, i) => (
-                  <div key={item.step} className="flex items-start gap-4">
-                    <div className="flex flex-col items-center">
-                      <div className={`w-10 h-10 rounded-full border-2 border-current ${item.color} flex items-center justify-center text-sm font-bold`}>
-                        {item.step}
-                      </div>
-                      {i < 3 && <div className={`w-0.5 h-6 ${item.line} opacity-30 mt-1`} />}
-                    </div>
-                    <div className="pt-1.5">
-                      <h4 className={`text-sm font-bold ${item.color} mb-1`}>{item.title}</h4>
-                      <p className="text-xs text-white/45 leading-relaxed">{item.desc}</p>
-                    </div>
-                  </div>
-                ))}
+                  { step: "01", title: "Identify", desc: "Pulse surveys detect hazards", color: "border-amber-400", bg: "bg-amber-400/10", text: "text-amber-400", angle: 270 },
+                  { step: "02", title: "Assess", desc: "AI risk scoring prioritises", color: "border-red-400", bg: "bg-red-400/10", text: "text-red-400", angle: 0 },
+                  { step: "03", title: "Control", desc: "Interventions activated", color: "border-violet-400", bg: "bg-violet-400/10", text: "text-violet-400", angle: 90 },
+                  { step: "04", title: "Record", desc: "Compliance evidence stored", color: "border-emerald-400", bg: "bg-emerald-400/10", text: "text-emerald-400", angle: 180 },
+                ].map((item, i) => {
+                  const r = 130;
+                  const rad = (item.angle * Math.PI) / 180;
+                  const cx = 50 + (r / 170) * 50 * Math.cos(rad);
+                  const cy = 50 + (r / 170) * 50 * Math.sin(rad);
+                  return (
+                    <motion.div
+                      key={item.step}
+                      className="absolute"
+                      style={{
+                        left: `${cx}%`,
+                        top: `${cy}%`,
+                        transform: "translate(-50%, -50%)",
+                      }}
+                      initial={{ opacity: 0, scale: 0 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.3 + i * 0.2, type: "spring", stiffness: 200 }}
+                    >
+                      <motion.div
+                        whileHover={{ scale: 1.15 }}
+                        className={`group relative w-[72px] h-[72px] md:w-[80px] md:h-[80px] rounded-full ${item.bg} border-2 ${item.color} flex flex-col items-center justify-center cursor-default backdrop-blur-sm`}
+                      >
+                        <span className={`text-[10px] font-bold ${item.text}`}>{item.step}</span>
+                        <span className={`text-[10px] font-bold ${item.text}`}>{item.title}</span>
+                        <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+                          <div className="bg-black/90 border border-white/10 rounded-lg px-3 py-1.5 whitespace-nowrap">
+                            <p className="text-[9px] text-white/70">{item.desc}</p>
+                          </div>
+                        </div>
+                      </motion.div>
+                    </motion.div>
+                  );
+                })}
               </div>
             </motion.div>
           </div>
