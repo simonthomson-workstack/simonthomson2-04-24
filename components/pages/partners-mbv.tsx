@@ -467,7 +467,7 @@ export default function PartnersMBV() {
               initial="hidden"
               animate="visible"
               variants={stagger}
-              className="text-center lg:text-left"
+              className="text-center"
             >
               <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-full px-5 py-2 mb-8">
                 <Shield className="h-4 w-4 text-amber-400" />
@@ -479,15 +479,15 @@ export default function PartnersMBV() {
                 <span className="bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-400 bg-clip-text text-transparent">Who Build Our State</span>
               </motion.h1>
 
-              <motion.p variants={fadeUp} className="text-lg md:text-xl text-white/50 max-w-2xl mb-6 leading-relaxed">
+              <motion.p variants={fadeUp} className="text-lg md:text-xl text-white/50 max-w-2xl mx-auto mb-6 leading-relaxed">
                 Extending physical safety to individual wellbeing — body and mind. Everperform surfaces early warning signals for the people who need support, before it's too late.
               </motion.p>
 
-              <motion.p variants={fadeUp} className="text-sm text-white/30 max-w-xl mb-10">
+              <motion.p variants={fadeUp} className="text-sm text-white/30 max-w-xl mx-auto mb-10">
                 A partnership proposal for Master Builders Victoria to deploy workforce intelligence technology across the Victorian construction sector.
               </motion.p>
 
-              <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center lg:justify-start justify-center gap-4">
+              <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Button
                   size="lg"
                   className="gap-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 border-0 text-white px-8 py-6 text-base"
