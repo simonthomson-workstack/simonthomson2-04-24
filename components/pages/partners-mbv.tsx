@@ -1311,42 +1311,22 @@ export default function PartnersMBV() {
         </div>
       </section>
 
-      <section id="platform" className="relative py-20 md:py-28 border-t border-white/[0.06]" data-testid="section-platform">
-        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
+      <section id="platform" className="relative py-16 md:py-20 border-t border-white/[0.06]" data-testid="section-platform">
+        <div className="relative max-w-[900px] mx-auto px-6 md:px-12">
           <motion.div
-            initial="hidden"
-            whileInView="visible"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            variants={stagger}
-            className="max-w-3xl mx-auto text-center mb-12"
+            transition={{ duration: 0.6 }}
+            className="bg-white/[0.03] border border-cyan-500/10 rounded-2xl p-8 md:p-10 text-center"
           >
-            <motion.p variants={fadeUp} className="text-xs font-bold tracking-[0.15em] uppercase text-cyan-400 mb-3">Trust & Security</motion.p>
-            <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-5">
-              Enterprise-Grade.{" "}
-              <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">Australian Sovereign.</span>
-            </motion.h2>
-            <motion.p variants={fadeUp} className="text-base text-white/50">
-              Worker data stays in Australia, protected by the highest global security standards. Privacy-first architecture with full individual consent controls.
-            </motion.p>
-          </motion.div>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4"
-          >
-            {certifications.map((cert) => {
-              const Icon = cert.icon;
-              return (
-                <motion.div key={cert.title} variants={fadeUp} className="bg-white/[0.04] border border-white/[0.08] rounded-xl p-4 text-center">
-                  <Icon className="h-6 w-6 text-cyan-400 mx-auto mb-2" />
-                  <p className="text-xs font-bold text-white mb-0.5">{cert.title}</p>
-                  <p className="text-[10px] text-white/35">{cert.desc}</p>
-                </motion.div>
-              );
-            })}
+            <div className="flex items-center justify-center gap-3 mb-5">
+              <ShieldCheck className="h-6 w-6 text-cyan-400" />
+              <p className="text-xs font-bold tracking-[0.15em] uppercase text-cyan-400">WorkSafe Aligned &middot; Australian Sovereign</p>
+            </div>
+            <p className="text-sm md:text-base text-white/55 leading-relaxed max-w-2xl mx-auto">
+              Everperform is fully aligned with WorkSafe Victoria's psychosocial safety framework. All workforce data is hosted on sovereign Australian infrastructure — never offshore. The platform is built with privacy-first architecture, enterprise-grade encryption, full individual consent controls, and maintains ISO 27001, SOC 2 Type II, and ISO 9001 certifications. Private. Secure. Compliant.
+            </p>
           </motion.div>
         </div>
       </section>
