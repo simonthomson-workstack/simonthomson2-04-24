@@ -2,14 +2,14 @@ import { Metadata } from "next";
 import PsychosocialHub from "@/components/pages/psychosocial-safety/hub";
 
 export const metadata: Metadata = {
-  title: "Psychosocial Safety Centre | Resources | Everperform",
+  title: "Psychosocial Safety Hub",
   description:
-    "Comprehensive resource centre on psychosocial safety in the workplace. Explore regulatory guidance, stakeholder guides, and practical tools for managing psychosocial hazards.",
+    "All the tools you need to ensure your people are safe, and your organisation is compliant with new Psychosocial Safety Hazard regulations.",
   alternates: { canonical: "https://everperform.com/resources/psychosocial-safety" },
   openGraph: {
-    title: "Psychosocial Safety Centre | Everperform",
+    title: "Psychosocial Safety Hub | Everperform",
     description:
-      "Your complete guide to understanding and managing psychosocial hazards in the workplace. Regulatory guidance, stakeholder tools, and the Everperform advantage.",
+      "All the tools you need to ensure your people are safe, and your organisation is compliant with new Psychosocial Safety Hazard regulations.",
   },
 };
 

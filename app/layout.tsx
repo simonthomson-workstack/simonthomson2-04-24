@@ -37,11 +37,11 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://everperform.com"),
   title: {
-    default: "Everperform | AI Workforce Intelligence",
+    default: "Everperform | AI-Powered Performance, Wellbeing & Compliance Platform",
     template: "%s | Everperform",
   },
   description:
-    "Unite performance, wellbeing and compliance data into one AI platform. Build trust and drive productivity.",
+    "Everperform unites performance, wellbeing, and compliance data into one AI-driven platform. Create the best signals to improve organisational trust.",
   keywords: [
     "performance intelligence",
     "wellbeing analytics",
@@ -55,17 +55,17 @@ export const metadata: Metadata = {
   authors: [{ name: "Everperform" }],
   openGraph: {
     type: "website",
-    title: "Everperform | AI Workforce Intelligence",
+    title: "Everperform | AI-Powered Performance, Wellbeing & Compliance Platform",
     description:
-      "The AI platform uniting Performance, Wellbeing and Compliance. Transform complex human data into adaptive, actionable intelligence.",
+      "Everperform unites performance, wellbeing, and compliance data into one AI-driven platform. Create the best signals to improve organisational trust.",
     siteName: "Everperform",
     locale: "en_AU",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Everperform | AI Workforce Intelligence",
+    title: "Everperform | AI-Powered Performance, Wellbeing & Compliance Platform",
     description:
-      "AI-driven platform connecting wellbeing, performance and compliance data to guide every team, every day.",
+      "Everperform unites performance, wellbeing, and compliance data into one AI-driven platform. Create the best signals to improve organisational trust.",
   },
   icons: {
     icon: "/favicon.png",
@@ -95,6 +95,45 @@ const organizationSchema = {
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web-based",
   },
+};
+
+const siteNavigationSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  itemListElement: [
+    {
+      "@type": "SiteNavigationElement",
+      position: 1,
+      name: "Performance Intelligence",
+      description:
+        "Where wellbeing and productivity data unite to enable safe and sustainable human performance.",
+      url: "https://everperform.com/performance-intelligence",
+    },
+    {
+      "@type": "SiteNavigationElement",
+      position: 2,
+      name: "Psychosocial Safety Hub",
+      description:
+        "All the tools you need to ensure your people are safe, and your organisation is compliant with new Psychosocial Safety Hazard regulations.",
+      url: "https://everperform.com/resources/psychosocial-safety",
+    },
+    {
+      "@type": "SiteNavigationElement",
+      position: 3,
+      name: "Your Industry Solution",
+      description:
+        "Overview of how Everperform enables performance, wellbeing and compliance in: Legal, Accounting, Health Care, Education, Aged Care, Engineering, Construction.",
+      url: "https://everperform.com/industries",
+    },
+    {
+      "@type": "SiteNavigationElement",
+      position: 4,
+      name: "Get in Touch with the Everperform Team",
+      description:
+        "Our expert helpful team can help you understand how Everperform can enable High Performance Culture, through wellbeing-led performance, safety and compliance.",
+      url: "https://everperform.com/demo",
+    },
+  ],
 };
 
 const softwareSchema = {
@@ -153,6 +192,12 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(softwareSchema),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(siteNavigationSchema),
           }}
         />
 
