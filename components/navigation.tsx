@@ -159,6 +159,12 @@ const resourcesItems = [
     icon: AlertTriangle,
   },
   {
+    title: "Workforce Insights",
+    href: "/workforce-insights",
+    description: "Workforce insights and industry data powered by AI",
+    icon: TrendingUp,
+  },
+  {
     title: "Industry Benchmarks",
     href: "/industry-benchmarks",
     description: "Australian workforce statistics and analytics",
