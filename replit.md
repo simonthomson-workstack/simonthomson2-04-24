@@ -67,6 +67,7 @@ Preferred communication style: Simple, everyday language.
   - Component: `components/pages/partners-cnx2-hpp.tsx`
 - **Master Builders Victoria Partnership**: Hidden partnership proposal page for MBV × Everperform workforce intelligence:
   - `/partners/masterbuilders-vic/` — Premium dark landing page (noindex)
+  - `/partners/masterbuilders-vic-pdf/` — Presentation deck version with A4 landscape print layout, Presentation/Create PDF/Edit in Canva toolbar, 12-slide format using SlidePlayer. Component: `components/pages/partners-mbv-deck.tsx`, slide data: `data/slides-mbv-deck.ts`
   - Theme: "Protecting the People Who Build Our State" — extending physical safety to psychological wellbeing
   - Sections: Industry crisis stats, MBV strategic priorities, solution overview (SMS-first, early warning, system of record), construction-specific features, three-tier reporting architecture, 12-month pilot timeline (20 businesses, ~300 workers), compliance loop, certifications, strategic scale value, lead capture form
   - Lead API: `/api/mbv-lead` → simon.thomson@everperform.com (BCC matt.vondermuhll@everperform.com)
