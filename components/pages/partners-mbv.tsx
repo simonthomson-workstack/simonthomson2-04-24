@@ -808,7 +808,7 @@ export default function PartnersMBV() {
               </div>
               <ul className="space-y-3">
                 {[
-                  "No app download required — works on any phone",
+                  "No app download required — works with any web-enabled phone",
                   "30-second pulse surveys via text message",
                   "Reaches workers on site, in transit, or on break",
                   "Proven scalable to 300+ respondents across multiple businesses",
