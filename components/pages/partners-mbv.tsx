@@ -812,7 +812,7 @@ export default function PartnersMBV() {
                   "30-second pulse surveys via text message",
                   "Reaches workers on site, in transit, or on break",
                   "Proven scalable to 300+ respondents across multiple businesses",
-                  "Response rates 3× higher than email-based surveys",
+                  "Response rates via SMS higher for blue collar workforce",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2">
                     <CheckCircle className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
