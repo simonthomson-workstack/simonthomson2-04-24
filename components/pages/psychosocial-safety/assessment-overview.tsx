@@ -289,7 +289,7 @@ export default function AssessmentOverview() {
             <div>
               <h3 className="font-semibold mb-1">The Australian Context</h3>
               <p className="text-sm text-muted-foreground">
-                With the retirement of People at Work in 2024, Australian organisations have lost their primary
+                With the retirement of People at Work in 2026, Australian organisations have lost their primary
                 free assessment tool just as regulators are increasing enforcement. Safe Work Australia, WorkSafe Victoria,
                 Comcare, and state regulators now expect organisations to identify, assess, and control all 17 psychosocial
                 hazards as defined by the Comcare 2024 Code of Practice — yet no single traditional survey covers them all.
