@@ -1325,7 +1325,7 @@ export default function PartnersMBV() {
               <p className="text-xs font-bold tracking-[0.15em] uppercase text-cyan-400">WorkSafe Aligned &middot; Australian Sovereign</p>
             </div>
             <p className="text-sm md:text-base text-white/55 leading-relaxed max-w-2xl mx-auto">
-              Everperform is fully aligned with WorkSafe Victoria's psychosocial safety framework. All workforce data is hosted on sovereign Australian infrastructure — never offshore. The platform is built with privacy-first architecture, enterprise-grade encryption, full individual consent controls, and maintains ISO 27001, SOC 2 Type II, and ISO 9001 certifications. Private. Secure. Compliant.
+              Everperform is fully aligned with WorkSafe Victoria's psychosocial safety framework. All workforce data is hosted on sovereign Australian infrastructure — never offshore. The platform is built with privacy-first architecture, enterprise-grade encryption, and full individual consent controls. Private. Secure. Compliant.
             </p>
           </motion.div>
         </div>
