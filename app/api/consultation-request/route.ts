@@ -43,6 +43,7 @@ export async function POST(request: NextRequest) {
         { name: "firstname", value: data.firstName },
         { name: "lastname", value: data.lastName },
         { name: "email", value: data.email },
+        { name: "company", value: data.organisation },
         { name: "jobtitle", value: data.role },
         { name: "focus_area", value: data.focusArea },
         { name: "message", value: data.message || "" },
