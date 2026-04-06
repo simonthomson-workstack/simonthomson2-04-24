@@ -35,21 +35,19 @@ export async function POST(request: NextRequest) {
     timestamps.push(now);
     consultationRateLimit.set(ip, timestamps);
 
-    const portalId = process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID;
-    const formGuid = process.env.NEXT_PUBLIC_HUBSPOT_FORM_GUID;
+    const portalId = "4294602";
+    const formGuid = "707b55e5-55c3-4e73-b862-4baef3588435";
 
-    if (portalId && formGuid) {
+    {
       const hubspotFields = [
         { name: "firstname", value: data.firstName },
         { name: "lastname", value: data.lastName },
         { name: "email", value: data.email },
-        { name: "company", value: data.organisation },
-        { name: "jobtitle", value: data.role },
-        { name: "message", value: `[${data.focusArea}] ${data.message || ""}`.trim() },
-        { name: "enquiry_type", value: "partner_enquiry" },
+        { name: "focus_area", value: data.focusArea },
+        { name: "message", value: data.message || "" },
       ];
 
-      const hubspotUrl = `https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${formGuid}`;
+      const hubspotUrl = `https://api-ap1.hsforms.com/submissions/v3/integration/submit/${portalId}/${formGuid}`;
 
       try {
         const hsRes = await fetch(hubspotUrl, {
