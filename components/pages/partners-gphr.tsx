@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 const logoIcon = "/assets/image_1770743595788.png";
 const gphrLogo = "/assets/GPHR_Logo_TRANS_1773713557498.png";
@@ -98,51 +98,32 @@ const outcomeTiles = [
 
 export default function PartnersGPHR() {
   const [engineTab, setEngineTab] = useState<"assessment" | "platform">("assessment");
-  const [consultForm, setConsultForm] = useState({
-    firstName: "",
-    lastName: "",
-    organisation: "",
-    role: "",
-    email: "",
-    focusArea: "",
-    message: "",
-  });
-  const [consultSubmitting, setConsultSubmitting] = useState(false);
-  const [consultSubmitted, setConsultSubmitted] = useState(false);
-  const [consultError, setConsultError] = useState("");
+  const hubspotFormRef = useRef<HTMLDivElement>(null);
 
-  const consultFormValid =
-    consultForm.firstName.trim() !== "" &&
-    consultForm.lastName.trim() !== "" &&
-    consultForm.organisation.trim() !== "" &&
-    consultForm.role.trim() !== "" &&
-    consultForm.email.trim() !== "" &&
-    consultForm.email.includes("@") &&
-    consultForm.focusArea !== "";
+  useEffect(() => {
+    const container = hubspotFormRef.current;
+    if (!container) return;
 
-  const handleConsultSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!consultFormValid || consultSubmitting) return;
-    setConsultSubmitting(true);
-    setConsultError("");
-    try {
-      const res = await fetch("/api/consultation-request", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...consultForm, source: "GPHR Partner Page" }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        setConsultSubmitted(true);
-      } else {
-        setConsultError(data.error || "Something went wrong. Please try again.");
-      }
-    } catch {
-      setConsultError("Network error. Please try again.");
-    } finally {
-      setConsultSubmitting(false);
+    const existingScript = document.querySelector('script[src="https://js-ap1.hsforms.net/forms/embed/4294602.js"]');
+    if (!existingScript) {
+      const script = document.createElement("script");
+      script.src = "https://js-ap1.hsforms.net/forms/embed/4294602.js";
+      script.defer = true;
+      document.head.appendChild(script);
     }
-  };
+
+    const frame = document.createElement("div");
+    frame.className = "hs-form-frame";
+    frame.setAttribute("data-region", "ap1");
+    frame.setAttribute("data-form-id", "707b55e5-55c3-4e73-b862-4baef3588435");
+    frame.setAttribute("data-portal-id", "4294602");
+    container.innerHTML = "";
+    container.appendChild(frame);
+
+    return () => {
+      container.innerHTML = "";
+    };
+  }, []);
 
   return (
     <div className="min-h-screen bg-white font-sans antialiased">
@@ -799,67 +780,11 @@ export default function PartnersGPHR() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="bg-gray-50 border border-gray-200 rounded-3xl p-9 flex flex-col gap-3.5"
+            className="bg-gray-50 border border-gray-200 rounded-3xl p-9"
           >
-            {consultSubmitted ? (
-              <div className="text-center py-8" data-testid="consult-success">
-                <div className="w-14 h-14 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-7 h-7 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-                </div>
-                <p className="text-lg font-bold text-gray-950 mb-2">Thank you!</p>
-                <p className="text-sm text-gray-500">We've received your request. Wendy will respond within one business day.</p>
-              </div>
-            ) : (
-              <form onSubmit={handleConsultSubmit} className="flex flex-col gap-3.5">
-                <p className="text-lg font-bold text-gray-950 tracking-tight">Request a consultation</p>
-                <p className="text-sm text-gray-500 mb-2">No commitment. Wendy will respond within one business day.</p>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-[11px] font-semibold text-gray-500 tracking-tight">First name <span className="text-red-500">*</span></label>
-                    <input type="text" placeholder="Jane" required value={consultForm.firstName} onChange={(e) => setConsultForm({ ...consultForm, firstName: e.target.value })} className="bg-white border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm text-gray-900 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-600/10 transition-all" data-testid="input-firstname" />
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-[11px] font-semibold text-gray-500 tracking-tight">Last name <span className="text-red-500">*</span></label>
-                    <input type="text" placeholder="Smith" required value={consultForm.lastName} onChange={(e) => setConsultForm({ ...consultForm, lastName: e.target.value })} className="bg-white border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm text-gray-900 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-600/10 transition-all" data-testid="input-lastname" />
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-[11px] font-semibold text-gray-500 tracking-tight">Organisation <span className="text-red-500">*</span></label>
-                    <input type="text" placeholder="Company name" required value={consultForm.organisation} onChange={(e) => setConsultForm({ ...consultForm, organisation: e.target.value })} className="bg-white border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm text-gray-900 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-600/10 transition-all" data-testid="input-organisation" />
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-[11px] font-semibold text-gray-500 tracking-tight">Your role <span className="text-red-500">*</span></label>
-                    <input type="text" placeholder="e.g. Head of HR" required value={consultForm.role} onChange={(e) => setConsultForm({ ...consultForm, role: e.target.value })} className="bg-white border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm text-gray-900 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-600/10 transition-all" data-testid="input-role" />
-                  </div>
-                </div>
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-[11px] font-semibold text-gray-500 tracking-tight">Work email <span className="text-red-500">*</span></label>
-                  <input type="email" placeholder="jane@organisation.com.au" required value={consultForm.email} onChange={(e) => setConsultForm({ ...consultForm, email: e.target.value })} className="bg-white border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm text-gray-900 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-600/10 transition-all" data-testid="input-email" />
-                </div>
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-[11px] font-semibold text-gray-500 tracking-tight">What are you looking to address? <span className="text-red-500">*</span></label>
-                  <select required value={consultForm.focusArea} onChange={(e) => setConsultForm({ ...consultForm, focusArea: e.target.value })} className="bg-white border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm text-gray-900 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-600/10 transition-all appearance-none" data-testid="select-focus">
-                    <option value="" disabled>Select a focus area</option>
-                    <option value="Psychosocial Safety & WHS Compliance">Psychosocial Safety & WHS Compliance</option>
-                    <option value="Employee Wellbeing & Engagement">Employee Wellbeing & Engagement</option>
-                    <option value="Manager Capability Development">Manager Capability Development</option>
-                    <option value="Retention & Talent Strategy">Retention & Talent Strategy</option>
-                    <option value="Not sure — need a consultation first">Not sure — need a consultation first</option>
-                  </select>
-                </div>
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-[11px] font-semibold text-gray-500 tracking-tight">Anything else? (optional)</label>
-                  <textarea rows={3} placeholder="Briefly describe your situation..." value={consultForm.message} onChange={(e) => setConsultForm({ ...consultForm, message: e.target.value })} className="bg-white border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm text-gray-900 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-600/10 transition-all resize-y" data-testid="textarea-message" />
-                </div>
-                {consultError && (
-                  <p className="text-sm text-red-600" data-testid="text-consult-error">{consultError}</p>
-                )}
-                <button type="submit" disabled={!consultFormValid || consultSubmitting} className={`self-start px-7 py-3 rounded-full text-sm font-semibold transition-colors ${consultFormValid && !consultSubmitting ? "bg-green-600 text-white hover:bg-green-800 cursor-pointer" : "bg-gray-300 text-gray-500 cursor-not-allowed"}`} data-testid="button-submit">
-                  {consultSubmitting ? "Sending..." : "Request a Consultation →"}
-                </button>
-              </form>
-            )}
+            <p className="text-lg font-bold text-gray-950 tracking-tight mb-1">Request a Consultation</p>
+            <p className="text-sm text-gray-500 mb-5">No commitment. Wendy will respond within one business day.</p>
+            <div ref={hubspotFormRef} data-testid="hubspot-form-container" className="min-h-[300px]" />
           </motion.div>
         </div>
       </section>
