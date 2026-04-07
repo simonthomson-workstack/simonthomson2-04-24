@@ -65,6 +65,13 @@ Preferred communication style: Simple, everyday language.
   - Features: Philosophy section ("On the field. Off the field. What gets measured gets done."), Body+Mind cards, 6-month pilot timeline, investment calculator, personal health portal mockup, competitive comparison, certifications, contact section
   - Logos: CNX2 (`/assets/cnx2-logo.png`), Eveda blue+white (`/assets/eveda-logo-blue-white.png`)
   - Component: `components/pages/partners-cnx2-hpp.tsx`
+- **Eveda × Everperform HPP (Generic)**: Generic High Performance Professionals partnership page (no partner branding):
+  - `/partners/eveda-x-everperform/` — Premium dark landing page (noindex, hidden)
+  - Generic version of CNX2 HPP page — all CNX2/Lachlan references removed
+  - For partners to present about the Eveda HubX × Everperform HPP program for those who strive in business, sport, and life
+  - Features: Body+Mind cards, 6-month pilot timeline, investment calculator, personal health portal mockup, competitive comparison, certifications, lead capture form
+  - Lead API: `/api/eveda-hpp-lead` → simon.thomson@everperform.com (BCC matt.vondermuhll@everperform.com)
+  - Component: `components/pages/partners-eveda-hpp.tsx`
 - **Master Builders Victoria Partnership**: Hidden partnership proposal page for MBV × Everperform workforce intelligence:
   - `/partners/masterbuilders-vic/` — Premium dark landing page (noindex)
   - Theme: "Protecting the People Who Build Our State" — extending physical safety to psychological wellbeing
