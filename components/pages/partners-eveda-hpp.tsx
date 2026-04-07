@@ -185,7 +185,7 @@ function PricingCalculator() {
       <div className="absolute -top-20 -left-20 w-80 h-80 bg-violet-600/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-20 -right-20 w-60 h-60 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="relative bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-3xl p-8 md:p-10">
+      <div className="relative bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl md:rounded-3xl p-5 md:p-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
             <p className="text-xs font-bold tracking-[0.15em] uppercase text-cyan-400 mb-2" data-testid="text-calculator-label">Co-Design Your Program</p>
@@ -251,37 +251,39 @@ function PricingCalculator() {
                   <div
                     role="button"
                     tabIndex={0}
-                    className="flex items-center gap-4 p-4 cursor-pointer w-full text-left"
+                    className="flex flex-col gap-3 p-4 cursor-pointer w-full text-left md:flex-row md:items-center md:gap-4"
                     onClick={() => setExpanded(expanded === item.id ? null : item.id)}
                     onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setExpanded(expanded === item.id ? null : item.id); } }}
                     data-testid={`button-expand-${item.id}`}
                   >
-                    <button
-                      type="button"
-                      onClick={(e) => { e.stopPropagation(); if (item.optional) toggleItem(item.id); }}
-                      className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-all ${
-                        item.included
-                          ? "bg-cyan-500 border-cyan-400 text-white"
-                          : "border-white/20 bg-transparent"
-                      } ${!item.optional ? "cursor-default" : "cursor-pointer"}`}
-                      data-testid={`toggle-${item.id}`}
-                      aria-label={`${item.optional ? "Toggle" : ""} ${item.name}`}
-                    >
-                      {item.included && <CheckCircle className="h-3.5 w-3.5" />}
-                    </button>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold text-white">{item.name}</span>
-                        {!item.optional && (
-                          <span className="text-[9px] font-bold tracking-wider uppercase bg-violet-500/20 text-violet-300 px-1.5 py-0.5 rounded">Required</span>
-                        )}
-                        {item.id === "everperform-performance" && (
-                          <span className="text-[9px] font-bold tracking-wider uppercase bg-teal-500/20 text-teal-300 px-1.5 py-0.5 rounded">Recommended</span>
-                        )}
+                    <div className="flex items-start gap-3 md:flex-1 md:min-w-0 md:items-center">
+                      <button
+                        type="button"
+                        onClick={(e) => { e.stopPropagation(); if (item.optional) toggleItem(item.id); }}
+                        className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 mt-0.5 md:mt-0 transition-all ${
+                          item.included
+                            ? "bg-cyan-500 border-cyan-400 text-white"
+                            : "border-white/20 bg-transparent"
+                        } ${!item.optional ? "cursor-default" : "cursor-pointer"}`}
+                        data-testid={`toggle-${item.id}`}
+                        aria-label={`${item.optional ? "Toggle" : ""} ${item.name}`}
+                      >
+                        {item.included && <CheckCircle className="h-3.5 w-3.5" />}
+                      </button>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-sm font-semibold text-white">{item.name}</span>
+                          {!item.optional && (
+                            <span className="text-[9px] font-bold tracking-wider uppercase bg-violet-500/20 text-violet-300 px-1.5 py-0.5 rounded">Required</span>
+                          )}
+                          {item.id === "everperform-performance" && (
+                            <span className="text-[9px] font-bold tracking-wider uppercase bg-teal-500/20 text-teal-300 px-1.5 py-0.5 rounded">Recommended</span>
+                          )}
+                        </div>
+                        <p className="text-xs text-white/40 mt-0.5 line-clamp-2 md:line-clamp-none">{item.description}</p>
                       </div>
-                      <p className="text-xs text-white/40 mt-0.5">{item.description}</p>
                     </div>
-                    <div className="flex items-center gap-3 shrink-0">
+                    <div className="flex items-center justify-between gap-3 pl-8 md:pl-0 md:shrink-0">
                       <div className="flex items-center gap-1.5 bg-white/[0.04] rounded-lg border border-white/[0.08] px-2 py-1">
                         <button
                           type="button"
@@ -301,7 +303,7 @@ function PricingCalculator() {
                           <Plus className="h-3 w-3" />
                         </button>
                       </div>
-                      <div className="text-right min-w-[7.5rem] flex items-baseline justify-end whitespace-nowrap">
+                      <div className="text-right flex items-baseline justify-end whitespace-nowrap">
                         {item.price > 0 ? (
                           <>
                             <span className="text-lg font-bold text-white">${item.price}</span>
@@ -311,9 +313,9 @@ function PricingCalculator() {
                           <span className="text-xs text-white/40 italic">Price on request</span>
                         )}
                       </div>
-                    </div>
-                    <div className="shrink-0 text-white/30">
-                      {expanded === item.id ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                      <div className="shrink-0 text-white/30">
+                        {expanded === item.id ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                      </div>
                     </div>
                   </div>
                   <AnimatePresence>
@@ -771,11 +773,13 @@ export default function PartnersEvedaHPP() {
             <div className="w-px h-8 bg-white/15" />
             <img src={everperformLogo} alt="Everperform" className="h-5 md:h-6 w-auto" data-testid="img-ep-logo-nav" />
           </div>
-          <div className="hidden md:flex items-center gap-6">
-            <button onClick={() => scrollToSection("philosophy")} className="text-xs font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-philosophy">Philosophy</button>
-            <button onClick={() => scrollToSection("program")} className="text-xs font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-program">Program</button>
-            <button onClick={() => scrollToSection("calculator")} className="text-xs font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-investment">Investment</button>
-            <button onClick={() => scrollToSection("portal")} className="text-xs font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-portal">Portal</button>
+          <div className="flex items-center gap-4 md:gap-6">
+            <div className="hidden md:flex items-center gap-6">
+              <button onClick={() => scrollToSection("philosophy")} className="text-xs font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-philosophy">Philosophy</button>
+              <button onClick={() => scrollToSection("program")} className="text-xs font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-program">Program</button>
+              <button onClick={() => scrollToSection("calculator")} className="text-xs font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-investment">Investment</button>
+              <button onClick={() => scrollToSection("portal")} className="text-xs font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-portal">Portal</button>
+            </div>
             <Button
               size="sm"
               className="gap-1.5 bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 border-0"
@@ -941,7 +945,7 @@ export default function PartnersEvedaHPP() {
 
       <section className="border-y border-white/[0.06] bg-white/[0.02]" data-testid="section-hpp-stats">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 py-8">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 md:gap-8">
             {valueStats.map((stat, i) => (
               <motion.div
                 key={stat.label}
@@ -1005,20 +1009,20 @@ export default function PartnersEvedaHPP() {
                       <p className="text-xs text-cyan-400">Powered by Eveda HubX</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-4 text-[11px]">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px]">
                     <span className="flex items-center gap-1.5 text-cyan-300/80"><span className="text-lg font-bold text-cyan-400">300+</span> Parameters</span>
-                    <span className="text-white/20">|</span>
+                    <span className="text-white/20 hidden sm:inline">|</span>
                     <span className="flex items-center gap-1.5 text-cyan-300/80"><span className="text-lg font-bold text-cyan-400">15</span> Minutes</span>
-                    <span className="text-white/20">|</span>
+                    <span className="text-white/20 hidden sm:inline">|</span>
                     <span className="flex items-center gap-1.5 text-cyan-300/80"><span className="text-lg font-bold text-cyan-400">5.6</span> kg</span>
                   </div>
                 </div>
               </div>
-              <div className="p-8 pt-6 relative flex flex-col flex-1">
-                <p className="text-sm text-white/50 leading-relaxed mb-5 pr-24 min-h-[4.5rem]">
+              <div className="p-6 md:p-8 pt-5 md:pt-6 relative flex flex-col flex-1">
+                <p className="text-sm text-white/50 leading-relaxed mb-5 pr-0 md:pr-24 min-h-0 md:min-h-[4.5rem]">
                   Clinical-grade diagnostics from a portable device. Six organ systems analysed from only 5 drops of blood and 1 urine sample.
                 </p>
-                <div className="grid grid-cols-[auto_auto] gap-x-8 gap-y-2 w-fit">
+                <div className="grid grid-cols-1 sm:grid-cols-[auto_auto] gap-x-8 gap-y-2 w-fit">
                   {[
                     "Body Composition  (BMI)",
                     "Cardiovascular Health",
@@ -1033,7 +1037,7 @@ export default function PartnersEvedaHPP() {
                     </div>
                   ))}
                 </div>
-                <img src={evedaLogo} alt="Eveda" className="absolute bottom-6 right-8 h-10 w-auto object-contain opacity-80 z-10" />
+                <img src={evedaLogo} alt="Eveda" className="hidden md:block absolute bottom-6 right-8 h-10 w-auto object-contain opacity-80 z-10" />
               </div>
             </motion.div>
 
@@ -1059,21 +1063,21 @@ export default function PartnersEvedaHPP() {
                       <p className="text-xs text-violet-400">Powered by Everperform</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-4 text-[11px]">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px]">
                     <span className="flex items-center gap-1.5 text-violet-300/80"><span className="text-lg font-bold text-violet-400">8</span> Dimensions</span>
-                    <span className="text-white/20">|</span>
+                    <span className="text-white/20 hidden sm:inline">|</span>
                     <span className="flex items-center gap-1.5 text-violet-300/80"><span className="text-lg font-bold text-violet-400">AI</span> Driven</span>
-                    <span className="text-white/20">|</span>
+                    <span className="text-white/20 hidden sm:inline">|</span>
                     <span className="flex items-center gap-1.5 text-violet-300/80"><span className="text-lg font-bold text-violet-400">Named</span> Insights</span>
                   </div>
                 </div>
                 <MiniMacbookDashboard />
               </div>
-              <div className="p-8 pt-6 relative flex flex-col flex-1">
-                <p className="text-sm text-white/50 leading-relaxed mb-5 pr-24 min-h-[4.5rem]">
+              <div className="p-6 md:p-8 pt-5 md:pt-6 relative flex flex-col flex-1">
+                <p className="text-sm text-white/50 leading-relaxed mb-5 pr-0 md:pr-24 min-h-0 md:min-h-[4.5rem]">
                   AI-driven performance intelligence measuring wellbeing, engagement, resilience, and early warning signals — with named, individual-level insights.
                 </p>
-                <div className="grid grid-cols-[auto_auto] gap-x-8 gap-y-2 w-fit">
+                <div className="grid grid-cols-1 sm:grid-cols-[auto_auto] gap-x-8 gap-y-2 w-fit">
                   {[
                     "Wellbeing Scoring",
                     "Resilience Tracking",
@@ -1088,7 +1092,7 @@ export default function PartnersEvedaHPP() {
                     </div>
                   ))}
                 </div>
-                <img src={everperformLogo} alt="Everperform" className="absolute bottom-6 right-8 h-7 w-auto object-contain opacity-80 z-10" />
+                <img src={everperformLogo} alt="Everperform" className="hidden md:block absolute bottom-6 right-8 h-7 w-auto object-contain opacity-80 z-10" />
               </div>
             </motion.div>
           </div>
@@ -1455,8 +1459,8 @@ export default function PartnersEvedaHPP() {
             viewport={{ once: true }}
             className="mt-12 bg-white/[0.03] border border-white/[0.08] rounded-2xl p-8"
           >
-            <h3 className="text-lg font-bold text-white mb-4">Strategic Reporting for Your Organisation</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <h3 className="text-base md:text-lg font-bold text-white mb-4">Strategic Reporting for Your Organisation</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 md:gap-6">
               {[
                 { icon: BarChart3, title: "Monthly Community Reports", desc: "Aggregate wellbeing trends, physical health changes, engagement metrics, and participation indicators for your leadership team." },
                 { icon: Sparkles, title: "Early Warning Signals", desc: "Immediate notification when any member experiences significant decline in wellness or wellbeing — within the boundaries of their personal privacy settings." },
@@ -1499,7 +1503,7 @@ export default function PartnersEvedaHPP() {
             viewport={{ once: true }}
             className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl overflow-hidden"
           >
-            <div className="grid grid-cols-3 bg-white/[0.04] border-b border-white/[0.08]">
+            <div className="hidden md:grid grid-cols-3 bg-white/[0.04] border-b border-white/[0.08]">
               <div className="p-4 text-sm font-semibold text-white/60">Feature</div>
               <div className="p-4 text-sm font-semibold text-center">
                 <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">Our Solution</span>
@@ -1507,16 +1511,35 @@ export default function PartnersEvedaHPP() {
               <div className="p-4 text-sm font-semibold text-white/40 text-center">Competitors</div>
             </div>
             {competitorComparison.map((row, i) => (
-              <div key={row.feature} className={`grid grid-cols-3 border-b border-white/[0.04] ${i % 2 === 0 ? "" : "bg-white/[0.02]"}`}>
-                <div className="p-4 text-sm text-white/60">{row.feature}</div>
-                <div className="p-4 text-center">
-                  {typeof row.us === "boolean" ? (
-                    <CheckCircle className="h-5 w-5 text-emerald-400 mx-auto" />
-                  ) : (
-                    <span className="text-sm font-semibold text-emerald-400">{row.us}</span>
-                  )}
+              <div key={row.feature} className={`border-b border-white/[0.04] ${i % 2 === 0 ? "" : "bg-white/[0.02]"}`}>
+                <div className="hidden md:grid grid-cols-3">
+                  <div className="p-4 text-sm text-white/60">{row.feature}</div>
+                  <div className="p-4 text-center">
+                    {typeof row.us === "boolean" ? (
+                      <CheckCircle className="h-5 w-5 text-emerald-400 mx-auto" />
+                    ) : (
+                      <span className="text-sm font-semibold text-emerald-400">{row.us}</span>
+                    )}
+                  </div>
+                  <div className="p-4 text-center text-sm text-white/30">{row.them}</div>
                 </div>
-                <div className="p-4 text-center text-sm text-white/30">{row.them}</div>
+                <div className="md:hidden p-4 space-y-2">
+                  <p className="text-sm font-medium text-white/70">{row.feature}</p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] uppercase tracking-wider text-white/30">Us:</span>
+                      {typeof row.us === "boolean" ? (
+                        <CheckCircle className="h-4 w-4 text-emerald-400" />
+                      ) : (
+                        <span className="text-sm font-semibold text-emerald-400">{row.us}</span>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] uppercase tracking-wider text-white/30">Them:</span>
+                      <span className="text-xs text-white/30">{row.them}</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             ))}
           </motion.div>
