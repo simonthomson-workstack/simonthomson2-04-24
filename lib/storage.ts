@@ -92,7 +92,7 @@ export class MemStorage implements IStorage {
     const adminId = randomUUID();
     this.eliAccessCodes.set(adminId, {
       id: adminId,
-      code: "7Farmclose",
+      code: "7Farmclose!",
       label: "Admin",
       isActive: true,
       createdAt: new Date(),
