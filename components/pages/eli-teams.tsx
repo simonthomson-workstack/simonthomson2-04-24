@@ -17,7 +17,6 @@ import {
   Users,
   Building2,
   Activity,
-  Brain,
   Target,
   Shield,
   Heart,
@@ -54,7 +53,6 @@ const eliBrainImg = "/assets/Screenshot_2026-03-03_at_4.04.10_pm_1772514255081.p
 const eliAgentsImg = "/assets/Screenshot_2026-03-03_at_4.16.38_pm_1772515007403.png";
 const eliBrainCircuitImg = "/assets/Screenshot_2026-03-03_at_4.23.56_pm_1772515455284.png";
 const howdenPeopleRiskImg = "/assets/howden_infinity_dark.png";
-const digitalTwinImg = "/assets/Screenshot_2026-03-03_at_3.53.54_pm_1772513639634.png";
 const coachEliPhoneImg = "/assets/IMG_1781_1772523947393.PNG";
 
 const phoneImg1 = "/assets/IMG_1773_1772504316419.PNG";
@@ -118,14 +116,6 @@ const sources = [
     description: "Specialist people risk partner integrating workers' compensation, employee benefits, wellness and safety. Data-driven insights to protect your people and enhance your business.",
     image: howdenPeopleRiskImg,
     url: "https://www.howdengroup.com/au-en/people-risk",
-    customImage: null,
-  },
-  {
-    name: "Rolls Performance Lab",
-    tagline: "Data & AI Performance Lab",
-    description: "World-leading knowledge graph formula connecting data to reveal meaningful patterns that drive actionable change. Every tool has its use — the trick is knowing what the primary use is to ensure accuracy and personalisation.",
-    image: digitalTwinImg,
-    url: "https://www.rollsperformancelab.com/",
     customImage: null,
   },
 ];
@@ -1099,11 +1089,11 @@ function ConvergenceCards() {
 
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-12 items-stretch">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-12 items-stretch max-w-4xl mx-auto">
         {sources.map((source, i) => {
           const isActive = expandedCard === source.name;
-          const iconMap: Record<string, any> = { "EVEDA": Activity, "Howden People Risk": Shield, "Rolls Performance Lab": Layers };
-          const Icon = iconMap[source.name] || Layers;
+          const iconMap: Record<string, any> = { "EVEDA": Activity, "Howden People Risk": Shield };
+          const Icon = iconMap[source.name] || Activity;
           return (
             <div key={source.name} className="flex flex-col items-center">
               <motion.button
@@ -1154,7 +1144,6 @@ function ConvergenceCards() {
 
       <EvedaBrochureContent expanded={expandedCard === "EVEDA"} onToggle={() => toggleCard("EVEDA")} />
       <HowdenBrochureContent expanded={expandedCard === "Howden People Risk"} onToggle={() => toggleCard("Howden People Risk")} />
-      <RollsBrochureContent expanded={expandedCard === "Rolls Performance Lab"} onToggle={() => toggleCard("Rolls Performance Lab")} />
     </>
   );
 }
@@ -1433,85 +1422,6 @@ function HowdenBrochureContent({ expanded, onToggle }: { expanded: boolean; onTo
   );
 }
 
-function RollsBrochureContent({ expanded, onToggle }: { expanded: boolean; onToggle: () => void }) {
-  const capabilities = [
-    { icon: Layers, title: "Knowledge Graph", desc: "World-leading formula connecting disparate data sources to reveal meaningful patterns and drive actionable change" },
-    { icon: Brain, title: "AI & Machine Learning", desc: "Advanced algorithms that learn from performance data to identify trends, predict outcomes, and suggest interventions" },
-    { icon: Settings, title: "Data Architecture", desc: "Purpose-built infrastructure for ingesting, processing and interpreting complex multi-source performance data" },
-    { icon: BarChart3, title: "Analytics Engine", desc: "Real-time dashboards and reporting that translate raw data into clear, actionable performance insights" },
-  ];
-
-  const principles = [
-    "Every tool has its use — the trick is knowing the primary use to ensure accuracy",
-    "Configuration is absolutely critical to data interpretation",
-    "Personalisation at scale requires understanding context, not just numbers",
-    "The difference between first and second is in the quality of interpretation",
-    "Data without architecture is noise — architecture without data is theory",
-  ];
-
-  return (
-    <div>
-      <AnimatePresence>
-        {expanded && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.5, ease: "easeInOut" }}
-            className="overflow-hidden"
-          >
-            <div className="space-y-12 pt-8 border-t border-[#020617]/5 max-w-4xl mx-auto">
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-center">
-                <p className="text-sm uppercase tracking-[0.2em] text-[#6B8DD6] mb-4">Rolls Performance Lab</p>
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#020617] mb-4">Data architecture and AI for human performance</h3>
-                <p className="text-sm text-[#020617]/35 mb-8">The engine behind Eli's intelligence</p>
-                <p className="text-base text-[#020617]/50 leading-relaxed max-w-3xl mx-auto">
-                  Rolls Performance Lab is a specialised data and AI performance lab that builds the knowledge graph architecture powering Eli. Their world-leading formula connects disparate data sources — from medical diagnostics to behavioural signals — to reveal meaningful patterns that drive actionable change. With deep expertise in data architecture, machine learning, and performance science, they ensure that every data point is accurately configured, interpreted and personalised.
-                </p>
-              </motion.div>
-
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {capabilities.map((c, i) => (
-                  <div key={i} className="rounded-xl border border-[#020617]/10 bg-[#020617]/[0.03] p-5">
-                    <div className="flex items-center gap-2 mb-3">
-                      <c.icon className="w-5 h-5 text-[#6B8DD6]" />
-                      <h4 className="text-sm font-semibold text-[#020617]">{c.title}</h4>
-                    </div>
-                    <p className="text-sm text-[#020617]/40 leading-relaxed">{c.desc}</p>
-                  </div>
-                ))}
-              </motion.div>
-
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
-                <div className="rounded-xl border border-[#020617]/10 bg-[#020617]/[0.03] p-6 sm:p-8">
-                  <p className="text-sm uppercase tracking-[0.15em] text-[#6B8DD6] mb-2">Core Principles</p>
-                  <p className="text-sm text-[#020617]/50 mb-6 leading-relaxed">
-                    The lab operates on a set of principles that ensure data accuracy, meaningful interpretation, and personalised outcomes at scale.
-                  </p>
-                  <div className="space-y-2.5">
-                    {principles.map((item, i) => (
-                      <div key={i} className="flex items-start gap-2">
-                        <CheckCircle className="w-3.5 h-3.5 text-[#6B8DD6] mt-0.5 flex-shrink-0" />
-                        <span className="text-sm text-[#020617]/40">{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }} className="text-center pb-4">
-                <a href="https://www.rollsperformancelab.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-[#6B8DD6] hover:text-[#6B8DD6]/80 transition-colors">
-                  rollsperformancelab.com <ArrowRight className="w-3.5 h-3.5" />
-                </a>
-              </motion.div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
-
 const foundationSources = [
   {
     name: "EVEDA",
@@ -1525,12 +1435,6 @@ const foundationSources = [
     description: "By plotting individual performance data against wellbeing sentiment, Everperform reveals four distinct population groups — each requiring a fundamentally different management approach.",
     image: eliBrainCircuitImg,
   },
-  {
-    name: "Rolls Performance Lab",
-    tagline: "Data & AI Performance Lab",
-    description: "World-leading knowledge graph formula connecting data to reveal meaningful patterns that drive actionable change. Every tool has its use — the trick is knowing what the primary use is to ensure accuracy and personalisation.",
-    image: digitalTwinImg,
-  },
 ];
 
 function FoundationCards() {
@@ -1542,11 +1446,11 @@ function FoundationCards() {
 
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-12 items-stretch">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-12 items-stretch max-w-4xl mx-auto">
         {foundationSources.map((source, i) => {
           const isActive = expandedCard === source.name;
-          const iconMap: Record<string, any> = { "EVEDA": Activity, "Everperform": Target, "Rolls Performance Lab": Layers };
-          const Icon = iconMap[source.name] || Layers;
+          const iconMap: Record<string, any> = { "EVEDA": Activity, "Everperform": Target };
+          const Icon = iconMap[source.name] || Activity;
           return (
             <div key={source.name} className="flex flex-col items-center">
               <motion.button
@@ -1596,7 +1500,6 @@ function FoundationCards() {
 
       <EvedaBrochureContent expanded={expandedCard === "EVEDA"} onToggle={() => toggleCard("EVEDA")} />
       <PerformanceWellbeingMatrixContent expanded={expandedCard === "Everperform"} onToggle={() => toggleCard("Everperform")} />
-      <RollsBrochureContent expanded={expandedCard === "Rolls Performance Lab"} onToggle={() => toggleCard("Rolls Performance Lab")} />
     </>
   );
 }
@@ -2758,10 +2661,10 @@ export default function EliTeams() {
               The Foundation
             </motion.p>
             <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-[#020617] mb-6">
-              Three worlds.<br />One intelligence.
+              Two worlds.<br />One intelligence.
             </motion.h2>
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-[#020617]/40 max-w-xl mx-auto" data-testid="text-convergence-description">
-              Eli is born from the convergence of medical diagnostics, performance intelligence, and data architecture.
+              Eli is born from the convergence of medical diagnostics and performance intelligence.
             </motion.p>
           </motion.div>
 
@@ -2786,10 +2689,10 @@ export default function EliTeams() {
               The Partners
             </motion.p>
             <motion.h2 variants={fadeUp} transition={{ duration: 0.6 }} className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-[#020617] mb-6">
-              Three worlds.<br />Expert services. One intelligence.
+              Two worlds.<br />Expert services. One intelligence.
             </motion.h2>
             <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="text-lg text-[#020617]/40 max-w-xl mx-auto" data-testid="text-partners-description">
-              Eli's partners create the convergence of medical diagnostics, risk intelligence, and data architecture.
+              Eli&apos;s partners create the convergence of medical diagnostics and risk intelligence.
             </motion.p>
           </motion.div>
 
