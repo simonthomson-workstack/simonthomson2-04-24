@@ -33,35 +33,6 @@ const pillarImages: Record<string, string> = {
 
 const platformTabs = [
   {
-    id: "compliance",
-    label: "Compliance",
-    icon: Shield,
-    title: "Compliance Assurance",
-    subtitle: "Automated psychosocial risk management",
-    description:
-      "Stay ahead of WHS regulations with automated compliance monitoring. Generate board-ready reports, maintain audit trails, and ensure your organisation meets all regulatory requirements.",
-    features: [
-      "Psychosocial hazard detection",
-      "Risk register management",
-      "Board-ready governance reports",
-      "Audit trail & evidence logging",
-      "Regulatory change alerts",
-      "Automated compliance scoring",
-    ],
-    heroGradient:
-      "bg-gradient-to-br from-chart-4/90 via-slate-950 to-slate-950",
-    accentColor: "text-chart-4",
-    accentBg: "bg-chart-4/10",
-    accentBorder: "border-chart-4/20",
-    accentGlow: "shadow-chart-4/20",
-    chartBarColor: "bg-chart-4",
-    metric: { value: "98%", label: "Compliance rate achieved" },
-    chartData: [88, 90, 89, 92, 91, 95, 94, 97, 96, 98, 97, 99],
-    chartType: "area" as const,
-    aiInsight: "Compliance score has increased 12% this quarter. Two remaining gaps identified in psychosocial risk documentation.",
-    areaData: [88, 90, 89, 92, 91, 95, 94, 97, 96, 98, 97, 99],
-  },
-  {
     id: "wellbeing",
     label: "Wellbeing",
     icon: Heart,
@@ -75,6 +46,9 @@ const platformTabs = [
       "Team engagement tracking",
       "Psychological safety metrics",
       "Work-life balance insights",
+      "Energy & resilience scoring",
+      "Workload distribution analysis",
+      "Manager support recommendations",
     ],
     heroGradient:
       "bg-gradient-to-br from-chart-1/90 via-slate-950 to-slate-950",
@@ -135,6 +109,35 @@ const platformTabs = [
       { month: "Nov", target: 75, actual: 88 },
       { month: "Dec", target: 78, actual: 92 },
     ],
+  },
+  {
+    id: "compliance",
+    label: "Compliance",
+    icon: Shield,
+    title: "Compliance Assurance",
+    subtitle: "Automated psychosocial risk management",
+    description:
+      "Stay ahead of WHS regulations with automated compliance monitoring. Generate board-ready reports, maintain audit trails, and ensure your organisation meets all regulatory requirements.",
+    features: [
+      "Psychosocial hazard detection",
+      "Risk register management",
+      "Board-ready governance reports",
+      "Audit trail & evidence logging",
+      "Regulatory change alerts",
+      "Automated compliance scoring",
+    ],
+    heroGradient:
+      "bg-gradient-to-br from-chart-4/90 via-slate-950 to-slate-950",
+    accentColor: "text-chart-4",
+    accentBg: "bg-chart-4/10",
+    accentBorder: "border-chart-4/20",
+    accentGlow: "shadow-chart-4/20",
+    chartBarColor: "bg-chart-4",
+    metric: { value: "98%", label: "Compliance rate achieved" },
+    chartData: [88, 90, 89, 92, 91, 95, 94, 97, 96, 98, 97, 99],
+    chartType: "area" as const,
+    aiInsight: "Compliance score has increased 12% this quarter. Two remaining gaps identified in psychosocial risk documentation.",
+    areaData: [88, 90, 89, 92, 91, 95, 94, 97, 96, 98, 97, 99],
   },
   {
     id: "ai",
@@ -466,7 +469,7 @@ export function PlatformSection({
   activeTab: externalTab,
   onTabChange,
 }: PlatformSectionProps = {}) {
-  const [internalTab, setInternalTab] = useState("compliance");
+  const [internalTab, setInternalTab] = useState("wellbeing");
   const activeTab = externalTab ?? internalTab;
   const setActiveTab = onTabChange ?? setInternalTab;
   const activeContent =

@@ -26,6 +26,14 @@ The project follows a modular structure with pages and layouts in `app/`, shared
 - **Server Components**: Default rendering for pages, with `"use client"` for interactive elements.
 - **Parallax Effects**: Utilized for visual depth and engagement.
 
+### Landing Page Structure (Home)
+The home page follows a narrative arc: Hero → Origin Story → Problem → Near-Miss Moment → Solution Framework → How It Works → ROI Calculator → Platform Deep Dive → Industry Solutions → Final CTA. Key new sections include:
+- **Origin Story** (`components/origin-story-section.tsx`): Editorial section with Manifesto content and Wade Keenan pull quote.
+- **Problem** (`components/problem-section.tsx`): Two-column layout with "Do you see me" child image and problem list.
+- **Near-Miss Moment** (`components/near-miss-section.tsx`): Dark section with resignation signals headline and counter statistic.
+- **Solution Framework** (`components/solution-framework-section.tsx`): Unified section merging ThreePillars, CategorySection, and EPScoreSection with "THE FORMULA" label and reframed pillar names (Adaptability, Utilisation, Productivity).
+- Platform tabs order: Wellbeing → Performance → Compliance → AI Engine.
+
 ### Feature Specifications
 - **Website Pages**: Comprehensive static and dynamic pages for marketing, solutions, industries, resources, partners, and interactive tools.
 - **Collateral Generation**: Tools to generate printable sales documents (PDFs).
