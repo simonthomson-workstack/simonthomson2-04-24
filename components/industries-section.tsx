@@ -123,7 +123,7 @@ export function IndustriesSection() {
             Trusted across industries
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Because the signal problem is universal. Tailored workforce intelligence for every sector.
+            Tailored workforce intelligence for every sector.
           </p>
         </motion.div>
       </div>

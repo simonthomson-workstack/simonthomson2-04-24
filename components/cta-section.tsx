@@ -13,10 +13,9 @@ export function CTASection() {
     <section
       ref={sectionRef}
       className="py-20 md:py-28 relative overflow-hidden"
-      style={{ background: "linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%)" }}
     >
       {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5" />
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-primary/5 to-accent/10" />
       <motion.div
         animate={{
           x: [0, 50, 80, 50, 0, -50, -80, -50, 0],
@@ -47,21 +46,22 @@ export function CTASection() {
           viewport={{ once: true }}
           className="max-w-3xl mx-auto text-center"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 transition-default border border-white/10" style={{ background: "rgba(255,255,255,0.05)" }}>
-            <Sparkles className="h-4 w-4 text-teal-400" />
-            <span className="text-sm font-medium text-white/80">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-6 transition-default">
+            <Sparkles className="h-4 w-4 text-primary" />
+            <span className="text-sm font-medium">
               Ready to transform your workforce intelligence?
             </span>
           </div>
 
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-white" data-testid="text-cta-heading">
-            The signals are already there.{" "}
-            <span className="text-slate-400">Let's start reading them.</span>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
+            Start building a culture of{" "}
+            <span className="gradient-text">trust and performance</span>
           </h2>
 
-          <p className="text-lg text-slate-400 mb-8 max-w-2xl mx-auto">
-            The most trusted technology to improve insights at work. Built for the 
-            people managers who are ready to lead differently.
+          <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
+            Join forward-thinking organisations using Everperform to unite
+            performance, wellbeing, and compliance into one intelligent
+            platform. Book a demo and see the EP Score in action.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -79,7 +79,7 @@ export function CTASection() {
             </Button>
           </div>
 
-          <p className="text-sm text-slate-500 mt-6">
+          <p className="text-sm text-muted-foreground mt-6">
             No credit card required. Free consultation with our team.
           </p>
         </motion.div>

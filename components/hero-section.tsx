@@ -85,10 +85,10 @@ export function HeroSection() {
               <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-[12px] font-medium tracking-[0.1em] uppercase" style={{
                 fontFamily: "'DM Mono', monospace",
                 color: "#ffffff",
-                background: "#0d9488",
+                background: "#6C47FF",
               }}>
                 <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                The Wellbeing-Led Performance Platform
+                The AI-powered workforce intelligence platform
               </span>
             </motion.div>
 
@@ -100,8 +100,8 @@ export function HeroSection() {
               style={{ color: "#0f0d1a" }}
               data-testid="hero-heading"
             >
-              Every signal is there.<br />
-              You just need the <span className="text-glimmer-dark">instrument to read it.</span>
+              There is no clarity<br />
+              without <span className="text-glimmer-dark">transparency.</span>
             </motion.h1>
 
             <div className="flex items-baseline gap-3 md:gap-6 mb-8 min-h-[40px] md:min-h-[64px]">
@@ -147,7 +147,7 @@ export function HeroSection() {
               style={{ color: "#5A607A" }}
               data-testid="hero-tagline"
             >
-              Everperform connects the signals across performance, wellbeing, and compliance — giving leaders the clarity to act before problems surface.
+              Everperform turns anonymous noise into transparent, accountable action — surfacing what matters before it becomes a problem.
             </motion.p>
 
             <motion.div

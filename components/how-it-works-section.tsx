@@ -35,7 +35,7 @@ const steps = [
     glowColor: "rgba(101, 113, 255, 0.4)",
     number: "03",
     title: "Drive measurable outcomes",
-    description: "Receive a unified EP Score linking performance, wellbeing, and compliance at every level — from individual to organisation. We have supported teams achieving 8–10% more profit from the same people, with productivity up 20% and engagement up 9%.",
+    description: "Receive a unified EP Score linking performance, wellbeing, and compliance at every level — from individual to organisation. Actionable guidance adapts continuously as the system learns your workforce patterns.",
     details: ["EP Score Dashboard", "Predictive Forecasting", "Board-Ready Reports", "Continuous Learning"],
   },
 ];

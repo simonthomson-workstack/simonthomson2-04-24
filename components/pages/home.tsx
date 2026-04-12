@@ -4,14 +4,16 @@ import { useState, useRef, useEffect } from "react";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { HeroSection } from "@/components/hero-section";
-import { OriginStorySection } from "@/components/origin-story-section";
-import { ProblemSection } from "@/components/problem-section";
-import { NearMissSection } from "@/components/near-miss-section";
-import { SolutionFrameworkSection } from "@/components/solution-framework-section";
+import { ThreePillarsSection } from "@/components/three-pillars-section";
 import { HowItWorksSection } from "@/components/how-it-works-section";
-import { ROICalculator } from "@/components/roi-calculator";
+import { StatsSection } from "@/components/stats-section";
 import { PlatformSection } from "@/components/platform-section";
+import { CategorySection } from "@/components/category-section";
+import { EPScoreSection } from "@/components/ep-score-section";
+import { FeaturesSection } from "@/components/features-section";
 import { IndustriesSection } from "@/components/industries-section";
+import { ROICalculator } from "@/components/roi-calculator";
+
 import { CTASection } from "@/components/cta-section";
 import { useTheme } from "@/components/theme-provider";
 
@@ -50,7 +52,7 @@ export default function Home() {
   const containerRef = useRef<HTMLDivElement>(null);
   const platformRef = useRef<HTMLDivElement>(null);
   const { theme } = useTheme();
-  const [activeTab, setActiveTab] = useState("wellbeing");
+  const [activeTab, setActiveTab] = useState("compliance");
 
   const isDark = theme === 'dark' || (theme === 'system' && typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches);
 
@@ -131,16 +133,18 @@ export default function Home() {
       <Navigation />
       <main className="flex-1">
         <HeroSection />
-        <OriginStorySection />
-        <ProblemSection />
-        <NearMissSection />
-        <SolutionFrameworkSection />
-        <HowItWorksSection />
+        <ThreePillarsSection />
         <ROICalculator />
+        <HowItWorksSection />
+        <StatsSection />
         <div ref={platformRef}>
           <PlatformSection activeTab={activeTab} onTabChange={setActiveTab} />
         </div>
+        <CategorySection />
+        <EPScoreSection />
+        <FeaturesSection />
         <IndustriesSection />
+
         <CTASection />
       </main>
       <Footer />

@@ -673,7 +673,7 @@ export function ROICalculator() {
                   data-testid="button-get-custom-analysis"
                 >
                   <Link href="/demo">
-                    Start seeing your signals
+                    Get Custom Analysis
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>
