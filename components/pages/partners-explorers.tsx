@@ -497,17 +497,12 @@ export default function PartnersExplorers() {
               transition={{ duration: 0.8, delay: 0.3 }}
               className="hidden lg:flex flex-col gap-4"
             >
-              <div className="grid grid-cols-2 gap-3 mb-4">
-                <div className="rounded-2xl overflow-hidden border border-white/[0.08] aspect-[4/3]">
-                  <img src="/assets/educator-classroom.jpg" alt="Educator in a bright early learning classroom" className="w-full h-full object-cover" data-testid="img-hero-educator" />
-                </div>
-                <div className="rounded-2xl overflow-hidden border border-white/[0.08] aspect-[4/3]">
-                  <img src="/assets/toddler-playing.jpg" alt="Toddler exploring through play" className="w-full h-full object-cover" data-testid="img-hero-toddler" />
-                </div>
+              <div className="rounded-2xl overflow-hidden border border-white/[0.08] aspect-[16/10] mb-4">
+                <img src="/assets/educator-classroom.jpg" alt="Educator in a bright early learning classroom" className="w-full h-full object-cover" data-testid="img-hero-educator" />
               </div>
               <div className="relative bg-white/[0.03] border border-white/[0.08] rounded-2xl p-8 backdrop-blur-sm">
                 <div className="flex items-center gap-4 mb-6">
-                  <img src={explorersLogo} alt="Explorers" className="h-14 w-auto" data-testid="img-explorers-logo-hero" />
+                  <img src={explorersLogo} alt="Explorers" className="h-28 w-auto" data-testid="img-explorers-logo-hero" />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   {[
