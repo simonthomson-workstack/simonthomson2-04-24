@@ -866,20 +866,20 @@ export default function PartnersExplorers() {
           >
             <div className="flex flex-wrap items-center justify-center gap-3 md:gap-2">
               {[
-                "Educator feels supported",
-                "Engagement increases",
-                "Performance improves",
-                "Children thrive",
-                "Families stay",
-                "Centre reputation grows",
-                "Business grows",
-                "Reinvest in educators",
+                { label: "Educator feels supported", gradient: "from-[#8144EC] to-[#6B3FCF]" },
+                { label: "Engagement increases", gradient: "from-[#6B3FCF] to-[#5058FF]" },
+                { label: "Performance improves", gradient: "from-[#5058FF] to-[#2866D6]" },
+                { label: "Children thrive", gradient: "from-[#2866D6] to-[#1E9E7F]" },
+                { label: "Families stay", gradient: "from-[#1E9E7F] to-[#23C197]" },
+                { label: "Centre reputation grows", gradient: "from-[#23C197] to-[#2BCBA3]" },
+                { label: "Business grows", gradient: "from-[#2BCBA3] to-[#5058FF]" },
+                { label: "Reinvest in educators", gradient: "from-[#5058FF] to-[#8144EC]" },
               ].map((step, i) => (
                 <div key={i} className="flex items-center gap-2 md:gap-2">
-                  <div className="bg-gradient-to-r from-[#8144EC]/20 to-[#23C197]/20 border border-white/[0.08] rounded-xl px-4 py-3 text-sm font-medium text-white/80 whitespace-nowrap">
-                    {step}
+                  <div className={`bg-gradient-to-r ${step.gradient} border border-white/[0.15] rounded-xl px-4 py-3 text-sm font-semibold text-white whitespace-nowrap shadow-lg`}>
+                    {step.label}
                   </div>
-                  {i < 7 && <ArrowRight className="h-4 w-4 text-white/20 shrink-0 hidden md:block" />}
+                  {i < 7 && <ArrowRight className="h-4 w-4 text-white/40 shrink-0 hidden md:block" />}
                   {i === 7 && <RefreshCw className="h-4 w-4 text-[#23C197] shrink-0 hidden md:block" />}
                 </div>
               ))}
