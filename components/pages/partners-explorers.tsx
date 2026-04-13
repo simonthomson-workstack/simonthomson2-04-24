@@ -31,6 +31,8 @@ import {
   BookOpen,
   Mail,
 } from "lucide-react";
+import { Navigation } from "@/components/navigation";
+import { Footer } from "@/components/footer";
 
 const explorersLogo = "/assets/explorers-logo.png";
 const everperformLogo = "/assets/Everperform_Logo_White_&_Trans_1774342713551.png";
@@ -397,32 +399,34 @@ function LeadCaptureForm() {
 
 export default function PartnersExplorers() {
   return (
-    <div className="min-h-screen bg-[#0a0a14] text-white overflow-x-hidden">
-      {/* NAV */}
-      <nav className="sticky top-0 z-50 bg-[#0a0a14]/80 backdrop-blur-xl border-b border-white/[0.06]" data-testid="nav-explorers">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3 md:gap-5">
-            <img src={explorersLogo} alt="Explorers Early Learning" className="h-10 md:h-12 w-auto" data-testid="img-explorers-logo-nav" />
-            <div className="w-px h-8 bg-white/15" />
-            <img src={everperformLogo} alt="Everperform" className="h-5 md:h-6 w-auto" data-testid="img-ep-logo-nav" />
+    <div className="min-h-screen text-white overflow-x-hidden">
+      <Navigation />
+
+      <div className="sticky top-16 z-40 bg-[#0a0a14]/95 backdrop-blur-xl border-b border-white/[0.06]" data-testid="subnav-explorers">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-12 h-12 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <img src={explorersLogo} alt="Explorers Early Learning" className="h-7 w-auto" data-testid="img-explorers-logo-subnav" />
+            <div className="w-px h-5 bg-white/15" />
+            <span className="text-[11px] font-semibold text-white/40 tracking-wide uppercase hidden sm:block">Partner Page</span>
           </div>
-          <div className="hidden md:flex items-center gap-6">
-            <button onClick={() => scrollToSection("challenge")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-challenge">The Challenge</button>
-            <button onClick={() => scrollToSection("pillars")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-pillars">How It Works</button>
-            <button onClick={() => scrollToSection("explorers")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-explorers-benefits">For Explorers</button>
-            <button onClick={() => scrollToSection("defence")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-defence">Compliance</button>
+          <div className="hidden md:flex items-center gap-1">
+            <button onClick={() => scrollToSection("challenge")} className="text-[13px] font-medium text-white/50 hover:text-white transition-colors px-3 py-1.5 rounded-lg hover:bg-white/[0.06]" data-testid="nav-challenge">The Challenge</button>
+            <button onClick={() => scrollToSection("pillars")} className="text-[13px] font-medium text-white/50 hover:text-white transition-colors px-3 py-1.5 rounded-lg hover:bg-white/[0.06]" data-testid="nav-pillars">How It Works</button>
+            <button onClick={() => scrollToSection("explorers")} className="text-[13px] font-medium text-white/50 hover:text-white transition-colors px-3 py-1.5 rounded-lg hover:bg-white/[0.06]" data-testid="nav-explorers-benefits">For Explorers</button>
+            <button onClick={() => scrollToSection("defence")} className="text-[13px] font-medium text-white/50 hover:text-white transition-colors px-3 py-1.5 rounded-lg hover:bg-white/[0.06]" data-testid="nav-defence">Compliance</button>
             <Button
               size="sm"
-              className="gap-1.5 bg-gradient-to-r from-[#8144EC] to-[#5058FF] hover:from-[#9258f5] hover:to-[#6068ff] border-0"
+              className="gap-1.5 ml-2 bg-gradient-to-r from-[#8144EC] to-[#5058FF] hover:from-[#9258f5] hover:to-[#6068ff] border-0 h-8 text-xs"
               onClick={() => scrollToSection("contact")}
               data-testid="button-nav-contact"
             >
-              Book a Demo <ArrowRight className="h-3.5 w-3.5" />
+              Book a Demo <ArrowRight className="h-3 w-3" />
             </Button>
           </div>
         </div>
-      </nav>
+      </div>
 
+      <div className="bg-[#0a0a14]">
       {/* HERO */}
       <section className="relative overflow-hidden" data-testid="section-explorers-hero">
         <div className="absolute inset-0">
@@ -978,19 +982,20 @@ export default function PartnersExplorers() {
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="border-t border-white/[0.06] px-6 md:px-12 py-8">
-        <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      </div>
+      <div className="bg-[#0a0a14] border-t border-white/[0.06] px-6 md:px-12 py-4">
+        <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <img src={explorersLogo} alt="Explorers" className="h-8 w-auto" />
-            <div className="w-px h-5 bg-white/10" />
+            <img src={explorersLogo} alt="Explorers" className="h-7 w-auto" />
+            <div className="w-px h-4 bg-white/10" />
             <img src={everperformLogo} alt="Everperform" className="h-4 w-auto" />
           </div>
           <p className="text-[11px] text-white/20 text-center md:text-right italic">
             This page has been prepared exclusively for Explorers Early Learning and is not publicly listed on everperform.com.
           </p>
         </div>
-      </footer>
+      </div>
+      <Footer />
     </div>
   );
 }
