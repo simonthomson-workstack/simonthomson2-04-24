@@ -1,0 +1,1015 @@
+"use client";
+
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import {
+  ArrowRight,
+  Shield,
+  Heart,
+  Brain,
+  Activity,
+  Users,
+  TrendingUp,
+  CheckCircle,
+  Sparkles,
+  Clock,
+  AlertTriangle,
+  Eye,
+  MessageSquare,
+  ShieldCheck,
+  FileCheck,
+  Leaf,
+  Building2,
+  Smartphone,
+  ChevronRight,
+  ArrowUpRight,
+  RefreshCw,
+  UserCheck,
+  Scale,
+  BookOpen,
+  Mail,
+} from "lucide-react";
+
+const explorersLogo = "/assets/explorers-logo.png";
+const everperformLogo = "/assets/Everperform_Logo_White_&_Trans_1774342713551.png";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
+
+const stagger = {
+  visible: { transition: { staggerChildren: 0.12 } },
+};
+
+const problemCards = [
+  {
+    icon: AlertTriangle,
+    signal: "Burnout is the #1 workforce risk",
+    reality: "ECE educators burn out at alarming rates. With 20+ centres, Explorers\u2019 leadership can\u2019t be in every room every day to see it coming.",
+    color: "text-red-400",
+    bg: "bg-red-500/10",
+  },
+  {
+    icon: Eye,
+    signal: "You can\u2019t manage what you can\u2019t see",
+    reality: "Centre managers may not surface concerns until it\u2019s too late \u2014 resignations, extended leave, or incident reports.",
+    color: "text-amber-400",
+    bg: "bg-amber-500/10",
+  },
+  {
+    icon: Clock,
+    signal: "Annual surveys are too slow",
+    reality: "By the time an annual engagement survey reveals a problem, you\u2019ve already lost your best educators.",
+    color: "text-orange-400",
+    bg: "bg-orange-500/10",
+  },
+  {
+    icon: Scale,
+    signal: "Compliance obligations have changed",
+    reality: "Victorian Psychological Health Regulations 2025 require documented, proactive hazard identification \u2014 not just reactive responses.",
+    color: "text-violet-400",
+    bg: "bg-violet-500/10",
+  },
+  {
+    icon: ShieldCheck,
+    signal: "Director risk is personal",
+    reality: "WHS officer duties are non-delegable. If an educator makes a psychosocial injury claim and you can\u2019t show you had a system in place, the exposure is personal.",
+    color: "text-rose-400",
+    bg: "bg-rose-500/10",
+  },
+  {
+    icon: Users,
+    signal: "Retention costs compound",
+    reality: "Every educator lost costs 1.5\u20132\u00d7 their salary to replace \u2014 and disrupts children\u2019s attachment and learning continuity.",
+    color: "text-blue-400",
+    bg: "bg-blue-500/10",
+  },
+];
+
+const pillars = [
+  {
+    icon: Shield,
+    pillar: "Compliance & Risk Mitigation",
+    headline: "Meet your psychosocial safety obligations \u2014 documented and defensible",
+    color: "from-[#1B2A4A] to-[#263b5e]",
+    accent: "text-sky-400",
+    border: "border-sky-500/20",
+    iconBg: "bg-sky-500/15",
+    bullets: [
+      "Weekly pulse data creates a continuous, time-stamped record of educator wellbeing signals across every centre",
+      "Named, transparent data means you can identify exactly which teams, centres, or individuals need support",
+      "Fully auditable System of Record protects directors by demonstrating proactive identification and response",
+      "If a claim is made, you have documented evidence that you had a system in place, you saw the signals, and you acted",
+      "Satisfies the \u201cidentify, assess, control\u201d cycle required under WHS psychosocial safety regulations",
+    ],
+  },
+  {
+    icon: Heart,
+    pillar: "Wellbeing & Early Warning",
+    headline: "See what\u2019s really happening \u2014 before it becomes a crisis",
+    color: "from-[#0d2e2a] to-[#143d36]",
+    accent: "text-emerald-400",
+    border: "border-emerald-500/20",
+    iconBg: "bg-emerald-500/15",
+    bullets: [
+      "Pulse engine surfaces early warning signals for burnout, disengagement, workload stress, and relationship breakdown",
+      "Centre managers receive AI-guided conversation prompts \u2014 the right conversation, with the right person, at the right time",
+      "Moves your approach from reactive (\u201cthey just resigned\u201d) to proactive (\u201clet\u2019s check in on Sarah\u201d)",
+      "Employees who enjoy better wellbeing are more productive, more engaged, and stay longer",
+      "Named transparency means leadership can see where managers are supporting teams \u2014 and where they aren\u2019t",
+    ],
+  },
+  {
+    icon: TrendingUp,
+    pillar: "Performance & Engagement",
+    headline: "Wellbeing-led performance \u2014 the sustainable way to grow",
+    color: "from-[#1a1a40] to-[#252560]",
+    accent: "text-blue-400",
+    border: "border-blue-500/20",
+    iconBg: "bg-blue-500/15",
+    bullets: [
+      "When educators feel supported, seen, and heard, they deliver better outcomes for children and families",
+      "Unify pulse sentiment with operational metrics to understand the connection between wellbeing and performance",
+      "Identify high performers carrying unsustainable loads \u2014 the most dangerous attrition risk",
+      "Lift underperformance with insight rather than guesswork",
+      "Retention, absenteeism, and presenteeism all improve when people feel genuinely supported",
+    ],
+  },
+];
+
+const stats = [
+  { value: "21\u00d7", label: "ROI on wellbeing and engagement interventions", source: "Deloitte / Gallup" },
+  { value: "70%", label: "of engagement variance attributable to the direct manager", source: "Gallup" },
+  { value: "$6.5B", label: "estimated annual cost of burnout to Australian employers", source: "PwC / Beyond Blue" },
+  { value: "1.5\u20132\u00d7", label: "salary cost to replace a mid-level employee", source: "SHRM" },
+  { value: "34.2 wks", label: "average time lost per mental health workers comp claim", source: "Safe Work Australia" },
+  { value: "$58,615", label: "median cost per mental health claim", source: "Safe Work Australia" },
+];
+
+const comparisonRows = [
+  { survey: "Once a year \u2014 problems fester for 12 months", ep: "Weekly \u2014 issues surfaced in days" },
+  { survey: "Anonymous \u2014 can\u2019t action at individual level", ep: "Named and transparent \u2014 support the right person" },
+  { survey: "Aggregated \u2014 hides centre-level variation", ep: "Centre-by-centre, team-by-team, person-by-person" },
+  { survey: "No compliance trail \u2014 just a snapshot", ep: "Continuous, time-stamped System of Record" },
+  { survey: "No conversation guidance", ep: "AI-guided prompts for managers" },
+  { survey: "Reactive by design", ep: "Proactive by design" },
+  { survey: "Survey fatigue \u2014 response rates declining", ep: "60-second pulse \u2014 consistently high engagement" },
+];
+
+const timelinePhases = [
+  {
+    phase: "1",
+    title: "Configure",
+    timeframe: "Week 1\u20132",
+    desc: "Everperform maps your centre structure, teams, and reporting hierarchy. We configure pulse questions relevant to early childhood education and your specific priorities.",
+    icon: Building2,
+    color: "from-violet-500 to-purple-400",
+    accent: "text-violet-400",
+  },
+  {
+    phase: "2",
+    title: "Launch",
+    timeframe: "Week 3",
+    desc: "Educators receive their first weekly pulse \u2014 a simple, 60-second check-in via mobile. Centre managers are briefed on how to read and act on insights.",
+    icon: Smartphone,
+    color: "from-emerald-500 to-green-400",
+    accent: "text-emerald-400",
+  },
+  {
+    phase: "3",
+    title: "First Signals",
+    timeframe: "Week 4\u20136",
+    desc: "Within 2\u20134 weeks of pulse data, patterns emerge. Leadership sees centre-by-centre wellbeing trends and receives AI-guided conversation recommendations.",
+    icon: Activity,
+    color: "from-amber-500 to-yellow-400",
+    accent: "text-amber-400",
+  },
+  {
+    phase: "4",
+    title: "System of Record",
+    timeframe: "Week 8+",
+    desc: "A documented, auditable trail of proactive psychosocial hazard identification and management response \u2014 the foundation of your compliance defence.",
+    icon: FileCheck,
+    color: "from-blue-500 to-cyan-400",
+    accent: "text-blue-400",
+  },
+  {
+    phase: "5",
+    title: "Ongoing Intelligence",
+    timeframe: "Ongoing",
+    desc: "Continuous data builds richer insight \u2014 seasonal patterns, post-incident responses, team dynamics, leadership effectiveness, and strategic workforce planning.",
+    icon: Brain,
+    color: "from-rose-500 to-pink-400",
+    accent: "text-rose-400",
+  },
+];
+
+const stakeholderBenefits = [
+  {
+    title: "For Explorers Directors / Owners",
+    icon: Building2,
+    color: "text-violet-400",
+    border: "border-violet-500/20",
+    gradient: "from-violet-500/10 to-violet-500/5",
+    benefits: [
+      "Real-time visibility across all 20+ centres \u2014 no more relying on centre managers to self-report",
+      "Documented compliance with psychosocial safety regulations \u2014 auditable, defensible, time-stamped",
+      "Personal risk mitigation \u2014 demonstrate proactive due diligence as WHS officers",
+      "Early warning of retention risks, burnout patterns, and centre-level culture issues",
+      "Data to support strategic decisions about centre resourcing, leadership development, and growth",
+    ],
+  },
+  {
+    title: "For Centre Managers",
+    icon: UserCheck,
+    color: "text-emerald-400",
+    border: "border-emerald-500/20",
+    gradient: "from-emerald-500/10 to-emerald-500/5",
+    benefits: [
+      "AI-guided conversation starters \u2014 know what to say and when to say it",
+      "Shift from guessing to knowing \u2014 understand each educator\u2019s wellbeing trajectory",
+      "Build stronger relationships through structured, supported check-ins",
+      "Identify educators who need support before it becomes a performance or attendance issue",
+      "Demonstrate leadership effectiveness through measurable team outcomes",
+    ],
+  },
+  {
+    title: "For Educators",
+    icon: Heart,
+    color: "text-rose-400",
+    border: "border-rose-500/20",
+    gradient: "from-rose-500/10 to-rose-500/5",
+    benefits: [
+      "A weekly voice that\u2019s actually heard \u2014 not an anonymous form that disappears into a spreadsheet",
+      "Confidence that leadership sees their challenges and is acting on them",
+      "Earlier support when things get tough \u2014 before burnout sets in",
+      "A workplace that practises what it preaches about care",
+      "Transparent, fair treatment across all centres \u2014 consistency of experience",
+    ],
+  },
+];
+
+const complianceDefencePoints = [
+  { icon: Clock, label: "Time-stamped pulse data", desc: "showing you were continuously monitoring educator wellbeing" },
+  { icon: Eye, label: "Named transparency", desc: "proving you could identify individuals at risk \u2014 not hiding behind anonymous aggregates" },
+  { icon: MessageSquare, label: "Conversation records", desc: "showing managers were prompted to \u2014 and did \u2014 engage with educators showing warning signals" },
+  { icon: ArrowUpRight, label: "Escalation documentation", desc: "demonstrating appropriate response to deteriorating signals" },
+  { icon: TrendingUp, label: "Trend data", desc: "proving sustained, systematic approach \u2014 not ad hoc or reactive" },
+];
+
+function scrollToSection(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+}
+
+function LeadCaptureForm() {
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    organisation: "Explorers Early Learning",
+    role: "",
+    message: "",
+  });
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("submitting");
+    try {
+      const res = await fetch("/api/explorers-lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      if (res.ok) {
+        setStatus("success");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
+  };
+
+  if (status === "success") {
+    return (
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="bg-white/[0.04] backdrop-blur-xl border border-emerald-500/20 rounded-2xl p-10 text-center"
+      >
+        <div className="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 flex items-center justify-center mb-5">
+          <CheckCircle className="h-8 w-8 text-emerald-400" />
+        </div>
+        <h3 className="text-xl font-bold text-white mb-2" data-testid="text-form-success">Thank You</h3>
+        <p className="text-sm text-white/50">We\u2019ll be in touch shortly to discuss how Everperform can support Explorers Early Learning.</p>
+      </motion.div>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-8 md:p-10 space-y-5" data-testid="form-explorers-lead">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div>
+          <label className="block text-xs font-semibold text-white/60 mb-2">Full Name *</label>
+          <input
+            type="text"
+            required
+            value={formData.fullName}
+            onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+            className="w-full bg-white/[0.06] border border-white/[0.1] rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-violet-500/50 transition-colors"
+            placeholder="Your full name"
+            data-testid="input-full-name"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-semibold text-white/60 mb-2">Email *</label>
+          <input
+            type="email"
+            required
+            value={formData.email}
+            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            className="w-full bg-white/[0.06] border border-white/[0.1] rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-violet-500/50 transition-colors"
+            placeholder="you@explorers.com.au"
+            data-testid="input-email"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-semibold text-white/60 mb-2">Phone</label>
+          <input
+            type="tel"
+            value={formData.phone}
+            onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+            className="w-full bg-white/[0.06] border border-white/[0.1] rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-violet-500/50 transition-colors"
+            placeholder="+61 4XX XXX XXX"
+            data-testid="input-phone"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-semibold text-white/60 mb-2">Your Role</label>
+          <input
+            type="text"
+            value={formData.role}
+            onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+            className="w-full bg-white/[0.06] border border-white/[0.1] rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-violet-500/50 transition-colors"
+            placeholder="e.g. Director, Centre Manager"
+            data-testid="input-role"
+          />
+        </div>
+      </div>
+      <div>
+        <label className="block text-xs font-semibold text-white/60 mb-2">Message (optional)</label>
+        <textarea
+          value={formData.message}
+          onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+          rows={3}
+          className="w-full bg-white/[0.06] border border-white/[0.1] rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-violet-500/50 transition-colors resize-none"
+          placeholder="Any questions or specific areas you'd like to discuss..."
+          data-testid="input-message"
+        />
+      </div>
+      {status === "error" && (
+        <p className="text-sm text-red-400">Something went wrong. Please try again or contact us directly.</p>
+      )}
+      <Button
+        type="submit"
+        disabled={status === "submitting"}
+        className="w-full gap-2 bg-gradient-to-r from-[#8144EC] to-[#5058FF] hover:from-[#9258f5] hover:to-[#6068ff] border-0 text-white py-6 text-base font-semibold rounded-xl"
+        data-testid="button-submit-explorers-lead"
+      >
+        {status === "submitting" ? (
+          "Submitting..."
+        ) : (
+          <>
+            Book a Demo <ArrowRight className="h-4 w-4" />
+          </>
+        )}
+      </Button>
+      <p className="text-[10px] text-white/20 text-center">
+        Your information is secure and will only be used to connect you with the Everperform team.
+      </p>
+    </form>
+  );
+}
+
+export default function PartnersExplorers() {
+  return (
+    <div className="min-h-screen bg-[#0a0a14] text-white overflow-x-hidden">
+      {/* NAV */}
+      <nav className="sticky top-0 z-50 bg-[#0a0a14]/80 backdrop-blur-xl border-b border-white/[0.06]" data-testid="nav-explorers">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-3 md:gap-5">
+            <img src={explorersLogo} alt="Explorers Early Learning" className="h-10 md:h-12 w-auto" data-testid="img-explorers-logo-nav" />
+            <div className="w-px h-8 bg-white/15" />
+            <img src={everperformLogo} alt="Everperform" className="h-5 md:h-6 w-auto" data-testid="img-ep-logo-nav" />
+          </div>
+          <div className="hidden md:flex items-center gap-6">
+            <button onClick={() => scrollToSection("challenge")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-challenge">The Challenge</button>
+            <button onClick={() => scrollToSection("pillars")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-pillars">How It Works</button>
+            <button onClick={() => scrollToSection("explorers")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-explorers-benefits">For Explorers</button>
+            <button onClick={() => scrollToSection("defence")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-defence">Compliance</button>
+            <Button
+              size="sm"
+              className="gap-1.5 bg-gradient-to-r from-[#8144EC] to-[#5058FF] hover:from-[#9258f5] hover:to-[#6068ff] border-0"
+              onClick={() => scrollToSection("contact")}
+              data-testid="button-nav-contact"
+            >
+              Book a Demo <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </div>
+        </div>
+      </nav>
+
+      {/* HERO */}
+      <section className="relative overflow-hidden" data-testid="section-explorers-hero">
+        <div className="absolute inset-0">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1400px] h-[700px] bg-[radial-gradient(ellipse_at_center,rgba(129,68,236,0.12)_0%,transparent_60%)]" />
+          <div className="absolute bottom-0 right-1/4 w-[800px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(35,193,151,0.08)_0%,transparent_70%)]" />
+          <div className="absolute top-20 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#8144EC]/20 to-transparent" />
+        </div>
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12 pt-20 pb-16 md:pt-28 md:pb-24">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              variants={stagger}
+              className="text-center lg:text-left"
+            >
+              <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-[#8144EC]/10 border border-[#8144EC]/20 rounded-full px-5 py-2 mb-8">
+                <Leaf className="h-4 w-4 text-emerald-400" />
+                <span className="text-xs font-bold tracking-[0.1em] uppercase text-[#8144EC]">Prepared for Explorers Early Learning</span>
+              </motion.div>
+
+              <motion.h1 variants={fadeUp} className="text-4xl md:text-5xl lg:text-[56px] font-bold mb-6 leading-[1.08] tracking-[-0.02em]" data-testid="text-hero-heading">
+                Your educators care for<br />Victoria&apos;s children.{" "}
+                <span className="bg-gradient-to-r from-[#8144EC] via-[#5058FF] to-[#23C197] bg-clip-text text-transparent">
+                  Who&apos;s looking after them?
+                </span>
+              </motion.h1>
+
+              <motion.p variants={fadeUp} className="text-lg md:text-xl text-white/50 max-w-2xl mb-6 leading-relaxed">
+                Explorers Early Learning has built something rare &mdash; a family-owned childcare group where quality and culture genuinely come first. Everperform helps protect that culture by giving your leadership team the visibility to support educators before burnout, disengagement, or compliance risks take hold.
+              </motion.p>
+
+              <motion.p variants={fadeUp} className="text-sm text-white/30 max-w-xl mb-10">
+                A bespoke proposal for the Explorers Early Learning leadership team &mdash; April 2026
+              </motion.p>
+
+              <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center lg:justify-start justify-center gap-4">
+                <Button
+                  size="lg"
+                  className="gap-2 bg-gradient-to-r from-[#8144EC] to-[#5058FF] hover:from-[#9258f5] hover:to-[#6068ff] border-0 text-white px-8 py-6 text-base"
+                  onClick={() => scrollToSection("contact")}
+                  data-testid="button-hero-cta"
+                >
+                  Book a Discovery Session <ArrowRight className="h-4 w-4" />
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="gap-2 border-white/10 text-white/70 hover:text-white hover:bg-white/5 px-8 py-6 text-base"
+                  onClick={() => scrollToSection("challenge")}
+                  data-testid="button-hero-secondary"
+                >
+                  See the Challenge <ChevronRight className="h-4 w-4" />
+                </Button>
+              </motion.div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="hidden lg:flex flex-col gap-4"
+            >
+              <div className="relative bg-white/[0.03] border border-white/[0.08] rounded-2xl p-8 backdrop-blur-sm">
+                <div className="flex items-center gap-4 mb-6">
+                  <img src={explorersLogo} alt="Explorers" className="h-14 w-auto" data-testid="img-explorers-logo-hero" />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  {[
+                    { val: "20+", label: "Purpose-built centres across Victoria", color: "text-emerald-400", bg: "bg-emerald-500/10 border-emerald-500/20" },
+                    { val: "500+", label: "Educators and staff \u2014 96%+ women", color: "text-violet-400", bg: "bg-violet-500/10 border-violet-500/20" },
+                    { val: "4.8\u2605", label: "From 1,000+ family reviews", color: "text-amber-400", bg: "bg-amber-500/10 border-amber-500/20" },
+                    { val: "2004", label: "Family-owned since founding", color: "text-blue-400", bg: "bg-blue-500/10 border-blue-500/20" },
+                  ].map((card) => (
+                    <div key={card.val} className={`${card.bg} border rounded-xl p-4 flex flex-col gap-1.5`} data-testid={`card-hero-stat-${card.val}`}>
+                      <div className={`text-[28px] font-extrabold leading-none tracking-[-0.04em] ${card.color}`}>{card.val}</div>
+                      <div className="text-[11px] font-medium text-white/50 leading-snug">{card.label}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTOR CONTEXT BAR */}
+      <div className="bg-white/[0.02] border-y border-white/[0.06] px-6 md:px-12">
+        <div className="max-w-[1400px] mx-auto flex flex-wrap">
+          {[
+            { icon: AlertTriangle, text: "Burnout epidemic in ECE \u2014 39 studies, 13 countries" },
+            { icon: Scale, text: "Victorian Psychological Health Regulations 2025" },
+            { icon: Users, text: "96%+ female workforce \u2014 compounding systemic factors" },
+            { icon: Heart, text: "Direct link: educator wellbeing \u2192 child outcomes" },
+            { icon: ShieldCheck, text: "Non-delegable director duties under WHS law" },
+          ].map((item, i) => (
+            <div key={i} className="flex flex-1 min-w-[220px] items-center gap-3 py-4 px-5 border-r border-white/[0.06] last:border-r-0 text-[12px] font-medium text-white/50">
+              <item.icon className="h-4 w-4 text-[#8144EC] shrink-0" />
+              {item.text}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* THE PROBLEM */}
+      <section id="challenge" className="relative px-6 md:px-12 py-24" data-testid="section-challenge">
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(129,68,236,0.06)_0%,transparent_65%)] pointer-events-none" />
+        <div className="max-w-[1400px] mx-auto relative z-10">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="max-w-3xl mb-16">
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.15em] uppercase text-[#8144EC] mb-3">
+              The Critical Challenge
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1] mb-5">
+              The challenge no one talks about in early learning
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed">
+              Early childhood education in Australia is in crisis. Educators face a unique cocktail of psychosocial hazards &mdash; emotional labour, exposure to aggression, insufficient breaks, and vicarious trauma. When educators burn out, children suffer. And the regulatory landscape has fundamentally changed.
+            </motion.p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {problemCards.map((card, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.08 }}
+                className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-7 hover:border-white/[0.15] transition-colors"
+                data-testid={`card-problem-${i}`}
+              >
+                <div className={`w-10 h-10 rounded-xl ${card.bg} flex items-center justify-center mb-4`}>
+                  <card.icon className={`h-5 w-5 ${card.color}`} />
+                </div>
+                <h3 className="text-base font-bold text-white mb-2">{card.signal}</h3>
+                <p className="text-sm text-white/40 leading-relaxed">{card.reality}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mt-12 bg-gradient-to-r from-[#8144EC]/10 to-[#5058FF]/10 border border-[#8144EC]/20 rounded-2xl p-8 md:p-10"
+          >
+            <div className="flex gap-4 items-start">
+              <div className="w-1 h-full min-h-[60px] bg-[#8144EC] rounded-full shrink-0" />
+              <div>
+                <p className="text-lg md:text-xl text-white/90 italic leading-relaxed mb-3">
+                  &ldquo;Without Everperform, we probably wouldn&apos;t have known, and therefore, wouldn&apos;t have been able to help.&rdquo;
+                </p>
+                <p className="text-sm text-white/40">
+                  <strong className="text-white/60">Jaene McKnight</strong>, Business Operations Manager, Rowe Partners
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* THREE PILLARS */}
+      <section id="pillars" className="relative overflow-hidden px-6 md:px-12 py-24" data-testid="section-pillars">
+        <div className="absolute inset-0">
+          <div className="absolute top-1/4 left-0 w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(35,193,151,0.06)_0%,transparent_65%)] pointer-events-none" />
+          <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(40,102,214,0.06)_0%,transparent_65%)] pointer-events-none" />
+        </div>
+        <div className="max-w-[1400px] mx-auto relative z-10">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="max-w-3xl mb-16">
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.15em] uppercase text-[#23C197] mb-3">
+              The Everperform Intelligence Platform
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1] mb-5">
+              One platform. Three outcomes that matter.
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed">
+              Everperform transforms weekly pulse signals into precise, prioritised intelligence &mdash; giving Explorers&apos; leadership team the clarity to meet compliance obligations, protect educator wellbeing, and drive sustainable performance across every centre.
+            </motion.p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {pillars.map((pillar, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.15 }}
+                className={`bg-gradient-to-b ${pillar.color} border ${pillar.border} rounded-2xl p-8 flex flex-col`}
+                data-testid={`card-pillar-${i}`}
+              >
+                <div className={`w-12 h-12 rounded-xl ${pillar.iconBg} flex items-center justify-center mb-5`}>
+                  <pillar.icon className={`h-6 w-6 ${pillar.accent}`} />
+                </div>
+                <p className={`text-xs font-bold tracking-[0.1em] uppercase ${pillar.accent} mb-2`}>{pillar.pillar}</p>
+                <h3 className="text-xl font-bold text-white mb-5 leading-snug">{pillar.headline}</h3>
+                <ul className="space-y-3 flex-1">
+                  {pillar.bullets.map((b, j) => (
+                    <li key={j} className="flex gap-3 text-sm text-white/50 leading-relaxed">
+                      <CheckCircle className={`h-4 w-4 ${pillar.accent} shrink-0 mt-0.5`} />
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* WELLBEING-PERFORMANCE CYCLE */}
+      <section className="bg-white/[0.02] border-y border-white/[0.06] px-6 md:px-12 py-24" data-testid="section-cycle">
+        <div className="max-w-[1400px] mx-auto">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center max-w-3xl mx-auto mb-16">
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.15em] uppercase text-[#2866D6] mb-3">
+              The Virtuous Cycle
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1] mb-5">
+              Better wellbeing. Better outcomes. Better business.
+            </motion.h2>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mb-16"
+          >
+            <div className="flex flex-wrap items-center justify-center gap-3 md:gap-2">
+              {[
+                "Educator feels supported",
+                "Engagement increases",
+                "Performance improves",
+                "Children thrive",
+                "Families stay",
+                "Centre reputation grows",
+                "Business grows",
+                "Reinvest in educators",
+              ].map((step, i) => (
+                <div key={i} className="flex items-center gap-2 md:gap-2">
+                  <div className="bg-gradient-to-r from-[#8144EC]/20 to-[#23C197]/20 border border-white/[0.08] rounded-xl px-4 py-3 text-sm font-medium text-white/80 whitespace-nowrap">
+                    {step}
+                  </div>
+                  {i < 7 && <ArrowRight className="h-4 w-4 text-white/20 shrink-0 hidden md:block" />}
+                  {i === 7 && <RefreshCw className="h-4 w-4 text-[#23C197] shrink-0 hidden md:block" />}
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            {stats.map((stat, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.08 }}
+                className="bg-white/[0.03] border border-white/[0.08] rounded-xl p-5 text-center"
+                data-testid={`card-stat-${i}`}
+              >
+                <div className="text-2xl md:text-3xl font-extrabold text-white mb-1 tracking-tight">{stat.value}</div>
+                <div className="text-[11px] text-white/40 leading-snug mb-2">{stat.label}</div>
+                <div className="text-[9px] text-white/20 uppercase tracking-wider">{stat.source}</div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* STAKEHOLDER BENEFITS */}
+      <section id="explorers" className="px-6 md:px-12 py-24" data-testid="section-stakeholders">
+        <div className="max-w-[1400px] mx-auto">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="max-w-3xl mb-16">
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.15em] uppercase text-emerald-400 mb-3">
+              Tailored for Explorers
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1] mb-5">
+              What this looks like for your group
+            </motion.h2>
+          </motion.div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {stakeholderBenefits.map((s, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.12 }}
+                className={`bg-gradient-to-b ${s.gradient} border ${s.border} rounded-2xl p-8`}
+                data-testid={`card-stakeholder-${i}`}
+              >
+                <div className="flex items-center gap-3 mb-6">
+                  <s.icon className={`h-6 w-6 ${s.color}`} />
+                  <h3 className="text-lg font-bold text-white">{s.title}</h3>
+                </div>
+                <ul className="space-y-3">
+                  {s.benefits.map((b, j) => (
+                    <li key={j} className="flex gap-3 text-sm text-white/50 leading-relaxed">
+                      <CheckCircle className={`h-4 w-4 ${s.color} shrink-0 mt-0.5`} />
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* IMPLEMENTATION TIMELINE */}
+      <section className="bg-white/[0.02] border-y border-white/[0.06] px-6 md:px-12 py-24" data-testid="section-timeline">
+        <div className="max-w-[1400px] mx-auto">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="max-w-3xl mb-16">
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.15em] uppercase text-amber-400 mb-3">
+              Implementation
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1] mb-5">
+              Simple to start. Fast to see results.
+            </motion.h2>
+          </motion.div>
+
+          <div className="relative">
+            <div className="hidden lg:block absolute top-[32px] left-[5%] right-[5%] h-[2px] bg-white/[0.06] z-0" />
+            <motion.div
+              className="hidden lg:block absolute top-[32px] left-[5%] right-[5%] h-[2px] z-[1] origin-left"
+              style={{ background: "linear-gradient(to right, #8144EC, #23C197, #f59e0b, #2866D6, #f43f5e)" }}
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 2, ease: "easeInOut" }}
+            />
+
+            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 relative z-10">
+              {timelinePhases.map((phase, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.15 }}
+                  data-testid={`card-timeline-${i}`}
+                >
+                  <div className="flex flex-col items-center text-center">
+                    <motion.div
+                      className={`relative w-16 h-16 rounded-full bg-gradient-to-br ${phase.color} flex items-center justify-center mb-4 shadow-lg`}
+                      whileHover={{ scale: 1.1 }}
+                    >
+                      <phase.icon className="h-7 w-7 text-white" />
+                    </motion.div>
+                    <span className={`text-[10px] font-bold tracking-wide uppercase ${phase.accent} mb-1`}>{phase.timeframe}</span>
+                    <h3 className="text-base font-bold text-white mb-2">{phase.title}</h3>
+                    <p className="text-[12px] text-white/40 leading-relaxed">{phase.desc}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-5"
+          >
+            {[
+              { val: "< 4 weeks", label: "Time to first actionable insight", icon: Sparkles },
+              { val: "60 seconds", label: "Educator time commitment per week", icon: Clock },
+              { val: "Any device", label: "No additional software for educators", icon: Smartphone },
+            ].map((item, i) => (
+              <div key={i} className="bg-gradient-to-r from-[#8144EC]/10 to-[#5058FF]/10 border border-[#8144EC]/20 rounded-xl p-6 flex items-center gap-4" data-testid={`card-callout-${i}`}>
+                <item.icon className="h-8 w-8 text-[#8144EC] shrink-0" />
+                <div>
+                  <div className="text-xl font-bold text-white">{item.val}</div>
+                  <div className="text-xs text-white/40">{item.label}</div>
+                </div>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ANNUAL SURVEY COMPARISON */}
+      <section className="px-6 md:px-12 py-24" data-testid="section-comparison">
+        <div className="max-w-[1000px] mx-auto">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center max-w-3xl mx-auto mb-16">
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.15em] uppercase text-rose-400 mb-3">
+              The Better Approach
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1] mb-5">
+              Why annual surveys can&apos;t solve this
+            </motion.h2>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="bg-white/[0.03] border border-white/[0.08] rounded-2xl overflow-hidden"
+            data-testid="table-comparison"
+          >
+            <div className="grid grid-cols-2 border-b border-white/[0.08]">
+              <div className="px-6 py-4 text-sm font-bold text-white/30 uppercase tracking-wider">Annual Survey</div>
+              <div className="px-6 py-4 text-sm font-bold text-[#8144EC] uppercase tracking-wider">Everperform</div>
+            </div>
+            {comparisonRows.map((row, i) => (
+              <div key={i} className={`grid grid-cols-2 ${i < comparisonRows.length - 1 ? "border-b border-white/[0.06]" : ""}`}>
+                <div className="px-6 py-4 text-sm text-white/30 leading-relaxed">{row.survey}</div>
+                <div className="px-6 py-4 text-sm text-white/70 leading-relaxed flex gap-2 items-start">
+                  <CheckCircle className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                  {row.ep}
+                </div>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* COMPLIANCE DEFENCE */}
+      <section id="defence" className="relative overflow-hidden px-6 md:px-12 py-24" data-testid="section-defence">
+        <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, #1B073C 0%, #0f0a1e 40%, #0a0a14 100%)" }} />
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(129,68,236,0.1)_0%,transparent_65%)] pointer-events-none" />
+        <div className="max-w-[1400px] mx-auto relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+              <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.15em] uppercase text-rose-400 mb-3">
+                Director &amp; PCBU Obligations
+              </motion.p>
+              <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold tracking-tight leading-[1.1] mb-6">
+                If a claim lands on your desk tomorrow, what&apos;s your defence?
+              </motion.h2>
+              <motion.div variants={fadeUp} className="space-y-4 text-sm text-white/50 leading-relaxed">
+                <p>
+                  Psychosocial injury claims are rising sharply across Australia. Workers compensation claims for mental health injuries average <strong className="text-white/80">$58,615</strong> in cost and <strong className="text-white/80">34.2 weeks</strong> of lost time &mdash; and insurers are increasingly paying out regardless of merit, then recovering costs through higher employer premiums.
+                </p>
+                <p>
+                  For Explorers&apos; directors, the question is simple: if an educator makes a claim tomorrow and alleges that you failed to identify and respond to psychosocial hazards in their workplace, what documented evidence do you have that you were proactively managing those risks?
+                </p>
+                <p className="text-white/70 font-medium">
+                  This isn&apos;t about catching people out. It&apos;s about proving you did the right thing &mdash; and protecting yourself when someone claims you didn&apos;t.
+                </p>
+              </motion.div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <p className="text-xs font-semibold tracking-[0.15em] uppercase text-[#8144EC] mb-5">
+                Everperform&apos;s System of Record provides
+              </p>
+              <div className="space-y-4">
+                {complianceDefencePoints.map((point, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, x: 20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: i * 0.1 }}
+                    className="flex gap-4 items-start bg-white/[0.03] border border-white/[0.08] rounded-xl p-5 hover:border-[#8144EC]/30 transition-colors"
+                    data-testid={`card-defence-${i}`}
+                  >
+                    <div className="w-10 h-10 rounded-lg bg-[#8144EC]/15 flex items-center justify-center shrink-0">
+                      <point.icon className="h-5 w-5 text-[#8144EC]" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold text-white mb-1">{point.label}</p>
+                      <p className="text-xs text-white/40 leading-relaxed">{point.desc}</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* SOCIAL PROOF */}
+      <section className="px-6 md:px-12 py-24 border-b border-white/[0.06]" data-testid="section-social-proof">
+        <div className="max-w-[1400px] mx-auto">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center max-w-3xl mx-auto mb-12">
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.15em] uppercase text-white/30 mb-3">
+              Trusted Partners
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold tracking-tight leading-[1.1] mb-5">
+              Trusted by organisations who take their people seriously
+            </motion.h2>
+          </motion.div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-12">
+            {[
+              { name: "Pitcher Partners", type: "Professional Services" },
+              { name: "Rowe Partners", type: "Professional Services" },
+              { name: "Capital Advisory", type: "Financial Services" },
+              { name: "Master Builders Victoria", type: "Industry Body" },
+            ].map((org, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.08 }}
+                className="bg-white/[0.03] border border-white/[0.08] rounded-xl p-6 text-center"
+                data-testid={`card-trust-${i}`}
+              >
+                <p className="text-sm font-bold text-white/70 mb-1">{org.name}</p>
+                <p className="text-[11px] text-white/30">{org.type}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-8 md:p-10 max-w-3xl mx-auto text-center"
+          >
+            <p className="text-lg text-white/70 italic leading-relaxed mb-4">
+              &ldquo;91.6% of managers believe providing clarity to teams is a strength &mdash; but Everperform data shows far fewer are actually engaging with their team&apos;s wellbeing signals.&rdquo;
+            </p>
+            <p className="text-xs text-white/30 uppercase tracking-wider">Everperform Platform Data</p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* CTA / CONTACT */}
+      <section id="contact" className="relative overflow-hidden px-6 md:px-12 py-24" data-testid="section-contact">
+        <div className="absolute inset-0">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(129,68,236,0.1)_0%,transparent_65%)] pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(35,193,151,0.06)_0%,transparent_65%)] pointer-events-none" />
+        </div>
+        <div className="max-w-[1100px] mx-auto relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+              <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.15em] uppercase text-[#8144EC] mb-3">
+                Next Steps
+              </motion.p>
+              <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold tracking-tight leading-[1.1] mb-6">
+                Let&apos;s talk about what Everperform could do for Explorers
+              </motion.h2>
+              <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed mb-8">
+                We&apos;ve prepared this page specifically for the Explorers Early Learning leadership team. We&apos;d love to walk you through a live demo tailored to your centre structure and show you exactly what early warning signals and compliance documentation would look like for your group.
+              </motion.p>
+              <motion.div variants={fadeUp} className="space-y-5">
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-[#8144EC]/15 flex items-center justify-center shrink-0">
+                    <Mail className="h-5 w-5 text-[#8144EC]" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-white/30 mb-0.5">Contact</p>
+                    <a href="mailto:simon.thomson@everperform.com" className="text-sm font-medium text-white/70 hover:text-white transition-colors no-underline" data-testid="link-contact-email">
+                      simon.thomson@everperform.com
+                    </a>
+                  </div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/15 flex items-center justify-center shrink-0">
+                    <BookOpen className="h-5 w-5 text-emerald-400" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-white/30 mb-0.5">Learn More</p>
+                    <a href="https://everperform.com" className="text-sm font-medium text-white/70 hover:text-white transition-colors no-underline" data-testid="link-learn-more">
+                      everperform.com
+                    </a>
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
+
+            <LeadCaptureForm />
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="border-t border-white/[0.06] px-6 md:px-12 py-8">
+        <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <img src={explorersLogo} alt="Explorers" className="h-8 w-auto" />
+            <div className="w-px h-5 bg-white/10" />
+            <img src={everperformLogo} alt="Everperform" className="h-4 w-auto" />
+          </div>
+          <p className="text-[11px] text-white/20 text-center md:text-right italic">
+            This page has been prepared exclusively for Explorers Early Learning and is not publicly listed on everperform.com.
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}
