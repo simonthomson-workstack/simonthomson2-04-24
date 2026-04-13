@@ -456,9 +456,9 @@ export default function PartnersExplorers() {
               </motion.div>
 
               <motion.h1 variants={fadeUp} className="text-4xl md:text-5xl lg:text-[56px] font-bold mb-6 leading-[1.08] tracking-[-0.02em]" data-testid="text-hero-heading">
-                Your educators care for<br />Victoria&apos;s children.{" "}
+                Your educators care for<br />Victoria&apos;s future.{" "}
                 <span className="bg-gradient-to-r from-[#8144EC] via-[#5058FF] to-[#23C197] bg-clip-text text-transparent">
-                  Who&apos;s looking after them?
+                  How can we care for them?
                 </span>
               </motion.h1>
 
