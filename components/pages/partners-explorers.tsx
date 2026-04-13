@@ -422,14 +422,6 @@ export default function PartnersExplorers() {
             <button onClick={() => scrollToSection("pillars")} className="text-[13px] font-medium text-white/50 hover:text-white transition-colors px-3 py-1.5 rounded-lg hover:bg-white/[0.06]" data-testid="nav-pillars">How It Works</button>
             <button onClick={() => scrollToSection("explorers")} className="text-[13px] font-medium text-white/50 hover:text-white transition-colors px-3 py-1.5 rounded-lg hover:bg-white/[0.06]" data-testid="nav-explorers-benefits">For Explorers</button>
             <button onClick={() => scrollToSection("defence")} className="text-[13px] font-medium text-white/50 hover:text-white transition-colors px-3 py-1.5 rounded-lg hover:bg-white/[0.06]" data-testid="nav-defence">Compliance</button>
-            <Button
-              size="sm"
-              className="gap-1.5 ml-2 bg-gradient-to-r from-[#8144EC] to-[#5058FF] hover:from-[#9258f5] hover:to-[#6068ff] border-0 h-8 text-xs"
-              onClick={() => scrollToSection("contact")}
-              data-testid="button-nav-contact"
-            >
-              Book a Demo <ArrowRight className="h-3 w-3" />
-            </Button>
           </div>
         </div>
       </div>
