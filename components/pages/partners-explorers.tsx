@@ -254,7 +254,7 @@ const timelinePhases = [
 
 const stakeholderBenefits = [
   {
-    title: "For Explorers Directors / Owners",
+    title: "For Explorers Directors",
     icon: Building2,
     color: "text-violet-400",
     border: "border-violet-500/20",
@@ -695,16 +695,16 @@ export default function PartnersExplorers() {
             </motion.p>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-16 items-center">
             {/* Animated Orbiting Cycle */}
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="flex items-center justify-center"
+              className="flex items-center justify-center order-2 lg:order-1"
             >
-              <div className="relative w-[340px] h-[340px] md:w-[400px] md:h-[400px]">
+              <div className="relative w-[320px] h-[320px] sm:w-[380px] sm:h-[380px] md:w-[420px] md:h-[420px]">
                 {/* Outer ring */}
                 <svg className="absolute inset-0 w-full h-full" viewBox="0 0 400 400">
                   <circle cx="200" cy="200" r="170" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="2" />
@@ -802,7 +802,7 @@ export default function PartnersExplorers() {
             </motion.div>
 
             {/* Engine feature cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 order-1 lg:order-2">
               {[
                 {
                   icon: Smartphone,
