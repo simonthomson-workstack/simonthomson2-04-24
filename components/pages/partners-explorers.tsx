@@ -50,43 +50,49 @@ const stagger = {
 const problemCards = [
   {
     icon: AlertTriangle,
-    signal: "Burnout is the #1 workforce risk",
-    reality: "ECE educators burn out at alarming rates. With 20+ centres, Explorers\u2019 leadership can\u2019t be in every room every day to see it coming.",
+    signal: "Psychosocial injury rates 2\u00d7 the national average",
+    reality: "ECEC workers experience psychosocial injury claim rates of 14.2 per million hours worked \u2014 more than double the all-industry rate of 6.5. This isn\u2019t a perception problem. It\u2019s a measured, compensable harm.",
+    source: "Jobs & Skills Australia, 2024",
     color: "text-red-400",
     bg: "bg-red-500/10",
   },
   {
     icon: Eye,
     signal: "You can\u2019t manage what you can\u2019t see",
-    reality: "Centre managers may not surface concerns until it\u2019s too late \u2014 resignations, extended leave, or incident reports.",
+    reality: "With 268,000 ECEC workers nationally and a 91% female workforce, the sector faces systemic psychosocial risks \u2014 high job demands, exposure to trauma, violence, and bullying. Centre managers may not surface concerns until resignations or claims arrive.",
+    source: "2024 National ECEC Workforce Census",
     color: "text-amber-400",
     bg: "bg-amber-500/10",
   },
   {
     icon: Clock,
     signal: "Annual surveys are too slow",
-    reality: "By the time an annual engagement survey reveals a problem, you\u2019ve already lost your best educators.",
+    reality: "Research shows educators in lower-wellbeing profiles report significantly higher intentions to resign. By the time an annual survey reveals a problem, your best educators have already left.",
+    source: "Early Childhood Education & Development, 2024",
     color: "text-orange-400",
     bg: "bg-orange-500/10",
   },
   {
     icon: Scale,
-    signal: "Compliance obligations have changed",
-    reality: "Victorian Psychological Health Regulations 2025 require documented, proactive hazard identification \u2014 not just reactive responses.",
+    signal: "Victorian policy now mandates psychosocial risk registers",
+    reality: "Victorian education policy requires services to identify psychosocial hazards and include at least five core risks in OHS risk registers \u2014 work-related violence, bullying, sexual harassment, exposure to trauma, and high job demands.",
+    source: "Victorian DET Psychological Health & Safety Policy",
     color: "text-violet-400",
     bg: "bg-violet-500/10",
   },
   {
     icon: ShieldCheck,
     signal: "Director risk is personal",
-    reality: "WHS officer duties are non-delegable. If an educator makes a psychosocial injury claim and you can\u2019t show you had a system in place, the exposure is personal.",
+    reality: "WHS officer duties are non-delegable. If an educator makes a psychosocial injury claim and you can\u2019t show you had a system in place, the exposure is personal. Median cost per mental health claim: $58,615.",
+    source: "Safe Work Australia",
     color: "text-rose-400",
     bg: "bg-rose-500/10",
   },
   {
     icon: Users,
-    signal: "Retention costs compound",
-    reality: "Every educator lost costs 1.5\u20132\u00d7 their salary to replace \u2014 and disrupts children\u2019s attachment and learning continuity.",
+    signal: "4,500+ vacancies and rising",
+    reality: "The sector has been described as in \u201ccrisis\u201d with over 4,500 vacancies advertised nationally at any given time. Victoria saw an 11% increase in EC teacher registrations in one year alone \u2014 demand is accelerating faster than supply.",
+    source: "Child Care Alliance / VIT Registration Data",
     color: "text-blue-400",
     bg: "bg-blue-500/10",
   },
@@ -106,7 +112,7 @@ const pillars = [
       "Named, transparent data means you can identify exactly which teams, centres, or individuals need support",
       "Fully auditable System of Record protects directors by demonstrating proactive identification and response",
       "If a claim is made, you have documented evidence that you had a system in place, you saw the signals, and you acted",
-      "Satisfies the \u201cidentify, assess, control\u201d cycle required under WHS psychosocial safety regulations",
+      "Satisfies Victorian requirements to include five core psychosocial risks in OHS registers and demonstrate systematic controls",
     ],
   },
   {
@@ -121,7 +127,7 @@ const pillars = [
       "Pulse engine surfaces early warning signals for burnout, disengagement, workload stress, and relationship breakdown",
       "Centre managers receive AI-guided conversation prompts \u2014 the right conversation, with the right person, at the right time",
       "Moves your approach from reactive (\u201cthey just resigned\u201d) to proactive (\u201clet\u2019s check in on Sarah\u201d)",
-      "Employees who enjoy better wellbeing are more productive, more engaged, and stay longer",
+      "Research confirms: educators in higher-wellbeing profiles show significantly lower intention to resign \u2014 wellbeing directly predicts retention",
       "Named transparency means leadership can see where managers are supporting teams \u2014 and where they aren\u2019t",
     ],
   },
@@ -138,18 +144,18 @@ const pillars = [
       "Unify pulse sentiment with operational metrics to understand the connection between wellbeing and performance",
       "Identify high performers carrying unsustainable loads \u2014 the most dangerous attrition risk",
       "Lift underperformance with insight rather than guesswork",
-      "Retention, absenteeism, and presenteeism all improve when people feel genuinely supported",
+      "Services with better retention invest in protected non-contact time, clear role boundaries, and structured support \u2014 Everperform tracks whether those levers are working",
     ],
   },
 ];
 
 const stats = [
-  { value: "21\u00d7", label: "ROI on wellbeing and engagement interventions", source: "Deloitte / Gallup" },
-  { value: "70%", label: "of engagement variance attributable to the direct manager", source: "Gallup" },
-  { value: "$6.5B", label: "estimated annual cost of burnout to Australian employers", source: "PwC / Beyond Blue" },
-  { value: "1.5\u20132\u00d7", label: "salary cost to replace a mid-level employee", source: "SHRM" },
-  { value: "34.2 wks", label: "average time lost per mental health workers comp claim", source: "Safe Work Australia" },
-  { value: "$58,615", label: "median cost per mental health claim", source: "Safe Work Australia" },
+  { value: "14.2", label: "psychosocial claims per million hours in ECEC \u2014 vs 6.5 all-industry", source: "Jobs & Skills Australia" },
+  { value: "268K", label: "ECEC workers nationally, 91% female \u2014 systemic psychosocial exposure", source: "2024 National Census" },
+  { value: "4,500+", label: "ECEC vacancies advertised at any point in time across Australia", source: "Child Care Alliance" },
+  { value: "11%", label: "growth in Victorian EC teacher registrations in a single year", source: "VIT Workforce Data 2023" },
+  { value: "$58,615", label: "median cost per mental health workers\u2019 compensation claim", source: "Safe Work Australia" },
+  { value: "5", label: "core psychosocial risks Victorian services must now include in OHS registers", source: "Victorian DET" },
 ];
 
 const comparisonRows = [
@@ -526,10 +532,10 @@ export default function PartnersExplorers() {
       <div className="bg-white/[0.02] border-y border-white/[0.06] px-6 md:px-12">
         <div className="max-w-[1400px] mx-auto flex flex-wrap">
           {[
-            { icon: AlertTriangle, text: "Burnout epidemic in ECE \u2014 39 studies, 13 countries" },
-            { icon: Scale, text: "Victorian Psychological Health Regulations 2025" },
-            { icon: Users, text: "96%+ female workforce \u2014 compounding systemic factors" },
-            { icon: Heart, text: "Direct link: educator wellbeing \u2192 child outcomes" },
+            { icon: AlertTriangle, text: "Psychosocial injury claims 2\u00d7 all-industry rate in ECEC" },
+            { icon: Scale, text: "Victorian policy: 5 psychosocial risks mandatory in OHS registers" },
+            { icon: Users, text: "268,000 ECEC workers nationally \u2014 91% female" },
+            { icon: Heart, text: "Lower wellbeing = higher resignation intention (peer-reviewed)" },
             { icon: ShieldCheck, text: "Non-delegable director duties under WHS law" },
           ].map((item, i) => (
             <div key={i} className="flex flex-1 min-w-[220px] items-center gap-3 py-4 px-5 border-r border-white/[0.06] last:border-r-0 text-[12px] font-medium text-white/50">
@@ -552,7 +558,7 @@ export default function PartnersExplorers() {
               The challenge no one talks about in early learning
             </motion.h2>
             <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed">
-              Early childhood education in Australia is in crisis. Educators face a unique cocktail of psychosocial hazards &mdash; emotional labour, exposure to aggression, insufficient breaks, and vicarious trauma. When educators burn out, children suffer. And the regulatory landscape has fundamentally changed.
+              Australia&apos;s ECEC workforce is in crisis. With 268,000 workers nationally facing psychosocial injury claim rates more than double the all-industry average, and over 4,500 vacancies advertised at any given time, the sector is under unprecedented pressure. Educators face a unique cocktail of hazards &mdash; high job demands, exposure to traumatic events, aggression, and bullying. When they burn out, children suffer. And the regulatory landscape has fundamentally changed.
             </motion.p>
           </motion.div>
 
@@ -571,7 +577,10 @@ export default function PartnersExplorers() {
                   <card.icon className={`h-5 w-5 ${card.color}`} />
                 </div>
                 <h3 className="text-base font-bold text-white mb-2">{card.signal}</h3>
-                <p className="text-sm text-white/40 leading-relaxed">{card.reality}</p>
+                <p className="text-sm text-white/40 leading-relaxed mb-3">{card.reality}</p>
+                {card.source && (
+                  <p className="text-[10px] text-white/20 uppercase tracking-wider font-medium">{card.source}</p>
+                )}
               </motion.div>
             ))}
           </div>
