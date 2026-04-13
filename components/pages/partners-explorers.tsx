@@ -454,7 +454,7 @@ function LeadCaptureForm() {
 export default function PartnersExplorers() {
   const prefersReducedMotion = useReducedMotion();
   return (
-    <div className="min-h-screen text-white overflow-x-hidden relative">
+    <div className="min-h-screen text-white overflow-x-hidden relative dark">
       <Navigation />
 
       <div className="sticky top-16 z-[45] bg-[#0a0a14]/95 backdrop-blur-xl border-b border-white/[0.06]" data-testid="subnav-explorers">
