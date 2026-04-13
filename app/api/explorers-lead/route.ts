@@ -21,8 +21,8 @@ export async function POST(request: NextRequest) {
         const transporter = createEmailTransporter();
         await transporter.sendMail({
           from: `"Everperform Website" <${process.env.SMTP_USER || "noreply@everperform.com"}>`,
-          to: "simon.thomson@everperform.com",
-          bcc: "matt.vondermuhll@everperform.com",
+          to: "matt.vondermuhll@everperform.com",
+          bcc: "wade.keenan@everperform.com",
           subject: `[Explorers Lead] ${data.fullName} — Explorers Early Learning Interest`,
           html: `
             <div style="font-family: -apple-system, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">

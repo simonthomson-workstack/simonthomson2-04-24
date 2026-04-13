@@ -22,6 +22,7 @@ import {
   Leaf,
   Building2,
   Smartphone,
+  Phone,
   ChevronRight,
   ArrowUpRight,
   RefreshCw,
@@ -944,26 +945,28 @@ export default function PartnersExplorers() {
               <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed mb-8">
                 We&apos;ve prepared this page specifically for the Explorers Early Learning leadership team. We&apos;d love to walk you through a live demo tailored to your centre structure and show you exactly what early warning signals and compliance documentation would look like for your group.
               </motion.p>
-              <motion.div variants={fadeUp} className="space-y-5">
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#8144EC]/15 flex items-center justify-center shrink-0">
-                    <Mail className="h-5 w-5 text-[#8144EC]" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-white/30 mb-0.5">Contact</p>
-                    <a href="mailto:simon.thomson@everperform.com" className="text-sm font-medium text-white/70 hover:text-white transition-colors no-underline" data-testid="link-contact-email">
-                      simon.thomson@everperform.com
+              <motion.div variants={fadeUp} className="space-y-6">
+                <div className="bg-white/[0.03] border border-white/[0.08] rounded-xl p-5">
+                  <p className="text-base font-bold text-white mb-0.5" data-testid="text-contact-matt">Matt Von der Muhll</p>
+                  <p className="text-xs text-white/40 mb-3">Co-CEO &mdash; Commercial &amp; Operations</p>
+                  <div className="flex flex-col gap-1.5">
+                    <a href="tel:+61409133561" className="flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors no-underline" data-testid="link-matt-phone">
+                      <Phone className="h-3.5 w-3.5 text-[#8144EC]" /> +61 409 133 561
+                    </a>
+                    <a href="mailto:matt.vondermuhll@everperform.com" className="flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors no-underline" data-testid="link-matt-email">
+                      <Mail className="h-3.5 w-3.5 text-[#8144EC]" /> matt.vondermuhll@everperform.com
                     </a>
                   </div>
                 </div>
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/15 flex items-center justify-center shrink-0">
-                    <BookOpen className="h-5 w-5 text-emerald-400" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-white/30 mb-0.5">Learn More</p>
-                    <a href="https://everperform.com" className="text-sm font-medium text-white/70 hover:text-white transition-colors no-underline" data-testid="link-learn-more">
-                      everperform.com
+                <div className="bg-white/[0.03] border border-white/[0.08] rounded-xl p-5">
+                  <p className="text-base font-bold text-white mb-0.5" data-testid="text-contact-wade">Wade Keenan</p>
+                  <p className="text-xs text-white/40 mb-3">Founder, Co-CEO &mdash; Product</p>
+                  <div className="flex flex-col gap-1.5">
+                    <a href="tel:+61419599261" className="flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors no-underline" data-testid="link-wade-phone">
+                      <Phone className="h-3.5 w-3.5 text-emerald-400" /> +61 419 599 261
+                    </a>
+                    <a href="mailto:wade.keenan@everperform.com" className="flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors no-underline" data-testid="link-wade-email">
+                      <Mail className="h-3.5 w-3.5 text-emerald-400" /> wade.keenan@everperform.com
                     </a>
                   </div>
                 </div>
