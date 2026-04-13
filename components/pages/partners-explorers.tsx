@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
@@ -310,6 +310,7 @@ function scrollToSection(id: string) {
 }
 
 function LeadCaptureForm() {
+  const [mounted, setMounted] = useState(false);
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -319,6 +320,8 @@ function LeadCaptureForm() {
     message: "",
   });
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+
+  useEffect(() => { setMounted(true); }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -339,6 +342,14 @@ function LeadCaptureForm() {
     }
   };
 
+  if (!mounted) {
+    return (
+      <div className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-8 md:p-10 min-h-[400px] flex items-center justify-center">
+        <div className="text-sm text-white/30">Loading form...</div>
+      </div>
+    );
+  }
+
   if (status === "success") {
     return (
       <motion.div
@@ -356,7 +367,7 @@ function LeadCaptureForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-8 md:p-10 space-y-5" data-testid="form-explorers-lead">
+    <form onSubmit={handleSubmit} className="bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-8 md:p-10 space-y-5" data-testid="form-explorers-lead" suppressHydrationWarning>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div>
           <label className="block text-xs font-semibold text-white/60 mb-2">Full Name *</label>
