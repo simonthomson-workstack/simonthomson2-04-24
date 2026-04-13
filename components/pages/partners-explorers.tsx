@@ -454,10 +454,10 @@ function LeadCaptureForm() {
 export default function PartnersExplorers() {
   const prefersReducedMotion = useReducedMotion();
   return (
-    <div className="min-h-screen text-white overflow-x-hidden">
+    <div className="min-h-screen text-white overflow-x-hidden relative">
       <Navigation />
 
-      <div className="sticky top-16 z-40 bg-[#0a0a14]/95 backdrop-blur-xl border-b border-white/[0.06]" data-testid="subnav-explorers">
+      <div className="sticky top-16 z-[45] bg-[#0a0a14]/95 backdrop-blur-xl border-b border-white/[0.06]" data-testid="subnav-explorers">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 h-12 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <img src={explorersLogo} alt="Explorers Early Learning" className="h-7 w-auto" data-testid="img-explorers-logo-subnav" />
@@ -565,7 +565,7 @@ export default function PartnersExplorers() {
       {/* THE PROBLEM */}
       <section id="challenge" className="relative px-6 md:px-12 py-24" data-testid="section-challenge">
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(129,68,236,0.06)_0%,transparent_65%)] pointer-events-none" />
-        <div className="max-w-[1400px] mx-auto relative z-10">
+        <div className="max-w-[1400px] mx-auto relative z-[1]">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="max-w-3xl mb-16">
             <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.15em] uppercase text-[#8144EC] mb-3">
               The Critical Challenge
@@ -622,7 +622,7 @@ export default function PartnersExplorers() {
           <div className="absolute top-1/4 left-0 w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(35,193,151,0.06)_0%,transparent_65%)] pointer-events-none" />
           <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(40,102,214,0.06)_0%,transparent_65%)] pointer-events-none" />
         </div>
-        <div className="max-w-[1400px] mx-auto relative z-10">
+        <div className="max-w-[1400px] mx-auto relative z-[1]">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="max-w-3xl mb-16">
             <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.15em] uppercase text-[#23C197] mb-3">
               The Everperform Intelligence Platform
@@ -671,7 +671,7 @@ export default function PartnersExplorers() {
         <div className="absolute -bottom-24 -left-24 w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(35,193,151,0.12)_0%,transparent_65%)] pointer-events-none" />
         <div className="absolute inset-0 pointer-events-none opacity-[0.04]" style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "32px 32px" }} />
 
-        <div className="max-w-[1400px] mx-auto relative z-10">
+        <div className="max-w-[1400px] mx-auto relative z-[1]">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="mb-16">
             <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.15em] uppercase text-violet-400 mb-3">
               The Everperform Intelligence Engine
@@ -1011,7 +1011,7 @@ export default function PartnersExplorers() {
               transition={{ duration: 2, ease: "easeInOut" }}
             />
 
-            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 relative z-10">
+            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 relative z-[1]">
               {timelinePhases.map((phase, i) => (
                 <motion.div
                   key={i}
@@ -1109,7 +1109,7 @@ export default function PartnersExplorers() {
       <section id="defence" className="relative overflow-hidden px-6 md:px-12 py-24" data-testid="section-defence">
         <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, #1B073C 0%, #0f0a1e 40%, #0a0a14 100%)" }} />
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(129,68,236,0.1)_0%,transparent_65%)] pointer-events-none" />
-        <div className="max-w-[1400px] mx-auto relative z-10">
+        <div className="max-w-[1400px] mx-auto relative z-[1]">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
               <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.15em] uppercase text-rose-400 mb-3">
@@ -1197,7 +1197,7 @@ export default function PartnersExplorers() {
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(129,68,236,0.1)_0%,transparent_65%)] pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(35,193,151,0.06)_0%,transparent_65%)] pointer-events-none" />
         </div>
-        <div className="max-w-[1100px] mx-auto relative z-10">
+        <div className="max-w-[1100px] mx-auto relative z-[1]">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
               <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.15em] uppercase text-[#8144EC] mb-3">
