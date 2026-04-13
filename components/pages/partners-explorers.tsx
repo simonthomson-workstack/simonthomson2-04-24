@@ -491,6 +491,14 @@ export default function PartnersExplorers() {
               transition={{ duration: 0.8, delay: 0.3 }}
               className="hidden lg:flex flex-col gap-4"
             >
+              <div className="grid grid-cols-2 gap-3 mb-4">
+                <div className="rounded-2xl overflow-hidden border border-white/[0.08] aspect-[4/3]">
+                  <img src="/assets/educator-classroom.jpg" alt="Educator in a bright early learning classroom" className="w-full h-full object-cover" data-testid="img-hero-educator" />
+                </div>
+                <div className="rounded-2xl overflow-hidden border border-white/[0.08] aspect-[4/3]">
+                  <img src="/assets/toddler-playing.jpg" alt="Toddler exploring through play" className="w-full h-full object-cover" data-testid="img-hero-toddler" />
+                </div>
+              </div>
               <div className="relative bg-white/[0.03] border border-white/[0.08] rounded-2xl p-8 backdrop-blur-sm">
                 <div className="flex items-center gap-4 mb-6">
                   <img src={explorersLogo} alt="Explorers" className="h-14 w-auto" data-testid="img-explorers-logo-hero" />
@@ -574,15 +582,20 @@ export default function PartnersExplorers() {
             viewport={{ once: true }}
             className="mt-12 bg-gradient-to-r from-[#8144EC]/10 to-[#5058FF]/10 border border-[#8144EC]/20 rounded-2xl p-8 md:p-10"
           >
-            <div className="flex gap-4 items-start">
-              <div className="w-1 h-full min-h-[60px] bg-[#8144EC] rounded-full shrink-0" />
-              <div>
-                <p className="text-lg md:text-xl text-white/90 italic leading-relaxed mb-3">
-                  &ldquo;Without Everperform, we probably wouldn&apos;t have known, and therefore, wouldn&apos;t have been able to help.&rdquo;
-                </p>
-                <p className="text-sm text-white/40">
-                  <strong className="text-white/60">Everperform Client</strong>
-                </p>
+            <div className="flex flex-col md:flex-row gap-6 items-center">
+              <div className="w-full md:w-48 shrink-0 rounded-xl overflow-hidden border border-white/[0.08]">
+                <img src="/assets/child-blocks.jpg" alt="Child stacking building blocks" className="w-full h-40 md:h-full object-cover" data-testid="img-problem-blocks" />
+              </div>
+              <div className="flex gap-4 items-start flex-1">
+                <div className="w-1 h-full min-h-[60px] bg-[#8144EC] rounded-full shrink-0" />
+                <div>
+                  <p className="text-lg md:text-xl text-white/90 italic leading-relaxed mb-3">
+                    &ldquo;Without Everperform, we probably wouldn&apos;t have known, and therefore, wouldn&apos;t have been able to help.&rdquo;
+                  </p>
+                  <p className="text-sm text-white/40">
+                    <strong className="text-white/60">Everperform Client</strong>
+                  </p>
+                </div>
               </div>
             </div>
           </motion.div>
@@ -925,6 +938,39 @@ export default function PartnersExplorers() {
         </div>
       </section>
 
+      {/* HUMANITY IMAGE BAND */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="relative overflow-hidden"
+      >
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-0">
+          {[
+            { src: "/assets/educator-classroom.jpg", alt: "Educator smiling in a creative early learning space" },
+            { src: "/assets/toddler-playing.jpg", alt: "Toddler engaged in play-based learning" },
+            { src: "/assets/child-blocks.jpg", alt: "Young child building with colourful blocks" },
+            { src: "/assets/child-building.jpg", alt: "Child developing fine motor skills with building blocks" },
+          ].map((img, i) => (
+            <div key={i} className="aspect-[16/9] overflow-hidden relative group">
+              <img
+                src={img.src}
+                alt={img.alt}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                data-testid={`img-band-${i}`}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a14]/60 to-transparent" />
+            </div>
+          ))}
+        </div>
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <p className="text-white/80 text-lg md:text-2xl font-bold tracking-tight text-center drop-shadow-lg px-4">
+            Because every educator deserves to thrive
+          </p>
+        </div>
+      </motion.div>
+
       {/* IMPLEMENTATION TIMELINE */}
       <section className="bg-white/[0.02] border-y border-white/[0.06] px-6 md:px-12 py-24" data-testid="section-timeline">
         <div className="max-w-[1400px] mx-auto">
@@ -1162,6 +1208,9 @@ export default function PartnersExplorers() {
                     </a>
                   </div>
                 </div>
+              </motion.div>
+              <motion.div variants={fadeUp} className="mt-6 rounded-2xl overflow-hidden border border-white/[0.08]">
+                <img src="/assets/child-building.jpg" alt="Children learning through play" className="w-full h-48 object-cover" data-testid="img-cta-children" />
               </motion.div>
             </motion.div>
 
