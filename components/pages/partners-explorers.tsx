@@ -734,29 +734,32 @@ export default function PartnersExplorers() {
                   { label: "Record", angle: 270, icon: FileCheck, color: "from-amber-500 to-amber-600", delay: 0.9 },
                 ].map((node) => {
                   const rad = (node.angle - 90) * (Math.PI / 180);
-                  const r = 170;
-                  const cx = 200 + r * Math.cos(rad);
-                  const cy = 200 + r * Math.sin(rad);
-                  const xPct = (cx / 400) * 100;
-                  const yPct = (cy / 400) * 100;
+                  const rPct = 42.5;
+                  const xPct = 50 + rPct * Math.cos(rad);
+                  const yPct = 50 + rPct * Math.sin(rad);
                   return (
-                    <motion.div
+                    <div
                       key={node.label}
                       className="absolute"
-                      style={{ left: `${xPct}%`, top: `${yPct}%`, transform: "translate(-50%, -50%)" }}
-                      initial={{ opacity: 0, scale: 0 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.5, delay: node.delay + 0.8, type: "spring", stiffness: 200 }}
+                      style={{ left: `${xPct}%`, top: `${yPct}%` }}
                     >
                       <motion.div
-                        whileHover={{ scale: 1.15 }}
-                        className={`w-16 h-16 md:w-[72px] md:h-[72px] rounded-2xl bg-gradient-to-br ${node.color} flex flex-col items-center justify-center shadow-lg cursor-default`}
+                        className="relative"
+                        style={{ transform: "translate(-50%, -50%)" }}
+                        initial={{ opacity: 0, scale: 0 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5, delay: node.delay + 0.8, type: "spring", stiffness: 200 }}
                       >
-                        <node.icon className="h-5 w-5 text-white mb-0.5" />
-                        <span className="text-[9px] font-bold text-white/90 uppercase tracking-wide">{node.label}</span>
+                        <motion.div
+                          whileHover={{ scale: 1.15 }}
+                          className={`w-16 h-16 md:w-[72px] md:h-[72px] rounded-2xl bg-gradient-to-br ${node.color} flex flex-col items-center justify-center shadow-lg cursor-default`}
+                        >
+                          <node.icon className="h-5 w-5 text-white mb-0.5" />
+                          <span className="text-[9px] font-bold text-white/90 uppercase tracking-wide">{node.label}</span>
+                        </motion.div>
                       </motion.div>
-                    </motion.div>
+                    </div>
                   );
                 })}
 
@@ -771,7 +774,7 @@ export default function PartnersExplorers() {
                   >
                     <div
                       className="absolute w-3 h-3 rounded-full bg-[#8144EC] shadow-[0_0_12px_rgba(129,68,236,0.6)]"
-                      style={{ left: "50%", top: "50%", marginLeft: "-6px", marginTop: "-176px" }}
+                      style={{ left: "calc(50% - 6px)", top: "7.5%" }}
                     />
                   </motion.div>
                 )}
