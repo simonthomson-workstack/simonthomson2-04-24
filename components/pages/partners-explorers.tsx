@@ -574,7 +574,7 @@ export default function PartnersExplorers() {
                   &ldquo;Without Everperform, we probably wouldn&apos;t have known, and therefore, wouldn&apos;t have been able to help.&rdquo;
                 </p>
                 <p className="text-sm text-white/40">
-                  <strong className="text-white/60">Jaene McKnight</strong>, Business Operations Manager, Rowe Partners
+                  <strong className="text-white/60">Everperform Client</strong>
                 </p>
               </div>
             </div>
@@ -905,34 +905,12 @@ export default function PartnersExplorers() {
         <div className="max-w-[1400px] mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center max-w-3xl mx-auto mb-12">
             <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.15em] uppercase text-white/30 mb-3">
-              Trusted Partners
+              Trusted Platform
             </motion.p>
             <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold tracking-tight leading-[1.1] mb-5">
               Trusted by organisations who take their people seriously
             </motion.h2>
           </motion.div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-12">
-            {[
-              { name: "Pitcher Partners", type: "Professional Services" },
-              { name: "Rowe Partners", type: "Professional Services" },
-              { name: "Capital Advisory", type: "Financial Services" },
-              { name: "Master Builders Victoria", type: "Industry Body" },
-            ].map((org, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.08 }}
-                className="bg-white/[0.03] border border-white/[0.08] rounded-xl p-6 text-center"
-                data-testid={`card-trust-${i}`}
-              >
-                <p className="text-sm font-bold text-white/70 mb-1">{org.name}</p>
-                <p className="text-[11px] text-white/30">{org.type}</p>
-              </motion.div>
-            ))}
-          </div>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
