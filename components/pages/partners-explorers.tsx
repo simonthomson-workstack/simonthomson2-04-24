@@ -51,50 +51,86 @@ const problemCards = [
   {
     icon: AlertTriangle,
     signal: "Psychosocial injury rates 2\u00d7 the national average",
-    reality: "ECEC workers experience psychosocial injury claim rates of 14.2 per million hours worked \u2014 more than double the all-industry rate of 6.5. This isn\u2019t a perception problem. It\u2019s a measured, compensable harm.",
+    stat: "14.2",
+    statLabel: "claims per million hours",
+    reality: "ECEC workers experience psychosocial injury claim rates more than double the all-industry rate of 6.5. This isn\u2019t a perception problem. It\u2019s a measured, compensable harm.",
     source: "Jobs & Skills Australia, 2024",
     color: "text-red-400",
-    bg: "bg-red-500/10",
+    iconBg: "bg-gradient-to-br from-red-500 to-rose-600",
+    gradient: "from-red-500/15 to-red-500/5",
+    border: "border-red-500/25",
+    glow: "rgba(239,68,68,0.1)",
+    barColor: "bg-red-500",
   },
   {
     icon: Eye,
     signal: "You can\u2019t manage what you can\u2019t see",
-    reality: "With 268,000 ECEC workers nationally and a 91% female workforce, the sector faces systemic psychosocial risks \u2014 high job demands, exposure to trauma, violence, and bullying. Centre managers may not surface concerns until resignations or claims arrive.",
+    stat: "268K",
+    statLabel: "ECEC workers nationally",
+    reality: "91% female workforce facing systemic psychosocial risks \u2014 high job demands, exposure to trauma, violence, and bullying. Centre managers may not surface concerns until it\u2019s too late.",
     source: "2024 National ECEC Workforce Census",
     color: "text-amber-400",
-    bg: "bg-amber-500/10",
+    iconBg: "bg-gradient-to-br from-amber-500 to-orange-600",
+    gradient: "from-amber-500/15 to-amber-500/5",
+    border: "border-amber-500/25",
+    glow: "rgba(245,158,11,0.1)",
+    barColor: "bg-amber-500",
   },
   {
     icon: Clock,
     signal: "Annual surveys are too slow",
+    stat: "12mo",
+    statLabel: "blind spot per cycle",
     reality: "Research shows educators in lower-wellbeing profiles report significantly higher intentions to resign. By the time an annual survey reveals a problem, your best educators have already left.",
     source: "Early Childhood Education & Development, 2024",
     color: "text-orange-400",
-    bg: "bg-orange-500/10",
+    iconBg: "bg-gradient-to-br from-orange-500 to-amber-600",
+    gradient: "from-orange-500/15 to-orange-500/5",
+    border: "border-orange-500/25",
+    glow: "rgba(249,115,22,0.1)",
+    barColor: "bg-orange-500",
   },
   {
     icon: Scale,
     signal: "Victorian policy now mandates psychosocial risk registers",
-    reality: "Victorian education policy requires services to identify psychosocial hazards and include at least five core risks in OHS risk registers \u2014 work-related violence, bullying, sexual harassment, exposure to trauma, and high job demands.",
+    stat: "5",
+    statLabel: "core risks required in OHS registers",
+    reality: "Victorian education policy requires services to identify psychosocial hazards \u2014 work-related violence, bullying, sexual harassment, exposure to trauma, and high job demands.",
     source: "Victorian DET Psychological Health & Safety Policy",
     color: "text-violet-400",
-    bg: "bg-violet-500/10",
+    iconBg: "bg-gradient-to-br from-violet-500 to-purple-600",
+    gradient: "from-violet-500/15 to-violet-500/5",
+    border: "border-violet-500/25",
+    glow: "rgba(139,92,246,0.1)",
+    barColor: "bg-violet-500",
   },
   {
     icon: ShieldCheck,
     signal: "Director risk is personal",
-    reality: "WHS officer duties are non-delegable. If an educator makes a psychosocial injury claim and you can\u2019t show you had a system in place, the exposure is personal. Median cost per mental health claim: $58,615.",
+    stat: "$58.6K",
+    statLabel: "median cost per mental health claim",
+    reality: "WHS officer duties are non-delegable. If an educator makes a psychosocial injury claim and you can\u2019t show you had a system in place, the exposure is personal.",
     source: "Safe Work Australia",
     color: "text-rose-400",
-    bg: "bg-rose-500/10",
+    iconBg: "bg-gradient-to-br from-rose-500 to-pink-600",
+    gradient: "from-rose-500/15 to-rose-500/5",
+    border: "border-rose-500/25",
+    glow: "rgba(244,63,94,0.1)",
+    barColor: "bg-rose-500",
   },
   {
     icon: Users,
     signal: "4,500+ vacancies and rising",
-    reality: "The sector has been described as in \u201ccrisis\u201d with over 4,500 vacancies advertised nationally at any given time. Victoria saw an 11% increase in EC teacher registrations in one year alone \u2014 demand is accelerating faster than supply.",
+    stat: "11%",
+    statLabel: "EC teacher registration growth in one year",
+    reality: "The sector is in \u201ccrisis\u201d with over 4,500 vacancies at any given time. Demand is accelerating faster than supply across Victoria.",
     source: "Child Care Alliance / VIT Registration Data",
     color: "text-blue-400",
-    bg: "bg-blue-500/10",
+    iconBg: "bg-gradient-to-br from-blue-500 to-cyan-600",
+    gradient: "from-blue-500/15 to-blue-500/5",
+    border: "border-blue-500/25",
+    glow: "rgba(59,130,246,0.1)",
+    barColor: "bg-blue-500",
   },
 ];
 
@@ -534,20 +570,32 @@ export default function PartnersExplorers() {
             {problemCards.map((card, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -6, transition: { duration: 0.2 } }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-7 hover:border-white/[0.15] transition-colors"
+                className={`relative overflow-hidden bg-gradient-to-b ${card.gradient} border ${card.border} rounded-2xl p-7 cursor-default`}
+                style={{ boxShadow: `0 4px 40px ${card.glow}` }}
                 data-testid={`card-problem-${i}`}
               >
-                <div className={`w-10 h-10 rounded-xl ${card.bg} flex items-center justify-center mb-4`}>
-                  <card.icon className={`h-5 w-5 ${card.color}`} />
+                <div className={`absolute top-0 left-0 w-full h-1 ${card.barColor}`} />
+                <div className="flex items-start justify-between mb-5">
+                  <div className={`w-12 h-12 rounded-xl ${card.iconBg} flex items-center justify-center shadow-lg`}>
+                    <card.icon className="h-6 w-6 text-white" />
+                  </div>
+                  <div className="text-right">
+                    <div className={`text-2xl font-extrabold leading-none tracking-tight ${card.color}`}>{card.stat}</div>
+                    <div className="text-[10px] text-white/35 mt-0.5">{card.statLabel}</div>
+                  </div>
                 </div>
-                <h3 className="text-base font-bold text-white mb-2">{card.signal}</h3>
-                <p className="text-sm text-white/40 leading-relaxed mb-3">{card.reality}</p>
+                <h3 className="text-base font-bold text-white mb-2 leading-snug">{card.signal}</h3>
+                <p className="text-[13px] text-white/45 leading-relaxed mb-4">{card.reality}</p>
                 {card.source && (
-                  <p className="text-[10px] text-white/20 uppercase tracking-wider font-medium">{card.source}</p>
+                  <div className="flex items-center gap-2 pt-3 border-t border-white/[0.06]">
+                    <BookOpen className="h-3 w-3 text-white/20 shrink-0" />
+                    <p className="text-[10px] text-white/25 font-medium">{card.source}</p>
+                  </div>
                 )}
               </motion.div>
             ))}
