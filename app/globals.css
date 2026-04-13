@@ -957,6 +957,14 @@ input[type="search"]::-webkit-search-cancel-button {
   animation: shimmer 3s linear infinite;
 }
 
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
 .text-shimmer-white {
   background: linear-gradient(
     90deg,

@@ -453,11 +453,12 @@ export default function PartnersExplorers() {
             <div className="w-px h-5 bg-white/15" />
             <span className="text-[11px] font-semibold text-white/40 tracking-wide uppercase hidden sm:block">Partner Page</span>
           </div>
-          <div className="hidden md:flex items-center gap-1">
-            <button onClick={() => scrollToSection("challenge")} className="text-[13px] font-medium text-white/50 hover:text-white transition-colors px-3 py-1.5 rounded-lg hover:bg-white/[0.06]" data-testid="nav-challenge">The Challenge</button>
-            <button onClick={() => scrollToSection("pillars")} className="text-[13px] font-medium text-white/50 hover:text-white transition-colors px-3 py-1.5 rounded-lg hover:bg-white/[0.06]" data-testid="nav-pillars">How It Works</button>
-            <button onClick={() => scrollToSection("explorers")} className="text-[13px] font-medium text-white/50 hover:text-white transition-colors px-3 py-1.5 rounded-lg hover:bg-white/[0.06]" data-testid="nav-explorers-benefits">For Explorers</button>
-            <button onClick={() => scrollToSection("defence")} className="text-[13px] font-medium text-white/50 hover:text-white transition-colors px-3 py-1.5 rounded-lg hover:bg-white/[0.06]" data-testid="nav-defence">Compliance</button>
+          <div className="flex items-center gap-1 overflow-x-auto scrollbar-hide -mx-2 px-2">
+            <button onClick={() => scrollToSection("challenge")} className="text-[13px] font-medium text-white/50 hover:text-white transition-colors px-3 py-1.5 rounded-lg hover:bg-white/[0.06] whitespace-nowrap" data-testid="nav-challenge">The Challenge</button>
+            <button onClick={() => scrollToSection("pillars")} className="text-[13px] font-medium text-white/50 hover:text-white transition-colors px-3 py-1.5 rounded-lg hover:bg-white/[0.06] whitespace-nowrap" data-testid="nav-pillars">How It Works</button>
+            <button onClick={() => scrollToSection("explorers")} className="text-[13px] font-medium text-white/50 hover:text-white transition-colors px-3 py-1.5 rounded-lg hover:bg-white/[0.06] whitespace-nowrap" data-testid="nav-explorers-benefits">For Explorers</button>
+            <button onClick={() => scrollToSection("defence")} className="text-[13px] font-medium text-white/50 hover:text-white transition-colors px-3 py-1.5 rounded-lg hover:bg-white/[0.06] whitespace-nowrap" data-testid="nav-defence">Compliance</button>
+            <button onClick={() => scrollToSection("contact")} className="text-[13px] font-medium text-white/50 hover:text-white transition-colors px-3 py-1.5 rounded-lg hover:bg-white/[0.06] whitespace-nowrap" data-testid="nav-contact">Contact</button>
           </div>
         </div>
       </div>
@@ -504,14 +505,14 @@ export default function PartnersExplorers() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="hidden lg:flex flex-col gap-4"
+              className="flex flex-col gap-4"
             >
               <div className="rounded-2xl overflow-hidden border border-white/[0.08] aspect-[16/10] mb-4">
                 <img src="/assets/educator-classroom.jpg" alt="Educator in a bright early learning classroom" className="w-full h-full object-cover" data-testid="img-hero-educator" />
               </div>
-              <div className="relative bg-white/[0.03] border border-white/[0.08] rounded-2xl p-8 backdrop-blur-sm">
+              <div className="relative bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6 md:p-8 backdrop-blur-sm">
                 <div className="flex items-center gap-4 mb-6">
-                  <img src={explorersLogo} alt="Explorers" className="h-28 w-auto" data-testid="img-explorers-logo-hero" />
+                  <img src={explorersLogo} alt="Explorers" className="h-20 lg:h-28 w-auto" data-testid="img-explorers-logo-hero" />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   {[
@@ -520,9 +521,9 @@ export default function PartnersExplorers() {
                     { val: "4.8\u2605", label: "From 1,000+ family reviews", color: "text-amber-400", bg: "bg-amber-500/10 border-amber-500/20" },
                     { val: "2004", label: "Family-owned since founding", color: "text-blue-400", bg: "bg-blue-500/10 border-blue-500/20" },
                   ].map((card) => (
-                    <div key={card.val} className={`${card.bg} border rounded-xl p-4 flex flex-col gap-1.5`} data-testid={`card-hero-stat-${card.val}`}>
-                      <div className={`text-[28px] font-extrabold leading-none tracking-[-0.04em] ${card.color}`}>{card.val}</div>
-                      <div className="text-[11px] font-medium text-white/50 leading-snug">{card.label}</div>
+                    <div key={card.val} className={`${card.bg} border rounded-xl p-3 md:p-4 flex flex-col gap-1.5`} data-testid={`card-hero-stat-${card.val}`}>
+                      <div className={`text-xl md:text-[28px] font-extrabold leading-none tracking-[-0.04em] ${card.color}`}>{card.val}</div>
+                      <div className="text-[10px] md:text-[11px] font-medium text-white/50 leading-snug">{card.label}</div>
                     </div>
                   ))}
                 </div>
@@ -534,7 +535,7 @@ export default function PartnersExplorers() {
 
       {/* SECTOR CONTEXT BAR */}
       <div className="bg-white/[0.02] border-y border-white/[0.06] px-6 md:px-12">
-        <div className="max-w-[1400px] mx-auto flex flex-wrap">
+        <div className="max-w-[1400px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
           {[
             { icon: AlertTriangle, text: "Psychosocial injury claims 2\u00d7 all-industry rate in ECEC" },
             { icon: Scale, text: "Victorian policy: 5 psychosocial risks mandatory in OHS registers" },
@@ -542,7 +543,7 @@ export default function PartnersExplorers() {
             { icon: Heart, text: "Lower wellbeing = higher resignation intention (peer-reviewed)" },
             { icon: ShieldCheck, text: "Non-delegable director duties under WHS law" },
           ].map((item, i) => (
-            <div key={i} className="flex flex-1 min-w-[220px] items-center gap-3 py-4 px-5 border-r border-white/[0.06] last:border-r-0 text-[12px] font-medium text-white/50">
+            <div key={i} className="flex items-center gap-3 py-3 sm:py-4 px-4 sm:px-5 border-b sm:border-b-0 lg:border-r border-white/[0.06] last:border-b-0 last:border-r-0 text-[12px] font-medium text-white/50">
               <item.icon className="h-4 w-4 text-[#8144EC] shrink-0" />
               {item.text}
             </div>
@@ -860,7 +861,7 @@ export default function PartnersExplorers() {
             viewport={{ once: true }}
             className="mb-16"
           >
-            <div className="flex flex-wrap items-center justify-center gap-3 md:gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-2 md:gap-2">
               {[
                 { label: "Educator feels supported", gradient: "from-[#8144EC] to-[#6B3FCF]" },
                 { label: "Engagement increases", gradient: "from-[#6B3FCF] to-[#5058FF]" },
@@ -871,12 +872,12 @@ export default function PartnersExplorers() {
                 { label: "Business grows", gradient: "from-[#2BCBA3] to-[#5058FF]" },
                 { label: "Reinvest in educators", gradient: "from-[#5058FF] to-[#8144EC]" },
               ].map((step, i) => (
-                <div key={i} className="flex items-center gap-2 md:gap-2">
-                  <div className={`bg-gradient-to-r ${step.gradient} border border-white/[0.15] rounded-xl px-4 py-3 text-sm font-semibold text-white whitespace-nowrap shadow-lg`}>
+                <div key={i} className="flex items-center gap-2">
+                  <div className={`bg-gradient-to-r ${step.gradient} border border-white/[0.15] rounded-xl px-3 py-2.5 md:px-4 md:py-3 text-xs md:text-sm font-semibold text-white whitespace-nowrap shadow-lg`}>
                     {step.label}
                   </div>
-                  {i < 7 && <ArrowRight className="h-4 w-4 text-white/40 shrink-0 hidden md:block" />}
-                  {i === 7 && <RefreshCw className="h-4 w-4 text-[#23C197] shrink-0 hidden md:block" />}
+                  {i < 7 && <ArrowRight className="h-4 w-4 text-white/40 shrink-0 hidden lg:block" />}
+                  {i === 7 && <RefreshCw className="h-4 w-4 text-[#23C197] shrink-0 hidden lg:block" />}
                 </div>
               ))}
             </div>
@@ -1067,16 +1068,25 @@ export default function PartnersExplorers() {
             className="bg-white/[0.03] border border-white/[0.08] rounded-2xl overflow-hidden"
             data-testid="table-comparison"
           >
-            <div className="grid grid-cols-2 border-b border-white/[0.08]">
+            <div className="hidden sm:grid grid-cols-2 border-b border-white/[0.08]">
               <div className="px-6 py-4 text-sm font-bold text-white/30 uppercase tracking-wider">Annual Survey</div>
               <div className="px-6 py-4 text-sm font-bold text-[#8144EC] uppercase tracking-wider">Everperform</div>
             </div>
             {comparisonRows.map((row, i) => (
-              <div key={i} className={`grid grid-cols-2 ${i < comparisonRows.length - 1 ? "border-b border-white/[0.06]" : ""}`}>
-                <div className="px-6 py-4 text-sm text-white/30 leading-relaxed">{row.survey}</div>
-                <div className="px-6 py-4 text-sm text-white/70 leading-relaxed flex gap-2 items-start">
-                  <CheckCircle className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-                  {row.ep}
+              <div key={i} className={`${i < comparisonRows.length - 1 ? "border-b border-white/[0.06]" : ""}`}>
+                <div className="hidden sm:grid grid-cols-2">
+                  <div className="px-6 py-4 text-sm text-white/30 leading-relaxed">{row.survey}</div>
+                  <div className="px-6 py-4 text-sm text-white/70 leading-relaxed flex gap-2 items-start">
+                    <CheckCircle className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                    {row.ep}
+                  </div>
+                </div>
+                <div className="sm:hidden px-5 py-4 space-y-2">
+                  <p className="text-xs text-white/25 leading-relaxed line-through decoration-white/10">{row.survey}</p>
+                  <div className="flex gap-2 items-start text-sm text-white/70 leading-relaxed">
+                    <CheckCircle className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                    {row.ep}
+                  </div>
                 </div>
               </div>
             ))}
