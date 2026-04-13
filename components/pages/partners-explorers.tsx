@@ -601,29 +601,6 @@ export default function PartnersExplorers() {
             ))}
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mt-12 bg-gradient-to-r from-[#8144EC]/10 to-[#5058FF]/10 border border-[#8144EC]/20 rounded-2xl p-8 md:p-10"
-          >
-            <div className="flex flex-col md:flex-row gap-6 items-center">
-              <div className="w-full md:w-48 shrink-0 rounded-xl overflow-hidden border border-white/[0.08]">
-                <img src="/assets/child-blocks.jpg" alt="Child stacking building blocks" className="w-full h-40 md:h-full object-cover" data-testid="img-problem-blocks" />
-              </div>
-              <div className="flex gap-4 items-start flex-1">
-                <div className="w-1 h-full min-h-[60px] bg-[#8144EC] rounded-full shrink-0" />
-                <div>
-                  <p className="text-lg md:text-xl text-white/90 italic leading-relaxed mb-3">
-                    &ldquo;Without Everperform, we probably wouldn&apos;t have known, and therefore, wouldn&apos;t have been able to help.&rdquo;
-                  </p>
-                  <p className="text-sm text-white/40">
-                    <strong className="text-white/60">Everperform Client</strong>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
         </div>
       </section>
 
