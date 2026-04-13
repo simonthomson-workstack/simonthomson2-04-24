@@ -462,25 +462,6 @@ export default function PartnersExplorers() {
                 A bespoke proposal for the Explorers Early Learning leadership team &mdash; April 2026
               </motion.p>
 
-              <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center lg:justify-start justify-center gap-4">
-                <Button
-                  size="lg"
-                  className="gap-2 bg-gradient-to-r from-[#8144EC] to-[#5058FF] hover:from-[#9258f5] hover:to-[#6068ff] border-0 text-white px-8 py-6 text-base"
-                  onClick={() => scrollToSection("contact")}
-                  data-testid="button-hero-cta"
-                >
-                  Book a Discovery Session <ArrowRight className="h-4 w-4" />
-                </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="gap-2 border-white/10 text-white/70 hover:text-white hover:bg-white/5 px-8 py-6 text-base"
-                  onClick={() => scrollToSection("challenge")}
-                  data-testid="button-hero-secondary"
-                >
-                  See the Challenge <ChevronRight className="h-4 w-4" />
-                </Button>
-              </motion.div>
             </motion.div>
 
             <motion.div
