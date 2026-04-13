@@ -1,0 +1,53 @@
+Australia’s early childhood education and care (ECEC) workforce shows high stress, turnover risk and psychosocial load, with Victoria reflecting the same pressures but also investing heavily in retention and safety initiatives. [education.gov](https://www.education.gov.au/early-childhood/about/data-and-reports/national-workforce-census/2024-national-early-childhood-education-and-care-workforce-census)
+
+## Core workforce profile (Australia-wide, with Victoria context)
+
+- The 2024 National ECEC Workforce Census reports about 268,000 workers in ECEC services nationally, with over 170,000 qualified contact staff and around 91% of the workforce female. [education.gov](https://www.education.gov.au/early-childhood/about/data-and-reports/national-workforce-census/2024-national-early-childhood-education-and-care-workforce-census)
+- Victorian early childhood teacher registrations have been growing faster than other teacher types, with an 11% increase in early childhood registrants between 2022 and 2023, signalling rapid expansion pressure on services and training pathways. [education.vic.gov](https://www.education.vic.gov.au/Documents/school/teachers/profdev/careers/Teacher-Workforce-Snapshot-2023.pdf)
+- Sector workforce strategies (national and Victorian) frame wellbeing, retention and professional identity as core to sustaining supply, not “nice to have” add‑ons. [humanability.com](https://humanability.com.au/site/DefaultSite/filesystem/documents/WFP/2025/WFP25%20Childrens%20Education%20and%20Care.pdf)
+
+## Wellbeing, engagement and turnover intentions
+
+- An Australian study using the Early Childhood Professional Wellbeing Questionnaire (368 educators) identified five distinct professional wellbeing profiles, combining belonging, connection, impact evaluation and perceived safety. [tandfonline](https://www.tandfonline.com/doi/full/10.1080/10409289.2024.2336434)
+- Educators in lower‑wellbeing profiles reported significantly lower job satisfaction and higher intentions to resign or leave the field, confirming a tight link between psychosocial climate and turnover risk. [tandfonline](https://www.tandfonline.com/doi/full/10.1080/10409289.2024.2336434)
+- Sector commentary and government retention guides emphasise that strong **connection** to colleagues and leaders, opportunities for impact, and safety (psychological and physical) underpin engagement and stability in ECEC teams. [thesector.com](https://thesector.com.au/article/strengthening-workforce-retention-in-victorias-early-childhood-sector)
+
+## Retention, exits and staffing “churn”
+
+- Advocacy groups describe the ECEC workforce as being in “crisis”, citing unsustainably high turnover that undermines quality and continuity of care. [unitedworkers.org](https://unitedworkers.org.au/wp-content/uploads/2022/11/the-crisis-in-early-education-uwu-report.pdf)
+- A 2022 sector white paper noted thousands of vacancies advertised nationally (over 4,500 at a point-in-time snapshot) and projected strong ongoing demand for ECEC roles through to at least 2026, which amplifies competition for staff and churn risk. [childcarealliance.org](https://childcarealliance.org.au/documents/publications/205-aca-white-paper-submission-december-2022/file)
+- The Victorian Government’s Early Childhood Workforce Retention Guide explicitly links stable teams to better child outcomes, family trust and lower financial/relational costs from repeated rehiring and induction. [thesector.com](https://thesector.com.au/article/strengthening-workforce-retention-in-victorias-early-childhood-sector)
+
+### Victorian-specific workforce signals
+
+- Victorian registration data show over 9,000 early childhood teachers in 2023, plus several thousand with dual school/early childhood registration, reinforcing that demand for ECEC-qualified staff is accelerating. [education.vic.gov](https://www.education.vic.gov.au/Documents/school/teachers/profdev/careers/Teacher-Workforce-Snapshot-2023.pdf)
+- State reforms (Best Start, Best Life) and associated retention guidance push services to adopt structured retention planning, shared responsibility for workforce stability, and systematic support for career development and supervision. [thesector.com](https://thesector.com.au/article/strengthening-workforce-retention-in-victorias-early-childhood-sector)
+
+## Psychosocial safety, injury and absenteeism
+
+- ECEC workers face a mix of physical and psychosocial risks: high job demands, manual handling, slips/trips, and psychosocial injuries from role demands, relationships, bullying and harassment. [safework.nsw.gov](https://www.safework.nsw.gov.au/your-industry/health-care-and-social-assistance/early-childhood-education-and-care)
+- Compensation-based statistics cited in an early childhood workforce capacity report indicate psychosocial injury claim rates in education and care that are more than double the all-industry rate (around 14.2 vs 6.5 claims per million hours worked), underlining elevated psychosocial harm in this sector. [jobsandskills.gov](https://www.jobsandskills.gov.au/sites/default/files/2024-09/the_future_of_the_early_childhood_education_profession_-_extended_report.pdf)
+- Regulators and guidance material highlight common psychosocial hazards: high workload, exposure to traumatic events, work-related violence or aggression (from adults or children), bullying, and ambiguous role expectations. [www2.education.vic.gov](https://www2.education.vic.gov.au/pal/psychological-health-safety-school-staff/policy)
+
+### Victorian policy on psychological health and safety
+
+- Victorian education policy now requires schools to identify psychosocial hazards, include at least five core psychosocial risks in their OHS risk registers (work-related violence, bullying, sexual harassment, exposure to trauma, high job demands) and implement controls in consultation with staff. [www2.education.vic.gov](https://www2.education.vic.gov.au/pal/psychological-health-safety-school-staff/policy)
+- While that policy is directed at school staff, it is aligned with broader WHS obligations and psychosocial hazard frameworks that also apply in early childhood settings in Victoria, especially around consultation, risk registers and monitoring controls. [www2.education.vic.gov](https://www2.education.vic.gov.au/pal/psychological-health-safety-school-staff/policy)
+
+## Emerging “good practice” metrics and levers
+
+- Sector analyses emphasise that services with better retention and culture usually invest in protected non-contact time, clear role boundaries, leadership development, transparent communication, structured induction and access to mental health supports (EAP etc.). [thesector.com](https://thesector.com.au/article/workforce-wellbeing-strategic-advantage-ecec)
+- Forward-looking providers explicitly track indicators such as: educator turnover; vacancy rates and time-to-fill; stability of key educator–child relationships; sick leave/absence; use of support programs; and survey-based measures of wellbeing, psychological safety, workload, recognition and professional identity. [thesector.com](https://thesector.com.au/article/workforce-wellbeing-strategic-advantage-ecec)
+- Research on professional wellbeing in ECEC suggests that composite scales capturing belonging/connection, perceived impact and **safety** are especially predictive of satisfaction and intention to stay, making them strong candidates for pulse measurement in this workforce. [tandfonline](https://www.tandfonline.com/doi/full/10.1080/10409289.2024.2336434)
+
+## How you might structure your deeper research/metrics
+
+For your purposes (Everperform-style analytics on ECEC / Victorian early learning), you could build around three layers:
+
+1. **Structural metrics (workforce and churn)** – headcount, vacancies, turnover rate, proportion of qualified staff, proportion of casual/agency staff, registration growth/expiry, time-to-fill, induction completion. [childcarealliance.org](https://childcarealliance.org.au/documents/publications/205-aca-white-paper-submission-december-2022/file)
+2. **Outcome metrics (absenteeism and harm)** – sick days per FTE, workers’ compensation claims (especially psychosocial), near-miss and incident reports related to violence, bullying, trauma, high job demands. [jobsandskills.gov](https://www.jobsandskills.gov.au/sites/default/files/2024-09/the_future_of_the_early_childhood_education_profession_-_extended_report.pdf)
+3. **Psychosocial and engagement metrics (pulse)** – belonging/connection, professional identity and impact, leadership support, workload and control, role clarity, exposure to aggression/trauma, bullying, recognition, intention to stay, emotional exhaustion. [thesector.com](https://thesector.com.au/article/workforce-wellbeing-strategic-advantage-ecec)
+
+If you’d like, next step I can:  
+- Assemble a draft metric schema specifically for Victorian early learning services (field names, formulas, and pulse scales), or  
+- Focus narrowly on one theme (e.g., absenteeism and psychosocial injury) and build you a simple Excel-ready model for cost per FTE in Victorian ECEC using these benchmarks.

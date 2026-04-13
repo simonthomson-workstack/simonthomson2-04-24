@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
   ArrowRight,
@@ -23,6 +23,7 @@ import {
   Building2,
   Smartphone,
   Phone,
+  BarChart3,
   ChevronRight,
   ArrowUpRight,
   RefreshCw,
@@ -398,6 +399,7 @@ function LeadCaptureForm() {
 }
 
 export default function PartnersExplorers() {
+  const prefersReducedMotion = useReducedMotion();
   return (
     <div className="min-h-screen text-white overflow-x-hidden">
       <Navigation />
@@ -632,6 +634,192 @@ export default function PartnersExplorers() {
                 </ul>
               </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* INTELLIGENCE ENGINE — ANIMATED */}
+      <section className="relative overflow-hidden px-6 md:px-12 py-24" style={{ background: "linear-gradient(135deg, #0f0a1e 0%, #1a0f3c 30%, #0d1a2e 70%, #050d14 100%)" }} data-testid="section-engine">
+        <div className="absolute -top-32 -right-32 w-[700px] h-[700px] bg-[radial-gradient(circle,rgba(129,68,236,0.2)_0%,transparent_65%)] pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(35,193,151,0.12)_0%,transparent_65%)] pointer-events-none" />
+        <div className="absolute inset-0 pointer-events-none opacity-[0.04]" style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "32px 32px" }} />
+
+        <div className="max-w-[1400px] mx-auto relative z-10">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="mb-16">
+            <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.15em] uppercase text-violet-400 mb-3">
+              The Everperform Intelligence Engine
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-[1.1] mb-5 max-w-3xl">
+              Continuous intelligence. Not a point-in-time snapshot.
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed max-w-2xl">
+              Everperform replaces the annual survey cycle with a continuous intelligence loop &mdash; giving Explorers&apos; leadership team real-time visibility into educator wellbeing, compliance posture, and centre-level performance across all 20+ locations.
+            </motion.p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {/* Animated Orbiting Cycle */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="flex items-center justify-center"
+            >
+              <div className="relative w-[340px] h-[340px] md:w-[400px] md:h-[400px]">
+                {/* Outer ring */}
+                <svg className="absolute inset-0 w-full h-full" viewBox="0 0 400 400">
+                  <circle cx="200" cy="200" r="170" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="2" />
+                  <motion.circle
+                    cx="200" cy="200" r="170"
+                    fill="none"
+                    stroke="url(#gradient-ring)"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeDasharray="1068"
+                    initial={{ strokeDashoffset: 1068 }}
+                    whileInView={{ strokeDashoffset: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 2.5, ease: "easeInOut" }}
+                  />
+                  <defs>
+                    <linearGradient id="gradient-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#8144EC" />
+                      <stop offset="33%" stopColor="#23C197" />
+                      <stop offset="66%" stopColor="#2866D6" />
+                      <stop offset="100%" stopColor="#8144EC" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+
+                {/* Inner ring */}
+                <svg className="absolute inset-0 w-full h-full" viewBox="0 0 400 400">
+                  <circle cx="200" cy="200" r="110" fill="none" stroke="rgba(255,255,255,0.04)" strokeWidth="1.5" />
+                </svg>
+
+                {/* Centre label */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="text-center">
+                    <motion.div
+                      animate={prefersReducedMotion ? {} : { scale: [1, 1.05, 1] }}
+                      transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                      className="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-[#8144EC] to-[#23C197] bg-clip-text text-transparent mb-1"
+                    >
+                      EP
+                    </motion.div>
+                    <p className="text-[10px] text-white/40 uppercase tracking-widest font-semibold">Continuous Loop</p>
+                  </div>
+                </div>
+
+                {/* Orbiting nodes */}
+                {[
+                  { label: "Identify", angle: 0, icon: Eye, color: "from-violet-500 to-violet-600", delay: 0 },
+                  { label: "Assess", angle: 90, icon: Activity, color: "from-emerald-500 to-emerald-600", delay: 0.3 },
+                  { label: "Control", angle: 180, icon: Shield, color: "from-blue-500 to-blue-600", delay: 0.6 },
+                  { label: "Record", angle: 270, icon: FileCheck, color: "from-amber-500 to-amber-600", delay: 0.9 },
+                ].map((node) => {
+                  const rad = (node.angle - 90) * (Math.PI / 180);
+                  const r = 170;
+                  const cx = 200 + r * Math.cos(rad);
+                  const cy = 200 + r * Math.sin(rad);
+                  const xPct = (cx / 400) * 100;
+                  const yPct = (cy / 400) * 100;
+                  return (
+                    <motion.div
+                      key={node.label}
+                      className="absolute"
+                      style={{ left: `${xPct}%`, top: `${yPct}%`, transform: "translate(-50%, -50%)" }}
+                      initial={{ opacity: 0, scale: 0 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: node.delay + 0.8, type: "spring", stiffness: 200 }}
+                    >
+                      <motion.div
+                        whileHover={{ scale: 1.15 }}
+                        className={`w-16 h-16 md:w-[72px] md:h-[72px] rounded-2xl bg-gradient-to-br ${node.color} flex flex-col items-center justify-center shadow-lg cursor-default`}
+                      >
+                        <node.icon className="h-5 w-5 text-white mb-0.5" />
+                        <span className="text-[9px] font-bold text-white/90 uppercase tracking-wide">{node.label}</span>
+                      </motion.div>
+                    </motion.div>
+                  );
+                })}
+
+                {/* Orbiting dot — true circular path via rotating wrapper */}
+                {!prefersReducedMotion && (
+                  <motion.div
+                    className="absolute inset-0"
+                    style={{ transformOrigin: "center center" }}
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+                    aria-hidden="true"
+                  >
+                    <div
+                      className="absolute w-3 h-3 rounded-full bg-[#8144EC] shadow-[0_0_12px_rgba(129,68,236,0.6)]"
+                      style={{ left: "50%", top: "50%", marginLeft: "-6px", marginTop: "-176px" }}
+                    />
+                  </motion.div>
+                )}
+              </div>
+            </motion.div>
+
+            {/* Engine feature cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {[
+                {
+                  icon: Smartphone,
+                  title: "60-Second Weekly Pulse",
+                  desc: "Educators complete a quick mobile check-in each week. No apps to install, no training required. Data flows automatically into your centre dashboards.",
+                  color: "text-violet-400",
+                  border: "border-violet-500/20",
+                  glow: "rgba(129,68,236,0.08)",
+                },
+                {
+                  icon: Brain,
+                  title: "AI-Guided Conversations",
+                  desc: "Centre managers receive intelligent conversation prompts based on real-time signals. The right conversation, with the right educator, at the right time.",
+                  color: "text-emerald-400",
+                  border: "border-emerald-500/20",
+                  glow: "rgba(35,193,151,0.08)",
+                },
+                {
+                  icon: BarChart3,
+                  title: "Centre-by-Centre Dashboards",
+                  desc: "Directors see every centre\u2019s wellbeing trajectory in one view. Spot outliers, track trends, and compare performance across your entire network.",
+                  color: "text-blue-400",
+                  border: "border-blue-500/20",
+                  glow: "rgba(40,102,214,0.08)",
+                },
+                {
+                  icon: ShieldCheck,
+                  title: "Auditable System of Record",
+                  desc: "Every pulse response, conversation, and intervention is time-stamped and documented. Your compliance defence builds automatically, week by week.",
+                  color: "text-amber-400",
+                  border: "border-amber-500/20",
+                  glow: "rgba(245,158,11,0.08)",
+                },
+              ].map((card, i) => (
+                <motion.div
+                  key={card.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.1 }}
+                  whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                  className={`bg-white/[0.04] border ${card.border} rounded-2xl p-6 flex flex-col gap-3 cursor-default`}
+                  style={{ boxShadow: `0 4px 32px ${card.glow}` }}
+                  data-testid={`card-engine-${i}`}
+                >
+                  <div className="flex items-center gap-3">
+                    <div className={`w-10 h-10 rounded-xl bg-white/[0.06] flex items-center justify-center`}>
+                      <card.icon className={`h-5 w-5 ${card.color}`} />
+                    </div>
+                    <p className="text-sm font-bold text-white">{card.title}</p>
+                  </div>
+                  <p className="text-[12px] text-white/50 leading-relaxed">{card.desc}</p>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
