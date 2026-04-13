@@ -254,7 +254,7 @@ const timelinePhases = [
 
 const stakeholderBenefits = [
   {
-    title: "For Explorers Directors",
+    title: "For Directors",
     icon: Building2,
     color: "text-violet-400",
     border: "border-violet-500/20",
