@@ -1,0 +1,355 @@
+# REPLIT BUILD BRIEF: Everperform × Explorers Early Learning Partner Page
+
+**Route:** `/partners/explorers`
+**Status:** Hidden page (not linked from navigation or sitemap — accessible only via direct URL)
+**Purpose:** Pre-meeting / post-meeting leave-behind for Explorers Early Learning directors
+**Date:** April 2026
+**Contact:** simon.thomson@everperform.com
+
+---
+
+## 1. ABOUT THIS BRIEF
+
+This brief provides everything needed to build a visually compelling, self-contained partner landing page for Explorers Early Learning on the everperform.com website. The page should follow the design patterns established on existing partner pages (e.g. `/partners/hawthorn-aflw`, `/partners/master-builders`, `/partners/forvis-mazars`) — matching the everperform.com design system, component library, and brand identity.
+
+The page is designed to be viewed by the Explorers ownership/director group in advance of (or following) an introductory meeting with Everperform. It should feel bespoke, considered, and relevant to their specific challenges — NOT a generic product page with their logo dropped in.
+
+---
+
+## 2. ABOUT EXPLORERS EARLY LEARNING
+
+### Company Profile
+- **Full Name:** Explorers Early Learning
+- **Website:** explorers.com.au
+- **Founded:** 2014 (original brand "Tree House Child Care" founded 2004 by Lynda Salvo)
+- **Headquarters:** Melbourne, Victoria
+- **Ownership:** Family-owned and locally operated (Australian-owned, not a corporate chain)
+- **Centres:** 20+ purpose-built centres across Melbourne and Victoria, with new locations opening (including Wallan, Officer)
+- **Employees:** 500–1,000 (96%+ women)
+- **Age Range:** Six weeks to school age
+- **Pedagogy:** Reggio Emilia inspired — play-based, child-led learning
+- **Programs:** Long day care, integrated government-funded kindergarten, "One World One Planet" sustainability program
+- **Revenue:** ~$20M AUD annually
+- **Google Rating:** 4.8★ from 1,000+ family reviews
+- **Key Differentiators:** Family-owned in a corporate-dominated sector; Reggio Emilia pedagogy; purpose-built centres; strong educator culture; Explorers app for parent-educator communication
+
+### Why This Matters for the Page
+Explorers positions itself as the antithesis of corporate childcare chains — quality over scale, family values over shareholder returns. Their messaging repeatedly emphasises the critical role educators play. This is a company that SHOULD care deeply about educator wellbeing — and if they don't have the tools to see what's really happening across 20+ centres, they're flying blind on the very thing they claim to stand for.
+
+---
+
+## 3. SECTOR CONTEXT: Early Childhood Education in Australia
+
+### The Educator Crisis
+Build this section with urgency. Early childhood education in Australia is in crisis:
+
+- **Burnout epidemic:** ECE consistently ranks among the highest burnout sectors in Australia. A 2023 systematic review across 39 studies from 13 countries documented organisational factors including high job demands, excessive expectations, lack of resources, high turnover environments, and exhausting parent-oriented tasks.
+- **Staffing crisis:** The sector is haemorrhaging educators. Burnout, low pay relative to responsibility, and emotional exhaustion are driving experienced educators out. Replacing trained educators is expensive and disruptive to children's attachment and development.
+- **Psychosocial hazards are acute:** ECE educators face a specific cocktail of psychosocial hazards including exposure to aggression from children and families, emotional labour, insufficient breaks (many report only a 30-minute lunch across 8+ hour shifts), role ambiguity, poor support, and vicarious trauma.
+- **Regulatory pressure:** WHS legislation now explicitly recognises psychological safety obligations. SafeWork NSW has released industry-specific guidance on burnout as a psychosocial hazard in the health and social assistance sector. Victoria's Psychological Health Regulations 2025 impose specific duties to identify, assess, and control psychosocial hazards.
+- **Children are affected:** When educators burn out, children suffer. Research shows children are less likely to bond with exhausted educators, directly impacting learning, emotional development, and attachment security.
+- **Female-dominated workforce:** With 96%+ of Explorers' workforce being women, the sector faces compounding factors typical of female-dominated industries — undervaluation, emotional labour expectations, and systemic underfunding.
+
+### PCBU & Director Obligations
+This is critical framing for the Explorers directors/owners:
+
+- Under WHS law, a **Person Conducting a Business or Undertaking (PCBU)** has a primary duty of care to ensure, so far as is reasonably practicable, the health and safety of workers — including **psychological** health
+- **Officers** (directors, owners) have a due diligence obligation to take reasonable steps to ensure the PCBU complies — this is a personal, non-delegable duty
+- The new psychosocial safety regulations require organisations to **identify**, **assess**, and **control** psychosocial hazards — and to maintain records demonstrating they have done so
+- Anonymous annual surveys do NOT satisfy this obligation — they are too infrequent, too vague, and produce aggregated data that cannot be actioned at the individual or team level
+- Directors who cannot demonstrate a documented, proactive system of identifying and responding to psychosocial risks are personally exposed to prosecution, penalties, and civil liability
+
+---
+
+## 4. PAGE STRUCTURE & CONTENT
+
+### 4.1 Hero Section
+
+**Background:** Dark purple (`#1B073C`) with subtle abstract pattern or warm-toned imagery suggesting connection and care (NOT stock photos of children — this page is about the workforce, not the families)
+
+**Badge/Tag:** `PARTNER SPOTLIGHT` or `PREPARED FOR EXPLORERS EARLY LEARNING`
+
+**Headline:**
+> Your educators care for Victoria's children. Who's looking after them?
+
+**Subheadline:**
+> Explorers Early Learning has built something rare — a family-owned childcare group where quality and culture genuinely come first. Everperform helps protect that culture by giving your leadership team the visibility to support educators before burnout, disengagement, or compliance risks take hold.
+
+**CTA Button:** `Book a Discovery Session` → links to calendly or contact form
+
+---
+
+### 4.2 The Problem Section
+
+**Section Title:** The challenge no one talks about in early learning
+
+**Content — use a compelling 2-column layout or card grid:**
+
+| Signal | Reality |
+|--------|---------|
+| **Burnout is the #1 workforce risk** | ECE educators burn out at alarming rates. With 20+ centres, Explorers' leadership can't be in every room every day to see it coming. |
+| **You can't manage what you can't see** | Centre managers may not surface concerns until it's too late — resignations, extended leave, or incident reports |
+| **Annual surveys are too slow** | By the time an annual engagement survey reveals a problem, you've already lost your best educators |
+| **Compliance obligations have changed** | Victorian Psychological Health Regulations 2025 require documented, proactive hazard identification — not just reactive responses |
+| **Director risk is personal** | WHS officer duties are non-delegable. If an educator makes a psychosocial injury claim and you can't show you had a system in place, the exposure is personal |
+| **Retention costs compound** | Every educator lost costs 1.5–2× their salary to replace — and disrupts children's attachment and learning continuity |
+
+**Pull quote / callout:**
+> "Without Everperform, we probably wouldn't have known, and therefore, wouldn't have been able to help." — *Jaene McKnight, Business Operations Manager, Rowe Partners (Everperform client)*
+
+---
+
+### 4.3 How Everperform Works — Three Pillars
+
+**Section Title:** One platform. Three outcomes that matter.
+
+Use the established Everperform three-pillar visual pattern (compliance / wellbeing / performance) but contextualise for early childhood:
+
+#### PILLAR 1: COMPLIANCE & RISK MITIGATION
+**Icon/colour:** Navy (`#1B2A4A`)
+**Headline:** Meet your psychosocial safety obligations — documented and defensible
+
+- Weekly pulse data creates a continuous, time-stamped record of educator wellbeing signals across every centre
+- Named, transparent data means you can identify exactly which teams, centres, or individuals need support — no hiding behind averages
+- Fully auditable System of Record (SoR) protects directors by demonstrating proactive identification and response to psychosocial hazards
+- If a claim is made — legitimate or otherwise — you have documented evidence that you had a system in place, you saw the signals, and you acted
+- Satisfies the "identify, assess, control" cycle required under WHS psychosocial safety regulations
+
+#### PILLAR 2: WELLBEING & EARLY WARNING
+**Icon/colour:** Teal (`#23C197`)
+**Headline:** See what's really happening — before it becomes a crisis
+
+- Everperform's pulse engine surfaces early warning signals for burnout, disengagement, workload stress, and relationship breakdown at the individual and team level
+- Centre managers receive AI-guided conversation prompts — helping them have the right conversation, with the right person, at the right time
+- Moves your approach from reactive ("they just resigned") to proactive ("let's check in on Sarah — her signals have shifted")
+- Wellbeing isn't just nice-to-have — research consistently shows that employees who enjoy better wellbeing are more productive, more engaged, and stay longer
+- Named transparency means senior leadership and directors can see where managers are supporting their teams — and where they aren't
+
+#### PILLAR 3: PERFORMANCE & ENGAGEMENT
+**Icon/colour:** Blue (`#2866D6`)
+**Headline:** Wellbeing-led performance — the sustainable way to grow
+
+- Everperform's wellbeing-led performance philosophy: when educators feel supported, seen, and heard, they deliver better outcomes for children and families
+- Unify pulse sentiment data with operational metrics to understand the connection between educator wellbeing and centre performance
+- Identify high performers who may be carrying unsustainable loads — the most dangerous attrition risk in any organisation
+- Lift underperformance with insight rather than guesswork — managers know what to address and how to approach it
+- Retention, absenteeism, and presenteeism all improve when people feel genuinely supported — not surveyed and ignored
+
+---
+
+### 4.4 The Wellbeing-Performance Connection
+
+**Section Title:** Better wellbeing. Better outcomes. Better business.
+
+**Visual:** Use a simple, elegant diagram or flow showing the cycle:
+
+```
+Educator feels supported → Engagement increases → Performance improves → 
+Children thrive → Families stay → Centre reputation grows → Business grows →
+Reinvest in educators → (cycle repeats)
+```
+
+**Supporting data points (use stat-block components):**
+
+| Stat | Source Context |
+|------|--------------|
+| **21× ROI** | Wellbeing and engagement interventions deliver up to 21× return on investment |
+| **70%** | of the variance in employee engagement is attributable to the direct manager |
+| **$6.5B** | estimated annual cost of burnout to Australian employers |
+| **1.5–2×** | salary cost to replace a mid-level employee — higher in care sectors where relationships and trust are central |
+| **34.2 weeks** | average time lost per mental health-related workers compensation claim |
+| **$58,615** | median cost per mental health claim through workers compensation |
+
+---
+
+### 4.5 What Changes for Explorers
+
+**Section Title:** What this looks like for your group
+
+Use a stakeholder-benefit matrix — a visual grid or card layout:
+
+#### For Explorers Directors / Owners
+- Real-time visibility across all 20+ centres — no more relying on centre managers to self-report
+- Documented compliance with psychosocial safety regulations — auditable, defensible, time-stamped
+- Personal risk mitigation — demonstrate proactive due diligence as WHS officers
+- Early warning of retention risks, burnout patterns, and centre-level culture issues
+- Data to support strategic decisions about centre resourcing, leadership development, and growth
+
+#### For Centre Managers
+- AI-guided conversation starters — know what to say and when to say it
+- Shift from guessing to knowing — understand each educator's wellbeing trajectory
+- Build stronger relationships with their teams through structured, supported check-ins
+- Identify educators who need support before it becomes a performance or attendance issue
+- Demonstrate their own leadership effectiveness through measurable team outcomes
+
+#### For Educators
+- A weekly voice that's actually heard — not an anonymous form that disappears into a spreadsheet
+- Confidence that leadership sees their challenges and is acting on them
+- Earlier support when things get tough — before burnout sets in
+- A workplace that practises what it preaches about care
+- Transparent, fair treatment across all centres — consistency of experience
+
+---
+
+### 4.6 Implementation & Time to Value
+
+**Section Title:** Simple to start. Fast to see results.
+
+Use a horizontal timeline or stepped visual:
+
+| Phase | What Happens | Timeframe |
+|-------|-------------|-----------|
+| **1. Configure** | Everperform maps your centre structure, teams, and reporting hierarchy. We configure pulse questions relevant to early childhood education and your specific priorities. | Week 1–2 |
+| **2. Launch** | Educators receive their first weekly pulse — a simple, 60-second check-in via mobile. Centre managers are briefed on how to read and act on insights. | Week 3 |
+| **3. First Signals** | Within 2–4 weeks of pulse data, patterns emerge. Leadership sees centre-by-centre wellbeing trends, identifies early warning signals, and receives AI-guided conversation recommendations. | Week 4–6 |
+| **4. System of Record** | By week 8, you have a documented, auditable trail of proactive psychosocial hazard identification and management response — the foundation of your compliance defence. | Week 8+ |
+| **5. Ongoing Intelligence** | Continuous data builds richer insight over time — seasonal patterns, post-incident responses, team dynamics, leadership effectiveness, and strategic workforce planning. | Ongoing |
+
+**Key callout:**
+> Time to first actionable insight: **Under 4 weeks**
+> Educator time commitment: **60 seconds per week**
+> No additional software for educators — works on any mobile device
+
+---
+
+### 4.7 Why Not Just Use an Annual Survey?
+
+**Section Title:** Why annual surveys can't solve this
+
+| Annual Survey | Everperform |
+|--------------|-------------|
+| Once a year — problems fester for 12 months | Weekly — issues surfaced in days |
+| Anonymous — can't action at individual level | Named and transparent — support the right person |
+| Aggregated — hides centre-level variation | Centre-by-centre, team-by-team, person-by-person |
+| No compliance trail — just a snapshot | Continuous, time-stamped System of Record |
+| No conversation guidance | AI-guided prompts for managers |
+| Reactive by design | Proactive by design |
+| Survey fatigue — response rates declining industry-wide | 60-second pulse — consistently high engagement |
+
+---
+
+### 4.8 The Compliance Defence
+
+**Section Title:** If a claim lands on your desk tomorrow, what's your defence?
+
+**Tone:** Direct, serious, executive-level.
+
+**Content:**
+Psychosocial injury claims are rising sharply across Australia. Fair Work Commission filings related to psychological harm have surged. Workers compensation claims for mental health injuries average $58,615 in cost and 34.2 weeks of lost time — and insurers are increasingly paying out regardless of merit, then recovering costs through higher employer premiums.
+
+For Explorers' directors, the question is simple: if an educator makes a claim tomorrow and alleges that you failed to identify and respond to psychosocial hazards in their workplace, what documented evidence do you have that you were proactively managing those risks?
+
+Everperform's System of Record provides:
+- **Time-stamped pulse data** showing you were continuously monitoring educator wellbeing
+- **Named transparency** proving you could identify individuals at risk — not hiding behind anonymous aggregates
+- **Conversation records** showing managers were prompted to — and did — engage with educators showing warning signals
+- **Escalation documentation** demonstrating appropriate response to deteriorating signals
+- **Trend data** proving sustained, systematic approach — not ad hoc or reactive
+
+This isn't about catching people out. It's about proving you did the right thing — and protecting yourself when someone claims you didn't.
+
+---
+
+### 4.9 Social Proof / Trust Signals
+
+**Section Title:** Trusted by organisations who take their people seriously
+
+- Reference existing Everperform clients (Pitcher Partners, Rowe Partners, Capital Advisory) and partnership categories (AFLW, professional services, construction industry bodies)
+- Include the Rowe Partners testimonial about surfacing a critical wellbeing conversation
+- If available, include logos or references from the partner page portfolio
+
+**Optional pull quote from Everperform data:**
+> "91.6% of managers believe providing clarity to teams is a strength — but Everperform data shows only X% are actually engaging with their team's wellbeing signals."
+
+---
+
+### 4.10 CTA Section
+
+**Section Title:** Let's talk about what Everperform could do for Explorers
+
+**Content:** Brief, warm, action-oriented.
+
+> We've prepared this page specifically for the Explorers Early Learning leadership team. We'd love to walk you through a live demo tailored to your centre structure and show you exactly what early warning signals and compliance documentation would look like for your group.
+
+**Primary CTA:** `Book a Demo` (large button, purple `#8144EC`)
+**Secondary CTA:** `Contact Wade & Matt directly` (link to email or contact details)
+
+**Footer note:** *This page has been prepared exclusively for Explorers Early Learning and is not publicly listed on everperform.com.*
+
+---
+
+## 5. DESIGN & TECHNICAL REQUIREMENTS
+
+### 5.1 Brand Palette (match everperform.com)
+| Token | Hex | Usage |
+|-------|-----|-------|
+| Dark Purple | `#1B073C` | Hero backgrounds, section dividers |
+| Purple | `#8144EC` | Primary accent, CTAs |
+| Electric Purple | `#5058FF` | Secondary accent |
+| Teal | `#23C197` | Wellbeing pillar, positive states |
+| Blue | `#2866D6` | Performance pillar, data elements |
+| Navy | `#1B2A4A` | Compliance pillar, deep backgrounds |
+| White | `#FFFFFF` | Text on dark, card backgrounds |
+| Light Grey | `#F4F5F7` | Alternating section backgrounds |
+
+### 5.2 Visual Direction
+- Warm, human, caring — but executive-grade. This is for business owners, not Instagram
+- Use abstract patterns or subtle illustration rather than stock photography
+- If imagery is used, focus on connection, teams, leadership — NOT children (this is a workforce page)
+- Clean typography, generous whitespace, clear hierarchy
+- Match the existing everperform.com component patterns: hero → problem statement → pillar cards → stats → comparison table → timeline → CTA
+- Mobile-first responsive design — directors may view this on their phones
+
+### 5.3 Page Behaviour
+- **Hidden from navigation:** Do not add to site nav, footer links, or sitemap
+- **Accessible via direct URL only:** `/partners/explorers`
+- **No indexing:** Add `<meta name="robots" content="noindex, nofollow">` to prevent search engine discovery
+- **Consistent with existing partner pages:** Match the visual template of other `/partners/` pages on the site
+
+### 5.4 Components to Reuse from Existing Site
+- Navigation and footer (exact match)
+- Hero section layout
+- Three-pillar card grid
+- Stat block components (bold number + label + source)
+- Comparison table component
+- Timeline/stepped process component
+- CTA button styles
+- Testimonial/quote callout blocks
+
+---
+
+## 6. CONTENT TONE
+
+- **Executive-level:** Confident, evidence-based, outcome-focused
+- **Industry-native:** Use early childhood language where appropriate — "educators" not "employees", "centres" not "offices", "children and families" not "customers"
+- **Direct about risk:** Don't soften the compliance message. Directors need to feel the weight of their personal obligations
+- **Warm about purpose:** Acknowledge that Explorers clearly cares about their educators — position Everperform as the tool that enables them to act on that care at scale
+- **Not salesy:** Let the problem, the data, and the solution speak for themselves
+- **Acknowledge their differentiation:** Explorers is family-owned in a corporate-dominated sector. That's a strength — and it means they should be leading on educator wellbeing, not following
+
+---
+
+## 7. KEY MESSAGING HIERARCHY
+
+1. **Your educators are your product** — in ECE, the quality of the educator IS the quality of the service. Protecting educator wellbeing is protecting your business.
+2. **You can't manage 20+ centres by gut feel** — scale requires systems. Not surveillance — support infrastructure.
+3. **The law now requires it** — psychosocial safety obligations are real, personal, and enforceable.
+4. **Annual surveys aren't the answer** — they're too slow, too vague, and don't create a compliance trail.
+5. **Wellbeing drives performance** — this isn't soft metrics. It's business intelligence.
+6. **Everperform makes it simple** — 60-second weekly pulse, AI-guided conversations, auditable System of Record.
+7. **Time to value is weeks, not months** — you'll see actionable signals within a month.
+
+---
+
+## 8. ASSETS NEEDED
+
+- Everperform logo (from existing site)
+- Explorers Early Learning logo (source from explorers.com.au or request from client)
+- Existing Everperform stat-block data
+- Rowe Partners testimonial quote
+- Any available partner page templates/components from the existing `/partners/` directory
+- Contact details for Wade and Matt (for the CTA section)
+
+---
+
+*End of brief. Build questions → simon.thomson@everperform.com*
