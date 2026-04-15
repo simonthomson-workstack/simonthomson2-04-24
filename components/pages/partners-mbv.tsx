@@ -663,17 +663,19 @@ export default function PartnersMBV() {
             variants={stagger}
             className="mb-20"
           >
-            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-full px-5 py-2 mb-6">
-              <TrendingDown className="h-4 w-4 text-amber-400" />
-              <span className="text-xs font-bold tracking-[0.1em] uppercase text-amber-400">Insolvency Crisis</span>
-            </motion.div>
-            <motion.h3 variants={fadeUp} className="text-2xl md:text-4xl font-bold mb-4" data-testid="text-insolvency-heading">
-              Construction Is{" "}
-              <span className="bg-gradient-to-r from-amber-400 to-red-400 bg-clip-text text-transparent">Collapsing From Within</span>
-            </motion.h3>
-            <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed max-w-3xl mb-10">
-              Construction accounts for approximately 30% of all insolvencies nationally — far exceeding any other sector. Victoria is one of the hardest-hit states, with 619 firms collapsing in the 12 months to June 2023, a 73.9% year-on-year increase. MBV has acknowledged that elevated failure rates are continuing through 2026.
-            </motion.p>
+            <div className="max-w-3xl mx-auto text-center mb-12">
+              <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-full px-5 py-2 mb-6">
+                <TrendingDown className="h-4 w-4 text-amber-400" />
+                <span className="text-xs font-bold tracking-[0.1em] uppercase text-amber-400">Insolvency Crisis</span>
+              </motion.div>
+              <motion.h3 variants={fadeUp} className="text-2xl md:text-4xl font-bold mb-4" data-testid="text-insolvency-heading">
+                Construction Is{" "}
+                <span className="bg-gradient-to-r from-amber-400 to-red-400 bg-clip-text text-transparent">Collapsing From Within</span>
+              </motion.h3>
+              <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed">
+                Construction accounts for approximately 30% of all insolvencies nationally — far exceeding any other sector. Victoria is one of the hardest-hit states, with 619 firms collapsing in the 12 months to June 2023, a 73.9% year-on-year increase. MBV has acknowledged that elevated failure rates are continuing through 2026.
+              </motion.p>
+            </div>
 
             <motion.div variants={stagger} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
               {[
@@ -716,17 +718,19 @@ export default function PartnersMBV() {
             variants={stagger}
             className="mb-20"
           >
-            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/20 rounded-full px-5 py-2 mb-6">
-              <CircleDollarSign className="h-4 w-4 text-red-400" />
-              <span className="text-xs font-bold tracking-[0.1em] uppercase text-red-400">The Tipping Point</span>
-            </motion.div>
-            <motion.h3 variants={fadeUp} className="text-2xl md:text-4xl font-bold mb-4" data-testid="text-tipping-point-heading">
-              How One Claim Can{" "}
-              <span className="bg-gradient-to-r from-red-400 to-amber-400 bg-clip-text text-transparent">Destroy a Business</span>
-            </motion.h3>
-            <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed max-w-3xl mb-10">
-              A single serious psychosocial safety claim can cost approximately $500,000 when combining all direct and indirect costs. For a builder already operating on margins of 2–5%, this is often the difference between survival and insolvency.
-            </motion.p>
+            <div className="max-w-3xl mx-auto text-center mb-12">
+              <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/20 rounded-full px-5 py-2 mb-6">
+                <CircleDollarSign className="h-4 w-4 text-red-400" />
+                <span className="text-xs font-bold tracking-[0.1em] uppercase text-red-400">The Tipping Point</span>
+              </motion.div>
+              <motion.h3 variants={fadeUp} className="text-2xl md:text-4xl font-bold mb-4" data-testid="text-tipping-point-heading">
+                How One Claim Can{" "}
+                <span className="bg-gradient-to-r from-red-400 to-amber-400 bg-clip-text text-transparent">Destroy a Business</span>
+              </motion.h3>
+              <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed">
+                A single serious psychosocial safety claim can cost approximately $500,000 when combining all direct and indirect costs. For a builder already operating on margins of 2–5%, this is often the difference between survival and insolvency.
+              </motion.p>
+            </div>
 
             <motion.div variants={stagger} className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-8">
               {[
@@ -775,17 +779,19 @@ export default function PartnersMBV() {
             viewport={{ once: true }}
             variants={stagger}
           >
-            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/20 rounded-full px-5 py-2 mb-6">
-              <Gavel className="h-4 w-4 text-red-400" />
-              <span className="text-xs font-bold tracking-[0.1em] uppercase text-red-400">WorkSafe Enforcement</span>
-            </motion.div>
-            <motion.h3 variants={fadeUp} className="text-2xl md:text-4xl font-bold mb-4" data-testid="text-worksafe-heading">
-              Proactive Enforcement Is{" "}
-              <span className="bg-gradient-to-r from-red-400 to-rose-400 bg-clip-text text-transparent">Already Here</span>
-            </motion.h3>
-            <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed max-w-3xl mb-10">
-              WorkSafe Victoria has declared construction the "deadliest industry" and is actively prosecuting psychosocial safety failures — even where no incident has occurred. The financial exposure is real and growing.
-            </motion.p>
+            <div className="max-w-3xl mx-auto text-center mb-12">
+              <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/20 rounded-full px-5 py-2 mb-6">
+                <Gavel className="h-4 w-4 text-red-400" />
+                <span className="text-xs font-bold tracking-[0.1em] uppercase text-red-400">WorkSafe Enforcement</span>
+              </motion.div>
+              <motion.h3 variants={fadeUp} className="text-2xl md:text-4xl font-bold mb-4" data-testid="text-worksafe-heading">
+                Proactive Enforcement Is{" "}
+                <span className="bg-gradient-to-r from-red-400 to-rose-400 bg-clip-text text-transparent">Already Here</span>
+              </motion.h3>
+              <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed">
+                WorkSafe Victoria has declared construction the "deadliest industry" and is actively prosecuting psychosocial safety failures — even where no incident has occurred. The financial exposure is real and growing.
+              </motion.p>
+            </div>
 
             <motion.div variants={stagger} className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {[
