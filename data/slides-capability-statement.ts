@@ -3,6 +3,7 @@ import type { SlideData } from "@/components/slide-player";
 export const capabilityStatementSlides: SlideData[] = [
   {
     type: "title",
+    bgColor: "brand",
     overline: "AI-Driven Workforce Intelligence",
     heading: "Elevate wellbeing.\nDrive sustainable performance.",
     subheading: "Everperform unites performance, wellbeing, and compliance data into one AI-driven platform — so leaders can see risk early, act consistently, and prove improvement over time.",
@@ -46,7 +47,6 @@ export const capabilityStatementSlides: SlideData[] = [
           "9-box talent calibration mapping",
           "Real-time risk signal dashboards",
         ],
-        color: "rgba(16,185,129,0.06)",
       },
       {
         heading: "Wellbeing",
@@ -57,7 +57,6 @@ export const capabilityStatementSlides: SlideData[] = [
           "Manager conversation intelligence",
           "Burnout & resignation risk detection",
         ],
-        color: "rgba(139,92,246,0.06)",
       },
       {
         heading: "Compliance",
@@ -68,9 +67,10 @@ export const capabilityStatementSlides: SlideData[] = [
           "Board & director reporting dashboards",
           "WHS 2024 regulatory alignment",
         ],
-        color: "rgba(245,158,11,0.06)",
       },
     ],
+    imageSrc: "/assets/Screenshot_2026-03-03_at_1.06.11_pm_1772503573131.png",
+    imageAlt: "Everperform platform dashboard",
   },
   {
     type: "quote",
@@ -89,6 +89,8 @@ export const capabilityStatementSlides: SlideData[] = [
       { value: "5", label: "Learn", desc: "Outcomes feed back into the AI engine, continuously refining models and improving prediction accuracy." },
     ],
     body: "\"The more Everperform is used, the smarter it becomes — creating a compounding data and intelligence moat.\"",
+    imageSrc: "/assets/Screenshot_2026-03-03_at_4.23.56_pm_1772515455284.png",
+    imageAlt: "AI brain circuit",
   },
   {
     type: "mixed",
@@ -99,22 +101,18 @@ export const capabilityStatementSlides: SlideData[] = [
       {
         heading: "Performance Scorecards",
         body: "Track individual and team performance against targets with real-time dashboards and trend analysis.",
-        color: "rgba(16,185,129,0.04)",
       },
       {
         heading: "Performance Risk Signals",
         body: "AI-driven early warning when performance indicators suggest emerging issues or opportunities.",
-        color: "rgba(16,185,129,0.04)",
       },
       {
         heading: "9-Box Talent Calibration",
         body: "Map your workforce across performance and potential dimensions for succession and development planning.",
-        color: "rgba(16,185,129,0.04)",
       },
       {
         heading: "Productivity & Utilisation",
         body: "Billable hours, utilisation rates, and productivity metrics paired with engagement signals.",
-        color: "rgba(16,185,129,0.04)",
       },
     ],
   },
@@ -127,22 +125,18 @@ export const capabilityStatementSlides: SlideData[] = [
       {
         heading: "Continuous Pulse Surveys",
         body: "Rolling check-ins that capture real-time sentiment across teams, locations, and demographics.",
-        color: "rgba(139,92,246,0.04)",
       },
       {
         heading: "Heatmap Visualisation",
         body: "Visual representation of team health across themes, divisions, and time periods.",
-        color: "rgba(139,92,246,0.04)",
       },
       {
         heading: "AI Conversation Support",
         body: "AI-powered prompts help managers have the right conversations at the right time.",
-        color: "rgba(139,92,246,0.04)",
       },
       {
         heading: "Burnout & Risk Detection",
         body: "Predictive signals detect disengagement, burnout risk, and resignation intent early.",
-        color: "rgba(139,92,246,0.04)",
       },
     ],
   },
@@ -155,24 +149,22 @@ export const capabilityStatementSlides: SlideData[] = [
       {
         heading: "Risk Register",
         body: "Comprehensive psychosocial hazard risk register with control tracking and status management.",
-        color: "rgba(245,158,11,0.04)",
       },
       {
         heading: "Audit Trail",
         body: "Automated compliance evidence collection — every action documented, timestamped, and retrievable.",
-        color: "rgba(245,158,11,0.04)",
       },
       {
         heading: "Board Dashboards",
         body: "Board-ready governance dashboards providing real-time risk oversight for directors.",
-        color: "rgba(245,158,11,0.04)",
       },
       {
         heading: "WEGA Reporting",
         body: "Structured reporting aligned with Workplace Exposure and Governance Assessment frameworks.",
-        color: "rgba(245,158,11,0.04)",
       },
     ],
+    imageSrc: "/assets/screenshot-1772501270173.png",
+    imageAlt: "Platform compliance dashboard",
   },
   {
     type: "grid",
@@ -200,7 +192,6 @@ export const capabilityStatementSlides: SlideData[] = [
           "28% reduction in risk indicators",
           "Estimated cost saving: $681,750+",
         ],
-        color: "rgba(16,185,129,0.05)",
       },
       {
         heading: "Performance & Productivity",
@@ -211,7 +202,6 @@ export const capabilityStatementSlides: SlideData[] = [
           "Underperformance down: –28.33%",
           "ROI: 16.46×",
         ],
-        color: "rgba(59,130,246,0.05)",
       },
     ],
   },

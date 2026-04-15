@@ -3,6 +3,7 @@ import type { SlideData } from "@/components/slide-player";
 export const salesDeckSlides: SlideData[] = [
   {
     type: "title",
+    bgColor: "brand",
     overline: "AI-Driven Workforce Intelligence",
     heading: "Elevate wellbeing.\nDrive sustainable performance.",
     subheading: "Everperform unites performance, wellbeing, and compliance data into one AI-driven platform — so leaders can see risk early, act consistently, and prove improvement over time.",
@@ -20,21 +21,20 @@ export const salesDeckSlides: SlideData[] = [
         heading: "Performance",
         badge: "Performance",
         body: "Link subjective sentiment with objective data — billing, utilisation, targets — to drive clarity and accountability.",
-        color: "rgba(16,185,129,0.06)",
       },
       {
         heading: "Wellbeing",
         badge: "Wellbeing",
         body: "Continuous pulse surveys and AI-driven signals detect burnout, disengagement, and psychosocial risk before they escalate.",
-        color: "rgba(139,92,246,0.06)",
       },
       {
         heading: "Compliance",
         badge: "Compliance",
         body: "Automated evidence trail, risk registers, and board-ready reporting for WHS psychosocial safety obligations.",
-        color: "rgba(245,158,11,0.06)",
       },
     ],
+    imageSrc: "/assets/Screenshot_2026-03-03_at_1.06.11_pm_1772503573131.png",
+    imageAlt: "Everperform dashboard",
   },
   {
     type: "quote",
@@ -53,7 +53,6 @@ export const salesDeckSlides: SlideData[] = [
           "74% of firms manage people risk reactively",
           "Data fragmented across HR, finance and WHS systems",
         ],
-        color: "rgba(239,68,68,0.04)",
       },
       {
         heading: "The EP Score™",
@@ -63,7 +62,6 @@ export const salesDeckSlides: SlideData[] = [
           "Wellbeing → Sustainability",
           "Compliance → Trust",
         ],
-        color: "rgba(99,66,168,0.04)",
       },
     ],
   },
@@ -80,7 +78,6 @@ export const salesDeckSlides: SlideData[] = [
           "28% reduction in risk indicators",
           "Estimated cost saving: $681,750+",
         ],
-        color: "rgba(16,185,129,0.05)",
       },
       {
         heading: "Performance & Productivity",
@@ -91,7 +88,6 @@ export const salesDeckSlides: SlideData[] = [
           "Underperformance down: –28.33%",
           "ROI: 16.46×",
         ],
-        color: "rgba(59,130,246,0.05)",
       },
     ],
   },

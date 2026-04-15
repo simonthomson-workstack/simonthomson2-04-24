@@ -1,0 +1,51 @@
+Victorian construction insolvencies remain elevated into 2026, with construction still contributing roughly a quarter of all company failures nationally; a single serious people‑risk or WorkSafe‑related claim in the order of ~AUD 500k is plausibly enough to tip many small and mid‑tier builders into insolvency given already‑thin margins and new financial tests. [vba.vic.gov](https://www.vba.vic.gov.au/about/research/insolvency-in-the-construction-industry)
+
+## Current insolvency picture (Victoria, 2024–2026)
+
+- The construction industry now accounts for about 26–30% of all insolvencies nationally, and Victoria is one of the hardest‑hit states. [forwardpathadvisory.com](https://www.forwardpathadvisory.com.au/2025/05/30/building-company-insolvencies-in-australia-may-2023-to-may-2025/)
+- Research supported by the Victorian Building Authority notes that construction companies make up almost 30% of all insolvencies in Australia, with the rate described as “record” and still increasing through 2024–25. [vba.vic.gov](https://www.vba.vic.gov.au/about/research/insolvency-in-the-construction-industry)
+- In the 12 months to June 2023, 619 Victorian construction companies collapsed, a 73.9% jump on the prior year; construction was the leading sector driving Victoria’s business failures over that period. [scalesuite.com](https://www.scalesuite.com.au/resources/australian-business-insolvency-by-industry)
+- Across all industries, there were over 11,000 external administrations in 2023–24 nationally, with construction dominating at roughly 27% of those failures. [scalesuite.com](https://www.scalesuite.com.au/resources/australian-business-insolvency-by-industry)
+
+### Master Builders / Victorian context
+
+- Master Builders Victoria has publicly acknowledged rising insolvencies since 2021 and indicated they expected elevated failure rates to continue through to around 2026 due to fixed‑price contracts, rising costs and rate pressures. [abc.net](https://www.abc.net.au/news/2023-08-03/master-builders-victoria-insolvency-bond-homes/102679580)
+- Independent analysis citing Master Builders Victoria commentary notes that, despite hundreds of failures, insolvencies still represent under 1% of all building businesses in Victoria, meaning most firms survive but operate under significant financial stress. [forwardpathadvisory.com](https://www.forwardpathadvisory.com.au/2025/05/30/building-company-insolvencies-in-australia-may-2023-to-may-2025/)
+
+## Forward projections into 2026
+
+- Master Builders Victoria statements from 2023 suggested the downturn and elevated insolvency environment would persist until about 2026, driven by cost‑of‑living pressures, higher interest rates, and weaker approvals. [abc.net](https://www.abc.net.au/news/2023-08-03/master-builders-victoria-insolvency-bond-homes/102679580)
+- Advisory and accounting commentary into 2025–26 continues to flag construction as the sector with the highest insolvency incidence, with no indication yet of a structural return to pre‑COVID failure rates in the near term. [forwardpathadvisory.com](https://www.forwardpathadvisory.com.au/2025/05/30/building-company-insolvencies-in-australia-may-2023-to-may-2025/)
+- From 2026, new minimum financial requirements for Victorian builders (e.g., continuous monitoring, current ratio triggers below 1, mandatory notification when unable to pay debts) will increase regulatory pressure on under‑capitalised businesses and may accelerate formal insolvency once financial distress appears. [pitcher.com](https://www.pitcher.com.au/insights/victorian-builder-minimum-financial-requirements-2026-whats-changing-and-how-to-prepare/)
+
+### Summary table – insolvency share
+
+| Measure                                   | Value / description | Source |
+|-------------------------------------------|---------------------|--------|
+| Share of all Australian insolvencies that are construction (2024–25) | “Almost 30%” |  [vba.vic.gov](https://www.vba.vic.gov.au/about/research/insolvency-in-the-construction-industry) |
+| National construction share of insolvencies (2023–24) | ~27% of >11,000 external administrations |  [scalesuite.com](https://www.scalesuite.com.au/resources/australian-business-insolvency-by-industry) |
+| Victorian construction collapses, 12 months to June 2023 | 619 firms, +73.9% year‑on‑year |  [forwardpathadvisory.com](https://www.forwardpathadvisory.com.au/2025/05/30/building-company-insolvencies-in-australia-may-2023-to-may-2025/) |
+| MBA‑linked view of failures as share of all Vic building businesses | Under 1% of building businesses |  [forwardpathadvisory.com](https://www.forwardpathadvisory.com.au/2025/05/30/building-company-insolvencies-in-australia-may-2023-to-may-2025/) |
+
+## People‑risk, WorkSafe and insolvency
+
+- WorkSafe Victoria describes construction as Victoria’s “deadliest industry”, with 69 worker fatalities from construction over the last five years and substantial enforcement focus, especially around falls from height and mobile plant. [worksafe.vic.gov](https://www.worksafe.vic.gov.au/news/2025-05/tough-approach-workers-and-families-pay-price-falls)
+- In 2025 alone, WorkSafe secured more than AUD 17 million in penalties for unsafe work across sectors, with construction a key contributor due to its serious‑injury and fatality profile. [worksafe.vic.gov](https://www.worksafe.vic.gov.au/news/2026-01/more-17-million-penalties-unsafe-work-2025)
+- Recent WorkSafe campaigns show dozens of construction businesses referred for potential legal action for fall‑related risks, even where no incident has yet occurred, signalling a tougher enforcement posture that increases the likelihood of prosecution, fines, and mandated rectification costs for non‑compliance. [worksafe.vic.gov](https://www.worksafe.vic.gov.au/news/2025-05/tough-approach-workers-and-families-pay-price-falls)
+
+### How claims interact with insolvency risk
+
+There is no publicly available dataset that cleanly quantifies “people‑risk claim costs → probability of insolvency” for Victorian construction, but we can infer plausible impacts:
+
+- Construction already operates on tight margins and has the highest insolvency incidence of any industry, so additional unexpected costs have outsized impact on solvency. [vba.vic.gov](https://www.vba.vic.gov.au/about/research/insolvency-in-the-construction-industry)
+- Large safety or injury claims combine several cost components: legal defence, settlements or common‑law damages, regulatory fines, rectification or engineering changes, downtime, reputational damage (lost tenders), and higher future insurance premiums. These components can easily aggregate into the high six‑figure range for serious incidents based on WorkSafe penalty scales and typical major‑incident cost structures. [worksafe.vic.gov](https://www.worksafe.vic.gov.au/news/2026-01/more-17-million-penalties-unsafe-work-2025)
+- With new minimum financial requirements, builders must report when their current ratio falls below 1 or they cannot pay a debt as it falls due, which means a single large claim or fine that erodes working capital can both trigger regulatory notifications and push the business towards formal insolvency processes sooner. [mbav.com](https://www.mbav.com.au/building-amendment-minimum-financial-requirements-regulations-2026-minimum-financial-requirements/)
+
+Against that backdrop, an industry figure that:
+
+- Construction accounts for around a quarter of all claims (consistent with construction’s roughly quarter‑share of insolvencies and high injury burden), and  
+- A typical serious claim cost is in the order of AUD 501k,  
+
+is directionally consistent with the broader risk profile, even though that specific 25% / AUD 501k combination does not appear as an official WorkSafe or regulator statistic in available public sources. [scalesuite.com](https://www.scalesuite.com.au/resources/australian-business-insolvency-by-industry)
+
+For many small and mid‑tier Victorian builders with thin equity buffers and high project leverage, an unplanned cost shock of ~AUD 500k in the context of already‑elevated insolvency rates, increased enforcement, and tighter financial requirements is entirely plausible as a tipping point into administration or liquidation. This aligns with the pattern that construction insolvencies are heavily driven by cost overruns, adverse events, and inadequate financial risk management rather than by pure lack of demand. [vba.vic.gov](https://www.vba.vic.gov.au/about/research/insolvency-in-the-construction-industry)

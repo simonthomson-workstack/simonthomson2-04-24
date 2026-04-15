@@ -3,6 +3,7 @@ import type { SlideData } from "@/components/slide-player";
 export const pitchDeckSlides: SlideData[] = [
   {
     type: "title",
+    bgColor: "brand",
     overline: "AI-Driven Workforce Intelligence",
     heading: "Elevate wellbeing.\nDrive sustainable performance.",
     subheading: "The AI platform uniting Performance, Wellbeing and Compliance — transforming complex human data into adaptive, actionable intelligence.",
@@ -37,7 +38,6 @@ export const pitchDeckSlides: SlideData[] = [
           "Issues detected weeks or months too late",
           "Directors exposed under new WHS psychosocial laws",
         ],
-        color: "rgba(239,68,68,0.04)",
       },
       {
         heading: "Predictive Organisations",
@@ -48,7 +48,6 @@ export const pitchDeckSlides: SlideData[] = [
           "Integrated financial, sentiment and compliance data",
           "Board-level dashboards provide governance assurance",
         ],
-        color: "rgba(16,185,129,0.04)",
       },
     ],
   },
@@ -66,7 +65,6 @@ export const pitchDeckSlides: SlideData[] = [
           "Identify high performers and underperformance early",
           "Revenue uplift through clarity and accountability",
         ],
-        color: "rgba(16,185,129,0.06)",
       },
       {
         heading: "Wellbeing",
@@ -77,7 +75,6 @@ export const pitchDeckSlides: SlideData[] = [
           "Manager conversation prompts and coaching nudges",
           "Heatmap visualisation of team health",
         ],
-        color: "rgba(139,92,246,0.06)",
       },
       {
         heading: "Compliance",
@@ -88,9 +85,10 @@ export const pitchDeckSlides: SlideData[] = [
           "Board-ready governance dashboards",
           "WHS 2024 psychosocial safety obligations met",
         ],
-        color: "rgba(245,158,11,0.06)",
       },
     ],
+    imageSrc: "/assets/Screenshot_2026-03-03_at_1.06.11_pm_1772503573131.png",
+    imageAlt: "Everperform platform dashboard",
   },
   {
     type: "dark",
@@ -105,6 +103,8 @@ export const pitchDeckSlides: SlideData[] = [
       { value: "5", label: "Learn", desc: "Outcomes feed back, refining predictive accuracy" },
     ],
     body: "\"The more Everperform is used, the smarter it becomes — creating a compounding data and intelligence moat.\"",
+    imageSrc: "/assets/screenshot-1772501270173.png",
+    imageAlt: "Eli AI dashboard",
   },
   {
     type: "content",
@@ -140,7 +140,6 @@ export const pitchDeckSlides: SlideData[] = [
           "Estimated cost saving: $681,750+",
           "Improved engagement, productivity, and revenue",
         ],
-        color: "rgba(16,185,129,0.05)",
       },
       {
         heading: "Performance & Productivity",
@@ -151,7 +150,6 @@ export const pitchDeckSlides: SlideData[] = [
           "Underperformance down: –28.33%",
           "ROI: 16.46×",
         ],
-        color: "rgba(59,130,246,0.05)",
       },
     ],
   },
@@ -161,10 +159,18 @@ export const pitchDeckSlides: SlideData[] = [
     attribution: "Kate Mannix, CEO, AFS & Associates",
   },
   {
-    type: "grid",
+    type: "image",
     overline: "Platform Capabilities",
     heading: "What It Looks Like",
-    subheading: "Five integrated modules that form a comprehensive workforce intelligence system.",
+    subheading: "A unified workforce intelligence command centre — real-time EP Scores, risk signals, action tracking, and compliance monitoring in a single view.",
+    imageSrc: "/assets/Screenshot_2026-03-03_at_1.06.11_pm_1772503573131.png",
+    imageAlt: "Everperform platform dashboard overview",
+  },
+  {
+    type: "grid",
+    overline: "Platform Capabilities",
+    heading: "Five Integrated Modules",
+    subheading: "A comprehensive workforce intelligence system.",
     items: [
       { label: "Heatmap", desc: "Visual representation of wellbeing, performance and risk across your organisation" },
       { label: "Pulse", desc: "Continuous, lightweight surveys that capture real-time sentiment and engagement" },
