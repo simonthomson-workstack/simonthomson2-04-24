@@ -720,11 +720,7 @@ function SlideRenderer({ slide }: { slide: SlideData }) {
             </div>
           )}
           {slide.columns && (
-<<<<<<< HEAD
             <div className={`grid grid-cols-1 gap-3 mt-4 ${slide.columns.length === 2 ? "md:grid-cols-2" : slide.columns.length === 3 ? "md:grid-cols-3" : "md:grid-cols-4"}`}>
-=======
-            <div className={`grid grid-cols-1 md:grid-cols-${Math.min(slide.columns.length, 4)} gap-3 mt-4`}>
->>>>>>> 582df8e (Saved your changes before starting work)
               {slide.columns.map((col, i) => {
                 const borderColors = [accentPurple, accentTeal, "#f59e0b", "#10b981"];
                 const borderColor = borderColors[i % borderColors.length];
