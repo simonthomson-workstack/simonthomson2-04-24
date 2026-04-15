@@ -1130,7 +1130,7 @@ export default function PartnersMBV() {
             </motion.div>
             <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-5" data-testid="text-phase1-heading">
               Prove the Model.{" "}
-              <span className="bg-gradient-to-r from-amber-400 to-emerald-400 bg-clip-text text-transparent">Then Scale to All.</span>
+              <span className="bg-gradient-to-r from-amber-400 to-emerald-400 bg-clip-text text-transparent">Then expand support to all members.</span>
             </motion.h2>
             <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed">
               20 member businesses. ~300 workers. 90 days to validate fit for purpose — then open the program to the broader MBV membership with confidence.
