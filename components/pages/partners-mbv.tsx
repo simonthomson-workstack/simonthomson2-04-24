@@ -34,6 +34,12 @@ import {
   Layers,
   ChevronDown,
   ChevronUp,
+  DollarSign,
+  Scale,
+  Gavel,
+  Ban,
+  TrendingDown,
+  CircleDollarSign,
 } from "lucide-react";
 import { DashboardHeroGraphic } from "@/components/dashboard-hero-graphic";
 
@@ -51,10 +57,14 @@ const stagger = {
 };
 
 const industryStats = [
-  { value: "190", label: "Construction workers lost to suicide annually in Australia", source: "MATES in Construction" },
-  { value: "$502K", label: "Average cost per mental health claim", source: "DHS 2023" },
-  { value: "6×", label: "More likely to die from suicide than a workplace accident", source: "MATES in Construction" },
-  { value: "32 wks", label: "Average paid time off per MH claim", source: "Safe Work Australia" },
+  { value: "190", label: "Construction workers lost to suicide annually in Australia", source: "MATES in Construction", accent: "from-red-400 to-rose-500" },
+  { value: "~30%", label: "Share of all Australian insolvencies from construction", source: "Forward Path Advisory", accent: "from-amber-300 to-amber-500" },
+  { value: "619", label: "Victorian construction firms collapsed in 12 months to June 2023", source: "ABC / VBA", accent: "from-amber-300 to-amber-500" },
+  { value: "+73.9%", label: "Year-on-year increase in Victorian construction insolvencies", source: "ScaleSuite", accent: "from-red-400 to-amber-400" },
+  { value: "~$500K", label: "Average cost of a single serious psychosocial safety claim", source: "Pitcher Partners", accent: "from-amber-300 to-amber-500" },
+  { value: "6×", label: "More likely to die from suicide than a workplace accident", source: "MATES in Construction", accent: "from-red-400 to-rose-500" },
+  { value: "$17M+", label: "WorkSafe penalties issued to construction in 2025", source: "WorkSafe Victoria", accent: "from-red-400 to-amber-400" },
+  { value: "32 wks", label: "Average paid time off per mental health claim", source: "Safe Work Australia", accent: "from-amber-300 to-amber-500" },
 ];
 
 const pilotTimeline = [
@@ -137,6 +147,13 @@ const mbvPriorities = [
     bg: "bg-red-500/10",
   },
   {
+    icon: TrendingDown,
+    title: "Business Survival",
+    desc: "Prevent psychosocial claims that can push thin-margin builders into insolvency — especially under 2026 minimum financial requirements.",
+    color: "text-amber-400",
+    bg: "bg-amber-500/10",
+  },
+  {
     icon: BarChart3,
     title: "Workforce Intelligence",
     desc: "Capture data about how people work, where they work, what issues they face, and the risks they present.",
@@ -170,8 +187,9 @@ const reportingTiers = [
       "Monthly workforce risk reports",
       "Actionable insights per team or site",
       "System of record for manager consultations",
-      "Claims resilience documentation",
+      "Claims prevention & resilience documentation",
       "WorkSafe compliance evidence pack",
+      "Insolvency risk mitigation evidence",
     ],
   },
   {
@@ -480,11 +498,11 @@ export default function PartnersMBV() {
               </motion.h1>
 
               <motion.p variants={fadeUp} className="text-lg md:text-xl text-white/50 max-w-2xl mb-6 leading-relaxed">
-                Extending physical safety to individual wellbeing — body and mind. Everperform surfaces early warning signals for the people who need support, before it's too late.
+                Extending physical safety to individual wellbeing — body and mind. Everperform surfaces early warning signals for the people who need support, and prevents the psychosocial claims that can push construction businesses into insolvency.
               </motion.p>
 
               <motion.p variants={fadeUp} className="text-sm text-white/30 max-w-xl mb-10">
-                A partnership proposal for Master Builders Victoria to deploy workforce intelligence technology across the Victorian construction sector.
+                A partnership proposal for Master Builders Victoria to deploy workforce intelligence technology across the Victorian construction sector — protecting both workers and the businesses that employ them.
               </motion.p>
 
               <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center lg:justify-start justify-center gap-4">
@@ -517,9 +535,9 @@ export default function PartnersMBV() {
           className="max-w-[1400px] mx-auto px-6 md:px-12 pb-16"
         >
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {industryStats.map((stat) => (
-              <div key={stat.label} className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-5 text-center backdrop-blur-sm">
-                <p className="text-3xl md:text-4xl font-bold bg-gradient-to-b from-amber-300 to-amber-500 bg-clip-text text-transparent mb-2">{stat.value}</p>
+            {industryStats.map((stat, idx) => (
+              <div key={stat.label} className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-5 text-center backdrop-blur-sm" data-testid={`stat-card-${idx}`}>
+                <p className={`text-3xl md:text-4xl font-bold bg-gradient-to-b ${stat.accent} bg-clip-text text-transparent mb-2`}>{stat.value}</p>
                 <p className="text-xs text-white/50 leading-relaxed mb-1">{stat.label}</p>
                 <p className="text-[9px] text-white/25">{stat.source}</p>
               </div>
@@ -549,7 +567,7 @@ export default function PartnersMBV() {
                 <span className="bg-gradient-to-r from-red-400 to-amber-400 bg-clip-text text-transparent">Silent Crisis</span>
               </motion.h2>
               <motion.p variants={fadeUp} className="text-base md:text-lg text-white/50 leading-relaxed">
-                Construction workers are six times more likely to die from suicide than a workplace accident. The industry faces systemic challenges with mental health, substance abuse, gambling, domestic violence, and coercive work cultures — yet most interventions come too late.
+                Construction workers are six times more likely to die from suicide than a workplace accident. But this human crisis is also an existential financial threat — the industry accounts for nearly a third of all Australian insolvencies, and a single psychosocial safety claim can push an already-struggling builder into administration.
               </motion.p>
             </motion.div>
             <motion.div
@@ -575,7 +593,7 @@ export default function PartnersMBV() {
             whileInView="visible"
             viewport={{ once: true }}
             variants={stagger}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-20"
           >
             {[
               {
@@ -636,6 +654,184 @@ export default function PartnersMBV() {
                 </motion.div>
               );
             })}
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="mb-20"
+          >
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-full px-5 py-2 mb-6">
+              <TrendingDown className="h-4 w-4 text-amber-400" />
+              <span className="text-xs font-bold tracking-[0.1em] uppercase text-amber-400">Insolvency Crisis</span>
+            </motion.div>
+            <motion.h3 variants={fadeUp} className="text-2xl md:text-4xl font-bold mb-4" data-testid="text-insolvency-heading">
+              Construction Is{" "}
+              <span className="bg-gradient-to-r from-amber-400 to-red-400 bg-clip-text text-transparent">Collapsing From Within</span>
+            </motion.h3>
+            <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed max-w-3xl mb-10">
+              Construction accounts for approximately 30% of all insolvencies nationally — far exceeding any other sector. Victoria is one of the hardest-hit states, with 619 firms collapsing in the 12 months to June 2023, a 73.9% year-on-year increase. MBV has acknowledged that elevated failure rates are continuing through 2026.
+            </motion.p>
+
+            <motion.div variants={stagger} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+              {[
+                { value: "~30%", label: "Of all Australian insolvencies come from construction — the highest of any sector", source: "Forward Path Advisory", icon: TrendingDown, color: "text-amber-400" },
+                { value: "619", label: "Victorian construction firms entered external administration in 12 months to June 2023", source: "ABC / VBA", icon: Building2, color: "text-red-400" },
+                { value: "+73.9%", label: "Year-on-year surge in Victorian construction insolvencies", source: "ScaleSuite", icon: TrendingUp, color: "text-red-400" },
+                { value: "2026", label: "New minimum financial requirements from VBA will accelerate failures for undercapitalised builders", source: "VBA / MBV", icon: Scale, color: "text-amber-400" },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <motion.div key={item.label} variants={fadeUp} className="bg-white/[0.04] border border-amber-500/15 rounded-2xl p-5" data-testid={`insolvency-stat-${item.value.replace(/[^a-zA-Z0-9]/g, "").toLowerCase()}`}>
+                    <Icon className={`h-5 w-5 ${item.color} mb-3`} />
+                    <p className="text-2xl md:text-3xl font-bold bg-gradient-to-b from-amber-300 to-amber-500 bg-clip-text text-transparent mb-2">{item.value}</p>
+                    <p className="text-xs text-white/50 leading-relaxed mb-1">{item.label}</p>
+                    <p className="text-[9px] text-white/25">{item.source}</p>
+                  </motion.div>
+                );
+              })}
+            </motion.div>
+
+            <motion.div variants={fadeUp} className="bg-white/[0.03] border border-amber-500/10 rounded-2xl p-6 md:p-8">
+              <div className="flex items-start gap-4 mb-4">
+                <div className="w-10 h-10 rounded-xl bg-amber-500/15 flex items-center justify-center shrink-0">
+                  <Scale className="h-5 w-5 text-amber-400" />
+                </div>
+                <div>
+                  <h4 className="text-base font-bold text-white mb-1">2026 Minimum Financial Requirements</h4>
+                  <p className="text-sm text-white/50 leading-relaxed">
+                    The VBA's new minimum financial requirements mean builders must maintain a current ratio above 1.0. Dropping below triggers mandatory regulatory notification. For businesses already operating on thin margins, a single unexpected cost — like a psychosocial safety claim — can breach this threshold and trigger a regulatory cascade that ends in administration.
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="mb-20"
+          >
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/20 rounded-full px-5 py-2 mb-6">
+              <CircleDollarSign className="h-4 w-4 text-red-400" />
+              <span className="text-xs font-bold tracking-[0.1em] uppercase text-red-400">The Tipping Point</span>
+            </motion.div>
+            <motion.h3 variants={fadeUp} className="text-2xl md:text-4xl font-bold mb-4" data-testid="text-tipping-point-heading">
+              How One Claim Can{" "}
+              <span className="bg-gradient-to-r from-red-400 to-amber-400 bg-clip-text text-transparent">Destroy a Business</span>
+            </motion.h3>
+            <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed max-w-3xl mb-10">
+              A single serious psychosocial safety claim can cost approximately $500,000 when combining all direct and indirect costs. For a builder already operating on margins of 2–5%, this is often the difference between survival and insolvency.
+            </motion.p>
+
+            <motion.div variants={stagger} className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-8">
+              {[
+                { label: "Legal Defence", amount: "$80–150K", icon: Gavel, color: "text-red-400", bg: "bg-red-500/10" },
+                { label: "Settlements", amount: "$100–200K", icon: DollarSign, color: "text-amber-400", bg: "bg-amber-500/10" },
+                { label: "Regulatory Fines", amount: "$50–100K", icon: Ban, color: "text-rose-400", bg: "bg-rose-500/10" },
+                { label: "Operational Downtime", amount: "$30–60K", icon: Clock, color: "text-violet-400", bg: "bg-violet-500/10" },
+                { label: "Reputational Damage", amount: "$50–100K", icon: Building2, color: "text-cyan-400", bg: "bg-cyan-500/10" },
+                { label: "Insurance Premiums", amount: "$40–80K", icon: ShieldCheck, color: "text-emerald-400", bg: "bg-emerald-500/10" },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <motion.div key={item.label} variants={fadeUp} className={`${item.bg} border border-white/[0.08] rounded-xl p-4 text-center`} data-testid={`cost-${item.label.toLowerCase().replace(/\s+/g, "-")}`}>
+                    <Icon className={`h-5 w-5 ${item.color} mx-auto mb-2`} />
+                    <p className="text-lg font-bold text-white mb-1">{item.amount}</p>
+                    <p className="text-[10px] text-white/50 leading-tight">{item.label}</p>
+                  </motion.div>
+                );
+              })}
+            </motion.div>
+
+            <motion.div variants={fadeUp} className="bg-gradient-to-r from-red-500/10 to-amber-500/10 border border-red-500/20 rounded-2xl p-6 md:p-8">
+              <div className="flex flex-col md:flex-row items-start gap-6">
+                <div className="flex items-center gap-4 shrink-0">
+                  <div className="w-16 h-16 rounded-2xl bg-red-500/20 flex items-center justify-center">
+                    <AlertTriangle className="h-8 w-8 text-red-400" />
+                  </div>
+                </div>
+                <div>
+                  <h4 className="text-lg font-bold text-white mb-2">The Insolvency Trigger</h4>
+                  <p className="text-sm text-white/60 leading-relaxed mb-3">
+                    Under the VBA's 2026 minimum financial requirements, builders must maintain a current ratio above 1.0. A ~$500K psychosocial safety claim — combining legal defence, settlements, regulatory fines, operational downtime, reputational damage, and insurance premium increases — can instantly breach this threshold for a small-to-medium builder.
+                  </p>
+                  <p className="text-sm text-white/60 leading-relaxed">
+                    Once the current ratio drops below 1, the builder must notify the VBA. This triggers regulatory scrutiny, can freeze new project registrations, and often precipitates a loss of subcontractor and supplier confidence — creating a death spiral that ends in external administration.
+                  </p>
+                  <p className="text-[10px] text-white/25 mt-3">Sources: Pitcher Partners, VBA, Forward Path Advisory</p>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+          >
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/20 rounded-full px-5 py-2 mb-6">
+              <Gavel className="h-4 w-4 text-red-400" />
+              <span className="text-xs font-bold tracking-[0.1em] uppercase text-red-400">WorkSafe Enforcement</span>
+            </motion.div>
+            <motion.h3 variants={fadeUp} className="text-2xl md:text-4xl font-bold mb-4" data-testid="text-worksafe-heading">
+              Proactive Enforcement Is{" "}
+              <span className="bg-gradient-to-r from-red-400 to-rose-400 bg-clip-text text-transparent">Already Here</span>
+            </motion.h3>
+            <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed max-w-3xl mb-10">
+              WorkSafe Victoria has declared construction the "deadliest industry" and is actively prosecuting psychosocial safety failures — even where no incident has occurred. The financial exposure is real and growing.
+            </motion.p>
+
+            <motion.div variants={stagger} className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {[
+                {
+                  icon: AlertTriangle,
+                  value: "69",
+                  label: "Construction fatalities in Victoria over the past five years",
+                  desc: "Construction remains the deadliest industry in Victoria, driving WorkSafe's intensified enforcement posture across both physical and psychosocial hazards.",
+                  source: "WorkSafe Victoria",
+                  color: "text-red-400",
+                  bg: "bg-red-500/10",
+                  border: "border-red-500/15",
+                },
+                {
+                  icon: DollarSign,
+                  value: "$17M+",
+                  label: "Penalties issued to construction businesses in 2025",
+                  desc: "WorkSafe is issuing record penalties. Psychosocial safety failures now carry the same enforcement weight as physical safety breaches — with fines up to $3.6M per offence for body corporates.",
+                  source: "WorkSafe Victoria",
+                  color: "text-amber-400",
+                  bg: "bg-amber-500/10",
+                  border: "border-amber-500/15",
+                },
+                {
+                  icon: Eye,
+                  value: "Proactive",
+                  label: "Prosecution without incident",
+                  desc: "WorkSafe is now prosecuting businesses for failure to identify and control psychosocial hazards — even where no harm has occurred. This means every builder without a system of record is exposed to enforcement action at any time.",
+                  source: "WorkSafe Victoria",
+                  color: "text-rose-400",
+                  bg: "bg-rose-500/10",
+                  border: "border-rose-500/15",
+                },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <motion.div key={item.label} variants={fadeUp} className={`${item.bg} ${item.border} border rounded-2xl p-6`} data-testid={`worksafe-card-${item.value.replace(/[^a-zA-Z0-9]/g, "").toLowerCase()}`}>
+                    <Icon className={`h-6 w-6 ${item.color} mb-3`} />
+                    <p className={`text-2xl font-bold ${item.color} mb-2`}>{item.value}</p>
+                    <h4 className="text-sm font-bold text-white mb-2">{item.label}</h4>
+                    <p className="text-xs text-white/50 leading-relaxed mb-2">{item.desc}</p>
+                    <p className="text-[9px] text-white/25">{item.source}</p>
+                  </motion.div>
+                );
+              })}
+            </motion.div>
           </motion.div>
         </div>
       </section>
@@ -702,11 +898,14 @@ export default function PartnersMBV() {
                 <span className="text-xs font-bold tracking-[0.1em] uppercase text-violet-400">How Everperform Works</span>
               </motion.div>
               <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold mb-5" data-testid="text-solution-heading">
-                From Physical Safety to{" "}
-                <span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">Total Wellbeing</span>
+                Wellbeing Platform.{" "}
+                <span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">Business Survival Tool.</span>
               </motion.h2>
-              <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed mb-8">
-                Construction has always prioritised physical safety. Everperform extends that duty of care to psychological safety — giving every worker a voice, every manager an early warning, and every business a defensible system of record.
+              <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed mb-4">
+                Everperform isn't just a wellbeing platform — it's a business survival tool. By proactively managing psychosocial risks, Everperform prevents the claims that can push thin-margin builders into insolvency, while building the defensible system of record that protects against WorkSafe enforcement.
+              </motion.p>
+              <motion.p variants={fadeUp} className="text-sm text-amber-400/80 leading-relaxed mb-8 font-medium">
+                Prevent the ~$500K claim that could destroy your business. Protect your workers. Protect your livelihood.
               </motion.p>
 
               <motion.div variants={stagger} className="space-y-4">
@@ -720,8 +919,14 @@ export default function PartnersMBV() {
                   {
                     icon: AlertTriangle,
                     title: "Early Warning Signals",
-                    desc: "AI-powered detection of high-risk signals — mental health crisis, substance use indicators, DV exposure, and coercive management patterns. Actionable before crisis.",
+                    desc: "AI-powered detection of high-risk signals — mental health crisis, substance use indicators, DV exposure, and coercive management patterns. Actionable before crisis, before a claim.",
                     color: "text-red-400",
+                  },
+                  {
+                    icon: Shield,
+                    title: "Claims Prevention",
+                    desc: "Proactive psychosocial risk management prevents the incidents that lead to ~$500K claims. Early intervention protects both workers and the financial health of the business.",
+                    color: "text-amber-400",
                   },
                   {
                     icon: MessageSquare,
@@ -732,7 +937,7 @@ export default function PartnersMBV() {
                   {
                     icon: FileText,
                     title: "System of Record",
-                    desc: "Captures the feedback loop between pulse data, manager response, and intervention — building the defensible evidence trail WorkSafe requires.",
+                    desc: "Captures the feedback loop between pulse data, manager response, and intervention — building the defensible evidence trail that protects against WorkSafe prosecution.",
                     color: "text-cyan-400",
                   },
                   {
