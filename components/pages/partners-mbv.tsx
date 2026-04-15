@@ -67,12 +67,12 @@ const industryStats = [
   { value: "32 wks", label: "Average paid time off per mental health claim", source: "Safe Work Australia", accent: "from-amber-300 to-amber-500" },
 ];
 
-const pilotTimeline = [
+const phaseTimeline = [
   {
     week: "Week 1–2",
     phase: "DEPLOY",
     title: "Onboarding & Baseline",
-    desc: "Automated setup across 20 pilot businesses. SMS-first pulse deployment calibrated for site-based workers. Baseline psychosocial risk assessment across all 17 hazard dimensions.",
+    desc: "Automated setup across the Phase 1 starting group of 20 businesses. SMS-first pulse deployment calibrated for site-based workers. Baseline psychosocial risk assessment across all 17 hazard dimensions.",
     icon: HardHat,
     color: "from-amber-500 to-yellow-400",
     accent: "text-amber-400",
@@ -96,28 +96,28 @@ const pilotTimeline = [
     accent: "text-violet-400",
   },
   {
-    week: "Month 3–6",
-    phase: "ACT",
-    title: "Intervention & Support",
-    desc: "Targeted support pathways activated for at-risk individuals. Connection to EAP, mental health services, and community programs. Evidence-based escalation protocols for high-risk signals.",
-    icon: Heart,
+    week: "Day 90",
+    phase: "REVIEW",
+    title: "90-Day Review & Validation",
+    desc: "Formal review of Phase 1 outcomes: fit-for-purpose confirmation, member feedback, risk reduction metrics, and platform validation. Findings presented to MBV leadership to greenlight broader membership rollout.",
+    icon: FileCheck,
     color: "from-emerald-500 to-green-400",
     accent: "text-emerald-400",
   },
   {
-    week: "Month 6",
-    phase: "REPORT",
-    title: "MBV Industry Intelligence",
-    desc: "Deidentified, aggregate industry insights delivered to MBV. Threat pattern analysis across trades, regions, and site conditions. Evidence of program effectiveness for members and regulators.",
-    icon: BarChart3,
+    week: "Month 4–6",
+    phase: "EXPAND",
+    title: "Open to Broader Membership",
+    desc: "Following validated Phase 1 results, the program opens to the wider MBV membership. Onboarding pathways refined from Phase 1 learnings. Business co-investment model activates as value is proven.",
+    icon: Users,
     color: "from-blue-500 to-cyan-400",
     accent: "text-blue-400",
   },
   {
-    week: "Month 7–12",
+    week: "Month 6–12",
     phase: "SCALE",
-    title: "Expansion & Optimisation",
-    desc: "Business co-investment phase begins. Pilot learnings inform broader rollout strategy. Construction-sector benchmarking established for 6,000+ MBV member businesses.",
+    title: "Industry Intelligence & Growth",
+    desc: "Deidentified, aggregate industry insights delivered to MBV. Construction-sector benchmarking established across the growing membership base. Threat pattern analysis across trades, regions, and site conditions.",
     icon: TrendingUp,
     color: "from-teal-500 to-cyan-400",
     accent: "text-teal-400",
@@ -445,7 +445,7 @@ export default function PartnersMBV() {
           <div className="hidden md:flex items-center gap-6">
             <button onClick={() => scrollToSection("crisis")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-crisis">The Crisis</button>
             <button onClick={() => scrollToSection("solution")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-solution">Solution</button>
-            <button onClick={() => scrollToSection("pilot")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-pilot">Pilot</button>
+            <button onClick={() => scrollToSection("phase1")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-phase1">Phase 1</button>
             <button onClick={() => scrollToSection("platform")} className="text-sm font-semibold text-white/50 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/[0.06]" data-testid="nav-platform">Platform</button>
             <Button
               size="sm"
@@ -1111,7 +1111,7 @@ export default function PartnersMBV() {
         </div>
       </section>
 
-      <section id="pilot" className="relative py-20 md:py-28 border-t border-white/[0.06]" data-testid="section-pilot">
+      <section id="phase1" className="relative py-20 md:py-28 border-t border-white/[0.06]" data-testid="section-phase1">
         <div className="absolute inset-0">
           <div className="absolute top-0 left-1/3 w-[600px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(245,158,11,0.06)_0%,transparent_70%)]" />
           <div className="absolute bottom-0 right-1/4 w-[500px] h-[300px] bg-[radial-gradient(ellipse_at_center,rgba(99,91,255,0.05)_0%,transparent_70%)]" />
@@ -1126,22 +1126,22 @@ export default function PartnersMBV() {
           >
             <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-full px-5 py-2 mb-6">
               <Calendar className="h-4 w-4 text-amber-400" />
-              <span className="text-xs font-bold tracking-[0.1em] uppercase text-amber-400">12-Month Pilot Program</span>
+              <span className="text-xs font-bold tracking-[0.1em] uppercase text-amber-400">Phase 1 — Starting Group</span>
             </motion.div>
-            <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-5" data-testid="text-pilot-heading">
-              Pilot to Proof.{" "}
-              <span className="bg-gradient-to-r from-amber-400 to-emerald-400 bg-clip-text text-transparent">Proof to Scale.</span>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-5" data-testid="text-phase1-heading">
+              Prove the Model.{" "}
+              <span className="bg-gradient-to-r from-amber-400 to-emerald-400 bg-clip-text text-transparent">Then Scale to All.</span>
             </motion.h2>
             <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed">
-              20 member businesses. ~300 workers. 12 months. MBV funds the first 6 months, then business owners co-invest — demonstrating value that pays for itself.
+              20 member businesses. ~300 workers. 90 days to validate fit for purpose — then open the program to the broader MBV membership with confidence.
             </motion.p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-16">
             {[
-              { value: "20", label: "Pilot Businesses", sub: "Small-medium construction firms", delay: 0 },
+              { value: "20", label: "Starting Group", sub: "Small-medium construction firms", delay: 0 },
               { value: "~300", label: "Workers Covered", sub: "~15 employees per business", delay: 0.15 },
-              { value: "6,000+", label: "Scale Opportunity", sub: "MBV member businesses Victoria-wide", delay: 0.3 },
+              { value: "6,000+", label: "Broader Membership", sub: "MBV member businesses Victoria-wide", delay: 0.3 },
             ].map((stat) => (
               <motion.div
                 key={stat.label}
@@ -1180,7 +1180,7 @@ export default function PartnersMBV() {
             </div>
 
             <div className="flex flex-col gap-0">
-              {pilotTimeline.map((item, i) => {
+              {phaseTimeline.map((item, i) => {
                 const Icon = item.icon;
                 const isActive = expandedPhase === i;
                 const hasActive = expandedPhase !== null;
@@ -1315,7 +1315,7 @@ export default function PartnersMBV() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500" />
                 </div>
-                <span className="text-xs font-semibold text-emerald-400">Pilot can begin within 2 weeks of agreement</span>
+                <span className="text-xs font-semibold text-emerald-400">Phase 1 can begin within 2 weeks of agreement</span>
               </div>
             </motion.div>
           </div>
@@ -1556,14 +1556,14 @@ export default function PartnersMBV() {
           >
             <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-5 py-2 mb-6">
               <TrendingUp className="h-4 w-4 text-emerald-400" />
-              <span className="text-xs font-bold tracking-[0.1em] uppercase text-emerald-400">Strategic Value Beyond the Pilot</span>
+              <span className="text-xs font-bold tracking-[0.1em] uppercase text-emerald-400">Beyond Phase 1</span>
             </motion.div>
             <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-5">
               20 Businesses Today.{" "}
               <span className="bg-gradient-to-r from-amber-400 to-emerald-400 bg-clip-text text-transparent">6,000 Tomorrow.</span>
             </motion.h2>
             <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed">
-              This pilot isn't just about compliance — it's the foundation for industry-wide workforce intelligence that positions MBV as the national leader in construction wellbeing.
+              Phase 1 isn't just about compliance — it's the foundation for industry-wide workforce intelligence that positions MBV as the national leader in construction wellbeing. After the 90-day review confirms fit for purpose, the program opens to the full membership.
             </motion.p>
           </motion.div>
 
@@ -1578,14 +1578,14 @@ export default function PartnersMBV() {
               {
                 icon: BarChart3,
                 title: "Industry Intelligence Platform",
-                desc: "Aggregate, deidentified data across the pilot creates industry-wide threat pattern intelligence. This is Everperform as a business intelligence platform for the entire construction sector — not just an HR tool.",
+                desc: "Aggregate, deidentified data across Phase 1 creates industry-wide threat pattern intelligence. This is Everperform as a business intelligence platform for the entire construction sector — not just an HR tool.",
                 color: "text-amber-400",
                 bg: "bg-amber-500/10",
               },
               {
                 icon: Award,
                 title: "National Construction Reference",
-                desc: "A validated MBV pilot becomes the credible national reference for workforce wellbeing across the entire Australian construction industry. First-mover advantage that establishes the standard.",
+                desc: "A validated Phase 1 becomes the credible national reference for workforce wellbeing across the entire Australian construction industry. First-mover advantage that establishes the standard.",
                 color: "text-violet-400",
                 bg: "bg-violet-500/10",
               },
