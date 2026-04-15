@@ -203,7 +203,7 @@ export default function PartnersMelindaMcCormackPulse() {
             { icon: "🔄", bg: "bg-indigo-50", text: "Sustained cultural transformation" },
           ].map((item, i) => (
             <div key={i} className="flex flex-1 min-w-[200px] items-center gap-3 py-5 px-6 border-r border-gray-200 last:border-r-0 text-[13px] font-medium text-gray-700">
-              <div className={`${item.bg} w-8 h-8 rounded-lg flex items-center justify-center text-base shrink-0`}>{item.icon}</div>
+              <div className={`${item.bg} w-11 h-11 rounded-xl flex items-center justify-center text-2xl shrink-0`}>{item.icon}</div>
               {item.text}
             </div>
           ))}
