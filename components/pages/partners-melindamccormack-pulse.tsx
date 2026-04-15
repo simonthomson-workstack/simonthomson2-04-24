@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 const logoIcon = "/assets/image_1770743595788.png";
 const pulseLogo = "/assets/Melinda_McCormack_-_Pulse_Logo_1776250068374.png";
 
@@ -67,6 +67,7 @@ const outcomeTiles = [
 ];
 
 export default function PartnersMelindaMcCormackPulse() {
+  const prefersReducedMotion = useReducedMotion();
   const [engineTab, setEngineTab] = useState<"assessment" | "platform">("assessment");
   const [consultForm, setConsultForm] = useState({
     firstName: "",
@@ -183,10 +184,24 @@ export default function PartnersMelindaMcCormackPulse() {
                 { val: "Data", label: "Real-time people intelligence insights", bg: "bg-amber-50 border-amber-200/60", valColor: "text-amber-600" },
                 { val: "AI", label: "Everperform intelligence engine analysis", bg: "bg-emerald-50 border-emerald-200/60", valColor: "text-emerald-500" },
               ].map((card) => (
-                <div key={card.val} className={`${card.bg} border rounded-2xl p-5 flex flex-col gap-1.5`} data-testid={`card-hero-stat-${card.val}`}>
-                  <div className={`text-[32px] font-extrabold leading-none tracking-[-0.04em] ${card.valColor}`}>{card.val}</div>
+                <motion.div
+                  key={card.val}
+                  className={`${card.bg} border rounded-2xl p-5 flex flex-col gap-1.5 cursor-default`}
+                  whileHover={{ scale: 1.05, y: -4, boxShadow: "0 8px 30px rgba(0,0,0,0.08)" }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 17 }}
+                  data-testid={`card-hero-stat-${card.val}`}
+                >
+                  <motion.div
+                    className={`text-[32px] font-extrabold leading-none tracking-[-0.04em] ${card.valColor}`}
+                    initial={{ opacity: 0, scale: 0.5 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.5, delay: 0.3, type: "spring", stiffness: 200 }}
+                  >
+                    {card.val}
+                  </motion.div>
                   <div className="text-xs font-medium text-gray-500 leading-snug">{card.label}</div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </motion.div>
@@ -202,10 +217,24 @@ export default function PartnersMelindaMcCormackPulse() {
             { icon: "🤝", bg: "bg-emerald-50", text: "Trust, transparency & connection" },
             { icon: "🔄", bg: "bg-indigo-50", text: "Sustained cultural transformation" },
           ].map((item, i) => (
-            <div key={i} className="flex flex-1 min-w-[200px] items-center gap-3 py-5 px-6 border-r border-gray-200 last:border-r-0 text-[13px] font-medium text-gray-700">
-              <div className={`${item.bg} w-11 h-11 rounded-xl flex items-center justify-center text-2xl shrink-0`}>{item.icon}</div>
+            <motion.div
+              key={i}
+              className="flex flex-1 min-w-[200px] items-center gap-3 py-5 px-6 border-r border-gray-200 last:border-r-0 text-[13px] font-medium text-gray-700 cursor-default"
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: i * 0.08 }}
+              whileHover={{ backgroundColor: "rgba(99,102,241,0.04)" }}
+            >
+              <motion.div
+                className={`${item.bg} w-11 h-11 rounded-xl flex items-center justify-center text-2xl shrink-0`}
+                whileHover={{ scale: 1.2, rotate: [0, -8, 8, 0] }}
+                transition={{ type: "spring", stiffness: 300, damping: 12 }}
+              >
+                {item.icon}
+              </motion.div>
               {item.text}
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -214,23 +243,32 @@ export default function PartnersMelindaMcCormackPulse() {
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
-              <motion.div variants={fadeUp} className="relative">
-                <div className="rounded-2xl overflow-hidden shadow-xl border border-gray-100">
+              <motion.div variants={fadeUp} className="relative group">
+                <motion.div
+                  className="rounded-2xl overflow-hidden shadow-xl border border-gray-100"
+                  whileHover={{ scale: 1.02, boxShadow: "0 20px 50px rgba(0,0,0,0.12)" }}
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                >
                   <img
                     src="/assets/Melinda_McCormack_-_Profile_Pic_1776251276369.png"
                     alt="Melinda McCormack"
-                    className="w-full h-auto"
+                    className="w-full h-auto transition-transform duration-500 group-hover:scale-105"
                     data-testid="img-melinda-profile"
                   />
-                </div>
-                <div className="absolute -bottom-4 -right-4 w-28 rounded-xl overflow-hidden shadow-lg border-2 border-white">
+                </motion.div>
+                <motion.div
+                  className="absolute -bottom-4 -right-4 w-28 rounded-xl overflow-hidden shadow-lg border-2 border-white"
+                  animate={prefersReducedMotion ? {} : { y: [0, -6, 0] }}
+                  transition={prefersReducedMotion ? {} : { duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                  whileHover={{ scale: 1.1, rotate: 3 }}
+                >
                   <img
                     src="/assets/Pulse_-_Empathy_is_your_edge_-_Melinda_McCormack_1776251276369.jpg"
                     alt="PULSE: Empathy is Your Edge by Melinda McCormack"
                     className="w-full h-auto"
                     data-testid="img-pulse-book"
                   />
-                </div>
+                </motion.div>
               </motion.div>
             </motion.div>
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
@@ -254,22 +292,40 @@ export default function PartnersMelindaMcCormackPulse() {
                   { icon: "📰", title: "HR Leader Australia", sub: "Article — Why Human-First Leadership is Now a Strategic Imperative" },
                   { icon: "📰", title: "Managers & Leaders", sub: "Article — Beyond Stress and Burnout: Empathy as the Next Frontier of Wellbeing" },
                 ].map((pub) => (
-                  <div key={pub.title} className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100">
-                    <span className="text-lg mt-0.5 shrink-0">{pub.icon}</span>
+                  <motion.div
+                    key={pub.title}
+                    className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100 cursor-default"
+                    whileHover={{ x: 6, backgroundColor: "rgba(99,102,241,0.05)", borderColor: "rgba(99,102,241,0.2)" }}
+                    transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                  >
+                    <motion.span
+                      className="text-lg mt-0.5 shrink-0"
+                      whileHover={{ scale: 1.3 }}
+                    >
+                      {pub.icon}
+                    </motion.span>
                     <div>
                       <p className="text-sm font-semibold text-gray-900">{pub.title}</p>
                       <p className="text-xs text-gray-500">{pub.sub}</p>
                     </div>
-                  </div>
+                  </motion.div>
                 ))}
               </motion.div>
               <motion.div variants={fadeUp} className="flex items-center gap-3">
-                <div className="inline-flex items-center gap-2 bg-indigo-50 border border-indigo-100 rounded-full px-4 py-2">
+                <motion.div
+                  className="inline-flex items-center gap-2 bg-indigo-50 border border-indigo-100 rounded-full px-4 py-2 cursor-default"
+                  whileHover={{ scale: 1.05, boxShadow: "0 4px 16px rgba(99,102,241,0.15)" }}
+                  transition={{ type: "spring", stiffness: 400, damping: 17 }}
+                >
                   <span className="text-xs font-semibold text-indigo-600">Senior Executive HR Think Tank Member</span>
-                </div>
-                <div className="inline-flex items-center gap-2 bg-rose-50 border border-rose-100 rounded-full px-4 py-2">
+                </motion.div>
+                <motion.div
+                  className="inline-flex items-center gap-2 bg-rose-50 border border-rose-100 rounded-full px-4 py-2 cursor-default"
+                  whileHover={{ scale: 1.05, boxShadow: "0 4px 16px rgba(244,63,94,0.15)" }}
+                  transition={{ type: "spring", stiffness: 400, damping: 17 }}
+                >
                   <span className="text-xs font-semibold text-rose-500">Stanford Executive Education</span>
-                </div>
+                </motion.div>
               </motion.div>
             </motion.div>
           </div>
@@ -289,7 +345,12 @@ export default function PartnersMelindaMcCormackPulse() {
               <motion.p variants={fadeUp} className="text-sm text-gray-500 leading-[1.75] lg:min-h-[4em] mb-6">
                 In complex organisations, the distance between leaders and their teams grows silently. Decisions are made without insight, conversations become transactional, and people disengage — not because they don't care, but because they don't feel seen.
               </motion.p>
-              <motion.div variants={fadeUp} className="bg-indigo-50 border border-indigo-200/60 rounded-2xl p-7 mb-6">
+              <motion.div
+                variants={fadeUp}
+                className="bg-indigo-50 border border-indigo-200/60 rounded-2xl p-7 mb-6 cursor-default"
+                whileHover={{ scale: 1.02, boxShadow: "0 8px 30px rgba(99,102,241,0.1)" }}
+                transition={{ type: "spring", stiffness: 400, damping: 20 }}
+              >
                 <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-indigo-700 mb-2.5">
                   The Cost of Disconnection
                 </p>
@@ -297,7 +358,12 @@ export default function PartnersMelindaMcCormackPulse() {
                   Disconnected leaders drive disengagement, higher turnover, and lower team performance. When people don't trust that their leaders understand their experience, they withdraw — and the organisation loses its most valuable source of insight and innovation.
                 </p>
               </motion.div>
-              <motion.div variants={fadeUp} className="bg-rose-50 border border-rose-200/60 rounded-2xl p-7">
+              <motion.div
+                variants={fadeUp}
+                className="bg-rose-50 border border-rose-200/60 rounded-2xl p-7 cursor-default"
+                whileHover={{ scale: 1.02, boxShadow: "0 8px 30px rgba(244,63,94,0.1)" }}
+                transition={{ type: "spring", stiffness: 400, damping: 20 }}
+              >
                 <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-rose-600 mb-2.5">
                   The Pulse Philosophy
                 </p>
@@ -326,10 +392,18 @@ export default function PartnersMelindaMcCormackPulse() {
                   <motion.div
                     key={item.title}
                     variants={fadeUp}
-                    className="flex items-start gap-4 px-5 py-5 bg-gray-50 border border-gray-200 rounded-xl hover:border-indigo-300 hover:bg-indigo-50/50 transition-colors cursor-default"
+                    className="flex items-start gap-4 px-5 py-5 bg-gray-50 border border-gray-200 rounded-xl cursor-default"
+                    whileHover={{ x: 6, borderColor: "rgba(99,102,241,0.4)", backgroundColor: "rgba(238,242,255,0.6)", boxShadow: "0 4px 20px rgba(99,102,241,0.08)" }}
+                    transition={{ type: "spring", stiffness: 400, damping: 20 }}
                     data-testid={`card-combo-${item.title.toLowerCase().replace(/[^a-z]+/g, "-")}`}
                   >
-                    <span className="text-xl shrink-0 mt-0.5">{item.icon}</span>
+                    <motion.span
+                      className="text-xl shrink-0 mt-0.5"
+                      whileHover={{ scale: 1.3, rotate: [0, -10, 10, 0] }}
+                      transition={{ type: "spring", stiffness: 300 }}
+                    >
+                      {item.icon}
+                    </motion.span>
                     <div>
                       <p className="text-sm font-bold text-gray-900 mb-1">{item.title}</p>
                       <p className="text-xs text-gray-500 leading-[1.65]">{item.desc}</p>
@@ -392,7 +466,12 @@ export default function PartnersMelindaMcCormackPulse() {
                     viewport={{ once: true, margin: "-100px" }}
                     transition={{ duration: 0.5, delay: i * 0.25 }}
                   >
-                    <div className="flex flex-col items-center text-center h-full" data-testid={`card-step-${step.num}`}>
+                    <motion.div
+                      className="flex flex-col items-center text-center h-full rounded-2xl p-3 -m-3 cursor-default"
+                      whileHover={{ backgroundColor: "rgba(99,102,241,0.04)", scale: 1.04 }}
+                      transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                      data-testid={`card-step-${step.num}`}
+                    >
                       <motion.div
                         className={`relative w-[52px] h-[52px] rounded-full ${colors.circle} text-white text-lg font-bold flex items-center justify-center mb-3 shadow-md shrink-0`}
                         initial={{ scale: 0.6, opacity: 0.3 }}
@@ -401,7 +480,7 @@ export default function PartnersMelindaMcCormackPulse() {
                         transition={{ duration: 0.4, delay: i * 0.25 + 0.2, type: "spring", stiffness: 300, damping: 15 }}
                         whileHover={{ scale: 1.1 }}
                       >
-                        {step.ep && (
+                        {step.ep && !prefersReducedMotion && (
                           <motion.div
                             className="absolute inset-0 rounded-full bg-indigo-400/40"
                             animate={{ scale: [1, 1.7], opacity: [0.5, 0] }}
@@ -425,7 +504,7 @@ export default function PartnersMelindaMcCormackPulse() {
                       ) : (
                         <span className="inline-block mt-3 h-[26px] shrink-0" />
                       )}
-                    </div>
+                    </motion.div>
                   </motion.div>
                 );
               })}
@@ -510,16 +589,36 @@ export default function PartnersMelindaMcCormackPulse() {
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.55, delay: i * 0.12 }}
-                className="bg-white/[0.05] border border-white/10 rounded-2xl p-7 flex flex-col gap-5 backdrop-blur-sm hover:bg-white/[0.08] transition-colors cursor-default"
+                className="bg-white/[0.05] border border-white/10 rounded-2xl p-7 flex flex-col gap-5 backdrop-blur-sm cursor-default group hover:bg-white/[0.09]"
+                whileHover={{ y: -8, scale: 1.02, borderColor: "rgba(255,255,255,0.25)" }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 data-testid={`card-pillar-${p.pillar.toLowerCase()}`}
               >
                 <div className="flex items-center justify-between">
-                  <span className={`text-[10px] font-bold tracking-[0.1em] uppercase px-2.5 py-1 rounded-full ${p.pillBg}`}>{p.pillar}</span>
-                  <span className="text-xl">{p.icon}</span>
+                  <motion.span
+                    className={`text-[10px] font-bold tracking-[0.1em] uppercase px-2.5 py-1 rounded-full ${p.pillBg}`}
+                    whileHover={{ scale: 1.1 }}
+                  >
+                    {p.pillar}
+                  </motion.span>
+                  <motion.span
+                    className="text-xl"
+                    whileHover={{ scale: 1.3, rotate: 10 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                  >
+                    {p.icon}
+                  </motion.span>
                 </div>
                 <div>
-                  <div className={`text-[42px] font-extrabold leading-none tracking-[-0.04em] mb-1 ${p.statColor}`}>{p.stat}</div>
+                  <motion.div
+                    className={`text-[42px] font-extrabold leading-none tracking-[-0.04em] mb-1 ${p.statColor}`}
+                    initial={{ opacity: 0, scale: 0.7 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: 0.2 + i * 0.1, type: "spring", stiffness: 150 }}
+                  >
+                    {p.stat}
+                  </motion.div>
                   <p className="text-xs text-white/50 font-medium">{p.statLabel}</p>
                 </div>
                 <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
@@ -697,11 +796,18 @@ export default function PartnersMelindaMcCormackPulse() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="bg-white border border-gray-200 rounded-2xl p-8 text-center"
+                whileHover={{ y: -8, scale: 1.03, boxShadow: "0 16px 40px rgba(0,0,0,0.08)" }}
+                className="bg-white border border-gray-200 rounded-2xl p-8 text-center cursor-default group"
                 data-testid={`card-outcome-${i}`}
               >
-                <div className={`text-[42px] font-extrabold leading-none tracking-[-0.05em] mb-2.5 ${tile.color}`}>{tile.num}</div>
-                <p className="text-sm font-bold text-gray-900 mb-1.5">{tile.label}</p>
+                <motion.div
+                  className={`text-[42px] font-extrabold leading-none tracking-[-0.05em] mb-2.5 ${tile.color}`}
+                  whileHover={{ scale: 1.15 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 15 }}
+                >
+                  {tile.num}
+                </motion.div>
+                <p className="text-sm font-bold text-gray-900 mb-1.5 transition-colors group-hover:text-indigo-700">{tile.label}</p>
                 <p className="text-xs text-gray-500 leading-[1.6]">{tile.desc}</p>
               </motion.div>
             ))}
