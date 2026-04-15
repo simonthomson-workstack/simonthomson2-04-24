@@ -169,11 +169,11 @@ export default function PartnersMelindaMcCormackPulse() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="hidden lg:flex flex-col gap-4"
           >
-            <div className="w-full bg-gradient-to-br from-indigo-50 to-violet-50 border border-indigo-200/60 rounded-2xl p-8 flex items-center justify-center">
+            <div className="w-full bg-gradient-to-br from-indigo-50 to-violet-50 border border-indigo-200/60 rounded-2xl p-12 flex items-center justify-center min-h-[280px]">
               <img
                 src={pulseLogo}
                 alt="Pulse — helping leaders connect with their people"
-                className="max-h-28 object-contain"
+                className="max-h-56 object-contain"
                 data-testid="img-pulse-hero-logo"
               />
             </div>
