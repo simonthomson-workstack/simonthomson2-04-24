@@ -210,6 +210,72 @@ export default function PartnersMelindaMcCormackPulse() {
         </div>
       </div>
 
+      <section className="bg-white px-8 md:px-16 py-20" data-testid="section-melinda-bio">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+              <motion.div variants={fadeUp} className="relative">
+                <div className="rounded-2xl overflow-hidden shadow-xl border border-gray-100">
+                  <img
+                    src="/assets/Melinda_McCormack_-_Profile_Pic_1776251276369.png"
+                    alt="Melinda McCormack"
+                    className="w-full h-auto"
+                    data-testid="img-melinda-profile"
+                  />
+                </div>
+                <div className="absolute -bottom-4 -right-4 w-28 rounded-xl overflow-hidden shadow-lg border-2 border-white">
+                  <img
+                    src="/assets/Pulse_-_Empathy_is_your_edge_-_Melinda_McCormack_1776251276369.jpg"
+                    alt="PULSE: Empathy is Your Edge by Melinda McCormack"
+                    className="w-full h-auto"
+                    data-testid="img-pulse-book"
+                  />
+                </div>
+              </motion.div>
+            </motion.div>
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+              <motion.p variants={fadeUp} className="text-xs font-semibold tracking-[0.12em] uppercase text-rose-500 mb-3">
+                About Melinda
+              </motion.p>
+              <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 leading-tight">
+                Leadership Futurist &<br />Empathy Strategist
+              </motion.h2>
+              <motion.p variants={fadeUp} className="text-[15px] text-gray-600 leading-relaxed mb-4">
+                Melinda McCormack is the founder of Impact with Empathy, a sought-after speaker, and author of <em>PULSE: Empathy is Your Edge</em>. With executive education from Stanford University and experience leading major transformation programs, she helps executives and boards build empathy as a competitive advantage.
+              </motion.p>
+              <motion.p variants={fadeUp} className="text-[15px] text-gray-600 leading-relaxed mb-6">
+                Her PULSE framework — Purpose, Unlocking Emotions, Learning, Shifting, and Embracing — integrates neuroscience, emotional agility, and change management into a daily leadership rhythm. In one transformation she led, psychological safety scores increased by more than 25 basis points in a single quarter.
+              </motion.p>
+              <motion.div variants={fadeUp} className="space-y-3 mb-6">
+                <p className="text-xs font-semibold tracking-[0.08em] uppercase text-gray-400 mb-2">Publications & Appearances</p>
+                {[
+                  { icon: "📖", title: "PULSE: Empathy is Your Edge", sub: "Book — 5-Step Framework to Break Disconnection and Lead Lasting Change" },
+                  { icon: "🎙️", title: "The Leadership Project with Mick Spiers", sub: "Podcast — Ep. 310: Empathy as Your Leadership Edge" },
+                  { icon: "📰", title: "HR Leader Australia", sub: "Article — Why Human-First Leadership is Now a Strategic Imperative" },
+                  { icon: "📰", title: "Managers & Leaders", sub: "Article — Beyond Stress and Burnout: Empathy as the Next Frontier of Wellbeing" },
+                ].map((pub) => (
+                  <div key={pub.title} className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100">
+                    <span className="text-lg mt-0.5 shrink-0">{pub.icon}</span>
+                    <div>
+                      <p className="text-sm font-semibold text-gray-900">{pub.title}</p>
+                      <p className="text-xs text-gray-500">{pub.sub}</p>
+                    </div>
+                  </div>
+                ))}
+              </motion.div>
+              <motion.div variants={fadeUp} className="flex items-center gap-3">
+                <div className="inline-flex items-center gap-2 bg-indigo-50 border border-indigo-100 rounded-full px-4 py-2">
+                  <span className="text-xs font-semibold text-indigo-600">Senior Executive HR Think Tank Member</span>
+                </div>
+                <div className="inline-flex items-center gap-2 bg-rose-50 border border-rose-100 rounded-full px-4 py-2">
+                  <span className="text-xs font-semibold text-rose-500">Stanford Executive Education</span>
+                </div>
+              </motion.div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       <section className="bg-white px-8 md:px-16 py-20">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-14">
