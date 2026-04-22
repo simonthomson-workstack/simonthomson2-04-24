@@ -251,12 +251,12 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
             style={{ background: "rgba(10,22,40,0.94)", backdropFilter: "blur(12px)" }}
           >
             <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-14">
-              <div className="flex items-center gap-4">
-                <img src={MARSH_M} alt="Marsh" className="h-6 object-contain brightness-[2] invert" />
-                <img src={MARSH_LOGO} alt="Marsh" className="h-5 object-contain brightness-[2] invert hidden sm:block" />
-                <span className="text-white/20 text-xs">×</span>
-                <img src={EP_LOGO} alt="Everperform" className="h-5 w-5" />
-                <span className="text-white/60 text-xs font-semibold tracking-wide hidden md:block">Everperform</span>
+              <div className="flex items-center gap-3 shrink-0">
+                <img src={MARSH_M} alt="Marsh" className="h-7 object-contain brightness-[2] invert" />
+                <img src={MARSH_LOGO} alt="Marsh" className="h-6 object-contain brightness-[2] invert hidden lg:block" />
+                <span className="text-white/20 text-xs mx-1">×</span>
+                <img src={EP_LOGO} alt="Everperform" className="h-6 w-6" />
+                <span className="text-white/70 text-xs font-semibold tracking-wide hidden lg:block">Everperform</span>
               </div>
               <nav className="hidden md:flex items-center gap-6">
                 {sections.map((s) => (
@@ -289,14 +289,14 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
         <NodeCanvas />
 
         {/* top bar */}
-        <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-8 py-5">
-          <div className="flex items-center gap-4">
-            <img src={MARSH_M} alt="Marsh" className="h-9 object-contain brightness-[3] invert" />
-            <img src={MARSH_LOGO} alt="Marsh" className="h-7 object-contain brightness-[3] invert hidden sm:block" />
+        <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-8 md:px-12 py-7">
+          <div className="flex items-center gap-5">
+            <img src={MARSH_M} alt="Marsh" className="h-16 md:h-20 object-contain brightness-[3] invert" />
+            <img src={MARSH_LOGO} alt="Marsh" className="h-12 md:h-16 object-contain brightness-[3] invert hidden sm:block" />
           </div>
-          <div className="flex items-center gap-2">
-            <img src={EP_LOGO} alt="Everperform" className="h-7 w-7" />
-            <span className="text-white/70 text-sm font-bold tracking-widest uppercase">Everperform</span>
+          <div className="flex items-center gap-3">
+            <img src={EP_LOGO} alt="Everperform" className="h-10 w-10 md:h-12 md:w-12" />
+            <span className="text-white/85 text-base md:text-lg font-bold tracking-widest uppercase">Everperform</span>
           </div>
         </div>
 
@@ -356,10 +356,10 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
         </div>
 
         {/* Marsh logos at bottom of hero */}
-        <div className="absolute bottom-10 left-0 right-0 z-10 flex items-center justify-center gap-8 opacity-25">
-          <img src={MARSH_LOGO} alt="" className="h-6 object-contain brightness-[3] invert" />
-          <div className="w-px h-5 bg-white/40" />
-          <img src={EP_LOGO} alt="" className="h-6 w-6 object-contain" />
+        <div className="absolute bottom-6 left-0 right-0 z-10 flex items-center justify-center gap-6 opacity-30 pointer-events-none">
+          <img src={MARSH_LOGO} alt="" className="h-5 object-contain brightness-[3] invert" />
+          <div className="w-px h-4 bg-white/40" />
+          <img src={EP_LOGO} alt="" className="h-5 w-5 object-contain" />
         </div>
       </section>
 
@@ -1448,6 +1448,46 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
           }}
         />
         <div className="relative max-w-6xl mx-auto">
+          {/* ── In-presentation co-brand banner ───────────────────── */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6 }}
+            className="mb-12 rounded-3xl border border-white/[0.10] overflow-hidden"
+            style={{
+              background:
+                "linear-gradient(135deg, rgba(13,31,92,0.35) 0%, rgba(7,17,42,0.6) 50%, rgba(59,130,246,0.18) 100%)",
+            }}
+            data-testid="cobrand-banner"
+          >
+            <div className="px-8 md:px-12 py-10 md:py-12 flex flex-col md:flex-row items-center justify-center gap-8 md:gap-14">
+              {/* Marsh side */}
+              <div className="flex items-center gap-5">
+                <img src={MARSH_M} alt="Marsh" className="h-20 md:h-28 object-contain brightness-[3] invert" />
+                <img src={MARSH_LOGO} alt="Marsh" className="h-14 md:h-20 object-contain brightness-[3] invert" />
+              </div>
+
+              {/* divider × */}
+              <div className="flex flex-col items-center gap-2">
+                <div className="hidden md:block w-px h-16 bg-gradient-to-b from-transparent via-white/30 to-transparent" />
+                <span className="text-white/40 text-2xl md:text-3xl font-light">×</span>
+                <div className="hidden md:block w-px h-16 bg-gradient-to-b from-white/30 via-transparent to-transparent" />
+              </div>
+
+              {/* Everperform side */}
+              <div className="flex items-center gap-4">
+                <img src={EP_LOGO} alt="Everperform" className="h-16 w-16 md:h-20 md:w-20 object-contain" />
+                <span className="text-white text-2xl md:text-4xl font-extrabold tracking-tight">Everperform</span>
+              </div>
+            </div>
+            <div className="border-t border-white/[0.08] px-8 md:px-12 py-4 text-center">
+              <p className="text-white/55 text-[11px] md:text-xs font-bold tracking-[0.28em] uppercase">
+                A People-Risk Intelligence Partnership for Marsh Pacific
+              </p>
+            </div>
+          </motion.div>
+
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
