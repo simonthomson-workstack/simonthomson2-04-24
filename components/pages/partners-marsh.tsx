@@ -1123,27 +1123,27 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                 "linear-gradient(135deg, rgba(245,158,11,0.10) 0%, rgba(59,130,246,0.08) 50%, rgba(139,92,246,0.10) 100%)",
             }}
           >
-            <div className="relative grid grid-cols-1 md:grid-cols-12 gap-0 items-center">
-              {/* Lightbulb image — left */}
-              <div className="md:col-span-3 relative flex items-center justify-center py-8 md:py-10">
+            <div className="relative flex flex-col md:flex-row items-center md:items-stretch gap-6 md:gap-10 px-8 md:px-12 lg:px-16 py-12 md:py-16 lg:py-20">
+              {/* Lightbulb image — small fixed-width sidebar */}
+              <div className="shrink-0 flex items-center justify-center md:py-2">
                 <img
                   src={LIGHTBULB_IMG}
                   alt="A glowing tungsten lightbulb against pure black — the spark of a new operating model."
-                  className="w-32 md:w-36 lg:w-44 h-auto object-contain drop-shadow-[0_0_40px_rgba(96,165,250,0.25)]"
+                  className="w-28 md:w-32 lg:w-40 h-auto object-contain drop-shadow-[0_0_40px_rgba(96,165,250,0.25)]"
                   data-testid="img-revolution-lightbulb"
                 />
               </div>
 
-              {/* Copy — right */}
-              <div className="md:col-span-9 relative px-8 md:px-10 lg:px-14 py-10 md:py-14 lg:py-16 flex flex-col justify-center">
+              {/* Copy — flexes to fill */}
+              <div className="flex-1 min-w-0 flex flex-col justify-center text-center md:text-left">
                 <p className="text-amber-300/90 text-xs font-bold tracking-[0.28em] uppercase mb-5">
                   What is required
                 </p>
-                <h3 className="text-white font-extrabold text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight mb-5">
+                <h3 className="text-white font-extrabold text-4xl md:text-5xl lg:text-6xl leading-[1] tracking-tight mb-5">
                   Revolution.<br />
-                  <span className="text-white/45 text-3xl md:text-4xl lg:text-5xl font-bold">Not another version of the same.</span>
+                  <span className="text-white/45 text-2xl md:text-3xl lg:text-4xl font-bold">Not another version of the same.</span>
                 </h3>
-                <p className="text-white/65 text-base md:text-lg leading-[1.75] max-w-2xl">
+                <p className="text-white/65 text-base md:text-lg leading-[1.75] max-w-2xl mx-auto md:mx-0">
                   A different operating model — one that connects compliance, wellbeing and performance into a single signal,
                   drives confident action at the people-manager level, and compounds trust over time.
                 </p>
