@@ -15,6 +15,7 @@ const WADE_IMG = "/assets/team-wade.png";
 const MATT_IMG = "/assets/team-matt.png";
 const CLIFF_IMG = "/assets/cliff-edge_1776856074452.jpg";
 const CROWD_IMG = "/assets/crowd-blur_1776857097819.jpg";
+const LIGHTBULB_IMG = "/assets/lightbulb_1776858183786.jpg";
 
 const NAVY = "#0a1628";
 const MARSH_BLUE = "#0d1f5c";
@@ -1122,18 +1123,34 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                 "linear-gradient(135deg, rgba(245,158,11,0.10) 0%, rgba(59,130,246,0.08) 50%, rgba(139,92,246,0.10) 100%)",
             }}
           >
-            <div className="relative px-8 md:px-14 py-14 md:py-20 text-center">
-              <p className="text-amber-300/90 text-xs font-bold tracking-[0.28em] uppercase mb-5">
-                What is required
-              </p>
-              <h3 className="text-white font-extrabold text-5xl md:text-7xl leading-[0.95] tracking-tight mb-5">
-                Revolution.<br />
-                <span className="text-white/45 text-3xl md:text-5xl font-bold">Not another version of the same.</span>
-              </h3>
-              <p className="text-white/65 text-base md:text-lg leading-[1.75] max-w-2xl mx-auto">
-                A different operating model — one that connects compliance, wellbeing and performance into a single signal,
-                drives confident action at the people-manager level, and compounds trust over time.
-              </p>
+            <div className="relative grid grid-cols-1 md:grid-cols-12 gap-0 items-stretch">
+              {/* Lightbulb image — left */}
+              <div className="md:col-span-5 relative min-h-[280px] md:min-h-0">
+                <img
+                  src={LIGHTBULB_IMG}
+                  alt="A glowing tungsten lightbulb against pure black — the spark of a new operating model."
+                  className="absolute inset-0 w-full h-full object-cover"
+                  data-testid="img-revolution-lightbulb"
+                />
+                {/* fade into the gradient panel on the right */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0a1628]/30 md:to-[#0a1628]/60" />
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#04060d]/40 md:hidden" />
+              </div>
+
+              {/* Copy — right */}
+              <div className="md:col-span-7 relative px-8 md:px-12 lg:px-16 py-12 md:py-16 lg:py-20 flex flex-col justify-center">
+                <p className="text-amber-300/90 text-xs font-bold tracking-[0.28em] uppercase mb-5">
+                  What is required
+                </p>
+                <h3 className="text-white font-extrabold text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight mb-5">
+                  Revolution.<br />
+                  <span className="text-white/45 text-3xl md:text-4xl lg:text-5xl font-bold">Not another version of the same.</span>
+                </h3>
+                <p className="text-white/65 text-base md:text-lg leading-[1.75] max-w-2xl">
+                  A different operating model — one that connects compliance, wellbeing and performance into a single signal,
+                  drives confident action at the people-manager level, and compounds trust over time.
+                </p>
+              </div>
             </div>
           </motion.div>
 
