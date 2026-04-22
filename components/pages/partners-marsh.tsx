@@ -425,7 +425,7 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
           >
             <p className="text-blue-400 text-xs font-bold tracking-[0.18em] uppercase mb-3">The Inflection Point</p>
             <h2 className="text-white font-extrabold text-4xl md:text-5xl leading-[1.1] tracking-tight mb-4 max-w-2xl">
-              Corporate Australia is at a people risk crisis.
+              Corporate Australia is at a <span className="text-rose-200">people risk</span> crisis.
             </h2>
             <p className="text-white/55 text-base leading-[1.8] max-w-2xl">
               Psychosocial injury claims are rising faster than any other liability class. The regulatory
