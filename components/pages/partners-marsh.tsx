@@ -10,7 +10,7 @@ import type { MarshContactProps } from "@/app/partners/marsh/page";
 
 const MARSH_LOGO = "/assets/Marsh-Logo-New_1776853746786.png";
 const MARSH_M = "/assets/Marsh_M_logo_1776853746787.png";
-const EP_LOGO = "/assets/image_1770743595788.png";
+const EP_LOGO = "/assets/Everperform_Large_Circle_(Purple_&_Transparent)_1773980646544.png";
 const WADE_IMG = "/assets/team-wade.png";
 const MATT_IMG = "/assets/team-matt.png";
 const CLIFF_IMG = "/assets/cliff-edge_1776856074452.jpg";
