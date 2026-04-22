@@ -264,7 +264,7 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                 <img src={MARSH_M} alt="Marsh" className="h-7 object-contain brightness-[2] invert" />
                 <img src={MARSH_LOGO} alt="Marsh" className="h-6 object-contain brightness-[2] invert hidden lg:block" />
                 <span className="text-white/20 text-xs mx-1">×</span>
-                <img src={EP_LOGO} alt="Everperform" className="h-6 w-6" />
+                <img src={EP_LOGO} alt="Everperform" className="h-6 w-6 object-contain" />
                 <span className="text-white/70 text-xs font-semibold tracking-wide hidden lg:block">Everperform</span>
               </div>
               <nav className="hidden md:flex items-center gap-6">
@@ -304,8 +304,8 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
             <img src={MARSH_LOGO} alt="Marsh" className="h-12 md:h-16 object-contain brightness-[3] invert hidden sm:block" />
           </div>
           <div className="flex items-center gap-3">
-            <img src={EP_LOGO} alt="Everperform" className="h-10 w-10 md:h-12 md:w-12" />
-            <span className="text-white/85 text-base md:text-lg font-bold tracking-widest uppercase">Everperform</span>
+            <img src={EP_LOGO} alt="Everperform" className="h-10 w-10 md:h-12 md:w-12 object-contain" />
+            <span className="text-white/85 text-base md:text-lg font-bold tracking-wide">Everperform</span>
           </div>
         </div>
 
@@ -2432,7 +2432,7 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
           <img src={MARSH_M} alt="Marsh" className="h-5 object-contain brightness-[2] invert opacity-60" />
           <img src={MARSH_LOGO} alt="Marsh" className="h-4 object-contain brightness-[2] invert opacity-40 hidden sm:block" />
           <div className="w-px h-4 bg-white/15" />
-          <img src={EP_LOGO} alt="Everperform" className="h-5 w-5 opacity-60" />
+          <img src={EP_LOGO} alt="Everperform" className="h-5 w-5 object-contain opacity-60" />
           <span className="text-white/30 text-xs font-semibold tracking-wide">Everperform</span>
         </div>
         <span className="text-white/20 text-[11px]">
