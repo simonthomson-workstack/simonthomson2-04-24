@@ -2292,12 +2292,12 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                   viewport={{ once: true }}
                   transition={{ duration: 0.55 }}
                   whileHover={{ scale: 1.01 }}
-                  className="flex items-center gap-5 bg-white/[0.04] border border-white/10 rounded-2xl p-6"
+                  className="relative flex items-center gap-6 bg-white/[0.04] border border-white/10 rounded-2xl p-6 pr-28"
                 >
                   <img
                     src={person.img}
                     alt={person.name}
-                    className="w-20 h-20 rounded-xl object-cover shrink-0 border border-white/10"
+                    className="w-32 h-32 md:w-36 md:h-36 rounded-xl object-cover shrink-0 border border-white/10"
                   />
                   <div className="flex-1 min-w-0">
                     <p className="text-white font-bold text-base mb-0.5">{person.name}</p>
@@ -2323,6 +2323,11 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                       )}
                     </div>
                   </div>
+                  <img
+                    src={EP_LOGO}
+                    alt="Everperform"
+                    className="absolute bottom-4 right-4 h-5 md:h-6 w-auto object-contain opacity-70 pointer-events-none"
+                  />
                 </motion.div>
               ))}
 
