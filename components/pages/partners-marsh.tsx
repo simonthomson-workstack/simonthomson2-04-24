@@ -1069,12 +1069,76 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
           >
             {/* Lightbulb image — sits OUTSIDE the gradient panel on the page background so the image's black blends seamlessly */}
             <div className="shrink-0 flex items-center justify-center">
-              <img
-                src={LIGHTBULB_IMG}
-                alt="A glowing tungsten lightbulb against pure black — the spark of a new operating model."
-                className="w-40 md:w-52 lg:w-64 h-auto object-contain"
-                data-testid="img-revolution-lightbulb"
-              />
+              <div className="relative w-40 md:w-52 lg:w-64">
+                <img
+                  src={LIGHTBULB_IMG}
+                  alt="A glowing tungsten lightbulb against pure black — the spark of a new operating model."
+                  className="block w-full h-auto object-contain"
+                  data-testid="img-revolution-lightbulb"
+                />
+                {/* Pulsing tungsten filament glow — positioned over the filament coils */}
+                {!prefersReduced && (
+                  <>
+                    {/* Inner hot core */}
+                    <motion.div
+                      aria-hidden
+                      className="absolute pointer-events-none rounded-full"
+                      style={{
+                        top: "32%",
+                        left: "50%",
+                        width: "32%",
+                        height: "16%",
+                        x: "-50%",
+                        y: "-50%",
+                        background:
+                          "radial-gradient(ellipse at center, rgba(255,236,170,0.95) 0%, rgba(255,196,90,0.7) 35%, rgba(255,150,40,0.25) 70%, rgba(255,150,40,0) 100%)",
+                        mixBlendMode: "screen",
+                        filter: "blur(4px)",
+                      }}
+                      animate={{ opacity: [0.55, 1, 0.65, 1, 0.6], scale: [0.95, 1.08, 1, 1.12, 0.98] }}
+                      transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+                    />
+                    {/* Outer flare halo */}
+                    <motion.div
+                      aria-hidden
+                      className="absolute pointer-events-none rounded-full"
+                      style={{
+                        top: "32%",
+                        left: "50%",
+                        width: "70%",
+                        height: "44%",
+                        x: "-50%",
+                        y: "-50%",
+                        background:
+                          "radial-gradient(ellipse at center, rgba(255,210,120,0.55) 0%, rgba(255,170,60,0.25) 40%, rgba(255,150,40,0) 75%)",
+                        mixBlendMode: "screen",
+                        filter: "blur(10px)",
+                      }}
+                      animate={{ opacity: [0.35, 0.85, 0.45, 0.9, 0.4], scale: [0.9, 1.15, 1, 1.2, 0.92] }}
+                      transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+                    />
+                    {/* Wide ambient radiance */}
+                    <motion.div
+                      aria-hidden
+                      className="absolute pointer-events-none rounded-full"
+                      style={{
+                        top: "32%",
+                        left: "50%",
+                        width: "130%",
+                        height: "90%",
+                        x: "-50%",
+                        y: "-50%",
+                        background:
+                          "radial-gradient(ellipse at center, rgba(255,180,80,0.28) 0%, rgba(255,150,40,0.10) 45%, rgba(255,150,40,0) 75%)",
+                        mixBlendMode: "screen",
+                        filter: "blur(20px)",
+                      }}
+                      animate={{ opacity: [0.25, 0.6, 0.3, 0.65, 0.28] }}
+                      transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+                    />
+                  </>
+                )}
+              </div>
             </div>
 
             {/* Gradient panel — copy only */}
