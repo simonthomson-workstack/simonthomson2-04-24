@@ -1123,22 +1123,19 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                 "linear-gradient(135deg, rgba(245,158,11,0.10) 0%, rgba(59,130,246,0.08) 50%, rgba(139,92,246,0.10) 100%)",
             }}
           >
-            <div className="relative grid grid-cols-1 md:grid-cols-12 gap-0 items-stretch">
+            <div className="relative grid grid-cols-1 md:grid-cols-12 gap-0 items-center">
               {/* Lightbulb image — left */}
-              <div className="md:col-span-5 relative min-h-[280px] md:min-h-0">
+              <div className="md:col-span-3 relative flex items-center justify-center py-8 md:py-10">
                 <img
                   src={LIGHTBULB_IMG}
                   alt="A glowing tungsten lightbulb against pure black — the spark of a new operating model."
-                  className="absolute inset-0 w-full h-full object-cover"
+                  className="w-32 md:w-36 lg:w-44 h-auto object-contain drop-shadow-[0_0_40px_rgba(96,165,250,0.25)]"
                   data-testid="img-revolution-lightbulb"
                 />
-                {/* fade into the gradient panel on the right */}
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0a1628]/30 md:to-[#0a1628]/60" />
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#04060d]/40 md:hidden" />
               </div>
 
               {/* Copy — right */}
-              <div className="md:col-span-7 relative px-8 md:px-12 lg:px-16 py-12 md:py-16 lg:py-20 flex flex-col justify-center">
+              <div className="md:col-span-9 relative px-8 md:px-10 lg:px-14 py-10 md:py-14 lg:py-16 flex flex-col justify-center">
                 <p className="text-amber-300/90 text-xs font-bold tracking-[0.28em] uppercase mb-5">
                   What is required
                 </p>
