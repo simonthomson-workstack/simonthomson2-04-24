@@ -1,0 +1,16 @@
+I need to create a brief to import into Replit for a hidden subpage on the Everperform website for /partners/marsh 
+This will be presented by Wade Keenan, Founder, Co-CEO (Product) and Matt Von der Muhll Co-CEO (Commercial & Operations).
+The will share this with JPW and his associate Damien Honan of Marsh.
+
+We want to present the opportunity as a similar framework to the partnership we have with Howden Insurance (but don't mention them). We want this to be positioned very carefully as a workforce intelligence strategy. Derisking people risk with proactive and predictive mitigation against costly psychosocial safety claims, diagnosing people risk in client forms, during M&A activities, surfacing signals to help anticipate issues before they arise.
+
+Please use some of the industry by industry data about the recent critical growth these costs and projected future impact. Position Everperform as the system of record to provide robust defensibility for firms whereas the regulators are currently being forced to payout questionable claim (or even Ai generated fraudulent claims - ref Fair Work Commission reports from March 2026). Position Everperform's transparent architecture as uniquely able to combine datasets related to sentiment (inc PSH, talent retention etc), burnout, absenteeism, presenteeism, as well as connecting productivity data and other data sets to anticipate costly impacts to business, including human capital calculations and other key valuation drivers and risk metrics.
+
+Show how Everperform's 'Signal, Action, Trust.' framework works at an organisational heirarchy perspective, whilst every other platform for engagement and sentiment is anonymised, are how the that philosophy has presided over the biggest decline in productivity, wellbeing and engagement in corporate history. Position Everperform as the solution at this inflection point to provide competitive advantage by building a robust structure of trust, employee to manager from the bottom up, versus the opaque house of cards which is endemic in organisations which is destroying productivity and culture. Site the most credible and recent publications and institutions (eg. Gartner, Gallup, WorkSafe, SafeWork, Dept of Treasury Australia, Deloitte Australia, and other reliable sources) for reference.
+
+Use attractive interactive graphics and mapping tools, make this a VERY impressive and compelling document. Be firm and direct about the opportunity to be apart of driving this change and capturing the benefits.
+
+Have Wade and Matt's contact details, as well as a very brief 'more information' CTA section asking only for name and email.
+
+Just create this document as a brief to import into Replit as a docx A4.
+Include weblink references etc also
