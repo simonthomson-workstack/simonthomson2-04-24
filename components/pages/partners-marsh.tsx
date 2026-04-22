@@ -10,7 +10,7 @@ import type { MarshContactProps } from "@/app/partners/marsh/page";
 
 const MARSH_LOGO = "/assets/Marsh-Logo-New_1776853746786.png";
 const MARSH_M = "/assets/Marsh_M_logo_1776853746787.png";
-const EP_LOGO = "/assets/image_1770743595788.png";
+const EP_LOGO = "/assets/Everperform_Logo_-_White_Text_-_Blue_Ring_TRANS_1776895201772.png";
 const WADE_IMG = "/assets/team-wade.png";
 const MATT_IMG = "/assets/team-matt.png";
 const CLIFF_IMG = "/assets/cliff-edge_1776856074452.jpg";
@@ -264,8 +264,7 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                 <img src={MARSH_M} alt="Marsh" className="h-7 object-contain brightness-[2] invert" />
                 <img src={MARSH_LOGO} alt="Marsh" className="h-6 object-contain brightness-[2] invert hidden lg:block" />
                 <span className="text-white/20 text-xs mx-1">×</span>
-                <img src={EP_LOGO} alt="Everperform" className="h-6 w-6 object-contain" />
-                <span className="text-white/70 text-xs font-semibold tracking-wide hidden lg:block">Everperform</span>
+                <img src={EP_LOGO} alt="Everperform" className="h-5 md:h-6 w-auto object-contain" />
               </div>
               <nav className="hidden md:flex items-center gap-6">
                 {sections.map((s) => (
@@ -304,8 +303,7 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
             <img src={MARSH_LOGO} alt="Marsh" className="h-12 md:h-16 object-contain brightness-[3] invert hidden sm:block" />
           </div>
           <div className="flex items-center gap-3">
-            <img src={EP_LOGO} alt="Everperform" className="h-10 w-10 md:h-12 md:w-12 object-contain" />
-            <span className="text-white/85 text-base md:text-lg font-bold tracking-wide">Everperform</span>
+            <img src={EP_LOGO} alt="Everperform" className="h-9 md:h-11 w-auto object-contain" />
           </div>
         </div>
 
@@ -414,7 +412,7 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
         <div className="absolute bottom-6 left-0 right-0 z-10 flex items-center justify-center gap-6 opacity-30 pointer-events-none">
           <img src={MARSH_LOGO} alt="" className="h-5 object-contain brightness-[3] invert" />
           <div className="w-px h-4 bg-white/40" />
-          <img src={EP_LOGO} alt="" className="h-5 w-5 object-contain" />
+          <img src={EP_LOGO} alt="" className="h-4 w-auto object-contain" />
         </div>
       </section>
 
@@ -1602,8 +1600,7 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
 
               {/* Everperform side */}
               <div className="flex items-center gap-4">
-                <img src={EP_LOGO} alt="Everperform" className="h-16 w-16 md:h-20 md:w-20 object-contain" />
-                <span className="text-white text-2xl md:text-4xl font-extrabold tracking-tight">Everperform</span>
+                <img src={EP_LOGO} alt="Everperform" className="h-14 md:h-20 w-auto object-contain" />
               </div>
             </div>
             <div className="border-t border-white/[0.08] px-8 md:px-12 py-4 text-center">
@@ -2432,8 +2429,7 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
           <img src={MARSH_M} alt="Marsh" className="h-5 object-contain brightness-[2] invert opacity-60" />
           <img src={MARSH_LOGO} alt="Marsh" className="h-4 object-contain brightness-[2] invert opacity-40 hidden sm:block" />
           <div className="w-px h-4 bg-white/15" />
-          <img src={EP_LOGO} alt="Everperform" className="h-5 w-5 object-contain opacity-60" />
-          <span className="text-white/30 text-xs font-semibold tracking-wide">Everperform</span>
+          <img src={EP_LOGO} alt="Everperform" className="h-4 w-auto object-contain opacity-60" />
         </div>
         <span className="text-white/20 text-[11px]">
           © 2026 Everperform. Strictly confidential — for Marsh Pacific leadership only.
