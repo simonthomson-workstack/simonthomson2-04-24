@@ -1124,7 +1124,7 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
               <img
                 src={LIGHTBULB_IMG}
                 alt="A glowing tungsten lightbulb against pure black — the spark of a new operating model."
-                className="w-28 md:w-32 lg:w-40 h-auto object-contain"
+                className="w-40 md:w-52 lg:w-64 h-auto object-contain"
                 data-testid="img-revolution-lightbulb"
               />
             </div>
