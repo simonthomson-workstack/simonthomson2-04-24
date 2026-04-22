@@ -156,6 +156,7 @@ const sections = [
   { id: "risk-atlas", label: "Risk by Industry" },
   { id: "claims-crisis", label: "Claims Crisis" },
   { id: "framework", label: "Signal · Action · Trust" },
+  { id: "partnership", label: "The Partnership" },
   { id: "opportunity", label: "The Opportunity" },
   { id: "contact", label: "Contact" },
 ];
@@ -169,6 +170,8 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
   const [formState, setFormState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [journeyStage, setJourneyStage] = useState(0);
   const [journeyPaused, setJourneyPaused] = useState(false);
+  const [selectedLevel, setSelectedLevel] = useState(0);
+  const [dominoVisible, setDominoVisible] = useState(false);
   const journeyReducedMotion = useReducedMotion();
   const heroRef = useRef<HTMLDivElement>(null);
 
@@ -1135,6 +1138,522 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
               </tbody>
             </table>
           </motion.div>
+        </div>
+      </section>
+
+      {/* ── THE PARTNERSHIP (Evidence + Multi-level + Domino) ─────────────────────────── */}
+      <section id="partnership" className="relative overflow-hidden px-6 md:px-16 py-24 border-t border-white/[0.06]"
+        style={{ background: "linear-gradient(180deg, #050a14 0%, #07112a 60%, #0a1730 100%)" }}
+      >
+        {/* Backdrop grid */}
+        <div
+          className="absolute inset-0 opacity-[0.10] pointer-events-none"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)",
+            backgroundSize: "56px 56px",
+          }}
+        />
+        <div className="relative max-w-6xl mx-auto">
+          {/* Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="mb-16 max-w-3xl"
+          >
+            <p className="text-blue-400 text-xs font-bold tracking-[0.18em] uppercase mb-3">Marsh × Everperform · The Partnership</p>
+            <h2 className="text-white font-extrabold text-4xl md:text-5xl leading-[1.1] tracking-tight mb-5">
+              A data-driven workforce intelligence partnership.<br />
+              <span className="text-white/45">Evidence at every level. Certainty across the book.</span>
+            </h2>
+            <p className="text-white/65 text-base leading-[1.8]">
+              Together, Marsh and Everperform form the first people-risk partnership that operates at every level of risk —
+              from the individual employee to the entire industry — backed by decades of organisational science. The result is
+              measurable certainty for investment, insurance, partnership and productivity decisions.
+            </p>
+          </motion.div>
+
+          {/* ── 1. FOUR LEVELS OF PEOPLE RISK ───────────────────────── */}
+          {(() => {
+            const levels = [
+              {
+                key: "individual",
+                label: "Individual",
+                short: "01 · Individual",
+                tag: "Person-level signal",
+                accent: "blue",
+                description:
+                  "Every employee has a real-time wellbeing, performance and psychosocial-safety signal. Risk is visible and attributable before it becomes a claim, an exit, or a complaint.",
+                signal: "Personal pulse, manager connection, psychosocial hazard exposure",
+                advisory: "Coaching prompts, acknowledgement loops, individual care record",
+                outcome: "Reduces regrettable attrition and FWC psychosocial claims at source",
+                stat: { value: "23%", label: "lift in productivity for engaged individuals", source: "Gallup Q12, 2024" },
+              },
+              {
+                key: "team",
+                label: "Team",
+                short: "02 · Team",
+                tag: "Manager-led intelligence",
+                accent: "violet",
+                description:
+                  "The team is where culture is made or broken. Manager-team connection signals reveal where psychological safety, trust and performance are compounding — and where they are eroding.",
+                signal: "Team connection score, manager effectiveness, psychosocial cluster heatmap",
+                advisory: "Targeted manager coaching, real-time intervention, peer-team benchmark",
+                outcome: "Lifts team performance and prevents toxic-culture cascade",
+                stat: { value: "#1", label: "predictor of high-performing teams: psychological safety", source: "Google · Project Aristotle, 2015" },
+              },
+              {
+                key: "organisation",
+                label: "Organisation",
+                short: "03 · Organisation",
+                tag: "Whole-of-enterprise risk",
+                accent: "emerald",
+                description:
+                  "An aggregated, attributed evidence trail across every layer — Board, Executive, Leaders, Managers, Individuals. The EP Score becomes the organisation's living people-risk balance sheet.",
+                signal: "EP Score trend, division wellbeing, compliance posture, hazard heatmap",
+                advisory: "Board-grade reporting, M&A diagnostic, defensible WHS evidence",
+                outcome: "Drops attrition, reduces premium volatility, hardens defensibility",
+                stat: { value: "10.4×", label: "stronger predictor of attrition: toxic culture vs pay", source: "MIT Sloan · Sull, 2022" },
+              },
+              {
+                key: "industry",
+                label: "Industry",
+                short: "04 · Industry",
+                tag: "Portfolio benchmark",
+                accent: "sky",
+                description:
+                  "Anonymised, sector-level intelligence creates the first true industry benchmark for people risk — enabling Marsh to price, advise and underwrite with portfolio-grade insight no broker can match.",
+                signal: "Sector EP Score distribution, hazard prevalence, claims-leading indicators",
+                advisory: "Sector benchmark, underwriting intelligence, portfolio reinsurance signal",
+                outcome: "Gives Marsh a defensible category position in people risk advisory",
+                stat: { value: "$1T", label: "lost globally each year to anxiety and depression", source: "WHO · World Mental Health Report, 2022" },
+              },
+            ];
+
+            const levelAccent: Record<string, { text: string; bg: string; border: string; chipBg: string }> = {
+              blue:    { text: "text-blue-300",    bg: "bg-blue-500",    border: "border-blue-400/50",    chipBg: "bg-blue-500/15 text-blue-200 border-blue-400/30" },
+              violet:  { text: "text-violet-300",  bg: "bg-violet-500",  border: "border-violet-400/50",  chipBg: "bg-violet-500/15 text-violet-200 border-violet-400/30" },
+              emerald: { text: "text-emerald-300", bg: "bg-emerald-500", border: "border-emerald-400/50", chipBg: "bg-emerald-500/15 text-emerald-200 border-emerald-400/30" },
+              sky:     { text: "text-sky-300",     bg: "bg-sky-500",     border: "border-sky-400/50",     chipBg: "bg-sky-500/15 text-sky-200 border-sky-400/30" },
+            };
+
+            const lvl = levels[selectedLevel];
+            const la = levelAccent[lvl.accent];
+
+            // Schematic node counts per level
+            const schematic = (key: string) => {
+              if (key === "individual") return [{ x: 50, y: 50, r: 22 }];
+              if (key === "team") return [
+                { x: 50, y: 30, r: 12 }, { x: 25, y: 65, r: 12 }, { x: 50, y: 65, r: 12 }, { x: 75, y: 65, r: 12 },
+              ];
+              if (key === "organisation") return [
+                { x: 50, y: 18, r: 9 },
+                { x: 25, y: 42, r: 8 }, { x: 75, y: 42, r: 8 },
+                { x: 14, y: 70, r: 6 }, { x: 36, y: 70, r: 6 }, { x: 64, y: 70, r: 6 }, { x: 86, y: 70, r: 6 },
+              ];
+              return Array.from({ length: 14 }, (_, i) => ({
+                x: 12 + (i % 7) * 13, y: 28 + Math.floor(i / 7) * 28, r: 5,
+              }));
+            };
+
+            return (
+              <div className="mb-24">
+                <p className="text-white/45 text-xs font-semibold tracking-wider uppercase mb-4">Four levels of people risk</p>
+
+                {/* Tabs */}
+                <div role="tablist" aria-label="People risk levels" className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+                  {levels.map((l, i) => {
+                    const active = i === selectedLevel;
+                    const a = levelAccent[l.accent];
+                    return (
+                      <button
+                        key={l.key}
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setSelectedLevel(i)}
+                        data-testid={`button-level-${l.key}`}
+                        className={`text-left rounded-xl border px-4 py-3 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60 ${
+                          active ? `${a.border} bg-white/[0.05]` : "border-white/10 bg-white/[0.02] hover:bg-white/[0.04] hover:border-white/20"
+                        }`}
+                      >
+                        <div className={`text-[10px] font-bold tracking-wider mb-1 ${active ? a.text : "text-white/35"}`}>{l.short}</div>
+                        <div className={`text-sm font-semibold ${active ? "text-white" : "text-white/55"}`}>{l.tag}</div>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Detail panel */}
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={lvl.key}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.45 }}
+                    className="grid grid-cols-1 md:grid-cols-5 gap-6 rounded-3xl border border-white/10 p-6 md:p-8"
+                    style={{ background: "linear-gradient(135deg, rgba(13,31,92,0.18) 0%, rgba(7,17,42,0.6) 100%)" }}
+                  >
+                    {/* Schematic */}
+                    <div className="md:col-span-2 relative rounded-2xl border border-white/10 bg-black/20 overflow-hidden" style={{ minHeight: 240 }}>
+                      <svg viewBox="0 0 100 100" className="w-full h-full" preserveAspectRatio="xMidYMid meet">
+                        {/* Connection lines for hierarchy levels */}
+                        {lvl.key === "team" && (
+                          <>
+                            <line x1="50" y1="30" x2="25" y2="65" stroke="rgba(167,139,250,0.55)" strokeWidth="0.6" />
+                            <line x1="50" y1="30" x2="50" y2="65" stroke="rgba(167,139,250,0.55)" strokeWidth="0.6" />
+                            <line x1="50" y1="30" x2="75" y2="65" stroke="rgba(167,139,250,0.55)" strokeWidth="0.6" />
+                          </>
+                        )}
+                        {lvl.key === "organisation" && (
+                          <>
+                            <line x1="50" y1="18" x2="25" y2="42" stroke="rgba(16,185,129,0.5)" strokeWidth="0.6" />
+                            <line x1="50" y1="18" x2="75" y2="42" stroke="rgba(16,185,129,0.5)" strokeWidth="0.6" />
+                            <line x1="25" y1="42" x2="14" y2="70" stroke="rgba(16,185,129,0.4)" strokeWidth="0.5" />
+                            <line x1="25" y1="42" x2="36" y2="70" stroke="rgba(16,185,129,0.4)" strokeWidth="0.5" />
+                            <line x1="75" y1="42" x2="64" y2="70" stroke="rgba(16,185,129,0.4)" strokeWidth="0.5" />
+                            <line x1="75" y1="42" x2="86" y2="70" stroke="rgba(16,185,129,0.4)" strokeWidth="0.5" />
+                          </>
+                        )}
+                        {schematic(lvl.key).map((n, i) => (
+                          <motion.circle
+                            key={i}
+                            cx={n.x}
+                            cy={n.y}
+                            r={n.r * 0.4}
+                            fill={
+                              lvl.accent === "blue" ? "#60a5fa" :
+                              lvl.accent === "violet" ? "#a78bfa" :
+                              lvl.accent === "emerald" ? "#34d399" : "#38bdf8"
+                            }
+                            initial={{ scale: 0.4, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            transition={{ duration: 0.5, delay: i * 0.05 }}
+                          />
+                        ))}
+                        {/* Connecting mesh for industry */}
+                        {lvl.key === "industry" && schematic("industry").slice(0, 13).map((n, i) => {
+                          const arr = schematic("industry");
+                          return (
+                            <line
+                              key={`ln-${i}`}
+                              x1={n.x} y1={n.y} x2={arr[i + 1].x} y2={arr[i + 1].y}
+                              stroke="rgba(56,189,248,0.25)" strokeWidth="0.4"
+                            />
+                          );
+                        })}
+                      </svg>
+                      <div className="absolute bottom-3 left-4">
+                        <div className={`text-[10px] font-bold tracking-wider ${la.text}`}>{lvl.short}</div>
+                        <div className="text-white text-lg font-bold">{lvl.label} level</div>
+                      </div>
+                    </div>
+
+                    {/* Detail */}
+                    <div className="md:col-span-3 flex flex-col">
+                      <p className="text-white/80 text-base leading-[1.8] mb-5">{lvl.description}</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                        <div className="rounded-xl border border-white/10 p-3.5 bg-white/[0.02]">
+                          <p className="text-[9px] font-bold tracking-wider text-white/40 mb-1.5">SIGNAL</p>
+                          <p className="text-white/80 text-[12.5px] leading-snug">{lvl.signal}</p>
+                        </div>
+                        <div className="rounded-xl border border-white/10 p-3.5 bg-white/[0.02]">
+                          <p className="text-[9px] font-bold tracking-wider text-white/40 mb-1.5">MARSH ADVISORY</p>
+                          <p className="text-white/80 text-[12.5px] leading-snug">{lvl.advisory}</p>
+                        </div>
+                        <div className="rounded-xl border border-white/10 p-3.5 bg-white/[0.02]">
+                          <p className="text-[9px] font-bold tracking-wider text-white/40 mb-1.5">OUTCOME</p>
+                          <p className="text-white/80 text-[12.5px] leading-snug">{lvl.outcome}</p>
+                        </div>
+                      </div>
+                      <div className={`mt-auto rounded-xl border ${la.border} px-4 py-3 flex items-center gap-4`} style={{ background: "rgba(255,255,255,0.025)" }}>
+                        <div className={`text-3xl md:text-4xl font-extrabold ${la.text} leading-none`}>{lvl.stat.value}</div>
+                        <div className="flex-1">
+                          <div className="text-white/80 text-[13px] leading-snug">{lvl.stat.label}</div>
+                          <div className="text-white/40 text-[10px] mt-0.5">— {lvl.stat.source}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            );
+          })()}
+
+          {/* ── 2. THE EVIDENCE (Research grid) ───────────────────────── */}
+          <div className="mb-24">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="mb-8 max-w-3xl"
+            >
+              <p className="text-emerald-300 text-xs font-bold tracking-[0.18em] uppercase mb-3">The evidence</p>
+              <h3 className="text-white font-bold text-3xl md:text-4xl leading-[1.15] tracking-tight mb-3">
+                Safe, supported people perform better.
+              </h3>
+              <p className="text-white/60 text-[15px] leading-[1.8]">
+                Half a century of organisational research draws a direct line from psychological safety, wellbeing,
+                engagement and manager–employee connection to performance, retention and productivity. The case is
+                no longer debated — only acted on, or not.
+              </p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {[
+                {
+                  source: "Gallup",
+                  pub: "Q12 Meta-Analysis · 2024",
+                  stat: "23%",
+                  label: "more profitable",
+                  body: "Engaged business units are 23% more profitable, 18% more productive in sales, and have 81% lower absenteeism than disengaged peers.",
+                  accent: "blue",
+                },
+                {
+                  source: "Edmondson · Harvard Business School",
+                  pub: "Administrative Science Quarterly · 1999; The Fearless Organization · 2018",
+                  stat: "#1",
+                  label: "predictor of team learning",
+                  body: "Across two decades of peer-reviewed research, psychological safety is consistently the strongest documented predictor of team learning, innovation and sustained performance.",
+                  accent: "violet",
+                },
+                {
+                  source: "Google · Project Aristotle",
+                  pub: "re:Work · 2015",
+                  stat: "5",
+                  label: "traits of high-performing teams",
+                  body: "Of five traits identified in Google's two-year study of 180+ teams, psychological safety was 'far and away the most important'.",
+                  accent: "sky",
+                },
+                {
+                  source: "MIT Sloan · Donald Sull",
+                  pub: "Toxic Culture & the Great Resignation · 2022",
+                  stat: "10.4×",
+                  label: "stronger than pay in predicting attrition",
+                  body: "A toxic corporate culture is 10.4 times more powerful than compensation in predicting voluntary turnover — the dominant driver of regrettable departures.",
+                  accent: "rose",
+                },
+                {
+                  source: "Deloitte UK · Mental Health & Employers",
+                  pub: "Refreshing the case for investment · 2022",
+                  stat: "$5.30",
+                  label: "average return per $1 invested",
+                  body: "Deloitte's longitudinal study of UK employers found an average return of £5.30 (≈ $5 USD) for every £1 invested in workplace mental health interventions — driven by reduced absence, presenteeism and turnover.",
+                  accent: "emerald",
+                },
+                {
+                  source: "WHO · World Mental Health Report",
+                  pub: "World Health Organization · 2022",
+                  stat: "$1T",
+                  label: "lost annually to anxiety & depression",
+                  body: "Globally, depression and anxiety cost the economy an estimated US$1 trillion every year in lost productivity — a tax on every untreated workforce.",
+                  accent: "amber",
+                },
+              ].map((r, i) => {
+                const cardAccent: Record<string, string> = {
+                  blue: "text-blue-300", violet: "text-violet-300", sky: "text-sky-300",
+                  rose: "text-rose-300", emerald: "text-emerald-300", amber: "text-amber-300",
+                };
+                return (
+                  <motion.div
+                    key={r.source}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 0.45, delay: (i % 3) * 0.08 }}
+                    data-testid={`card-research-${i}`}
+                    className="rounded-2xl border border-white/10 p-6 hover:border-white/25 hover:bg-white/[0.03] transition"
+                    style={{ background: "rgba(255,255,255,0.018)" }}
+                  >
+                    <div className={`text-4xl md:text-5xl font-extrabold leading-none mb-1 ${cardAccent[r.accent]}`}>{r.stat}</div>
+                    <div className="text-white/55 text-xs font-semibold mb-4">{r.label}</div>
+                    <p className="text-white/75 text-[13.5px] leading-[1.65] mb-4">{r.body}</p>
+                    <div className="pt-3 border-t border-white/[0.07]">
+                      <div className="text-white text-[12.5px] font-semibold">{r.source}</div>
+                      <div className="text-white/35 text-[11px]">{r.pub}</div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+            <p className="text-white/35 text-[11px] mt-5 leading-relaxed max-w-3xl">
+              Sources cited are publicly available peer-reviewed studies, organisational meta-analyses and government statistics.
+              Full bibliographic references provided on request to Marsh Pacific leadership.
+            </p>
+          </div>
+
+          {/* ── 3. THE DOMINO EFFECT ───────────────────────────────── */}
+          <div className="mb-24">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="mb-8 max-w-3xl"
+            >
+              <p className="text-rose-300 text-xs font-bold tracking-[0.18em] uppercase mb-3">The cost of inaction</p>
+              <h3 className="text-white font-bold text-3xl md:text-4xl leading-[1.15] tracking-tight mb-3">
+                The domino effect of unmanaged people risk.
+              </h3>
+              <p className="text-white/60 text-[15px] leading-[1.8]">
+                When wellbeing, engagement and trust go unmeasured, the consequences cascade — quietly, then catastrophically.
+                Each tile is a multiplier on the next.
+              </p>
+            </motion.div>
+
+            <motion.div
+              onViewportEnter={() => setDominoVisible(true)}
+              viewport={{ once: true, margin: "-100px" }}
+              className="relative rounded-3xl border border-rose-500/15 p-6 md:p-8"
+              style={{ background: "linear-gradient(135deg, rgba(244,63,94,0.04) 0%, rgba(7,17,42,0.6) 100%)" }}
+            >
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
+                {[
+                  { stage: "01", title: "Disengagement", stat: "$8.8T", caption: "lost globally to disengagement", source: "Gallup, 2023" },
+                  { stage: "02", title: "Burnout & absence", stat: "+37%", caption: "rise in serious mental health claims (AU, 2017-22)", source: "Safe Work Australia · AWCS 2024" },
+                  { stage: "03", title: "Regrettable departures", stat: "50–200%", caption: "of salary to replace each leaver", source: "SHRM" },
+                  { stage: "04", title: "Psychosocial claims", stat: "3×", caption: "higher cost than physical injury claims", source: "Comcare" },
+                  { stage: "05", title: "Premium uplift", stat: "+70%", caption: "growth in psychological injury claim volume", source: "FWC" },
+                  { stage: "06", title: "Cultural collapse", stat: "10.4×", caption: "toxic culture vs pay drives attrition", source: "MIT Sloan" },
+                ].map((d, i) => (
+                  <motion.div
+                    key={d.stage}
+                    initial={{ opacity: 0, y: 30, rotateZ: -4 }}
+                    animate={dominoVisible ? { opacity: 1, y: 0, rotateZ: 0 } : {}}
+                    transition={{ duration: 0.55, delay: i * 0.18, ease: "easeOut" }}
+                    data-testid={`domino-${d.stage}`}
+                    className="relative rounded-xl border border-rose-400/25 p-4"
+                    style={{ background: "linear-gradient(180deg, rgba(244,63,94,0.08) 0%, rgba(244,63,94,0.02) 100%)" }}
+                  >
+                    {/* Arrow connector — show on md+ between cards */}
+                    {i < 5 && (
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={dominoVisible ? { opacity: 1 } : {}}
+                        transition={{ duration: 0.3, delay: i * 0.18 + 0.45 }}
+                        className="hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 w-3 items-center justify-center text-rose-400/60 text-lg z-10"
+                      >
+                        ›
+                      </motion.div>
+                    )}
+                    <div className="text-rose-300/80 text-[10px] font-bold tracking-wider mb-1">STAGE {d.stage}</div>
+                    <div className="text-white text-sm font-bold mb-2 leading-tight">{d.title}</div>
+                    <div className="text-rose-200 text-xl font-extrabold leading-none mb-1.5">{d.stat}</div>
+                    <div className="text-white/55 text-[11px] leading-snug mb-1.5">{d.caption}</div>
+                    <div className="text-white/30 text-[10px]">— {d.source}</div>
+                  </motion.div>
+                ))}
+              </div>
+              <div className="mt-6 text-center">
+                <p className="text-white/55 text-sm leading-relaxed">
+                  Each domino is preventable. Each is detectable in the pulse signal — months, sometimes years, before it becomes a claim.
+                </p>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* ── 4. FOUR CERTAINTY OUTCOMES ─────────────────────────── */}
+          <div>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="mb-8 max-w-3xl"
+            >
+              <p className="text-blue-300 text-xs font-bold tracking-[0.18em] uppercase mb-3">What the partnership unlocks</p>
+              <h3 className="text-white font-bold text-3xl md:text-4xl leading-[1.15] tracking-tight mb-3">
+                Four domains of certainty for Marsh clients.
+              </h3>
+              <p className="text-white/60 text-[15px] leading-[1.8]">
+                People risk has been the single largest unmeasured exposure in corporate Australia.
+                The Marsh × Everperform partnership turns it into a quantifiable advantage.
+              </p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {[
+                {
+                  num: "I",
+                  title: "Investment certainty",
+                  body: "M&A and capital deployment decisions backed by people-risk diagnostics — surfacing culture, leadership and psychosocial exposure that financial due diligence misses.",
+                  bullets: ["Pre-deal diagnostic", "100-day integration risk map", "Post-close trust telemetry"],
+                  accent: "blue",
+                },
+                {
+                  num: "II",
+                  title: "Insurance certainty",
+                  body: "Underwriting intelligence and a defensible evidence trail for workers' compensation, D&O and management liability — pricing risk on what's actually happening, not on lagging surveys.",
+                  bullets: ["EP Score for underwriting", "Real-time hazard signal", "FWC-ready defence record"],
+                  accent: "violet",
+                },
+                {
+                  num: "III",
+                  title: "Partnership certainty",
+                  body: "Continuous due diligence on JV partners, key suppliers and portfolio companies — replacing point-in-time audits with a living risk telemetry between organisations.",
+                  bullets: ["Counterparty trust score", "Supplier psychosocial monitor", "Portfolio benchmark"],
+                  accent: "emerald",
+                },
+                {
+                  num: "IV",
+                  title: "Productivity certainty",
+                  body: "When people are seen, heard and supported — engagement rises, attrition falls, performance compounds. The economic upside is the largest, and the most underclaimed.",
+                  bullets: ["Engagement uplift", "Manager effectiveness", "Retention compounding"],
+                  accent: "sky",
+                },
+              ].map((c, i) => {
+                const a: Record<string, { text: string; border: string; pillBg: string }> = {
+                  blue:    { text: "text-blue-300",    border: "border-blue-400/30",    pillBg: "bg-blue-500/15 text-blue-200" },
+                  violet:  { text: "text-violet-300",  border: "border-violet-400/30",  pillBg: "bg-violet-500/15 text-violet-200" },
+                  emerald: { text: "text-emerald-300", border: "border-emerald-400/30", pillBg: "bg-emerald-500/15 text-emerald-200" },
+                  sky:     { text: "text-sky-300",     border: "border-sky-400/30",     pillBg: "bg-sky-500/15 text-sky-200" },
+                }[c.accent];
+                return (
+                  <motion.div
+                    key={c.num}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 0.5, delay: (i % 2) * 0.1 }}
+                    data-testid={`certainty-${c.title.toLowerCase().split(' ')[0]}`}
+                    className={`rounded-2xl border ${a.border} p-6 md:p-7 hover:bg-white/[0.04] transition`}
+                    style={{ background: "rgba(255,255,255,0.022)" }}
+                  >
+                    <div className="flex items-start gap-4 mb-3">
+                      <div className={`flex-shrink-0 w-12 h-12 rounded-xl border ${a.border} flex items-center justify-center font-extrabold ${a.text}`}>
+                        {c.num}
+                      </div>
+                      <h4 className="text-white text-xl font-bold leading-tight pt-1.5">{c.title}</h4>
+                    </div>
+                    <p className="text-white/70 text-sm leading-[1.7] mb-4">{c.body}</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {c.bullets.map((b) => (
+                        <span key={b} className={`text-[11px] font-semibold px-2.5 py-1 rounded-full ${a.pillBg}`}>{b}</span>
+                      ))}
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            {/* Closing thesis */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="mt-10 rounded-2xl border border-blue-400/30 p-6 md:p-7 text-center"
+              style={{ background: "linear-gradient(135deg, rgba(59,130,246,0.10) 0%, rgba(139,92,246,0.08) 100%)" }}
+            >
+              <p className="text-white text-lg md:text-xl font-semibold leading-snug max-w-3xl mx-auto">
+                Safe, supported people perform better. Marsh + Everperform is the partnership that
+                makes that truth measurable, defensible and bankable — at every level of the organisation.
+              </p>
+            </motion.div>
+          </div>
         </div>
       </section>
 
