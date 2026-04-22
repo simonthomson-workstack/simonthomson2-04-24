@@ -13,6 +13,7 @@ const MARSH_M = "/assets/Marsh_M_logo_1776853746787.png";
 const EP_LOGO = "/assets/image_1770743595788.png";
 const WADE_IMG = "/assets/team-wade.png";
 const MATT_IMG = "/assets/team-matt.png";
+const CLIFF_IMG = "/assets/cliff-edge_1776856074452.jpg";
 
 const NAVY = "#0a1628";
 const MARSH_BLUE = "#0d1f5c";
@@ -679,24 +680,58 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
 
         <div className="max-w-6xl mx-auto relative">
           {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6 }}
-            className="mb-16 max-w-3xl"
-          >
-            <p className="text-amber-300/90 text-xs font-bold tracking-[0.22em] uppercase mb-4">The Thesis</p>
-            <h2 className="text-white font-extrabold text-4xl md:text-6xl leading-[1.05] tracking-tight mb-6">
-              Thirty years of evolution.<br />
-              <span className="text-white/40">Zero revolution.</span>
-            </h2>
-            <p className="text-white/60 text-base md:text-lg leading-[1.75]">
-              We have spent three decades evolving how organisations engage their people — anonymous feedback platforms,
-              top‑down corporate theatre, and ever more disconnected data. The system is broken. And almost everyone is
-              still trying to <span className="text-white/85 italic">evolve</span> it.
-            </p>
-          </motion.div>
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center mb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.6 }}
+              className="md:col-span-7"
+            >
+              <p className="text-amber-300/90 text-xs font-bold tracking-[0.22em] uppercase mb-4">The Thesis</p>
+              <h2 className="text-white font-extrabold text-4xl md:text-6xl leading-[1.05] tracking-tight mb-6">
+                Thirty years of evolution.<br />
+                <span className="text-white/40">Zero revolution.</span>
+              </h2>
+              <p className="text-white/60 text-base md:text-lg leading-[1.75]">
+                We have spent three decades evolving how organisations engage their people — anonymous feedback platforms,
+                top‑down corporate theatre, and ever more disconnected data. The system is broken. And almost everyone is
+                still trying to <span className="text-white/85 italic">evolve</span> it.
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.8 }}
+              className="md:col-span-5"
+            >
+              <div className="relative rounded-2xl overflow-hidden border border-white/[0.08] aspect-[3/4] md:aspect-[4/5] shadow-2xl shadow-black/60">
+                <img
+                  src={CLIFF_IMG}
+                  alt="A lone figure stepping off the edge of a cliff into open sky — a metaphor for the moment organisations face when the old engagement model fails."
+                  className="absolute inset-0 w-full h-full object-cover"
+                  loading="lazy"
+                  data-testid="img-cliff-edge"
+                />
+                {/* tonal overlays to integrate with section palette */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#04060d] via-[#04060d]/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-br from-amber-500/[0.06] via-transparent to-blue-500/[0.08] mix-blend-overlay" />
+
+                {/* caption */}
+                <div className="absolute bottom-0 left-0 right-0 p-5 md:p-6">
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="h-px w-8 bg-amber-300/70" />
+                    <p className="text-amber-300/90 text-[10px] font-bold tracking-[0.22em] uppercase">The edge</p>
+                  </div>
+                  <p className="text-white text-sm md:text-base font-semibold leading-[1.45] max-w-[24ch]">
+                    Every organisation eventually arrives here. Few see it coming.
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+          </div>
 
           {/* ── 1. THE BROKEN EVOLUTION ─────────────────────────── */}
           <div className="mb-16">
