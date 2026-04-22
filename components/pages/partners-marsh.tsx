@@ -1052,15 +1052,15 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                   transition={{ duration: 0.5, delay: idx * 0.08 }}
                   className="relative rounded-2xl border border-white/[0.08] bg-white/[0.025] p-6 overflow-hidden"
                 >
-                  {/* diagonal "broken" overlay tick */}
-                  <div className="absolute top-3 right-3 text-[10px] font-bold tracking-[0.18em] uppercase text-rose-400/70 border border-rose-400/30 rounded px-2 py-0.5">
+                  {/* "broken" stamp */}
+                  <div className="absolute top-3 right-3 text-[10px] font-extrabold tracking-[0.22em] uppercase text-rose-300 bg-rose-500/15 border border-rose-400/50 rounded px-2 py-1">
                     Broken
                   </div>
-                  <div className="text-white/35 text-xs font-mono mb-2">{item.era}</div>
-                  <div className="text-white text-lg font-bold mb-3 line-through decoration-rose-400/50 decoration-2 underline-offset-4">
+                  <div className="text-white/45 text-[11px] font-mono font-semibold tracking-wider mb-3">{item.era}</div>
+                  <div className="text-white text-xl md:text-[22px] font-extrabold leading-[1.2] tracking-tight mb-4 line-through decoration-rose-400 decoration-[3px] underline-offset-[6px] decoration-clone">
                     {item.label}
                   </div>
-                  <p className="text-white/55 text-[13.5px] leading-[1.7]">{item.body}</p>
+                  <p className="text-white/65 text-[13.5px] leading-[1.7]">{item.body}</p>
                 </motion.div>
               ))}
             </div>
