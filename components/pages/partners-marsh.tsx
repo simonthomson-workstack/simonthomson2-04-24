@@ -175,6 +175,7 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
   const [journeyStage, setJourneyStage] = useState(0);
   const [selectedLevel, setSelectedLevel] = useState(0);
   const [dominoVisible, setDominoVisible] = useState(false);
+  const prefersReduced = useReducedMotion();
   const heroRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
