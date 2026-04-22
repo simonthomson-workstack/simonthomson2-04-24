@@ -1973,15 +1973,18 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                   { stage: "04", title: "Psychosocial claims", stat: "3×", caption: "higher cost than physical injury claims", source: "Comcare" },
                   { stage: "05", title: "Premium uplift", stat: "+70%", caption: "growth in psychological injury claim volume", source: "FWC" },
                   { stage: "06", title: "Cultural collapse", stat: "10.4×", caption: "toxic culture vs pay drives attrition", source: "MIT Sloan" },
-                ].map((d, i) => (
+                ].map((d, i, arr) => (
                   <motion.div
                     key={d.stage}
-                    initial={{ opacity: 0, y: 30, rotateZ: -4 }}
-                    animate={dominoVisible ? { opacity: 1, y: 0, rotateZ: 0 } : {}}
-                    transition={{ duration: 0.55, delay: i * 0.18, ease: "easeOut" }}
+                    initial={{ opacity: 0, x: i === 0 ? -40 : "-110%" }}
+                    animate={dominoVisible ? { opacity: 1, x: 0 } : {}}
+                    transition={{ duration: 0.7, delay: i * 0.45, ease: [0.22, 1, 0.36, 1] }}
                     data-testid={`domino-${d.stage}`}
                     className="relative rounded-xl border border-rose-400/25 p-4"
-                    style={{ background: "linear-gradient(180deg, rgba(244,63,94,0.08) 0%, rgba(244,63,94,0.02) 100%)" }}
+                    style={{
+                      background: "linear-gradient(180deg, rgba(244,63,94,0.08) 0%, rgba(244,63,94,0.02) 100%)",
+                      zIndex: arr.length - i,
+                    }}
                   >
                     {/* Arrow connector — show on md+ between cards */}
                     {i < 5 && (
