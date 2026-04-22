@@ -14,6 +14,7 @@ const EP_LOGO = "/assets/image_1770743595788.png";
 const WADE_IMG = "/assets/team-wade.png";
 const MATT_IMG = "/assets/team-matt.png";
 const CLIFF_IMG = "/assets/cliff-edge_1776856074452.jpg";
+const CROWD_IMG = "/assets/crowd-blur_1776857097819.jpg";
 
 const NAVY = "#0a1628";
 const MARSH_BLUE = "#0d1f5c";
@@ -300,58 +301,93 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
           </div>
         </div>
 
-        {/* hero content */}
-        <div className="relative z-10 text-center max-w-5xl mx-auto pt-24">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-blue-300 text-xs font-bold tracking-[0.22em] uppercase mb-6"
-          >
-            Strictly Confidential · Presented by Everperform
-          </motion.p>
+        {/* hero content — 2-col on desktop, stacked on mobile */}
+        <div className="relative z-10 max-w-7xl w-full mx-auto pt-32 md:pt-28 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Text column */}
+          <div className="lg:col-span-7 text-center lg:text-left">
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="text-blue-300 text-xs font-bold tracking-[0.22em] uppercase mb-6"
+            >
+              Strictly Confidential · Presented by Everperform
+            </motion.p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.15 }}
-            className="text-white font-extrabold leading-[1.04] tracking-[-0.03em] mb-6"
-            style={{ fontSize: "clamp(46px, 7vw, 88px)" }}
-          >
-            The People Risk<br />
-            <span style={{ color: "#60a5fa" }}>Intelligence Layer</span><br />
-            Your Clients Are Missing.
-          </motion.h1>
+            <motion.h1
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.15 }}
+              className="text-white font-extrabold leading-[1.04] tracking-[-0.03em] mb-6"
+              style={{ fontSize: "clamp(40px, 5.6vw, 76px)" }}
+            >
+              The People Risk<br />
+              <span style={{ color: "#60a5fa" }}>Intelligence Layer</span><br />
+              Your Clients Are Missing.
+            </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.3 }}
-            className="text-white/65 text-lg md:text-xl leading-[1.7] max-w-3xl mx-auto mb-10"
-          >
-            Psychosocial risk is now the fastest-growing liability in corporate Australia. Everperform
-            provides the predictive intelligence infrastructure to diagnose, mitigate and defend
-            against it — turning people risk from an exposure into a competitive advantage.
-          </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.3 }}
+              className="text-white/65 text-base md:text-lg leading-[1.7] max-w-2xl mx-auto lg:mx-0 mb-10"
+            >
+              Psychosocial risk is now the fastest-growing liability in corporate Australia. Everperform
+              provides the predictive intelligence infrastructure to diagnose, mitigate and defend
+              against it — turning people risk from an exposure into a competitive advantage.
+            </motion.p>
 
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.45 }}
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-4"
+            >
+              <a
+                href="#inflection"
+                className="bg-blue-500 hover:bg-blue-400 text-white font-bold px-8 py-4 rounded-full text-sm no-underline transition-colors"
+              >
+                See the Briefing ↓
+              </a>
+              <a
+                href="#contact"
+                className="border border-white/25 text-white/80 hover:border-white/60 hover:text-white font-medium px-8 py-4 rounded-full text-sm no-underline transition-colors"
+              >
+                Speak with Wade or Matt
+              </a>
+            </motion.div>
+          </div>
+
+          {/* Image column */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.45 }}
-            className="flex flex-wrap items-center justify-center gap-4"
+            initial={{ opacity: 0, scale: 0.96, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.2 }}
+            className="lg:col-span-5"
           >
-            <a
-              href="#inflection"
-              className="bg-blue-500 hover:bg-blue-400 text-white font-bold px-8 py-4 rounded-full text-sm no-underline transition-colors"
-            >
-              See the Briefing ↓
-            </a>
-            <a
-              href="#contact"
-              className="border border-white/25 text-white/80 hover:border-white/60 hover:text-white font-medium px-8 py-4 rounded-full text-sm no-underline transition-colors"
-            >
-              Speak with Wade or Matt
-            </a>
+            <div className="relative rounded-3xl overflow-hidden border border-white/[0.10] aspect-[3/4] shadow-2xl shadow-black/70">
+              <img
+                src={CROWD_IMG}
+                alt="A blurred crowd of people moving through a city — the unseen workforce signal that risk and intelligence platforms are failing to capture."
+                className="absolute inset-0 w-full h-full object-cover"
+                loading="eager"
+                data-testid="img-hero-crowd"
+              />
+              {/* tonal overlays so it integrates with hero palette */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#06101f] via-[#06101f]/15 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/[0.10] via-transparent to-transparent mix-blend-overlay" />
+
+              {/* caption */}
+              <div className="absolute bottom-0 left-0 right-0 p-6 md:p-7">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="h-px w-8 bg-blue-300/80" />
+                  <p className="text-blue-300 text-[10px] font-bold tracking-[0.22em] uppercase">The Workforce</p>
+                </div>
+                <p className="text-white text-sm md:text-base font-semibold leading-[1.45] max-w-[26ch]">
+                  Beneath every premium and policy sits the signal almost no one can see.
+                </p>
+              </div>
+            </div>
           </motion.div>
         </div>
 
