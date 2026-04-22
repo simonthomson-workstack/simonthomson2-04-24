@@ -571,37 +571,271 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
             ))}
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="bg-white/[0.03] border border-white/10 rounded-2xl p-6"
-          >
-            <p className="text-white/60 text-xs font-semibold uppercase tracking-wider mb-5">
-              Psychosocial claim cost per 1,000 employees — Current vs Projected (A$)
-            </p>
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={industryData} margin={{ top: 0, right: 10, left: 0, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
-                <XAxis dataKey="industry" tick={{ fill: "rgba(255,255,255,0.45)", fontSize: 11 }} tickLine={false} axisLine={false} />
-                <YAxis tick={{ fill: "rgba(255,255,255,0.4)", fontSize: 11 }} tickLine={false} axisLine={false} tickFormatter={(v) => `$${v}K`} />
-                <Tooltip
-                  contentStyle={{ background: "#0d1a30", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 10, color: "#fff" }}
-                  formatter={(v: number) => [`$${v}K per 1,000 employees`]}
-                  labelStyle={{ color: "rgba(255,255,255,0.7)" }}
-                />
-                <Legend wrapperStyle={{ color: "rgba(255,255,255,0.5)", fontSize: 12 }} />
-                <Bar dataKey="current" name="FY24 Actual" radius={[4, 4, 0, 0]}>
-                  {industryData.map((d, i) => <Cell key={i} fill={d.color} fillOpacity={0.7} />)}
-                </Bar>
-                <Bar dataKey="projected" name="FY27 Projected" radius={[4, 4, 0, 0]}>
-                  {industryData.map((d, i) => <Cell key={i} fill={d.color} fillOpacity={0.3} />)}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-            <p className="text-white/25 text-[10px] mt-4">Sources: Safe Work Australia, Comcare Annual Report 2024, Everperform analysis.</p>
-          </motion.div>
+          {/* ── Trajectory Rails — interactive 3-yr cost-per-1k visualisation ── */}
+          {(() => {
+            const maxVal = Math.max(...industryData.map((d) => d.projected));
+            const sorted = [...industryData]
+              .map((d, originalIdx) => ({ ...d, originalIdx, delta: Math.round(((d.projected - d.current) / d.current) * 100) }))
+              .sort((a, b) => b.projected - a.projected);
+
+            return (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.6 }}
+                className="relative bg-white/[0.025] border border-white/10 rounded-2xl p-6 md:p-8 overflow-hidden"
+              >
+                {/* Header strip */}
+                <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-6">
+                  <div>
+                    <p className="text-white/60 text-xs font-bold uppercase tracking-[0.18em] mb-1">
+                      Cost trajectory · per 1,000 employees
+                    </p>
+                    <p className="text-white/40 text-[12px]">
+                      Each rail traces the journey from <span className="text-white/70 font-semibold">FY24 actual</span> →
+                      <span className="text-white/70 font-semibold"> FY27 projected</span>. Click any row to deep-dive.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-4 text-[11px]">
+                    <div className="flex items-center gap-2">
+                      <span className="w-2.5 h-2.5 rounded-full bg-white/30 border border-white/40" />
+                      <span className="text-white/55">FY24</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.6)]" />
+                      <span className="text-white/55">FY27</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Rails */}
+                <div className="space-y-3">
+                  {sorted.map((d, idx) => {
+                    const isSelected = selectedIndustry === d.originalIdx;
+                    const currentPct = (d.current / maxVal) * 100;
+                    const projectedPct = (d.projected / maxVal) * 100;
+                    return (
+                      <motion.button
+                        key={d.industry}
+                        type="button"
+                        onClick={() => setSelectedIndustry(d.originalIdx)}
+                        initial={{ opacity: 0, x: -16 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, margin: "-40px" }}
+                        transition={{ duration: 0.5, delay: idx * 0.08 }}
+                        data-testid={`rail-${d.industry.toLowerCase().replace(/[^a-z]/g, "-")}`}
+                        aria-pressed={isSelected}
+                        className={`group w-full text-left rounded-xl px-4 py-4 md:py-5 border transition-all duration-300 ${
+                          isSelected
+                            ? "border-white/25 bg-white/[0.05] shadow-[0_0_0_1px_rgba(255,255,255,0.05)]"
+                            : "border-white/[0.06] bg-transparent hover:border-white/15 hover:bg-white/[0.02]"
+                        }`}
+                      >
+                        <div className="grid grid-cols-12 items-center gap-3 md:gap-5">
+                          {/* Industry label */}
+                          <div className="col-span-12 md:col-span-3 flex items-center gap-3">
+                            <span
+                              className="w-2.5 h-2.5 rounded-full shrink-0 transition-all"
+                              style={{
+                                background: d.color,
+                                boxShadow: isSelected ? `0 0 14px ${d.color}` : "none",
+                              }}
+                            />
+                            <div className="min-w-0">
+                              <div
+                                className={`text-[13.5px] font-bold leading-tight transition-colors ${
+                                  isSelected ? "text-white" : "text-white/75 group-hover:text-white/95"
+                                }`}
+                              >
+                                {d.industry}
+                              </div>
+                              <div className="text-white/30 text-[10px] mt-0.5">Rank #{idx + 1} by FY27 exposure</div>
+                            </div>
+                          </div>
+
+                          {/* The rail */}
+                          <div className="col-span-12 md:col-span-7">
+                            <div className="relative h-10">
+                              {/* baseline */}
+                              <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-px bg-white/[0.06]" />
+
+                              {/* trajectory line (current → projected) */}
+                              <motion.div
+                                className="absolute top-1/2 -translate-y-1/2 h-[3px] rounded-full"
+                                style={{
+                                  left: `${currentPct}%`,
+                                  background: `linear-gradient(90deg, ${d.color}55 0%, ${d.color} 100%)`,
+                                  boxShadow: isSelected ? `0 0 12px ${d.color}` : `0 0 6px ${d.color}50`,
+                                }}
+                                initial={{ width: 0 }}
+                                whileInView={{ width: `${projectedPct - currentPct}%` }}
+                                viewport={{ once: true, margin: "-40px" }}
+                                transition={{ duration: 1.1, delay: 0.2 + idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                              />
+
+                              {/* current marker (FY24) */}
+                              <motion.div
+                                className="absolute top-1/2 -translate-y-1/2"
+                                style={{ left: `${currentPct}%` }}
+                                initial={{ scale: 0, opacity: 0 }}
+                                whileInView={{ scale: 1, opacity: 1 }}
+                                viewport={{ once: true, margin: "-40px" }}
+                                transition={{ duration: 0.4, delay: 0.15 + idx * 0.08 }}
+                              >
+                                <div className="-translate-x-1/2 flex flex-col items-center gap-1">
+                                  <div
+                                    className="w-3 h-3 rounded-full border-2"
+                                    style={{
+                                      borderColor: d.color,
+                                      background: "#070c1a",
+                                    }}
+                                  />
+                                  <div
+                                    className={`text-[10px] font-mono font-bold transition-colors ${
+                                      isSelected ? "text-white/80" : "text-white/45"
+                                    }`}
+                                  >
+                                    ${d.current}K
+                                  </div>
+                                </div>
+                              </motion.div>
+
+                              {/* projected marker (FY27) — pulsing when selected */}
+                              <motion.div
+                                className="absolute top-1/2 -translate-y-1/2"
+                                style={{ left: `${projectedPct}%` }}
+                                initial={{ scale: 0, opacity: 0 }}
+                                whileInView={{ scale: 1, opacity: 1 }}
+                                viewport={{ once: true, margin: "-40px" }}
+                                transition={{ duration: 0.45, delay: 0.9 + idx * 0.08, type: "spring", stiffness: 220 }}
+                              >
+                                <div className="-translate-x-1/2 flex flex-col items-center gap-1">
+                                  <div className="relative">
+                                    {isSelected && (
+                                      <motion.div
+                                        className="absolute inset-0 rounded-full"
+                                        style={{ background: d.color }}
+                                        animate={{ scale: [1, 2.1, 1], opacity: [0.55, 0, 0.55] }}
+                                        transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut" }}
+                                      />
+                                    )}
+                                    <div
+                                      className="relative w-4 h-4 rounded-full"
+                                      style={{
+                                        background: d.color,
+                                        boxShadow: `0 0 ${isSelected ? 18 : 10}px ${d.color}`,
+                                      }}
+                                    />
+                                  </div>
+                                  <div
+                                    className="text-[10px] font-mono font-extrabold"
+                                    style={{ color: d.color }}
+                                  >
+                                    ${d.projected}K
+                                  </div>
+                                </div>
+                              </motion.div>
+                            </div>
+                          </div>
+
+                          {/* Delta pill */}
+                          <div className="col-span-12 md:col-span-2 flex md:justify-end">
+                            <motion.div
+                              initial={{ opacity: 0, scale: 0.85 }}
+                              whileInView={{ opacity: 1, scale: 1 }}
+                              viewport={{ once: true, margin: "-40px" }}
+                              transition={{ duration: 0.4, delay: 1.1 + idx * 0.08 }}
+                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-bold border transition-all ${
+                                isSelected ? "border-white/30 bg-white/[0.07]" : "border-white/[0.10] bg-white/[0.025]"
+                              }`}
+                            >
+                              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                                <path d="M5 1 L9 6 L1 6 Z" fill={d.color} />
+                              </svg>
+                              <span style={{ color: d.color }}>+{d.delta}%</span>
+                              <span className="text-white/35 text-[10px] font-mono">3yr</span>
+                            </motion.div>
+                          </div>
+                        </div>
+
+                        {/* Expanded narrative — only when selected */}
+                        <AnimatePresence initial={false}>
+                          {isSelected && (
+                            <motion.div
+                              key="expanded"
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                              className="overflow-hidden"
+                            >
+                              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mt-5 pt-5 border-t border-white/[0.06]">
+                                <div>
+                                  <p className="text-white/35 text-[10px] font-bold tracking-[0.18em] uppercase mb-1">
+                                    Per-1k spread
+                                  </p>
+                                  <p className="text-white text-base font-bold font-mono">
+                                    +${d.projected - d.current}K
+                                  </p>
+                                </div>
+                                <div>
+                                  <p className="text-white/35 text-[10px] font-bold tracking-[0.18em] uppercase mb-1">
+                                    @ 5,000 staff
+                                  </p>
+                                  <p className="text-white text-base font-bold font-mono">
+                                    ${((d.projected - d.current) * 5).toLocaleString()}K
+                                  </p>
+                                </div>
+                                <div>
+                                  <p className="text-white/35 text-[10px] font-bold tracking-[0.18em] uppercase mb-1">
+                                    Annualised CAGR
+                                  </p>
+                                  <p className="text-white text-base font-bold font-mono">
+                                    {(((d.projected / d.current) ** (1 / 3) - 1) * 100).toFixed(1)}%
+                                  </p>
+                                </div>
+                                <div>
+                                  <p className="text-white/35 text-[10px] font-bold tracking-[0.18em] uppercase mb-1">
+                                    Trajectory band
+                                  </p>
+                                  <p
+                                    className="text-base font-bold"
+                                    style={{ color: d.color }}
+                                  >
+                                    {d.delta >= 65 ? "Critical" : d.delta >= 55 ? "Severe" : "Material"}
+                                  </p>
+                                </div>
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </motion.button>
+                    );
+                  })}
+                </div>
+
+                {/* Footer scale axis */}
+                <div className="hidden md:grid grid-cols-12 gap-5 mt-4 pt-3 border-t border-white/[0.05]">
+                  <div className="col-span-3" />
+                  <div className="col-span-7">
+                    <div className="flex justify-between text-[10px] font-mono text-white/30">
+                      <span>$0</span>
+                      <span>${Math.round(maxVal / 4)}K</span>
+                      <span>${Math.round(maxVal / 2)}K</span>
+                      <span>${Math.round((3 * maxVal) / 4)}K</span>
+                      <span>${maxVal}K</span>
+                    </div>
+                  </div>
+                  <div className="col-span-2" />
+                </div>
+
+                <p className="text-white/25 text-[10px] mt-5">
+                  Sources: Safe Work Australia, Comcare Annual Report 2024, Everperform analysis.
+                </p>
+              </motion.div>
+            );
+          })()}
         </div>
       </section>
 
