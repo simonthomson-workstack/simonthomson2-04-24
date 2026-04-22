@@ -378,12 +378,15 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                 src={CROWD_IMG}
                 alt="A blurred crowd of people moving through a city — the unseen workforce signal that risk and intelligence platforms are failing to capture."
                 className="absolute inset-0 w-full h-full object-cover"
+                style={{ filter: "saturate(0.6) brightness(0.92) contrast(1.05)" }}
                 loading="eager"
                 data-testid="img-hero-crowd"
               />
-              {/* tonal overlays so it integrates with hero palette */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#06101f] via-[#06101f]/15 to-transparent" />
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/[0.10] via-transparent to-transparent mix-blend-overlay" />
+              {/* blue colour-grade — neutralises greens, unifies with hero palette */}
+              <div className="absolute inset-0 bg-[#1d4ed8] mix-blend-color opacity-70" />
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-400/25 via-blue-600/10 to-[#0a1628]/40 mix-blend-overlay" />
+              {/* bottom legibility gradient */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#06101f] via-[#06101f]/40 to-transparent" />
 
               {/* caption */}
               <div className="absolute bottom-0 left-0 right-0 p-6 md:p-7">
