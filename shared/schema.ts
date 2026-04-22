@@ -217,3 +217,25 @@ export const insertCpaEventLeadSchema = createInsertSchema(cpaEventLeads).omit({
 
 export type InsertCpaEventLead = z.infer<typeof insertCpaEventLeadSchema>;
 export type CpaEventLead = typeof cpaEventLeads.$inferSelect;
+
+// Marsh partner page leads
+export const marshLeads = pgTable("marsh_leads", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  fullName: text("full_name").notNull(),
+  email: text("email").notNull(),
+  source: text("source").default("partners/marsh"),
+  honeypot: text("honeypot"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertMarshLeadSchema = createInsertSchema(marshLeads).omit({
+  id: true,
+  createdAt: true,
+}).extend({
+  email: z.string().email("Please enter a valid work email"),
+  fullName: z.string().min(1, "Full name is required"),
+  honeypot: z.string().optional(),
+});
+
+export type InsertMarshLead = z.infer<typeof insertMarshLeadSchema>;
+export type MarshLead = typeof marshLeads.$inferSelect;

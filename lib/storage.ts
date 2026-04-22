@@ -18,7 +18,9 @@ import {
   type PshLead,
   type InsertPshLead,
   type CpaEventLead,
-  type InsertCpaEventLead
+  type InsertCpaEventLead,
+  type MarshLead,
+  type InsertMarshLead,
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -54,6 +56,9 @@ export interface IStorage {
 
   createCpaEventLead(lead: InsertCpaEventLead): Promise<CpaEventLead>;
   getCpaEventLeads(): Promise<CpaEventLead[]>;
+
+  createMarshLead(lead: InsertMarshLead): Promise<MarshLead>;
+  getMarshLeads(): Promise<MarshLead[]>;
 }
 
 export class MemStorage implements IStorage {
@@ -67,6 +72,7 @@ export class MemStorage implements IStorage {
   private eliAccessLogs: Map<string, EliAccessLogEntry>;
   private pshLeads: Map<string, PshLead>;
   private cpaEventLeads: Map<string, CpaEventLead>;
+  private marshLeads: Map<string, MarshLead>;
 
   constructor() {
     this.users = new Map();
@@ -79,6 +85,7 @@ export class MemStorage implements IStorage {
     this.eliAccessLogs = new Map();
     this.pshLeads = new Map();
     this.cpaEventLeads = new Map();
+    this.marshLeads = new Map();
 
     const rollsId = randomUUID();
     this.eliAccessCodes.set(rollsId, {
@@ -308,6 +315,26 @@ export class MemStorage implements IStorage {
 
   async getCpaEventLeads(): Promise<CpaEventLead[]> {
     return Array.from(this.cpaEventLeads.values()).sort(
+      (a, b) => (b.createdAt?.getTime() || 0) - (a.createdAt?.getTime() || 0)
+    );
+  }
+
+  async createMarshLead(lead: InsertMarshLead): Promise<MarshLead> {
+    const id = randomUUID();
+    const marshLead: MarshLead = {
+      id,
+      fullName: lead.fullName,
+      email: lead.email,
+      source: lead.source ?? "partners/marsh",
+      honeypot: lead.honeypot ?? null,
+      createdAt: new Date(),
+    };
+    this.marshLeads.set(id, marshLead);
+    return marshLead;
+  }
+
+  async getMarshLeads(): Promise<MarshLead[]> {
+    return Array.from(this.marshLeads.values()).sort(
       (a, b) => (b.createdAt?.getTime() || 0) - (a.createdAt?.getTime() || 0)
     );
   }
