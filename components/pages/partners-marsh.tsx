@@ -328,15 +328,20 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
               style={{ fontSize: "clamp(40px, 5.6vw, 76px)" }}
             >
               The People Risk<br />
-              <span
+              <motion.span
+                animate={prefersReduced ? undefined : { backgroundPosition: ["200% 50%", "-100% 50%"] }}
+                transition={prefersReduced ? undefined : { duration: 3.6, repeat: Infinity, ease: "linear", repeatDelay: 1.4 }}
                 style={{
-                  background: "linear-gradient(90deg, #93c5fd 0%, #60a5fa 45%, #3b82f6 100%)",
+                  backgroundImage:
+                    "linear-gradient(100deg, #93c5fd 0%, #60a5fa 30%, #ffffff 48%, #e0f2fe 52%, #60a5fa 70%, #3b82f6 100%)",
+                  backgroundSize: "300% 100%",
+                  backgroundPosition: "200% 50%",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                   backgroundClip: "text",
                   color: "transparent",
                 }}
-              >Intelligence Layer</span><br />
+              >Intelligence Layer</motion.span><br />
               Your Clients Are Missing.
             </motion.h1>
 
