@@ -1943,12 +1943,13 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                   accent: "sky",
                 },
               ].map((c, i) => {
-                const a: Record<string, { text: string; border: string; pillBg: string }> = {
+                const accents: Record<string, { text: string; border: string; pillBg: string }> = {
                   blue:    { text: "text-blue-300",    border: "border-blue-400/30",    pillBg: "bg-blue-500/15 text-blue-200" },
                   violet:  { text: "text-violet-300",  border: "border-violet-400/30",  pillBg: "bg-violet-500/15 text-violet-200" },
                   emerald: { text: "text-emerald-300", border: "border-emerald-400/30", pillBg: "bg-emerald-500/15 text-emerald-200" },
                   sky:     { text: "text-sky-300",     border: "border-sky-400/30",     pillBg: "bg-sky-500/15 text-sky-200" },
-                }[c.accent];
+                };
+                const a = accents[c.accent] ?? accents.blue;
                 return (
                   <motion.div
                     key={c.num}
