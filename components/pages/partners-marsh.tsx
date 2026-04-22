@@ -322,7 +322,15 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
               style={{ fontSize: "clamp(40px, 5.6vw, 76px)" }}
             >
               The People Risk<br />
-              <span style={{ color: "#60a5fa" }}>Intelligence Layer</span><br />
+              <span
+                style={{
+                  background: "linear-gradient(90deg, #93c5fd 0%, #60a5fa 45%, #3b82f6 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                  color: "transparent",
+                }}
+              >Intelligence Layer</span><br />
               Your Clients Are Missing.
             </motion.h1>
 
