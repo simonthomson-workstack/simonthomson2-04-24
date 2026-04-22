@@ -14,7 +14,7 @@ const EP_LOGO = "/assets/Everperform_Logo_-_White_Text_-_Blue_Ring_TRANS_1776895
 const WADE_IMG = "/assets/team-wade.png";
 const MATT_IMG = "/assets/team-matt.png";
 const CLIFF_IMG = "/assets/cliff-edge_1776856074452.jpg";
-const CROWD_IMG = "/assets/crowd-blur_1776857097819.jpg";
+const CROWD_IMG = "/assets/Untitled_design_(1)_1776897580894.png";
 const LIGHTBULB_IMG = "/assets/lightbulb_1776858183786.jpg";
 
 const NAVY = "#0a1628";
@@ -396,9 +396,22 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                 loading="eager"
                 data-testid="img-hero-crowd"
               />
-              {/* blue colour-grade — neutralises greens, unifies with hero palette */}
-              <div className="absolute inset-0 bg-[#1d4ed8] mix-blend-color opacity-70" />
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-400/25 via-blue-600/10 to-[#0a1628]/40 mix-blend-overlay" />
+              {/* sequential colour-group glow — green → blue → amber, looping */}
+              {[
+                { color: "rgba(16,185,129,0.55)", delay: 0 },     // green tones
+                { color: "rgba(59,130,246,0.6)",  delay: 2.6 },   // blue tones
+                { color: "rgba(251,146,60,0.5)",  delay: 5.2 },   // warm amber/orange tones
+              ].map((g, i) => (
+                <motion.div
+                  key={`glow-${i}`}
+                  className="absolute inset-0 mix-blend-screen pointer-events-none"
+                  style={{
+                    background: `radial-gradient(ellipse at 50% 55%, ${g.color} 0%, transparent 60%)`,
+                  }}
+                  animate={prefersReduced ? undefined : { opacity: [0, 1, 0] }}
+                  transition={prefersReduced ? undefined : { duration: 2.6, delay: g.delay, repeat: Infinity, repeatDelay: 5.2, ease: "easeInOut" }}
+                />
+              ))}
               {/* bottom legibility gradient */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#06101f] via-[#06101f]/40 to-transparent" />
 
