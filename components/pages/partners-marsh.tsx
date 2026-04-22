@@ -1,1306 +1,1143 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { useEffect, useRef, useState, useCallback } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-  LineChart,
-  Line,
-  ReferenceLine,
+  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
+  BarChart, Bar, Legend, Cell,
 } from "recharts";
-import { ChevronDown, Phone, Mail, Linkedin, ArrowRight, CheckCircle2, X, Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import type { MarshContactProps } from "@/app/partners/marsh/page";
 
-export interface MarshContactProps {
-  wadeEmail: string;
-  wadeMobile: string;
-  wadeLinkedin: string;
-  mattEmail: string;
-  mattMobile: string;
-  mattLinkedin: string;
+const MARSH_LOGO = "/assets/Marsh-Logo-New_1776853746786.png";
+const MARSH_M = "/assets/Marsh_M_logo_1776853746787.png";
+const EP_LOGO = "/assets/image_1770743595788.png";
+const WADE_IMG = "/assets/team-wade.png";
+const MATT_IMG = "/assets/team-matt.png";
+
+const NAVY = "#0a1628";
+const MARSH_BLUE = "#0d1f5c";
+
+// Animated canvas node network
+function NodeCanvas() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || prefersReduced) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let animId: number;
+    const resize = () => {
+      canvas.width = canvas.offsetWidth * window.devicePixelRatio;
+      canvas.height = canvas.offsetHeight * window.devicePixelRatio;
+      ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+    };
+    resize();
+    window.addEventListener("resize", resize);
+
+    const W = () => canvas.offsetWidth;
+    const H = () => canvas.offsetHeight;
+    const COUNT = 55;
+
+    const nodes = Array.from({ length: COUNT }, () => ({
+      x: Math.random() * W(),
+      y: Math.random() * H(),
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      r: Math.random() * 2.5 + 1,
+      pulse: Math.random() * Math.PI * 2,
+    }));
+
+    const draw = () => {
+      ctx.clearRect(0, 0, W(), H());
+      const w = W(), h = H();
+
+      nodes.forEach((n) => {
+        n.x += n.vx;
+        n.y += n.vy;
+        n.pulse += 0.025;
+        if (n.x < 0 || n.x > w) n.vx *= -1;
+        if (n.y < 0 || n.y > h) n.vy *= -1;
+      });
+
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const dx = nodes[i].x - nodes[j].x;
+          const dy = nodes[i].y - nodes[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 140) {
+            const alpha = (1 - dist / 140) * 0.3;
+            ctx.beginPath();
+            ctx.moveTo(nodes[i].x, nodes[i].y);
+            ctx.lineTo(nodes[j].x, nodes[j].y);
+            ctx.strokeStyle = `rgba(99,180,255,${alpha})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      }
+
+      nodes.forEach((n) => {
+        const glow = 0.6 + Math.sin(n.pulse) * 0.4;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(120,200,255,${glow})`;
+        ctx.fill();
+        // outer ring
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r + 3 * glow, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(99,160,255,${glow * 0.18})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
+
+      animId = requestAnimationFrame(draw);
+    };
+    draw();
+    return () => {
+      cancelAnimationFrame(animId);
+      window.removeEventListener("resize", resize);
+    };
+  }, [prefersReduced]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="absolute inset-0 w-full h-full"
+      style={{ opacity: 0.55 }}
+    />
+  );
 }
 
-const epLogoPath = "/assets/image_1770743595788.png";
-const marshLogoNewPath = "/assets/Marsh-Logo-New_1776838157588.png";
-const marshMLogoPath = "/assets/Marsh_M_logo_1776838157587.png";
+// Count-up hook
+function useCountUp(target: number, decimals = 0, trigger: boolean = true) {
+  const [val, setVal] = useState(0);
+  useEffect(() => {
+    if (!trigger) return;
+    let start: number | null = null;
+    const dur = 1800;
+    const step = (ts: number) => {
+      if (!start) start = ts;
+      const p = Math.min((ts - start) / dur, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      setVal(parseFloat((ease * target).toFixed(decimals)));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, [target, decimals, trigger]);
+  return val;
+}
 
-const ACCENT_BLUE = "#0F62FE";
-const MARSH_NAVY = "#0A1F5C";
-const AMBER = "#B45309";
-const EMERALD = "#047857";
+const industryData = [
+  { industry: "Financial Services", current: 42, projected: 71, color: "#3b82f6" },
+  { industry: "Construction", current: 38, projected: 68, color: "#f59e0b" },
+  { industry: "Healthcare", current: 55, projected: 89, color: "#10b981" },
+  { industry: "Legal & Professional", current: 31, projected: 54, color: "#8b5cf6" },
+  { industry: "Mining & Resources", current: 29, projected: 49, color: "#f97316" },
+  { industry: "Technology", current: 24, projected: 43, color: "#06b6d4" },
+];
 
-const NAV_SECTIONS = [
+const fwcData = [
+  { year: "2018", claims: 18200 },
+  { year: "2019", claims: 21400 },
+  { year: "2020", claims: 24800 },
+  { year: "2021", claims: 28300 },
+  { year: "2022", claims: 32100 },
+  { year: "2023", claims: 37800 },
+  { year: "2024", claims: 44200 },
+  { year: "2025", claims: 49600 },
+  { year: "2026*", claims: 55000 },
+];
+
+const sections = [
   { id: "inflection", label: "The Inflection" },
-  { id: "atlas", label: "Industry Atlas" },
+  { id: "risk-atlas", label: "Risk by Industry" },
   { id: "claims-crisis", label: "Claims Crisis" },
-  { id: "architecture", label: "Architecture" },
-  { id: "use-cases", label: "Use Cases" },
-  { id: "opportunity", label: "Opportunity" },
+  { id: "framework", label: "Signal · Action · Trust" },
+  { id: "opportunity", label: "The Opportunity" },
   { id: "contact", label: "Contact" },
 ];
 
-const INDUSTRY_DATA: Record<string, {
-  label: string;
-  claimsVolume: number;
-  claimsUnit: string;
-  claimsTrend: string;
-  mechanisms: { name: string; value: number; color: string }[];
-  regulatoryHotspot: string;
-  trajectory: "rising" | "stable" | "falling";
-  implication: string;
-}> = {
-  healthcare: {
-    label: "Healthcare",
-    claimsVolume: 42800,
-    claimsUnit: "claims/yr (AU)",
-    claimsTrend: "+18% over 3 years",
-    mechanisms: [
-      { name: "Mental Health / Burnout", value: 38, color: AMBER },
-      { name: "Manual Handling", value: 27, color: "#6366F1" },
-      { name: "Violence / Aggression", value: 21, color: "#EF4444" },
-      { name: "Slip/Trip/Fall", value: 14, color: "#64748B" },
-    ],
-    regulatoryHotspot: "Psychosocial duty of care — FWC scrutiny rising post-Pennisi",
-    trajectory: "rising",
-    implication: "Workforce burnout is the primary claims driver — named psychosocial signal data is now essential to demonstrate duty of care.",
-  },
-  construction: {
-    label: "Construction",
-    claimsVolume: 38200,
-    claimsUnit: "claims/yr (AU)",
-    claimsTrend: "+9% over 3 years",
-    mechanisms: [
-      { name: "Manual Handling", value: 42, color: "#6366F1" },
-      { name: "Slip/Trip/Fall", value: 23, color: "#64748B" },
-      { name: "Mental Health", value: 19, color: AMBER },
-      { name: "Struck by Object", value: 16, color: "#EF4444" },
-    ],
-    regulatoryHotspot: "Safe Work Australia model codes — psychosocial hazard implementation",
-    trajectory: "stable",
-    implication: "Physical claims dominate, but mental health claims are the fastest-growing and hardest to defend — Everperform provides the early-warning layer.",
-  },
-  manufacturing: {
-    label: "Manufacturing",
-    claimsVolume: 29600,
-    claimsUnit: "claims/yr (AU)",
-    claimsTrend: "+6% over 3 years",
-    mechanisms: [
-      { name: "Manual Handling", value: 48, color: "#6366F1" },
-      { name: "Mental Health", value: 22, color: AMBER },
-      { name: "Slip/Trip/Fall", value: 18, color: "#64748B" },
-      { name: "Machine Contact", value: 12, color: "#EF4444" },
-    ],
-    regulatoryHotspot: "ISO 45003 psychosocial risk management alignment",
-    trajectory: "stable",
-    implication: "Process-heavy environments underestimate psychosocial load; poor change management drives compounding risk during automation transitions.",
-  },
-  publicadmin: {
-    label: "Public Admin",
-    claimsVolume: 31400,
-    claimsUnit: "claims/yr (AU)",
-    claimsTrend: "+22% over 3 years",
-    mechanisms: [
-      { name: "Mental Health / Stress", value: 51, color: AMBER },
-      { name: "Harassment Claims", value: 24, color: "#EF4444" },
-      { name: "Slip/Trip/Fall", value: 15, color: "#64748B" },
-      { name: "Manual Handling", value: 10, color: "#6366F1" },
-    ],
-    regulatoryHotspot: "Comcare jurisdiction — elevated FWC general protections exposure",
-    trajectory: "rising",
-    implication: "Psychological injury claims are accelerating fastest in government — and Comcare's regulatory lens makes named evidence of risk identification critical.",
-  },
-  education: {
-    label: "Education",
-    claimsVolume: 19800,
-    claimsUnit: "claims/yr (AU)",
-    claimsTrend: "+14% over 3 years",
-    mechanisms: [
-      { name: "Mental Health / Burnout", value: 44, color: AMBER },
-      { name: "Violence / Aggression", value: 26, color: "#EF4444" },
-      { name: "Slip/Trip/Fall", value: 18, color: "#64748B" },
-      { name: "Overuse / Fatigue", value: 12, color: "#6366F1" },
-    ],
-    regulatoryHotspot: "Victorian education duty of care obligations — psychosocial hazard codes",
-    trajectory: "rising",
-    implication: "Teacher burnout and student aggression are creating systemic claims pressure — early identification is now the only meaningful insurance lever.",
-  },
-  professionalservices: {
-    label: "Professional Services",
-    claimsVolume: 14300,
-    claimsUnit: "claims/yr (AU)",
-    claimsTrend: "+31% over 3 years",
-    mechanisms: [
-      { name: "Mental Health / Burnout", value: 58, color: AMBER },
-      { name: "Harassment Claims", value: 22, color: "#EF4444" },
-      { name: "Overuse / Ergonomic", value: 12, color: "#6366F1" },
-      { name: "Other", value: 8, color: "#64748B" },
-    ],
-    regulatoryHotspot: "FWC general protections claims — fastest growth cohort 2023–2025",
-    trajectory: "rising",
-    implication: "The highest growth rate of any sector — professional services firms face mounting exposure as AI-generated HR communications trigger claims with little precedent.",
-  },
-};
-
-const FWC_DATA = [
-  { year: "2018–19", caseload: 30000 },
-  { year: "2019–20", caseload: 33500 },
-  { year: "2020–21", caseload: 36800 },
-  { year: "2021–22", caseload: 40200 },
-  { year: "2022–23", caseload: 44500 },
-  { year: "2023–24", caseload: 48000 },
-  { year: "2024–25*", caseload: 55000 },
-];
-
-const ARCH_PANELS = [
-  {
-    heading: "Signal",
-    accent: ACCENT_BLUE,
-    definition: "Named psychosocial intelligence at the individual and team level",
-    mechanism: "Validated 17-dimension hazard assessment with named attribution — not anonymous aggregation",
-    output: "Risk heatmaps, individual distress flags, zero-score triggers",
-  },
-  {
-    heading: "Action",
-    accent: EMERALD,
-    definition: "Targeted, proportionate intervention within 48 hours",
-    mechanism: "Automated welfare referral pathways aligned to severity — right support to right person",
-    output: "Documented intervention timeline, welfare referral log, manager briefings",
-  },
-  {
-    heading: "Trust",
-    accent: "#7C3AED",
-    definition: "Insurance-grade audit trail for duty of care",
-    mechanism: "Timestamped evidence of hazard identification, notification, and control — satisfying Code of Practice 2024",
-    output: "Legal defensibility documentation, insurer-ready reporting, FWC response preparation",
-  },
-];
-
-const COMPARISON_ROWS = [
-  {
-    dimension: "Attribution",
-    anonymous: "Aggregate scores only — individuals masked",
-    everperform: "Named individual-level flags per hazard domain",
-  },
-  {
-    dimension: "Intervention",
-    anonymous: "Broad, generic — no targeted action possible",
-    everperform: "Proportionate, individual — right support at right time",
-  },
-  {
-    dimension: "Cadence",
-    anonymous: "Annual cycle — months pass before action",
-    everperform: "Continuous pulse — welfare window within 48 hours",
-  },
-  {
-    dimension: "Legal Defensibility",
-    anonymous: "Limited evidence of individual risk identification",
-    everperform: "Timestamped audit trail satisfying duty-of-care obligations",
-  },
-  {
-    dimension: "Insurance Value",
-    anonymous: "No signal value for underwriters",
-    everperform: "Quantifiable risk reduction data for premium positioning",
-  },
-];
-
-const USE_CASES = [
-  {
-    title: "Claims Defensibility",
-    accent: ACCENT_BLUE,
-    question: "Can you demonstrate you identified the individual risk before the claim was lodged?",
-    mechanism: "Everperform's timestamped hazard flags and welfare referral log create an unbroken chain of evidence from signal to action — satisfying the Code of Practice 2024 and FWC evidentiary requirements.",
-    outcome: "Dramatically reduces litigation exposure and insurer cost when claims proceed to arbitration.",
-    outcomeColor: EMERALD,
-  },
-  {
-    title: "M&A Diligence",
-    accent: "#7C3AED",
-    question: "What is the true psychosocial risk exposure of the target workforce?",
-    mechanism: "Pre-transaction hazard assessment provides a structured view of psychological safety culture, silent risk concentration, and likely claims trajectory — information not visible in historical claims data.",
-    outcome: "Quantified workforce risk adjusted into deal pricing and post-merger integration planning.",
-    outcomeColor: EMERALD,
-  },
-  {
-    title: "Underwriting Signal",
-    accent: EMERALD,
-    question: "What leading indicators exist beyond lagging claims history?",
-    mechanism: "Everperform's longitudinal hazard data provides forward-looking psychosocial risk scores — a new signal class for workers' compensation and management liability underwriting.",
-    outcome: "Risk-adjusted premium positioning for clients demonstrating active hazard management programmes.",
-    outcomeColor: EMERALD,
-  },
-  {
-    title: "Partner-Led Advisory",
-    accent: AMBER,
-    question: "How do you add measurable risk-management value between renewals?",
-    mechanism: "Marsh advisors deploy Everperform as a client intelligence service — delivering quarterly psychosocial risk reviews, benchmark comparisons, and documented control implementation.",
-    outcome: "Deeper client relationships, annuity advisory revenue, and premium improvement trajectories over 3-year horizons.",
-    outcomeColor: EMERALD,
-  },
-];
-
-function useCountUp(target: number, duration: number = 1800, started: boolean = false) {
-  const [count, setCount] = useState(0);
-  const rafRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    if (!started) return;
-    const startTime = performance.now();
-
-    function tick(now: number) {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.round(eased * target));
-      if (progress < 1) {
-        rafRef.current = requestAnimationFrame(tick);
-      }
-    }
-
-    rafRef.current = requestAnimationFrame(tick);
-    return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-  }, [target, duration, started]);
-
-  return count;
-}
-
-function StatCard({ value, suffix, prefix, label, description, citation, citationUrl, formatValue }: {
-  value: number;
-  suffix?: string;
-  prefix?: string;
-  label: string;
-  description: string;
-  citation?: string;
-  citationUrl?: string;
-  formatValue?: (count: number, value: number) => string;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-10%" });
-  const count = useCountUp(value, 1600, inView);
-
-  const displaySuffix = suffix || "";
-  const displayPrefix = prefix || "";
-  const displayText = formatValue
-    ? formatValue(count, value)
-    : `${displayPrefix}${count.toLocaleString()}${displaySuffix}`;
-
-  return (
-    <div
-      ref={ref}
-      className="flex flex-col md:flex-row items-start gap-6 md:gap-10 p-8 md:p-10 border border-white/10 rounded-2xl bg-white/[0.03]"
-      data-testid={`card-inflection-${label.toLowerCase().replace(/\s+/g, "-")}`}
-    >
-      <div className="shrink-0 min-w-[160px]">
-        <p
-          className="text-5xl md:text-6xl font-bold tabular-nums leading-none"
-          style={{ color: ACCENT_BLUE, fontVariantNumeric: "tabular-nums" }}
-        >
-          {displayText}
-        </p>
-        <p className="text-xs uppercase tracking-widest text-white/40 mt-2">{label}</p>
-      </div>
-      <div>
-        <p className="text-white/75 text-base md:text-lg leading-relaxed">{description}</p>
-        {citation && (
-          citationUrl ? (
-            <a href={citationUrl} target="_blank" rel="noopener noreferrer" className="block text-xs text-white/30 mt-3 hover:text-white/50 underline underline-offset-2 transition-colors">
-              {citation}
-            </a>
-          ) : (
-            <p className="text-xs text-white/30 mt-3">{citation}</p>
-          )
-        )}
-      </div>
-    </div>
-  );
-}
-
-function AnimatedSVGLine({ triggered }: { triggered: boolean }) {
-  const [progress, setProgress] = useState(0);
-  const rafRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    if (!triggered) return;
-    const duration = 1200;
-    const startTime = performance.now();
-
-    function tick(now: number) {
-      const elapsed = now - startTime;
-      const p = Math.min(elapsed / duration, 1);
-      setProgress(p);
-      if (p < 1) rafRef.current = requestAnimationFrame(tick);
-    }
-    rafRef.current = requestAnimationFrame(tick);
-    return () => { if (rafRef.current) cancelAnimationFrame(rafRef.current); };
-  }, [triggered]);
-
-  const totalLength = 800;
-  const dashOffset = totalLength * (1 - progress);
-
-  return (
-    <svg className="w-full h-6 hidden md:block" viewBox="0 0 800 24" fill="none" preserveAspectRatio="none">
-      <line
-        x1="0" y1="12" x2="800" y2="12"
-        stroke="white"
-        strokeOpacity="0.1"
-        strokeWidth="1"
-      />
-      <line
-        x1="0" y1="12" x2="800" y2="12"
-        stroke={ACCENT_BLUE}
-        strokeWidth="2"
-        strokeDasharray={totalLength}
-        strokeDashoffset={dashOffset}
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
 export default function PartnersMarsh({ contact }: { contact: MarshContactProps }) {
-  const [activeSection, setActiveSection] = useState<string>("");
+  const [activeSection, setActiveSection] = useState("");
   const [navVisible, setNavVisible] = useState(false);
-  const [selectedIndustry, setSelectedIndustry] = useState<string>("healthcare");
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [formError, setFormError] = useState<string | null>(null);
-  const [formLoading, setFormLoading] = useState(false);
-  const [formData, setFormData] = useState({ fullName: "", email: "", honeypot: "" });
-
+  const [selectedIndustry, setSelectedIndustry] = useState(0);
+  const [inflectionVisible, setInflectionVisible] = useState(false);
+  const [formData, setFormData] = useState({ name: "", email: "", message: "", hp: "" });
+  const [formState, setFormState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const heroRef = useRef<HTMLDivElement>(null);
-  const archRef = useRef<HTMLDivElement>(null);
-  const archInView = useInView(archRef, { once: true, margin: "-20%" });
-
-  const industryKey = selectedIndustry.replace(/\s+/g, "").toLowerCase();
-  const industryData = INDUSTRY_DATA[industryKey] || INDUSTRY_DATA.healthcare;
 
   useEffect(() => {
-    const heroEl = heroRef.current;
-    if (!heroEl) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setNavVisible(!entry.isIntersecting),
-      { threshold: 0.1 }
-    );
-    observer.observe(heroEl);
-    return () => observer.disconnect();
+    const hero = heroRef.current;
+    if (!hero) return;
+    const obs = new IntersectionObserver(([e]) => setNavVisible(!e.isIntersecting), { threshold: 0.1 });
+    obs.observe(hero);
+    return () => obs.disconnect();
   }, []);
 
   useEffect(() => {
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveSection(entry.target.id);
-        });
-      },
-      { rootMargin: "-40% 0px -50% 0px" }
-    );
-    NAV_SECTIONS.forEach(({ id }) => {
+    const observers: IntersectionObserver[] = [];
+    sections.forEach(({ id }) => {
       const el = document.getElementById(id);
-      if (el) sectionObserver.observe(el);
+      if (!el) return;
+      const obs = new IntersectionObserver(
+        ([e]) => { if (e.isIntersecting) setActiveSection(id); },
+        { threshold: 0.35 }
+      );
+      obs.observe(el);
+      observers.push(obs);
     });
-    return () => sectionObserver.disconnect();
+    return () => observers.forEach((o) => o.disconnect());
   }, []);
 
-  function scrollTo(id: string) {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  }
+  useEffect(() => {
+    const el = document.getElementById("inflection");
+    if (!el) return;
+    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setInflectionVisible(true); }, { threshold: 0.2 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
-  async function handleSubmit(e: React.FormEvent) {
+  const stat1 = useCountUp(344, 0, inflectionVisible);
+  const stat2 = useCountUp(1.19, 2, inflectionVisible);
+  const stat3 = useCountUp(70, 0, inflectionVisible);
+  const stat4 = useCountUp(3, 1, inflectionVisible);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setFormError(null);
-    setFormLoading(true);
+    if (formData.hp) return;
+    setFormState("sending");
     try {
       const res = await fetch("/api/marsh-lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ fullName: formData.name, email: formData.email, source: "partners/marsh" }),
       });
-      const data = await res.json();
-      if (data.success) {
-        setFormSubmitted(true);
-      } else {
-        setFormError("Something went wrong. Please try again.");
-      }
+      if (res.ok) setFormState("done");
+      else setFormState("error");
     } catch {
-      setFormError("Something went wrong. Please try again.");
-    } finally {
-      setFormLoading(false);
+      setFormState("error");
     }
-  }
-
-  const { wadeEmail, wadeMobile, wadeLinkedin, mattEmail, mattMobile, mattLinkedin } = contact;
+  };
 
   return (
-    <div className="min-h-screen bg-[#0A0D14] text-white selection:bg-[#0F62FE]/30">
+    <div className="min-h-screen font-sans antialiased" style={{ background: NAVY }}>
 
-      {/* STICKY NAV */}
-      <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          navVisible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0 pointer-events-none"
-        } bg-[#080B10]/90 backdrop-blur-xl border-b border-white/8`}
-        data-testid="nav-marsh-sticky"
-      >
-        <div className="max-w-[1400px] mx-auto px-5 md:px-10 h-14 flex items-center justify-between gap-6">
-          <div className="flex items-center gap-4 shrink-0">
-            <img src={epLogoPath} alt="Everperform" className="h-5 w-auto" data-testid="img-ep-logo-nav" />
-            <div className="w-px h-6 bg-white/15" />
-            <div className="flex items-center gap-2">
-              <img src={marshMLogoPath} alt="Marsh M" className="h-6 w-auto brightness-0 invert" data-testid="img-marsh-m-logo-nav" />
-              <img src={marshLogoNewPath} alt="Marsh" className="h-4 w-auto brightness-0 invert opacity-80" data-testid="img-marsh-logo-nav" />
-            </div>
-          </div>
-          <div className="hidden lg:flex items-center gap-5">
-            {NAV_SECTIONS.map(({ id, label }) => (
-              <button
-                key={id}
-                onClick={() => scrollTo(id)}
-                className={`text-xs font-medium transition-colors ${
-                  activeSection === id ? "text-white" : "text-white/40 hover:text-white/70"
-                }`}
-                data-testid={`nav-link-${id}`}
+      {/* ── STICKY NAV ─────────────────────────────────────────── */}
+      <AnimatePresence>
+        {navVisible && (
+          <motion.header
+            initial={{ y: -64, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -64, opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed top-0 left-0 right-0 z-50 border-b border-white/10"
+            style={{ background: "rgba(10,22,40,0.94)", backdropFilter: "blur(12px)" }}
+          >
+            <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-14">
+              <div className="flex items-center gap-4">
+                <img src={MARSH_M} alt="Marsh" className="h-6 object-contain brightness-[2] invert" />
+                <img src={MARSH_LOGO} alt="Marsh" className="h-5 object-contain brightness-[2] invert hidden sm:block" />
+                <span className="text-white/20 text-xs">×</span>
+                <img src={EP_LOGO} alt="Everperform" className="h-5 w-5" />
+                <span className="text-white/60 text-xs font-semibold tracking-wide hidden md:block">Everperform</span>
+              </div>
+              <nav className="hidden md:flex items-center gap-6">
+                {sections.map((s) => (
+                  <a
+                    key={s.id}
+                    href={`#${s.id}`}
+                    className={`text-[12px] font-medium transition-colors no-underline ${activeSection === s.id ? "text-blue-300" : "text-white/50 hover:text-white/80"}`}
+                  >
+                    {s.label}
+                  </a>
+                ))}
+              </nav>
+              <a
+                href="#contact"
+                className="bg-blue-500 hover:bg-blue-400 text-white text-[12px] font-bold px-4 py-2 rounded-full no-underline transition-colors"
               >
-                {label}
-              </button>
-            ))}
-          </div>
-          <div className="hidden md:flex items-center gap-3 shrink-0">
-            <span className="text-xs text-white/30 italic">Presented to JPW & Damien Honan</span>
-            <Button
-              size="sm"
-              onClick={() => scrollTo("contact")}
-              className="text-xs h-7 px-3"
-              style={{ backgroundColor: ACCENT_BLUE }}
-              data-testid="button-nav-contact"
-            >
-              Request a call <ArrowRight className="h-3 w-3 ml-1" />
-            </Button>
-          </div>
-        </div>
-      </nav>
+                Get in touch
+              </a>
+            </div>
+          </motion.header>
+        )}
+      </AnimatePresence>
 
-      {/* ── SECTION 1: HERO ── */}
+      {/* ── HERO ───────────────────────────────────────────────── */}
       <section
         ref={heroRef}
-        id="hero"
-        className="relative min-h-screen flex flex-col justify-center overflow-hidden"
-        data-testid="section-marsh-hero"
+        className="relative flex flex-col items-center justify-center min-h-screen overflow-hidden px-6"
+        style={{ background: `linear-gradient(145deg, #03091a 0%, ${MARSH_BLUE} 40%, #0a1a3c 70%, #06101f 100%)` }}
       >
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-[#0A1F5C]/40 via-transparent to-transparent" />
-          <div className="absolute top-1/4 right-1/4 w-[600px] h-[600px] bg-[#0F62FE]/5 rounded-full blur-[120px]" />
-        </div>
+        <NodeCanvas />
 
-        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12 pt-24 pb-16">
-          <div className="flex items-center gap-3 mb-6">
-            <img src={epLogoPath} alt="Everperform" className="h-7 w-auto" data-testid="img-ep-logo-hero" />
-            <div className="w-px h-8 bg-white/15" />
-            <img src={marshMLogoPath} alt="Marsh" className="h-8 w-auto" data-testid="img-marsh-m-logo-hero" />
-          </div>
-
-          <p
-            className="text-[11px] font-semibold uppercase tracking-[0.18em] mb-5"
-            style={{ color: ACCENT_BLUE }}
-            data-testid="text-marsh-eyebrow"
-          >
-            Strategic Briefing · Workforce Intelligence
-          </p>
-
-          <h1
-            className="font-bold leading-[1.04] mb-8 text-[clamp(44px,6.5vw,92px)]"
-            data-testid="text-marsh-hero-headline"
-          >
-            The workforce intelligence<br />
-            <span style={{ color: ACCENT_BLUE }}>layer beneath</span><br />
-            Marsh&apos;s advisory edge.
-          </h1>
-
-          <p className="text-white/55 text-base md:text-lg max-w-[600px] leading-relaxed mb-10" data-testid="text-marsh-hero-sub">
-            Prepared for John Paul Whitbread and Damien Honan — a briefing on how Everperform
-            sits beneath Marsh&apos;s broking, advisory, risk and M&amp;A offerings as a
-            structured psychosocial intelligence layer.
-          </p>
-
+        {/* top bar */}
+        <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-8 py-5">
           <div className="flex items-center gap-4">
-            <Button
-              size="lg"
-              onClick={() => scrollTo("inflection")}
-              className="gap-2"
-              style={{ backgroundColor: ACCENT_BLUE }}
-              data-testid="button-hero-explore"
-            >
-              Explore the briefing <ArrowRight className="h-4 w-4" />
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              onClick={() => scrollTo("contact")}
-              className="gap-2 border-white/20 text-white/80 bg-white/5 hover:bg-white/10"
-              data-testid="button-hero-contact"
-            >
-              Request a call
-            </Button>
+            <img src={MARSH_M} alt="Marsh" className="h-9 object-contain brightness-[3] invert" />
+            <img src={MARSH_LOGO} alt="Marsh" className="h-7 object-contain brightness-[3] invert hidden sm:block" />
+          </div>
+          <div className="flex items-center gap-2">
+            <img src={EP_LOGO} alt="Everperform" className="h-7 w-7" />
+            <span className="text-white/70 text-sm font-bold tracking-widest uppercase">Everperform</span>
           </div>
         </div>
 
-        <button
-          onClick={() => scrollTo("inflection")}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/25 hover:text-white/50 transition-colors"
-          aria-label="Scroll down"
-          data-testid="button-hero-scroll-down"
-        >
-          <ChevronDown className="h-8 w-8" />
-        </button>
-      </section>
+        {/* hero content */}
+        <div className="relative z-10 text-center max-w-5xl mx-auto pt-24">
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-blue-300 text-xs font-bold tracking-[0.22em] uppercase mb-6"
+          >
+            Strictly Confidential · Presented by Everperform
+          </motion.p>
 
-      {/* ── SECTION 2: THE INFLECTION ── */}
-      <section
-        id="inflection"
-        className="py-20 md:py-28 border-t border-white/8"
-        data-testid="section-marsh-inflection"
-      >
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.15em] mb-3" style={{ color: ACCENT_BLUE }}>
-            The Inflection
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-3" data-testid="text-inflection-heading">
-            The numbers that define the risk landscape.
-          </h2>
-          <p className="text-white/50 max-w-[620px] mb-12 leading-relaxed">
-            Australia&apos;s workplace mental health and psychosocial claims environment has
-            reached a structural inflection point. The data below frames the advisory opportunity.
-          </p>
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.15 }}
+            className="text-white font-extrabold leading-[1.04] tracking-[-0.03em] mb-6"
+            style={{ fontSize: "clamp(46px, 7vw, 88px)" }}
+          >
+            The People Risk<br />
+            <span style={{ color: "#60a5fa" }}>Intelligence Layer</span><br />
+            Your Clients Are Missing.
+          </motion.h1>
 
-          <div className="flex flex-col gap-5">
-            <StatCard
-              value={344}
-              prefix="$"
-              suffix="M"
-              label="Annual workers comp cost"
-              description="$344 million in Australian workers' compensation costs are directly attributable to work-related mental health conditions annually — a figure that has grown at more than 12% per annum over the past five years."
-              citation="Safe Work Australia, Work-Related Mental Health Conditions 2024"
-              citationUrl="https://www.safeworkaustralia.gov.au/safety-topic/hazards/work-related-stress-and-mental-health"
-            />
-            <StatCard
-              value={119}
-              label="Total economic burden"
-              description="When indirect costs — lost productivity, staff replacement, management time, and employer liability exposure — are included, the total economic burden of psychosocial workplace risk exceeds $1.19 billion annually across Australian enterprises."
-              citation="Productivity Commission, Mental Health Inquiry Report 2023"
-              citationUrl="https://www.pc.gov.au/inquiries/completed/mental-health"
-              formatValue={(count) => count < 100
-                ? `$0.${count.toString().padStart(2, "0")}B`
-                : `$1.${(count - 100).toString().padStart(2, "0")}B`
-              }
-            />
-            <StatCard
-              value={70}
-              suffix="%"
-              label="FWC caseload growth"
-              description="FWC general protections and unfair dismissal applications involving mental health and psychosocial harm allegations have grown by more than 70% over the past six years — driven in part by AI-generated communications and inadequate organisational process."
-              citation="Fair Work Commission Annual Report 2023–24"
-              citationUrl="https://www.fwc.gov.au/about-us/reports-and-publications/annual-reports"
-            />
-          </div>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.3 }}
+            className="text-white/65 text-lg md:text-xl leading-[1.7] max-w-3xl mx-auto mb-10"
+          >
+            Psychosocial risk is now the fastest-growing liability in corporate Australia. Everperform
+            provides the predictive intelligence infrastructure to diagnose, mitigate and defend
+            against it — turning people risk from an exposure into a competitive advantage.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.45 }}
+            className="flex flex-wrap items-center justify-center gap-4"
+          >
+            <a
+              href="#inflection"
+              className="bg-blue-500 hover:bg-blue-400 text-white font-bold px-8 py-4 rounded-full text-sm no-underline transition-colors"
+            >
+              See the Briefing ↓
+            </a>
+            <a
+              href="#contact"
+              className="border border-white/25 text-white/80 hover:border-white/60 hover:text-white font-medium px-8 py-4 rounded-full text-sm no-underline transition-colors"
+            >
+              Speak with Wade or Matt
+            </a>
+          </motion.div>
+        </div>
+
+        {/* Marsh logos at bottom of hero */}
+        <div className="absolute bottom-10 left-0 right-0 z-10 flex items-center justify-center gap-8 opacity-25">
+          <img src={MARSH_LOGO} alt="" className="h-6 object-contain brightness-[3] invert" />
+          <div className="w-px h-5 bg-white/40" />
+          <img src={EP_LOGO} alt="" className="h-6 w-6 object-contain" />
         </div>
       </section>
 
-      {/* ── SECTION 3: INDUSTRY RISK ATLAS ── */}
-      <section
-        id="atlas"
-        className="py-20 md:py-28 border-t border-white/8 bg-[#0C0F18]"
-        data-testid="section-marsh-atlas"
+      {/* ── THE INFLECTION ─────────────────────────────────────── */}
+      <section id="inflection" className="relative overflow-hidden px-6 md:px-16 py-24"
+        style={{ background: "linear-gradient(180deg, #06101f 0%, #080e1d 100%)" }}
       >
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.15em] mb-3" style={{ color: ACCENT_BLUE }}>
-            Industry Risk Atlas
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-3" data-testid="text-atlas-heading">
-            Psychosocial claims risk by industry.
-          </h2>
-          <p className="text-white/50 max-w-[620px] mb-10 leading-relaxed">
-            Select an industry to explore claims volume, mechanism breakdown, and regulatory trajectory.
-          </p>
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="mb-14"
+          >
+            <p className="text-blue-400 text-xs font-bold tracking-[0.18em] uppercase mb-3">The Inflection Point</p>
+            <h2 className="text-white font-extrabold text-4xl md:text-5xl leading-[1.1] tracking-tight mb-4 max-w-2xl">
+              Corporate Australia is at a people risk crisis.
+            </h2>
+            <p className="text-white/55 text-base leading-[1.8] max-w-2xl">
+              Psychosocial injury claims are rising faster than any other liability class. The regulatory
+              environment has shifted decisively — and organisations without a defensible people intelligence
+              strategy are acutely exposed.
+            </p>
+          </motion.div>
 
-          {/* Industry selector — pill buttons on desktop, dropdown on mobile */}
-          <div className="hidden md:flex flex-wrap gap-2 mb-10" data-testid="div-industry-selector-desktop">
-            {Object.entries(INDUSTRY_DATA).map(([key, data]) => (
-              <button
-                key={key}
-                onClick={() => setSelectedIndustry(key)}
-                className={`px-4 py-2 rounded-full text-sm font-medium border transition-all ${
-                  selectedIndustry === key
-                    ? "text-white border-[#0F62FE] bg-[#0F62FE]/20"
-                    : "text-white/50 border-white/15 bg-white/[0.03] hover:border-white/30 hover:text-white/80"
-                }`}
-                data-testid={`button-industry-${key}`}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
+            {[
+              {
+                val: `$${stat1}M`,
+                label: "Annual psychosocial claim costs",
+                sub: "Comcare reported liability, FY2024",
+                color: "from-blue-600/30 to-blue-800/10",
+                border: "border-blue-500/30",
+                textColor: "text-blue-300",
+              },
+              {
+                val: `$${stat2}B`,
+                label: "Total workforce risk exposure",
+                sub: "Broader people risk cost pool, AUS",
+                color: "from-violet-600/30 to-violet-800/10",
+                border: "border-violet-500/30",
+                textColor: "text-violet-300",
+              },
+              {
+                val: `+${stat3}%`,
+                label: "Increase in psychosocial claims",
+                sub: "5-year compound growth rate",
+                color: "from-rose-600/30 to-rose-800/10",
+                border: "border-rose-500/30",
+                textColor: "text-rose-300",
+              },
+              {
+                val: `${stat4}×`,
+                label: "Higher per-claim cost vs physical",
+                sub: "Psychosocial vs physical injury avg",
+                color: "from-amber-600/25 to-amber-800/10",
+                border: "border-amber-500/30",
+                textColor: "text-amber-300",
+              },
+            ].map((s, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                whileHover={{ y: -6, scale: 1.02 }}
+                className={`relative bg-gradient-to-br ${s.color} border ${s.border} rounded-2xl p-7 cursor-default`}
               >
-                {data.label}
-              </button>
+                <div className={`text-[48px] font-extrabold leading-none tracking-[-0.04em] mb-2 ${s.textColor}`}>
+                  {s.val}
+                </div>
+                <p className="text-white text-sm font-bold mb-1 leading-snug">{s.label}</p>
+                <p className="text-white/40 text-[11px] leading-snug">{s.sub}</p>
+              </motion.div>
             ))}
           </div>
 
-          <div className="md:hidden mb-8">
-            <select
-              value={selectedIndustry}
-              onChange={(e) => setSelectedIndustry(e.target.value)}
-              className="w-full bg-white/5 border border-white/15 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#0F62FE]"
-              data-testid="select-industry-mobile"
-            >
-              {Object.entries(INDUSTRY_DATA).map(([key, data]) => (
-                <option key={key} value={key} className="bg-[#0C0F18]">{data.label}</option>
-              ))}
-            </select>
+          {/* Pull quote */}
+          <motion.blockquote
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="border-l-4 border-blue-400 pl-8 py-2"
+          >
+            <p className="text-white/80 text-xl md:text-2xl font-medium italic leading-[1.6] mb-3">
+              "The Commission is increasingly concerned by the sophistication of AI-assisted
+              psychological injury claims — many of which lack any contemporaneous evidence base
+              and are proving extraordinarily difficult to dispute."
+            </p>
+            <cite className="text-blue-300 text-sm font-semibold not-italic">
+              — Deputy President Hatcher, Fair Work Commission, March 2026{" "}
+              <a
+                href="https://www.fwc.gov.au"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-400 underline text-xs ml-1"
+              >
+                fwc.gov.au ↗
+              </a>
+            </cite>
+          </motion.blockquote>
+        </div>
+      </section>
+
+      {/* ── INDUSTRY RISK ATLAS ────────────────────────────────── */}
+      <section id="risk-atlas" className="px-6 md:px-16 py-24 border-t border-white/[0.06]"
+        style={{ background: "#070c1a" }}
+      >
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="mb-10"
+          >
+            <p className="text-blue-400 text-xs font-bold tracking-[0.18em] uppercase mb-3">Industry Risk Atlas</p>
+            <h2 className="text-white font-extrabold text-4xl md:text-5xl leading-[1.1] tracking-tight mb-4">
+              No industry is immune.<br />
+              <span className="text-white/50">Some are already past the tipping point.</span>
+            </h2>
+            <p className="text-white/55 text-base leading-[1.8] max-w-2xl">
+              Psychosocial claim costs per 1,000 employees — current FY2024 actuals vs projected FY2027
+              trajectory. Healthcare, Financial Services, and Construction are the highest-exposure sectors
+              for Marsh's client portfolio.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-10">
+            {industryData.map((ind, i) => (
+              <motion.button
+                key={ind.industry}
+                onClick={() => setSelectedIndustry(i)}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.07 }}
+                whileHover={{ scale: 1.03 }}
+                className={`text-left rounded-xl p-5 border transition-all duration-200 ${selectedIndustry === i ? "border-blue-400/60 bg-blue-500/10" : "border-white/10 bg-white/[0.03] hover:border-white/20"}`}
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-white text-sm font-bold">{ind.industry}</span>
+                  <span
+                    className="w-3 h-3 rounded-full shrink-0"
+                    style={{ background: ind.color }}
+                  />
+                </div>
+                <div className="flex items-end gap-4">
+                  <div>
+                    <p className="text-[10px] text-white/40 mb-1">FY24 Cost/1k</p>
+                    <p className="text-2xl font-extrabold" style={{ color: ind.color }}>${ind.current}K</p>
+                  </div>
+                  <div className="text-white/30 text-sm mb-1">→</div>
+                  <div>
+                    <p className="text-[10px] text-white/40 mb-1">FY27 Projected</p>
+                    <p className="text-2xl font-extrabold text-white/80">${ind.projected}K</p>
+                  </div>
+                </div>
+                <div className="mt-3 h-1.5 bg-white/10 rounded-full overflow-hidden">
+                  <motion.div
+                    className="h-full rounded-full"
+                    style={{ background: ind.color, width: `${(ind.current / 89) * 100}%` }}
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1, delay: 0.2 + i * 0.1, ease: "easeOut" }}
+                  />
+                </div>
+              </motion.button>
+            ))}
           </div>
 
           <motion.div
-            key={selectedIndustry}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
-            className="grid grid-cols-1 lg:grid-cols-3 gap-6"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="bg-white/[0.03] border border-white/10 rounded-2xl p-6"
           >
-            {/* Claims Volume */}
-            <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6" data-testid="card-atlas-claims-volume">
-              <p className="text-xs uppercase tracking-widest text-white/35 mb-4">Claims Volume</p>
-              <p className="text-4xl font-bold tabular-nums mb-1" style={{ color: ACCENT_BLUE }}>
-                {industryData.claimsVolume.toLocaleString()}
-              </p>
-              <p className="text-sm text-white/40 mb-3">{industryData.claimsUnit}</p>
-              <div
-                className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full font-medium"
-                style={{ backgroundColor: `${AMBER}22`, color: AMBER }}
-              >
-                ↑ {industryData.claimsTrend}
-              </div>
-            </div>
+            <p className="text-white/60 text-xs font-semibold uppercase tracking-wider mb-5">
+              Psychosocial claim cost per 1,000 employees — Current vs Projected (A$)
+            </p>
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart data={industryData} margin={{ top: 0, right: 10, left: 0, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                <XAxis dataKey="industry" tick={{ fill: "rgba(255,255,255,0.45)", fontSize: 11 }} tickLine={false} axisLine={false} />
+                <YAxis tick={{ fill: "rgba(255,255,255,0.4)", fontSize: 11 }} tickLine={false} axisLine={false} tickFormatter={(v) => `$${v}K`} />
+                <Tooltip
+                  contentStyle={{ background: "#0d1a30", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 10, color: "#fff" }}
+                  formatter={(v: number) => [`$${v}K per 1,000 employees`]}
+                  labelStyle={{ color: "rgba(255,255,255,0.7)" }}
+                />
+                <Legend wrapperStyle={{ color: "rgba(255,255,255,0.5)", fontSize: 12 }} />
+                <Bar dataKey="current" name="FY24 Actual" radius={[4, 4, 0, 0]}>
+                  {industryData.map((d, i) => <Cell key={i} fill={d.color} fillOpacity={0.7} />)}
+                </Bar>
+                <Bar dataKey="projected" name="FY27 Projected" radius={[4, 4, 0, 0]}>
+                  {industryData.map((d, i) => <Cell key={i} fill={d.color} fillOpacity={0.3} />)}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+            <p className="text-white/25 text-[10px] mt-4">Sources: Safe Work Australia, Comcare Annual Report 2024, Everperform analysis.</p>
+          </motion.div>
+        </div>
+      </section>
 
-            {/* Mechanism Breakdown */}
-            <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6" data-testid="card-atlas-mechanisms">
-              <p className="text-xs uppercase tracking-widest text-white/35 mb-4">Claim Mechanism Breakdown</p>
-              <ResponsiveContainer width="100%" height={140}>
-                <BarChart
-                  data={[{ name: "Breakdown", ...Object.fromEntries(industryData.mechanisms.map(m => [m.name, m.value])) }]}
-                  margin={{ top: 0, right: 0, left: -20, bottom: 0 }}
-                >
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-                  <XAxis hide />
-                  <YAxis tick={{ fill: "rgba(255,255,255,0.3)", fontSize: 10 }} />
+      {/* ── AI CLAIMS CRISIS ──────────────────────────────────── */}
+      <section id="claims-crisis" className="px-6 md:px-16 py-24 border-t border-white/[0.06]"
+        style={{ background: "linear-gradient(180deg, #07101f 0%, #06080f 100%)" }}
+      >
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="mb-10"
+          >
+            <p className="text-amber-400 text-xs font-bold tracking-[0.18em] uppercase mb-3">The AI-Generated Claims Crisis</p>
+            <h2 className="text-white font-extrabold text-4xl md:text-5xl leading-[1.1] tracking-tight mb-4">
+              Claims are rising.<br />
+              <span className="text-amber-300">The evidence is shrinking.</span>
+            </h2>
+            <p className="text-white/55 text-base leading-[1.8] max-w-2xl">
+              Fair Work Commission data shows psychological injury claims have grown 202% since 2018.
+              Critically, in March 2026, Deputy President Hatcher flagged a new and acute threat:
+              AI-generated claims with no contemporaneous evidence base — which existing employer
+              systems cannot detect or refute.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-8">
+            <div className="lg:col-span-3 bg-white/[0.03] border border-white/10 rounded-2xl p-6">
+              <p className="text-white/50 text-xs font-semibold uppercase tracking-wider mb-5">FWC Psychological Injury Claims — Australia</p>
+              <ResponsiveContainer width="100%" height={260}>
+                <LineChart data={fwcData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                  <XAxis dataKey="year" tick={{ fill: "rgba(255,255,255,0.4)", fontSize: 11 }} tickLine={false} axisLine={false} />
+                  <YAxis tick={{ fill: "rgba(255,255,255,0.4)", fontSize: 11 }} tickLine={false} axisLine={false} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
                   <Tooltip
-                    contentStyle={{ background: "#0C0F18", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8 }}
-                    labelStyle={{ color: "rgba(255,255,255,0.5)" }}
-                    itemStyle={{ color: "white" }}
-                    formatter={(value) => [`${value}%`, ""]}
+                    contentStyle={{ background: "#0d1a30", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 10, color: "#fff" }}
+                    formatter={(v: number) => [v.toLocaleString(), "Claims lodged"]}
+                    labelStyle={{ color: "rgba(255,255,255,0.7)" }}
                   />
-                  {industryData.mechanisms.map((m) => (
-                    <Bar key={m.name} dataKey={m.name} stackId="a" fill={m.color} radius={m === industryData.mechanisms[industryData.mechanisms.length - 1] ? [4, 4, 0, 0] : [0, 0, 0, 0]} />
-                  ))}
-                </BarChart>
+                  <Line
+                    type="monotone"
+                    dataKey="claims"
+                    stroke="#f59e0b"
+                    strokeWidth={2.5}
+                    dot={{ fill: "#f59e0b", r: 3 }}
+                    activeDot={{ r: 6 }}
+                  />
+                </LineChart>
               </ResponsiveContainer>
-              <div className="flex flex-col gap-1.5 mt-3">
-                {industryData.mechanisms.map((m) => (
-                  <div key={m.name} className="flex items-center gap-2">
-                    <div className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ backgroundColor: m.color }} />
-                    <span className="text-xs text-white/50">{m.name}</span>
-                    <span className="text-xs text-white/30 ml-auto">{m.value}%</span>
-                  </div>
-                ))}
-              </div>
+              <p className="text-white/25 text-[10px] mt-3">* 2026 projected. Source: Fair Work Commission Annual Reports 2018–2025.</p>
             </div>
 
-            {/* Regulatory Hotspot */}
-            <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 flex flex-col" data-testid="card-atlas-regulatory">
-              <p className="text-xs uppercase tracking-widest text-white/35 mb-4">Regulatory Hotspot</p>
-              <p className="text-sm text-white/75 leading-relaxed mb-4">{industryData.regulatoryHotspot}</p>
-              <div
-                className={`text-xs font-semibold uppercase tracking-wide px-3 py-1.5 rounded-full w-fit ${
-                  industryData.trajectory === "rising"
-                    ? "bg-red-500/15 text-red-400"
-                    : industryData.trajectory === "stable"
-                    ? "bg-amber-500/15 text-amber-400"
-                    : "bg-emerald-500/15 text-emerald-400"
-                }`}
+            <div className="lg:col-span-2 flex flex-col gap-5">
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.55 }}
+                className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-6 flex-1"
               >
-                Trajectory: {industryData.trajectory}
-              </div>
-              <div
-                className="mt-auto pt-4 border-t border-white/8 mt-6"
-                style={{ borderLeftColor: ACCENT_BLUE, borderLeftWidth: 3, paddingLeft: 12 }}
+                <p className="text-amber-300 text-[48px] font-extrabold leading-none tracking-tight mb-1">+202%</p>
+                <p className="text-white text-sm font-bold mb-1">Claims growth since 2018</p>
+                <p className="text-white/45 text-[12px] leading-relaxed">Fastest-growing liability class in Australian employment law — now outpacing all physical injury categories combined.</p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.55, delay: 0.1 }}
+                className="bg-rose-500/10 border border-rose-500/30 rounded-2xl p-6"
               >
-                <p className="text-sm text-white/60 leading-relaxed italic">{industryData.implication}</p>
+                <p className="text-rose-300 text-xs font-bold uppercase tracking-widest mb-2">New in 2026</p>
+                <p className="text-white text-sm font-semibold leading-snug">AI-assisted claims lack contemporaneous evidence — making employer defence nearly impossible under current documentation standards.</p>
+                <a href="https://www.fwc.gov.au" target="_blank" rel="noopener noreferrer" className="text-rose-400 text-xs underline mt-2 block">Fair Work Commission, Mar 2026 ↗</a>
+              </motion.div>
+            </div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55 }}
+            className="bg-gradient-to-r from-amber-900/30 to-amber-800/10 border border-amber-500/25 rounded-2xl p-7"
+          >
+            <p className="text-amber-300 text-xs font-bold uppercase tracking-widest mb-3">Why existing platforms cannot help</p>
+            <p className="text-white/75 text-base leading-[1.75]">
+              Every major employee engagement platform — Gallup, Culture Amp, Peakon, Workday — is
+              built on <strong className="text-white">anonymous data</strong>. Anonymity was designed
+              to encourage honesty. It has instead created the single biggest vulnerability in modern
+              employer defence: <strong className="text-white">no contemporaneous, attributed record
+              of employer action</strong>. When a claim is lodged, the employer has aggregated trends
+              — but nothing that speaks to an individual's experience or the specific interventions taken.
+              Everperform is the only platform that creates a real-time, attributed evidence chain
+              from signal to action — at the individual and team level.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── SIGNAL · ACTION · TRUST FRAMEWORK ─────────────────── */}
+      <section id="framework" className="px-6 md:px-16 py-24 border-t border-white/[0.06]"
+        style={{ background: "#050a14" }}
+      >
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="mb-14"
+          >
+            <p className="text-blue-400 text-xs font-bold tracking-[0.18em] uppercase mb-3">The Everperform Architecture</p>
+            <h2 className="text-white font-extrabold text-4xl md:text-5xl leading-[1.1] tracking-tight mb-4">
+              Signal. Action. Trust.<br />
+              <span className="text-white/45">From every level of the organisation.</span>
+            </h2>
+            <p className="text-white/55 text-base leading-[1.8] max-w-2xl">
+              Unlike anonymous platforms that aggregate data into meaningless trends, Everperform
+              creates a living, attributed evidence trail across the full organisational hierarchy —
+              enabling proactive risk mitigation and defensible documentation at every level.
+            </p>
+          </motion.div>
+
+          {/* Org hierarchy visualisation */}
+          <div className="mb-14">
+            <div className="flex flex-col items-center gap-0">
+              {[
+                {
+                  level: "Board & Executive",
+                  color: "bg-blue-600",
+                  border: "border-blue-500/50",
+                  glow: "rgba(59,130,246,0.15)",
+                  signal: "Strategic risk posture, compliance exposure, EP Score trend",
+                  action: "Governance decisions, policy reform, resource allocation",
+                  w: "max-w-xl",
+                },
+                {
+                  level: "Senior Leaders",
+                  color: "bg-violet-600",
+                  border: "border-violet-500/50",
+                  glow: "rgba(139,92,246,0.15)",
+                  signal: "Division wellbeing trends, psychosocial hazard clusters",
+                  action: "Targeted coaching deployment, systemic remediation plans",
+                  w: "max-w-2xl",
+                },
+                {
+                  level: "People Managers",
+                  color: "bg-emerald-600",
+                  border: "border-emerald-500/50",
+                  glow: "rgba(16,185,129,0.15)",
+                  signal: "Team-level connection signals, individual risk flags",
+                  action: "Proactive 1:1 conversations, documented support actions",
+                  w: "max-w-3xl",
+                },
+                {
+                  level: "Individual Contributors",
+                  color: "bg-sky-500",
+                  border: "border-sky-500/50",
+                  glow: "rgba(14,165,233,0.15)",
+                  signal: "Personal wellbeing, engagement, psychosocial safety",
+                  action: "Guided self-reporting, acknowledgement loop, trust signal",
+                  w: "max-w-full",
+                },
+              ].map((row, i) => (
+                <motion.div
+                  key={row.level}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.12 }}
+                  className={`w-full ${row.w}`}
+                >
+                  {i > 0 && (
+                    <div className="flex justify-center">
+                      <div className="w-px h-6 bg-white/15" />
+                    </div>
+                  )}
+                  <div
+                    className={`border ${row.border} rounded-xl p-5`}
+                    style={{ background: row.glow }}
+                  >
+                    <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-6">
+                      <div className={`${row.color} text-white text-xs font-bold px-3 py-1.5 rounded-full whitespace-nowrap self-start md:self-auto`}>
+                        {row.level}
+                      </div>
+                      <div className="flex flex-col md:flex-row gap-4 flex-1">
+                        <div className="flex-1">
+                          <p className="text-[10px] text-white/35 font-bold uppercase tracking-wider mb-1">Signal Received</p>
+                          <p className="text-white/75 text-sm leading-snug">{row.signal}</p>
+                        </div>
+                        <div className="w-px bg-white/10 hidden md:block" />
+                        <div className="flex-1">
+                          <p className="text-[10px] text-white/35 font-bold uppercase tracking-wider mb-1">Action Recorded</p>
+                          <p className="text-white/75 text-sm leading-snug">{row.action}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+              <div className="flex justify-center mt-0">
+                <div className="w-px h-6 bg-white/15" />
               </div>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.5 }}
+                className="bg-gradient-to-r from-blue-600/30 to-violet-600/20 border border-blue-400/40 rounded-xl px-8 py-4 text-center"
+              >
+                <p className="text-blue-200 text-sm font-bold tracking-wide">
+                  ✓ TRUST — A complete, attributed, defensible record of organisational care
+                </p>
+              </motion.div>
+            </div>
+          </div>
+
+          {/* Comparison table */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="overflow-hidden rounded-2xl border border-white/10"
+          >
+            <table className="w-full text-sm">
+              <thead>
+                <tr style={{ background: "#0d1a2e" }}>
+                  <th className="text-left py-4 px-6 text-white/40 text-xs font-bold uppercase tracking-wider border-b border-white/10">Capability</th>
+                  <th className="text-center py-4 px-4 text-white/40 text-xs font-bold uppercase tracking-wider border-b border-white/10">Anonymous Platforms</th>
+                  <th className="text-center py-4 px-4 text-blue-300 text-xs font-bold uppercase tracking-wider border-b border-white/10 bg-blue-500/10">Everperform</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ["Individual-level risk signals", false, true],
+                  ["Attributed action records", false, true],
+                  ["Psychosocial hazard mapping (17 categories)", false, true],
+                  ["Defensible evidence for WHS/FWC claims", false, true],
+                  ["Real-time manager coaching prompts", false, true],
+                  ["M&A people risk diagnostic", false, true],
+                  ["AI-signal detection & anomaly flags", false, true],
+                  ["Anonymous trend aggregation only", true, false],
+                ].map(([cap, anon, ep], i) => (
+                  <tr key={i} style={{ background: i % 2 === 0 ? "rgba(255,255,255,0.02)" : "transparent" }}>
+                    <td className="py-3.5 px-6 text-white/70 border-b border-white/[0.06]">{cap as string}</td>
+                    <td className="py-3.5 px-4 text-center border-b border-white/[0.06]">
+                      {anon ? <span className="text-white/30 text-base">✓</span> : <span className="text-white/15 text-base">—</span>}
+                    </td>
+                    <td className="py-3.5 px-4 text-center border-b border-white/[0.06] bg-blue-500/[0.04]">
+                      {ep ? <span className="text-blue-400 text-base">✓</span> : <span className="text-rose-400/50 text-base">✗</span>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── THE OPPORTUNITY ────────────────────────────────────── */}
+      <section id="opportunity" className="px-6 md:px-16 py-24 border-t border-white/[0.06]"
+        style={{ background: "linear-gradient(180deg, #060c1a 0%, #0a1628 100%)" }}
+      >
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="mb-14"
+          >
+            <p className="text-blue-400 text-xs font-bold tracking-[0.18em] uppercase mb-3">The Marsh × Everperform Opportunity</p>
+            <h2 className="text-white font-extrabold text-4xl md:text-5xl leading-[1.1] tracking-tight mb-4 max-w-3xl">
+              A workforce intelligence strategy embedded in every client relationship.
+            </h2>
+            <p className="text-white/55 text-base leading-[1.8] max-w-2xl">
+              Everperform is the category-defining system of record for people risk. The partnership
+              opportunity for Marsh is to embed this intelligence layer across your book of business —
+              creating a proactive people risk advisory capability that no other broker in the market can match.
+            </p>
+          </motion.div>
+
+          {/* Use case cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-14">
+            {[
+              {
+                num: "01",
+                icon: "🛡️",
+                title: "Claims Defensibility",
+                desc: "Everperform creates the only real-time, attributed documentation chain that can demonstrate a pattern of proactive employer care — the single most important factor in defending psychological injury claims at the FWC.",
+                tag: "Reduces claim success rate",
+                color: "border-blue-500/30 bg-blue-500/[0.06]",
+                tagColor: "bg-blue-500/20 text-blue-300",
+              },
+              {
+                num: "02",
+                icon: "🔬",
+                title: "M&A People Risk Diagnostic",
+                desc: "Before a transaction closes, Everperform can run a deep psychosocial due diligence on the target — surfacing hidden culture risk, leadership disconnection, and latent claims exposure that financial due diligence systematically misses.",
+                tag: "M&A risk mitigation",
+                color: "border-violet-500/30 bg-violet-500/[0.06]",
+                tagColor: "bg-violet-500/20 text-violet-300",
+              },
+              {
+                num: "03",
+                icon: "📊",
+                title: "Underwriting Intelligence",
+                desc: "Everperform's EP Score provides underwriters with a dynamic, real-time psychosocial risk rating for any insured organisation — enabling more accurate pricing and portfolio management for workers' compensation and D&O lines.",
+                tag: "Smarter underwriting",
+                color: "border-emerald-500/30 bg-emerald-500/[0.06]",
+                tagColor: "bg-emerald-500/20 text-emerald-300",
+              },
+              {
+                num: "04",
+                icon: "💡",
+                title: "Proactive Risk Advisory",
+                desc: "Before issues become claims, Everperform detects the early warning signals — declining engagement, rising psychosocial hazard scores, leadership disconnection — and enables Marsh to offer a people risk advisory service that creates stickiness and genuinely reduces client loss ratios.",
+                tag: "Predictive intervention",
+                color: "border-amber-500/30 bg-amber-500/[0.06]",
+                tagColor: "bg-amber-500/20 text-amber-300",
+              },
+            ].map((card, i) => (
+              <motion.div
+                key={card.num}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                whileHover={{ y: -6, scale: 1.01 }}
+                className={`border rounded-2xl p-7 cursor-default ${card.color}`}
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-white/20 text-4xl font-extrabold tracking-tight">{card.num}</span>
+                  <span className="text-2xl">{card.icon}</span>
+                </div>
+                <h3 className="text-white text-lg font-bold mb-3 leading-snug">{card.title}</h3>
+                <p className="text-white/55 text-sm leading-[1.7] mb-4">{card.desc}</p>
+                <span className={`inline-block text-[10px] font-bold tracking-wide px-3 py-1.5 rounded-full ${card.tagColor}`}>{card.tag}</span>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Why now */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="bg-gradient-to-br from-blue-900/30 to-violet-900/20 border border-blue-500/20 rounded-2xl p-9"
+          >
+            <p className="text-blue-300 text-xs font-bold tracking-[0.18em] uppercase mb-5">Why Now</p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+              {[
+                {
+                  n: "1",
+                  title: "Regulatory moment",
+                  body: "The Work Health and Safety (Psychosocial) Regulations are now enforceable across all Australian jurisdictions. Regulators are actively prosecuting. The window for proactive compliance positioning is closing.",
+                },
+                {
+                  n: "2",
+                  title: "Category is being defined now",
+                  body: "People risk intelligence is an emerging category. The broker who embeds Everperform into their advisory model now will define the standard — and own the client relationships — for the next decade.",
+                },
+                {
+                  n: "3",
+                  title: "AI is accelerating the threat",
+                  body: "AI-generated claims and AI-assisted evidence fabrication are already appearing at the FWC. The only defence is a more sophisticated, real-time evidence infrastructure — and Everperform is the only platform built for this.",
+                },
+              ].map((item) => (
+                <div key={item.n} className="flex gap-4">
+                  <div className="w-8 h-8 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5">
+                    {item.n}
+                  </div>
+                  <div>
+                    <p className="text-white font-bold text-sm mb-2">{item.title}</p>
+                    <p className="text-white/50 text-sm leading-[1.7]">{item.body}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* ── SECTION 4: AI-GENERATED CLAIMS CRISIS ── */}
-      <section
-        id="claims-crisis"
-        className="py-20 md:py-28 border-t border-white/8"
-        data-testid="section-marsh-claims-crisis"
+      {/* ── CONTACT ────────────────────────────────────────────── */}
+      <section id="contact" className="px-6 md:px-16 py-24 border-t border-white/[0.06]"
+        style={{ background: "#030710" }}
       >
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.15em] mb-3" style={{ color: AMBER }}>
-            AI-Generated Claims Crisis
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-10" data-testid="text-claims-heading">
-            The FWC caseload inflection<br />driven by AI and inadequate process.
-          </h2>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-            {/* Chart side */}
-            <div>
-              <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6" data-testid="card-fwc-chart">
-                <div className="flex items-end gap-4 mb-6">
-                  <p
-                    className="text-5xl font-bold tabular-nums leading-none"
-                    style={{ color: AMBER }}
-                    data-testid="text-fwc-70-percent"
-                  >
-                    +70%
-                  </p>
-                  <p className="text-sm text-white/40 pb-1.5 leading-snug max-w-[180px]">
-                    FWC caseload growth<br />involving psychosocial harm (6yr)
-                  </p>
-                </div>
-                <ResponsiveContainer width="100%" height={220}>
-                  <LineChart data={FWC_DATA} margin={{ top: 5, right: 10, left: -15, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-                    <XAxis dataKey="year" tick={{ fill: "rgba(255,255,255,0.3)", fontSize: 10 }} />
-                    <YAxis tick={{ fill: "rgba(255,255,255,0.3)", fontSize: 10 }} tickFormatter={(v) => `${(v/1000).toFixed(0)}k`} />
-                    <Tooltip
-                      contentStyle={{ background: "#0A0D14", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8 }}
-                      labelStyle={{ color: "rgba(255,255,255,0.5)", fontSize: 12 }}
-                      formatter={(v) => [`${Number(v).toLocaleString()} applications`, "FWC Caseload"]}
-                    />
-                    <Line
-                      type="monotone"
-                      dataKey="caseload"
-                      stroke={AMBER}
-                      strokeWidth={2.5}
-                      dot={{ fill: AMBER, r: 4, strokeWidth: 0 }}
-                      activeDot={{ r: 6, fill: AMBER }}
-                    />
-                    <ReferenceLine
-                      x="2022–23"
-                      stroke="rgba(255,255,255,0.15)"
-                      strokeDasharray="4 4"
-                      label={{ value: "ChatGPT launch", fill: "rgba(255,255,255,0.3)", fontSize: 10 }}
-                    />
-                  </LineChart>
-                </ResponsiveContainer>
-                <p className="text-xs text-white/25 mt-3">*2024–25 projected. Source: FWC Annual Report 2023–24</p>
-              </div>
-            </div>
-
-            {/* Narrative side */}
-            <div className="flex flex-col gap-6">
-              <p className="text-white/70 text-base leading-relaxed">
-                Australia&apos;s Fair Work Commission is processing a record volume of general
-                protections and unfair dismissal applications — and a growing share involve
-                allegations of AI-generated communications, inadequate hazard identification,
-                and the absence of documented duty-of-care evidence.
-              </p>
-
-              {/* Justice Hatcher pull-quote */}
-              <blockquote
-                className="border-l-4 pl-5 py-3"
-                style={{ borderColor: AMBER }}
-                data-testid="blockquote-hatcher"
-              >
-                <p className="text-white/80 text-base md:text-lg leading-relaxed italic">
-                  &ldquo;The absence of documented risk identification processes is increasingly
-                  the determinative factor in contested general protections matters.&rdquo;
-                </p>
-                <cite className="block mt-3 text-xs text-white/35 not-italic">
-                  Justice Iain Hatcher, President, Fair Work Commission — referenced in FWC commentary 2024
-                </cite>
-              </blockquote>
-
-              {/* Amber callout */}
-              <div
-                className="border-l-4 rounded-r-lg p-5"
-                style={{ borderColor: AMBER, backgroundColor: `${AMBER}15` }}
-                data-testid="callout-ai-claims"
-              >
-                <p className="text-sm font-semibold mb-1.5" style={{ color: AMBER }}>
-                  The AI-generated HR communications risk
-                </p>
-                <p className="text-white/65 text-sm leading-relaxed">
-                  The Pennisi and Riley decisions (FWC, 2023–24) established that automated
-                  or AI-generated performance communications without documented individual
-                  risk assessment are materially weaker in contested matters. Employers who
-                  cannot demonstrate they identified psychosocial risk at the individual level
-                  face significantly elevated exposure.
-                </p>
-              </div>
-
-              <p className="text-white/65 text-sm leading-relaxed">
-                Everperform provides the structured, named, timestamped evidence layer that
-                transforms an employer&apos;s position from reactive to defensible — before
-                a claim is ever lodged.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 5: EVERPERFORM ARCHITECTURE ── */}
-      <section
-        id="architecture"
-        className="py-20 md:py-28 border-t border-white/8 bg-[#0C0F18]"
-        data-testid="section-marsh-architecture"
-        ref={archRef}
-      >
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.15em] mb-3" style={{ color: ACCENT_BLUE }}>
-            Everperform Architecture
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-3" data-testid="text-arch-heading">
-            Signal. Action. Trust.
-          </h2>
-          <p className="text-white/50 max-w-[580px] mb-12 leading-relaxed">
-            Three interconnected layers that convert raw workforce data into legal defensibility
-            and insurance-grade risk evidence.
-          </p>
-
-          {/* Three panels */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-0 mb-3">
-            {ARCH_PANELS.map((panel, i) => (
-              <motion.div
-                key={panel.heading}
-                initial={{ opacity: 0, y: 24 }}
-                animate={archInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: i * 0.15, ease: "easeOut" }}
-                className={`p-8 border border-white/10 ${i === 1 ? "md:border-x-0" : ""} ${i < 2 ? "md:border-r-0" : ""} rounded-none ${i === 0 ? "rounded-l-2xl" : ""} ${i === 2 ? "rounded-r-2xl" : ""} bg-white/[0.025]`}
-                data-testid={`card-arch-${panel.heading.toLowerCase()}`}
-              >
-                <p className="text-4xl font-bold mb-4" style={{ color: panel.accent }}>
-                  {panel.heading}
-                </p>
-                <p className="text-white/85 font-medium mb-3 text-base">{panel.definition}</p>
-                <p className="text-white/45 text-sm leading-relaxed mb-4">{panel.mechanism}</p>
-                <div className="pt-4 border-t border-white/8">
-                  <p className="text-xs uppercase tracking-widest text-white/25 mb-1.5">Output</p>
-                  <p className="text-sm text-white/60">{panel.output}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Animated connecting line */}
-          <AnimatedSVGLine triggered={archInView} />
-
-          {/* Comparison table */}
-          <div className="mt-12">
-            <p className="text-sm font-semibold text-white/40 uppercase tracking-widest mb-6">
-              Anonymous engagement model vs Everperform model
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-14"
+          >
+            <p className="text-blue-400 text-xs font-bold tracking-[0.18em] uppercase mb-3">Start the Conversation</p>
+            <h2 className="text-white font-extrabold text-4xl md:text-5xl leading-[1.1] tracking-tight mb-4">
+              This is the right moment.<br />
+              <span className="text-white/40">Let's build it together.</span>
+            </h2>
+            <p className="text-white/50 text-base leading-[1.8] max-w-xl mx-auto">
+              Wade and Matt are presenting this directly. We'd like to understand how Everperform fits
+              within your people risk strategy — and show you the platform in action.
             </p>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm" data-testid="table-arch-comparison">
-                <thead>
-                  <tr className="border-b border-white/10">
-                    <th className="text-left py-3 pr-6 text-white/35 font-medium w-1/4">Dimension</th>
-                    <th className="text-left py-3 pr-6 text-white/35 font-medium w-[37.5%]">
-                      <span className="inline-flex items-center gap-1.5">
-                        <X className="h-3.5 w-3.5 text-red-400" /> Anonymous / Generic Model
-                      </span>
-                    </th>
-                    <th className="text-left py-3 text-white/35 font-medium w-[37.5%]">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Check className="h-3.5 w-3.5 text-emerald-400" /> Everperform Model
-                      </span>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {COMPARISON_ROWS.map((row, i) => (
-                    <tr key={row.dimension} className={`border-b border-white/8 ${i % 2 === 0 ? "bg-white/[0.015]" : ""}`}>
-                      <td className="py-3.5 pr-6 font-medium text-white/70">{row.dimension}</td>
-                      <td className="py-3.5 pr-6 text-white/40 leading-snug">{row.anonymous}</td>
-                      <td className="py-3.5 text-white/75 leading-snug">{row.everperform}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
+          </motion.div>
 
-      {/* ── SECTION 6: USE CASES FOR MARSH ── */}
-      <section
-        id="use-cases"
-        className="py-20 md:py-28 border-t border-white/8"
-        data-testid="section-marsh-use-cases"
-      >
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.15em] mb-3" style={{ color: ACCENT_BLUE }}>
-            Use Cases for Marsh
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-3" data-testid="text-usecases-heading">
-            Where Everperform creates value across the Marsh practice.
-          </h2>
-          <p className="text-white/50 max-w-[620px] mb-12 leading-relaxed">
-            Four distinct value pathways — from claims defensibility through to M&amp;A diligence
-            and underwriting signal generation.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {USE_CASES.map((uc, i) => (
-              <motion.div
-                key={uc.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-10%" }}
-                transition={{ duration: 0.45, delay: (i % 2) * 0.1, ease: "easeOut" }}
-                className="bg-white/[0.03] border border-white/10 rounded-2xl p-7 flex flex-col gap-5"
-                data-testid={`card-usecase-${uc.title.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z-]/g, "")}`}
-              >
-                <div>
-                  <div
-                    className="inline-block text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-4"
-                    style={{ backgroundColor: `${uc.accent}20`, color: uc.accent }}
-                  >
-                    {uc.title}
-                  </div>
-                  <p className="text-white/55 text-sm italic leading-relaxed">{uc.question}</p>
-                </div>
-                <p className="text-white/75 text-sm leading-relaxed">{uc.mechanism}</p>
-                <div
-                  className="border-l-4 pl-4 py-1"
-                  style={{ borderColor: uc.outcomeColor }}
-                >
-                  <p className="text-xs uppercase tracking-widest mb-1" style={{ color: uc.outcomeColor }}>Outcome</p>
-                  <p className="text-white/70 text-sm leading-relaxed">{uc.outcome}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 7: THE OPPORTUNITY ── */}
-      <section
-        id="opportunity"
-        className="py-20 md:py-28 border-t border-white/8 bg-[#0C0F18]"
-        data-testid="section-marsh-opportunity"
-      >
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12 max-w-[900px]">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.15em] mb-3" style={{ color: ACCENT_BLUE }}>
-            The Opportunity
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-6" data-testid="text-opportunity-heading">
-            A structured partnership with compounding advisory value.
-          </h2>
-
-          <p className="text-white/65 text-base md:text-lg leading-relaxed mb-10 max-w-[760px]">
-            Everperform is not a bolt-on wellness tool — it is a workforce intelligence infrastructure
-            layer that generates quantifiable, insurance-relevant signal data at the individual and
-            organisational level. For Marsh, the partnership unlocks three distinct value pathways
-            that compound across the advisory cycle.
-          </p>
-
-          <div className="flex flex-col gap-5 mb-12">
-            {[
-              {
-                n: "01",
-                title: "Underwriting intelligence that doesn&apos;t exist elsewhere",
-                body: "Everperform's longitudinal psychosocial hazard data creates a forward-looking risk score that no other data source provides — enabling Marsh underwriting teams to price workers' comp and management liability with structural differentiation.",
-              },
-              {
-                n: "02",
-                title: "M&A and advisory diligence across the deal lifecycle",
-                body: "Pre-transaction psychosocial assessments surface hidden workforce risk in acquisition targets — informing deal pricing, representations and warranties positions, and post-merger integration planning. A capability no competing broker currently offers with this rigour.",
-              },
-              {
-                n: "03",
-                title: "Client retention through annuity intelligence services",
-                body: "Marsh advisors who deploy Everperform as a client intelligence service create ongoing engagement value between renewals — quarterly risk reviews, benchmark comparisons, and documented control trajectories that deepen client dependency and advisory billing.",
-              },
-            ].map((item) => (
-              <div
-                key={item.n}
-                className="flex items-start gap-6 p-7 border border-white/10 rounded-2xl bg-white/[0.025]"
-                data-testid={`card-opportunity-${item.n}`}
-              >
-                <p className="text-2xl font-bold shrink-0" style={{ color: ACCENT_BLUE }}>{item.n}</p>
-                <div>
-                  <p className="font-semibold text-white mb-2" dangerouslySetInnerHTML={{ __html: item.title }} />
-                  <p className="text-white/55 text-sm leading-relaxed">{item.body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Why now */}
-          <div className="border-t border-white/10 pt-10">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.15em] mb-4" style={{ color: AMBER }}>
-              Why Now
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+            {/* Presenter cards */}
+            <div className="flex flex-col gap-5">
               {[
                 {
-                  heading: "Regulatory window is open",
-                  body: "Safe Work Australia's psychosocial hazard codes are now law in all jurisdictions. Employers are scrambling for compliant assessment tools — Marsh can be the delivery channel.",
+                  name: "Wade Keenan",
+                  title: "Founder, Co-CEO (Product)",
+                  img: WADE_IMG,
+                  email: contact.wadeEmail,
+                  mobile: contact.wadeMobile,
+                  linkedin: contact.wadeLinkedin,
                 },
                 {
-                  heading: "FWC precedent is accumulating",
-                  body: "The Pennisi, Riley, and related decisions are creating a body of precedent that will accelerate demand for named individual risk evidence. Early-mover brokers capture the advisory mandate.",
+                  name: "Matt Von der Muhll",
+                  title: "Co-CEO (Commercial & Operations)",
+                  img: MATT_IMG,
+                  email: contact.mattEmail,
+                  mobile: contact.mattMobile,
+                  linkedin: contact.mattLinkedin,
                 },
-                {
-                  heading: "AI communications risk is unpriced",
-                  body: "No insurer has yet built a product that systematically captures AI communications exposure. The underwriting signal Everperform generates may define the first structured pricing approach.",
-                },
-              ].map((item) => (
-                <div key={item.heading} data-testid={`card-why-now-${item.heading.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z-]/g, "")}`}>
-                  <p className="font-semibold text-white mb-2">{item.heading}</p>
-                  <p className="text-white/50 text-sm leading-relaxed">{item.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <p className="text-white/70 text-base md:text-lg mt-12 leading-relaxed max-w-[720px]">
-            The firms that move earliest on psychosocial risk intelligence will define the
-            advisory standard for the next decade. Everperform is ready to build that capability
-            alongside Marsh.
-          </p>
-        </div>
-      </section>
-
-      {/* ── SECTION 8: CONTACT ── */}
-      <section
-        id="contact"
-        className="py-20 md:py-28 border-t border-white/8"
-        data-testid="section-marsh-contact"
-      >
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.15em] mb-3" style={{ color: ACCENT_BLUE }}>
-            Contact
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-3" data-testid="text-contact-heading">
-            Let&apos;s talk through the opportunity.
-          </h2>
-          <p className="text-white/50 max-w-[560px] mb-12 leading-relaxed">
-            Reach out directly, or request a briefing call below — we&apos;ll arrange a session
-            at a time that suits JPW and the team.
-          </p>
-
-          {/* Presenter cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-            {/* Wade */}
-            <div
-              className="bg-white/[0.03] border border-white/10 rounded-2xl p-7"
-              data-testid="card-presenter-wade"
-            >
-              <p className="font-semibold text-white text-lg mb-0.5">Wade Keenan</p>
-              <p className="text-white/40 text-sm mb-5">Chief Executive Officer, Everperform</p>
-              <div className="flex flex-col gap-3">
-                {wadeEmail && (
-                  <a
-                    href={`mailto:${wadeEmail}`}
-                    className="flex items-center gap-2.5 text-sm text-white/60 hover:text-white transition-colors"
-                    data-testid="link-wade-email"
-                  >
-                    <Mail className="h-4 w-4 shrink-0" style={{ color: ACCENT_BLUE }} />
-                    {wadeEmail}
-                  </a>
-                )}
-                {wadeMobile && (
-                  <a
-                    href={`tel:${wadeMobile}`}
-                    className="flex items-center gap-2.5 text-sm text-white/60 hover:text-white transition-colors"
-                    data-testid="link-wade-mobile"
-                  >
-                    <Phone className="h-4 w-4 shrink-0" style={{ color: ACCENT_BLUE }} />
-                    {wadeMobile}
-                  </a>
-                )}
-                {wadeLinkedin && (
-                  <a
-                    href={wadeLinkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2.5 text-sm text-white/60 hover:text-white transition-colors"
-                    data-testid="link-wade-linkedin"
-                  >
-                    <Linkedin className="h-4 w-4 shrink-0" style={{ color: ACCENT_BLUE }} />
-                    LinkedIn Profile
-                  </a>
-                )}
-                {!wadeMobile && !wadeLinkedin && (
-                  <p className="text-xs text-white/25 italic">Additional contact details available on request.</p>
-                )}
-              </div>
-            </div>
-
-            {/* Matt */}
-            <div
-              className="bg-white/[0.03] border border-white/10 rounded-2xl p-7"
-              data-testid="card-presenter-matt"
-            >
-              <p className="font-semibold text-white text-lg mb-0.5">Matt Von der Muhll</p>
-              <p className="text-white/40 text-sm mb-5">Head of Partnerships, Everperform</p>
-              <div className="flex flex-col gap-3">
-                {mattEmail && (
-                  <a
-                    href={`mailto:${mattEmail}`}
-                    className="flex items-center gap-2.5 text-sm text-white/60 hover:text-white transition-colors"
-                    data-testid="link-matt-email"
-                  >
-                    <Mail className="h-4 w-4 shrink-0" style={{ color: ACCENT_BLUE }} />
-                    {mattEmail}
-                  </a>
-                )}
-                {mattMobile && (
-                  <a
-                    href={`tel:${mattMobile}`}
-                    className="flex items-center gap-2.5 text-sm text-white/60 hover:text-white transition-colors"
-                    data-testid="link-matt-mobile"
-                  >
-                    <Phone className="h-4 w-4 shrink-0" style={{ color: ACCENT_BLUE }} />
-                    {mattMobile}
-                  </a>
-                )}
-                {mattLinkedin && (
-                  <a
-                    href={mattLinkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2.5 text-sm text-white/60 hover:text-white transition-colors"
-                    data-testid="link-matt-linkedin"
-                  >
-                    <Linkedin className="h-4 w-4 shrink-0" style={{ color: ACCENT_BLUE }} />
-                    LinkedIn Profile
-                  </a>
-                )}
-                {!mattMobile && !mattLinkedin && (
-                  <p className="text-xs text-white/25 italic">Additional contact details available on request.</p>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Lead capture form */}
-          <div className="max-w-[520px]">
-            {formSubmitted ? (
-              <div
-                className="flex items-start gap-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-7"
-                data-testid="div-form-success"
-              >
-                <CheckCircle2 className="h-5 w-5 mt-0.5 shrink-0" style={{ color: EMERALD }} />
-                <div>
-                  <p className="font-semibold text-white mb-1">Request received — thank you.</p>
-                  <p className="text-white/55 text-sm leading-relaxed">
-                    We&apos;ll be in touch within one business day to arrange a briefing call
-                    at a time that suits you.
-                  </p>
-                </div>
-              </div>
-            ) : (
-              <form
-                onSubmit={handleSubmit}
-                className="bg-white/[0.03] border border-white/10 rounded-2xl p-7"
-                data-testid="form-marsh-contact"
-              >
-                <p className="font-semibold text-white mb-1">Request a briefing call</p>
-                <p className="text-white/40 text-sm mb-6">
-                  We&apos;ll arrange a session for JPW, Damien, and the Everperform team.
-                </p>
-
-                {/* Honeypot */}
-                <div className="absolute -left-[9999px] -top-[9999px]" aria-hidden="true">
-                  <input
-                    type="text"
-                    name="honeypot"
-                    value={formData.honeypot}
-                    onChange={(e) => setFormData((prev) => ({ ...prev, honeypot: e.target.value }))}
-                    tabIndex={-1}
-                    autoComplete="off"
+              ].map((person) => (
+                <motion.div
+                  key={person.name}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.55 }}
+                  whileHover={{ scale: 1.01 }}
+                  className="flex items-center gap-5 bg-white/[0.04] border border-white/10 rounded-2xl p-6"
+                >
+                  <img
+                    src={person.img}
+                    alt={person.name}
+                    className="w-20 h-20 rounded-xl object-cover shrink-0 border border-white/10"
                   />
-                </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-white font-bold text-base mb-0.5">{person.name}</p>
+                    <p className="text-white/45 text-xs mb-3">{person.title} · Everperform</p>
+                    <div className="flex flex-wrap gap-2">
+                      {person.email && (
+                        <a href={`mailto:${person.email}`} className="flex items-center gap-1.5 text-blue-300 hover:text-blue-200 text-xs font-medium no-underline transition-colors">
+                          <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                          {person.email}
+                        </a>
+                      )}
+                      {person.mobile && (
+                        <a href={`tel:${person.mobile}`} className="flex items-center gap-1.5 text-white/50 hover:text-white/80 text-xs font-medium no-underline transition-colors">
+                          <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                          {person.mobile}
+                        </a>
+                      )}
+                      {person.linkedin && (
+                        <a href={person.linkedin.startsWith("http") ? person.linkedin : `https://linkedin.com/in/${person.linkedin}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-blue-400 hover:text-blue-300 text-xs font-medium no-underline transition-colors">
+                          <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
+                          LinkedIn
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
 
-                <div className="flex flex-col gap-4">
-                  <div>
-                    <Label htmlFor="fullName" className="text-white/60 text-xs mb-1.5 block">
-                      Full name
-                    </Label>
-                    <Input
-                      id="fullName"
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="bg-blue-500/10 border border-blue-500/25 rounded-xl p-5"
+              >
+                <p className="text-blue-300 text-xs font-bold uppercase tracking-widest mb-2">What happens next</p>
+                <ol className="space-y-2 text-white/60 text-sm">
+                  <li className="flex gap-2"><span className="text-blue-400 font-bold shrink-0">1.</span> 30-minute discovery call to understand your people risk advisory strategy</li>
+                  <li className="flex gap-2"><span className="text-blue-400 font-bold shrink-0">2.</span> Live Everperform platform demonstration with a relevant client scenario</li>
+                  <li className="flex gap-2"><span className="text-blue-400 font-bold shrink-0">3.</span> Scoped partnership proposal with commercial framework</li>
+                </ol>
+              </motion.div>
+            </div>
+
+            {/* Form */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="bg-white/[0.04] border border-white/10 rounded-2xl p-8"
+            >
+              {formState === "done" ? (
+                <div className="text-center py-10">
+                  <div className="w-14 h-14 rounded-full bg-blue-500/20 border border-blue-400/40 flex items-center justify-center mx-auto mb-4">
+                    <svg className="w-7 h-7 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  </div>
+                  <p className="text-white font-bold text-lg mb-2">Message received.</p>
+                  <p className="text-white/45 text-sm">Wade or Matt will be in touch within one business day.</p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                  <p className="text-white font-bold text-lg mb-1">Request a briefing</p>
+                  <p className="text-white/40 text-sm mb-2">No commitment. We'll respond within one business day.</p>
+
+                  <input type="text" style={{ display: "none" }} value={formData.hp} onChange={(e) => setFormData({ ...formData, hp: e.target.value })} tabIndex={-1} autoComplete="off" />
+
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-white/50 text-xs font-semibold tracking-wide">Your name <span className="text-rose-400">*</span></label>
+                    <input
                       type="text"
                       required
-                      value={formData.fullName}
-                      onChange={(e) => setFormData((prev) => ({ ...prev, fullName: e.target.value }))}
-                      placeholder="John Paul Whitbread"
-                      className="bg-white/5 border-white/15 text-white placeholder:text-white/25 focus:border-[#0F62FE]"
-                      data-testid="input-marsh-fullname"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="e.g. John Paul Whitbread"
+                      className="bg-white/[0.06] border border-white/15 rounded-xl px-4 py-3 text-white text-sm placeholder:text-white/25 outline-none focus:border-blue-400/60 focus:ring-2 focus:ring-blue-400/10 transition-all"
+                      data-testid="input-contact-name"
                     />
                   </div>
-                  <div>
-                    <Label htmlFor="workEmail" className="text-white/60 text-xs mb-1.5 block">
-                      Work email
-                    </Label>
-                    <Input
-                      id="workEmail"
+
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-white/50 text-xs font-semibold tracking-wide">Work email <span className="text-rose-400">*</span></label>
+                    <input
                       type="email"
                       required
                       value={formData.email}
-                      onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
-                      placeholder="jpw@marsh.com"
-                      className="bg-white/5 border-white/15 text-white placeholder:text-white/25 focus:border-[#0F62FE]"
-                      data-testid="input-marsh-email"
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="you@marsh.com"
+                      className="bg-white/[0.06] border border-white/15 rounded-xl px-4 py-3 text-white text-sm placeholder:text-white/25 outline-none focus:border-blue-400/60 focus:ring-2 focus:ring-blue-400/10 transition-all"
+                      data-testid="input-contact-email"
                     />
                   </div>
 
-                  {formError && (
-                    <p className="text-red-400 text-sm" data-testid="text-form-error">{formError}</p>
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-white/50 text-xs font-semibold tracking-wide">Message (optional)</label>
+                    <textarea
+                      rows={4}
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      placeholder="Tell us about your people risk priorities…"
+                      className="bg-white/[0.06] border border-white/15 rounded-xl px-4 py-3 text-white text-sm placeholder:text-white/25 outline-none focus:border-blue-400/60 focus:ring-2 focus:ring-blue-400/10 transition-all resize-none"
+                      data-testid="textarea-contact-message"
+                    />
+                  </div>
+
+                  {formState === "error" && (
+                    <p className="text-rose-400 text-sm">Something went wrong — please email Wade directly.</p>
                   )}
 
-                  <Button
+                  <motion.button
                     type="submit"
-                    disabled={formLoading}
-                    className="w-full gap-2"
-                    style={{ backgroundColor: ACCENT_BLUE }}
-                    data-testid="button-marsh-submit"
+                    disabled={!formData.name || !formData.email || formState === "sending"}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="mt-2 bg-blue-500 hover:bg-blue-400 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-sm px-6 py-3.5 rounded-full transition-colors"
+                    data-testid="button-contact-submit"
                   >
-                    {formLoading ? "Sending…" : "Request a briefing call"}
-                    {!formLoading && <ArrowRight className="h-4 w-4" />}
-                  </Button>
-
-                  <p className="text-xs text-white/25 leading-relaxed">
-                    Your details are used only to schedule this briefing and are handled in
-                    accordance with Everperform&apos;s privacy policy. No third-party
-                    marketing will be sent.
-                  </p>
-                </div>
-              </form>
-            )}
+                    {formState === "sending" ? "Sending…" : "Request a Briefing →"}
+                  </motion.button>
+                </form>
+              )}
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-white/8 py-8" data-testid="footer-marsh">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <img src={epLogoPath} alt="Everperform" className="h-5 w-auto opacity-50" />
-            <span className="text-xs text-white/20">×</span>
-            <img src={marshLogoNewPath} alt="Marsh" className="h-5 w-auto opacity-30 brightness-0 invert" />
-          </div>
-          <p className="text-xs text-white/20 text-center">
-            This page is confidential and intended for Marsh Pacific leadership only.
-            Not indexed by search engines.
-          </p>
+      {/* ── FOOTER ─────────────────────────────────────────────── */}
+      <footer className="border-t border-white/[0.06] px-6 md:px-16 py-7 flex flex-col md:flex-row items-center justify-between gap-3"
+        style={{ background: "#020509" }}
+      >
+        <div className="flex items-center gap-4">
+          <img src={MARSH_M} alt="Marsh" className="h-5 object-contain brightness-[2] invert opacity-60" />
+          <img src={MARSH_LOGO} alt="Marsh" className="h-4 object-contain brightness-[2] invert opacity-40 hidden sm:block" />
+          <div className="w-px h-4 bg-white/15" />
+          <img src={EP_LOGO} alt="Everperform" className="h-5 w-5 opacity-60" />
+          <span className="text-white/30 text-xs font-semibold tracking-wide">Everperform</span>
         </div>
+        <span className="text-white/20 text-[11px]">
+          © 2026 Everperform. Strictly confidential — for Marsh Pacific leadership only.
+        </span>
       </footer>
     </div>
   );
