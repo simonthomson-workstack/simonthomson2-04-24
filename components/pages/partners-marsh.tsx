@@ -1199,29 +1199,64 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                   body: "Compounds with every cycle. The individual is seen and heard. The organisation earns its licence to operate.",
                   accent: "violet",
                 },
-              ].map((s, idx) => (
-                <motion.div
-                  key={s.word}
-                  data-testid={`sat-${s.word.toLowerCase()}`}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.5, delay: idx * 0.08 }}
-                  className="relative rounded-2xl border border-white/10 bg-white/[0.03] p-7 overflow-hidden"
-                >
-                  <div className="flex items-baseline justify-between mb-4">
-                    <div
-                      className={`text-2xl font-extrabold tracking-tight ${
-                        s.accent === "blue" ? "text-blue-300" : s.accent === "emerald" ? "text-emerald-300" : "text-violet-300"
-                      }`}
-                    >
-                      {s.word}
+              ].map((s, idx) => {
+                const glowRGB =
+                  s.accent === "blue" ? "59,130,246" : s.accent === "emerald" ? "16,185,129" : "139,92,246";
+                // Sequence: each card peaks ~2.4s apart on an ~8s loop (Signal → Action → Trust → rest)
+                const cycle = 8;
+                const peakAt = idx * 2.4;
+                return (
+                  <motion.div
+                    key={s.word}
+                    data-testid={`sat-${s.word.toLowerCase()}`}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-60px" }}
+                    transition={{ duration: 0.5, delay: idx * 0.08 }}
+                    className="relative rounded-2xl border border-white/10 bg-white/[0.03] p-7 overflow-hidden"
+                  >
+                    {/* Sequenced glow halo */}
+                    {!prefersReduced && (
+                      <motion.div
+                        aria-hidden
+                        className="absolute inset-0 rounded-2xl pointer-events-none"
+                        style={{
+                          background: `radial-gradient(ellipse at 30% 20%, rgba(${glowRGB},0.22) 0%, rgba(${glowRGB},0.06) 45%, rgba(${glowRGB},0) 75%)`,
+                          boxShadow: `0 0 0 1px rgba(${glowRGB},0)`,
+                        }}
+                        animate={{
+                          opacity: [0.15, 0.15, 1, 0.15, 0.15],
+                          boxShadow: [
+                            `0 0 0 1px rgba(${glowRGB},0), 0 0 0px rgba(${glowRGB},0)`,
+                            `0 0 0 1px rgba(${glowRGB},0), 0 0 0px rgba(${glowRGB},0)`,
+                            `0 0 0 1px rgba(${glowRGB},0.45), 0 0 38px rgba(${glowRGB},0.35)`,
+                            `0 0 0 1px rgba(${glowRGB},0), 0 0 0px rgba(${glowRGB},0)`,
+                            `0 0 0 1px rgba(${glowRGB},0), 0 0 0px rgba(${glowRGB},0)`,
+                          ],
+                        }}
+                        transition={{
+                          duration: cycle,
+                          times: [0, peakAt / cycle - 0.05, peakAt / cycle, peakAt / cycle + 0.18, 1],
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                          delay: 0.6,
+                        }}
+                      />
+                    )}
+                    <div className="relative flex items-baseline justify-between mb-4">
+                      <div
+                        className={`text-2xl font-extrabold tracking-tight ${
+                          s.accent === "blue" ? "text-blue-300" : s.accent === "emerald" ? "text-emerald-300" : "text-violet-300"
+                        }`}
+                      >
+                        {s.word}
+                      </div>
+                      <div className="text-white/25 text-xs font-mono">{s.num}</div>
                     </div>
-                    <div className="text-white/25 text-xs font-mono">{s.num}</div>
-                  </div>
-                  <p className="text-white/65 text-[13.5px] leading-[1.7]">{s.body}</p>
-                </motion.div>
-              ))}
+                    <p className="relative text-white/65 text-[13.5px] leading-[1.7]">{s.body}</p>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
 
