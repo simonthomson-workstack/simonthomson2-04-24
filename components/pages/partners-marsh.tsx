@@ -531,50 +531,6 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-10">
-            {industryData.map((ind, i) => (
-              <motion.button
-                key={ind.industry}
-                onClick={() => setSelectedIndustry(i)}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.07 }}
-                whileHover={{ scale: 1.03 }}
-                className={`text-left rounded-xl p-5 border transition-all duration-200 ${selectedIndustry === i ? "border-blue-400/60 bg-blue-500/10" : "border-white/10 bg-white/[0.03] hover:border-white/20"}`}
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-white text-sm font-bold">{ind.industry}</span>
-                  <span
-                    className="w-3 h-3 rounded-full shrink-0"
-                    style={{ background: ind.color }}
-                  />
-                </div>
-                <div className="flex items-end gap-4">
-                  <div>
-                    <p className="text-[10px] text-white/40 mb-1">FY24 Cost/1k</p>
-                    <p className="text-2xl font-extrabold" style={{ color: ind.color }}>${ind.current}K</p>
-                  </div>
-                  <div className="text-white/30 text-sm mb-1">→</div>
-                  <div>
-                    <p className="text-[10px] text-white/40 mb-1">FY27 Projected</p>
-                    <p className="text-2xl font-extrabold text-white/80">${ind.projected}K</p>
-                  </div>
-                </div>
-                <div className="mt-3 h-1.5 bg-white/10 rounded-full overflow-hidden">
-                  <motion.div
-                    className="h-full rounded-full"
-                    style={{ background: ind.color, width: `${(ind.current / 89) * 100}%` }}
-                    initial={{ scaleX: 0 }}
-                    whileInView={{ scaleX: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1, delay: 0.2 + i * 0.1, ease: "easeOut" }}
-                  />
-                </div>
-              </motion.button>
-            ))}
-          </div>
-
           {/* ── Trajectory Rails — interactive 3-yr cost-per-1k visualisation ── */}
           {(() => {
             const rawMax = Math.max(...industryData.map((d) => d.projected));
