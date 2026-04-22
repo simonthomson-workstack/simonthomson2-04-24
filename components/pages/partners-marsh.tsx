@@ -558,6 +558,7 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
   const [formError, setFormError] = useState<string | null>(null);
   const [formLoading, setFormLoading] = useState(false);
   const [formData, setFormData] = useState({ fullName: "", email: "", honeypot: "" });
+  const [mounted, setMounted] = useState(false);
 
   const heroRef = useRef<HTMLDivElement>(null);
   const archRef = useRef<HTMLDivElement>(null);
@@ -565,6 +566,10 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
 
   const industryKey = selectedIndustry.replace(/\s+/g, "").toLowerCase();
   const industryData = INDUSTRY_DATA[industryKey] || INDUSTRY_DATA.healthcare;
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const heroEl = heroRef.current;
@@ -1300,7 +1305,7 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                 )}
                 {wadeMobile && (
                   <a
-                    href={`tel:${wadeMobile}`}
+                    href={`tel:${wadeMobile.replace(/\s/g, "")}`}
                     className="flex items-center gap-2.5 text-sm text-white/60 hover:text-white transition-colors"
                     data-testid="link-wade-mobile"
                   >
@@ -1346,7 +1351,7 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                 )}
                 {mattMobile && (
                   <a
-                    href={`tel:${mattMobile}`}
+                    href={`tel:${mattMobile.replace(/\s/g, "")}`}
                     className="flex items-center gap-2.5 text-sm text-white/60 hover:text-white transition-colors"
                     data-testid="link-matt-mobile"
                   >
@@ -1375,7 +1380,7 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
 
           {/* Lead capture form */}
           <div className="max-w-[520px]">
-            {formSubmitted ? (
+            {!mounted ? null : formSubmitted ? (
               <div
                 className="flex items-start gap-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-7"
                 data-testid="div-form-success"
@@ -1394,6 +1399,7 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                 onSubmit={handleSubmit}
                 className="bg-white/[0.03] border border-white/10 rounded-2xl p-7"
                 data-testid="form-marsh-contact"
+                suppressHydrationWarning
               >
                 <p className="font-semibold text-white mb-1">Request a briefing call</p>
                 <p className="text-white/40 text-sm mb-6">
@@ -1470,6 +1476,7 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
           </div>
         </div>
       </section>
+
 
       {/* Footer */}
       <footer className="border-t border-white/8 py-8" data-testid="footer-marsh">

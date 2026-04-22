@@ -9,12 +9,12 @@ export const metadata: Metadata = {
 
 export default function Page() {
   const contact: MarshContactProps = {
-    wadeEmail: process.env.WADE_EMAIL || "",
-    wadeMobile: process.env.WADE_MOBILE || "",
-    wadeLinkedin: process.env.WADE_LINKEDIN || "",
-    mattEmail: process.env.MATT_EMAIL || "",
-    mattMobile: process.env.MATT_MOBILE || "",
-    mattLinkedin: process.env.MATT_LINKEDIN || "",
+    wadeEmail: process.env.NEXT_PUBLIC_WADE_EMAIL || "",
+    wadeMobile: process.env.NEXT_PUBLIC_WADE_MOBILE || "",
+    wadeLinkedin: process.env.NEXT_PUBLIC_WADE_LINKEDIN || "",
+    mattEmail: process.env.NEXT_PUBLIC_MATT_EMAIL || "",
+    mattMobile: process.env.NEXT_PUBLIC_MATT_MOBILE || "",
+    mattLinkedin: process.env.NEXT_PUBLIC_MATT_LINKEDIN || "",
   };
 
   return <PartnersMarsh contact={contact} />;
