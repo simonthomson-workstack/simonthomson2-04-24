@@ -394,97 +394,6 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
               {/* bottom legibility gradient */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#06101f] via-[#06101f]/40 to-transparent" />
 
-              {/* glass-cracking overlay — grows from an off-centre impact point */}
-              <svg
-                className="absolute inset-0 w-full h-full pointer-events-none"
-                viewBox="0 0 100 100"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <defs>
-                  <radialGradient id="hero-crack-impact" cx="58" cy="38" r="14" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="rgba(255,255,255,0.55)" />
-                    <stop offset="55%" stopColor="rgba(255,255,255,0.08)" />
-                    <stop offset="100%" stopColor="rgba(255,255,255,0)" />
-                  </radialGradient>
-                </defs>
-                <motion.circle
-                  cx="58"
-                  cy="38"
-                  r="14"
-                  fill="url(#hero-crack-impact)"
-                  initial={{ opacity: 0, scale: 0 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.6, delay: 0.6, ease: "easeOut" }}
-                  style={{ transformOrigin: "58px 38px" }}
-                />
-                {[
-                  "M58 38 L18 10",
-                  "M58 38 L50 4",
-                  "M58 38 L88 6",
-                  "M58 38 L98 42",
-                  "M58 38 L84 80",
-                  "M58 38 L48 96",
-                  "M58 38 L16 88",
-                  "M58 38 L2 52",
-                  "M58 38 L6 30",
-                ].map((d, i) => (
-                  <motion.path
-                    key={`hero-major-${i}`}
-                    d={d}
-                    stroke="rgba(255,255,255,0.55)"
-                    strokeWidth="0.35"
-                    strokeLinecap="round"
-                    fill="none"
-                    initial={{ pathLength: 0, opacity: 0 }}
-                    animate={{ pathLength: 1, opacity: 1 }}
-                    transition={{ duration: 1.6, delay: 1.0 + i * 0.08, ease: "easeOut" }}
-                  />
-                ))}
-                {[
-                  "M36 24 L24 34",
-                  "M72 20 L80 30",
-                  "M80 52 L90 60",
-                  "M72 62 L66 78",
-                  "M36 62 L28 74",
-                  "M24 44 L10 46",
-                  "M48 20 L42 32",
-                  "M64 72 L58 86",
-                ].map((d, i) => (
-                  <motion.path
-                    key={`hero-branch-${i}`}
-                    d={d}
-                    stroke="rgba(255,255,255,0.32)"
-                    strokeWidth="0.22"
-                    strokeLinecap="round"
-                    fill="none"
-                    initial={{ pathLength: 0, opacity: 0 }}
-                    animate={{ pathLength: 1, opacity: 1 }}
-                    transition={{ duration: 1.2, delay: 1.6 + i * 0.07, ease: "easeOut" }}
-                  />
-                ))}
-                {[
-                  "M46 30 L40 20",
-                  "M66 44 L76 40",
-                  "M54 52 L48 62",
-                  "M62 24 L68 14",
-                  "M40 46 L32 52",
-                  "M70 38 L78 34",
-                ].map((d, i) => (
-                  <motion.path
-                    key={`hero-hair-${i}`}
-                    d={d}
-                    stroke="rgba(255,255,255,0.22)"
-                    strokeWidth="0.14"
-                    strokeLinecap="round"
-                    fill="none"
-                    initial={{ pathLength: 0, opacity: 0 }}
-                    animate={{ pathLength: 1, opacity: 1 }}
-                    transition={{ duration: 0.9, delay: 2.2 + i * 0.06, ease: "easeOut" }}
-                  />
-                ))}
-              </svg>
-
               {/* caption */}
               <div className="absolute bottom-0 left-0 right-0 p-6 md:p-7">
                 <div className="flex items-center gap-2 mb-2">
@@ -1057,6 +966,105 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                 {/* tonal overlays to integrate with section palette */}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#04060d] via-[#04060d]/30 to-transparent" />
                 <div className="absolute inset-0 bg-gradient-to-br from-amber-500/[0.06] via-transparent to-blue-500/[0.08] mix-blend-overlay" />
+
+                {/* glass-cracking overlay — grows from an off-centre impact point */}
+                <svg
+                  className="absolute inset-0 w-full h-full pointer-events-none"
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <radialGradient id="crack-impact" cx="62" cy="34" r="14" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="rgba(255,255,255,0.55)" />
+                      <stop offset="55%" stopColor="rgba(255,255,255,0.08)" />
+                      <stop offset="100%" stopColor="rgba(255,255,255,0)" />
+                    </radialGradient>
+                  </defs>
+                  {/* impact halo — fades in first */}
+                  <motion.circle
+                    cx="62"
+                    cy="34"
+                    r="14"
+                    fill="url(#crack-impact)"
+                    initial={{ opacity: 0, scale: 0 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true, margin: "-80px" }}
+                    transition={{ duration: 0.6, ease: "easeOut" }}
+                    style={{ transformOrigin: "62px 34px" }}
+                  />
+                  {/* primary radiating cracks */}
+                  {[
+                    "M62 34 L20 8",
+                    "M62 34 L54 4",
+                    "M62 34 L92 6",
+                    "M62 34 L98 40",
+                    "M62 34 L86 78",
+                    "M62 34 L52 96",
+                    "M62 34 L18 86",
+                    "M62 34 L4 50",
+                    "M62 34 L8 28",
+                  ].map((d, i) => (
+                    <motion.path
+                      key={`major-${i}`}
+                      d={d}
+                      stroke="rgba(255,255,255,0.55)"
+                      strokeWidth="0.35"
+                      strokeLinecap="round"
+                      fill="none"
+                      initial={{ pathLength: 0, opacity: 0 }}
+                      whileInView={{ pathLength: 1, opacity: 1 }}
+                      viewport={{ once: true, margin: "-80px" }}
+                      transition={{ duration: 1.6, delay: 0.5 + i * 0.08, ease: "easeOut" }}
+                    />
+                  ))}
+                  {/* secondary fracture branches */}
+                  {[
+                    "M40 22 L28 32",
+                    "M76 18 L84 28",
+                    "M82 50 L92 58",
+                    "M76 60 L70 76",
+                    "M40 60 L32 72",
+                    "M28 42 L14 44",
+                    "M52 18 L46 30",
+                    "M68 70 L62 84",
+                  ].map((d, i) => (
+                    <motion.path
+                      key={`branch-${i}`}
+                      d={d}
+                      stroke="rgba(255,255,255,0.32)"
+                      strokeWidth="0.22"
+                      strokeLinecap="round"
+                      fill="none"
+                      initial={{ pathLength: 0, opacity: 0 }}
+                      whileInView={{ pathLength: 1, opacity: 1 }}
+                      viewport={{ once: true, margin: "-80px" }}
+                      transition={{ duration: 1.2, delay: 1.1 + i * 0.07, ease: "easeOut" }}
+                    />
+                  ))}
+                  {/* fine hairline cracks */}
+                  {[
+                    "M50 28 L44 18",
+                    "M70 42 L80 38",
+                    "M58 50 L52 60",
+                    "M66 22 L72 12",
+                    "M44 44 L36 50",
+                    "M74 36 L82 32",
+                  ].map((d, i) => (
+                    <motion.path
+                      key={`hair-${i}`}
+                      d={d}
+                      stroke="rgba(255,255,255,0.22)"
+                      strokeWidth="0.14"
+                      strokeLinecap="round"
+                      fill="none"
+                      initial={{ pathLength: 0, opacity: 0 }}
+                      whileInView={{ pathLength: 1, opacity: 1 }}
+                      viewport={{ once: true, margin: "-80px" }}
+                      transition={{ duration: 0.9, delay: 1.7 + i * 0.06, ease: "easeOut" }}
+                    />
+                  ))}
+                </svg>
 
                 {/* caption */}
                 <div className="absolute bottom-0 left-0 right-0 p-5 md:p-6">
