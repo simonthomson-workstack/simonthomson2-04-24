@@ -259,12 +259,12 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
             className="fixed top-0 left-0 right-0 z-50 border-b border-white/10"
             style={{ background: "rgba(10,22,40,0.94)", backdropFilter: "blur(12px)" }}
           >
-            <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-16 md:h-20">
+            <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-14">
               <div className="flex items-center gap-3 shrink-0">
-                <img src={MARSH_M} alt="Marsh" className="h-11 md:h-12 object-contain brightness-[2] invert" />
-                <img src={MARSH_LOGO} alt="Marsh" className="h-9 md:h-10 object-contain brightness-[2] invert hidden lg:block" />
-                <span className="text-white/25 text-base mx-2">×</span>
-                <img src={EP_LOGO} alt="Everperform" className="h-9 md:h-10 w-auto object-contain" />
+                <img src={MARSH_M} alt="Marsh" className="h-7 object-contain brightness-[2] invert" />
+                <img src={MARSH_LOGO} alt="Marsh" className="h-6 object-contain brightness-[2] invert hidden lg:block" />
+                <span className="text-white/20 text-xs mx-1">×</span>
+                <img src={EP_LOGO} alt="Everperform" className="h-5 md:h-6 w-auto object-contain" />
               </div>
               <nav className="hidden md:flex items-center gap-6">
                 {sections.map((s) => (
