@@ -385,11 +385,14 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
             className="lg:col-span-5"
           >
             <div className="relative rounded-3xl overflow-hidden border border-white/[0.10] aspect-[3/4] shadow-2xl shadow-black/70">
-              <img
+              <motion.img
                 src={CROWD_IMG}
                 alt="A blurred crowd of people moving through a city — the unseen workforce signal that risk and intelligence platforms are failing to capture."
                 className="absolute inset-0 w-full h-full object-cover"
-                style={{ filter: "saturate(0.6) brightness(0.92) contrast(1.05)" }}
+                style={{ filter: "saturate(0.6) brightness(0.92) contrast(1.05)", willChange: "transform" }}
+                initial={{ scale: 1.18, x: "-3%" }}
+                animate={prefersReduced ? undefined : { x: ["-3%", "3%", "-3%"], scale: [1.18, 1.22, 1.18] }}
+                transition={prefersReduced ? undefined : { duration: 18, repeat: Infinity, ease: "easeInOut" }}
                 loading="eager"
                 data-testid="img-hero-crowd"
               />
