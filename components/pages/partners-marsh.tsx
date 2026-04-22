@@ -1236,7 +1236,13 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                         }}
                         transition={{
                           duration: cycle,
-                          times: [0, peakAt / cycle - 0.05, peakAt / cycle, peakAt / cycle + 0.18, 1],
+                          times: [
+                            0,
+                            Math.max(0, peakAt / cycle - 0.05),
+                            peakAt / cycle,
+                            Math.min(1, peakAt / cycle + 0.18),
+                            1,
+                          ],
                           repeat: Infinity,
                           ease: "easeInOut",
                           delay: 0.6,
