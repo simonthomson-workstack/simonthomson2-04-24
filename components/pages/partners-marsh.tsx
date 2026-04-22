@@ -178,6 +178,13 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
   const prefersReduced = useReducedMotion();
   const heroRef = useRef<HTMLDivElement>(null);
 
+  // Auto-advance the trust loop diagram (Listen → Seen & Heard → Act → Trust → loop)
+  useEffect(() => {
+    if (prefersReduced) return;
+    const t = setInterval(() => setJourneyStage((s) => (s + 1) % 4), 3000);
+    return () => clearInterval(t);
+  }, [prefersReduced]);
+
   useEffect(() => {
     const hero = heroRef.current;
     if (!hero) return;
