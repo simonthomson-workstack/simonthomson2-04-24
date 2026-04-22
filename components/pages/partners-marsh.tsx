@@ -584,7 +584,12 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
 
           {/* ── Trajectory Rails — interactive 3-yr cost-per-1k visualisation ── */}
           {(() => {
-            const maxVal = Math.max(...industryData.map((d) => d.projected));
+            const rawMax = Math.max(...industryData.map((d) => d.projected));
+            const rawMin = Math.min(...industryData.map((d) => d.current));
+            const domainMin = Math.max(0, Math.floor((rawMin - 5) / 5) * 5);
+            const domainMax = Math.ceil((rawMax + 3) / 5) * 5;
+            const span = domainMax - domainMin;
+            const scale = (v: number) => ((v - domainMin) / span) * 100;
             const sorted = [...industryData]
               .map((d, originalIdx) => ({ ...d, originalIdx, delta: Math.round(((d.projected - d.current) / d.current) * 100) }))
               .sort((a, b) => b.projected - a.projected);
@@ -624,8 +629,8 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                 <div className="space-y-3">
                   {sorted.map((d, idx) => {
                     const isSelected = selectedIndustry === d.originalIdx;
-                    const currentPct = (d.current / maxVal) * 100;
-                    const projectedPct = (d.projected / maxVal) * 100;
+                    const currentPct = scale(d.current);
+                    const projectedPct = scale(d.projected);
                     return (
                       <motion.button
                         key={d.industry}
@@ -637,17 +642,17 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                         transition={{ duration: 0.5, delay: idx * 0.08 }}
                         data-testid={`rail-${d.industry.toLowerCase().replace(/[^a-z]/g, "-")}`}
                         aria-pressed={isSelected}
-                        className={`group w-full text-left rounded-xl px-4 py-4 md:py-5 border transition-all duration-300 ${
+                        className={`group w-full text-left rounded-xl px-5 py-5 md:py-6 border transition-all duration-300 ${
                           isSelected
                             ? "border-white/25 bg-white/[0.05] shadow-[0_0_0_1px_rgba(255,255,255,0.05)]"
                             : "border-white/[0.06] bg-transparent hover:border-white/15 hover:bg-white/[0.02]"
                         }`}
                       >
-                        <div className="grid grid-cols-12 items-center gap-3 md:gap-5">
+                        <div className="grid grid-cols-12 items-center gap-4 md:gap-6">
                           {/* Industry label */}
                           <div className="col-span-12 md:col-span-3 flex items-center gap-3">
                             <span
-                              className="w-2.5 h-2.5 rounded-full shrink-0 transition-all"
+                              className="w-3 h-3 rounded-full shrink-0 transition-all"
                               style={{
                                 background: d.color,
                                 boxShadow: isSelected ? `0 0 14px ${d.color}` : "none",
@@ -655,25 +660,25 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                             />
                             <div className="min-w-0">
                               <div
-                                className={`text-[13.5px] font-bold leading-tight transition-colors ${
-                                  isSelected ? "text-white" : "text-white/75 group-hover:text-white/95"
+                                className={`text-[15px] md:text-base font-bold leading-tight transition-colors ${
+                                  isSelected ? "text-white" : "text-white/85 group-hover:text-white"
                                 }`}
                               >
                                 {d.industry}
                               </div>
-                              <div className="text-white/30 text-[10px] mt-0.5">Rank #{idx + 1} by FY27 exposure</div>
+                              <div className="text-white/40 text-[11px] mt-1 font-medium">Rank #{idx + 1} · FY27 exposure</div>
                             </div>
                           </div>
 
                           {/* The rail */}
                           <div className="col-span-12 md:col-span-7">
-                            <div className="relative h-10">
+                            <div className="relative h-14">
                               {/* baseline */}
-                              <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-px bg-white/[0.06]" />
+                              <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-px bg-white/[0.08]" />
 
                               {/* trajectory line (current → projected) */}
                               <motion.div
-                                className="absolute top-1/2 -translate-y-1/2 h-[3px] rounded-full"
+                                className="absolute top-1/2 -translate-y-1/2 h-[5px] rounded-full"
                                 style={{
                                   left: `${currentPct}%`,
                                   background: `linear-gradient(90deg, ${d.color}55 0%, ${d.color} 100%)`,
@@ -694,17 +699,17 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                                 viewport={{ once: true, margin: "-40px" }}
                                 transition={{ duration: 0.4, delay: 0.15 + idx * 0.08 }}
                               >
-                                <div className="-translate-x-1/2 flex flex-col items-center gap-1">
+                                <div className="-translate-x-1/2 flex flex-col items-center gap-1.5">
                                   <div
-                                    className="w-3 h-3 rounded-full border-2"
+                                    className="w-4 h-4 rounded-full border-[2.5px]"
                                     style={{
                                       borderColor: d.color,
                                       background: "#070c1a",
                                     }}
                                   />
                                   <div
-                                    className={`text-[10px] font-mono font-bold transition-colors ${
-                                      isSelected ? "text-white/80" : "text-white/45"
+                                    className={`text-[12px] font-mono font-bold transition-colors whitespace-nowrap ${
+                                      isSelected ? "text-white" : "text-white/65"
                                     }`}
                                   >
                                     ${d.current}K
@@ -721,7 +726,7 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                                 viewport={{ once: true, margin: "-40px" }}
                                 transition={{ duration: 0.45, delay: 0.9 + idx * 0.08, type: "spring", stiffness: 220 }}
                               >
-                                <div className="-translate-x-1/2 flex flex-col items-center gap-1">
+                                <div className="-translate-x-1/2 flex flex-col items-center gap-1.5">
                                   <div className="relative">
                                     {isSelected && (
                                       <motion.div
@@ -732,15 +737,15 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                                       />
                                     )}
                                     <div
-                                      className="relative w-4 h-4 rounded-full"
+                                      className="relative w-5 h-5 rounded-full"
                                       style={{
                                         background: d.color,
-                                        boxShadow: `0 0 ${isSelected ? 18 : 10}px ${d.color}`,
+                                        boxShadow: `0 0 ${isSelected ? 22 : 12}px ${d.color}`,
                                       }}
                                     />
                                   </div>
                                   <div
-                                    className="text-[10px] font-mono font-extrabold"
+                                    className="text-[13px] font-mono font-extrabold whitespace-nowrap"
                                     style={{ color: d.color }}
                                   >
                                     ${d.projected}K
@@ -757,15 +762,15 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                               whileInView={{ opacity: 1, scale: 1 }}
                               viewport={{ once: true, margin: "-40px" }}
                               transition={{ duration: 0.4, delay: 1.1 + idx * 0.08 }}
-                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-bold border transition-all ${
-                                isSelected ? "border-white/30 bg-white/[0.07]" : "border-white/[0.10] bg-white/[0.025]"
+                              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-[14px] font-extrabold border transition-all ${
+                                isSelected ? "border-white/30 bg-white/[0.08]" : "border-white/[0.12] bg-white/[0.03]"
                               }`}
                             >
-                              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                              <svg width="12" height="12" viewBox="0 0 10 10" fill="none">
                                 <path d="M5 1 L9 6 L1 6 Z" fill={d.color} />
                               </svg>
                               <span style={{ color: d.color }}>+{d.delta}%</span>
-                              <span className="text-white/35 text-[10px] font-mono">3yr</span>
+                              <span className="text-white/45 text-[11px] font-mono font-semibold">3yr</span>
                             </motion.div>
                           </div>
                         </div>
@@ -827,15 +832,15 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                 </div>
 
                 {/* Footer scale axis */}
-                <div className="hidden md:grid grid-cols-12 gap-5 mt-4 pt-3 border-t border-white/[0.05]">
+                <div className="hidden md:grid grid-cols-12 gap-6 mt-5 pt-4 border-t border-white/[0.06]">
                   <div className="col-span-3" />
                   <div className="col-span-7">
-                    <div className="flex justify-between text-[10px] font-mono text-white/30">
-                      <span>$0</span>
-                      <span>${Math.round(maxVal / 4)}K</span>
-                      <span>${Math.round(maxVal / 2)}K</span>
-                      <span>${Math.round((3 * maxVal) / 4)}K</span>
-                      <span>${maxVal}K</span>
+                    <div className="flex justify-between text-[12px] font-mono font-semibold text-white/45">
+                      <span>${domainMin}K</span>
+                      <span>${Math.round(domainMin + span * 0.25)}K</span>
+                      <span>${Math.round(domainMin + span * 0.5)}K</span>
+                      <span>${Math.round(domainMin + span * 0.75)}K</span>
+                      <span>${domainMax}K</span>
                     </div>
                   </div>
                   <div className="col-span-2" />
