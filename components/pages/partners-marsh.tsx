@@ -173,17 +173,9 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
   const [formData, setFormData] = useState({ name: "", email: "", message: "", hp: "" });
   const [formState, setFormState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [journeyStage, setJourneyStage] = useState(0);
-  const [journeyPaused, setJourneyPaused] = useState(false);
   const [selectedLevel, setSelectedLevel] = useState(0);
   const [dominoVisible, setDominoVisible] = useState(false);
-  const journeyReducedMotion = useReducedMotion();
   const heroRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (journeyPaused || journeyReducedMotion) return;
-    const t = setInterval(() => setJourneyStage((s) => (s + 1) % 4), 5500);
-    return () => clearInterval(t);
-  }, [journeyPaused, journeyReducedMotion]);
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -1336,292 +1328,49 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
             const a = accent[stage.accent];
 
             return (
-              <div
-                className="mb-14"
-                onMouseEnter={() => setJourneyPaused(true)}
-                onMouseLeave={() => setJourneyPaused(false)}
-              >
-                {/* Stage selector */}
-                <div className="flex items-center justify-between gap-3 mb-3">
-                  <p className="text-white/45 text-xs font-semibold tracking-wider uppercase">The continuous trust loop</p>
-                  <button
-                    type="button"
-                    onClick={() => setJourneyPaused((p) => !p)}
-                    aria-pressed={journeyPaused}
-                    data-testid="button-journey-playpause"
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] hover:border-white/25 text-white/70 text-[11px] font-semibold tracking-wider transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60"
-                  >
-                    {journeyPaused ? (
-                      <><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg> PLAY</>
-                    ) : (
-                      <><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" /><rect x="14" y="5" width="4" height="14" /></svg> PAUSE</>
-                    )}
-                  </button>
-                </div>
-                <div role="tablist" aria-label="Trust loop stages" className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-                  {journeyStages.map((s, i) => {
-                    const active = i === journeyStage;
-                    const past = i < journeyStage;
-                    const sa = accent[s.accent];
-                    return (
-                      <button
-                        key={s.n}
-                        role="tab"
-                        aria-selected={active}
-                        aria-current={active ? "step" : undefined}
-                        onClick={() => { setJourneyStage(i); setJourneyPaused(true); }}
-                        data-testid={`button-journey-stage-${i}`}
-                        className={`text-left rounded-xl border px-4 py-3 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60 ${
-                          active
-                            ? `${sa.border} bg-white/[0.04]`
-                            : "border-white/10 bg-white/[0.015] hover:bg-white/[0.03] hover:border-white/20"
-                        }`}
-                      >
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className={`text-[10px] font-bold tracking-wider ${active ? sa.text : "text-white/35"}`}>
+              <div className="mb-14">
+                {/* Eyebrow */}
+                <p className="text-white/45 text-xs font-semibold tracking-wider uppercase mb-4">The continuous trust loop</p>
+
+                {/* Simplified 4-step loop diagram */}
+                <div
+                  className="relative rounded-3xl border border-white/10 overflow-hidden px-6 md:px-10 py-10 md:py-12"
+                  style={{ background: "linear-gradient(135deg, #07112a 0%, #0a1730 100%)" }}
+                >
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-y-8 md:gap-y-0 gap-x-2 relative">
+                    {/* Connecting line on desktop */}
+                    <div className="hidden md:block absolute top-7 left-[12.5%] right-[12.5%] h-px bg-gradient-to-r from-blue-400/30 via-violet-400/30 via-emerald-400/30 to-sky-400/30" />
+
+                    {journeyStages.map((s, i) => {
+                      const active = i === journeyStage;
+                      const sa = accent[s.accent];
+                      return (
+                        <button
+                          key={s.n}
+                          type="button"
+                          role="tab"
+                          aria-selected={active}
+                          onClick={() => setJourneyStage(i)}
+                          data-testid={`button-journey-stage-${i}`}
+                          className="relative flex flex-col items-center text-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60 rounded-xl"
+                        >
+                          <span
+                            className={`relative z-10 w-14 h-14 rounded-full flex items-center justify-center font-extrabold text-base transition-all border-2 ${
+                              active
+                                ? `${sa.bg} text-white ${sa.border}`
+                                : "bg-white/[0.04] text-white/45 border-white/15 group-hover:border-white/30 group-hover:text-white/70"
+                            }`}
+                            style={active ? { boxShadow: `0 0 30px ${sa.glow}` } : undefined}
+                          >
                             {s.n}
                           </span>
-                          <span className={`text-xs font-semibold ${active ? "text-white" : "text-white/55"}`}>
+                          <div className={`mt-3 text-sm font-bold transition ${active ? sa.text : "text-white/55 group-hover:text-white/80"}`}>
                             {s.label}
-                          </span>
-                        </div>
-                        <div className="h-[3px] rounded-full bg-white/8 overflow-hidden">
-                          <motion.div
-                            initial={false}
-                            animate={{ width: active ? "100%" : past ? "100%" : "0%" }}
-                            transition={{ duration: active && !journeyPaused && !journeyReducedMotion ? 5.4 : 0.4, ease: "linear" }}
-                            className={`h-full ${active || past ? sa.bg : ""}`}
-                          />
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Journey scene */}
-                <div
-                  className="relative rounded-3xl border border-white/10 overflow-hidden"
-                  style={{ background: "linear-gradient(135deg, #07112a 0%, #0a1730 100%)", height: 460 }}
-                >
-                  {/* Subtle backdrop grid */}
-                  <div
-                    className="absolute inset-0 opacity-[0.18]"
-                    style={{
-                      backgroundImage:
-                        "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
-                      backgroundSize: "44px 44px",
-                    }}
-                  />
-
-                  {/* Stage label badge */}
-                  <div className="absolute top-5 left-5 flex items-center gap-2 z-10">
-                    <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider ${a.chip} border`}>
-                      STAGE {stage.n} · {stage.label.toUpperCase()}
-                    </span>
+                          </div>
+                        </button>
+                      );
+                    })}
                   </div>
-
-                  {/* Pause indicator */}
-                  {journeyPaused && (
-                    <div className="absolute top-5 right-5 z-10 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider bg-white/10 text-white/60 border border-white/15">
-                      PAUSED
-                    </div>
-                  )}
-
-                  {/* Three actors: Employee · Manager · Organisation */}
-                  <div className="absolute inset-0 flex items-center justify-around px-8 md:px-12 pt-8">
-                    {/* EMPLOYEE */}
-                    <div className="relative flex flex-col items-center" style={{ width: 200 }}>
-                      {/* Pulse rings (stage 0) */}
-                      {!journeyReducedMotion && journeyStage === 0 && [0, 1, 2].map((i) => (
-                        <motion.div
-                          key={i}
-                          className="absolute rounded-full border border-blue-400/40"
-                          style={{ width: 90, height: 90, top: 25, left: "50%", x: "-50%" }}
-                          initial={{ scale: 0.6, opacity: 0.7 }}
-                          animate={{ scale: 2.4, opacity: 0 }}
-                          transition={{ duration: 2.6, delay: i * 0.85, repeat: Infinity, ease: "easeOut" }}
-                        />
-                      ))}
-                      <motion.div
-                        animate={{ boxShadow: journeyStage === 0 ? `0 0 60px ${accent.blue.glow}` : "0 0 0 rgba(0,0,0,0)" }}
-                        transition={{ duration: 0.6 }}
-                        className="relative w-[90px] h-[90px] rounded-full bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-white font-bold text-2xl ring-4 ring-blue-500/20"
-                      >
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z" /></svg>
-                      </motion.div>
-                      <div className="mt-3 text-center">
-                        <div className="text-white font-bold text-sm">Individual</div>
-                        <div className="text-white/45 text-[11px]">Employee</div>
-                      </div>
-                      {/* Theme pills (visible always, animated on stage 0) */}
-                      <div className="mt-3 flex flex-wrap justify-center gap-1.5">
-                        {[
-                          { label: "Compliance", c: "bg-blue-500/20 text-blue-200 border-blue-400/30" },
-                          { label: "Wellbeing", c: "bg-emerald-500/20 text-emerald-200 border-emerald-400/30" },
-                          { label: "Performance", c: "bg-violet-500/20 text-violet-200 border-violet-400/30" },
-                        ].map((t, i) => (
-                          <motion.span
-                            key={t.label}
-                            animate={{
-                              scale: journeyStage === 0 && !journeyReducedMotion ? [1, 1.08, 1] : 1,
-                              opacity: journeyStage === 0 ? 1 : 0.55,
-                            }}
-                            transition={{ duration: 1.6, repeat: journeyStage === 0 ? Infinity : 0, delay: i * 0.4 }}
-                            className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${t.c}`}
-                          >
-                            {t.label}
-                          </motion.span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* MANAGER */}
-                    <div className="relative flex flex-col items-center" style={{ width: 200 }}>
-                      <motion.div
-                        animate={{
-                          boxShadow: journeyStage >= 1 && journeyStage <= 2 ? `0 0 60px ${accent[stage.accent].glow}` : "0 0 0 rgba(0,0,0,0)",
-                          scale: journeyStage === 1 ? [1, 1.05, 1] : 1,
-                        }}
-                        transition={{ duration: journeyStage === 1 ? 1.4 : 0.6, repeat: journeyStage === 1 ? Infinity : 0 }}
-                        className={`w-[90px] h-[90px] rounded-2xl bg-gradient-to-br from-violet-500 to-violet-700 flex items-center justify-center text-white ring-4 ${journeyStage >= 1 ? "ring-violet-500/30" : "ring-white/5"}`}
-                      >
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" /></svg>
-                      </motion.div>
-                      <div className="mt-3 text-center">
-                        <div className="text-white font-bold text-sm">People Manager</div>
-                        <div className="text-white/45 text-[11px]">Sees · Hears · Acts</div>
-                      </div>
-                      {/* Action badge (stage 2) */}
-                      <AnimatePresence>
-                        {journeyStage === 2 && (
-                          <motion.div
-                            initial={{ opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0 }}
-                            className="mt-3 flex flex-wrap justify-center gap-1.5"
-                          >
-                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-emerald-500/20 text-emerald-200 border-emerald-400/30">1:1 Conversation</span>
-                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-emerald-500/20 text-emerald-200 border-emerald-400/30">Acknowledged</span>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-
-                    {/* ORGANISATION */}
-                    <div className="relative flex flex-col items-center" style={{ width: 200 }}>
-                      <motion.div
-                        animate={{ boxShadow: journeyStage === 3 ? `0 0 70px ${accent.sky.glow}` : "0 0 0 rgba(0,0,0,0)" }}
-                        transition={{ duration: 0.6 }}
-                        className={`relative w-[110px] h-[90px] rounded-2xl bg-gradient-to-br from-sky-500/30 to-blue-700/30 border ${journeyStage === 3 ? "border-sky-400/60" : "border-white/15"} flex items-center justify-center`}
-                      >
-                        {/* Mini hierarchy nodes */}
-                        <svg width="80" height="60" viewBox="0 0 80 60">
-                          <circle cx="40" cy="10" r="6" fill={journeyStage === 3 ? "#38bdf8" : "rgba(255,255,255,0.35)"} />
-                          <circle cx="20" cy="32" r="5" fill={journeyStage === 3 ? "#a78bfa" : "rgba(255,255,255,0.3)"} />
-                          <circle cx="60" cy="32" r="5" fill={journeyStage === 3 ? "#a78bfa" : "rgba(255,255,255,0.3)"} />
-                          <circle cx="14" cy="52" r="4" fill={journeyStage === 3 ? "#34d399" : "rgba(255,255,255,0.25)"} />
-                          <circle cx="34" cy="52" r="4" fill={journeyStage === 3 ? "#34d399" : "rgba(255,255,255,0.25)"} />
-                          <circle cx="54" cy="52" r="4" fill={journeyStage === 3 ? "#34d399" : "rgba(255,255,255,0.25)"} />
-                          <circle cx="70" cy="52" r="4" fill={journeyStage === 3 ? "#34d399" : "rgba(255,255,255,0.25)"} />
-                          <line x1="40" y1="16" x2="20" y2="27" stroke={journeyStage === 3 ? "#38bdf8" : "rgba(255,255,255,0.18)"} strokeWidth="1.2" />
-                          <line x1="40" y1="16" x2="60" y2="27" stroke={journeyStage === 3 ? "#38bdf8" : "rgba(255,255,255,0.18)"} strokeWidth="1.2" />
-                          <line x1="20" y1="37" x2="14" y2="48" stroke={journeyStage === 3 ? "#a78bfa" : "rgba(255,255,255,0.18)"} strokeWidth="1.2" />
-                          <line x1="20" y1="37" x2="34" y2="48" stroke={journeyStage === 3 ? "#a78bfa" : "rgba(255,255,255,0.18)"} strokeWidth="1.2" />
-                          <line x1="60" y1="37" x2="54" y2="48" stroke={journeyStage === 3 ? "#a78bfa" : "rgba(255,255,255,0.18)"} strokeWidth="1.2" />
-                          <line x1="60" y1="37" x2="70" y2="48" stroke={journeyStage === 3 ? "#a78bfa" : "rgba(255,255,255,0.18)"} strokeWidth="1.2" />
-                        </svg>
-                      </motion.div>
-                      <div className="mt-3 text-center">
-                        <div className="text-white font-bold text-sm">Organisation</div>
-                        <div className="text-white/45 text-[11px]">Board · Leaders · Teams</div>
-                      </div>
-                      <AnimatePresence>
-                        {journeyStage === 3 && (
-                          <motion.div
-                            initial={{ opacity: 0, scale: 0.85 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0 }}
-                            className="mt-3 px-3 py-1 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/40 text-[10px] font-bold tracking-wider"
-                          >
-                            ✓ EP SCORE · TRUST RECORD
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  </div>
-
-                  {/* Connecting flow lines (SVG overlay) */}
-                  <svg className="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none">
-                    <defs>
-                      <linearGradient id="flowGradStage1" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="rgba(59,130,246,0)" />
-                        <stop offset="50%" stopColor="rgba(139,92,246,0.9)" />
-                        <stop offset="100%" stopColor="rgba(139,92,246,0)" />
-                      </linearGradient>
-                      <linearGradient id="flowGradStage2" x1="100%" y1="0%" x2="0%" y2="0%">
-                        <stop offset="0%" stopColor="rgba(16,185,129,0)" />
-                        <stop offset="50%" stopColor="rgba(16,185,129,0.9)" />
-                        <stop offset="100%" stopColor="rgba(16,185,129,0)" />
-                      </linearGradient>
-                      <linearGradient id="flowGradStage3" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="rgba(139,92,246,0)" />
-                        <stop offset="50%" stopColor="rgba(56,189,248,0.9)" />
-                        <stop offset="100%" stopColor="rgba(56,189,248,0)" />
-                      </linearGradient>
-                    </defs>
-
-                    {/* Static dimmed connectors */}
-                    <line x1="22%" y1="50%" x2="48%" y2="50%" stroke="rgba(255,255,255,0.1)" strokeWidth="1.5" strokeDasharray="4 6" />
-                    <line x1="52%" y1="50%" x2="78%" y2="50%" stroke="rgba(255,255,255,0.1)" strokeWidth="1.5" strokeDasharray="4 6" />
-
-                    {/* Animated active flow */}
-                    {journeyStage === 1 && (
-                      <motion.line
-                        x1="22%" y1="50%" x2="48%" y2="50%"
-                        stroke="url(#flowGradStage1)" strokeWidth="3"
-                        initial={{ pathLength: 0, opacity: 0.2 }}
-                        animate={{ pathLength: 1, opacity: 1 }}
-                        transition={{ duration: 1.2, repeat: Infinity, repeatType: "loop" }}
-                      />
-                    )}
-                    {journeyStage === 2 && (
-                      <motion.line
-                        x1="48%" y1="50%" x2="22%" y2="50%"
-                        stroke="url(#flowGradStage2)" strokeWidth="3"
-                        initial={{ pathLength: 0, opacity: 0.2 }}
-                        animate={{ pathLength: 1, opacity: 1 }}
-                        transition={{ duration: 1.2, repeat: Infinity, repeatType: "loop" }}
-                      />
-                    )}
-                    {journeyStage === 3 && (
-                      <>
-                        <motion.line
-                          x1="22%" y1="50%" x2="78%" y2="50%"
-                          stroke="url(#flowGradStage3)" strokeWidth="3"
-                          initial={{ pathLength: 0, opacity: 0.2 }}
-                          animate={{ pathLength: 1, opacity: 1 }}
-                          transition={{ duration: 1.4, repeat: Infinity }}
-                        />
-                      </>
-                    )}
-                  </svg>
-
-                  {/* Crossed-out HR queue (stage 2) — emphasises NOT sending to HR */}
-                  <AnimatePresence>
-                    {journeyStage === 2 && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0 }}
-                        className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-1.5 rounded-full bg-rose-500/10 border border-rose-400/30"
-                      >
-                        <span className="text-rose-300/90 text-[11px] font-semibold line-through decoration-rose-400/70">
-                          Reactive crisis ticket → HR queue
-                        </span>
-                        <span className="text-emerald-300 text-[11px] font-bold">Replaced by direct manager support</span>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
                 </div>
 
                 {/* Stage detail panel */}
