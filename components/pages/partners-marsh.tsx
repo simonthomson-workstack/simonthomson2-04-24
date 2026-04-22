@@ -15,7 +15,7 @@ import {
   Line,
   ReferenceLine,
 } from "recharts";
-import { ChevronDown, Phone, Mail, Linkedin, ArrowRight, CheckCircle2, X, Check } from "lucide-react";
+import { ChevronDown, Phone, Mail, Linkedin, ArrowRight, CheckCircle2, X, Check, KeyRound, Eye, EyeOff, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -367,10 +367,193 @@ function AnimatedSVGLine({ triggered }: { triggered: boolean }) {
   );
 }
 
+type MarshLeadEntry = {
+  id: string;
+  fullName: string;
+  email: string;
+  source: string | null;
+  createdAt: string | null;
+};
+
+function MarshAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+  const [masterPassword, setMasterPassword] = useState("");
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [authError, setAuthError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [leads, setLeads] = useState<MarshLeadEntry[]>([]);
+  const [loading, setLoading] = useState(false);
+
+  const headers = { "Content-Type": "application/json", "x-master-password": masterPassword };
+
+  const handleAuth = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthError("");
+    try {
+      const res = await fetch("/api/eli-admin/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ masterPassword }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setIsAuthenticated(true);
+        fetchLeads();
+      } else {
+        setAuthError("Invalid master password");
+      }
+    } catch {
+      setAuthError("Something went wrong");
+    }
+  };
+
+  const fetchLeads = async () => {
+    setLoading(true);
+    try {
+      const res = await fetch("/api/admin/marsh-leads", { headers });
+      const data = await res.json();
+      setLeads(Array.isArray(data) ? data : []);
+    } catch {
+      setLeads([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleExportCsv = async () => {
+    try {
+      const res = await fetch("/api/admin/marsh-leads?format=csv", {
+        headers: { "x-master-password": masterPassword },
+      });
+      if (!res.ok) {
+        alert("Export failed. Please try again.");
+        return;
+      }
+      const blob = await res.blob();
+      const objectUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = objectUrl;
+      a.download = `marsh-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(objectUrl);
+    } catch {
+      alert("Export failed. Please try again.");
+    }
+  };
+
+  const handleClose = () => {
+    setIsAuthenticated(false);
+    setMasterPassword("");
+    setAuthError("");
+    setLeads([]);
+    onClose();
+  };
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm px-4">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.95 }}
+        className="bg-[#0a0a0a] border border-white/10 rounded-xl w-full max-w-2xl max-h-[85vh] overflow-hidden flex flex-col"
+      >
+        <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
+          <h2 className="text-white text-sm font-medium">Marsh Leads</h2>
+          <button
+            onClick={handleClose}
+            className="text-white/40 hover:text-white/70 transition-colors"
+            data-testid="button-marsh-admin-close"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="flex-1 overflow-y-auto p-5">
+          {!isAuthenticated ? (
+            <form onSubmit={handleAuth} className="space-y-3">
+              <p className="text-white/40 text-xs mb-4">Enter master password to view Marsh leads</p>
+              <div className="relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Master password"
+                  value={masterPassword}
+                  onChange={(e) => setMasterPassword(e.target.value)}
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 pr-10 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-white/20"
+                  data-testid="input-marsh-admin-password"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/50"
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
+              {authError && <p className="text-red-400 text-xs" data-testid="text-marsh-admin-error">{authError}</p>}
+              <button
+                type="submit"
+                className="w-full bg-white/10 hover:bg-white/15 border border-white/10 rounded-lg px-4 py-2.5 text-white text-sm font-medium transition-colors"
+                data-testid="button-marsh-admin-auth"
+              >
+                Authenticate
+              </button>
+            </form>
+          ) : (
+            <>
+              <div className="flex items-center justify-between mb-4">
+                <p className="text-white/40 text-xs">{leads.length} lead{leads.length !== 1 ? "s" : ""} submitted</p>
+                <button
+                  onClick={handleExportCsv}
+                  className="flex items-center gap-1.5 text-xs px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-white/60 hover:text-white transition-colors"
+                  data-testid="button-marsh-export-csv"
+                >
+                  <Download className="h-3 w-3" />
+                  Export CSV
+                </button>
+              </div>
+
+              {loading ? (
+                <p className="text-white/30 text-xs text-center py-8">Loading…</p>
+              ) : leads.length === 0 ? (
+                <p className="text-white/30 text-xs text-center py-8">No leads yet</p>
+              ) : (
+                <div className="space-y-2">
+                  <div className="grid grid-cols-[1fr_1fr_1fr_auto] gap-2 px-3 pb-1">
+                    <p className="text-white/30 text-[10px] uppercase tracking-wider">Full Name</p>
+                    <p className="text-white/30 text-[10px] uppercase tracking-wider">Email</p>
+                    <p className="text-white/30 text-[10px] uppercase tracking-wider">Source</p>
+                    <p className="text-white/30 text-[10px] uppercase tracking-wider">Submitted</p>
+                  </div>
+                  {leads.map((lead) => (
+                    <div
+                      key={lead.id}
+                      className="grid grid-cols-[1fr_1fr_1fr_auto] gap-2 items-center bg-white/5 border border-white/10 rounded-lg px-3 py-2.5"
+                      data-testid={`lead-item-${lead.id}`}
+                    >
+                      <p className="text-white text-xs truncate">{lead.fullName}</p>
+                      <p className="text-[#3EA8AE] text-xs truncate">{lead.email}</p>
+                      <p className="text-white/40 text-xs truncate">{lead.source ?? "—"}</p>
+                      <p className="text-white/25 text-[10px] whitespace-nowrap">
+                        {lead.createdAt ? new Date(lead.createdAt).toLocaleDateString() : "—"}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
 export default function PartnersMarsh({ contact }: { contact: MarshContactProps }) {
   const [activeSection, setActiveSection] = useState<string>("");
   const [navVisible, setNavVisible] = useState(false);
   const [selectedIndustry, setSelectedIndustry] = useState<string>("healthcare");
+  const [adminOpen, setAdminOpen] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [formLoading, setFormLoading] = useState(false);
@@ -1300,8 +1483,18 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
             This page is confidential and intended for Marsh Pacific leadership only.
             Not indexed by search engines.
           </p>
+          <button
+            onClick={() => setAdminOpen(true)}
+            className="text-white/10 hover:text-white/30 transition-colors"
+            aria-label="Admin"
+            data-testid="button-marsh-admin-open"
+          >
+            <KeyRound className="h-4 w-4" />
+          </button>
         </div>
       </footer>
+
+      <MarshAdminPanel isOpen={adminOpen} onClose={() => setAdminOpen(false)} />
     </div>
   );
 }
