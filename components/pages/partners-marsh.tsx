@@ -155,6 +155,7 @@ const sections = [
   { id: "inflection", label: "The Inflection" },
   { id: "risk-atlas", label: "Risk by Industry" },
   { id: "claims-crisis", label: "Claims Crisis" },
+  { id: "revolution", label: "Evolution vs Revolution" },
   { id: "framework", label: "Signal · Action · Trust" },
   { id: "partnership", label: "The Partnership" },
   { id: "opportunity", label: "The Opportunity" },
@@ -663,6 +664,263 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
               Everperform is the only platform that creates a real-time, attributed evidence chain
               from signal to action — at the individual and team level.
             </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── EVOLUTION vs REVOLUTION (the thesis) ──────────────── */}
+      <section
+        id="revolution"
+        className="relative overflow-hidden px-6 md:px-16 py-28 border-t border-white/[0.06]"
+        style={{ background: "radial-gradient(ellipse at 50% 0%, #0a1428 0%, #04060d 65%)" }}
+      >
+        {/* faint horizon line */}
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+
+        <div className="max-w-6xl mx-auto relative">
+          {/* Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6 }}
+            className="mb-16 max-w-3xl"
+          >
+            <p className="text-amber-300/90 text-xs font-bold tracking-[0.22em] uppercase mb-4">The Thesis</p>
+            <h2 className="text-white font-extrabold text-4xl md:text-6xl leading-[1.05] tracking-tight mb-6">
+              Thirty years of evolution.<br />
+              <span className="text-white/40">Zero revolution.</span>
+            </h2>
+            <p className="text-white/60 text-base md:text-lg leading-[1.75]">
+              We have spent three decades evolving how organisations engage their people — anonymous feedback platforms,
+              top‑down corporate theatre, and ever more disconnected data. The system is broken. And almost everyone is
+              still trying to <span className="text-white/85 italic">evolve</span> it.
+            </p>
+          </motion.div>
+
+          {/* ── 1. THE BROKEN EVOLUTION ─────────────────────────── */}
+          <div className="mb-16">
+            <p className="text-white/35 text-[11px] font-bold tracking-[0.22em] uppercase mb-6">
+              30 years of trying — and the same answers
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {[
+                {
+                  era: "1995 →",
+                  label: "Anonymous feedback",
+                  body: "Engagement surveys, pulse tools and whistle-blower lines that promise candour but deliver aggregate noise. No accountability, no follow-through, no signal.",
+                },
+                {
+                  era: "2005 →",
+                  label: "Top-down corporate theatre",
+                  body: "Town halls, leadership road-shows and culture decks. A performance of listening — not the practice of it. Trust is asserted, never built.",
+                },
+                {
+                  era: "2015 →",
+                  label: "Disconnected data",
+                  body: "Separate systems for HRIS, LMS, EAP, WHS, performance and risk. Dashboards everywhere, decisions nowhere. The signal is buried by the time anyone sees it.",
+                },
+              ].map((item, idx) => (
+                <motion.div
+                  key={item.label}
+                  data-testid={`broken-${idx}`}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.5, delay: idx * 0.08 }}
+                  className="relative rounded-2xl border border-white/[0.08] bg-white/[0.025] p-6 overflow-hidden"
+                >
+                  {/* diagonal "broken" overlay tick */}
+                  <div className="absolute top-3 right-3 text-[10px] font-bold tracking-[0.18em] uppercase text-rose-400/70 border border-rose-400/30 rounded px-2 py-0.5">
+                    Broken
+                  </div>
+                  <div className="text-white/35 text-xs font-mono mb-2">{item.era}</div>
+                  <div className="text-white text-lg font-bold mb-3 line-through decoration-rose-400/50 decoration-2 underline-offset-4">
+                    {item.label}
+                  </div>
+                  <p className="text-white/55 text-[13.5px] leading-[1.7]">{item.body}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* ── 2. THE RESULT ───────────────────────────────────── */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.5 }}
+            className="mb-20"
+          >
+            <p className="text-white/35 text-[11px] font-bold tracking-[0.22em] uppercase mb-6">The result</p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/[0.06] rounded-2xl overflow-hidden border border-white/[0.06]">
+              {[
+                {
+                  big: "Worst",
+                  small: "labour productivity in a generation — flat or declining across most OECD economies.",
+                  tone: "rose",
+                },
+                {
+                  big: "Crisis",
+                  small: "of workplace mental health — burnout, attrition and psychological injury claims at record highs.",
+                  tone: "amber",
+                },
+                {
+                  big: "Knee-jerk",
+                  small: "regulation — psychosocial codes of practice imposed because employers failed to lead.",
+                  tone: "violet",
+                },
+              ].map((r, idx) => (
+                <div
+                  key={idx}
+                  data-testid={`result-${idx}`}
+                  className="bg-[#04060d] p-7 md:p-9"
+                >
+                  <div
+                    className={`text-3xl md:text-4xl font-extrabold mb-3 ${
+                      r.tone === "rose" ? "text-rose-300" : r.tone === "amber" ? "text-amber-300" : "text-violet-300"
+                    }`}
+                  >
+                    {r.big}
+                  </div>
+                  <p className="text-white/65 text-[13.5px] leading-[1.7]">{r.small}</p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* ── 3. THE PIVOT — REVOLUTION ───────────────────────── */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.7 }}
+            className="relative mb-20 rounded-3xl overflow-hidden border border-white/[0.1]"
+            style={{
+              background:
+                "linear-gradient(135deg, rgba(245,158,11,0.10) 0%, rgba(59,130,246,0.08) 50%, rgba(139,92,246,0.10) 100%)",
+            }}
+          >
+            <div className="relative px-8 md:px-14 py-14 md:py-20 text-center">
+              <p className="text-amber-300/90 text-xs font-bold tracking-[0.28em] uppercase mb-5">
+                What is required
+              </p>
+              <h3 className="text-white font-extrabold text-5xl md:text-7xl leading-[0.95] tracking-tight mb-5">
+                Revolution.<br />
+                <span className="text-white/45 text-3xl md:text-5xl font-bold">Not another version of the same.</span>
+              </h3>
+              <p className="text-white/65 text-base md:text-lg leading-[1.75] max-w-2xl mx-auto">
+                A different operating model — one that connects compliance, wellbeing and performance into a single signal,
+                drives confident action at the people-manager level, and compounds trust over time.
+              </p>
+            </div>
+          </motion.div>
+
+          {/* ── 4. EVERPERFORM CUTS THROUGH ─────────────────────── */}
+          <div className="mb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5 }}
+              className="mb-8"
+            >
+              <p className="text-blue-400 text-xs font-bold tracking-[0.22em] uppercase mb-3">Everperform cuts through</p>
+              <h3 className="text-white font-extrabold text-3xl md:text-4xl leading-[1.1] tracking-tight max-w-3xl">
+                One platform. Three connected disciplines. A continuous loop of signal, action and trust.
+              </h3>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {[
+                {
+                  word: "Signal",
+                  num: "01",
+                  body: "The right indicator surfaces at the right moment — attributed, contextual, never anonymous.",
+                  accent: "blue",
+                },
+                {
+                  word: "Action",
+                  num: "02",
+                  body: "Confident, supported decisions by the people-manager — backed by compliance, wellbeing and performance evidence.",
+                  accent: "emerald",
+                },
+                {
+                  word: "Trust",
+                  num: "03",
+                  body: "Compounds with every cycle. The individual is seen and heard. The organisation earns its licence to operate.",
+                  accent: "violet",
+                },
+              ].map((s, idx) => (
+                <motion.div
+                  key={s.word}
+                  data-testid={`sat-${s.word.toLowerCase()}`}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.5, delay: idx * 0.08 }}
+                  className="relative rounded-2xl border border-white/10 bg-white/[0.03] p-7 overflow-hidden"
+                >
+                  <div className="flex items-baseline justify-between mb-4">
+                    <div
+                      className={`text-2xl font-extrabold tracking-tight ${
+                        s.accent === "blue" ? "text-blue-300" : s.accent === "emerald" ? "text-emerald-300" : "text-violet-300"
+                      }`}
+                    >
+                      {s.word}
+                    </div>
+                    <div className="text-white/25 text-xs font-mono">{s.num}</div>
+                  </div>
+                  <p className="text-white/65 text-[13.5px] leading-[1.7]">{s.body}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* ── 5. THE MANIFESTO CARD ───────────────────────────── */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.6 }}
+            className="relative rounded-3xl border border-white/[0.1] p-8 md:p-12 overflow-hidden"
+            style={{ background: "linear-gradient(180deg, rgba(255,255,255,0.025) 0%, rgba(255,255,255,0.01) 100%)" }}
+          >
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+              <div className="md:col-span-7">
+                <p className="text-white/35 text-[11px] font-bold tracking-[0.22em] uppercase mb-4">The manifesto</p>
+                <p className="text-white text-2xl md:text-3xl font-bold leading-[1.3] tracking-tight mb-5">
+                  Not grand gestures.
+                  <span className="text-white/55"> Calm, consistent, deliberate action.</span>
+                </p>
+                <p className="text-white/60 text-base md:text-lg leading-[1.75]">
+                  Efficient. Effective. No noise. This is not an HR problem to be managed —
+                  <span className="text-white/90 font-semibold"> it is a strategic advantage to be operated.</span>
+                </p>
+              </div>
+              <div className="md:col-span-5">
+                <div className="rounded-2xl border border-amber-400/25 bg-amber-400/[0.04] p-6">
+                  <p className="text-amber-300/90 text-[11px] font-bold tracking-[0.22em] uppercase mb-3">
+                    The category shift
+                  </p>
+                  <div className="space-y-3">
+                    <div className="flex items-start gap-3">
+                      <div className="text-rose-300/70 text-sm font-mono mt-0.5 line-through">From</div>
+                      <div className="text-white/70 text-sm leading-[1.6]">
+                        HR programme · engagement survey · wellbeing initiative
+                      </div>
+                    </div>
+                    <div className="h-px bg-white/[0.08]" />
+                    <div className="flex items-start gap-3">
+                      <div className="text-emerald-300 text-sm font-mono mt-0.5 font-bold">To</div>
+                      <div className="text-white text-sm leading-[1.6] font-semibold">
+                        Workforce intelligence as the operating system of the enterprise
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </motion.div>
         </div>
       </section>
