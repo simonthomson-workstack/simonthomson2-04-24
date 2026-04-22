@@ -185,6 +185,13 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
     return () => clearInterval(t);
   }, [prefersReduced]);
 
+  // Auto-advance the Partnership level selector (Individual → Team → Organisation → Industry → loop)
+  useEffect(() => {
+    if (prefersReduced) return;
+    const t = setInterval(() => setSelectedLevel((s) => (s + 1) % 4), 5000);
+    return () => clearInterval(t);
+  }, [prefersReduced]);
+
   useEffect(() => {
     const hero = heroRef.current;
     if (!hero) return;
@@ -1725,12 +1732,12 @@ export default function PartnersMarsh({ contact }: { contact: MarshContactProps 
                         aria-selected={active}
                         onClick={() => setSelectedLevel(i)}
                         data-testid={`button-level-${l.key}`}
-                        className={`text-left rounded-xl border px-4 py-3 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60 ${
+                        className={`text-left rounded-xl border px-5 py-4 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60 ${
                           active ? `${a.border} bg-white/[0.05]` : "border-white/10 bg-white/[0.02] hover:bg-white/[0.04] hover:border-white/20"
                         }`}
                       >
-                        <div className={`text-[10px] font-bold tracking-wider mb-1 ${active ? a.text : "text-white/35"}`}>{l.short}</div>
-                        <div className={`text-sm font-semibold ${active ? "text-white" : "text-white/55"}`}>{l.tag}</div>
+                        <div className={`text-sm md:text-base font-extrabold tracking-wider mb-1.5 ${active ? a.text : "text-white/45"}`}>{l.short}</div>
+                        <div className={`text-base md:text-lg font-semibold ${active ? "text-white" : "text-white/60"}`}>{l.tag}</div>
                       </button>
                     );
                   })}
