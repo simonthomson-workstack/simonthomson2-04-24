@@ -901,13 +901,13 @@ export default function EliOs() {
       });
 
     // Stagger initial kick-offs so devices fall out of sync immediately
-    const macInitial = setTimeout(() => advance(setMacSig), 1800);
-    const phoneInitial = setTimeout(() => advance(setPhoneSig), 3600);
-    const watchInitial = setTimeout(() => advance(setWatchSig), 5200);
+    const macInitial = setTimeout(() => advance(setMacSig), 4500);
+    const phoneInitial = setTimeout(() => advance(setPhoneSig), 8000);
+    const watchInitial = setTimeout(() => advance(setWatchSig), 11500);
 
-    const macT = setInterval(() => advance(setMacSig), 7200);
-    const phoneT = setInterval(() => advance(setPhoneSig), 5800);
-    const watchT = setInterval(() => advance(setWatchSig), 8400);
+    const macT = setInterval(() => advance(setMacSig), 14000);
+    const phoneT = setInterval(() => advance(setPhoneSig), 12000);
+    const watchT = setInterval(() => advance(setWatchSig), 16000);
 
     return () => {
       clearTimeout(macInitial);
