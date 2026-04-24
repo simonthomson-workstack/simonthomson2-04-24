@@ -1104,9 +1104,9 @@ export default function EliOs() {
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-              <CostStat value="6 weeks" label="The average drift before a manager notices a pattern" />
-              <CostStat value="$15k–$50k" label="The cost of replacing a single mid-career knowledge worker" />
-              <CostStat value="↑ 2024" label="New psychosocial-safety obligations across AU, EU, UK" />
+              <CostStat value="6 weeks" label="The typical drift before a manager notices a pattern" />
+              <CostStat value="0.5–2.0×" label="Replacement cost as a multiple of the lost team member's salary" />
+              <CostStat value="↑ 2026" label="Australia's psychosocial-safety crisis: new laws in every state, +70% claim blow-outs" />
             </div>
           </motion.div>
         </motion.div>
