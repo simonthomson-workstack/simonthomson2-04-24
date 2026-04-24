@@ -1257,63 +1257,55 @@ export default function PartnersWhgDefence() {
             whileInView="visible"
             viewport={{ once: true }}
             variants={stagger}
-            className="bg-gradient-to-r from-[#d4af37]/10 via-[#5a6d7a]/10 to-[#4a5d3a]/10 border border-[#d4af37]/20 rounded-2xl p-6 md:p-8"
+            className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8"
           >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-              {[
-                {
-                  name: "Matt Von der Muhll",
-                  img: "/assets/team-matt.webp",
-                  email: "matt.vondermuhll@everperform.com",
-                  phone: "+61 409 133 561",
-                  phoneHref: "tel:+61409133561",
-                  linkedin: "https://www.linkedin.com/in/mattvondermuhll/",
-                  testid: "matt",
-                },
-                {
-                  name: "Simon Thomson",
-                  img: "/assets/team-simon.webp",
-                  email: "simon.thomson@everperform.com",
-                  phone: "+61 409 355 508",
-                  phoneHref: "tel:+61409355508",
-                  linkedin: "https://www.linkedin.com/in/simon-thomson/",
-                  testid: "simon",
-                },
-              ].map((p) => (
-                <motion.div
-                  key={p.testid}
-                  variants={fadeUp}
-                  className="flex items-start gap-4"
-                  data-testid={`contact-${p.testid}`}
-                >
+            {[
+              {
+                name: "Matt Von der Muhll",
+                img: "/assets/team-matt.webp",
+                email: "matt.vondermuhll@everperform.com",
+                phone: "+61 409 133 561",
+                phoneHref: "tel:+61409133561",
+                linkedin: "https://www.linkedin.com/in/mattvondermuhll/",
+                testid: "matt",
+              },
+              {
+                name: "Simon Thomson",
+                img: "/assets/team-simon.webp",
+                email: "simon.thomson@everperform.com",
+                phone: "+61 409 355 508",
+                phoneHref: "tel:+61409355508",
+                linkedin: "https://www.linkedin.com/in/simon-thomson/",
+                testid: "simon",
+              },
+            ].map((p) => (
+              <motion.div
+                key={p.testid}
+                variants={fadeUp}
+                className="relative bg-gradient-to-br from-[#d4af37]/[0.08] via-[#5a6d7a]/[0.08] to-[#4a5d3a]/[0.08] border border-[#d4af37]/20 rounded-2xl p-6 md:p-8 pb-16 md:pb-20 backdrop-blur-sm"
+                data-testid={`contact-${p.testid}`}
+              >
+                <div className="flex items-start gap-5">
                   <img
                     src={p.img}
                     alt={p.name}
-                    className="w-28 h-28 md:w-32 md:h-32 rounded-full object-cover border border-[#d4af37]/30 shrink-0"
+                    className="w-28 h-28 md:w-36 md:h-36 rounded-full object-cover border border-[#d4af37]/30 shrink-0"
                     data-testid={`img-contact-${p.testid}`}
                   />
-                  <div className="min-w-0">
-                    <div className="flex items-center mb-3">
-                      <img
-                        src={everperformLogo}
-                        alt="Everperform"
-                        className="h-7 md:h-8 w-auto opacity-90"
-                        data-testid={`img-ep-logo-${p.testid}`}
-                      />
-                    </div>
-                    <p className="text-sm font-semibold text-white" data-testid={`text-name-${p.testid}`}>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xl md:text-2xl font-semibold text-white mb-3 leading-tight" data-testid={`text-name-${p.testid}`}>
                       {p.name}
                     </p>
                     <a
                       href={`mailto:${p.email}`}
-                      className="block text-xs text-white/55 hover:text-white transition-colors break-all"
+                      className="block text-sm md:text-base text-white/70 hover:text-white transition-colors break-all leading-snug mb-1"
                       data-testid={`link-email-${p.testid}`}
                     >
                       {p.email}
                     </a>
                     <a
                       href={p.phoneHref}
-                      className="block text-xs text-white/55 hover:text-white transition-colors"
+                      className="block text-sm md:text-base text-white/70 hover:text-white transition-colors leading-snug"
                       data-testid={`link-phone-${p.testid}`}
                     >
                       {p.phone}
@@ -1322,15 +1314,21 @@ export default function PartnersWhgDefence() {
                       href={p.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-block mt-1 text-xs text-[#d4af37]/90 hover:text-[#e6c14d] transition-colors"
+                      className="inline-block mt-3 text-sm text-[#d4af37]/90 hover:text-[#e6c14d] transition-colors"
                       data-testid={`link-linkedin-${p.testid}`}
                     >
                       LinkedIn →
                     </a>
                   </div>
-                </motion.div>
-              ))}
-            </div>
+                </div>
+                <img
+                  src={everperformLogo}
+                  alt="Everperform"
+                  className="absolute bottom-5 right-5 md:bottom-6 md:right-6 h-6 md:h-7 w-auto opacity-80"
+                  data-testid={`img-ep-logo-${p.testid}`}
+                />
+              </motion.div>
+            ))}
           </motion.div>
         </div>
       </section>
