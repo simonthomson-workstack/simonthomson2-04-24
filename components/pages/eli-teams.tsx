@@ -2197,6 +2197,39 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
   };
   const [whgMeetings, setWhgMeetings] = useState<WhgMeeting[]>([]);
   const [whgSourceFilter, setWhgSourceFilter] = useState<"all" | "eveda" | "defence">("all");
+
+  const downloadWhgCsv = (rows: WhgMeeting[], filter: "all" | "eveda" | "defence") => {
+    const escape = (val: unknown) => {
+      let s = val === null || val === undefined ? "" : String(val);
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+    const headers = ["name", "role", "email", "phone", "source", "preferredDates", "notes", "createdAt"];
+    const lines = [headers.join(",")];
+    for (const m of rows) {
+      lines.push([
+        escape(m.name),
+        escape(m.role),
+        escape(m.email),
+        escape(m.phone ?? ""),
+        escape(m.source ?? "eveda"),
+        escape(m.preferredDates),
+        escape(m.notes ?? ""),
+        escape(m.createdAt ?? ""),
+      ].join(","));
+    }
+    const csv = lines.join("\r\n");
+    const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const ts = new Date().toISOString().replace(/[:.]/g, "-");
+    a.href = url;
+    a.download = `whg-meetings-${filter}-${ts}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
   const [activeTab, setActiveTab] = useState<"codes" | "logs" | "registrations" | "whg-meetings">("codes");
 
   const headers = { "Content-Type": "application/json", "x-master-password": masterPassword };
@@ -2455,17 +2488,27 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
 
               {activeTab === "whg-meetings" && (
                 <div className="space-y-2">
-                  <div className="flex gap-1 mb-2" data-testid="whg-source-filter">
-                    {(["all", "eveda", "defence"] as const).map((opt) => (
-                      <button
-                        key={opt}
-                        onClick={() => setWhgSourceFilter(opt)}
-                        className={`text-[10px] px-2 py-1 rounded uppercase tracking-wider transition-colors ${whgSourceFilter === opt ? "bg-white/15 text-[#020617]" : "bg-[#020617]/5 text-[#020617]/40 hover:text-[#020617]/60"}`}
-                        data-testid={`button-whg-filter-${opt}`}
-                      >
-                        {opt === "all" ? `All (${whgMeetings.length})` : `${opt} (${whgMeetings.filter((m) => (m.source ?? "eveda") === opt).length})`}
-                      </button>
-                    ))}
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <div className="flex gap-1" data-testid="whg-source-filter">
+                      {(["all", "eveda", "defence"] as const).map((opt) => (
+                        <button
+                          key={opt}
+                          onClick={() => setWhgSourceFilter(opt)}
+                          className={`text-[10px] px-2 py-1 rounded uppercase tracking-wider transition-colors ${whgSourceFilter === opt ? "bg-white/15 text-[#020617]" : "bg-[#020617]/5 text-[#020617]/40 hover:text-[#020617]/60"}`}
+                          data-testid={`button-whg-filter-${opt}`}
+                        >
+                          {opt === "all" ? `All (${whgMeetings.length})` : `${opt} (${whgMeetings.filter((m) => (m.source ?? "eveda") === opt).length})`}
+                        </button>
+                      ))}
+                    </div>
+                    <button
+                      onClick={() => downloadWhgCsv(whgMeetings.filter((m) => whgSourceFilter === "all" || (m.source ?? "eveda") === whgSourceFilter), whgSourceFilter)}
+                      disabled={whgMeetings.filter((m) => whgSourceFilter === "all" || (m.source ?? "eveda") === whgSourceFilter).length === 0}
+                      className="text-[10px] px-2 py-1 rounded uppercase tracking-wider transition-colors bg-[#3EA8AE]/15 text-[#3EA8AE] hover:bg-[#3EA8AE]/25 disabled:opacity-30 disabled:cursor-not-allowed"
+                      data-testid="button-whg-download-csv"
+                    >
+                      Download CSV
+                    </button>
                   </div>
                   {(() => {
                     const filtered = whgMeetings.filter((m) => whgSourceFilter === "all" || (m.source ?? "eveda") === whgSourceFilter);
