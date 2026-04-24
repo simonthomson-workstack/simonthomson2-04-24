@@ -300,7 +300,8 @@ function MacMailCompose({ nudge }: { nudge: Signal["nudge"] }) {
 
 function MacCalendar({ nudge }: { nudge: Signal["nudge"] }) {
   const days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
-  const blocks = [
+  type CalBlock = { start: number; end: number; dense: boolean; eli?: boolean };
+  const blocks: CalBlock[][] = [
     [{ start: 8, end: 22, dense: true }],
     [{ start: 6, end: 24, dense: true }],
     [{ start: 4, end: 23, dense: true }],
