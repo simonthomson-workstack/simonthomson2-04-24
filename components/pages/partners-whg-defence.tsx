@@ -1449,38 +1449,10 @@ export default function PartnersWhgDefence() {
                       {/* Accent bar */}
                       <div className={`h-[2px] w-16 ${s.accentBar} rounded-full mx-auto mt-5 opacity-70`} />
                     </div>
-
-                    {/* Mobile-only flow arrow between steps */}
-                    {idx < 2 && (
-                      <div className="md:hidden mt-6 mb-2 flex flex-col items-center gap-1" aria-hidden>
-                        <div className="w-px h-6 bg-gradient-to-b from-white/20 to-white/5" />
-                        <ArrowRight className="h-4 w-4 text-white/30 rotate-90" />
-                      </div>
-                    )}
                   </motion.div>
                 );
               })}
             </motion.div>
-
-            {/* Desktop arrow markers between steps */}
-            <div className="hidden md:flex absolute top-[78px] left-0 right-0 justify-between px-[33%] pointer-events-none">
-              <motion.div
-                initial={{ opacity: 0, x: -10 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 1.4 }}
-              >
-                <ArrowRight className="h-4 w-4 text-[#9bb07a]/70" />
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: -10 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 1.7 }}
-              >
-                <ArrowRight className="h-4 w-4 text-[#a8b8c4]/70" />
-              </motion.div>
-            </div>
           </div>
 
           {/* Continuous-loop footer band */}
