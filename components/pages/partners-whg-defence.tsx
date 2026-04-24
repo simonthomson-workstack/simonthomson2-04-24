@@ -1289,20 +1289,17 @@ export default function PartnersWhgDefence() {
                   <img
                     src={p.img}
                     alt={p.name}
-                    className="w-16 h-16 rounded-full object-cover border border-[#d4af37]/30 shrink-0"
+                    className="w-28 h-28 md:w-32 md:h-32 rounded-full object-cover border border-[#d4af37]/30 shrink-0"
                     data-testid={`img-contact-${p.testid}`}
                   />
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2 mb-2">
+                    <div className="flex items-center mb-3">
                       <img
                         src={everperformLogo}
                         alt="Everperform"
-                        className="h-3 w-auto opacity-70"
+                        className="h-7 md:h-8 w-auto opacity-90"
                         data-testid={`img-ep-logo-${p.testid}`}
                       />
-                      <span className="text-[10px] font-bold tracking-[0.15em] uppercase text-[#d4af37]/80">
-                        Everperform
-                      </span>
                     </div>
                     <p className="text-sm font-semibold text-white" data-testid={`text-name-${p.testid}`}>
                       {p.name}
