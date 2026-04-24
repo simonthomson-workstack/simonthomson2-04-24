@@ -612,9 +612,9 @@ function IphoneScreen({ signal }: { signal: Signal }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.985 }}
             transition={{
-              // Hold a blank Lock Screen for a beat before the next notification
-              opacity: { duration: 0.7, ease: [0.4, 0, 0.2, 1], delay: 1.4 },
-              default: { duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 1.4 },
+              // Hold a blank Lock Screen for a long beat before the next notification
+              opacity: { duration: 0.7, ease: [0.4, 0, 0.2, 1], delay: 3.2 },
+              default: { duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 3.2 },
               exit: { duration: 0.7, ease: [0.4, 0, 0.2, 1], delay: 0 },
             }}
             className="rounded-[18px] backdrop-blur-xl px-[5%] py-[5%]"
@@ -704,9 +704,9 @@ function WatchScreen({ signal }: { signal: Signal }) {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.97 }}
             transition={{
-              // Empty watch face for a beat before the next prompt arrives
-              opacity: { duration: 0.7, ease: [0.4, 0, 0.2, 1], delay: 1.4 },
-              default: { duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 1.4 },
+              // Empty watch face for a long beat before the next prompt arrives
+              opacity: { duration: 0.7, ease: [0.4, 0, 0.2, 1], delay: 3.2 },
+              default: { duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 3.2 },
               exit: { duration: 0.7, ease: [0.4, 0, 0.2, 1], delay: 0 },
             }}
             className="flex flex-col items-center text-center w-full"
