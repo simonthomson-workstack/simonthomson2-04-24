@@ -1231,6 +1231,14 @@ export default function PartnersWhgDefence() {
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#d4af37]/[0.04] rounded-full blur-3xl" />
           <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#9bb07a]/[0.04] rounded-full blur-3xl" />
+          {/* Section-wide sweep — left → right loop synchronised with step pulses */}
+          <motion.div
+            className="absolute inset-y-0 w-[35%] bg-gradient-to-r from-transparent via-white/[0.035] to-transparent"
+            initial={{ left: "-35%" }}
+            animate={{ left: ["-35%", "100%"] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+            aria-hidden
+          />
         </div>
 
         <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
@@ -1261,6 +1269,7 @@ export default function PartnersWhgDefence() {
           <div className="relative">
             {/* Animated connector line (desktop only) */}
             <div className="hidden md:block absolute top-[88px] left-[16.66%] right-[16.66%] h-px pointer-events-none">
+              {/* Base gradient line — draws in once */}
               <motion.div
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
@@ -1268,6 +1277,22 @@ export default function PartnersWhgDefence() {
                 transition={{ duration: 1.6, ease: "easeOut", delay: 0.4 }}
                 style={{ transformOrigin: "left center" }}
                 className="h-full bg-gradient-to-r from-[#d4af37]/60 via-[#9bb07a]/60 to-[#a8b8c4]/60"
+              />
+              {/* Flowing trailing streak — travels left → right and loops */}
+              <motion.div
+                className="absolute top-1/2 -translate-y-1/2 -translate-x-full h-[3px] w-32 rounded-full bg-gradient-to-r from-transparent via-white/40 to-white/90 blur-[1px]"
+                initial={{ left: "0%" }}
+                animate={{ left: ["0%", "100%"] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                aria-hidden
+              />
+              {/* Bright comet head */}
+              <motion.div
+                className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_18px_4px_rgba(255,255,255,0.7)]"
+                initial={{ left: "0%" }}
+                animate={{ left: ["0%", "100%"] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                aria-hidden
               />
             </div>
 
@@ -1344,19 +1369,31 @@ export default function PartnersWhgDefence() {
                   >
                     {/* Image with pulse rings */}
                     <div className="relative mb-5">
-                      {/* Pulse rings */}
+                      {/* Pulse rings — slow, sequential L→R, looping (6s cycle, 2s offset per step) */}
                       <motion.span
                         className={`absolute inset-0 rounded-full ${s.pulseColor}`}
                         initial={{ scale: 1, opacity: 0 }}
-                        animate={{ scale: [1, 1.35, 1.6], opacity: [0.5, 0.2, 0] }}
-                        transition={{ duration: 2.6, repeat: Infinity, ease: "easeOut", delay: idx * 0.6 }}
+                        animate={{ scale: [1, 1.5, 1.75, 1.75], opacity: [0.6, 0.18, 0, 0] }}
+                        transition={{
+                          duration: 6,
+                          repeat: Infinity,
+                          ease: "easeOut",
+                          times: [0, 0.22, 0.4, 1],
+                          delay: idx * 2,
+                        }}
                         aria-hidden
                       />
                       <motion.span
                         className={`absolute inset-0 rounded-full ${s.pulseColor}`}
                         initial={{ scale: 1, opacity: 0 }}
-                        animate={{ scale: [1, 1.25, 1.45], opacity: [0.4, 0.15, 0] }}
-                        transition={{ duration: 2.6, repeat: Infinity, ease: "easeOut", delay: idx * 0.6 + 1.0 }}
+                        animate={{ scale: [1, 1.3, 1.5, 1.5], opacity: [0.45, 0.12, 0, 0] }}
+                        transition={{
+                          duration: 6,
+                          repeat: Infinity,
+                          ease: "easeOut",
+                          times: [0, 0.18, 0.34, 1],
+                          delay: idx * 2 + 0.6,
+                        }}
                         aria-hidden
                       />
 
