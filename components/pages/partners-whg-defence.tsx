@@ -1,0 +1,1093 @@
+"use client";
+
+/**
+ * WHG × Everperform — Defence partner landing page (hidden, /partners/whg).
+ *
+ * Imagery: stock photographs sourced via Pexels-licensed stock provider
+ * (royalty-free, commercial use permitted). Files saved under public/assets/defence/.
+ * Subjects illustrate defence-adjacent industrial / engineering / remote operating
+ * environments. They are not Defence-released imagery and carry no rank, badge
+ * or unit identifiers.
+ */
+
+import { useState, useRef, useEffect } from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import {
+  ArrowRight,
+  Shield,
+  ShieldCheck,
+  Activity,
+  AlertTriangle,
+  Anchor,
+  Radar,
+  Crosshair,
+  Compass,
+  Target,
+  Users,
+  TrendingUp,
+  TrendingDown,
+  CheckCircle,
+  CheckCircle2,
+  Clock,
+  Eye,
+  MessageSquare,
+  FileCheck,
+  Lock,
+  BarChart3,
+  Layers,
+  Globe,
+  Building2,
+  Plane,
+  Ship,
+  Truck,
+  Wrench,
+  Brain,
+  HeartPulse,
+  Gauge,
+  MapPin,
+  ScrollText,
+} from "lucide-react";
+import { DashboardHeroGraphic } from "@/components/dashboard-hero-graphic";
+
+const whgLogo = "/assets/whg-lockup.png";
+const everperformLogo = "/assets/Everperform_Logo_White_&_Trans_1774342713551.png";
+const macbookFrame = "/assets/Macbook_Pro_Max_14_with_transparent_background_1773610459899.png";
+
+const img = {
+  shipyard: "/assets/defence/defence_naval_shipyard.jpg",
+  vehicle: "/assets/defence/defence_vehicle_manufacturing.jpg",
+  engineering: "/assets/defence/defence_engineering_facility.jpg",
+  infra: "/assets/defence/defence_infrastructure_works.jpg",
+  remote: "/assets/defence/northern_australia_remote.jpg",
+  port: "/assets/defence/defence_port_logistics.jpg",
+  team: "/assets/defence/defence_engineering_team.jpg",
+  hangar: "/assets/defence/defence_aircraft_hangar.jpg",
+};
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
+const stagger = { visible: { transition: { staggerChildren: 0.1 } } };
+
+const contextStats = [
+  { value: "8 / 21", label: "Defence Major Projects with in-year schedule slippage (2023–24)", source: "ANAO Major Projects Report" },
+  { value: "7 / 21", label: "Defence Major Projects with capability or scope under threat", source: "ANAO Major Projects Report" },
+  { value: "3,500 → 8,500+", label: "Projected SA defence-industry direct workforce growth into the 2040s", source: "Commonwealth / SA Defence Workforce Plan" },
+  { value: "54%", label: "Of Australian tradespeople say skills shortages are hurting their mental wellbeing", source: "Beyond Blue Steel Blue 2024" },
+  { value: "1st", label: "Commonwealth employer charged by Comcare over psychosocial risk failures (Defence, 2024)", source: "Comcare" },
+  { value: "Generational", label: "Workforce shortage threatening northern & western Defence base works", source: "ASPI" },
+  { value: "Prevention", label: "Defence & Veteran Mental Health Strategy 2025–30 priority — early intervention, evidence-led action", source: "Department of Defence" },
+  { value: "Remote-isolated", label: "Work conditions formally recognised as drivers of stress, fatigue & disengagement", source: "Comcare / SafeWork NSW" },
+];
+
+const phaseTimeline = [
+  {
+    week: "Week 0–2",
+    phase: "MOBILISE",
+    title: "Cleared onboarding & baseline",
+    desc: "Sovereign-hosted setup across the initial contractor cohort. Baseline psychosocial risk assessment across the 17 SafeWork-recognised hazard dimensions, calibrated to deployed and remote work patterns.",
+    icon: Compass,
+    color: "from-[#c9a961] to-[#d4af37]",
+    accent: "text-[#d4af37]",
+  },
+  {
+    week: "Month 1",
+    phase: "DETECT",
+    title: "Early warning signals",
+    desc: "Continuous, low-friction workforce sensing for fatigue load, role clarity, support access, manager hotspots, and isolation risk. Signals are surfaced before they become claims, attrition, or missed milestones.",
+    icon: Radar,
+    color: "from-[#8a9aa8] to-[#5a6d7a]",
+    accent: "text-[#a8b8c4]",
+  },
+  {
+    week: "Month 2–3",
+    phase: "DIRECT",
+    title: "Action & assurance",
+    desc: "Program leaders and contractor execs receive monthly risk reports with guided conversation frameworks. Every consultation, escalation and follow-up action is captured as a defensible system of record.",
+    icon: Crosshair,
+    color: "from-[#4a5d3a] to-[#6b7d4f]",
+    accent: "text-[#9bb07a]",
+  },
+  {
+    week: "Day 90",
+    phase: "REVIEW",
+    title: "90-day program assurance review",
+    desc: "Formal review of leading-indicator movement, intervention effectiveness, and program-risk linkage. Findings packaged for WHG, prime contractor and ADF program-assurance audiences.",
+    icon: FileCheck,
+    color: "from-[#c9a961] to-[#b8a374]",
+    accent: "text-[#d4af37]",
+  },
+  {
+    week: "Month 4–9",
+    phase: "EXTEND",
+    title: "Cohort & program extension",
+    desc: "Pattern proven on initial cohort extends across additional contractor packages and selected ADF cohorts (remote, high-tempo, low support visibility). Onboarding pathways tightened from cohort 1 learnings.",
+    icon: Layers,
+    color: "from-[#5a6d7a] to-[#3a4a5a]",
+    accent: "text-[#a8b8c4]",
+  },
+  {
+    week: "Month 9–18",
+    phase: "ASSURE",
+    title: "Capability assurance intelligence",
+    desc: "Deidentified cross-cohort intelligence delivered to WHG and program-assurance stakeholders. Trends linked to delivery metrics — schedule, capability availability, retention of cleared skills, claim frequency.",
+    icon: ShieldCheck,
+    color: "from-[#4a5d3a] to-[#2c3a22]",
+    accent: "text-[#9bb07a]",
+  },
+];
+
+const defencePriorities = [
+  {
+    icon: Gauge,
+    title: "Mission-critical delivery reliability",
+    desc: "Convert workforce strain signals into program-risk inputs. Direct attention to the teams, packages and milestones where people risk is most likely to translate into delay or rework.",
+    color: "text-[#d4af37]",
+    bg: "bg-[#d4af37]/10",
+  },
+  {
+    icon: HeartPulse,
+    title: "Prevention-first psychosocial risk",
+    desc: "Address the hazards Comcare and SafeWork have already named — job demands, role clarity, remote/isolated work, support access — before they crystallise into claims or harm events.",
+    color: "text-[#9bb07a]",
+    bg: "bg-[#4a5d3a]/15",
+  },
+  {
+    icon: Users,
+    title: "Retention of cleared, scarce skills",
+    desc: "Engineering, program management, supply-chain and trades capacity are structurally constrained. Early warning of retention risk and overload concentration protects the scarcest capability.",
+    color: "text-[#a8b8c4]",
+    bg: "bg-[#5a6d7a]/15",
+  },
+  {
+    icon: MapPin,
+    title: "Remote & isolated workforce visibility",
+    desc: "Targeted monitoring and support pathways for geographically dispersed teams on northern bases, sustainment yards and field programs — where harm risk and delivery risk both compound.",
+    color: "text-[#d4af37]",
+    bg: "bg-[#d4af37]/10",
+  },
+  {
+    icon: ScrollText,
+    title: "Defensible governance evidence",
+    desc: "A complete, audit-ready record of consultation, intervention and outcome — supporting due diligence, WHS regulator engagement, prime-contractor reporting and program-assurance audits.",
+    color: "text-[#9bb07a]",
+    bg: "bg-[#4a5d3a]/15",
+  },
+  {
+    icon: Brain,
+    title: "Reputation & trust protection",
+    desc: "A visible, evidence-based prevention posture — protecting workforce, contractor, prime and Defence reputation in an environment of growing public and parliamentary scrutiny.",
+    color: "text-[#a8b8c4]",
+    bg: "bg-[#5a6d7a]/15",
+  },
+];
+
+const reportingTiers = [
+  {
+    title: "Contractor Executives",
+    icon: Building2,
+    color: "from-[#c9a961] to-[#d4af37]",
+    accent: "text-[#d4af37]",
+    borderColor: "border-[#d4af37]/25",
+    features: [
+      "Monthly workforce risk reports per package or site",
+      "Manager hotspots & overload concentration",
+      "System of record for consultations & interventions",
+      "Claims-prevention & resilience evidence pack",
+      "Retention-risk early warning on cleared roles",
+      "Compliance evidence aligned to WHS psychosocial regs",
+    ],
+  },
+  {
+    title: "WHG Aggregate",
+    icon: Layers,
+    color: "from-[#5a6d7a] to-[#3a4a5a]",
+    accent: "text-[#a8b8c4]",
+    borderColor: "border-[#a8b8c4]/25",
+    features: [
+      "Deidentified cross-contractor analytics",
+      "Pattern analysis across trades, regions & program types",
+      "Workforce-condition benchmarks for the WHG network",
+      "Program-effectiveness evidence for prime stakeholders",
+      "Insight pack for advocacy and capability planning",
+    ],
+  },
+  {
+    title: "ADF Program Assurance",
+    icon: ShieldCheck,
+    color: "from-[#4a5d3a] to-[#2c3a22]",
+    accent: "text-[#9bb07a]",
+    borderColor: "border-[#9bb07a]/25",
+    features: [
+      "Deidentified workforce-risk lens on contractor delivery",
+      "Leading indicators linked to schedule & capability risk",
+      "Prevention posture evidence for assurance reviews",
+      "Trend visibility across northern & sustainment programs",
+      "Aligned to Defence MH&W Strategy 2025–30 priorities",
+    ],
+  },
+];
+
+const certifications = [
+  { icon: Lock, title: "Australian Data", desc: "Sovereign hosting" },
+  { icon: ShieldCheck, title: "ISO 27001 aligned", desc: "Information security" },
+  { icon: FileCheck, title: "ISO 9001", desc: "Quality standards" },
+  { icon: Shield, title: "SOC 2 controls", desc: "Operational integrity" },
+  { icon: Globe, title: "Privacy Act aligned", desc: "Workforce data handling" },
+  { icon: ShieldCheck, title: "WHS regulator mapped", desc: "Comcare / SafeWork" },
+];
+
+function MiniMacbookDashboard() {
+  const screenRef = useRef<HTMLDivElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = screenRef.current;
+    const inner = innerRef.current;
+    if (!container || !inner) return;
+    const sync = () => {
+      const s = container.offsetWidth / 1080;
+      inner.style.transform = `scale(${s})`;
+    };
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="relative w-full max-w-[700px] mx-auto">
+      <div className="absolute -inset-8 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.16)_0%,rgba(74,93,58,0.08)_40%,transparent_75%)] z-[-1] rounded-3xl" />
+      <img
+        src={macbookFrame}
+        alt="Everperform workforce intelligence dashboard preview"
+        className="relative z-0 w-full h-auto pointer-events-none select-none drop-shadow-2xl"
+        draggable={false}
+      />
+      <div
+        ref={screenRef}
+        className="absolute z-10 overflow-hidden"
+        style={{
+          top: "4.87%",
+          left: "15.58%",
+          width: "68.84%",
+          height: "80.44%",
+          borderRadius: "2% / 3.1%",
+          background: "#ffffff",
+        }}
+      >
+        <div ref={innerRef} style={{ width: 1080, height: 756, transformOrigin: "top left" }}>
+          <DashboardHeroGraphic />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function scrollToSection(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+}
+
+interface DefenceFormState {
+  name: string;
+  role: string;
+  email: string;
+  phone: string;
+  preferredDates: string;
+  notes: string;
+}
+
+const emptyForm: DefenceFormState = {
+  name: "",
+  role: "",
+  email: "",
+  phone: "",
+  preferredDates: "",
+  notes: "",
+};
+
+function DefenceLeadForm() {
+  const [form, setForm] = useState<DefenceFormState>(emptyForm);
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [error, setError] = useState<string | null>(null);
+
+  const update =
+    (k: keyof DefenceFormState) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      setForm({ ...form, [k]: e.target.value });
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("submitting");
+    setError(null);
+    try {
+      const taggedNotes = `[Defence Briefing — /partners/whg]${form.notes ? "\n" + form.notes : ""}`;
+      const res = await fetch("/api/whg-meeting-request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          role: form.role,
+          email: form.email,
+          phone: form.phone,
+          preferredDates: form.preferredDates || "Flexible — defence briefing",
+          notes: taggedNotes,
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok && json?.success) {
+        setStatus("success");
+      } else {
+        setStatus("error");
+        setError(json?.error || "Something went wrong. Please try again.");
+      }
+    } catch {
+      setStatus("error");
+      setError("Network error. Please try again.");
+    }
+  };
+
+  if (status === "success") {
+    return (
+      <motion.div
+        initial={{ opacity: 0, scale: 0.97 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="bg-[#0d1a2c]/80 backdrop-blur-xl border border-[#9bb07a]/30 rounded-2xl p-10 text-center"
+        data-testid="defence-form-success"
+      >
+        <div className="w-16 h-16 mx-auto rounded-full bg-[#4a5d3a]/30 flex items-center justify-center mb-5 border border-[#9bb07a]/40">
+          <CheckCircle2 className="h-8 w-8 text-[#9bb07a]" />
+        </div>
+        <h3 className="text-xl font-bold text-white mb-2">Request received</h3>
+        <p className="text-sm text-white/60">
+          Matt and Simon have been notified and will be in touch shortly to confirm a defence briefing.
+        </p>
+      </motion.div>
+    );
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="bg-[#0d1a2c]/70 backdrop-blur-xl border border-[#d4af37]/20 rounded-2xl p-8 md:p-10 space-y-5"
+      data-testid="form-defence-lead"
+    >
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div>
+          <label className="block text-xs font-semibold tracking-wider uppercase text-[#d4af37]/80 mb-2">Name *</label>
+          <input
+            type="text"
+            required
+            value={form.name}
+            onChange={update("name")}
+            className="w-full bg-[#0a1424] border border-white/[0.1] rounded-lg px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-[#d4af37]/50 transition-colors"
+            placeholder="Full name"
+            data-testid="input-defence-name"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-semibold tracking-wider uppercase text-[#d4af37]/80 mb-2">Role *</label>
+          <input
+            type="text"
+            required
+            value={form.role}
+            onChange={update("role")}
+            className="w-full bg-[#0a1424] border border-white/[0.1] rounded-lg px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-[#d4af37]/50 transition-colors"
+            placeholder="Program lead, contractor exec, etc."
+            data-testid="input-defence-role"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-semibold tracking-wider uppercase text-[#d4af37]/80 mb-2">Email *</label>
+          <input
+            type="email"
+            required
+            value={form.email}
+            onChange={update("email")}
+            className="w-full bg-[#0a1424] border border-white/[0.1] rounded-lg px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-[#d4af37]/50 transition-colors"
+            placeholder="you@organisation.com"
+            data-testid="input-defence-email"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-semibold tracking-wider uppercase text-[#d4af37]/80 mb-2">Phone</label>
+          <input
+            type="tel"
+            value={form.phone}
+            onChange={update("phone")}
+            className="w-full bg-[#0a1424] border border-white/[0.1] rounded-lg px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-[#d4af37]/50 transition-colors"
+            placeholder="+61 4XX XXX XXX"
+            data-testid="input-defence-phone"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label className="block text-xs font-semibold tracking-wider uppercase text-[#d4af37]/80 mb-2">Preferred briefing window</label>
+        <input
+          type="text"
+          value={form.preferredDates}
+          onChange={update("preferredDates")}
+          className="w-full bg-[#0a1424] border border-white/[0.1] rounded-lg px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-[#d4af37]/50 transition-colors"
+          placeholder="e.g. Next 2–3 weeks, Tue/Thu mornings"
+          data-testid="input-defence-dates"
+        />
+      </div>
+
+      <div>
+        <label className="block text-xs font-semibold tracking-wider uppercase text-[#d4af37]/80 mb-2">Notes (optional)</label>
+        <textarea
+          value={form.notes}
+          onChange={update("notes")}
+          rows={3}
+          className="w-full bg-[#0a1424] border border-white/[0.1] rounded-lg px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-[#d4af37]/50 transition-colors resize-none"
+          placeholder="Programs, contractor environment, areas of concern…"
+          data-testid="input-defence-notes"
+        />
+      </div>
+
+      {status === "error" && (
+        <p className="text-sm text-red-300" data-testid="text-defence-error">
+          {error || "Something went wrong. Please try again."}
+        </p>
+      )}
+
+      <Button
+        type="submit"
+        disabled={status === "submitting"}
+        className="w-full gap-2 bg-gradient-to-r from-[#c9a961] to-[#d4af37] hover:from-[#d4af37] hover:to-[#e6c14d] border-0 text-[#0a1424] py-6 text-base font-semibold rounded-lg"
+        data-testid="button-submit-defence-lead"
+      >
+        {status === "submitting" ? "Submitting…" : (
+          <>
+            Request a defence briefing <ArrowRight className="h-4 w-4" />
+          </>
+        )}
+      </Button>
+
+      <p className="text-[10px] text-white/30 text-center tracking-wide">
+        Submissions are routed to the WHG × Everperform partnership leads. Marked as a defence briefing request.
+      </p>
+    </form>
+  );
+}
+
+export default function PartnersWhgDefence() {
+  return (
+    <div className="min-h-screen bg-[#070d18] text-white overflow-x-hidden">
+      {/* Faint topographic / insignia geometry layer */}
+      <div className="pointer-events-none fixed inset-0 z-0 opacity-[0.05]" aria-hidden="true">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(212,175,55,0.4),transparent_50%),radial-gradient(circle_at_80%_60%,rgba(74,93,58,0.4),transparent_55%),radial-gradient(circle_at_50%_100%,rgba(90,109,122,0.4),transparent_60%)]" />
+      </div>
+
+      <nav
+        className="sticky top-0 z-50 bg-[#070d18]/85 backdrop-blur-xl border-b border-[#d4af37]/15"
+        data-testid="nav-defence"
+      >
+        <div className="max-w-[1400px] mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-3 md:gap-5">
+            <img src={whgLogo} alt="Wilson Hammond Group" className="h-9 md:h-11 w-auto" data-testid="img-whg-logo-nav" />
+            <div className="w-px h-8 bg-[#d4af37]/30" />
+            <img src={everperformLogo} alt="Everperform" className="h-5 md:h-6 w-auto" data-testid="img-ep-logo-nav" />
+          </div>
+          <div className="hidden md:flex items-center gap-4">
+            <button onClick={() => scrollToSection("context")} className="text-xs font-semibold tracking-wider uppercase text-white/55 hover:text-white transition-colors px-3 py-2 rounded" data-testid="nav-context">Context</button>
+            <button onClick={() => scrollToSection("priorities")} className="text-xs font-semibold tracking-wider uppercase text-white/55 hover:text-white transition-colors px-3 py-2 rounded" data-testid="nav-priorities">Priorities</button>
+            <button onClick={() => scrollToSection("roadmap")} className="text-xs font-semibold tracking-wider uppercase text-white/55 hover:text-white transition-colors px-3 py-2 rounded" data-testid="nav-roadmap">Roadmap</button>
+            <button onClick={() => scrollToSection("platform")} className="text-xs font-semibold tracking-wider uppercase text-white/55 hover:text-white transition-colors px-3 py-2 rounded" data-testid="nav-platform">Platform</button>
+            <Button
+              size="sm"
+              className="gap-1.5 bg-gradient-to-r from-[#c9a961] to-[#d4af37] hover:from-[#d4af37] hover:to-[#e6c14d] border-0 text-[#0a1424] font-semibold"
+              onClick={() => scrollToSection("contact")}
+              data-testid="button-nav-contact"
+            >
+              Request briefing <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </div>
+        </div>
+      </nav>
+
+      {/* HERO */}
+      <section className="relative overflow-hidden border-b border-[#d4af37]/10" data-testid="section-defence-hero">
+        <div className="absolute inset-0 z-0">
+          <img
+            src={img.shipyard}
+            alt="Heavy industrial shipyard with cranes at dusk — illustrative of defence sustainment environments"
+            className="w-full h-full object-cover opacity-25"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#070d18]/70 via-[#070d18]/85 to-[#070d18]" />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[600px] bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.10)_0%,transparent_65%)]" />
+        </div>
+
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12 pt-20 pb-16 md:pt-28 md:pb-24">
+          <motion.div initial="hidden" animate="visible" variants={stagger} className="max-w-4xl">
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-[#d4af37]/10 border border-[#d4af37]/30 rounded-full px-5 py-2 mb-8">
+              <Shield className="h-4 w-4 text-[#d4af37]" />
+              <span className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#d4af37]">
+                Workforce Intelligence for Defence Program Delivery
+              </span>
+            </motion.div>
+
+            <motion.h1
+              variants={fadeUp}
+              className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-[1.08] tracking-tight"
+              data-testid="text-defence-hero-heading"
+            >
+              Mission-critical delivery
+              <br />
+              <span className="bg-gradient-to-r from-[#d4af37] via-[#e6c14d] to-[#c9a961] bg-clip-text text-transparent">
+                depends on the people who deliver it.
+              </span>
+            </motion.h1>
+
+            <motion.p variants={fadeUp} className="text-lg md:text-xl text-white/65 max-w-3xl mb-6 leading-relaxed">
+              A workforce intelligence and proactive risk-mitigation layer for ADF-related program delivery — built for contractor workforces operating under remote, security-constrained, schedule-sensitive conditions, and extending to selected ADF cohorts where prevention is the priority.
+            </motion.p>
+
+            <motion.p variants={fadeUp} className="text-sm text-white/45 max-w-2xl mb-10">
+              A partnership between Wilson Hammond Group and Everperform — translating early warning signals into measured action, defensible governance, and protected program reliability.
+            </motion.p>
+
+            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-4">
+              <Button
+                size="lg"
+                className="gap-2 bg-gradient-to-r from-[#c9a961] to-[#d4af37] hover:from-[#d4af37] hover:to-[#e6c14d] border-0 text-[#0a1424] px-8 py-6 text-base font-semibold"
+                onClick={() => scrollToSection("contact")}
+                data-testid="button-hero-cta"
+              >
+                Request a defence briefing <ArrowRight className="h-4 w-4" />
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="gap-2 border-[#d4af37]/30 text-white/80 hover:text-white hover:bg-[#d4af37]/10 px-8 py-6 text-base bg-transparent"
+                onClick={() => scrollToSection("context")}
+                data-testid="button-hero-context"
+              >
+                Understand the context
+              </Button>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* CONTEXT STATS */}
+      <section id="context" className="relative py-20 md:py-24 border-b border-white/[0.06]" data-testid="section-context">
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="max-w-3xl mb-12">
+            <motion.p variants={fadeUp} className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#9bb07a] mb-3">
+              The operating context
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold mb-5" data-testid="text-context-heading">
+              Defence delivery is colliding with a structural{" "}
+              <span className="bg-gradient-to-r from-[#d4af37] to-[#e6c14d] bg-clip-text text-transparent">workforce constraint</span>
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-white/55 leading-relaxed">
+              Public evidence from ANAO, ASPI, Comcare, Safe Work Australia, the Royal Commission into Defence and Veteran Suicide, and the Department of Defence describes the same pattern: scarce skills, remote conditions, intense schedule pressure, schedule slippage, capability under threat, and rising psychosocial exposure. People risk has become program risk.
+            </motion.p>
+          </motion.div>
+
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {contextStats.map((stat, idx) => (
+              <motion.div
+                key={stat.label}
+                variants={fadeUp}
+                className="bg-[#0d1a2c]/60 border border-[#d4af37]/15 rounded-xl p-5 backdrop-blur-sm"
+                data-testid={`context-stat-${idx}`}
+              >
+                <p className="text-2xl md:text-3xl font-bold bg-gradient-to-b from-[#e6c14d] to-[#c9a961] bg-clip-text text-transparent mb-2">
+                  {stat.value}
+                </p>
+                <p className="text-xs text-white/60 leading-relaxed mb-1">{stat.label}</p>
+                <p className="text-[9px] text-white/30 uppercase tracking-wider">{stat.source}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* PEOPLE RISK → PROGRAM RISK */}
+      <section className="relative py-20 md:py-24 border-b border-white/[0.06]" data-testid="section-cascade">
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-12 items-center mb-16">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+              <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-[#5a6d7a]/15 border border-[#a8b8c4]/25 rounded-full px-5 py-2 mb-6">
+                <AlertTriangle className="h-4 w-4 text-[#a8b8c4]" />
+                <span className="text-[11px] font-bold tracking-[0.15em] uppercase text-[#a8b8c4]">From people risk to delivery risk</span>
+              </motion.div>
+              <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold mb-5" data-testid="text-cascade-heading">
+                Workforce strain is{" "}
+                <span className="bg-gradient-to-r from-[#a8b8c4] to-[#d4af37] bg-clip-text text-transparent">a credible, under-managed contributor</span>{" "}
+                to capability under-delivery.
+              </motion.h2>
+              <motion.p variants={fadeUp} className="text-base text-white/55 leading-relaxed mb-4">
+                ASPI has warned that capacity constraints, labour shortages, high labour cost and industry reluctance threaten timely, budget-compliant delivery of northern and western Defence base upgrades. ANAO's 2023–24 Major Projects Report found 8 of 21 projects experienced in-year schedule slippage and 7 had capability or scope under threat.
+              </motion.p>
+              <motion.p variants={fadeUp} className="text-base text-white/55 leading-relaxed">
+                Comcare's 2024 charging of the Department of Defence over alleged psychosocial risk failures — the first Commonwealth employer matter of its kind — confirms that prevention, early intervention and evidence-led action are now expectations, not options.
+              </motion.p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+              className="relative"
+            >
+              <div className="relative rounded-2xl overflow-hidden border border-[#d4af37]/20 shadow-2xl">
+                <img
+                  src={img.vehicle}
+                  alt="Industrial vehicle and equipment manufacturing line — illustrative of defence-industry production"
+                  className="w-full h-[320px] object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#070d18]/80 via-[#070d18]/20 to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4">
+                  <p className="text-[10px] font-bold tracking-[0.18em] uppercase text-[#d4af37]">Defence-industry production</p>
+                  <p className="text-xs text-white/70">Where scarce skills and intense tempo compound risk</p>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Cascade cards */}
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
+          >
+            {[
+              {
+                icon: HeartPulse,
+                title: "Workforce condition",
+                desc: "High job demands, role ambiguity, remote/isolated work, weak support visibility, fatigue load.",
+                accent: "text-[#9bb07a]",
+                bg: "bg-[#4a5d3a]/15",
+                border: "border-[#9bb07a]/25",
+              },
+              {
+                icon: AlertTriangle,
+                title: "Leading-indicator harm",
+                desc: "Burnout, attrition risk, claim formation, manager hotspots, disengagement, presenteeism.",
+                accent: "text-[#d4af37]",
+                bg: "bg-[#d4af37]/10",
+                border: "border-[#d4af37]/25",
+              },
+              {
+                icon: Clock,
+                title: "Program impact",
+                desc: "Slippage, rework, claim cost, lost time, milestone risk, expenditure premium, audit exposure.",
+                accent: "text-[#a8b8c4]",
+                bg: "bg-[#5a6d7a]/15",
+                border: "border-[#a8b8c4]/25",
+              },
+              {
+                icon: ShieldCheck,
+                title: "Capability impact",
+                desc: "Reduced availability of estate, sustainment, vehicles and platforms when Defence needs them.",
+                accent: "text-[#d4af37]",
+                bg: "bg-[#d4af37]/10",
+                border: "border-[#d4af37]/25",
+              },
+            ].map((c) => {
+              const Icon = c.icon;
+              return (
+                <motion.div
+                  key={c.title}
+                  variants={fadeUp}
+                  className={`${c.bg} ${c.border} border rounded-xl p-5`}
+                  data-testid={`cascade-${c.title.toLowerCase().replace(/\s+/g, "-")}`}
+                >
+                  <Icon className={`h-5 w-5 ${c.accent} mb-3`} />
+                  <h3 className="text-sm font-bold text-white mb-2">{c.title}</h3>
+                  <p className="text-xs text-white/55 leading-relaxed">{c.desc}</p>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* IMAGE STRIP — operating environments */}
+      <section className="relative py-16 border-b border-white/[0.06]" data-testid="section-environments">
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="max-w-3xl mb-10">
+            <motion.p variants={fadeUp} className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#a8b8c4] mb-3">
+              Operating environments
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-bold" data-testid="text-environments-heading">
+              Built for the conditions that actually drive risk.
+            </motion.h2>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="grid grid-cols-2 md:grid-cols-4 gap-3"
+          >
+            {[
+              { src: img.engineering, label: "Engineering & sustainment", icon: Wrench },
+              { src: img.infra, label: "Base & infrastructure works", icon: Building2 },
+              { src: img.remote, label: "Remote & northern operations", icon: MapPin },
+              { src: img.port, label: "Port & logistics nodes", icon: Anchor },
+              { src: img.team, label: "Cleared trades & specialists", icon: Users },
+              { src: img.hangar, label: "Aviation sustainment", icon: Plane },
+              { src: img.shipyard, label: "Naval shipbuilding & sustainment", icon: Ship },
+              { src: img.vehicle, label: "Vehicle & platform production", icon: Truck },
+            ].map((e) => {
+              const Icon = e.icon;
+              return (
+                <motion.figure
+                  key={e.label}
+                  variants={fadeUp}
+                  className="relative rounded-xl overflow-hidden border border-[#d4af37]/15 group"
+                  data-testid={`env-tile-${e.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                >
+                  <img
+                    src={e.src}
+                    alt={`${e.label} — illustrative defence-adjacent environment`}
+                    className="w-full h-32 md:h-36 object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#070d18]/90 via-[#070d18]/20 to-transparent" />
+                  <figcaption className="absolute bottom-2 left-2 right-2 flex items-center gap-1.5">
+                    <Icon className="h-3 w-3 text-[#d4af37]" />
+                    <span className="text-[10px] font-semibold text-white/85 leading-tight">{e.label}</span>
+                  </figcaption>
+                </motion.figure>
+              );
+            })}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* PRIORITIES */}
+      <section id="priorities" className="relative py-20 md:py-24 border-b border-white/[0.06]" data-testid="section-priorities">
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="max-w-3xl mx-auto text-center mb-14">
+            <motion.p variants={fadeUp} className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#d4af37] mb-3">
+              Defence-aligned priorities
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold mb-5" data-testid="text-priorities-heading">
+              What this partnership protects
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-white/55 leading-relaxed">
+              The conversation isn't a wellbeing add-on. It's a measurable layer of program assurance — aligned to the Defence and Veteran Mental Health and Wellbeing Strategy 2025–2030 emphasis on prevention, early intervention and evidence-led action.
+            </motion.p>
+          </motion.div>
+
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {defencePriorities.map((p) => {
+              const Icon = p.icon;
+              return (
+                <motion.div
+                  key={p.title}
+                  variants={fadeUp}
+                  className="bg-[#0d1a2c]/55 border border-[#d4af37]/15 rounded-2xl p-6 hover:bg-[#0d1a2c]/75 hover:border-[#d4af37]/30 transition-colors"
+                  data-testid={`priority-${p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                >
+                  <div className={`w-10 h-10 rounded-lg ${p.bg} flex items-center justify-center mb-4 border border-white/10`}>
+                    <Icon className={`h-5 w-5 ${p.color}`} />
+                  </div>
+                  <h3 className="text-sm font-bold text-white mb-2">{p.title}</h3>
+                  <p className="text-xs text-white/55 leading-relaxed">{p.desc}</p>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ROADMAP */}
+      <section id="roadmap" className="relative py-20 md:py-24 border-b border-white/[0.06]" data-testid="section-roadmap">
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="max-w-3xl mb-14">
+            <motion.p variants={fadeUp} className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#9bb07a] mb-3">
+              Phased deployment
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold mb-5" data-testid="text-roadmap-heading">
+              From mobilise to capability assurance
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-white/55 leading-relaxed">
+              A measured, six-stage deployment that proves the pattern on an initial contractor cohort, validates at 90 days, then extends across additional packages and selected ADF cohorts.
+            </motion.p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {phaseTimeline.map((p, idx) => {
+              const Icon = p.icon;
+              return (
+                <motion.div
+                  key={p.title}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: idx * 0.05 }}
+                  className="relative bg-[#0d1a2c]/60 border border-[#d4af37]/15 rounded-2xl p-6"
+                  data-testid={`phase-${p.phase.toLowerCase()}`}
+                >
+                  <div className="flex items-start justify-between mb-4">
+                    <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${p.color} flex items-center justify-center`}>
+                      <Icon className="h-5 w-5 text-[#0a1424]" />
+                    </div>
+                    <div className="text-right">
+                      <p className={`text-[10px] font-bold tracking-[0.2em] uppercase ${p.accent}`}>{p.phase}</p>
+                      <p className="text-[10px] text-white/40 mt-1">{p.week}</p>
+                    </div>
+                  </div>
+                  <h3 className="text-base font-bold text-white mb-2">{p.title}</h3>
+                  <p className="text-xs text-white/55 leading-relaxed">{p.desc}</p>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* REPORTING TIERS */}
+      <section className="relative py-20 md:py-24 border-b border-white/[0.06]" data-testid="section-tiers">
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="max-w-3xl mx-auto text-center mb-14">
+            <motion.p variants={fadeUp} className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#a8b8c4] mb-3">
+              Reporting & governance tiers
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold mb-5" data-testid="text-tiers-heading">
+              The right insight at every level
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-white/55 leading-relaxed">
+              Individual support pathways stay protected. Aggregate intelligence and assurance evidence flow up to contractor execs, the WHG network, and Defence program-assurance audiences — without compromising worker trust.
+            </motion.p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {reportingTiers.map((t) => {
+              const Icon = t.icon;
+              return (
+                <motion.div
+                  key={t.title}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5 }}
+                  className={`bg-[#0d1a2c]/65 border ${t.borderColor} rounded-2xl p-7 flex flex-col`}
+                  data-testid={`tier-${t.title.toLowerCase().replace(/\s+/g, "-")}`}
+                >
+                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${t.color} flex items-center justify-center mb-5`}>
+                    <Icon className="h-6 w-6 text-[#0a1424]" />
+                  </div>
+                  <h3 className="text-lg font-bold text-white mb-4">{t.title}</h3>
+                  <ul className="space-y-2.5">
+                    {t.features.map((f) => (
+                      <li key={f} className="flex items-start gap-2 text-xs text-white/65 leading-relaxed">
+                        <CheckCircle className={`h-3.5 w-3.5 ${t.accent} mt-0.5 shrink-0`} />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* PLATFORM SHOWCASE */}
+      <section id="platform" className="relative py-20 md:py-24 border-b border-white/[0.06]" data-testid="section-platform">
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-12 items-center">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+              <motion.p variants={fadeUp} className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#d4af37] mb-3">
+                The platform
+              </motion.p>
+              <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold mb-5" data-testid="text-platform-heading">
+                One pane for{" "}
+                <span className="bg-gradient-to-r from-[#d4af37] to-[#e6c14d] bg-clip-text text-transparent">
+                  workforce condition, action and assurance
+                </span>
+              </motion.h2>
+              <motion.p variants={fadeUp} className="text-base text-white/55 leading-relaxed mb-6">
+                Continuous workforce sensing, leading-indicator analytics, manager enablement, and a defensible system of record. Designed for dispersed contractor teams and high-tempo program environments — sovereign-hosted, privacy-conscious, action-oriented.
+              </motion.p>
+              <motion.ul variants={stagger} className="space-y-3 mb-8">
+                {[
+                  { icon: Radar, text: "Low-friction pulse — calibrated for deployed and remote work patterns" },
+                  { icon: Eye, text: "Leading-indicator dashboards for program leaders and contractor execs" },
+                  { icon: MessageSquare, text: "Guided manager conversations with capture for governance evidence" },
+                  { icon: BarChart3, text: "Deidentified aggregate intelligence for WHG and assurance audiences" },
+                  { icon: Lock, text: "Australian sovereign data hosting with privacy-by-design controls" },
+                ].map((f) => {
+                  const Icon = f.icon;
+                  return (
+                    <motion.li key={f.text} variants={fadeUp} className="flex items-start gap-3 text-sm text-white/65">
+                      <div className="w-7 h-7 rounded-lg bg-[#d4af37]/15 border border-[#d4af37]/30 flex items-center justify-center shrink-0">
+                        <Icon className="h-3.5 w-3.5 text-[#d4af37]" />
+                      </div>
+                      <span className="leading-relaxed">{f.text}</span>
+                    </motion.li>
+                  );
+                })}
+              </motion.ul>
+
+              <motion.div variants={fadeUp} className="grid grid-cols-3 gap-2">
+                {certifications.map((c) => {
+                  const Icon = c.icon;
+                  return (
+                    <div key={c.title} className="bg-[#0d1a2c]/60 border border-[#d4af37]/15 rounded-lg p-3 text-center" data-testid={`cert-${c.title.toLowerCase().replace(/\s+/g, "-")}`}>
+                      <Icon className="h-4 w-4 text-[#d4af37] mx-auto mb-1.5" />
+                      <p className="text-[10px] font-bold text-white leading-tight">{c.title}</p>
+                      <p className="text-[9px] text-white/45 leading-tight mt-0.5">{c.desc}</p>
+                    </div>
+                  );
+                })}
+              </motion.div>
+            </motion.div>
+
+            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
+              <MiniMacbookDashboard />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* MESSAGE FRAMES */}
+      <section className="relative py-20 md:py-24 border-b border-white/[0.06]" data-testid="section-frames">
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="max-w-3xl mb-12">
+            <motion.p variants={fadeUp} className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#9bb07a] mb-3">
+              How we frame it for defence audiences
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold" data-testid="text-frames-heading">
+              Operational language. Mission-aligned outcomes.
+            </motion.h2>
+          </motion.div>
+
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {[
+              {
+                icon: Radar,
+                head: "Early warning for delivery reliability",
+                body: "Detect workforce conditions that threaten safety, retention and milestone achievement — before they become incidents, claims or slippage.",
+                refs: "Comcare; ANAO; ASPI",
+              },
+              {
+                icon: HeartPulse,
+                head: "Prevention-first psychosocial risk",
+                body: "Manage the 17 SafeWork-recognised hazards in remote, pressured, high-consequence environments — aligned with Defence's published prevention strategy.",
+                refs: "Safe Work Australia; Defence MH&W Strategy 2025–30",
+              },
+              {
+                icon: Crosshair,
+                head: "Direct support to where it matters",
+                body: "Limited support resources are aimed at the right teams, managers, locations and work packages before issues escalate or compound.",
+                refs: "SafeWork NSW; ASPI",
+              },
+              {
+                icon: ScrollText,
+                head: "From sentiment to assurance evidence",
+                body: "Convert noisy workforce signal into measured action, governance evidence and program assurance — a defensible record at every tier.",
+                refs: "Defence MH&W Strategy 2025–30; Comcare",
+              },
+            ].map((f) => {
+              const Icon = f.icon;
+              return (
+                <motion.div
+                  key={f.head}
+                  variants={fadeUp}
+                  className="bg-[#0d1a2c]/55 border border-[#d4af37]/15 rounded-2xl p-6"
+                  data-testid={`frame-${f.head.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-lg bg-[#d4af37]/15 border border-[#d4af37]/30 flex items-center justify-center shrink-0">
+                      <Icon className="h-5 w-5 text-[#d4af37]" />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-bold text-white mb-2">{f.head}</h3>
+                      <p className="text-sm text-white/60 leading-relaxed mb-2">{f.body}</p>
+                      <p className="text-[10px] text-white/30 uppercase tracking-wider">Public references: {f.refs}</p>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="text-[10px] text-white/30 mt-8 max-w-3xl leading-relaxed"
+          >
+            Public sources cited above include the Department of Defence Defence and Veteran Mental Health and Wellbeing Strategy 2025–2030; ANAO Major Projects Reports; ASPI analysis on northern and western Defence construction workforce challenges; Comcare guidance and enforcement releases on psychosocial hazards and remote/isolated work; Safe Work Australia and SafeWork NSW remote-work guidance; Beyond Blue Steel Blue 2024 tradies survey; and the Royal Commission into Defence and Veteran Suicide Final Report. The page does not assert direct causal claims between any single workforce factor and any specific Defence project outcome.
+          </motion.p>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="relative py-20 md:py-28" data-testid="section-contact">
+        <div className="absolute inset-0 z-0">
+          <img
+            src={img.remote}
+            alt="Remote Australian operating environment"
+            className="w-full h-full object-cover opacity-15"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#070d18] via-[#070d18]/90 to-[#070d18]" />
+        </div>
+        <div className="relative max-w-[1100px] mx-auto px-6 md:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-12 items-start">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+              <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-[#d4af37]/10 border border-[#d4af37]/30 rounded-full px-5 py-2 mb-6">
+                <Target className="h-4 w-4 text-[#d4af37]" />
+                <span className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#d4af37]">Request a defence briefing</span>
+              </motion.div>
+              <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold mb-5" data-testid="text-contact-heading">
+                A conversation, not a pitch.
+              </motion.h2>
+              <motion.p variants={fadeUp} className="text-base text-white/60 leading-relaxed mb-6">
+                We'll walk through the workforce-intelligence approach, the evidence base, and how the model fits your specific contractor environment, program portfolio, or ADF cohort. You'll leave with a defensible view of where to start.
+              </motion.p>
+
+              <motion.ul variants={stagger} className="space-y-3">
+                {[
+                  "Sovereign-hosted, privacy-conscious by design",
+                  "Aligned to Defence's published prevention strategy",
+                  "Built for remote, dispersed, high-tempo environments",
+                  "Evidence outputs suited to program assurance reviews",
+                ].map((line) => (
+                  <motion.li key={line} variants={fadeUp} className="flex items-start gap-3 text-sm text-white/65">
+                    <CheckCircle2 className="h-4 w-4 text-[#9bb07a] mt-0.5 shrink-0" />
+                    <span>{line}</span>
+                  </motion.li>
+                ))}
+              </motion.ul>
+            </motion.div>
+
+            <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
+              <DefenceLeadForm />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="relative py-10 border-t border-[#d4af37]/15 bg-[#040810]" data-testid="footer-defence">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-4">
+            <img src={whgLogo} alt="Wilson Hammond Group" className="h-8 w-auto opacity-90" />
+            <div className="w-px h-6 bg-[#d4af37]/25" />
+            <img src={everperformLogo} alt="Everperform" className="h-4 w-auto opacity-80" />
+          </div>
+          <p className="text-[10px] text-white/30 text-center md:text-right max-w-md">
+            Wilson Hammond Group × Everperform — workforce intelligence for defence program delivery.
+            <br />
+            Hidden partner page. Not for public distribution. © {new Date().getFullYear()} Everperform Pty Ltd.
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}

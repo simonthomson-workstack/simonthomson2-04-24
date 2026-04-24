@@ -305,3 +305,51 @@ id = "kvDkY9asy5kxErf-A8pWn"
 uri = "file://new-resources-added.md"
 type = "text"
 title = "New Resources Added — 29 March 2026"
+
+[[outputs]]
+id = "rzhFsIaGNbCq5lTcbJfUJ"
+uri = "file://attached_assets/stock_images/defence_naval_shipyard.jpg"
+type = "image"
+title = "Australian naval shipyard shipbuilding crane port industrial"
+
+[[outputs]]
+id = "-5zQgyYPFSWB6kFDb5fPk"
+uri = "file://attached_assets/stock_images/defence_vehicle_manufacturing.jpg"
+type = "image"
+title = "Defence vehicle manufacturing factory engineering"
+
+[[outputs]]
+id = "LpbQhB2P3dkwngWDlymrZ"
+uri = "file://attached_assets/stock_images/defence_engineering_facility.jpg"
+type = "image"
+title = "Heavy industrial engineering facility welder sparks"
+
+[[outputs]]
+id = "aRpT9UX2StW8khpct03_v"
+uri = "file://attached_assets/stock_images/defence_infrastructure_works.jpg"
+type = "image"
+title = "Construction infrastructure site cranes Australia outback"
+
+[[outputs]]
+id = "dxyjOrJ9GVlqAPrUspiy_"
+uri = "file://attached_assets/stock_images/northern_australia_remote.jpg"
+type = "image"
+title = "Northern Australia remote outback red landscape aerial"
+
+[[outputs]]
+id = "8F8Da8fuqVCPNs0xG1urQ"
+uri = "file://attached_assets/stock_images/defence_port_logistics.jpg"
+type = "image"
+title = "Cargo port shipping logistics dusk industrial"
+
+[[outputs]]
+id = "FzCXiyRWNLSSD3Pg3e3hE"
+uri = "file://attached_assets/stock_images/defence_engineering_team.jpg"
+type = "image"
+title = "Engineer worker high vis hardhat industrial site team"
+
+[[outputs]]
+id = "TbX3636r8DwxyiGE61PwH"
+uri = "file://attached_assets/stock_images/defence_aircraft_hangar.jpg"
+type = "image"
+title = "Military aircraft hangar maintenance technician"
