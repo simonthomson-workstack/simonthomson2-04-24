@@ -1472,19 +1472,19 @@ export default function PartnersWhgDefence() {
                     data-testid={`img-contact-${p.testid}`}
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="text-xl md:text-2xl font-semibold text-white mb-3 leading-tight" data-testid={`text-name-${p.testid}`}>
+                    <p className="text-lg md:text-xl font-semibold text-white mb-2 leading-tight" data-testid={`text-name-${p.testid}`}>
                       {p.name}
                     </p>
                     <a
                       href={`mailto:${p.email}`}
-                      className="block text-sm md:text-base text-white/70 hover:text-white transition-colors break-all leading-snug mb-1"
+                      className="block text-xs md:text-sm text-white/70 hover:text-white transition-colors leading-snug whitespace-nowrap overflow-hidden text-ellipsis"
                       data-testid={`link-email-${p.testid}`}
                     >
                       {p.email}
                     </a>
                     <a
                       href={p.phoneHref}
-                      className="block text-sm md:text-base text-white/70 hover:text-white transition-colors leading-snug"
+                      className="block text-xs md:text-sm text-white/70 hover:text-white transition-colors leading-snug whitespace-nowrap"
                       data-testid={`link-phone-${p.testid}`}
                     >
                       {p.phone}
