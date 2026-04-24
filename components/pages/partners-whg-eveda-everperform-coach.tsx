@@ -270,9 +270,9 @@ export default function PartnersWhgEvedaCoach() {
           <div className="flex items-center gap-3">
             <img src={whgLogo} alt="Wilson Hammond Group" className="h-8 w-auto" data-testid="img-whg-logo" />
             <span className="text-white/20 text-lg">|</span>
-            <img src={evedaLogo} alt="Eveda" className="h-8 w-auto opacity-70" data-testid="img-eveda-logo" />
-            <span className="text-white/20 text-lg">|</span>
             <img src={everperformLogo} alt="Everperform" className="h-5 w-auto opacity-70" data-testid="img-everperform-logo" />
+            <span className="text-white/20 text-lg">|</span>
+            <img src={evedaLogo} alt="Eveda" className="h-8 w-auto opacity-70" data-testid="img-eveda-logo" />
           </div>
           <div className="flex items-center gap-3">
             <div className="hidden md:flex items-center gap-1 mr-2">

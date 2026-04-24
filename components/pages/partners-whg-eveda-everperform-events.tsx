@@ -642,9 +642,9 @@ export default function PartnersWhgEvedaEvents() {
           <div className="flex items-center gap-3">
             <img src={whgLogo} alt="Wilson Hammond Group" className="h-7 w-auto" />
             <span className="text-white/20 text-xs">×</span>
-            <img src={evedaLogo} alt="Eveda" className="h-7 w-auto" />
-            <span className="text-white/20 text-xs">×</span>
             <img src={everperformLogo} alt="Everperform" className="h-4 w-auto" />
+            <span className="text-white/20 text-xs">×</span>
+            <img src={evedaLogo} alt="Eveda" className="h-7 w-auto" />
           </div>
           <div className="flex items-center gap-3">
             <div className="hidden md:flex items-center gap-1 mr-2">
@@ -1038,9 +1038,9 @@ export default function PartnersWhgEvedaEvents() {
         <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="flex items-center justify-center gap-3 py-8 opacity-40">
           <img src={whgLogo} alt="Wilson Hammond Group" className="h-6 w-auto" />
           <span className="text-xs text-white/30">×</span>
-          <img src={evedaLogo} alt="Eveda" className="h-7 w-auto" />
-          <span className="text-xs text-white/30">×</span>
           <img src={everperformLogo} alt="Everperform" className="h-4 w-auto" />
+          <span className="text-xs text-white/30">×</span>
+          <img src={evedaLogo} alt="Eveda" className="h-7 w-auto" />
         </motion.div>
       </main>
     </div>
