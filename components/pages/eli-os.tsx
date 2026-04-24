@@ -45,6 +45,7 @@ const inter = Inter({
 const macbookImg = "/assets/Macbook_Pro_Max_14_with_transparent_background_1773610459899.png";
 const iphoneImg = "/images/eli-os/iphone-16-pro.png";
 const watchImg = "/images/eli-os/apple-watch-s10.png";
+const quietCuriosityImg = "/images/eli-os/quiet-curiosity.jpg";
 
 /* ---------------------------------------------------------------------------
  * Eli signal data
@@ -1248,6 +1249,62 @@ export default function EliOs() {
 
           <div className="md:col-span-7 md:order-1">
             <WatchHero />
+          </div>
+        </div>
+      </Section>
+
+      {/* WITHOUT JUDGMENT — quiet, soothing photograph */}
+      <Section className="py-20 md:py-28 border-t border-[var(--hairline)]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-center">
+          <div className="md:col-span-7">
+            <motion.figure
+              initial={{ opacity: 0, y: reduced ? 0 : 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-15%" }}
+              transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+              className="relative rounded-[20px] overflow-hidden shadow-[0_30px_80px_-30px_rgba(60,40,20,0.22)] ring-1 ring-black/5"
+            >
+              <img
+                src={quietCuriosityImg}
+                alt="A young person rests her chin on her arms, gaze patient and unhurried"
+                className="block w-full h-auto select-none"
+                style={{ filter: "brightness(0.96) saturate(0.9) contrast(0.96)" }}
+                draggable={false}
+              />
+              {/* Warm cream wash to settle the photograph into the page palette */}
+              <div
+                aria-hidden
+                className="absolute inset-0 pointer-events-none mix-blend-soft-light"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(247,242,232,0.22), rgba(247,242,232,0.34))",
+                }}
+              />
+              {/* Subtle vignette so the eyes draw focus without hardening the frame */}
+              <div
+                aria-hidden
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  background:
+                    "radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(40,30,20,0.16) 100%)",
+                }}
+              />
+            </motion.figure>
+          </div>
+
+          <div className="md:col-span-5">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--sage)]">
+              Without judgment
+            </div>
+            <SerifH className="mt-4">A patient, curious eye.</SerifH>
+            <p className="mt-6 text-[17px] leading-relaxed text-[var(--ink-soft)] max-w-[480px]">
+              Eli watches the way a thoughtful friend does — noticing what has
+              shifted, holding it gently, and only ever offering what helps.
+            </p>
+            <p className="mt-4 text-[17px] leading-relaxed text-[var(--ink-soft)] max-w-[480px]">
+              No scoring. No verdicts. Just a calm reflection back to you, when
+              you're ready to look.
+            </p>
           </div>
         </div>
       </Section>
