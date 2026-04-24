@@ -1,5 +1,34 @@
 uploads = []
-generated = []
+
+[[generated]]
+id = "julUL_RQICqG47mOV_zwU"
+uri = "file://public/assets/whg-henry-wilson.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "JT9W_iRWPAiZufUQHVS6-"
+uri = "file://public/assets/whg-eleanor-hammond.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "4zXLKa6o3WsMOa283S6HN"
+uri = "file://public/assets/whg-charlotte-whitfield.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "8KlZrYnFAB1EIRdKf38Lz"
+uri = "file://public/assets/whg-william-pemberton.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "DjSNXHxQLMepVXHjvPiW7"
+uri = "file://public/assets/whg-edward-ashcroft.png"
+type = "image"
+title = "generated_image"
 
 [[outputs]]
 id = "kvDkY9asy5kxErf-A8pWn"

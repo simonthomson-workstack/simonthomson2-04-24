@@ -24,14 +24,15 @@ export interface WhgPersonaMeta {
   name: string;
   role: string;
   practice: string;
+  photo?: string;
 }
 
 export const whgPersonaMeta: Record<string, WhgPersonaMeta> = {
-  P001: { name: "Henry Wilson", role: "Managing Partner", practice: "Executive" },
-  P002: { name: "Eleanor Hammond", role: "Senior Partner", practice: "Corporate Advisory" },
-  P003: { name: "Charlotte Whitfield", role: "Partner", practice: "Corporate Advisory" },
-  P004: { name: "William Pemberton", role: "Partner", practice: "M&A" },
-  P005: { name: "Edward Ashcroft", role: "Practice Lead", practice: "Tax Advisory" },
+  P001: { name: "Henry Wilson", role: "Managing Partner", practice: "Executive", photo: "/assets/whg-henry-wilson.png" },
+  P002: { name: "Eleanor Hammond", role: "Senior Partner", practice: "Corporate Advisory", photo: "/assets/whg-eleanor-hammond.png" },
+  P003: { name: "Charlotte Whitfield", role: "Partner", practice: "Corporate Advisory", photo: "/assets/whg-charlotte-whitfield.png" },
+  P004: { name: "William Pemberton", role: "Partner", practice: "M&A", photo: "/assets/whg-william-pemberton.png" },
+  P005: { name: "Edward Ashcroft", role: "Practice Lead", practice: "Tax Advisory", photo: "/assets/whg-edward-ashcroft.png" },
   P006: { name: "Olivia Bennett", role: "Senior Associate", practice: "Corporate" },
   P007: { name: "Priya Raghavan", role: "Associate", practice: "Corporate" },
   P008: { name: "Oliver Hayes", role: "Associate", practice: "Disputes" },
@@ -95,4 +96,8 @@ export function getWhgRole(id: string): string {
 
 export function getWhgPractice(id: string): string {
   return whgPersonaMeta[id]?.practice ?? "";
+}
+
+export function getWhgPhoto(id: string): string | undefined {
+  return whgPersonaMeta[id]?.photo;
 }

@@ -43,12 +43,12 @@ import {
   type RiskBand,
   getWhgRole,
   getWhgPractice,
+  getWhgPhoto,
 } from "@/data/whg-eveda-data";
 
 const whgLogo = "/assets/whg-lockup.png";
 const evedaLogo = "/assets/Eveda_Logo_-_Blue_&_Trans_1774342674428.png";
 const everperformLogo = "/assets/Everperform_Logo_White_&_Trans_1774342713551.png";
-const jamesSmithPhoto = "/assets/james_smith_profile.png";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -612,8 +612,8 @@ export default function PartnersWhgEvedaPerformer() {
           <motion.div variants={fadeUp} className="lg:col-span-2 bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6 md:p-8">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
               <div className="relative shrink-0">
-                {persona.id === "P001" ? (
-                  <img src={jamesSmithPhoto} alt={persona.name} className="w-16 h-16 rounded-2xl object-cover ring-2 ring-cyan-500/30" data-testid="img-profile-photo" />
+                {getWhgPhoto(persona.id) ? (
+                  <img src={getWhgPhoto(persona.id)} alt={persona.name} className="w-16 h-16 rounded-2xl object-cover ring-2 ring-cyan-500/30" data-testid="img-profile-photo" />
                 ) : (
                   <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-500 to-cyan-500 flex items-center justify-center text-2xl font-bold text-white">
                     {persona.name.split(" ").map(n => n[0]).join("")}
