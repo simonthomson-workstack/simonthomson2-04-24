@@ -181,8 +181,8 @@ const defaultPricingItems: PricingItem[] = [
 
 
 function PricingCalculator() {
-  const [cohortSize, setCohortSize] = useState(500);
-  const [cohortInput, setCohortInput] = useState("500");
+  const [cohortSize, setCohortSize] = useState(25);
+  const [cohortInput, setCohortInput] = useState("25");
   const [items, setItems] = useState<PricingItem[]>(defaultPricingItems);
   const [expanded, setExpanded] = useState<string | null>(null);
 
