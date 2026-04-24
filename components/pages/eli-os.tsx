@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   motion,
   AnimatePresence,
@@ -217,9 +217,9 @@ function MacScreen({ signal }: { signal: Signal }) {
         </div>
       </div>
 
-      {/* Window canvas */}
-      <div className="absolute inset-0 pt-[6%] pb-[3%] px-[3%] flex items-center justify-center">
-        <AnimatePresence mode="wait">
+      {/* Window canvas — children are absolutely positioned so they crossfade in place */}
+      <div className="absolute inset-0 pt-[6%] pb-[3%] px-[3%]">
+        <AnimatePresence>
           {showMail && <MacMailCompose key="mail" nudge={signal.nudge} />}
           {showCalendar && <MacCalendar key="cal" nudge={signal.nudge} />}
           {showSlack && <MacSlack key="slack" nudge={signal.nudge} />}
@@ -236,11 +236,12 @@ function MacScreen({ signal }: { signal: Signal }) {
 function WindowChrome({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -8 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className="relative w-full max-w-[88%] h-full max-h-[92%] rounded-[1%] overflow-hidden bg-white/95 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.35),0_8px_24px_-8px_rgba(0,0,0,0.2)] border border-black/5"
+      initial={{ opacity: 0, y: 6, scale: 0.985 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: -6, scale: 0.985 }}
+      transition={{ opacity: { duration: 1.1, ease: [0.4, 0, 0.2, 1] }, default: { duration: 1.1, ease: [0.22, 1, 0.36, 1] } }}
+      className="absolute rounded-[1%] overflow-hidden bg-white/95 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.35),0_8px_24px_-8px_rgba(0,0,0,0.2)] border border-black/5"
+      style={{ top: "4%", bottom: "4%", left: "6%", right: "6%" }}
     >
       <div className="flex items-center gap-[0.6%] px-[1.5%] py-[1%] bg-[#f3f0eb] border-b border-black/5">
         <span className="w-[0.7vw] h-[0.7vw] max-w-[10px] max-h-[10px] rounded-full bg-[#ff5f57]" />
@@ -598,14 +599,17 @@ function IphoneScreen({ signal }: { signal: Signal }) {
       </div>
 
       {/* Eli notification card — centred, single source of focus */}
-      <div className="px-[5%] mt-[8%]">
-        <AnimatePresence mode="wait">
+      <div className="relative px-[5%] mt-[8%]">
+        <AnimatePresence mode="popLayout" initial={false}>
           <motion.div
             key={signal.id}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 6, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.985 }}
+            transition={{
+              opacity: { duration: 1, ease: [0.4, 0, 0.2, 1] },
+              default: { duration: 1, ease: [0.22, 1, 0.36, 1] },
+            }}
             className="rounded-[18px] backdrop-blur-xl px-[5%] py-[5%]"
             style={{
               background: "rgba(255,255,255,0.14)",
@@ -685,14 +689,17 @@ function WatchScreen({ signal }: { signal: Signal }) {
       </div>
 
       {/* Main content */}
-      <div className="flex-1 flex flex-col items-center justify-center px-[10%] -mt-[2%]">
-        <AnimatePresence mode="wait">
+      <div className="relative flex-1 flex flex-col items-center justify-center px-[10%] -mt-[2%]">
+        <AnimatePresence mode="popLayout" initial={false}>
           <motion.div
             key={signal.id}
-            initial={{ opacity: 0, scale: 0.92 }}
+            initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.92 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, scale: 0.97 }}
+            transition={{
+              opacity: { duration: 1, ease: [0.4, 0, 0.2, 1] },
+              default: { duration: 1, ease: [0.22, 1, 0.36, 1] },
+            }}
             className="flex flex-col items-center text-center w-full"
           >
             <div className="relative mb-[6%]">
@@ -735,7 +742,15 @@ function WatchScreen({ signal }: { signal: Signal }) {
  * The Hero device tableau
  * ------------------------------------------------------------------------- */
 
-function DeviceTableau({ signal }: { signal: Signal }) {
+function DeviceTableau({
+  macSignal,
+  phoneSignal,
+  watchSignal,
+}: {
+  macSignal: Signal;
+  phoneSignal: Signal;
+  watchSignal: Signal;
+}) {
   const reduced = useReducedMotion();
 
   return (
@@ -773,7 +788,7 @@ function DeviceTableau({ signal }: { signal: Signal }) {
               background: "#ffffff",
             }}
           >
-            <MacScreen signal={signal} />
+            <MacScreen signal={macSignal} />
           </div>
         </motion.div>
       </div>
@@ -803,7 +818,7 @@ function DeviceTableau({ signal }: { signal: Signal }) {
               borderRadius: "13%",
             }}
           >
-            <IphoneScreen signal={signal} />
+            <IphoneScreen signal={phoneSignal} />
           </div>
         </div>
       </motion.div>
@@ -833,7 +848,7 @@ function DeviceTableau({ signal }: { signal: Signal }) {
               borderRadius: "18%",
             }}
           >
-            <WatchScreen signal={signal} />
+            <WatchScreen signal={watchSignal} />
           </div>
         </div>
       </motion.div>
@@ -870,23 +885,63 @@ function SerifH({ children, className = "" }: { children: React.ReactNode; class
 
 export default function EliOs() {
   const [activeSignal, setActiveSignal] = useState<SignalId>("tone");
+  // Each device rotates on its own cadence so the tableau never flashes in unison
+  const [macSig, setMacSig] = useState<SignalId>("tone");
+  const [phoneSig, setPhoneSig] = useState<SignalId>("drift");
+  const [watchSig, setWatchSig] = useState<SignalId>("barometer");
   const reduced = useReducedMotion();
 
-  // Auto-rotate the signal selector subtly
+  // Auto-rotate each device independently with different intervals + initial offsets
   useEffect(() => {
     if (reduced) return;
-    const t = setInterval(() => {
-      setActiveSignal((cur) => {
+    const advance = (set: React.Dispatch<React.SetStateAction<SignalId>>) =>
+      set((cur) => {
         const idx = signals.findIndex((s) => s.id === cur);
         return signals[(idx + 1) % signals.length].id;
       });
-    }, 6000);
-    return () => clearInterval(t);
+
+    // Stagger initial kick-offs so devices fall out of sync immediately
+    const macInitial = setTimeout(() => advance(setMacSig), 1800);
+    const phoneInitial = setTimeout(() => advance(setPhoneSig), 3600);
+    const watchInitial = setTimeout(() => advance(setWatchSig), 5200);
+
+    const macT = setInterval(() => advance(setMacSig), 7200);
+    const phoneT = setInterval(() => advance(setPhoneSig), 5800);
+    const watchT = setInterval(() => advance(setWatchSig), 8400);
+
+    return () => {
+      clearTimeout(macInitial);
+      clearTimeout(phoneInitial);
+      clearTimeout(watchInitial);
+      clearInterval(macT);
+      clearInterval(phoneT);
+      clearInterval(watchT);
+    };
   }, [reduced]);
+
+  // When the user picks a signal, sync all three devices to it (immediate feedback)
+  const pickSignal = useCallback((id: SignalId) => {
+    setActiveSignal(id);
+    setMacSig(id);
+    setPhoneSig(id);
+    setWatchSig(id);
+  }, []);
 
   const current = useMemo(
     () => signals.find((s) => s.id === activeSignal) ?? signals[0],
     [activeSignal],
+  );
+  const macCurrent = useMemo(
+    () => signals.find((s) => s.id === macSig) ?? signals[0],
+    [macSig],
+  );
+  const phoneCurrent = useMemo(
+    () => signals.find((s) => s.id === phoneSig) ?? signals[0],
+    [phoneSig],
+  );
+  const watchCurrent = useMemo(
+    () => signals.find((s) => s.id === watchSig) ?? signals[0],
+    [watchSig],
   );
 
   return (
@@ -994,7 +1049,11 @@ export default function EliOs() {
 
         {/* Device tableau */}
         <div className="mt-10 md:mt-16">
-          <DeviceTableau signal={current} />
+          <DeviceTableau
+            macSignal={macCurrent}
+            phoneSignal={phoneCurrent}
+            watchSignal={watchCurrent}
+          />
         </div>
 
         {/* Signal pill row underneath */}
@@ -1078,8 +1137,8 @@ export default function EliOs() {
               return (
                 <button
                   key={s.id}
-                  onClick={() => setActiveSignal(s.id)}
-                  onMouseEnter={() => setActiveSignal(s.id)}
+                  onClick={() => pickSignal(s.id)}
+                  onMouseEnter={() => pickSignal(s.id)}
                   className={`w-full text-left p-5 md:p-6 rounded-[14px] border transition-all duration-300 ${
                     active
                       ? "bg-[var(--paper)] border-[var(--ink)]/15 shadow-[0_8px_24px_-12px_rgba(31,29,26,0.18)]"
