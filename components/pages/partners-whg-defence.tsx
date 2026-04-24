@@ -89,11 +89,11 @@ const defenceImagery: DefenceImage[] = [
   {
     key: "vehicle",
     src: "/assets/defence/defence_vehicle_manufacturing.jpg",
-    caption: "Vehicle & platform production",
-    source: "Pexels (royalty-free stock)",
-    licence: "Pexels licence — commercial use permitted, no attribution required",
-    attribution: "Stand-in stock photograph — pending replacement with Hanwha Defence Australia / Rheinmetall Defence Australia cleared imagery",
-    link: "https://www.pexels.com/license/",
+    caption: "Naval shipbuilding & platform production",
+    source: "Supplied — Australian defence shipbuilding facility",
+    licence: "Supplied imagery — used with WHG / partner permission",
+    attribution: "Australian defence shipbuilding facility — supplied imagery",
+    link: "",
   },
   {
     key: "engineering",
@@ -743,8 +743,8 @@ export default function PartnersWhgDefence() {
               <div className="relative rounded-2xl overflow-hidden border border-[#d4af37]/20 shadow-2xl">
                 <img
                   src={img.vehicle}
-                  alt="Industrial vehicle and equipment manufacturing line — illustrative of defence-industry production"
-                  className="w-full h-[320px] object-cover"
+                  alt="Defence shipbuilding hall — workforce in PPE inspecting a naval vessel under construction"
+                  className="w-full h-[320px] object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#070d18]/80 via-[#070d18]/20 to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4">
