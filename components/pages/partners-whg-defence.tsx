@@ -3,11 +3,20 @@
 /**
  * WHG × Everperform — Defence partner landing page (hidden, /partners/whg).
  *
- * Imagery: stock photographs sourced via Pexels-licensed stock provider
- * (royalty-free, commercial use permitted). Files saved under public/assets/defence/.
- * Subjects illustrate defence-adjacent industrial / engineering / remote operating
- * environments. They are not Defence-released imagery and carry no rank, badge
- * or unit identifiers.
+ * Imagery: each photograph used on this page is described in `defenceImagery`
+ * below, which is the single source of truth for both the image map and the
+ * on-page credits block (see `<section id="credits">`). When a file in
+ * public/assets/defence/ is replaced, update its entry in `defenceImagery`
+ * (source, licence, attribution, link) so the credits block stays accurate.
+ *
+ * The current files are royalty-free stock photographs (Pexels licence,
+ * commercial use permitted, no attribution legally required) used as
+ * stand-ins for Defence-cleared imagery. They are not ADF-released
+ * photographs and carry no rank, badge or unit identifiers. They should be
+ * progressively replaced with imagery cleared from the Australian Defence
+ * Image Library (images.defence.gov.au) or partner press kits (e.g. ASC,
+ * Hanwha Defence Australia, BAE Systems Maritime Australia, Rheinmetall
+ * Defence Australia, Babcock), keeping the same filenames.
  */
 
 import { useState, useRef, useEffect } from "react";
@@ -54,16 +63,97 @@ const whgLogo = "/assets/whg-lockup.png";
 const everperformLogo = "/assets/Everperform_Logo_White_&_Trans_1774342713551.png";
 const macbookFrame = "/assets/Macbook_Pro_Max_14_with_transparent_background_1773610459899.png";
 
-const img = {
-  shipyard: "/assets/defence/defence_naval_shipyard.jpg",
-  vehicle: "/assets/defence/defence_vehicle_manufacturing.jpg",
-  engineering: "/assets/defence/defence_engineering_facility.jpg",
-  infra: "/assets/defence/defence_infrastructure_works.jpg",
-  remote: "/assets/defence/northern_australia_remote.jpg",
-  port: "/assets/defence/defence_port_logistics.jpg",
-  team: "/assets/defence/defence_engineering_team.jpg",
-  hangar: "/assets/defence/defence_aircraft_hangar.jpg",
+type DefenceImage = {
+  key: string;
+  src: string;
+  caption: string;
+  source: string;
+  licence: string;
+  attribution: string;
+  link?: string;
 };
+
+// Single source of truth for every photograph on this page. Update an entry
+// here when its underlying file in public/assets/defence/ is replaced — the
+// image map AND the credits block both read from this list.
+const defenceImagery: DefenceImage[] = [
+  {
+    key: "shipyard",
+    src: "/assets/defence/defence_naval_shipyard.jpg",
+    caption: "Naval shipbuilding & sustainment",
+    source: "Pexels (royalty-free stock)",
+    licence: "Pexels licence — commercial use permitted, no attribution required",
+    attribution: "Stand-in stock photograph — pending replacement with ASC / BAE Maritime Australia cleared imagery",
+    link: "https://www.pexels.com/license/",
+  },
+  {
+    key: "vehicle",
+    src: "/assets/defence/defence_vehicle_manufacturing.jpg",
+    caption: "Vehicle & platform production",
+    source: "Pexels (royalty-free stock)",
+    licence: "Pexels licence — commercial use permitted, no attribution required",
+    attribution: "Stand-in stock photograph — pending replacement with Hanwha Defence Australia / Rheinmetall Defence Australia cleared imagery",
+    link: "https://www.pexels.com/license/",
+  },
+  {
+    key: "engineering",
+    src: "/assets/defence/defence_engineering_facility.jpg",
+    caption: "Engineering & sustainment facility",
+    source: "Pexels (royalty-free stock)",
+    licence: "Pexels licence — commercial use permitted, no attribution required",
+    attribution: "Stand-in stock photograph — pending replacement with Australian Defence Image Library cleared imagery",
+    link: "https://www.pexels.com/license/",
+  },
+  {
+    key: "infra",
+    src: "/assets/defence/defence_infrastructure_works.jpg",
+    caption: "Base & infrastructure works",
+    source: "Pexels (royalty-free stock)",
+    licence: "Pexels licence — commercial use permitted, no attribution required",
+    attribution: "Stand-in stock photograph — pending replacement with Defence Estate Works programme imagery",
+    link: "https://www.pexels.com/license/",
+  },
+  {
+    key: "remote",
+    src: "/assets/defence/northern_australia_remote.jpg",
+    caption: "Remote & northern operations",
+    source: "Pexels (royalty-free stock)",
+    licence: "Pexels licence — commercial use permitted, no attribution required",
+    attribution: "Stand-in stock photograph — pending replacement with Australian Defence Image Library northern bases imagery",
+    link: "https://www.pexels.com/license/",
+  },
+  {
+    key: "port",
+    src: "/assets/defence/defence_port_logistics.jpg",
+    caption: "Port & logistics nodes",
+    source: "Pexels (royalty-free stock)",
+    licence: "Pexels licence — commercial use permitted, no attribution required",
+    attribution: "Stand-in stock photograph — pending replacement with cleared port-of-embarkation / sustainment imagery",
+    link: "https://www.pexels.com/license/",
+  },
+  {
+    key: "team",
+    src: "/assets/defence/defence_engineering_team.jpg",
+    caption: "Cleared trades & specialists",
+    source: "Pexels (royalty-free stock)",
+    licence: "Pexels licence — commercial use permitted, no attribution required",
+    attribution: "Stand-in stock photograph — pending replacement with partner press-kit imagery",
+    link: "https://www.pexels.com/license/",
+  },
+  {
+    key: "hangar",
+    src: "/assets/defence/defence_aircraft_hangar.jpg",
+    caption: "Aviation sustainment",
+    source: "Pexels (royalty-free stock)",
+    licence: "Pexels licence — commercial use permitted, no attribution required",
+    attribution: "Stand-in stock photograph — pending replacement with Australian Defence Image Library / Boeing Defence Australia cleared imagery",
+    link: "https://www.pexels.com/license/",
+  },
+];
+
+const img = Object.fromEntries(
+  defenceImagery.map((i) => [i.key, i.src]),
+) as Record<string, string>;
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -1073,7 +1163,162 @@ export default function PartnersWhgDefence() {
         </div>
       </section>
 
-      {/* FOOTER */}
+      {/* PARTNERSHIP LEADS — direct contacts at Everperform */}
+      <section
+        className="relative py-14 md:py-16 border-t border-white/[0.06] bg-[#070d18]"
+        data-testid="section-partnership-leads"
+      >
+        <div className="max-w-[1100px] mx-auto px-6 md:px-12">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="text-center mb-10"
+          >
+            <motion.p
+              variants={fadeUp}
+              className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#d4af37] mb-3"
+            >
+              Partnership leads
+            </motion.p>
+            <motion.h2
+              variants={fadeUp}
+              className="text-2xl md:text-3xl font-bold"
+              data-testid="text-partnership-leads-heading"
+            >
+              Talk directly to the team behind this brief.
+            </motion.h2>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="bg-gradient-to-r from-[#d4af37]/10 via-[#5a6d7a]/10 to-[#4a5d3a]/10 border border-[#d4af37]/20 rounded-2xl p-6 md:p-8"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+              {[
+                {
+                  name: "Matt Von der Muhll",
+                  img: "/assets/team-matt.webp",
+                  email: "matt.vondermuhll@everperform.com",
+                  phone: "+61 409 133 561",
+                  phoneHref: "tel:+61409133561",
+                  linkedin: "https://www.linkedin.com/in/mattvondermuhll/",
+                  testid: "matt",
+                },
+                {
+                  name: "Simon Thomson",
+                  img: "/assets/team-simon.webp",
+                  email: "simon.thomson@everperform.com",
+                  phone: "+61 409 355 508",
+                  phoneHref: "tel:+61409355508",
+                  linkedin: "https://www.linkedin.com/in/simon-thomson/",
+                  testid: "simon",
+                },
+              ].map((p) => (
+                <motion.div
+                  key={p.testid}
+                  variants={fadeUp}
+                  className="flex items-start gap-4"
+                  data-testid={`contact-${p.testid}`}
+                >
+                  <img
+                    src={p.img}
+                    alt={p.name}
+                    className="w-16 h-16 rounded-full object-cover border border-[#d4af37]/30 shrink-0"
+                    data-testid={`img-contact-${p.testid}`}
+                  />
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 mb-2">
+                      <img
+                        src={everperformLogo}
+                        alt="Everperform"
+                        className="h-3 w-auto opacity-70"
+                        data-testid={`img-ep-logo-${p.testid}`}
+                      />
+                      <span className="text-[10px] font-bold tracking-[0.15em] uppercase text-[#d4af37]/80">
+                        Everperform
+                      </span>
+                    </div>
+                    <p className="text-sm font-semibold text-white" data-testid={`text-name-${p.testid}`}>
+                      {p.name}
+                    </p>
+                    <a
+                      href={`mailto:${p.email}`}
+                      className="block text-xs text-white/55 hover:text-white transition-colors break-all"
+                      data-testid={`link-email-${p.testid}`}
+                    >
+                      {p.email}
+                    </a>
+                    <a
+                      href={p.phoneHref}
+                      className="block text-xs text-white/55 hover:text-white transition-colors"
+                      data-testid={`link-phone-${p.testid}`}
+                    >
+                      {p.phone}
+                    </a>
+                    <a
+                      href={p.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block mt-1 text-xs text-[#d4af37]/90 hover:text-[#e6c14d] transition-colors"
+                      data-testid={`link-linkedin-${p.testid}`}
+                    >
+                      LinkedIn →
+                    </a>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* IMAGE CREDITS — keeps licensing transparent for the hidden partner page */}
+      <section
+        id="credits"
+        className="relative py-10 border-t border-white/[0.06] bg-[#050b15]"
+        data-testid="section-image-credits"
+      >
+        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+          <p className="text-[10px] font-bold tracking-[0.18em] uppercase text-[#a8b8c4] mb-3">
+            Image credits & licensing
+          </p>
+          <p className="text-[11px] text-white/45 max-w-3xl mb-5 leading-relaxed">
+            Photographs on this page are illustrative of defence-adjacent operating environments
+            and do not depict ADF personnel, units or platforms. Files are progressively being
+            replaced with imagery cleared from the Australian Defence Image Library and partner
+            press kits — current sources are listed below.
+          </p>
+          <ul
+            className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-[10.5px] text-white/45 leading-snug"
+            data-testid="list-image-credits"
+          >
+            {defenceImagery.map((i) => (
+              <li key={i.key} data-testid={`credit-${i.key}`}>
+                <span className="text-white/70 font-semibold">{i.caption}</span>
+                <span className="text-white/35"> — {i.attribution}. </span>
+                {i.link ? (
+                  <a
+                    href={i.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#d4af37]/80 hover:text-[#d4af37] underline-offset-2 hover:underline"
+                  >
+                    {i.source} ({i.licence})
+                  </a>
+                ) : (
+                  <span>{i.source} ({i.licence})</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <footer className="relative py-10 border-t border-[#d4af37]/15 bg-[#040810]" data-testid="footer-defence">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
