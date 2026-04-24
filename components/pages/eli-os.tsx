@@ -42,7 +42,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const macbookImg = "/images/eli-os/macbook-pro-m4.png";
+const macbookImg = "/assets/Macbook_Pro_Max_14_with_transparent_background_1773610459899.png";
 const iphoneImg = "/images/eli-os/iphone-16-pro.png";
 const watchImg = "/images/eli-os/apple-watch-s10.png";
 
@@ -567,98 +567,93 @@ function ElidNudge({
 function IphoneScreen({ signal }: { signal: Signal }) {
   return (
     <div
-      className="absolute inset-0 overflow-hidden"
+      className="absolute inset-0 overflow-hidden flex flex-col"
       style={{
         backgroundImage:
-          "linear-gradient(180deg, #2a2a2e 0%, #1c1c1f 40%, #0d0d10 100%)",
+          "linear-gradient(180deg, #2c2a2f 0%, #1a1a1d 50%, #0a0a0c 100%)",
       }}
     >
-      {/* iOS status bar */}
-      <div className="absolute inset-x-0 top-[3%] flex items-center justify-between px-[8%] text-white text-[10px] font-semibold">
-        <span className="tabular-nums">4:42</span>
-        <span className="opacity-80">●●●● 5G</span>
+      {/* Dynamic Island pill */}
+      <div className="relative flex items-center justify-center pt-[4%]">
+        <div className="w-[28%] h-[16px] rounded-full bg-black" />
       </div>
 
-      {/* Big lock-screen clock */}
-      <div className="absolute inset-x-0 top-[10%] text-center">
-        <div className="text-white/85 text-[11px] font-medium">Friday · October 18</div>
-        <div className="text-white font-light tracking-tight" style={{ fontSize: "60px", lineHeight: 1 }}>
-          4:42
+      {/* iOS status bar */}
+      <div className="absolute inset-x-0 top-[2.4%] flex items-center justify-between px-[10%] text-white text-[9px] font-semibold tabular-nums">
+        <span>9:41</span>
+        <span className="opacity-90">5G</span>
+      </div>
+
+      {/* Lock-screen clock + date */}
+      <div className="text-center pt-[5%]">
+        <div className="text-white/85 text-[10px] font-medium tracking-tight">
+          Friday, October 18
+        </div>
+        <div
+          className="text-white font-thin tracking-tight"
+          style={{ fontSize: "62px", lineHeight: 0.95, letterSpacing: "-0.04em" }}
+        >
+          9:41
         </div>
       </div>
 
-      {/* Eli notification card */}
-      <div className="absolute inset-x-[6%] top-[42%] space-y-[3%]">
+      {/* Eli notification card — centred, single source of focus */}
+      <div className="px-[5%] mt-[8%]">
         <AnimatePresence mode="wait">
           <motion.div
             key={signal.id}
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.5 }}
-            className="rounded-[14px] backdrop-blur-md px-[5%] py-[5%]"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="rounded-[18px] backdrop-blur-xl px-[5%] py-[5%]"
             style={{
-              background: "rgba(255,255,255,0.16)",
-              border: "1px solid rgba(255,255,255,0.18)",
+              background: "rgba(255,255,255,0.14)",
+              border: "1px solid rgba(255,255,255,0.16)",
+              boxShadow: "0 8px 24px rgba(0,0,0,0.18)",
             }}
           >
-            <div className="flex items-center gap-[6%] mb-[3%]">
-              <div className="w-[28px] h-[28px] rounded-[8px] bg-gradient-to-br from-[#a8b89c] to-[#7d9a72] flex items-center justify-center">
-                <span className="text-white text-[14px] font-eli-serif italic">e</span>
+            <div className="flex items-center gap-[8px] mb-[7px]">
+              <div className="w-[22px] h-[22px] rounded-[6px] bg-gradient-to-br from-[#a8b89c] to-[#7d9a72] flex items-center justify-center flex-shrink-0">
+                <span
+                  className="text-white text-[12px] italic leading-none"
+                  style={{ fontFamily: "var(--font-eli-serif)" }}
+                >
+                  e
+                </span>
               </div>
-              <div className="flex-1 min-w-0">
-                <div className="text-white text-[11px] font-semibold">Eli</div>
-                <div className="text-white/60 text-[9px]">{signal.nudge.eyebrow.replace("ELI · ", "")}</div>
+              <div className="flex-1 min-w-0 flex items-baseline justify-between gap-2">
+                <span className="text-white text-[10px] font-semibold leading-none">Eli</span>
+                <span className="text-white/55 text-[8px] leading-none">now</span>
               </div>
             </div>
-            <div className="text-white/95 text-[12px] leading-snug font-eli-serif italic">
-              "{signal.nudge.body}"
+            <div
+              className="text-white/95 text-[10.5px] leading-[1.35] italic"
+              style={{ fontFamily: "var(--font-eli-serif)" }}
+            >
+              &ldquo;{signal.nudge.body}&rdquo;
             </div>
           </motion.div>
         </AnimatePresence>
+      </div>
 
-        {/* Today widget */}
-        <div
-          className="rounded-[14px] backdrop-blur-md px-[5%] py-[4%]"
-          style={{
-            background: "rgba(255,255,255,0.10)",
-            border: "1px solid rgba(255,255,255,0.12)",
-          }}
-        >
-          <div className="text-white/55 text-[8px] font-semibold uppercase tracking-widest mb-[3%]">
-            Today, at a glance
-          </div>
-          <div className="grid grid-cols-3 gap-[6%]">
-            <MiniMetric label="Wellbeing" value="Steady" tone="sage" />
-            <MiniMetric label="Load" value="Stretched" tone="clay" />
-            <MiniMetric label="Focus" value="Deep" tone="sage" />
-          </div>
+      {/* Spacer */}
+      <div className="flex-1" />
+
+      {/* Bottom corner shortcuts (Apple Lock Screen standard) */}
+      <div className="flex items-center justify-between px-[10%] pb-[6%]">
+        <div className="w-[28px] h-[28px] rounded-full bg-white/12 flex items-center justify-center backdrop-blur-sm">
+          <Bell className="h-[12px] w-[12px] text-white" strokeWidth={2.2} />
+        </div>
+        <div className="w-[28px] h-[28px] rounded-full bg-white/12 flex items-center justify-center backdrop-blur-sm">
+          <MessageCircle className="h-[12px] w-[12px] text-white" strokeWidth={2.2} />
         </div>
       </div>
 
-      {/* Bottom indicators */}
-      <div className="absolute inset-x-0 bottom-[3%] flex items-center justify-around text-white/70 text-[10px]">
-        <div className="w-[36px] h-[36px] rounded-full bg-white/10 flex items-center justify-center">
-          <Bell className="h-3.5 w-3.5" />
-        </div>
-        <div className="w-[100px] h-[4px] rounded-full bg-white/40" />
-        <div className="w-[36px] h-[36px] rounded-full bg-white/10 flex items-center justify-center">
-          <MessageCircle className="h-3.5 w-3.5" />
-        </div>
+      {/* Home indicator */}
+      <div className="flex items-center justify-center pb-[2.5%]">
+        <div className="w-[32%] h-[3px] rounded-full bg-white/55" />
       </div>
-    </div>
-  );
-}
-
-function MiniMetric({ label, value, tone }: { label: string; value: string; tone: "sage" | "clay" }) {
-  const dot = tone === "sage" ? "#a8b89c" : "#dcc7ad";
-  return (
-    <div>
-      <div className="flex items-center gap-1 text-white/50 text-[7px] font-semibold uppercase tracking-wider">
-        <span className="w-[5px] h-[5px] rounded-full" style={{ background: dot }} />
-        {label}
-      </div>
-      <div className="text-white text-[10px] font-medium mt-[2px]">{value}</div>
     </div>
   );
 }
@@ -667,49 +662,67 @@ function MiniMetric({ label, value, tone }: { label: string; value: string; tone
 
 function WatchScreen({ signal }: { signal: Signal }) {
   const reduced = useReducedMotion();
+  const isPause = signal.id === "barometer";
   return (
     <div
       className="absolute inset-0 overflow-hidden flex flex-col"
       style={{
         background:
-          "radial-gradient(80% 80% at 50% 0%, #1d1d1f 0%, #0a0a0c 100%)",
+          "radial-gradient(85% 85% at 50% 0%, #1f1f22 0%, #0a0a0c 100%)",
       }}
     >
-      <div className="text-center pt-[6%] text-white/85 text-[8px] font-semibold tabular-nums">
-        4:42
+      {/* Status row — time top-right, app glyph top-left (Apple Watch standard) */}
+      <div className="flex items-center justify-between px-[8%] pt-[7%]">
+        <div className="w-[12px] h-[12px] rounded-[3px] bg-gradient-to-br from-[#a8b89c] to-[#7d9a72] flex items-center justify-center">
+          <span
+            className="text-white text-[7px] italic leading-none"
+            style={{ fontFamily: "var(--font-eli-serif)" }}
+          >
+            e
+          </span>
+        </div>
+        <span className="text-[#fbb340] text-[9px] font-semibold tabular-nums">9:41</span>
       </div>
-      <div className="flex-1 flex items-center justify-center px-[8%]">
+
+      {/* Main content */}
+      <div className="flex-1 flex flex-col items-center justify-center px-[10%] -mt-[2%]">
         <AnimatePresence mode="wait">
           <motion.div
             key={signal.id}
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.45 }}
-            className="text-center"
+            exit={{ opacity: 0, scale: 0.92 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col items-center text-center w-full"
           >
-            <div className="relative inline-block mb-[4%]">
+            <div className="relative mb-[6%]">
               <motion.div
-                animate={reduced ? undefined : { scale: [1, 1.4, 1], opacity: [0.6, 0, 0.6] }}
+                animate={reduced ? undefined : { scale: [1, 1.35, 1], opacity: [0.55, 0, 0.55] }}
                 transition={reduced ? undefined : { duration: 2.6, repeat: Infinity, ease: "easeOut" }}
                 className="absolute inset-0 rounded-full"
-                style={{ background: "rgba(168,184,156,0.5)" }}
+                style={{ background: "rgba(168,184,156,0.55)" }}
               />
-              <div className="relative w-[34px] h-[34px] rounded-full bg-gradient-to-br from-[#a8b89c] to-[#7d9a72] flex items-center justify-center">
-                {signal.id === "barometer" ? (
-                  <Wind className="h-4 w-4 text-white" />
+              <div
+                className="relative rounded-full bg-gradient-to-br from-[#a8b89c] to-[#7d9a72] flex items-center justify-center"
+                style={{ width: "30px", height: "30px" }}
+              >
+                {isPause ? (
+                  <Wind className="text-white" style={{ width: "14px", height: "14px" }} />
                 ) : (
-                  <Heart className="h-4 w-4 text-white" />
+                  <Heart className="text-white" style={{ width: "14px", height: "14px" }} />
                 )}
               </div>
             </div>
-            <div className="text-white text-[11px] font-eli-serif italic leading-snug px-[2%]">
-              {signal.id === "barometer" ? "Pause." : "Ready?"}
+            <div
+              className="text-white text-[12px] italic leading-tight"
+              style={{ fontFamily: "var(--font-eli-serif)" }}
+            >
+              {isPause ? "Pause." : "A quiet moment."}
             </div>
-            <div className="text-white/65 text-[8px] mt-[3%] leading-snug">
-              {signal.id === "barometer"
+            <div className="text-white/65 text-[8px] leading-snug mt-[5%]">
+              {isPause
                 ? "60s breath · 3-min walk"
-                : "Before your 5pm — a quiet moment."}
+                : "Before your 5pm."}
             </div>
           </motion.div>
         </AnimatePresence>
@@ -733,14 +746,14 @@ function DeviceTableau({ signal }: { signal: Signal }) {
       {/* MacBook — centred, top */}
       <div
         className="absolute top-0"
-        style={{ left: "9%", right: "9%" }}
+        style={{ left: "8%", right: "8%" }}
       >
         <motion.div
           initial={{ opacity: 0, y: reduced ? 0 : 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="relative w-full"
-          style={{ aspectRatio: "1024 / 567" }}
+          style={{ aspectRatio: "2400 / 1332" }}
         >
           <img
             src={macbookImg}
@@ -748,17 +761,16 @@ function DeviceTableau({ signal }: { signal: Signal }) {
             className="absolute inset-0 w-full h-full object-contain pointer-events-none select-none"
             draggable={false}
           />
-          {/* Screen overlay — calibrated to the actual screen pixels in the photoreal MacBook image */}
+          {/* Screen overlay — calibrated to the actual screen pixels of this MacBook image */}
           <div
-            className="absolute"
+            className="absolute overflow-hidden"
             style={{
-              top: "8%",
-              bottom: "44%",
-              left: "14%",
-              right: "14%",
-              borderRadius: "4px",
-              overflow: "hidden",
-              boxShadow: "inset 0 0 0 1px rgba(0,0,0,0.4)",
+              top: "4.87%",
+              left: "15.58%",
+              width: "68.84%",
+              height: "80.44%",
+              borderRadius: "2% / 3.1%",
+              background: "#ffffff",
             }}
           >
             <MacScreen signal={signal} />
@@ -766,30 +778,29 @@ function DeviceTableau({ signal }: { signal: Signal }) {
         </motion.div>
       </div>
 
-      {/* iPhone — bottom right */}
+      {/* iPhone — bottom right, larger */}
       <motion.div
         initial={{ opacity: 0, y: reduced ? 0 : 60 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.1, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
         className="absolute z-20"
-        style={{ right: "4%", bottom: "-4%", width: "16%" }}
+        style={{ right: "1%", bottom: "-6%", width: "23%" }}
       >
-        <div className="relative w-full" style={{ aspectRatio: "538 / 1024" }}>
+        <div className="relative w-full" style={{ aspectRatio: "768 / 1408" }}>
           <img
             src={iphoneImg}
             alt="iPhone showing an Eli notification on the Lock Screen"
-            className="absolute inset-0 w-full h-full object-contain pointer-events-none select-none drop-shadow-[0_30px_50px_rgba(0,0,0,0.25)]"
+            className="absolute inset-0 w-full h-full object-contain pointer-events-none select-none drop-shadow-[0_30px_50px_rgba(0,0,0,0.28)]"
             draggable={false}
           />
           <div
-            className="absolute"
+            className="absolute overflow-hidden"
             style={{
-              top: "5%",
-              bottom: "5%",
-              left: "8%",
-              right: "8%",
-              borderRadius: "12%",
-              overflow: "hidden",
+              top: "3.2%",
+              bottom: "3.2%",
+              left: "6.5%",
+              right: "6.5%",
+              borderRadius: "13%",
             }}
           >
             <IphoneScreen signal={signal} />
@@ -797,30 +808,29 @@ function DeviceTableau({ signal }: { signal: Signal }) {
         </div>
       </motion.div>
 
-      {/* Apple Watch — bottom left */}
+      {/* Apple Watch — bottom left, larger */}
       <motion.div
         initial={{ opacity: 0, y: reduced ? 0 : 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
         className="absolute z-20"
-        style={{ left: "5%", bottom: "0%", width: "16%" }}
+        style={{ left: "2%", bottom: "-2%", width: "22%" }}
       >
         <div className="relative w-full" style={{ aspectRatio: "1 / 1" }}>
           <img
             src={watchImg}
             alt="Apple Watch showing an Eli reset prompt"
-            className="absolute inset-0 w-full h-full object-contain pointer-events-none select-none drop-shadow-[0_30px_50px_rgba(0,0,0,0.25)]"
+            className="absolute inset-0 w-full h-full object-contain pointer-events-none select-none drop-shadow-[0_30px_50px_rgba(0,0,0,0.28)]"
             draggable={false}
           />
           <div
-            className="absolute"
+            className="absolute overflow-hidden"
             style={{
               top: "30%",
               bottom: "27%",
               left: "29%",
               right: "29%",
               borderRadius: "18%",
-              overflow: "hidden",
             }}
           >
             <WatchScreen signal={signal} />
