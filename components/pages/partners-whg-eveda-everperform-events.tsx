@@ -1027,7 +1027,7 @@ export default function PartnersWhgEvedaEvents() {
 
                 <div className="mt-4 p-3 rounded-xl bg-gradient-to-r from-violet-500/10 to-cyan-500/10 border border-violet-500/20">
                   <p className="text-xs text-white/60 text-center">
-                    This calendar proposal has been curated for <span className="text-white font-medium">the WHG leadership team</span> and the WHG Residential Lending executive team. All events are subject to availability and can be customised to your team's preferences.
+                    This calendar proposal has been curated for <span className="text-white font-medium">the WHG Managing Partner</span> and the WHG Board of Partners. All events are subject to availability and can be customised to your team's preferences.
                   </p>
                 </div>
               </GlassCard>

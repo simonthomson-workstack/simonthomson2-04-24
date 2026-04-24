@@ -41,7 +41,9 @@ import {
   metricUnits,
   type PersonaProfile,
   type RiskBand,
-} from "@/data/nab-hpp-data";
+  getWhgRole,
+  getWhgPractice,
+} from "@/data/whg-eveda-data";
 
 const whgLogo = "/assets/whg-lockup.png";
 const evedaLogo = "/assets/Eveda_Logo_-_Blue_&_Trans_1774342674428.png";
@@ -589,8 +591,13 @@ export default function PartnersWhgEvedaPerformer() {
                     className={`w-full text-left px-4 py-2.5 text-sm flex items-center justify-between gap-2 hover:bg-white/[0.06] transition-colors ${p.id === selectedId ? "bg-white/[0.08] text-white" : "text-white/60"}`}
                     data-testid={`select-persona-${p.id}`}
                   >
-                    <span>{p.name}</span>
-                    <span className="text-[10px] text-white/30">{p.id}</span>
+                    <div className="flex flex-col min-w-0">
+                      <span className="truncate">{p.name}</span>
+                      {getWhgRole(p.id) && (
+                        <span className="text-[10px] text-white/40 truncate">{getWhgRole(p.id)}{getWhgPractice(p.id) ? ` · ${getWhgPractice(p.id)}` : ""}</span>
+                      )}
+                    </div>
+                    <span className="text-[10px] text-white/30 shrink-0">{p.id}</span>
                   </button>
                 ))}
               </div>
@@ -618,6 +625,11 @@ export default function PartnersWhgEvedaPerformer() {
               </div>
               <div className="flex-1 min-w-0">
                 <h1 className="text-2xl font-bold text-white" data-testid="text-persona-name">Welcome back, {persona.name}</h1>
+                {getWhgRole(persona.id) && (
+                  <p className="text-sm text-cyan-300/80 mt-0.5" data-testid="text-persona-role">
+                    {getWhgRole(persona.id)}{getWhgPractice(persona.id) ? ` · ${getWhgPractice(persona.id)}` : ""}
+                  </p>
+                )}
                 <div className="flex items-center gap-3 mt-1 flex-wrap">
                   <span className="text-sm text-white/50">{persona.gender === "M" ? "Male" : "Female"}</span>
                   <span className="text-sm text-white/50">Age {persona.age}</span>

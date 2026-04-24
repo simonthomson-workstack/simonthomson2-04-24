@@ -45,7 +45,7 @@ import {
   riskColors,
   personas,
   type HeatmapEntry,
-} from "@/data/nab-hpp-data";
+} from "@/data/whg-eveda-data";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -109,11 +109,11 @@ const trendData = monthLabels.map((month, i) => {
 
 const redFlagAlerts = [
   { id: "RF001", personId: "P009", name: "Andrew Chen", severity: "critical" as const, metric: "Depression (DASS)", detail: "Severe depression score detected — significant decline from previous Normal baseline", daysAgo: 3, category: "mind" as const, anonymized: false },
-  { id: "RF002", personId: "P039", name: "Aisha Mitchell", severity: "critical" as const, metric: "Depression (DASS)", detail: "Extremely severe depression score — requires immediate wellbeing intervention", daysAgo: 1, category: "mind" as const, anonymized: false },
-  { id: "RF003", personId: "P006", name: "Rachel Lewis", severity: "high" as const, metric: "Blood Pressure", detail: "SBP 141 mmHg — Stage 1 hypertension with elevated BMI (31.3)", daysAgo: 5, category: "body" as const, anonymized: false },
+  { id: "RF002", personId: "P039", name: "Aisha Mansour", severity: "critical" as const, metric: "Depression (DASS)", detail: "Extremely severe depression score — requires immediate wellbeing intervention", daysAgo: 1, category: "mind" as const, anonymized: false },
+  { id: "RF003", personId: "P006", name: "Olivia Bennett", severity: "high" as const, metric: "Blood Pressure", detail: "SBP 141 mmHg — Stage 1 hypertension with elevated BMI (31.3)", daysAgo: 5, category: "body" as const, anonymized: false },
   { id: "RF004", personId: null, name: "Participant 12", severity: "high" as const, metric: "Depression (DASS)", detail: "Severe depression score with declining engagement — recommend coaching session", daysAgo: 7, category: "mind" as const, anonymized: true },
   { id: "RF005", personId: null, name: "Participant 28", severity: "moderate" as const, metric: "Multiple Biomarkers", detail: "Elevated cholesterol ratio, borderline liver enzymes, rising blood sugar", daysAgo: 12, category: "body" as const, anonymized: true },
-  { id: "RF006", personId: "P045", name: "James Robinson", severity: "moderate" as const, metric: "Wellbeing Score", detail: "Wellbeing score dropped 15% over past 30 days — work-life balance concern", daysAgo: 8, category: "mind" as const, anonymized: false },
+  { id: "RF006", personId: "P045", name: "Sophie Kingston", severity: "moderate" as const, metric: "Wellbeing Score", detail: "Wellbeing score dropped 15% over past 30 days — work-life balance concern", daysAgo: 8, category: "mind" as const, anonymized: false },
   { id: "RF007", personId: null, name: "Participant 37", severity: "moderate" as const, metric: "Anxiety (DASS)", detail: "Moderate anxiety score — participant has not consented to name sharing", daysAgo: 10, category: "mind" as const, anonymized: true },
 ];
 
@@ -126,11 +126,11 @@ const plannedActivities = [
 ];
 
 const interventions = [
-  { id: "INT001", personId: "P039", name: "Aisha Mitchell", type: "Wellbeing Check-in", status: "active" as const, assignedTo: "Dr. Sarah Wellbeing Coach", startDate: "Mar 22, 2026", notes: "Referred to external psychologist. Weekly check-ins scheduled." },
+  { id: "INT001", personId: "P039", name: "Aisha Mansour", type: "Wellbeing Check-in", status: "active" as const, assignedTo: "Dr. Sarah Wellbeing Coach", startDate: "Mar 22, 2026", notes: "Referred to external psychologist. Weekly check-ins scheduled." },
   { id: "INT002", personId: "P009", name: "Andrew Chen", type: "Mental Health Support", status: "active" as const, assignedTo: "Internal EAP + Coach", startDate: "Mar 20, 2026", notes: "EAP referral made. Coaching session booked for Apr 2." },
-  { id: "INT003", personId: "P006", name: "Rachel Lewis", type: "Health Management Plan", status: "active" as const, assignedTo: "GP via UpDoc", startDate: "Mar 18, 2026", notes: "BP monitoring plan. Dietitian referral for weight management." },
-  { id: "INT004", personId: "P013", name: "Liam Phillips", type: "Coaching Engagement", status: "monitoring" as const, assignedTo: "Performance Coach", startDate: "Mar 10, 2026", notes: "Bi-weekly coaching. Engagement improving slightly." },
-  { id: "INT005", personId: "P017", name: "Nathan Campbell", type: "Lifestyle Modification", status: "monitoring" as const, assignedTo: "Dietitian + Fitness Coach", startDate: "Mar 5, 2026", notes: "Diet plan initiated. Walking program started. Next blood test in 6 weeks." },
+  { id: "INT003", personId: "P006", name: "Olivia Bennett", type: "Health Management Plan", status: "active" as const, assignedTo: "GP via UpDoc", startDate: "Mar 18, 2026", notes: "BP monitoring plan. Dietitian referral for weight management." },
+  { id: "INT004", personId: "P013", name: "Patrick O'Sullivan", type: "Coaching Engagement", status: "monitoring" as const, assignedTo: "Performance Coach", startDate: "Mar 10, 2026", notes: "Bi-weekly coaching. Engagement improving slightly." },
+  { id: "INT005", personId: "P017", name: "Nathan Beaumont", type: "Lifestyle Modification", status: "monitoring" as const, assignedTo: "Dietitian + Fitness Coach", startDate: "Mar 5, 2026", notes: "Diet plan initiated. Walking program started. Next blood test in 6 weeks." },
 ];
 
 const aiRecommendations = [
@@ -1471,7 +1471,7 @@ export default function PartnersWhgEvedaCoach() {
                 Monthly Executive Report
               </h1>
               <p className="text-white/50 mt-2 max-w-xl">
-                De-identified aggregate report for the WHG leadership team, Exec GM Residential Lending — WHG.
+                De-identified aggregate report for the WHG Managing Partner and Board of Partners.
               </p>
             </motion.div>
 
@@ -1484,7 +1484,7 @@ export default function PartnersWhgEvedaCoach() {
                       <h2 className="text-xl font-bold" data-testid="text-report-title">
                         High Performance Professionals — March 2026 Report
                       </h2>
-                      <p className="text-xs text-white/40 mt-1">WHG Residential Lending — Pilot Cohort (50 Participants)</p>
+                      <p className="text-xs text-white/40 mt-1">WHG Partners & Senior Associates — Pilot Cohort (50 Participants)</p>
                     </div>
                     <div className="flex items-center gap-3">
                       <img src={whgLogo} alt="Wilson Hammond Group" className="h-8 w-auto opacity-60" />
