@@ -2197,6 +2197,29 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
   };
   const [whgMeetings, setWhgMeetings] = useState<WhgMeeting[]>([]);
   const [whgSourceFilter, setWhgSourceFilter] = useState<"all" | "eveda" | "defence">("all");
+  const [whgDateFrom, setWhgDateFrom] = useState("");
+  const [whgDateTo, setWhgDateTo] = useState("");
+  const [whgSearch, setWhgSearch] = useState("");
+
+  const filterWhgMeetings = (rows: WhgMeeting[]) => {
+    const fromMs = whgDateFrom ? new Date(whgDateFrom + "T00:00:00").getTime() : null;
+    const toMs = whgDateTo ? new Date(whgDateTo + "T23:59:59.999").getTime() : null;
+    const q = whgSearch.trim().toLowerCase();
+    return rows.filter((m) => {
+      if (whgSourceFilter !== "all" && (m.source ?? "eveda") !== whgSourceFilter) return false;
+      if (fromMs !== null || toMs !== null) {
+        const ts = m.createdAt ? new Date(m.createdAt).getTime() : NaN;
+        if (Number.isNaN(ts)) return false;
+        if (fromMs !== null && ts < fromMs) return false;
+        if (toMs !== null && ts > toMs) return false;
+      }
+      if (q) {
+        const hay = `${m.name ?? ""} ${m.role ?? ""} ${m.email ?? ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  };
 
   const downloadWhgCsv = (rows: WhgMeeting[], filter: "all" | "eveda" | "defence") => {
     const escape = (val: unknown) => {
@@ -2502,16 +2525,52 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
                       ))}
                     </div>
                     <button
-                      onClick={() => downloadWhgCsv(whgMeetings.filter((m) => whgSourceFilter === "all" || (m.source ?? "eveda") === whgSourceFilter), whgSourceFilter)}
-                      disabled={whgMeetings.filter((m) => whgSourceFilter === "all" || (m.source ?? "eveda") === whgSourceFilter).length === 0}
+                      onClick={() => downloadWhgCsv(filterWhgMeetings(whgMeetings), whgSourceFilter)}
+                      disabled={filterWhgMeetings(whgMeetings).length === 0}
                       className="text-[10px] px-2 py-1 rounded uppercase tracking-wider transition-colors bg-[#3EA8AE]/15 text-[#3EA8AE] hover:bg-[#3EA8AE]/25 disabled:opacity-30 disabled:cursor-not-allowed"
                       data-testid="button-whg-download-csv"
                     >
                       Download CSV
                     </button>
                   </div>
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
+                    <input
+                      type="date"
+                      value={whgDateFrom}
+                      onChange={(e) => setWhgDateFrom(e.target.value)}
+                      className="bg-[#020617]/5 border border-[#020617]/10 rounded px-2 py-1 text-[10px] text-[#020617] focus:outline-none focus:border-[#020617]/15"
+                      aria-label="Date from"
+                      data-testid="input-whg-date-from"
+                    />
+                    <span className="text-[#020617]/25 text-[10px]">to</span>
+                    <input
+                      type="date"
+                      value={whgDateTo}
+                      onChange={(e) => setWhgDateTo(e.target.value)}
+                      className="bg-[#020617]/5 border border-[#020617]/10 rounded px-2 py-1 text-[10px] text-[#020617] focus:outline-none focus:border-[#020617]/15"
+                      aria-label="Date to"
+                      data-testid="input-whg-date-to"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Search name, role, email"
+                      value={whgSearch}
+                      onChange={(e) => setWhgSearch(e.target.value)}
+                      className="flex-1 min-w-[140px] bg-[#020617]/5 border border-[#020617]/10 rounded px-2 py-1 text-[10px] text-[#020617] placeholder:text-[#020617]/25 focus:outline-none focus:border-[#020617]/15"
+                      data-testid="input-whg-search"
+                    />
+                    {(whgDateFrom || whgDateTo || whgSearch) && (
+                      <button
+                        onClick={() => { setWhgDateFrom(""); setWhgDateTo(""); setWhgSearch(""); }}
+                        className="text-[10px] px-2 py-1 rounded uppercase tracking-wider transition-colors bg-[#020617]/5 text-[#020617]/40 hover:text-[#020617]/60"
+                        data-testid="button-whg-clear-filters"
+                      >
+                        Clear
+                      </button>
+                    )}
+                  </div>
                   {(() => {
-                    const filtered = whgMeetings.filter((m) => whgSourceFilter === "all" || (m.source ?? "eveda") === whgSourceFilter);
+                    const filtered = filterWhgMeetings(whgMeetings);
                     if (filtered.length === 0) {
                       return <p className="text-[#020617]/25 text-xs text-center py-8" data-testid="text-whg-empty">No WHG meeting requests yet</p>;
                     }
