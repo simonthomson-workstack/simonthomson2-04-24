@@ -300,6 +300,24 @@ uri = "file://public/assets/whg-priya-raghavan.png"
 type = "image"
 title = "generated_image"
 
+[[generated]]
+id = "KrkNhTKJBelIWpH8kzwln"
+uri = "file://public/images/eli-os/iphone-16-pro.png"
+type = "image"
+title = "iphone 16 pro front transparent"
+
+[[generated]]
+id = "AJd62Y1qx7LmUPVK5HVaW"
+uri = "file://public/images/eli-os/apple-watch-s10.png"
+type = "image"
+title = "apple watch s10 front transparent"
+
+[[generated]]
+id = "-M3lFVb20NAVFjM8KVuOw"
+uri = "file://public/images/eli-os/macbook-pro-m4.png"
+type = "image"
+title = "macbook pro m4 front transparent"
+
 [[outputs]]
 id = "kvDkY9asy5kxErf-A8pWn"
 uri = "file://new-resources-added.md"

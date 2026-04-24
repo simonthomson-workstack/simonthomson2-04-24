@@ -40,6 +40,7 @@ The project follows a modular structure with pages and layouts in `app/`, shared
 - **Product Page Dashboard Section**: A snap-scroll product tour showcasing key dashboard features.
 - **PSH Compliance Offer Page**: A post-event offer page with event recap, hazard grid, authority carousel, pricing tiers, and a lead capture form.
 - **Psychosocial Safety Centre**: A comprehensive resource section at `/resources/psychosocial-safety/` with sub-pages covering an overview, Australian and global regulators, physical vs. psychological data, resources, stakeholders, Everperform's solution, and an in-depth assessment section. The assessment section includes comparisons of global instruments and an interactive compliance readiness self-assessment.
+- **Eli OS Hidden Page**: A hidden subpage at `/eli-os/` introducing "Eli" as a quiet companion intelligence to directors. Apple.com-inspired design with warm neutrals (bone/cream/ink), sage and clay accents, Fraunces serif + Inter sans typography, and photoreal Apple device imagery (MacBook Pro M4, iPhone 16 Pro, Apple Watch S10) generated as transparent PNGs in `public/images/eli-os/`. Features 8 sections (Hero with interactive device tableau, Signals, Behaviour, Comfort, Companion, Directors, Tone, Early Access form). Hidden via `noindex/nofollow` metadata, no nav/footer/sitemap links, with its own minimal sticky topbar and slim footer. Reuses existing `/api/eli-waitlist` endpoint and `eliWaitlist` schema. Case-insensitive routing handled by existing middleware that lowercases `/Eli-OS/`.
 
 ## External Dependencies
 
