@@ -161,15 +161,152 @@ const fadeUp = {
 };
 const stagger = { visible: { transition: { staggerChildren: 0.1 } } };
 
-const contextStats = [
-  { value: "8 / 21", label: "Defence Major Projects with in-year schedule slippage (2023–24)", source: "ANAO Major Projects Report" },
-  { value: "7 / 21", label: "Defence Major Projects with capability or scope under threat", source: "ANAO Major Projects Report" },
-  { value: "3,500 → 8,500+", label: "Projected SA defence-industry direct workforce growth into the 2040s", source: "Commonwealth / SA Defence Workforce Plan" },
-  { value: "54%", label: "Of Australian tradespeople say skills shortages are hurting their mental wellbeing", source: "Beyond Blue Steel Blue 2024" },
-  { value: "1st", label: "Commonwealth employer charged by Comcare over psychosocial risk failures (Defence, 2024)", source: "Comcare" },
-  { value: "Generational", label: "Workforce shortage threatening northern & western Defence base works", source: "ASPI" },
-  { value: "Prevention", label: "Defence & Veteran Mental Health Strategy 2025–30 priority — early intervention, evidence-led action", source: "Department of Defence" },
-  { value: "Remote-isolated", label: "Work conditions formally recognised as drivers of stress, fatigue & disengagement", source: "Comcare / SafeWork NSW" },
+type StatAccent = "amber" | "rose" | "steel" | "olive" | "gold";
+
+const statAccentMap: Record<StatAccent, {
+  text: string;
+  bgSoft: string;
+  groupHoverBgMid: string;
+  border: string;
+  borderStrong: string;
+  hoverBorderStrong: string;
+  bar: string;
+  hoverGlow: string;
+}> = {
+  amber: {
+    text: "text-[#e6c14d]",
+    bgSoft: "bg-[#d4af37]/10",
+    groupHoverBgMid: "group-hover:bg-[#d4af37]/20",
+    border: "border-[#d4af37]/25",
+    borderStrong: "border-[#d4af37]/40",
+    hoverBorderStrong: "hover:border-[#d4af37]/40",
+    bar: "bg-gradient-to-r from-[#d4af37] to-[#e6c14d]",
+    hoverGlow: "hover:shadow-[0_0_40px_-10px_rgba(212,175,55,0.4)]",
+  },
+  gold: {
+    text: "text-[#e6c14d]",
+    bgSoft: "bg-[#d4af37]/10",
+    groupHoverBgMid: "group-hover:bg-[#d4af37]/20",
+    border: "border-[#d4af37]/20",
+    borderStrong: "border-[#d4af37]/35",
+    hoverBorderStrong: "hover:border-[#d4af37]/35",
+    bar: "bg-gradient-to-r from-[#d4af37] to-[#e6c14d]",
+    hoverGlow: "hover:shadow-[0_0_30px_-10px_rgba(212,175,55,0.3)]",
+  },
+  rose: {
+    text: "text-[#e89a7a]",
+    bgSoft: "bg-[#e89a7a]/10",
+    groupHoverBgMid: "group-hover:bg-[#e89a7a]/20",
+    border: "border-[#e89a7a]/25",
+    borderStrong: "border-[#e89a7a]/40",
+    hoverBorderStrong: "hover:border-[#e89a7a]/40",
+    bar: "bg-gradient-to-r from-[#e89a7a] to-[#f0b094]",
+    hoverGlow: "hover:shadow-[0_0_30px_-10px_rgba(232,154,122,0.3)]",
+  },
+  steel: {
+    text: "text-[#a8b8c4]",
+    bgSoft: "bg-[#a8b8c4]/10",
+    groupHoverBgMid: "group-hover:bg-[#a8b8c4]/20",
+    border: "border-[#a8b8c4]/20",
+    borderStrong: "border-[#a8b8c4]/35",
+    hoverBorderStrong: "hover:border-[#a8b8c4]/35",
+    bar: "bg-gradient-to-r from-[#a8b8c4] to-[#c8d4dc]",
+    hoverGlow: "hover:shadow-[0_0_30px_-10px_rgba(168,184,196,0.25)]",
+  },
+  olive: {
+    text: "text-[#9bb07a]",
+    bgSoft: "bg-[#9bb07a]/10",
+    groupHoverBgMid: "group-hover:bg-[#9bb07a]/20",
+    border: "border-[#9bb07a]/20",
+    borderStrong: "border-[#9bb07a]/35",
+    hoverBorderStrong: "hover:border-[#9bb07a]/35",
+    bar: "bg-gradient-to-r from-[#9bb07a] to-[#b5c891]",
+    hoverGlow: "hover:shadow-[0_0_30px_-10px_rgba(155,176,122,0.25)]",
+  },
+};
+
+const contextStats: Array<{
+  value: string;
+  label: string;
+  source: string;
+  icon: typeof Clock;
+  accent: StatAccent;
+  category: string;
+  pct?: number;
+  pctLabel?: string;
+  featured?: boolean;
+}> = [
+  {
+    value: "8 / 21",
+    label: "Defence Major Projects with in-year schedule slippage (2023–24)",
+    source: "ANAO Major Projects Report",
+    icon: Clock,
+    accent: "amber",
+    category: "Delivery risk",
+    pct: 38,
+    pctLabel: "38% of major programs slipping in-year",
+    featured: true,
+  },
+  {
+    value: "7 / 21",
+    label: "Defence Major Projects with capability or scope under threat",
+    source: "ANAO Major Projects Report",
+    icon: AlertTriangle,
+    accent: "amber",
+    category: "Capability risk",
+    pct: 33,
+    pctLabel: "33% with capability or scope flagged",
+    featured: true,
+  },
+  {
+    value: "3,500 → 8,500+",
+    label: "Projected SA defence-industry direct workforce growth into the 2040s",
+    source: "Commonwealth / SA Defence Workforce Plan",
+    icon: TrendingUp,
+    accent: "gold",
+    category: "Workforce demand",
+  },
+  {
+    value: "54%",
+    label: "Of Australian tradespeople say skills shortages are hurting their mental wellbeing",
+    source: "Beyond Blue Steel Blue 2024",
+    icon: HeartPulse,
+    accent: "rose",
+    category: "Wellbeing",
+    pct: 54,
+  },
+  {
+    value: "1st",
+    label: "Commonwealth employer charged by Comcare over psychosocial risk failures (Defence, 2024)",
+    source: "Comcare",
+    icon: Shield,
+    accent: "steel",
+    category: "Regulatory",
+  },
+  {
+    value: "Generational",
+    label: "Workforce shortage threatening northern & western Defence base works",
+    source: "ASPI",
+    icon: Users,
+    accent: "steel",
+    category: "Workforce supply",
+  },
+  {
+    value: "Prevention",
+    label: "Defence & Veteran Mental Health Strategy 2025–30 priority — early intervention, evidence-led action",
+    source: "Department of Defence",
+    icon: Target,
+    accent: "olive",
+    category: "Strategy",
+  },
+  {
+    value: "Remote-isolated",
+    label: "Work conditions formally recognised as drivers of stress, fatigue & disengagement",
+    source: "Comcare / SafeWork NSW",
+    icon: MapPin,
+    accent: "steel",
+    category: "Conditions",
+  },
 ];
 
 const decadeStats = [
@@ -699,21 +836,117 @@ export default function PartnersWhgDefence() {
             </motion.p>
           </motion.div>
 
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {contextStats.map((stat, idx) => (
-              <motion.div
-                key={stat.label}
-                variants={fadeUp}
-                className="bg-[#0d1a2c]/60 border border-[#d4af37]/15 rounded-xl p-5 backdrop-blur-sm"
-                data-testid={`context-stat-${idx}`}
-              >
-                <p className="text-2xl md:text-3xl font-bold bg-gradient-to-b from-[#e6c14d] to-[#c9a961] bg-clip-text text-transparent mb-2">
-                  {stat.value}
-                </p>
-                <p className="text-xs text-white/60 leading-relaxed mb-1">{stat.label}</p>
-                <p className="text-[9px] text-white/30 uppercase tracking-wider">{stat.source}</p>
-              </motion.div>
-            ))}
+          {/* Featured pair — delivery & capability risk */}
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            variants={stagger}
+            className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5"
+          >
+            {contextStats.filter((s) => s.featured).map((stat, idx) => {
+              const Icon = stat.icon;
+              const acc = statAccentMap[stat.accent];
+              return (
+                <motion.div
+                  key={stat.label}
+                  variants={fadeUp}
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.3, ease: "easeOut" }}
+                  className={`group relative bg-gradient-to-br from-[#0d1a2c]/85 to-[#0a1424]/65 border ${acc.borderStrong} rounded-2xl p-6 md:p-7 backdrop-blur-sm overflow-hidden ${acc.hoverGlow} transition-shadow duration-500`}
+                  data-testid={`context-stat-featured-${idx}`}
+                >
+                  <div className={`absolute -top-16 -right-16 w-56 h-56 ${acc.bgSoft} rounded-full blur-3xl opacity-60 group-hover:opacity-90 transition-opacity duration-500`} />
+                  <div className={`absolute top-0 left-0 right-0 h-[2px] ${acc.bar} opacity-70`} />
+
+                  <div className="relative flex items-center justify-between mb-5">
+                    <div className={`inline-flex items-center gap-2 ${acc.bgSoft} ${acc.text} border ${acc.border} rounded-full px-3 py-1`}>
+                      <Icon className="h-3.5 w-3.5" />
+                      <span className="text-[10px] font-bold tracking-[0.18em] uppercase">{stat.category}</span>
+                    </div>
+                    <span className="text-[9px] text-white/30 uppercase tracking-wider">ANAO 2023–24</span>
+                  </div>
+
+                  <p className="relative text-5xl md:text-6xl font-bold bg-gradient-to-b from-[#f1d472] via-[#e6c14d] to-[#b8902e] bg-clip-text text-transparent mb-4 leading-none tracking-tight tabular-nums">
+                    {stat.value}
+                  </p>
+
+                  {stat.pct !== undefined && (
+                    <div className="relative mb-5">
+                      <div className="h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
+                        <motion.div
+                          initial={{ width: 0 }}
+                          whileInView={{ width: `${stat.pct}%` }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 1.4, delay: 0.3, ease: "easeOut" }}
+                          className={`h-full ${acc.bar} relative`}
+                        >
+                          <div className="absolute inset-0 bg-white/20 animate-pulse" />
+                        </motion.div>
+                      </div>
+                      {stat.pctLabel && (
+                        <p className="text-[10px] text-white/45 mt-2 tabular-nums tracking-wide">{stat.pctLabel}</p>
+                      )}
+                    </div>
+                  )}
+
+                  <p className="relative text-sm text-white/75 leading-relaxed mb-3">{stat.label}</p>
+                  <p className="relative text-[9px] text-white/35 uppercase tracking-wider">{stat.source}</p>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+
+          {/* Compact grid — remaining stats */}
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            variants={stagger}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+          >
+            {contextStats.filter((s) => !s.featured).map((stat, idx) => {
+              const Icon = stat.icon;
+              const acc = statAccentMap[stat.accent];
+              return (
+                <motion.div
+                  key={stat.label}
+                  variants={fadeUp}
+                  whileHover={{ y: -3 }}
+                  transition={{ duration: 0.25, ease: "easeOut" }}
+                  className={`group relative bg-[#0d1a2c]/55 border ${acc.border} ${acc.hoverBorderStrong} rounded-xl p-5 backdrop-blur-sm overflow-hidden transition-all duration-300`}
+                  data-testid={`context-stat-compact-${idx}`}
+                >
+                  <div className={`absolute top-0 left-0 right-0 h-[2px] ${acc.bar} opacity-0 group-hover:opacity-80 transition-opacity duration-300`} />
+
+                  <div className="flex items-start gap-3 mb-3">
+                    <div className={`inline-flex items-center justify-center ${acc.bgSoft} ${acc.text} border ${acc.border} rounded-lg w-9 h-9 shrink-0 ${acc.groupHoverBgMid} transition-colors`}>
+                      <Icon className="h-4 w-4" />
+                    </div>
+                    <span className={`text-[9px] font-bold tracking-[0.15em] uppercase ${acc.text} mt-2`}>{stat.category}</span>
+                  </div>
+
+                  <p className={`text-2xl md:text-[28px] font-bold ${acc.text} mb-2 leading-tight tracking-tight`}>
+                    {stat.value}
+                  </p>
+
+                  {stat.pct !== undefined && (
+                    <div className="h-1 bg-white/[0.06] rounded-full overflow-hidden mb-3">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${stat.pct}%` }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 1.2, delay: 0.2, ease: "easeOut" }}
+                        className={`h-full ${acc.bar}`}
+                      />
+                    </div>
+                  )}
+
+                  <p className="text-xs text-white/60 leading-relaxed mb-2">{stat.label}</p>
+                  <p className="text-[9px] text-white/30 uppercase tracking-wider">{stat.source}</p>
+                </motion.div>
+              );
+            })}
           </motion.div>
 
           <motion.div
