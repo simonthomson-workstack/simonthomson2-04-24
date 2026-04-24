@@ -172,6 +172,13 @@ const contextStats = [
   { value: "Remote-isolated", label: "Work conditions formally recognised as drivers of stress, fatigue & disengagement", source: "Comcare / SafeWork NSW" },
 ];
 
+const decadeStats = [
+  { value: "~A$59B", label: "Defence portfolio budget for 2025–26", source: "Defence Portfolio Budget Statements 2025–26" },
+  { value: "~A$425B", label: "Capability investment committed over the next decade — heavily geared to sovereign, locally delivered capability", source: "2026 National Defence Strategy / Integrated Investment Program" },
+  { value: "~A$887B", label: "Total Defence spending projected across the decade", source: "2026 National Defence Strategy" },
+  { value: "+A$53B", label: "Additional capability spend over the next decade (with ~A$14B brought forward into the next 4 years) — focused on missiles, long-range strike and sovereign manufacturing", source: "2026 NDS / Ministerial commentary" },
+];
+
 const phaseTimeline = [
   {
     week: "Week 0–2",
@@ -707,6 +714,47 @@ export default function PartnersWhgDefence() {
                 <p className="text-[9px] text-white/30 uppercase tracking-wider">{stat.source}</p>
               </motion.div>
             ))}
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="mt-16"
+          >
+            <motion.div variants={fadeUp} className="flex items-center gap-3 mb-3">
+              <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#d4af37]/30 to-transparent" />
+              <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#d4af37] whitespace-nowrap">
+                The decade of investment
+              </p>
+              <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#d4af37]/30 to-transparent" />
+            </motion.div>
+            <motion.p variants={fadeUp} className="text-base text-white/55 leading-relaxed max-w-3xl mb-8">
+              The 2026 National Defence Strategy locks in a generational scale-up of capability investment — much of it explicitly geared toward sovereign, locally delivered shipbuilding, missile manufacturing, land systems and sustainment. The capability is only as defensible as the workforce that delivers it.
+            </motion.p>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {decadeStats.map((stat, idx) => (
+                <motion.div
+                  key={stat.label}
+                  variants={fadeUp}
+                  className="bg-gradient-to-br from-[#0d1a2c]/80 to-[#0a1424]/60 border border-[#d4af37]/25 rounded-xl p-5 backdrop-blur-sm relative overflow-hidden"
+                  data-testid={`decade-stat-${idx}`}
+                >
+                  <div className="absolute top-0 right-0 w-24 h-24 bg-[#d4af37]/[0.05] rounded-full blur-2xl" />
+                  <p className="relative text-2xl md:text-3xl font-bold bg-gradient-to-b from-[#e6c14d] to-[#c9a961] bg-clip-text text-transparent mb-2">
+                    {stat.value}
+                  </p>
+                  <p className="relative text-xs text-white/65 leading-relaxed mb-1">{stat.label}</p>
+                  <p className="relative text-[9px] text-white/35 uppercase tracking-wider">{stat.source}</p>
+                </motion.div>
+              ))}
+            </div>
+
+            <p className="text-[10px] text-white/30 italic mt-4 max-w-3xl">
+              Public budget documents group capability investment by stream (maritime, land, air, enablers) rather than by &ldquo;locally made vs imported&rdquo;. Figures shown are defensible approximations sourced from the 2026 NDS, the Integrated Investment Program, and the 2025–26 Defence Portfolio Budget Statements.
+            </p>
           </motion.div>
         </div>
       </section>
