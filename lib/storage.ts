@@ -1,3 +1,6 @@
+import { getDb } from "./db";
+import { whgMeetingRequests } from "@shared/schema";
+import { desc } from "drizzle-orm";
 import {
   type User,
   type InsertUser,
@@ -21,6 +24,8 @@ import {
   type InsertCpaEventLead,
   type MarshLead,
   type InsertMarshLead,
+  type WhgMeetingRequest,
+  type InsertWhgMeetingRequest,
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -59,6 +64,9 @@ export interface IStorage {
 
   createMarshLead(lead: InsertMarshLead): Promise<MarshLead>;
   getMarshLeads(): Promise<MarshLead[]>;
+
+  createWhgMeetingRequest(request: InsertWhgMeetingRequest): Promise<WhgMeetingRequest>;
+  getWhgMeetingRequests(): Promise<WhgMeetingRequest[]>;
 }
 
 export class MemStorage implements IStorage {
@@ -73,6 +81,7 @@ export class MemStorage implements IStorage {
   private pshLeads: Map<string, PshLead>;
   private cpaEventLeads: Map<string, CpaEventLead>;
   private marshLeads: Map<string, MarshLead>;
+  private whgMeetingRequests: Map<string, WhgMeetingRequest>;
 
   constructor() {
     this.users = new Map();
@@ -86,6 +95,7 @@ export class MemStorage implements IStorage {
     this.pshLeads = new Map();
     this.cpaEventLeads = new Map();
     this.marshLeads = new Map();
+    this.whgMeetingRequests = new Map();
 
     const rollsId = randomUUID();
     this.eliAccessCodes.set(rollsId, {
@@ -337,6 +347,31 @@ export class MemStorage implements IStorage {
     return Array.from(this.marshLeads.values()).sort(
       (a, b) => (b.createdAt?.getTime() || 0) - (a.createdAt?.getTime() || 0)
     );
+  }
+
+  async createWhgMeetingRequest(request: InsertWhgMeetingRequest): Promise<WhgMeetingRequest> {
+    const [row] = await getDb()
+      .insert(whgMeetingRequests)
+      .values({
+        name: request.name,
+        role: request.role,
+        email: request.email,
+        phone: request.phone ?? null,
+        preferredDates: request.preferredDates,
+        notes: request.notes ?? null,
+        emailSent: request.emailSent ?? false,
+        hubspotSent: request.hubspotSent ?? false,
+        failureReasons: request.failureReasons ?? null,
+      })
+      .returning();
+    return row;
+  }
+
+  async getWhgMeetingRequests(): Promise<WhgMeetingRequest[]> {
+    return await getDb()
+      .select()
+      .from(whgMeetingRequests)
+      .orderBy(desc(whgMeetingRequests.createdAt));
   }
 }
 

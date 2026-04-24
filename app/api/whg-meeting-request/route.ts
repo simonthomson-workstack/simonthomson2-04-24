@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createEmailTransporter, canSendEmail } from "@/lib/email";
+import { storage } from "@/lib/storage";
 import { z } from "zod";
 
 function escapeHtml(str: string): string {
@@ -123,8 +124,32 @@ export async function POST(request: NextRequest) {
       failureReasons.push(`hubspot error: ${msg}`);
     }
 
+    let persisted = false;
+    try {
+      await storage.createWhgMeetingRequest({
+        name: data.name,
+        role: data.role,
+        email: data.email,
+        phone: data.phone || null,
+        preferredDates: data.preferredDates,
+        notes: data.notes || null,
+        emailSent,
+        hubspotSent,
+        failureReasons: failureReasons.length ? failureReasons.join("; ") : null,
+      });
+      persisted = true;
+    } catch (persistErr) {
+      const msg = persistErr instanceof Error ? persistErr.message : String(persistErr);
+      console.error("WHG meeting request persistence error:", persistErr);
+      failureReasons.push(`db persist failed: ${msg}`);
+    }
+
     if (!emailSent && !hubspotSent) {
-      console.error("WHG meeting request not delivered:", failureReasons, data);
+      if (persisted) {
+        console.error("WHG meeting request not delivered but saved to DB for recovery:", failureReasons, data);
+      } else {
+        console.error("WHG meeting request not delivered AND not persisted:", failureReasons, data);
+      }
       return NextResponse.json(
         {
           success: false,
