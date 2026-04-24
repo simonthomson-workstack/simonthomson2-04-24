@@ -4,8 +4,14 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import {
   ArrowRight,
+  Loader2,
+  CheckCircle2,
   Shield,
   Heart,
   Brain,
@@ -577,7 +583,226 @@ function scrollToSection(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 }
 
+interface MeetingFormState {
+  name: string;
+  role: string;
+  email: string;
+  phone: string;
+  preferredDates: string;
+  notes: string;
+}
+
+const emptyMeetingForm: MeetingFormState = {
+  name: "",
+  role: "",
+  email: "",
+  phone: "",
+  preferredDates: "",
+  notes: "",
+};
+
+function ArrangeMeetingDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) {
+  const [form, setForm] = useState<MeetingFormState>(emptyMeetingForm);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const update = (k: keyof MeetingFormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setForm({ ...form, [k]: e.target.value });
+  };
+
+  const handleClose = (v: boolean) => {
+    onOpenChange(v);
+    if (!v) {
+      setTimeout(() => {
+        setForm(emptyMeetingForm);
+        setSubmitting(false);
+        setSubmitted(false);
+        setError(null);
+      }, 250);
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+
+    if (!form.name.trim() || !form.role.trim() || !form.email.trim() || !form.preferredDates.trim()) {
+      setError("Please fill in name, role, email and preferred dates.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/whg-meeting-request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.success) {
+        throw new Error(json.error || "Something went wrong. Please try again or email us directly.");
+      }
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={handleClose}>
+      <DialogContent
+        className="sm:max-w-lg bg-[#0d1320] border-white/10 text-white max-h-[90vh] overflow-y-auto"
+        data-testid="dialog-arrange-meeting"
+      >
+        {submitted ? (
+          <div className="py-6 text-center" data-testid="meeting-success">
+            <div className="mx-auto w-14 h-14 rounded-full bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center mb-4">
+              <CheckCircle2 className="h-7 w-7 text-emerald-400" />
+            </div>
+            <DialogHeader>
+              <DialogTitle className="text-xl text-white text-center" data-testid="text-meeting-success-title">Request received</DialogTitle>
+              <DialogDescription className="text-white/60 text-center mt-2">
+                Thanks {form.name.split(" ")[0] || "there"} — Matt and Simon have been notified and will be in touch shortly to confirm a time in Melbourne.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="mt-6 flex justify-center">
+              <Button
+                onClick={() => handleClose(false)}
+                className="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 border-0"
+                data-testid="button-meeting-close"
+              >
+                Close
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <>
+            <DialogHeader>
+              <DialogTitle className="text-xl text-white" data-testid="text-meeting-form-title">Arrange a Melbourne meeting</DialogTitle>
+              <DialogDescription className="text-white/60">
+                Share a few details and we'll come back to confirm a time. Goes directly to Matt Von der Muhll and Simon Thomson.
+              </DialogDescription>
+            </DialogHeader>
+            <form onSubmit={handleSubmit} className="space-y-4 mt-2" data-testid="form-arrange-meeting">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="space-y-1.5">
+                  <Label htmlFor="meeting-name" className="text-xs text-white/70">Name *</Label>
+                  <Input
+                    id="meeting-name"
+                    value={form.name}
+                    onChange={update("name")}
+                    required
+                    autoComplete="name"
+                    className="bg-white/[0.04] border-white/10 text-white placeholder:text-white/30"
+                    data-testid="input-meeting-name"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="meeting-role" className="text-xs text-white/70">Role at WHG *</Label>
+                  <Input
+                    id="meeting-role"
+                    value={form.role}
+                    onChange={update("role")}
+                    required
+                    placeholder="e.g. Head of People"
+                    className="bg-white/[0.04] border-white/10 text-white placeholder:text-white/30"
+                    data-testid="input-meeting-role"
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="space-y-1.5">
+                  <Label htmlFor="meeting-email" className="text-xs text-white/70">Work email *</Label>
+                  <Input
+                    id="meeting-email"
+                    type="email"
+                    value={form.email}
+                    onChange={update("email")}
+                    required
+                    autoComplete="email"
+                    className="bg-white/[0.04] border-white/10 text-white placeholder:text-white/30"
+                    data-testid="input-meeting-email"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="meeting-phone" className="text-xs text-white/70">Phone (optional)</Label>
+                  <Input
+                    id="meeting-phone"
+                    value={form.phone}
+                    onChange={update("phone")}
+                    autoComplete="tel"
+                    className="bg-white/[0.04] border-white/10 text-white placeholder:text-white/30"
+                    data-testid="input-meeting-phone"
+                  />
+                </div>
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="meeting-dates" className="text-xs text-white/70">Preferred dates / times *</Label>
+                <Input
+                  id="meeting-dates"
+                  value={form.preferredDates}
+                  onChange={update("preferredDates")}
+                  required
+                  placeholder="e.g. Tue 5 May AM, Thu 7 May after 2pm"
+                  className="bg-white/[0.04] border-white/10 text-white placeholder:text-white/30"
+                  data-testid="input-meeting-dates"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="meeting-notes" className="text-xs text-white/70">Notes (optional)</Label>
+                <Textarea
+                  id="meeting-notes"
+                  value={form.notes}
+                  onChange={update("notes")}
+                  rows={3}
+                  placeholder="Anything specific you'd like Matt and Simon to cover?"
+                  className="bg-white/[0.04] border-white/10 text-white placeholder:text-white/30"
+                  data-testid="input-meeting-notes"
+                />
+              </div>
+
+              {error && (
+                <p className="text-xs text-red-400" data-testid="text-meeting-error">{error}</p>
+              )}
+
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={() => handleClose(false)}
+                  className="text-white/60 hover:text-white hover:bg-white/[0.05]"
+                  data-testid="button-meeting-cancel"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  type="submit"
+                  disabled={submitting}
+                  className="gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 border-0 text-white"
+                  data-testid="button-meeting-submit"
+                >
+                  {submitting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" /> Sending…
+                    </>
+                  ) : (
+                    <>Send request <ArrowRight className="h-4 w-4" /></>
+                  )}
+                </Button>
+              </div>
+            </form>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 export default function PartnersWhgEveda() {
+  const [meetingOpen, setMeetingOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white overflow-x-hidden">
@@ -601,7 +826,7 @@ export default function PartnersWhgEveda() {
             <Button
               size="sm"
               className="gap-1.5 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 border-0"
-              onClick={() => scrollToSection("contact")}
+              onClick={() => setMeetingOpen(true)}
               data-testid="button-nav-arrange-meeting"
             >
               Arrange Meeting <ArrowRight className="h-3.5 w-3.5" />
@@ -1091,9 +1316,20 @@ export default function PartnersWhgEveda() {
             <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-4" data-testid="text-contact-heading">
               Let's Build This Together
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed mb-10">
+            <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed mb-8">
               We'd love to meet in person in Melbourne to walk through this proposal and co-design the perfect program for your team. Let's protect and support the people who drive Wilson Hammond Group's success.
             </motion.p>
+
+            <motion.div variants={fadeUp} className="flex justify-center mb-12">
+              <Button
+                size="lg"
+                className="gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 border-0 text-white px-8"
+                onClick={() => setMeetingOpen(true)}
+                data-testid="button-contact-arrange-meeting"
+              >
+                Arrange Meeting <ArrowRight className="h-4 w-4" />
+              </Button>
+            </motion.div>
 
             <motion.div variants={fadeUp} className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
               <div className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6 text-center">
@@ -1150,6 +1386,7 @@ export default function PartnersWhgEveda() {
           </motion.div>
         </div>
       </section>
+      <ArrangeMeetingDialog open={meetingOpen} onOpenChange={setMeetingOpen} />
     </div>
   );
 }
