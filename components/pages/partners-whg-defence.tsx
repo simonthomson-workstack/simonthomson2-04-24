@@ -863,60 +863,6 @@ export default function PartnersWhgDefence() {
         </div>
       </section>
 
-      {/* IMAGE STRIP — operating environments */}
-      <section className="relative py-16 border-b border-white/[0.06]" data-testid="section-environments">
-        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="max-w-3xl mb-10">
-            <motion.p variants={fadeUp} className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#a8b8c4] mb-3">
-              Operating environments
-            </motion.p>
-            <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-bold" data-testid="text-environments-heading">
-              Built for the conditions that actually drive risk.
-            </motion.h2>
-          </motion.div>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="grid grid-cols-2 md:grid-cols-4 gap-3"
-          >
-            {[
-              { src: img.engineering, label: "Engineering & sustainment", icon: Wrench },
-              { src: img.infra, label: "Base & infrastructure works", icon: Building2 },
-              { src: img.remote, label: "Remote & northern operations", icon: MapPin },
-              { src: img.port, label: "Port & logistics nodes", icon: Anchor },
-              { src: img.team, label: "Cleared trades & specialists", icon: Users },
-              { src: img.hangar, label: "Aviation sustainment", icon: Plane },
-              { src: img.shipyard, label: "Naval shipbuilding & sustainment", icon: Ship },
-              { src: img.vehicle, label: "Vehicle & platform production", icon: Truck },
-            ].map((e) => {
-              const Icon = e.icon;
-              return (
-                <motion.figure
-                  key={e.label}
-                  variants={fadeUp}
-                  className="relative rounded-xl overflow-hidden border border-[#d4af37]/15 group"
-                  data-testid={`env-tile-${e.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-                >
-                  <img
-                    src={e.src}
-                    alt={`${e.label} — illustrative defence-adjacent environment`}
-                    className="w-full h-32 md:h-36 object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#070d18]/90 via-[#070d18]/20 to-transparent" />
-                  <figcaption className="absolute bottom-2 left-2 right-2 flex items-center gap-1.5">
-                    <Icon className="h-3 w-3 text-[#d4af37]" />
-                    <span className="text-[10px] font-semibold text-white/85 leading-tight">{e.label}</span>
-                  </figcaption>
-                </motion.figure>
-              );
-            })}
-          </motion.div>
-        </div>
-      </section>
-
       {/* PRIORITIES */}
       <section id="priorities" className="relative py-20 md:py-24 border-b border-white/[0.06]" data-testid="section-priorities">
         <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
