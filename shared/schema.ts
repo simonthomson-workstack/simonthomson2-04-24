@@ -241,6 +241,9 @@ export type InsertMarshLead = z.infer<typeof insertMarshLeadSchema>;
 export type MarshLead = typeof marshLeads.$inferSelect;
 
 // WHG meeting requests (Wilson Hammond Group partner page)
+export const WHG_MEETING_SOURCES = ["eveda", "defence"] as const;
+export type WhgMeetingSource = (typeof WHG_MEETING_SOURCES)[number];
+
 export const whgMeetingRequests = pgTable("whg_meeting_requests", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   name: text("name").notNull(),
@@ -249,6 +252,7 @@ export const whgMeetingRequests = pgTable("whg_meeting_requests", {
   phone: text("phone"),
   preferredDates: text("preferred_dates").notNull(),
   notes: text("notes"),
+  source: text("source").notNull().default("eveda"),
   emailSent: boolean("email_sent").default(false),
   hubspotSent: boolean("hubspot_sent").default(false),
   failureReasons: text("failure_reasons"),
@@ -263,6 +267,7 @@ export const insertWhgMeetingRequestSchema = createInsertSchema(whgMeetingReques
   name: z.string().min(1, "Name is required"),
   role: z.string().min(1, "Role is required"),
   preferredDates: z.string().min(1, "Preferred dates are required"),
+  source: z.enum(WHG_MEETING_SOURCES).optional(),
 });
 
 export type InsertWhgMeetingRequest = z.infer<typeof insertWhgMeetingRequestSchema>;

@@ -359,6 +359,7 @@ export class MemStorage implements IStorage {
         phone: request.phone ?? null,
         preferredDates: request.preferredDates,
         notes: request.notes ?? null,
+        source: request.source ?? "eveda",
         emailSent: request.emailSent ?? false,
         hubspotSent: request.hubspotSent ?? false,
         failureReasons: request.failureReasons ?? null,

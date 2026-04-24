@@ -323,7 +323,6 @@ function DefenceLeadForm() {
     setStatus("submitting");
     setError(null);
     try {
-      const taggedNotes = `[Defence Briefing — /partners/whg]${form.notes ? "\n" + form.notes : ""}`;
       const res = await fetch("/api/whg-meeting-request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -333,7 +332,8 @@ function DefenceLeadForm() {
           email: form.email,
           phone: form.phone,
           preferredDates: form.preferredDates || "Flexible — defence briefing",
-          notes: taggedNotes,
+          notes: form.notes,
+          source: "defence",
         }),
       });
       const json = await res.json().catch(() => ({}));

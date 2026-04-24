@@ -2184,7 +2184,20 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
   const [newLabel, setNewLabel] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [waitlist, setWaitlist] = useState<{ id: string; name: string; email: string; company: string | null; createdAt: string | null }[]>([]);
-  const [activeTab, setActiveTab] = useState<"codes" | "logs" | "registrations">("codes");
+  type WhgMeeting = {
+    id: string;
+    name: string;
+    role: string;
+    email: string;
+    phone: string | null;
+    preferredDates: string;
+    notes: string | null;
+    source: string | null;
+    createdAt: string | null;
+  };
+  const [whgMeetings, setWhgMeetings] = useState<WhgMeeting[]>([]);
+  const [whgSourceFilter, setWhgSourceFilter] = useState<"all" | "eveda" | "defence">("all");
+  const [activeTab, setActiveTab] = useState<"codes" | "logs" | "registrations" | "whg-meetings">("codes");
 
   const headers = { "Content-Type": "application/json", "x-master-password": masterPassword };
 
@@ -2203,6 +2216,7 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
         fetchCodes();
         fetchLogs();
         fetchWaitlist();
+        fetchWhgMeetings();
       } else {
         setAuthError("Invalid master password");
       }
@@ -2232,6 +2246,14 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
       const res = await fetch("/api/eli-admin/waitlist", { headers });
       const data = await res.json();
       setWaitlist(data);
+    } catch {}
+  };
+
+  const fetchWhgMeetings = async () => {
+    try {
+      const res = await fetch("/api/eli-admin/whg-meetings", { headers });
+      const data = await res.json();
+      setWhgMeetings(Array.isArray(data) ? data : []);
     } catch {}
   };
 
@@ -2345,6 +2367,13 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
                 >
                   Registrations ({waitlist.length})
                 </button>
+                <button
+                  onClick={() => { setActiveTab("whg-meetings"); fetchWhgMeetings(); }}
+                  className={`text-xs px-3 py-1.5 rounded-lg transition-colors ${activeTab === "whg-meetings" ? "bg-white/10 text-[#020617]" : "text-[#020617]/35 hover:text-[#020617]/50"}`}
+                  data-testid="button-tab-whg-meetings"
+                >
+                  WHG Meetings ({whgMeetings.length})
+                </button>
               </div>
 
               {activeTab === "codes" && (
@@ -2421,6 +2450,60 @@ function EliAdminPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
                       </div>
                     ))
                   )}
+                </div>
+              )}
+
+              {activeTab === "whg-meetings" && (
+                <div className="space-y-2">
+                  <div className="flex gap-1 mb-2" data-testid="whg-source-filter">
+                    {(["all", "eveda", "defence"] as const).map((opt) => (
+                      <button
+                        key={opt}
+                        onClick={() => setWhgSourceFilter(opt)}
+                        className={`text-[10px] px-2 py-1 rounded uppercase tracking-wider transition-colors ${whgSourceFilter === opt ? "bg-white/15 text-[#020617]" : "bg-[#020617]/5 text-[#020617]/40 hover:text-[#020617]/60"}`}
+                        data-testid={`button-whg-filter-${opt}`}
+                      >
+                        {opt === "all" ? `All (${whgMeetings.length})` : `${opt} (${whgMeetings.filter((m) => (m.source ?? "eveda") === opt).length})`}
+                      </button>
+                    ))}
+                  </div>
+                  {(() => {
+                    const filtered = whgMeetings.filter((m) => whgSourceFilter === "all" || (m.source ?? "eveda") === whgSourceFilter);
+                    if (filtered.length === 0) {
+                      return <p className="text-[#020617]/25 text-xs text-center py-8" data-testid="text-whg-empty">No WHG meeting requests yet</p>;
+                    }
+                    return filtered.map((m) => {
+                      const src = (m.source ?? "eveda") as string;
+                      const isDefence = src === "defence";
+                      return (
+                        <div
+                          key={m.id}
+                          className="bg-[#020617]/5 border border-[#020617]/10 rounded-lg px-3 py-2.5"
+                          data-testid={`whg-meeting-${m.id}`}
+                        >
+                          <div className="flex items-center justify-between mb-1 gap-2">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <p className="text-white text-xs font-medium truncate" data-testid={`text-whg-name-${m.id}`}>{m.name}</p>
+                              <span
+                                className={`text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded ${isDefence ? "bg-[#d4af37]/20 text-[#d4af37]" : "bg-[#3EA8AE]/20 text-[#3EA8AE]"}`}
+                                data-testid={`badge-whg-source-${m.id}`}
+                              >
+                                {src}
+                              </span>
+                            </div>
+                            <p className="text-[#020617]/15 text-[10px] whitespace-nowrap">
+                              {m.createdAt ? new Date(m.createdAt).toLocaleString() : "—"}
+                            </p>
+                          </div>
+                          <p className="text-[#020617]/40 text-[10px] mb-0.5">{m.role}</p>
+                          <p className="text-[#3EA8AE] text-xs truncate">{m.email}</p>
+                          {m.phone && <p className="text-[#020617]/30 text-[10px] mt-0.5">{m.phone}</p>}
+                          <p className="text-[#020617]/35 text-[10px] mt-1"><span className="text-[#020617]/25">Preferred:</span> {m.preferredDates}</p>
+                          {m.notes && <p className="text-[#020617]/30 text-[10px] mt-1 whitespace-pre-wrap break-words">{m.notes}</p>}
+                        </div>
+                      );
+                    });
+                  })()}
                 </div>
               )}
 

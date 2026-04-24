@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createEmailTransporter, canSendEmail } from "@/lib/email";
 import { storage } from "@/lib/storage";
 import { z } from "zod";
+import { WHG_MEETING_SOURCES } from "@shared/schema";
 
 function escapeHtml(str: string): string {
   return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -21,6 +22,7 @@ export async function POST(request: NextRequest) {
       phone: z.string().max(50).optional().or(z.literal("")),
       preferredDates: z.string().min(1, "Preferred dates are required").max(500),
       notes: z.string().max(2000).optional().or(z.literal("")),
+      source: z.enum(WHG_MEETING_SOURCES).optional(),
     });
 
     const body = await request.json();
@@ -57,7 +59,7 @@ export async function POST(request: NextRequest) {
           from: process.env.SMTP_USER,
           to: ["matt.vondermuhll@everperform.com", "simon.thomson@everperform.com"],
           replyTo: data.email,
-          subject: `WHG Meeting Request: ${data.name} (${data.role})`,
+          subject: `${data.source === "defence" ? "WHG Defence Briefing Request" : "WHG Meeting Request"}: ${data.name} (${data.role})`,
           text: `New WHG meeting request from the partner page.\n\nName: ${data.name}\nRole: ${data.role}\nEmail: ${data.email}\nPhone: ${data.phone || "Not provided"}\nPreferred dates: ${data.preferredDates}\nNotes: ${data.notes || "None"}\n\nSubmitted: ${new Date().toISOString()}`,
           html: `<h2>New WHG Meeting Request</h2>
             <p style="color:#444;">A Wilson Hammond Group representative has requested an in-person Melbourne meeting via the partner page.</p>
@@ -90,14 +92,15 @@ export async function POST(request: NextRequest) {
           data.notes ? `Notes: ${data.notes}` : null,
         ].filter(Boolean);
 
+        const isDefence = data.source === "defence";
         const hubspotFields = [
           { name: "firstname", value: firstName || data.name },
           { name: "lastname", value: lastName },
           { name: "email", value: data.email },
           { name: "company", value: "Wilson Hammond Group" },
           { name: "jobtitle", value: data.role },
-          { name: "focus_area", value: "WHG meeting request" },
-          { name: "lead_source", value: "WHG Partner Page — Arrange Meeting" },
+          { name: "focus_area", value: isDefence ? "WHG defence briefing request" : "WHG meeting request" },
+          { name: "lead_source", value: isDefence ? "WHG Defence Partner Page — Defence Briefing" : "WHG Partner Page — Arrange Meeting" },
           { name: "message", value: messageParts.join("\n") },
         ];
 
@@ -141,6 +144,7 @@ export async function POST(request: NextRequest) {
         phone: data.phone || null,
         preferredDates: data.preferredDates,
         notes: data.notes || null,
+        source: data.source ?? "eveda",
         emailSent,
         hubspotSent,
         failureReasons: failureReasons.length ? failureReasons.join("; ") : null,
