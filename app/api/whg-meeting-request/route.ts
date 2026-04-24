@@ -37,11 +37,13 @@ export async function POST(request: NextRequest) {
     timestamps.push(now);
     whgMeetingRateLimit.set(ip, timestamps);
 
-    let emailSent = false;
-    let hubspotSent = false;
     const failureReasons: string[] = [];
 
-    if (canSendEmail()) {
+    const sendEmail = async (): Promise<boolean> => {
+      if (!canSendEmail()) {
+        failureReasons.push("SMTP not configured");
+        return false;
+      }
       try {
         const transporter = createEmailTransporter();
         const eName = escapeHtml(data.name);
@@ -69,60 +71,66 @@ export async function POST(request: NextRequest) {
             </table>
             <p style="color:#888;font-size:12px;margin-top:16px;">Submitted: ${new Date().toISOString()}</p>`,
         });
-        emailSent = true;
+        return true;
       } catch (emailErr) {
         const msg = emailErr instanceof Error ? emailErr.message : String(emailErr);
         console.error("WHG meeting email notification error:", emailErr);
         failureReasons.push(`email send failed: ${msg}`);
+        return false;
       }
-    } else {
-      failureReasons.push("SMTP not configured");
-    }
+    };
 
-    try {
-      const [firstName, ...rest] = data.name.trim().split(/\s+/);
-      const lastName = rest.join(" ") || "(not provided)";
-      const messageParts = [
-        `Preferred dates: ${data.preferredDates}`,
-        data.phone ? `Phone: ${data.phone}` : null,
-        data.notes ? `Notes: ${data.notes}` : null,
-      ].filter(Boolean);
+    const sendToHubSpot = async (): Promise<boolean> => {
+      try {
+        const [firstName, ...rest] = data.name.trim().split(/\s+/);
+        const lastName = rest.join(" ") || "(not provided)";
+        const messageParts = [
+          `Preferred dates: ${data.preferredDates}`,
+          data.phone ? `Phone: ${data.phone}` : null,
+          data.notes ? `Notes: ${data.notes}` : null,
+        ].filter(Boolean);
 
-      const hubspotFields = [
-        { name: "firstname", value: firstName || data.name },
-        { name: "lastname", value: lastName },
-        { name: "email", value: data.email },
-        { name: "company", value: "Wilson Hammond Group" },
-        { name: "jobtitle", value: data.role },
-        { name: "focus_area", value: "WHG meeting request" },
-        { name: "message", value: messageParts.join("\n") },
-      ];
+        const hubspotFields = [
+          { name: "firstname", value: firstName || data.name },
+          { name: "lastname", value: lastName },
+          { name: "email", value: data.email },
+          { name: "company", value: "Wilson Hammond Group" },
+          { name: "jobtitle", value: data.role },
+          { name: "focus_area", value: "WHG meeting request" },
+          { name: "lead_source", value: "WHG Partner Page — Arrange Meeting" },
+          { name: "message", value: messageParts.join("\n") },
+        ];
 
-      const hubspotUrl = `https://api-ap1.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_GUID}`;
-      const hsRes = await fetch(hubspotUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fields: hubspotFields,
-          context: {
-            pageUri: request.headers.get("referer") || "https://everperform.com/partners/whg/eveda-X-everperform/",
-            pageName: "WHG Partner Page — Arrange Meeting",
-          },
-        }),
-      });
+        const hubspotUrl = `https://api-ap1.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_GUID}`;
+        const hsRes = await fetch(hubspotUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            fields: hubspotFields,
+            context: {
+              pageUri: request.headers.get("referer") || "https://everperform.com/partners/whg/eveda-X-everperform/",
+              pageName: "WHG Partner Page — Arrange Meeting",
+            },
+          }),
+        });
 
-      if (hsRes.ok) {
-        hubspotSent = true;
-      } else {
+        if (hsRes.ok) return true;
         const hsBody = await hsRes.text();
         console.error("HubSpot submission failed:", hsRes.status, hsBody);
         failureReasons.push(`hubspot ${hsRes.status}`);
+        return false;
+      } catch (hsErr) {
+        const msg = hsErr instanceof Error ? hsErr.message : String(hsErr);
+        console.error("HubSpot submission error:", hsErr);
+        failureReasons.push(`hubspot error: ${msg}`);
+        return false;
       }
-    } catch (hsErr) {
-      const msg = hsErr instanceof Error ? hsErr.message : String(hsErr);
-      console.error("HubSpot submission error:", hsErr);
-      failureReasons.push(`hubspot error: ${msg}`);
-    }
+    };
+
+    // Run email and HubSpot in parallel so neither can block the other.
+    const [emailResult, hubspotResult] = await Promise.allSettled([sendEmail(), sendToHubSpot()]);
+    const emailSent = emailResult.status === "fulfilled" && emailResult.value === true;
+    const hubspotSent = hubspotResult.status === "fulfilled" && hubspotResult.value === true;
 
     let persisted = false;
     try {
