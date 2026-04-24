@@ -47,6 +47,13 @@ const iphoneImg = "/images/eli-os/iphone-16-pro.png";
 const watchImg = "/images/eli-os/apple-watch-s10.png";
 const quietCuriosityImg = "/images/eli-os/quiet-curiosity.jpg";
 
+const askPrompts: string[] = [
+  "How is the rest of my day looking?",
+  "How should I have the discussion with Brian about his leave request?",
+  "Can I spare half an hour to go for a walk?",
+  "What am I forgetting?",
+];
+
 /* ---------------------------------------------------------------------------
  * Eli signal data
  * ------------------------------------------------------------------------- */
@@ -762,6 +769,59 @@ function WatchScreen({ signal }: { signal: Signal }) {
  * The Hero device tableau
  * ------------------------------------------------------------------------- */
 
+function AskBar() {
+  const reduced = useReducedMotion();
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (reduced) return;
+    const t = setInterval(() => setI((v) => (v + 1) % askPrompts.length), 5400);
+    return () => clearInterval(t);
+  }, [reduced]);
+  return (
+    <div
+      className="flex items-center gap-3 rounded-full bg-white border border-[var(--hairline)] shadow-[0_22px_60px_-30px_rgba(31,29,26,0.28)] pl-4 pr-2 py-2"
+      data-testid="ask-eli-bar"
+    >
+      <div className="shrink-0 w-9 h-9 rounded-full bg-gradient-to-br from-[#a8b89c] to-[#7d9a72] flex items-center justify-center">
+        <span
+          className="text-white italic text-[15px] leading-none"
+          style={{ fontFamily: "var(--font-eli-serif)" }}
+        >
+          e
+        </span>
+      </div>
+      <div className="relative flex-1 h-[28px] overflow-hidden">
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0 flex items-center text-[15px] text-[var(--ink-soft)] truncate pr-2"
+          >
+            {askPrompts[i]}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+      <motion.span
+        aria-hidden
+        animate={reduced ? undefined : { opacity: [1, 0, 1] }}
+        transition={reduced ? undefined : { duration: 1.2, repeat: Infinity, ease: "linear" }}
+        className="shrink-0 w-px h-5 bg-[var(--ink)]/55"
+      />
+      <button
+        type="button"
+        aria-label="Ask Eli"
+        className="shrink-0 w-9 h-9 rounded-full bg-[var(--ink)] text-[var(--bone)] flex items-center justify-center hover:opacity-90 transition-opacity"
+        data-testid="button-ask-eli"
+      >
+        <ArrowRight className="w-4 h-4" />
+      </button>
+    </div>
+  );
+}
+
 function DeviceTableau({
   macSignal,
   phoneSignal,
@@ -1260,6 +1320,49 @@ export default function EliOs() {
           <div className="md:col-span-7 md:order-1">
             <WatchHero />
           </div>
+        </div>
+      </Section>
+
+      {/* ASK ELI — conversational, on call */}
+      <Section className="py-20 md:py-28 border-t border-[var(--hairline)]">
+        <div className="text-center max-w-[760px] mx-auto mb-12">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--sage)]">
+            Ask anything
+          </div>
+          <SerifH className="mt-4">A second opinion, in your own words.</SerifH>
+          <p className="mt-6 text-[17px] leading-relaxed text-[var(--ink-soft)]">
+            Eli isn't only listening — it's available. Ask the small things you'd
+            ask a thoughtful colleague, and Eli answers from what it knows about
+            your day, your calendar and your team.
+          </p>
+        </div>
+
+        <div className="max-w-[720px] mx-auto">
+          <AskBar />
+
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {askPrompts.map((p, idx) => (
+              <button
+                key={p}
+                type="button"
+                className="group text-left rounded-[14px] bg-[var(--paper)] border border-[var(--hairline)] px-5 py-4 text-[15px] leading-snug text-[var(--ink-soft)] hover:bg-white hover:border-[var(--ink)]/15 transition-colors"
+                data-testid={`chip-ask-${idx}`}
+              >
+                <span className="text-[var(--sage)] mr-2" aria-hidden>
+                  ›
+                </span>
+                {p}
+              </button>
+            ))}
+          </div>
+
+          <p
+            className="mt-12 text-center font-eli-serif italic text-[var(--ink-soft)] max-w-[640px] mx-auto leading-snug"
+            style={{ fontSize: "clamp(1.05rem, 1.6vw, 1.25rem)" }}
+          >
+            Eli is with you every step — supporting and anticipating ways to
+            improve your day, your wellbeing and your work.
+          </p>
         </div>
       </Section>
 
