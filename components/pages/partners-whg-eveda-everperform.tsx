@@ -181,8 +181,6 @@ const defaultPricingItems: PricingItem[] = [
 
 
 function PricingCalculator() {
-  const [cohortSize, setCohortSize] = useState(25);
-  const [cohortInput, setCohortInput] = useState("25");
   const [items, setItems] = useState<PricingItem[]>(defaultPricingItems);
   const [expanded, setExpanded] = useState<string | null>(null);
 
@@ -192,79 +190,18 @@ function PricingCalculator() {
     ));
   };
 
-  const updateQty = (id: string, newQty: number) => {
-    setItems(items.map(item =>
-      item.id === id ? { ...item, qty: Math.max(1, newQty) } : item
-    ));
-  };
-
-  const totalPerPerson = items
-    .filter(i => i.included)
-    .reduce((sum, item) => sum + (item.price * item.qty), 0);
-
-  const totalProgram = totalPerPerson * cohortSize;
-
-  const getVolumeDiscount = (size: number) => {
-    if (size >= 1000) return 25;
-    if (size >= 750) return 20;
-    if (size >= 500) return 15;
-    if (size >= 200) return 10;
-    if (size >= 100) return 5;
-    return 0;
-  };
-
-  const volumeDiscount = getVolumeDiscount(cohortSize);
-  const finalTotal = totalProgram * (1 - volumeDiscount / 100);
-
   return (
     <div className="relative">
       <div className="absolute -top-20 -left-20 w-80 h-80 bg-violet-600/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-20 -right-20 w-60 h-60 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-3xl p-8 md:p-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div>
-            <p className="text-xs font-bold tracking-[0.15em] uppercase text-cyan-400 mb-2" data-testid="text-calculator-label">Co-Design Your Program</p>
-            <h3 className="text-2xl md:text-3xl font-bold text-white" data-testid="text-calculator-heading">Investment Calculator</h3>
-          </div>
-          <div className="flex items-center gap-4">
-            <label className="text-sm text-white/60">Cohort Size</label>
-            <div className="flex items-center gap-2 bg-white/[0.06] rounded-xl border border-white/[0.1] px-3 py-2">
-              <button
-                onClick={() => { const v = Math.max(10, cohortSize - 10); setCohortSize(v); setCohortInput(String(v)); }}
-                className="w-7 h-7 rounded-lg bg-white/[0.08] flex items-center justify-center text-white/60 hover:text-white hover:bg-white/[0.15] transition-colors"
-                data-testid="button-cohort-decrease"
-              >
-                <Minus className="h-3.5 w-3.5" />
-              </button>
-              <input
-                type="number"
-                value={cohortInput}
-                onChange={(e) => {
-                  setCohortInput(e.target.value);
-                  const parsed = parseInt(e.target.value);
-                  if (!isNaN(parsed) && parsed >= 1) {
-                    setCohortSize(Math.min(5000, parsed));
-                  }
-                }}
-                onBlur={() => {
-                  const parsed = parseInt(cohortInput);
-                  const v = isNaN(parsed) || parsed < 10 ? 10 : Math.min(5000, parsed);
-                  setCohortSize(v);
-                  setCohortInput(String(v));
-                }}
-                className="w-16 text-center bg-transparent text-white text-lg font-bold outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [-moz-appearance:textfield]"
-                data-testid="input-cohort-size"
-              />
-              <button
-                onClick={() => { const v = Math.min(5000, cohortSize + 10); setCohortSize(v); setCohortInput(String(v)); }}
-                className="w-7 h-7 rounded-lg bg-white/[0.08] flex items-center justify-center text-white/60 hover:text-white hover:bg-white/[0.15] transition-colors"
-                data-testid="button-cohort-increase"
-              >
-                <Plus className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </div>
+        <div className="mb-10">
+          <p className="text-xs font-bold tracking-[0.15em] uppercase text-cyan-400 mb-2" data-testid="text-calculator-label">Co-Design Your Program</p>
+          <h3 className="text-2xl md:text-3xl font-bold text-white mb-2" data-testid="text-calculator-heading">Build Your Program</h3>
+          <p className="text-sm text-white/55 max-w-2xl">
+            Select the components that matter most. We'll shape the program together — investment is scoped once the program is agreed.
+          </p>
         </div>
 
         <div className="space-y-3 mb-8">
@@ -317,37 +254,6 @@ function PricingCalculator() {
                       </div>
                       <p className="text-xs text-white/40 mt-0.5">{item.description}</p>
                     </div>
-                    <div className="flex items-center gap-3 shrink-0">
-                      <div className="flex items-center gap-1.5 bg-white/[0.04] rounded-lg border border-white/[0.08] px-2 py-1">
-                        <button
-                          type="button"
-                          onClick={(e) => { e.stopPropagation(); updateQty(item.id, item.qty - 1); }}
-                          className="w-5 h-5 rounded flex items-center justify-center text-white/40 hover:text-white hover:bg-white/[0.1] transition-colors"
-                          data-testid={`qty-decrease-${item.id}`}
-                        >
-                          <Minus className="h-3 w-3" />
-                        </button>
-                        <span className="text-xs font-bold text-white w-5 text-center" data-testid={`qty-value-${item.id}`}>{item.qty}</span>
-                        <button
-                          type="button"
-                          onClick={(e) => { e.stopPropagation(); updateQty(item.id, item.qty + 1); }}
-                          className="w-5 h-5 rounded flex items-center justify-center text-white/40 hover:text-white hover:bg-white/[0.1] transition-colors"
-                          data-testid={`qty-increase-${item.id}`}
-                        >
-                          <Plus className="h-3 w-3" />
-                        </button>
-                      </div>
-                      <div className="text-right min-w-[7.5rem] flex items-baseline justify-end whitespace-nowrap">
-                        {item.price > 0 ? (
-                          <>
-                            <span className="text-lg font-bold text-white">${item.price}</span>
-                            <span className="text-xs text-white/40 ml-1">{item.unit}</span>
-                          </>
-                        ) : (
-                          <span className="text-xs text-white/40 italic">Price on request</span>
-                        )}
-                      </div>
-                    </div>
                     <div className="shrink-0 text-white/30">
                       {expanded === item.id ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                     </div>
@@ -362,15 +268,7 @@ function PricingCalculator() {
                         className="overflow-hidden"
                       >
                         <div className="px-4 pb-4 pt-0 flex items-center gap-6 text-xs text-white/50">
-                          {item.price > 0 && item.qty > 1 ? (
-                            <>
-                              <span>Qty: {item.qty} × ${item.price} = ${(item.price * item.qty).toLocaleString()} per person</span>
-                              <span>Line total: ${(item.price * item.qty * cohortSize).toLocaleString()}</span>
-                            </>
-                          ) : (
-                            null
-                          )}
-                          {item.optional && item.id !== "everperform-performance" && <button type="button" className="text-cyan-400 cursor-pointer hover:text-cyan-300 transition-colors" onClick={() => toggleItem(item.id)} data-testid={`button-toggle-${item.id}`}>{item.included ? "Remove" : "Add"}</button>}
+                          {item.optional && item.id !== "everperform-performance" && <button type="button" className="text-cyan-400 cursor-pointer hover:text-cyan-300 transition-colors" onClick={() => toggleItem(item.id)} data-testid={`button-toggle-${item.id}`}>{item.included ? "Remove from program" : "Add to program"}</button>}
                         </div>
                       </motion.div>
                     )}
@@ -381,28 +279,10 @@ function PricingCalculator() {
           ))}
         </div>
 
-        <div className="bg-gradient-to-r from-violet-600/20 via-cyan-500/20 to-violet-600/20 rounded-2xl border border-white/[0.1] p-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <div>
-              <p className="text-xs text-white/40 mb-1">Per Person</p>
-              <p className="text-2xl font-bold text-white" data-testid="text-per-person-total">${totalPerPerson.toLocaleString()}</p>
-            </div>
-            <div>
-              <p className="text-xs text-white/40 mb-1">Cohort ({cohortSize})</p>
-              <p className="text-2xl font-bold text-white" data-testid="text-program-total">${totalProgram.toLocaleString()}</p>
-            </div>
-            <div>
-              <p className="text-xs text-white/40 mb-1">Volume Discount</p>
-              <p className="text-2xl font-bold text-emerald-400" data-testid="text-volume-discount">{volumeDiscount}%</p>
-            </div>
-            <div>
-              <p className="text-xs text-white/40 mb-1">Pilot Investment</p>
-              <p className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent" data-testid="text-final-total">${Math.round(finalTotal).toLocaleString()}</p>
-            </div>
-          </div>
-          {volumeDiscount > 0 && (
-            <p className="text-xs text-emerald-400/60 mt-4">Volume discount of {volumeDiscount}% applied for {cohortSize}+ participants. Pilot pricing includes co-marketing rights.</p>
-          )}
+        <div className="bg-gradient-to-r from-violet-600/15 via-cyan-500/15 to-violet-600/15 rounded-2xl border border-white/[0.1] p-6 text-center">
+          <p className="text-sm text-white/70 leading-relaxed">
+            Once your program is shaped, Matt and Simon will scope the investment with you directly — including cohort size, sequencing, and any partner organisations you'd like to include.
+          </p>
         </div>
       </div>
     </div>
