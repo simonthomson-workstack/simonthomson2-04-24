@@ -643,7 +643,7 @@ export default function PartnersWhgEveda() {
             <motion.h1 variants={fadeUp} className="text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight mt-[0px] mb-[33px] pt-[12px] pb-[12px]" data-testid="text-hero-headline">
               High Performance{" "}
               <span className="bg-gradient-to-r from-violet-400 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">
-                Professionals
+                Defenders
               </span>
             </motion.h1>
 
