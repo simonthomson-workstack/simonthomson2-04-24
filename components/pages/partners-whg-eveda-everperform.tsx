@@ -848,7 +848,7 @@ export default function PartnersWhgEveda() {
               Your Program Journey
             </motion.h2>
             <motion.p variants={fadeUp} className="text-base text-white/50 leading-relaxed">
-              A structured 6-month pilot for the first 100 of your team. Two full HubX scans, continuous wellbeing monitoring, and executive reporting throughout.
+              A structured 6-month pilot for the first cohort from WHG and your partners. Two full HubX scans, continuous wellbeing monitoring, and executive reporting throughout.
             </motion.p>
           </motion.div>
 
