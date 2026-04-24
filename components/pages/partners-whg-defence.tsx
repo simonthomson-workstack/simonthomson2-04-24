@@ -611,20 +611,7 @@ export default function PartnersWhgDefence() {
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[600px] bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.10)_0%,transparent_65%)]" />
         </div>
 
-        <motion.img
-          initial={{ opacity: 0, x: 60, rotate: -6 }}
-          animate={{ opacity: 1, x: 0, rotate: 0 }}
-          transition={{ duration: 1.2, ease: "easeOut", delay: 0.2 }}
-          src="/assets/defence/adf-helmet.png"
-          alt="Australian Defence Force ballistic combat helmet in MultiCam camouflage"
-          className="hidden lg:block pointer-events-none select-none absolute right-[2%] xl:right-[6%] top-1/2 -translate-y-1/2 w-[420px] xl:w-[520px] h-auto object-contain z-[1] drop-shadow-[0_30px_60px_rgba(0,0,0,0.7)]"
-          style={{
-            filter: "drop-shadow(0 0 80px rgba(212,175,55,0.18))",
-          }}
-          data-testid="img-defence-hero-helmet"
-        />
-
-        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12 pt-20 pb-16 md:pt-28 md:pb-24 z-[2]">
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12 pt-20 pb-16 md:pt-28 md:pb-24">
           <motion.div initial="hidden" animate="visible" variants={stagger} className="max-w-4xl">
             <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-[#d4af37]/10 border border-[#d4af37]/30 rounded-full px-5 py-2 mb-8">
               <Shield className="h-4 w-4 text-[#d4af37]" />
