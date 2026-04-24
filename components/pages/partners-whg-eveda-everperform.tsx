@@ -586,9 +586,9 @@ export default function PartnersWhgEveda() {
           <div className="flex items-center gap-3 md:gap-5">
             <img src={whgLogo} alt="Wilson Hammond Group" className="h-9 md:h-11 w-auto" data-testid="img-whg-logo-nav" />
             <div className="w-px h-8 bg-white/15" />
-            <img src={evedaLogo} alt="Eveda HubX" className="h-7 md:h-9 w-auto" data-testid="img-eveda-logo-nav" />
-            <div className="w-px h-8 bg-white/15" />
             <img src={everperformLogo} alt="Everperform" className="h-5 md:h-6 w-auto" data-testid="img-ep-logo-nav" />
+            <div className="w-px h-8 bg-white/15" />
+            <img src={evedaLogo} alt="Eveda HubX" className="h-7 md:h-9 w-auto" data-testid="img-eveda-logo-nav" />
           </div>
           <div className="hidden md:flex items-center gap-5">
             <button onClick={() => scrollToSection("program")} className="text-xs font-medium text-white/50 hover:text-white transition-colors" data-testid="nav-program">Program</button>
@@ -635,9 +635,9 @@ export default function PartnersWhgEveda() {
             <motion.div variants={fadeUp} className="flex items-center justify-center gap-6 md:gap-10 mb-10">
               <img src={whgLogo} alt="Wilson Hammond Group" className="h-12 md:h-16 w-auto" data-testid="img-whg-logo-hero" />
               <div className="text-white/20 text-2xl font-thin">×</div>
-              <img src={evedaLogo} alt="Eveda" className="h-10 md:h-14 w-auto" data-testid="img-eveda-logo-hero" />
-              <div className="text-white/20 text-2xl font-thin">×</div>
               <img src={everperformLogo} alt="Everperform" className="h-7 md:h-9 w-auto" data-testid="img-ep-logo-hero" />
+              <div className="text-white/20 text-2xl font-thin">×</div>
+              <img src={evedaLogo} alt="Eveda" className="h-10 md:h-14 w-auto" data-testid="img-eveda-logo-hero" />
             </motion.div>
 
             <motion.h1 variants={fadeUp} className="text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight mt-[0px] mb-[33px] pt-[12px] pb-[12px]" data-testid="text-hero-headline">
@@ -1140,8 +1140,8 @@ export default function PartnersWhgEveda() {
 
             <motion.div variants={fadeUp} className="mt-8 flex items-center justify-center gap-6 relative z-10">
               <img src={whgLogo} alt="Wilson Hammond Group" className="h-10 w-auto opacity-40" />
-              <img src={evedaLogo} alt="Eveda" className="h-8 w-auto opacity-40" />
               <img src={everperformLogo} alt="Everperform" className="h-5 w-auto opacity-40" />
+              <img src={evedaLogo} alt="Eveda" className="h-8 w-auto opacity-40" />
             </motion.div>
 
             <motion.p variants={fadeUp} className="text-[10px] text-white/20 mt-8">
