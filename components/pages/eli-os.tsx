@@ -239,7 +239,12 @@ function WindowChrome({ title, children }: { title: string; children: React.Reac
       initial={{ opacity: 0, y: 6, scale: 0.985 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -6, scale: 0.985 }}
-      transition={{ opacity: { duration: 1.1, ease: [0.4, 0, 0.2, 1] }, default: { duration: 1.1, ease: [0.22, 1, 0.36, 1] } }}
+      transition={{
+        // Quick fade-out, then a long blank pause before the next window fades in
+        opacity: { duration: 0.7, ease: [0.4, 0, 0.2, 1], delay: 1.4 },
+        default: { duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 1.4 },
+        exit: { duration: 0.7, ease: [0.4, 0, 0.2, 1], delay: 0 },
+      }}
       className="absolute rounded-[1%] overflow-hidden bg-white/95 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.35),0_8px_24px_-8px_rgba(0,0,0,0.2)] border border-black/5"
       style={{ top: "4%", bottom: "4%", left: "6%", right: "6%" }}
     >
@@ -607,8 +612,10 @@ function IphoneScreen({ signal }: { signal: Signal }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.985 }}
             transition={{
-              opacity: { duration: 1, ease: [0.4, 0, 0.2, 1] },
-              default: { duration: 1, ease: [0.22, 1, 0.36, 1] },
+              // Hold a blank Lock Screen for a beat before the next notification
+              opacity: { duration: 0.7, ease: [0.4, 0, 0.2, 1], delay: 1.4 },
+              default: { duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 1.4 },
+              exit: { duration: 0.7, ease: [0.4, 0, 0.2, 1], delay: 0 },
             }}
             className="rounded-[18px] backdrop-blur-xl px-[5%] py-[5%]"
             style={{
@@ -697,8 +704,10 @@ function WatchScreen({ signal }: { signal: Signal }) {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.97 }}
             transition={{
-              opacity: { duration: 1, ease: [0.4, 0, 0.2, 1] },
-              default: { duration: 1, ease: [0.22, 1, 0.36, 1] },
+              // Empty watch face for a beat before the next prompt arrives
+              opacity: { duration: 0.7, ease: [0.4, 0, 0.2, 1], delay: 1.4 },
+              default: { duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 1.4 },
+              exit: { duration: 0.7, ease: [0.4, 0, 0.2, 1], delay: 0 },
             }}
             className="flex flex-col items-center text-center w-full"
           >
