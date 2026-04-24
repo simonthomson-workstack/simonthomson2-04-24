@@ -1179,49 +1179,271 @@ export default function PartnersWhgDefence() {
         </div>
       </section>
 
-      {/* REPORTING TIERS */}
-      <section className="relative py-20 md:py-24 border-b border-white/[0.06]" data-testid="section-tiers">
+      {/* THE OPPORTUNITY — workforce intelligence model */}
+      <section className="relative py-20 md:py-24 border-b border-white/[0.06] overflow-hidden" data-testid="section-tiers">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-[#d4af37]/[0.035] rounded-full blur-3xl" />
+          <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-[#9bb07a]/[0.035] rounded-full blur-3xl" />
+        </div>
+
         <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="max-w-3xl mx-auto text-center mb-14">
-            <motion.p variants={fadeUp} className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#a8b8c4] mb-3">
-              Reporting & governance tiers
-            </motion.p>
+          {/* Section header */}
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="max-w-3xl mx-auto text-center mb-16">
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-[#d4af37]/10 border border-[#d4af37]/30 rounded-full px-4 py-1.5 mb-4">
+              <Target className="h-3.5 w-3.5 text-[#d4af37]" />
+              <span className="text-[10px] font-bold tracking-[0.18em] uppercase text-[#d4af37]">The opportunity</span>
+            </motion.div>
             <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold mb-5" data-testid="text-tiers-heading">
-              The right insight at every level
+              A workforce intelligence model for{" "}
+              <span className="bg-gradient-to-r from-[#d4af37] to-[#e6c14d] bg-clip-text text-transparent">safety</span>,{" "}
+              <span className="bg-gradient-to-r from-[#a8b8c4] to-[#c8d4dc] bg-clip-text text-transparent">security</span>{" "}
+              and{" "}
+              <span className="bg-gradient-to-r from-[#9bb07a] to-[#b5c891] bg-clip-text text-transparent">certainty of delivery</span>
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-base text-white/55 leading-relaxed">
-              Individual support pathways stay protected. Aggregate intelligence and assurance evidence flow up to contractor execs, the WHG network, and Defence program-assurance audiences — without compromising worker trust.
+            <motion.p variants={fadeUp} className="text-base text-white/60 leading-relaxed">
+              The opportunity is to build proactive management and support across every cohort that delivers Defence capability — deployed service members, on-leave personnel, cleared contractors and the wider supporting workforce. One continuous lens on psychosocial safety, retention and wellbeing — translated into program-grade assurance.
             </motion.p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {reportingTiers.map((t) => {
-              const Icon = t.icon;
-              return (
-                <motion.div
-                  key={t.title}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5 }}
-                  className={`bg-[#0d1a2c]/65 border ${t.borderColor} rounded-2xl p-7 flex flex-col`}
-                  data-testid={`tier-${t.title.toLowerCase().replace(/\s+/g, "-")}`}
-                >
-                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${t.color} flex items-center justify-center mb-5`}>
-                    <Icon className="h-6 w-6 text-[#0a1424]" />
-                  </div>
-                  <h3 className="text-lg font-bold text-white mb-4">{t.title}</h3>
-                  <ul className="space-y-2.5">
-                    {t.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2 text-xs text-white/65 leading-relaxed">
-                        <CheckCircle className={`h-3.5 w-3.5 ${t.accent} mt-0.5 shrink-0`} />
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
-              );
-            })}
+          {/* Block A — Cohort coverage */}
+          <div className="mb-20">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="flex items-center gap-3 mb-8 max-w-3xl">
+              <div className="h-px flex-1 bg-gradient-to-r from-[#d4af37]/40 via-[#d4af37]/15 to-transparent" />
+              <motion.p variants={fadeUp} className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#d4af37] whitespace-nowrap">
+                One model · every workforce cohort
+              </motion.p>
+              <div className="h-px flex-1 bg-gradient-to-l from-[#d4af37]/40 via-[#d4af37]/15 to-transparent" />
+            </motion.div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-50px" }}
+              variants={stagger}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+            >
+              {[
+                {
+                  key: "deployed",
+                  title: "Deployed personnel",
+                  desc: "Service men and women on operations, exercises and high-tempo deployments — where isolation, fatigue and access to support carry the greatest risk weight.",
+                  focus: ["Fatigue & operational tempo", "Isolation & connection", "Access to support"],
+                  icon: ShieldCheck,
+                  accentText: "text-[#e6c14d]",
+                  accentBg: "bg-[#d4af37]/12",
+                  accentBorder: "border-[#d4af37]/30",
+                  hoverBorder: "hover:border-[#d4af37]/50",
+                  bar: "bg-gradient-to-r from-[#d4af37] to-[#e6c14d]",
+                },
+                {
+                  key: "on-leave",
+                  title: "On-leave & transition",
+                  desc: "Reservists, personnel on leave, those between deployments and post-service transition — where continuity of support is the difference between recovery and risk.",
+                  focus: ["Reintegration & recovery", "Continuity of care", "Transition readiness"],
+                  icon: HeartPulse,
+                  accentText: "text-[#b5c891]",
+                  accentBg: "bg-[#9bb07a]/12",
+                  accentBorder: "border-[#9bb07a]/30",
+                  hoverBorder: "hover:border-[#9bb07a]/50",
+                  bar: "bg-gradient-to-r from-[#9bb07a] to-[#b5c891]",
+                },
+                {
+                  key: "contractors",
+                  title: "Cleared contractors",
+                  desc: "Sustainment partners, primes and trades on bases, ports, hangars and shipyards — the workforce the capability literally cannot be delivered without.",
+                  focus: ["Schedule & delivery pressure", "Cleared-role retention", "Cross-package consistency"],
+                  icon: Wrench,
+                  accentText: "text-[#c8d4dc]",
+                  accentBg: "bg-[#a8b8c4]/12",
+                  accentBorder: "border-[#a8b8c4]/30",
+                  hoverBorder: "hover:border-[#a8b8c4]/50",
+                  bar: "bg-gradient-to-r from-[#a8b8c4] to-[#c8d4dc]",
+                },
+                {
+                  key: "supporting",
+                  title: "Supporting workforce",
+                  desc: "Civilian APS, base support, families and the broader ecosystem that holds the mission together — visible, supported and counted in the same model.",
+                  focus: ["Manager load & overload", "Cross-cohort visibility", "Whole-of-base wellbeing"],
+                  icon: Users,
+                  accentText: "text-[#e6c14d]",
+                  accentBg: "bg-[#d4af37]/10",
+                  accentBorder: "border-[#d4af37]/25",
+                  hoverBorder: "hover:border-[#d4af37]/45",
+                  bar: "bg-gradient-to-r from-[#d4af37] via-[#9bb07a] to-[#a8b8c4]",
+                },
+              ].map((c) => {
+                const Icon = c.icon;
+                return (
+                  <motion.div
+                    key={c.key}
+                    variants={fadeUp}
+                    whileHover={{ y: -4 }}
+                    transition={{ duration: 0.3, ease: "easeOut" }}
+                    className={`group relative bg-[#0d1a2c]/65 border ${c.accentBorder} ${c.hoverBorder} rounded-2xl p-5 backdrop-blur-sm overflow-hidden transition-all duration-300 flex flex-col`}
+                    data-testid={`cohort-${c.key}`}
+                  >
+                    <div className={`absolute top-0 left-0 right-0 h-[2px] ${c.bar} opacity-60 group-hover:opacity-100 transition-opacity`} />
+                    <div className={`absolute -bottom-12 -right-12 w-40 h-40 ${c.accentBg} rounded-full blur-3xl opacity-50 group-hover:opacity-80 transition-opacity duration-500`} />
+
+                    <div className="relative flex items-center justify-between mb-4">
+                      <div className={`inline-flex items-center justify-center w-10 h-10 rounded-xl ${c.accentBg} border ${c.accentBorder} ${c.accentText}`}>
+                        <Icon className="h-5 w-5" />
+                      </div>
+                    </div>
+
+                    <h3 className="relative text-base font-bold text-white mb-2 leading-tight">{c.title}</h3>
+                    <p className="relative text-xs text-white/60 leading-relaxed mb-4">{c.desc}</p>
+
+                    <ul className="relative mt-auto space-y-1.5">
+                      {c.focus.map((f) => (
+                        <li key={f} className={`flex items-start gap-1.5 text-[11px] ${c.accentText}`}>
+                          <span className={`inline-block w-1 h-1 rounded-full ${c.accentBg.replace("/12", "/80").replace("/10", "/80")} mt-1.5 shrink-0`} />
+                          <span className="text-white/70">{f}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                );
+              })}
+            </motion.div>
+
+            <motion.p
+              initial={{ opacity: 0, y: 8 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="text-xs text-white/45 italic text-center mt-6 max-w-3xl mx-auto"
+            >
+              Individual support pathways stay protected. Cohort-level patterns flow up — without compromising worker trust.
+            </motion.p>
+          </div>
+
+          {/* Block B — Reporting tiers (existing) */}
+          <div className="mb-20">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="flex items-center gap-3 mb-8 max-w-3xl">
+              <div className="h-px flex-1 bg-gradient-to-r from-[#a8b8c4]/40 via-[#a8b8c4]/15 to-transparent" />
+              <motion.p variants={fadeUp} className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#a8b8c4] whitespace-nowrap">
+                The right insight · at every level
+              </motion.p>
+              <div className="h-px flex-1 bg-gradient-to-l from-[#a8b8c4]/40 via-[#a8b8c4]/15 to-transparent" />
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {reportingTiers.map((t) => {
+                const Icon = t.icon;
+                return (
+                  <motion.div
+                    key={t.title}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5 }}
+                    className={`bg-[#0d1a2c]/65 border ${t.borderColor} rounded-2xl p-7 flex flex-col`}
+                    data-testid={`tier-${t.title.toLowerCase().replace(/\s+/g, "-")}`}
+                  >
+                    <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${t.color} flex items-center justify-center mb-5`}>
+                      <Icon className="h-6 w-6 text-[#0a1424]" />
+                    </div>
+                    <h3 className="text-lg font-bold text-white mb-4">{t.title}</h3>
+                    <ul className="space-y-2.5">
+                      {t.features.map((f) => (
+                        <li key={f} className="flex items-start gap-2 text-xs text-white/65 leading-relaxed">
+                          <CheckCircle className={`h-3.5 w-3.5 ${t.accent} mt-0.5 shrink-0`} />
+                          <span>{f}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Block C — Three certainties */}
+          <div>
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="flex items-center gap-3 mb-8 max-w-3xl">
+              <div className="h-px flex-1 bg-gradient-to-r from-[#9bb07a]/40 via-[#9bb07a]/15 to-transparent" />
+              <motion.p variants={fadeUp} className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#9bb07a] whitespace-nowrap">
+                What it delivers · three certainties
+              </motion.p>
+              <div className="h-px flex-1 bg-gradient-to-l from-[#9bb07a]/40 via-[#9bb07a]/15 to-transparent" />
+            </motion.div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-50px" }}
+              variants={stagger}
+              className="grid grid-cols-1 md:grid-cols-3 gap-5"
+            >
+              {[
+                {
+                  key: "safety",
+                  title: "Safety",
+                  subtitle: "Psychosocial risk, mitigated proactively",
+                  desc: "17-dimension WHS-aligned monitoring across every cohort. Hazards surfaced and acted on before they become claims, incidents or harm.",
+                  icon: Shield,
+                  metric: "Proactive · 17 hazards",
+                  accentText: "text-[#e6c14d]",
+                  accentBg: "bg-[#d4af37]/12",
+                  accentBorder: "border-[#d4af37]/35",
+                  hoverGlow: "hover:shadow-[0_0_40px_-10px_rgba(212,175,55,0.4)]",
+                  bar: "bg-gradient-to-r from-[#d4af37] to-[#e6c14d]",
+                },
+                {
+                  key: "security",
+                  title: "Security",
+                  subtitle: "Cleared workforce, retained and ready",
+                  desc: "Early warning on disengagement, attrition risk and manager overload — protecting the cleared, capable workforce that capability depends on.",
+                  icon: Lock,
+                  metric: "Retention · readiness",
+                  accentText: "text-[#c8d4dc]",
+                  accentBg: "bg-[#a8b8c4]/12",
+                  accentBorder: "border-[#a8b8c4]/35",
+                  hoverGlow: "hover:shadow-[0_0_40px_-10px_rgba(168,184,196,0.35)]",
+                  bar: "bg-gradient-to-r from-[#a8b8c4] to-[#c8d4dc]",
+                },
+                {
+                  key: "certainty",
+                  title: "Certainty of delivery",
+                  subtitle: "Capability programs, defensibly on track",
+                  desc: "Workforce-condition leading indicators connected to schedule and capability risk — assurance evidence Defence and prime stakeholders can act on.",
+                  icon: Target,
+                  metric: "Schedule · capability",
+                  accentText: "text-[#b5c891]",
+                  accentBg: "bg-[#9bb07a]/12",
+                  accentBorder: "border-[#9bb07a]/35",
+                  hoverGlow: "hover:shadow-[0_0_40px_-10px_rgba(155,176,122,0.35)]",
+                  bar: "bg-gradient-to-r from-[#9bb07a] to-[#b5c891]",
+                },
+              ].map((c) => {
+                const Icon = c.icon;
+                return (
+                  <motion.div
+                    key={c.key}
+                    variants={fadeUp}
+                    whileHover={{ y: -4 }}
+                    transition={{ duration: 0.3, ease: "easeOut" }}
+                    className={`group relative bg-gradient-to-br from-[#0d1a2c]/85 to-[#0a1424]/65 border ${c.accentBorder} rounded-2xl p-7 backdrop-blur-sm overflow-hidden ${c.hoverGlow} transition-shadow duration-500`}
+                    data-testid={`certainty-${c.key}`}
+                  >
+                    <div className={`absolute top-0 left-0 right-0 h-[2px] ${c.bar} opacity-70`} />
+                    <div className={`absolute -top-16 -right-16 w-56 h-56 ${c.accentBg} rounded-full blur-3xl opacity-60 group-hover:opacity-90 transition-opacity duration-500`} />
+
+                    <div className="relative flex items-center justify-between mb-5">
+                      <div className={`inline-flex items-center justify-center w-12 h-12 rounded-xl ${c.accentBg} border ${c.accentBorder} ${c.accentText}`}>
+                        <Icon className="h-6 w-6" />
+                      </div>
+                      <span className={`text-[10px] font-bold tracking-[0.15em] uppercase ${c.accentText}`}>{c.metric}</span>
+                    </div>
+
+                    <h3 className="relative text-2xl md:text-[26px] font-bold text-white mb-2 leading-tight">{c.title}</h3>
+                    <p className={`relative text-sm font-semibold ${c.accentText} mb-3 leading-snug`}>{c.subtitle}</p>
+                    <p className="relative text-sm text-white/65 leading-relaxed">{c.desc}</p>
+                  </motion.div>
+                );
+              })}
+            </motion.div>
           </div>
         </div>
       </section>
