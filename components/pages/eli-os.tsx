@@ -694,26 +694,26 @@ function WatchScreen({ signal }: { signal: Signal }) {
       {/* Status row — time top-right, app glyph top-left (Apple Watch standard) */}
       <div className="flex items-center justify-between px-[8%] pt-[6%]">
         <div
-          className="rounded-[14%] bg-gradient-to-br from-[#a8b89c] to-[#7d9a72] flex items-center justify-center"
-          style={{ width: "13cqw", height: "13cqw" }}
+          className="rounded-[20%] bg-gradient-to-br from-[#a8b89c] to-[#7d9a72] flex items-center justify-center"
+          style={{ width: "11cqw", height: "11cqw" }}
         >
           <span
             className="text-white italic leading-none"
-            style={{ fontFamily: "var(--font-eli-serif)", fontSize: "8cqw" }}
+            style={{ fontFamily: "var(--font-eli-serif)", fontSize: "7cqw" }}
           >
             e
           </span>
         </div>
         <span
           className="text-[#fbb340] font-semibold tabular-nums leading-none"
-          style={{ fontSize: "10cqw" }}
+          style={{ fontSize: "9cqw" }}
         >
           9:41
         </span>
       </div>
 
       {/* Main content */}
-      <div className="relative flex-1 flex flex-col items-center justify-center px-[8%] pb-[4%]">
+      <div className="relative flex-1 flex flex-col items-center justify-center px-[8%] pb-[5%]">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div
             key={signal.id}
@@ -728,7 +728,7 @@ function WatchScreen({ signal }: { signal: Signal }) {
             }}
             className="flex flex-col items-center text-center w-full"
           >
-            <div className="relative" style={{ marginBottom: "5cqw" }}>
+            <div className="relative" style={{ marginBottom: "4cqw" }}>
               <motion.div
                 animate={reduced ? undefined : { scale: [1, 1.35, 1], opacity: [0.55, 0, 0.55] }}
                 transition={reduced ? undefined : { duration: 2.6, repeat: Infinity, ease: "easeOut" }}
@@ -737,24 +737,24 @@ function WatchScreen({ signal }: { signal: Signal }) {
               />
               <div
                 className="relative rounded-full bg-gradient-to-br from-[#a8b89c] to-[#7d9a72] flex items-center justify-center"
-                style={{ width: "32cqw", height: "32cqw" }}
+                style={{ width: "23cqw", height: "23cqw" }}
               >
                 {isPause ? (
-                  <Wind className="text-white" style={{ width: "16cqw", height: "16cqw" }} />
+                  <Wind className="text-white w-1/2 h-1/2" />
                 ) : (
-                  <Heart className="text-white" style={{ width: "16cqw", height: "16cqw" }} />
+                  <Heart className="text-white w-1/2 h-1/2" />
                 )}
               </div>
             </div>
             <div
               className="text-white italic leading-tight"
-              style={{ fontFamily: "var(--font-eli-serif)", fontSize: "13cqw" }}
+              style={{ fontFamily: "var(--font-eli-serif)", fontSize: "10cqw" }}
             >
               {isPause ? "Pause." : "A quiet moment."}
             </div>
             <div
               className="text-white/65 leading-snug"
-              style={{ fontSize: "8.5cqw", marginTop: "4cqw" }}
+              style={{ fontSize: "6.5cqw", marginTop: "3cqw" }}
             >
               {isPause ? "60s breath · 3-min walk" : "Before your 5pm."}
             </div>
