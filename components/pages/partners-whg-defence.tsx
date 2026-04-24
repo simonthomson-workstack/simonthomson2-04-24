@@ -1226,6 +1226,253 @@ export default function PartnersWhgDefence() {
         </div>
       </section>
 
+      {/* SIGNAL → SUPPORT → SECURE FLOW */}
+      <section id="signal-support-secure" className="relative py-20 md:py-24 border-b border-white/[0.06] overflow-hidden" data-testid="section-signal-support-secure">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#d4af37]/[0.04] rounded-full blur-3xl" />
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#9bb07a]/[0.04] rounded-full blur-3xl" />
+        </div>
+
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="max-w-3xl mx-auto text-center mb-14"
+          >
+            <motion.p variants={fadeUp} className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#d4af37] mb-3">
+              The operating loop
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold mb-5" data-testid="text-flow-heading">
+              From{" "}
+              <span className="bg-gradient-to-r from-[#d4af37] to-[#e6c14d] bg-clip-text text-transparent">signal</span>{" "}
+              to{" "}
+              <span className="bg-gradient-to-r from-[#9bb07a] to-[#b5c891] bg-clip-text text-transparent">support</span>{" "}
+              to{" "}
+              <span className="bg-gradient-to-r from-[#a8b8c4] to-[#e6c14d] bg-clip-text text-transparent">secure</span>
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-base text-white/55 leading-relaxed">
+              Early warning signals enable swift, targeted support to exactly the people who need it, when they need it — closing the loop with continuous assurance that defence capability stays safe, ready and protected.
+            </motion.p>
+          </motion.div>
+
+          {/* Flow row — 3 steps with animated connectors */}
+          <div className="relative">
+            {/* Animated connector line (desktop only) */}
+            <div className="hidden md:block absolute top-[88px] left-[16.66%] right-[16.66%] h-px pointer-events-none">
+              <motion.div
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.6, ease: "easeOut", delay: 0.4 }}
+                style={{ transformOrigin: "left center" }}
+                className="h-full bg-gradient-to-r from-[#d4af37]/60 via-[#9bb07a]/60 to-[#a8b8c4]/60"
+              />
+            </div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-50px" }}
+              variants={stagger}
+              className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 lg:gap-10"
+            >
+              {[
+                {
+                  step: "01",
+                  key: "signal",
+                  title: "Signal",
+                  tagline: "Early warning signals — surfaced before they become claims",
+                  desc: "Continuous, low-friction pulses across the SafeWork-recognised psychosocial dimensions, calibrated for deployed and remote work patterns. Fatigue load, role clarity, support access, isolation risk and manager hotspots are surfaced as leading indicators — not lagging incidents.",
+                  img: "/assets/defence/signal-adf.png",
+                  imgAlt: "Everperform pulse survey on a personal device — illustrative",
+                  imgPosition: "object-center",
+                  accentText: "text-[#e6c14d]",
+                  accentBg: "bg-[#d4af37]/15",
+                  accentBorder: "border-[#d4af37]/35",
+                  accentRing: "ring-[#d4af37]/40",
+                  accentBar: "bg-gradient-to-r from-[#d4af37] to-[#e6c14d]",
+                  pulseColor: "bg-[#d4af37]/40",
+                  icon: Radar,
+                  pillars: ["Continuous sensing", "17 hazard dimensions", "Deployed-context calibration"],
+                },
+                {
+                  step: "02",
+                  key: "support",
+                  title: "Support",
+                  tagline: "Swift, targeted support — to exactly who needs it, when they need it",
+                  desc: "Manager hotspots and individual signals trigger guided conversation frameworks, structured check-ins, and curated support pathways. Every consultation, escalation and follow-up is captured as a defensible record — connecting the right person to the right help, fast.",
+                  img: "/assets/defence/support-adf.jpg",
+                  imgAlt: "ADF members supporting one another — illustrative",
+                  imgPosition: "object-top",
+                  accentText: "text-[#b5c891]",
+                  accentBg: "bg-[#9bb07a]/15",
+                  accentBorder: "border-[#9bb07a]/35",
+                  accentRing: "ring-[#9bb07a]/40",
+                  accentBar: "bg-gradient-to-r from-[#9bb07a] to-[#b5c891]",
+                  pulseColor: "bg-[#9bb07a]/40",
+                  icon: HeartPulse,
+                  pillars: ["Guided conversations", "Targeted intervention", "Defensible record of action"],
+                },
+                {
+                  step: "03",
+                  key: "secure",
+                  title: "Secure",
+                  tagline: "Connect, continue and secure — defence capability protected, proactively",
+                  desc: "Realign and reinforce: signals close the loop into program-assurance evidence, leadership reporting and continuous-improvement cycles. Workforce condition becomes a defensible input to capability readiness — keeping people, programs and the mission safe at every opportunity.",
+                  img: "/assets/defence/secure-adf.jpg",
+                  imgAlt: "ADF formation on parade — illustrative",
+                  imgPosition: "object-top",
+                  accentText: "text-[#c8d4dc]",
+                  accentBg: "bg-[#a8b8c4]/15",
+                  accentBorder: "border-[#a8b8c4]/35",
+                  accentRing: "ring-[#a8b8c4]/40",
+                  accentBar: "bg-gradient-to-r from-[#a8b8c4] to-[#e6c14d]",
+                  pulseColor: "bg-[#a8b8c4]/40",
+                  icon: ShieldCheck,
+                  pillars: ["Program-assurance evidence", "Continuous improvement loop", "Capability readiness"],
+                },
+              ].map((s, idx) => {
+                const Icon = s.icon;
+                return (
+                  <motion.div
+                    key={s.key}
+                    variants={fadeUp}
+                    className="relative flex flex-col items-center text-center"
+                    data-testid={`flow-step-${s.key}`}
+                  >
+                    {/* Image with pulse rings */}
+                    <div className="relative mb-5">
+                      {/* Pulse rings */}
+                      <motion.span
+                        className={`absolute inset-0 rounded-full ${s.pulseColor}`}
+                        initial={{ scale: 1, opacity: 0 }}
+                        animate={{ scale: [1, 1.35, 1.6], opacity: [0.5, 0.2, 0] }}
+                        transition={{ duration: 2.6, repeat: Infinity, ease: "easeOut", delay: idx * 0.6 }}
+                        aria-hidden
+                      />
+                      <motion.span
+                        className={`absolute inset-0 rounded-full ${s.pulseColor}`}
+                        initial={{ scale: 1, opacity: 0 }}
+                        animate={{ scale: [1, 1.25, 1.45], opacity: [0.4, 0.15, 0] }}
+                        transition={{ duration: 2.6, repeat: Infinity, ease: "easeOut", delay: idx * 0.6 + 1.0 }}
+                        aria-hidden
+                      />
+
+                      {/* Image circle */}
+                      <div className={`relative w-44 h-44 md:w-44 md:h-44 lg:w-48 lg:h-48 rounded-full overflow-hidden border-2 ${s.accentBorder} ring-4 ${s.accentRing} ring-offset-4 ring-offset-[#070d18] shadow-2xl`}>
+                        <img
+                          src={s.img}
+                          alt={s.imgAlt}
+                          className={`w-full h-full object-cover ${s.imgPosition}`}
+                          data-testid={`flow-img-${s.key}`}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#070d18]/40 via-transparent to-transparent" />
+                      </div>
+
+                      {/* Step number badge */}
+                      <div className={`absolute -top-2 -right-2 w-10 h-10 rounded-full ${s.accentBg} ${s.accentBorder} border-2 backdrop-blur-sm flex items-center justify-center`}>
+                        <span className={`text-[11px] font-bold tracking-wider ${s.accentText}`}>{s.step}</span>
+                      </div>
+
+                      {/* Icon badge bottom */}
+                      <div className={`absolute -bottom-1 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full ${s.accentBg} ${s.accentBorder} border-2 backdrop-blur-sm flex items-center justify-center`}>
+                        <Icon className={`h-5 w-5 ${s.accentText}`} />
+                      </div>
+                    </div>
+
+                    {/* Title + content */}
+                    <div className="w-full max-w-sm">
+                      <p className={`text-[10px] font-bold tracking-[0.22em] uppercase ${s.accentText} mb-2`}>
+                        Step {s.step}
+                      </p>
+                      <h3 className={`text-2xl md:text-3xl font-bold text-white mb-3 leading-tight`} data-testid={`flow-title-${s.key}`}>
+                        {s.title}
+                      </h3>
+                      <p className={`text-sm font-semibold ${s.accentText} mb-3 leading-snug`}>
+                        {s.tagline}
+                      </p>
+                      <p className="text-sm text-white/60 leading-relaxed mb-5">
+                        {s.desc}
+                      </p>
+
+                      {/* Pillar chips */}
+                      <ul className="flex flex-wrap justify-center gap-1.5">
+                        {s.pillars.map((pl) => (
+                          <li
+                            key={pl}
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full ${s.accentBg} border ${s.accentBorder} ${s.accentText} text-[10px] font-medium tracking-wide`}
+                          >
+                            {pl}
+                          </li>
+                        ))}
+                      </ul>
+
+                      {/* Accent bar */}
+                      <div className={`h-[2px] w-16 ${s.accentBar} rounded-full mx-auto mt-5 opacity-70`} />
+                    </div>
+
+                    {/* Mobile-only flow arrow between steps */}
+                    {idx < 2 && (
+                      <div className="md:hidden mt-6 mb-2 flex flex-col items-center gap-1" aria-hidden>
+                        <div className="w-px h-6 bg-gradient-to-b from-white/20 to-white/5" />
+                        <ArrowRight className="h-4 w-4 text-white/30 rotate-90" />
+                      </div>
+                    )}
+                  </motion.div>
+                );
+              })}
+            </motion.div>
+
+            {/* Desktop arrow markers between steps */}
+            <div className="hidden md:flex absolute top-[78px] left-0 right-0 justify-between px-[33%] pointer-events-none">
+              <motion.div
+                initial={{ opacity: 0, x: -10 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 1.4 }}
+              >
+                <ArrowRight className="h-4 w-4 text-[#9bb07a]/70" />
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, x: -10 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 1.7 }}
+              >
+                <ArrowRight className="h-4 w-4 text-[#a8b8c4]/70" />
+              </motion.div>
+            </div>
+          </div>
+
+          {/* Continuous-loop footer band */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="mt-16 relative bg-gradient-to-r from-[#d4af37]/[0.08] via-[#9bb07a]/[0.08] to-[#a8b8c4]/[0.08] border border-white/10 rounded-2xl p-6 md:p-7 backdrop-blur-sm overflow-hidden"
+            data-testid="flow-loop-footer"
+          >
+            <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#d4af37] via-[#9bb07a] to-[#a8b8c4] opacity-70" />
+            <div className="flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-6">
+              <div className="flex items-center gap-3 shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-[#d4af37]/15 border border-[#d4af37]/35 flex items-center justify-center">
+                  <Activity className="h-5 w-5 text-[#d4af37]" />
+                </div>
+                <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-white">
+                  A continuous loop — not a one-off survey
+                </p>
+              </div>
+              <p className="text-sm text-white/60 leading-relaxed">
+                Every signal that triggers support strengthens the next reading. Every secured outcome compounds capability assurance — quietly, defensibly, on the schedule the mission demands.
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* PLATFORM SHOWCASE */}
       <section id="platform" className="relative py-20 md:py-24 border-b border-white/[0.06]" data-testid="section-platform">
         <div className="relative max-w-[1400px] mx-auto px-6 md:px-12">
